@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="IP &amp; Subnet">
+  <rect width="120" height="120" rx="27" fill="#2563eb"/>
+  <circle cx="60" cy="36" r="9" fill="#fff"/>
+  <circle cx="34" cy="82" r="9" fill="#fff"/>
+  <circle cx="86" cy="82" r="9" fill="#fff"/>
+  <path d="M60 45v18M60 63L34 73M60 63l26 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="26" y="92" width="68" height="6" rx="3" fill="#fff" opacity=".8"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "open-mini-apps",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Built by `npm run build` (tools/site.js) from public/ and the signed catalog.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only these reach the Worker; everything else is a static asset with dist/_headers.
+    "run_worker_first": ["/api/*", "/.well-known/*"]
+  },
+  "observability": { "enabled": true }
+}

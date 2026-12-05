@@ -1,0 +1,7 @@
+{
+  "comment": "TEST ONLY. Signs contract fixtures. Never trusted by Snapnote release or debug builds; only the unit tests inject it.",
+  "keyId": "test-only-fixture-key",
+  "algorithm": "ed25519",
+  "publicKey": "GdmzIVhNYSjYShIOhiA8pebmfLl3aI356i9pcYUlTwg=",
+  "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIKcUs/ESTdspxlAKRw/tEGekM9oQcjNjL0hyMD4brGyu\n-----END PRIVATE KEY-----\n"
+}

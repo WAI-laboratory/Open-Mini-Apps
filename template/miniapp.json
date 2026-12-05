@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "__ID__",
+  "slug": "__SLUG__",
+  "version": "1.0.0",
+  "name": { "en": "__NAME__" },
+  "subtitle": { "en": "One line that says what it does" },
+  "description": { "en": "Two or three sentences: the problem it solves, what you can do, and whether it works offline." },
+  "releaseNotes": { "en": "First release." },
+  "category": "utilities",
+  "tags": [],
+  "icon": { "symbol": "square.grid.2x2", "tint": "#2563EB" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": { "en": "Everything stays on this device." }
+  },
+  "status": "draft"
+}

@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 1,
+  "catalog": {
+    "sequence": 8,
+    "contentSha256": "8d251acb91b8305c895d40f804a3e1b9d7649ad2053202bc97541983526371f4"
+  },
+  "apps": {
+    "com.sobabear.countdowns": {
+      "slug": "countdowns",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-03T16:45:51.613Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.countdowns",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: D-Day countdowns and a date calculator.",
+            "ko": "첫 출시: 디데이와 날짜 계산기."
+          },
+          "screenshots": [
+            "apps/com.sobabear.countdowns/1.0.0/screenshots/1-countdowns.webp",
+            "apps/com.sobabear.countdowns/1.0.0/screenshots/2-calculator.webp"
+          ],
+          "package": {
+            "size": 15100,
+            "sha256": "508f9548dff4b9bddc89be585edb40629d26c87fa16f1a7d4438b56853706e30",
+            "unpackedSize": 39706,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "011e1f3b5ade463947d6fb0cf507907f9bdd8b9bb5ef88619993f657790dbf9e",
+            "app.js": "46c53df06d3b294e489e7f72bda6348dc3628d0e0369540799934abd81fcfbb1",
+            "dates.js": "fde6fa6629ad334ef8f89d13f8fa0cd27a6b2695a9a8bb3dce606edac1660ed3",
+            "icon.svg": "1a6620c3e3d7805b6b8c00fde2ad98ea3d0ad814fdcb6ad3b5a035e9c89f9f82",
+            "index.html": "1cf5fe6c9326a2d6bb3ae3d26dac27d4ef74d7753ffe96fe7366f281d8083596",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "284bdaa69bb95b7ceeb62bbab38efc4de00dc5656ef74c09f62b67e5af978dcd",
+            "strings.js": "e3e3a22591586b9a29d6820c933661f7b0b463d69f289a88beef38ca86c1caf1"
+          },
+          "icon": "apps/com.sobabear.countdowns/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-03T17:21:01.619Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.countdowns",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Birthdays and anniversaries can repeat every year, and dates can count the first day as day 1 (Day 100, Day 200…) with the next milestone shown. Your saved dates carry over.",
+            "ko": "생일과 기념일을 매년 반복할 수 있고, 첫날을 1일로 세는 기념일 방식(100일째, 200일째…)과 다음 기념일 날짜를 보여 줘요. 저장한 날짜는 그대로 이어집니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.countdowns/1.1.0/screenshots/1-countdowns.webp",
+            "apps/com.sobabear.countdowns/1.1.0/screenshots/2-calculator.webp"
+          ],
+          "package": {
+            "size": 16324,
+            "sha256": "6fb816ea8850b9f3fd7862ced5b7e51fd5c6a3cf5a821285bae2548ff4bf07cc",
+            "unpackedSize": 43616,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "db8c82d18d0e9f15fb0180190a398c15f3d1fa8ec947d952745b27e2c4828c87",
+            "app.js": "b03730998b109a4d5187ebe25021ea620bcd542b6bb223df519d9b75ba8612e4",
+            "dates.js": "b3e453db4a1ff1797718ccf7b17b0f91d701b65e9bb179c3f5af6bf0ce2bc8c5",
+            "icon.svg": "1a6620c3e3d7805b6b8c00fde2ad98ea3d0ad814fdcb6ad3b5a035e9c89f9f82",
+            "index.html": "1cf5fe6c9326a2d6bb3ae3d26dac27d4ef74d7753ffe96fe7366f281d8083596",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "0aec978fd29665a0880ee41ccdbc7c481ae9ed72bfe1cc64f5cfad9553a59d1d",
+            "strings.js": "23c7058c71291c4591d961ada71f39037ee32d949e49926c6c0c16394143104f"
+          },
+          "icon": "apps/com.sobabear.countdowns/1.1.0/web/icon.svg"
+        },
+        {
+          "version": "1.2.0",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.countdowns",
+            "version": "1.2.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Countdowns read the American way: “12 days left” and “Today”. Your saved dates carry over.",
+            "ko": "영어 화면에서는 “12 days left”처럼 미국식으로 보여요. 한국어 화면은 그대로 디데이로 표시하고, 저장한 날짜도 그대로예요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.countdowns/1.2.0/screenshots/1-countdowns.webp",
+            "apps/com.sobabear.countdowns/1.2.0/screenshots/2-calculator.webp"
+          ],
+          "package": {
+            "size": 17177,
+            "sha256": "de3d4f86b1a980b31c2ed28953f062699520e407824be4e2b78da4125580b02a",
+            "unpackedSize": 45905,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "db8c82d18d0e9f15fb0180190a398c15f3d1fa8ec947d952745b27e2c4828c87",
+            "app.js": "9f3834dbd5495b689ba15eeee3a97dc849e266953ec51a1616d087707fcbfeb4",
+            "dates.js": "b3e453db4a1ff1797718ccf7b17b0f91d701b65e9bb179c3f5af6bf0ce2bc8c5",
+            "icon.svg": "1a6620c3e3d7805b6b8c00fde2ad98ea3d0ad814fdcb6ad3b5a035e9c89f9f82",
+            "index.html": "1cf5fe6c9326a2d6bb3ae3d26dac27d4ef74d7753ffe96fe7366f281d8083596",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "f14ca281b1b9d8f45d81d033dfa814373fa28bd8e6381200aba1678743660629",
+            "strings.js": "1d3adc11e20ddda4aeb781adccecf155c1bae64df94ce6dfdbe37d15b8d1e301"
+          },
+          "icon": "apps/com.sobabear.countdowns/1.2.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.units": {
+      "slug": "units",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-03T16:45:51.613Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.units",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: 13 unit categories, currency with offline rates, saved pairs.",
+            "ko": "첫 출시: 13가지 단위, 오프라인 환율, 조합 저장."
+          },
+          "screenshots": [
+            "apps/com.sobabear.units/1.0.0/screenshots/1-length.webp",
+            "apps/com.sobabear.units/1.0.0/screenshots/2-temperature.webp"
+          ],
+          "package": {
+            "size": 17997,
+            "sha256": "1fceecc21df8ab336398862c4963e5dd6e9c906f6ba31d1ffc6455a6a3e521b7",
+            "unpackedSize": 48570,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5e0d40c42128d4ca77f7eb40bddb3f96b52cb517cee36619ca05bbdc9aa1f998",
+            "app.js": "387f96996446352aadd75bb5caf3aeb1dbebf8d25d3bc3b674c7be89039b6990",
+            "icon.svg": "e29e5b8c381bcd53ac78e8b9f0dc3c7ef8e7ea8d86acc48fe2cb0ca6063c162e",
+            "index.html": "1800714ab161f1205cb786b19eb8e5559ec16d44e530c9a28ad7aba626786375",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "5a17048b38b63ea2db419b789b175adbbd00e195d3a1ca58daa0454dc59ccaef",
+            "strings.js": "1087faa2de0cd70f90b02233833255fcf6b3f88cbd6707208f00e2c45c98419c",
+            "units.js": "a76f1658e17fbdc81ff95e657af587770885268479974d4c7d8f0f201423747a"
+          },
+          "icon": "apps/com.sobabear.units/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.units",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Unit names use US spelling, and each category opens with the units your device uses: feet, pounds, °F and mpg on a US device.",
+            "ko": "영어 단위 이름을 미국식 철자로 바꾸고, 기기 지역에 맞는 단위로 시작해요. 평·돈·근은 한국어 또는 한국 지역 기기에서 그대로 보여요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.units/1.1.0/screenshots/1-length.webp",
+            "apps/com.sobabear.units/1.1.0/screenshots/2-temperature.webp"
+          ],
+          "package": {
+            "size": 19339,
+            "sha256": "96f73772005597d3442c75f7a4312356745b87b2327a4ba21231d6e02f766174",
+            "unpackedSize": 52026,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5e0d40c42128d4ca77f7eb40bddb3f96b52cb517cee36619ca05bbdc9aa1f998",
+            "app.js": "b79538f65d840320397e8bdb53c476ecdfd7a7e965914142964acbfff3f3a303",
+            "icon.svg": "e29e5b8c381bcd53ac78e8b9f0dc3c7ef8e7ea8d86acc48fe2cb0ca6063c162e",
+            "index.html": "1800714ab161f1205cb786b19eb8e5559ec16d44e530c9a28ad7aba626786375",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "26d31dd30d4e645281753a74dfc086c553014241fe45867cb54abe4d491f234b",
+            "strings.js": "1087faa2de0cd70f90b02233833255fcf6b3f88cbd6707208f00e2c45c98419c",
+            "units.js": "02652767067a2275ad813d26863a674969b7f6172e7aab21295a4f27581c135c"
+          },
+          "icon": "apps/com.sobabear.units/1.1.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.devtools": {
+      "slug": "devtools",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-03T17:30:34.550Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.devtools",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: nine offline developer tools.",
+            "ko": "첫 출시: 오프라인 개발 도구 아홉 가지."
+          },
+          "screenshots": [
+            "apps/com.sobabear.devtools/1.0.0/screenshots/1-json.webp",
+            "apps/com.sobabear.devtools/1.0.0/screenshots/2-jwt.webp"
+          ],
+          "package": {
+            "size": 16344,
+            "sha256": "f0b3ee2b230f34935a026e926ff0fcd14a166a789d8f82a2bea9f18ca2f65427",
+            "unpackedSize": 45020,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "bb3682d6e546a3f3377a5c1ea6a56bcfb392b4c795f9c4c4e2b5cd7440de0af5",
+            "app.js": "562c7f60936c425d8d2e58dc069d410d7c026c4a25c6eaafe8f31b21fba571b5",
+            "icon.svg": "0a889742d380a744df9513c0b17fa346526a14ba30a0f6f7e88c0c50d787d61c",
+            "index.html": "c342b1970743a6df4eaf04d6cf6b18a114e6c726556c7e409b68e4ce1cbab44e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "33d253e81bb50c500ad670cf8807ed5516f866cacfe04fe0ff3c2b1113c1038c",
+            "strings.js": "5ff0648aa246c215ee89909f92c9b042b60b642f0f162adcffdd1cf43eaa6b27",
+            "tools.js": "fa57438d300e2753a4dfa417e5b5fd4fadc64ed239b9c38707b68df390c394c0"
+          },
+          "icon": "apps/com.sobabear.devtools/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.devtools",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated shared toolkit. Nothing changes in the app.",
+            "ko": "공통 도구 모음을 업데이트했어요. 앱 사용법은 그대로예요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.devtools/1.0.1/screenshots/1-json.webp",
+            "apps/com.sobabear.devtools/1.0.1/screenshots/2-jwt.webp"
+          ],
+          "package": {
+            "size": 16946,
+            "sha256": "2087d102cf9bbc3b7ddfc81eccf3e7031ada3f3f592e0b4fb5f0f518c3b5c5bf",
+            "unpackedSize": 46473,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "bb3682d6e546a3f3377a5c1ea6a56bcfb392b4c795f9c4c4e2b5cd7440de0af5",
+            "app.js": "562c7f60936c425d8d2e58dc069d410d7c026c4a25c6eaafe8f31b21fba571b5",
+            "icon.svg": "0a889742d380a744df9513c0b17fa346526a14ba30a0f6f7e88c0c50d787d61c",
+            "index.html": "c342b1970743a6df4eaf04d6cf6b18a114e6c726556c7e409b68e4ce1cbab44e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "90b5f3e8b56ab1a9ca8dacf2d92cf7a873d47ad07ad0e30af40129e5036e528a",
+            "strings.js": "5ff0648aa246c215ee89909f92c9b042b60b642f0f162adcffdd1cf43eaa6b27",
+            "tools.js": "fa57438d300e2753a4dfa417e5b5fd4fadc64ed239b9c38707b68df390c394c0"
+          },
+          "icon": "apps/com.sobabear.devtools/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.pick": {
+      "slug": "pick",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-04T06:08:37.923Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pick",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pick/1.0.0/screenshots/1-numbers.webp",
+            "apps/com.sobabear.pick/1.0.0/screenshots/2-teams.webp"
+          ],
+          "package": {
+            "size": 16914,
+            "sha256": "c1cedaf94022865da5dfb2ed4df69fec3328b739028292d3e1bce049fdd194f1",
+            "unpackedSize": 47042,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "7763429639a3b69eafd3cc8a6423ff941fe09e8177f0e90bdb13343bc25f73df",
+            "app.js": "dd36d46bb3a307e671e36a6d46b473353580aae5581add678c78c1f6ed78af3a",
+            "icon.svg": "fca24e0414db1828b707f338a4b20ff9a6ea0c17a65804f3c718830604627654",
+            "index.html": "419e75fea74b207652d11ee434f3a5bbb14b9e0b433378eba48e7f7eca31c1f3",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "ed86685abc1b19119fd19b9c6e8fc8cbd53b97c134aba61ad58824507127e32b",
+            "random.js": "9f520b3a7ac1a3cbc73e6000f83e566fcdfefd0054560e72dce216823c293545",
+            "strings.js": "719548d2256f9a59875cb9e20de387b75762ab3266e8c4844040bb9a0c41f6e9"
+          },
+          "icon": "apps/com.sobabear.pick/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pick",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Number draws start at one number from 1 to 100, and the examples are easier to pick from.",
+            "ko": "영어 화면의 기본값과 예시를 미국에 맞췄어요. 한국어 화면은 그대로 로또(1~45 중 6개)로 시작해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pick/1.1.0/screenshots/1-numbers.webp",
+            "apps/com.sobabear.pick/1.1.0/screenshots/2-teams.webp"
+          ],
+          "package": {
+            "size": 17597,
+            "sha256": "0d01d91a181f37d82b4abc9921daf0b2cabf487d44b19395be6965c0c78bb451",
+            "unpackedSize": 48646,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "7763429639a3b69eafd3cc8a6423ff941fe09e8177f0e90bdb13343bc25f73df",
+            "app.js": "23d205edef05ea0f729b43332ed032ee5bcd8bb27325033c5b9ace066c0fdc47",
+            "icon.svg": "fca24e0414db1828b707f338a4b20ff9a6ea0c17a65804f3c718830604627654",
+            "index.html": "419e75fea74b207652d11ee434f3a5bbb14b9e0b433378eba48e7f7eca31c1f3",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "6b10d4618f10e03da0538c031ffb759925960f3c4a5983aad039300165d1ab12",
+            "random.js": "9f520b3a7ac1a3cbc73e6000f83e566fcdfefd0054560e72dce216823c293545",
+            "strings.js": "92afc82ebec1b21f8229e2cbc16244a68fa37f25d80783404b3f0388e80b3252"
+          },
+          "icon": "apps/com.sobabear.pick/1.1.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.split": {
+      "slug": "split",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-04T06:08:37.923Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.split",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.split/1.0.0/screenshots/1-even.webp",
+            "apps/com.sobabear.split/1.0.0/screenshots/2-by-item.webp"
+          ],
+          "package": {
+            "size": 18318,
+            "sha256": "8540f111f7700077f7d492da1c3c9f078984b99adae780f2cf6865e4ba9334c9",
+            "unpackedSize": 51740,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "7ab1edcc0bce49e01f4d30c0f4996f111081de39f4f19ae4512cdfc7e33524b2",
+            "app.js": "53cea112087b8881393d5d36dbd9c1ac171b6695cf1ccfd388f0970710fe6ce1",
+            "icon.svg": "b5f2e113f2fae543ae9fff76e31f4cea28f593407bdb4c655e71774cb72966f6",
+            "index.html": "a88d4eca01898d804f8a700fd18a70cc10bcf5e84b31f71ad86cec0f3e36c33b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "52ec074d494d7b7998980c2483f811051d6308ef88453dd0584ed8831517b7bd",
+            "split.js": "42264d8901cbff7c92574776d157f271bb1547500de68220f642e37a4bf973d6",
+            "strings.js": "d9a6eaedd7640d26be0c0f2c49274bb515c5c9e79fafc8c7b33c00cb133f12a0"
+          },
+          "icon": "apps/com.sobabear.split/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.split",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "US dollars come first, and bills in dollars start with an 18% tip and offer 15, 18, 20, 22 and 25%.",
+            "ko": "통화 목록을 달러부터 보여 주고, 달러·캐나다 달러로 계산할 때는 팁 기본값 18%와 15~25% 선택지를 보여 줘요. 원화는 그대로 팁 0%로 시작해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.split/1.1.0/screenshots/1-even.webp",
+            "apps/com.sobabear.split/1.1.0/screenshots/2-by-item.webp"
+          ],
+          "package": {
+            "size": 19212,
+            "sha256": "78f727145b71b97567462e2bca5790d816b14acabaa30c76b1b30ce0d430c2f6",
+            "unpackedSize": 54119,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "7ab1edcc0bce49e01f4d30c0f4996f111081de39f4f19ae4512cdfc7e33524b2",
+            "app.js": "5d5da8940708175968fc2bdfc00836971281902c149668c9ccf585d6e9923ab1",
+            "icon.svg": "b5f2e113f2fae543ae9fff76e31f4cea28f593407bdb4c655e71774cb72966f6",
+            "index.html": "a88d4eca01898d804f8a700fd18a70cc10bcf5e84b31f71ad86cec0f3e36c33b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "abb9bad0b94cb0d5f6ecb6669f6b0cb28de8dbb8b8ee5345d9e2a3be3e2d1b94",
+            "split.js": "0f564641c94f0b39162c0193fd01157f437d6f5552295a3a55caf0d64235ed5e",
+            "strings.js": "d9a6eaedd7640d26be0c0f2c49274bb515c5c9e79fafc8c7b33c00cb133f12a0"
+          },
+          "icon": "apps/com.sobabear.split/1.1.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.tally": {
+      "slug": "tally",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-04T06:08:37.923Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.tally",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.tally/1.0.0/screenshots/1-counters.webp",
+            "apps/com.sobabear.tally/1.0.0/screenshots/2-scoreboard.webp"
+          ],
+          "package": {
+            "size": 15036,
+            "sha256": "4a50dc32a84d0890ae114a5c7d1587d91b16bb48513d0c2dedf514a36bdc3c45",
+            "unpackedSize": 40792,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0bde92ae4a270e2cb6e6b2eff97da1ae45a07e9846a9911d64edeffe6227ce06",
+            "app.js": "e4462209393a78647d99d2aabf98fc436d07f43ee31bee85f5add0431913f81a",
+            "icon.svg": "7e7b6252784b3826cd3d73b283cdd588df7d22a83ceeb9e93241d497a14449fd",
+            "index.html": "a55ca489e2aa735b94f462c4eb29d32cf4a067680201ed0b7ce27c1b37f26481",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "2b79932cfaa953e539dfd2c46cb576a4c7f2082781381c65d69ff70466e340ab",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "b5ccc78d47d3012f1ac28ed74be9bdac7407c865120d482cb901f2ddb2fd80bf",
+            "strings.js": "0cf6a8f96026575d4a69c97911c8696d6cd37d36865e796bb9fc08769bdf07b8",
+            "tally.js": "684e1ae0c018f34782759c1fc578d88b10a6530f7b782daa86296431d96dc0e9"
+          },
+          "icon": "apps/com.sobabear.tally/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-04T06:23:43.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.tally",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated shared toolkit. Nothing changes in the app.",
+            "ko": "공통 도구 모음을 업데이트했어요. 앱 사용법은 그대로예요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.tally/1.0.1/screenshots/1-counters.webp",
+            "apps/com.sobabear.tally/1.0.1/screenshots/2-scoreboard.webp"
+          ],
+          "package": {
+            "size": 15638,
+            "sha256": "9615b27f8e103e4058e0a71442dccbcee8cf635d7579066e57ea09f473f5ecb0",
+            "unpackedSize": 42245,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0bde92ae4a270e2cb6e6b2eff97da1ae45a07e9846a9911d64edeffe6227ce06",
+            "app.js": "e4462209393a78647d99d2aabf98fc436d07f43ee31bee85f5add0431913f81a",
+            "icon.svg": "7e7b6252784b3826cd3d73b283cdd588df7d22a83ceeb9e93241d497a14449fd",
+            "index.html": "a55ca489e2aa735b94f462c4eb29d32cf4a067680201ed0b7ce27c1b37f26481",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "e846495b37bd8877854450f113bd0f63831ec47e38d98dccbfe8058c5b620e95",
+            "kit/store.js": "b7c6b832c24628e764911345aa2c933f2c7e98f2e090a9ade416201ce757bf56",
+            "miniapp.json": "4d6f3fda41a008df65ca031f2ca975c80d545c7afa6d93018183fc630fd49e37",
+            "strings.js": "0cf6a8f96026575d4a69c97911c8696d6cd37d36865e796bb9fc08769bdf07b8",
+            "tally.js": "684e1ae0c018f34782759c1fc578d88b10a6530f7b782daa86296431d96dc0e9"
+          },
+          "icon": "apps/com.sobabear.tally/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-05T02:34:11.480Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.tally",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "Adds a widget: your first three counters at a glance above your tools in Explore. Also opens reliably in every language, and data saved on the website stays with this app.",
+            "ko": "위젯 추가: Explore 도구 위에서 처음 세 카운터를 한눈에 볼 수 있어요. 또한 모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.tally/1.1.0/screenshots/1-counters.webp",
+            "apps/com.sobabear.tally/1.1.0/screenshots/2-scoreboard.webp"
+          ],
+          "package": {
+            "size": 19114,
+            "sha256": "cd733130bd3c1a96dcd236a3158fa89feed7f95186e28c87bfa6cd6eb6753bd5",
+            "unpackedSize": 49938,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "0bde92ae4a270e2cb6e6b2eff97da1ae45a07e9846a9911d64edeffe6227ce06",
+            "app.js": "b8a73d967083c103514c9707d727e25dfb9b3c93d8342939346f52793d22299d",
+            "icon.svg": "7e7b6252784b3826cd3d73b283cdd588df7d22a83ceeb9e93241d497a14449fd",
+            "index.html": "a55ca489e2aa735b94f462c4eb29d32cf4a067680201ed0b7ce27c1b37f26481",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "81b71204502571eea0cb90da35f84cdefbcb995e3bb860693057bda0c90eddec",
+            "strings.js": "266453e14ff0759b252ba37187820778c4fcab07a3431f1c27bc8cae446308d0",
+            "tally.js": "684e1ae0c018f34782759c1fc578d88b10a6530f7b782daa86296431d96dc0e9",
+            "widget.css": "79a6a53e24cbfc57e15291b5b737ec08901a5ebe8653b271ad1407b852b001a2",
+            "widget.html": "8a7f9215b89f915d6b633796d0074c0698a3b81d815e723a03bc8527d13c4a85",
+            "widget.js": "afcf423cf9542497c5a32e1f2c5c410112a56e4ac883ca60c9c2026109248890"
+          },
+          "icon": "apps/com.sobabear.tally/1.1.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.chemistry": {
+      "slug": "chemistry",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chemistry",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: 118 elements, molar mass, dilution, molarity, pH and the ideal gas law.",
+            "ko": "첫 출시: 118개 원소, 몰질량, 희석, 몰농도, pH, 이상 기체 법칙."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chemistry/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.chemistry/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 24647,
+            "sha256": "ecf5dba4f6da84373f4e88ccd1cf8112517cd87b779005669f076ec73678c181",
+            "unpackedSize": 87146,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "8f553a66d77a344d547a2c0b542f14209aa3a648f960020aa443e1d237db88a6",
+            "app.js": "e92a4e03bc2b0f1940ac7bc59c69cf8a2f2d1bb3ac8cf9d9fbbad40525d9f5c0",
+            "chemistry.js": "e5c60aa61574e4971e9b90c7fcd43480b52b5799a263386594b93326177ba8ae",
+            "elements.js": "dae39b054acf4c214bc0de911c4b798b0a36cb0f5c54f0b1767bb073d9e9fde9",
+            "icon.svg": "8dece86eb8dcc3f150532a03f3f3fd8d7592c43074a2141d433481cbf917bcf2",
+            "index.html": "fee4ba949ae5dcbb473b43ac2b61cff1ed689dca6f2c81c56eddf2add0d5c744",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f0362774dc4985843797f12764a8617dd701c69645e7d613f797e69c1afc9651",
+            "strings.js": "58738733a9fba5b35b1f3403982d17f5723a5aa872dfe753ad5ab93f9d3655ab"
+          },
+          "icon": "apps/com.sobabear.chemistry/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.color": {
+      "slug": "color",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.color",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: HEX/RGB/HSL/OKLCH conversion, WCAG contrast, palettes and color-vision simulation.",
+            "ko": "첫 출시: HEX/RGB/HSL/OKLCH 변환, WCAG 대비, 팔레트, 색각 시뮬레이션."
+          },
+          "screenshots": [
+            "apps/com.sobabear.color/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.color/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 18428,
+            "sha256": "0cae0a79c73b4086731ed833ed0e9cf672aab6e8b7ea92f596534ca755875ab1",
+            "unpackedSize": 50430,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "247511e0ae445e5bc7afe72e3ee25fae287355ddfb4d250248bbec96cd91952f",
+            "app.js": "741f6bd5701d223eaeeb5648fbd09a2ced2c726e1135ca97bef1c55fa3645db1",
+            "color.js": "0144d8406899900218acbe9538832f82e6ef2745dfb77c34556d6bf20913f9d3",
+            "icon.svg": "94765e62749cdcdb1a30ec420013f80c0741446466fc6809b2d5aa85d03de8d8",
+            "index.html": "4b6450e420656eb7f3e6e2f79f5578ae103a6a085b7c9e31538f5f6ff7193c23",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "df9607350432cc32f609f3959402675d4b7dbdbb1ec4844bc1d726907e2d9f57",
+            "strings.js": "127c705c8d8c88cabd502cbd7eb3b706e12bc6dd6d9d89ee825ca368abdab6c3"
+          },
+          "icon": "apps/com.sobabear.color/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.diff": {
+      "slug": "diff",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.diff",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: line and word diff, ignore whitespace/case, inline changes, and a copyable unified diff.",
+            "ko": "첫 출시: 줄·단어 비교, 공백·대소문자 무시, 인라인 변경 표시, 복사 가능한 통합 diff."
+          },
+          "screenshots": [
+            "apps/com.sobabear.diff/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.diff/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16341,
+            "sha256": "666d52edefc5963a45cd21b9e9fb0b72602e6695d7f7dc585062186794235488",
+            "unpackedSize": 44192,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "af94f83992aa5a9c1f601c136b44dcb54d42d86c7df60ab363da2260e72ccfb1",
+            "app.js": "9de492e8415dcedec8139626bffd367faf2c5e1991134e0f816f081e94457537",
+            "diff.js": "0a3279ad73f252fc4ef3def05f1b7c7dc6e23305e5bccde462d43dc0ee9cdbd9",
+            "icon.svg": "9453be5f7cbb39fa0062b6713bfe4f0a249b1a3d796528b8044a77fc46e35583",
+            "index.html": "30bf02a9f93d424042549b773467d67b19b0174f82d74dcc807aaafbe59317aa",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "a072370cc1f5f818fcae51c6fa772757779a613a9aa2ddd629ab87a2787f33ab",
+            "strings.js": "33039af0512c069144d8d530c57f7877272b23146a46034f33061eb749e3cbd0"
+          },
+          "icon": "apps/com.sobabear.diff/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.electronics": {
+      "slug": "electronics",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.electronics",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: Ohm law, resistor color codes, LED resistors, voltage dividers and conversions.",
+            "ko": "첫 출시: 옴의 법칙, 저항 색 코드, LED 저항, 분압, 단위 변환."
+          },
+          "screenshots": [
+            "apps/com.sobabear.electronics/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.electronics/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 18977,
+            "sha256": "b2760106e600a85181a57acf5da7f1a48dc0d2829dc5ccafd323e91ced8c86e5",
+            "unpackedSize": 52813,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "1d0d6719d4a4afb1910217b0bbcba00332d81dce07005986983d95750a516c2b",
+            "app.js": "91b1f4d1b0ad1c19260a7af301edb46e90dc8af0b4bded581ed6931a54f360f6",
+            "electronics.js": "f08c6ec777cebe4e9971834bb62c62bc7a783e4148751faab36742a77d995bcf",
+            "icon.svg": "a19516fc38e3c2d0642402e139db16bdaf56ffa73380a6b27a5eb4f482361203",
+            "index.html": "fac538ca698f8031c2b2ebde9c1c5d9d7e2da426684876441d40f40c9aa47972",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "5afbdeb94fde1e6f24a2c4cc56a85216b3b4bb3885419b883c5b8e6db65bdd07",
+            "strings.js": "49a69064237a0a790f4c3debf83d819194b81be466687a60c4294440bdeb1a12"
+          },
+          "icon": "apps/com.sobabear.electronics/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.ip": {
+      "slug": "ip",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.ip",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: IPv4/IPv6, CIDR, subnet splitting, ranges and ULA prefix generation.",
+            "ko": "첫 출시: IPv4/IPv6, CIDR, 서브넷 분할, 범위, ULA 프리픽스 생성."
+          },
+          "screenshots": [
+            "apps/com.sobabear.ip/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.ip/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16845,
+            "sha256": "9e98489f4c0f1b935a32b0777610d0874fbed9f8705063096d16763a6d08267b",
+            "unpackedSize": 45996,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "1f84017ba88910213aaa061e9c36141fe7b9ae5c32d7abddc5279706433b24ff",
+            "app.js": "313c8fb351565d12efecacdc87729019a699f147625fb1eee9386516d1aa7d13",
+            "icon.svg": "83e65d159a4af181e7aa38ee94d78e1647c85a988d149e9414ab82d47439c515",
+            "index.html": "700b56bc45c6a35158cf291597060bcb5007e1fe15105b66c7de2ef46e8cb860",
+            "ip.js": "16347db22e3923d7b85b38eb90a3107192322b6b62355f8807b953f043ff125a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "568e24d8d8617f29645bb06e409bb352aae0c3816171c85c6bf7ae3fa120c866",
+            "strings.js": "b3c66f2e2b69a3912f303687db9e29b53f9ec3bd7821cf337876a8fd50191aa2"
+          },
+          "icon": "apps/com.sobabear.ip/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.password": {
+      "slug": "password",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.password",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: passwords and passphrases with entropy, strength and honest crack-time estimates.",
+            "ko": "첫 출시: 엔트로피·강도·추측 시간과 함께 비밀번호와 패스프레이즈 생성."
+          },
+          "screenshots": [
+            "apps/com.sobabear.password/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.password/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 20949,
+            "sha256": "c125f720b20c4b3434ecaa70d3963589fc535d170224f9da25e638b4d7982301",
+            "unpackedSize": 56303,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "59e5735e54a4f805bbe0593d36369121b2f8ba4beba217ee4b0b990d90416656",
+            "app.js": "ad1f8031644704141c1c1b4036b806c88d7cd11c29b9850cc934a1d565abb4d9",
+            "icon.svg": "8ea39804ac8e485a1eed74a99f30d9c100a923914c5275e64de41190ea293266",
+            "index.html": "23ac2097480cf0f5a8f43114c88f3dce4183617b0b3d512c38903eb0bbc4f382",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "605c60a3f285ac787fb14090c22f20605d88d571f272d077943f04d4075d6c4a",
+            "password.js": "4ce9608f3c7418b9d89378e62c2ba7170f25a261b42de563118278f6450e0038",
+            "strings.js": "8fad75d4f862113cef639d00c44ec759538324da3742874999c3d190dcc9456b",
+            "words.js": "8e8324adebf560bf411691f564697bba3305d70139f36d4504c528ef369a6672"
+          },
+          "icon": "apps/com.sobabear.password/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.regex": {
+      "slug": "regex",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-05T02:23:54.349Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.regex",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: matches, capture groups, replacement preview and a concise regex cheat sheet.",
+            "ko": "첫 출시: 매치, 캡처 그룹, 치환 미리보기, 정규식 치트 시트."
+          },
+          "screenshots": [
+            "apps/com.sobabear.regex/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.regex/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16947,
+            "sha256": "ee73d21e733986f79cfbc49e34813da9e44bb87b221ed31aeb1e2529ab70699f",
+            "unpackedSize": 45621,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0fd5aab8ab9d7165536f7cb73d0ab1ff28bd5b86d4856f399c17cd4b0037a702",
+            "app.js": "ed9123f53f9dff28e87824fc0ba417f0364d4f4181d2fbe83e8c7b5f21e8740c",
+            "icon.svg": "d4f3c42947d5896f7c563f5a6132053ba9f97dc8ca96b4ac59a30aebe49a1202",
+            "index.html": "0dc7a43ef572daeed613f6437fef6d7282ae559bddd0ddb66376534111a935b9",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "b5a059980a5bd12bdeae7bd69b2129774b493143a56e8539e54c18a3778a700b",
+            "regex.js": "b6f978f21b84f7b6bb23a133cd05d4f5239d0e701d1728da4bfe3415cf22bd32",
+            "strings.js": "e17f54e4bf5667a21969f7dec0b8922c7a09914f6ca0da43f76566f0949c7cf9"
+          },
+          "icon": "apps/com.sobabear.regex/1.0.0/web/icon.svg"
+        }
+      ]
+    }
+  },
+  "revocations": [],
+  "revokedKeys": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "com.sobabear.countdowns",
+  "slug": "countdowns",
+  "version": "1.2.0",
+  "name": {
+    "en": "Countdowns",
+    "ko": "디데이"
+  },
+  "subtitle": {
+    "en": "Days until, days since, date math",
+    "ko": "남은 날, 지난 날, 날짜 계산"
+  },
+  "description": {
+    "en": "Keep the dates that matter (a trip, an exam, a birthday) and see at a glance how many days are left or how many have passed. The date calculator counts the days between two dates and adds or subtracts days, weeks, months or years. Works fully offline; your dates stay on this device.",
+    "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
+  },
+  "releaseNotes": {
+    "en": "Countdowns read the American way: “12 days left” and “Today”. Your saved dates carry over.",
+    "ko": "영어 화면에서는 “12 days left”처럼 미국식으로 보여요. 한국어 화면은 그대로 디데이로 표시하고, 저장한 날짜도 그대로예요."
+  },
+  "category": "productivity",
+  "tags": [
+    "d-day",
+    "countdown",
+    "days until",
+    "days since",
+    "date calculator",
+    "anniversary",
+    "디데이",
+    "기념일",
+    "날짜 계산"
+  ],
+  "icon": {
+    "symbol": "calendar.badge.clock",
+    "tint": "#C2410C",
+    "url": "apps/com.sobabear.countdowns/1.2.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.countdowns/1.2.0/screenshots/1-countdowns.webp",
+    "apps/com.sobabear.countdowns/1.2.0/screenshots/2-calculator.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/countdowns",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your dates are stored only on this device. The app makes no network requests.",
+      "ko": "날짜는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-04T06:23:43.907Z",
+  "package": {
+    "url": "apps/com.sobabear.countdowns/1.2.0/package.zip",
+    "size": 17177,
+    "sha256": "de3d4f86b1a980b31c2ed28953f062699520e407824be4e2b78da4125580b02a",
+    "unpackedSize": 45905,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.countdowns/1.2.0/web/index.html"
+}

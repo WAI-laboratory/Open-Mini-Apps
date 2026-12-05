@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.split",
+  "slug": "split",
+  "version": "1.1.1",
+  "name": { "en": "Split", "ko": "더치페이" },
+  "subtitle": { "en": "Split the bill, evenly or by item", "ko": "N분의 1, 또는 먹은 만큼 나누기" },
+  "description": {
+    "en": "Work out who pays what in seconds. Split a bill evenly with an optional tip, and round each share up to a cash amount; the app shows exactly what is left over. Or split by item: list what was ordered and who shared it, add a tip and a shared fee such as delivery, and get each person's total. Shares always add up to the bill, 14 currencies are supported, and it works offline.",
+    "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
+  },
+  "releaseNotes": {
+    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+  },
+  "category": "finance",
+  "tags": [
+    "split bill", "bill splitter", "tip calculator", "split check", "dutch pay", "share expenses", "per person", "group dinner",
+    "더치페이", "N빵", "엔빵", "N분의 1", "정산", "회비 계산", "팁 계산", "배달비 나누기"
+  ],
+  "icon": { "symbol": "divide.circle", "tint": "#15803D" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Amounts and names are stored only on this device. The app makes no network requests.",
+      "ko": "금액과 이름은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published"
+}

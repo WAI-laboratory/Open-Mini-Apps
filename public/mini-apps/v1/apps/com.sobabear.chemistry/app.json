@@ -1,0 +1,69 @@
+{
+  "id": "com.sobabear.chemistry",
+  "slug": "chemistry",
+  "version": "1.0.0",
+  "name": {
+    "en": "Periodic Table & Chemistry",
+    "ko": "주기율표·화학"
+  },
+  "subtitle": {
+    "en": "Elements, molar mass, solutions, pH, gas",
+    "ko": "원소, 몰질량, 용액, pH, 기체"
+  },
+  "description": {
+    "en": "Explore all 118 elements, compute molar mass from a chemical formula (including parentheses and hydrates), solve dilution and molarity, calculate pH/pOH and buffer pH, and use the ideal gas law. Data and calculations stay on this device; works offline. For education, not lab safety or medical advice.",
+    "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
+  },
+  "releaseNotes": {
+    "en": "First release: 118 elements, molar mass, dilution, molarity, pH and the ideal gas law.",
+    "ko": "첫 출시: 118개 원소, 몰질량, 희석, 몰농도, pH, 이상 기체 법칙."
+  },
+  "category": "education",
+  "tags": [
+    "periodic table",
+    "chemistry",
+    "molar mass",
+    "dilution",
+    "molarity",
+    "ph",
+    "gas law",
+    "화학",
+    "주기율표",
+    "몰질량",
+    "용액"
+  ],
+  "icon": {
+    "symbol": "atom",
+    "tint": "#0E7490",
+    "url": "apps/com.sobabear.chemistry/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.chemistry/1.0.0/screenshots/1-light.webp",
+    "apps/com.sobabear.chemistry/1.0.0/screenshots/2-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/chemistry",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "All data and calculations stay on this device. Nothing is uploaded or sent.",
+      "ko": "모든 데이터와 계산은 이 기기에만 있어요. 업로드하거나 보내지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-05T02:23:54.349Z",
+  "package": {
+    "url": "apps/com.sobabear.chemistry/1.0.0/package.zip",
+    "size": 24647,
+    "sha256": "ecf5dba4f6da84373f4e88ccd1cf8112517cd87b779005669f076ec73678c181",
+    "unpackedSize": 87146,
+    "files": 11
+  },
+  "webUrl": "apps/com.sobabear.chemistry/1.0.0/web/index.html"
+}

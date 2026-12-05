@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Pull requests from forks run with a read-only token and no secrets. Nothing here signs or deploys:
+# signing happens on the maintainer's machine, and Cloudflare deploys main on its own.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify sources, ledger, signed catalog and packages
+        run: npm run verify
+      - name: Unit tests
+        run: npx jest
+      - name: Allow Chrome's sandbox on Ubuntu 24.04
+        run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+      - name: Browser tests
+        run: npm run test:browser
+      - name: Build every app in apps/
+        run: npm run miniapps -- build
+      - name: Build the website
+        run: npm run build
+
+  scope:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Flag changes outside one app
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          AUTHOR_ROLE: ${{ github.event.pull_request.author_association }}
+        run: |
+          files=$(git diff --name-only "$BASE"...HEAD)
+          outside=$(echo "$files" | grep -vE '^(apps/[a-z][a-z0-9-]+/|test/apps/)' || true)
+          apps=$(echo "$files" | grep -oE '^apps/[a-z][a-z0-9-]+/' | sort -u | wc -l)
+          if [ -n "$outside" ]; then
+            echo "::warning::This pull request changes files outside apps/<slug>/ and test/apps/. A maintainer must review these closely:"
+            echo "$outside"
+          fi
+          if [ "$apps" -gt 1 ]; then
+            echo "::warning::This pull request touches $apps apps. Please send one app per pull request."
+          fi
+          case "$AUTHOR_ROLE" in OWNER|MEMBER|COLLABORATOR) exit 0 ;; esac
+          if echo "$files" | grep -qE '^(releases\.json|public/|contract/trusted-keys\.json|site\.config\.json|\.github/)'; then
+            echo "::error::Only maintainers change releases.json, public/, trusted keys, site.config.json or .github/."
+            exit 1
+          fi

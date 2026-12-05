@@ -1,0 +1,69 @@
+{
+  "id": "com.sobabear.electronics",
+  "slug": "electronics",
+  "version": "1.0.0",
+  "name": {
+    "en": "Electronics & Engineering",
+    "ko": "전자·공학 계산기"
+  },
+  "subtitle": {
+    "en": "Ohm, resistor codes, LEDs, dividers",
+    "ko": "옴의 법칙, 저항 코드, LED, 분압"
+  },
+  "description": {
+    "en": "Solve Ohm's law, decode 4/5/6-band resistor colors, pick an LED series resistor, calculate a voltage divider, estimate battery life and frequency/wavelength, and convert torque, power and energy. Supports SI prefixes and shows formulas and assumptions. Works offline; estimates only, not a safety certification.",
+    "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요."
+  },
+  "releaseNotes": {
+    "en": "First release: Ohm law, resistor color codes, LED resistors, voltage dividers and conversions.",
+    "ko": "첫 출시: 옴의 법칙, 저항 색 코드, LED 저항, 분압, 단위 변환."
+  },
+  "category": "education",
+  "tags": [
+    "electronics",
+    "ohm",
+    "resistor",
+    "led",
+    "voltage divider",
+    "battery",
+    "frequency",
+    "전자",
+    "저항",
+    "회로",
+    "공학"
+  ],
+  "icon": {
+    "symbol": "bolt.fill",
+    "tint": "#B45309",
+    "url": "apps/com.sobabear.electronics/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.electronics/1.0.0/screenshots/1-light.webp",
+    "apps/com.sobabear.electronics/1.0.0/screenshots/2-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/electronics",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "All calculations happen on this device. Nothing is uploaded or sent.",
+      "ko": "모든 계산은 이 기기에서 처리돼요. 업로드하거나 보내지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-05T02:23:54.349Z",
+  "package": {
+    "url": "apps/com.sobabear.electronics/1.0.0/package.zip",
+    "size": 18977,
+    "sha256": "b2760106e600a85181a57acf5da7f1a48dc0d2829dc5ccafd323e91ced8c86e5",
+    "unpackedSize": 52813,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.electronics/1.0.0/web/index.html"
+}

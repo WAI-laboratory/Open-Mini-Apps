@@ -1,0 +1,99 @@
+{
+  "packages": {
+    "valid.zip": {
+      "expect": "ok",
+      "sha256": "462fa598ab916af82bc536d01d143158aed5514c52393837f9acb062a627878d",
+      "files": [
+        "app.js",
+        "assets/logo.svg",
+        "index.html",
+        "miniapp.json"
+      ]
+    },
+    "path-traversal.zip": {
+      "expect": "reject",
+      "sha256": "3675ddc07425f855a9dced42ed018043db29d044bb9806a25646c9317cf1dd3a"
+    },
+    "absolute-path.zip": {
+      "expect": "reject",
+      "sha256": "b816d2f8c543e482f03941b86409de89a8ecea6d1702b582fb8f9e9a8e893914"
+    },
+    "backslash-path.zip": {
+      "expect": "reject",
+      "sha256": "7f8ad3843477d8564aad304a7ac614543ea3291464bd73822323b65e7a71078b"
+    },
+    "symlink.zip": {
+      "expect": "reject",
+      "sha256": "5d317fa5deaacd810d6bdef8e590a08fd3943a129b5ab4378477ebcbb1249506"
+    },
+    "directory-entry.zip": {
+      "expect": "reject",
+      "sha256": "0599f5fc4225746508a0bb154fb55992f3b006308dcd84222581cb009536b75d"
+    },
+    "disallowed-type.zip": {
+      "expect": "reject",
+      "sha256": "1bd488d7c0eb777010a47dc50c4eefa91ecb733d78499cda80fd90af1d1a1b6a"
+    },
+    "native-binary.zip": {
+      "expect": "reject",
+      "sha256": "a6e38fc440f88fee366288148c1d72dcd01ec033fb29aebb149085ca55752505"
+    },
+    "encrypted-flag.zip": {
+      "expect": "reject",
+      "sha256": "c87e20aa787a0e0f0f236463e57d9938d0f37d78d55c9b686af493bd44fb89a2"
+    },
+    "crc-mismatch.zip": {
+      "expect": "reject",
+      "sha256": "dbbd417299ccb2676a3fb0a7bad8f3e26564625df13bd814ce494309387bec46"
+    },
+    "header-mismatch.zip": {
+      "expect": "reject",
+      "sha256": "edcd26555349a0b5065fcdcc00ec80a6d3d391a87407980b0c875c1402a5905b"
+    },
+    "trailing-comment.zip": {
+      "expect": "reject",
+      "sha256": "d6e001beb3a4e1d0eb75b737b0d75e12c9f00f17a259fbf5ff70575441a826a5"
+    },
+    "duplicate-name.zip": {
+      "expect": "reject",
+      "sha256": "3ca7ec17366c12c2fa80b0324cb17cd22d905d48e460a94fb4e6d14583a7c5c2"
+    },
+    "decompression-bomb.zip": {
+      "expect": "reject",
+      "sha256": "722b5c43620b3c467fd26a0e917f7e50baa9ab58cebe1583f3991f55db9e1b6c"
+    },
+    "truncated.zip": {
+      "expect": "reject",
+      "sha256": "f5b10f99d4acb02e223036dca284f1635be9837f0c89c87745f49a0e4d5d2354"
+    }
+  },
+  "catalogs": {
+    "catalog-valid.json": {
+      "expect": "ok"
+    },
+    "catalog-tampered.json": {
+      "expect": "reject"
+    },
+    "catalog-unknown-key.json": {
+      "expect": "reject"
+    },
+    "catalog-revoked-key.json": {
+      "expect": "reject"
+    },
+    "catalog-wrong-format.json": {
+      "expect": "reject"
+    },
+    "catalog-older-sequence.json": {
+      "expect": "ok",
+      "note": "valid alone; a client that already accepted sequence 7 must refuse it"
+    }
+  },
+  "trustedKeys": [
+    {
+      "keyId": "test-only-fixture-key",
+      "algorithm": "ed25519",
+      "publicKey": "GdmzIVhNYSjYShIOhiA8pebmfLl3aI356i9pcYUlTwg="
+    }
+  ],
+  "format": "snapnote-miniapp-catalog"
+}

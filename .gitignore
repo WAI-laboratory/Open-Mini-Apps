@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.mini-apps/
+.wrangler/
+.dev.vars
+.DS_Store
+# Signing keys live in ~/.config/sobabear-miniapps/keys and never enter the repository.
+*.pem
+*.p8
+keys/

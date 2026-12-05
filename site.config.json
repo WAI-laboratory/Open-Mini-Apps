@@ -1,0 +1,19 @@
+{
+  "$comment": "Everything that depends on where the catalog is served. Changing origin changes signed listings (canonicalUrl) and the origins hosts trust: see docs/deploy.md, Moving the catalog origin, before editing.",
+  "name": "Open Mini Apps",
+  "origin": "https://sobabear.com",
+  "distPath": "/mini-apps/v1",
+  "supportEmail": "aringod7@gmail.com",
+  "repository": "https://github.com/WAI-laboratory/Open-Mini-Apps",
+  "hosts": [
+    {
+      "id": "snapnote-ios",
+      "name": "Snapnote",
+      "platform": "iOS",
+      "url": "https://apps.apple.com/app/id1607455034"
+    }
+  ],
+  "appLinks": {
+    "appIDs": ["VZTRDYYN8R.com.WAI.Edison", "VZTRDYYN8R.com.WAI.Edison.dev"]
+  }
+}

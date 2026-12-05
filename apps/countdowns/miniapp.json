@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.countdowns",
+  "slug": "countdowns",
+  "version": "1.2.1",
+  "name": { "en": "Countdowns", "ko": "디데이" },
+  "subtitle": { "en": "Days until, days since, date math", "ko": "남은 날, 지난 날, 날짜 계산" },
+  "description": {
+    "en": "Keep the dates that matter (a trip, an exam, a birthday) and see at a glance how many days are left or how many have passed. The date calculator counts the days between two dates and adds or subtracts days, weeks, months or years. Works fully offline; your dates stay on this device.",
+    "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
+  },
+  "releaseNotes": {
+    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+  },
+  "category": "productivity",
+  "tags": ["d-day", "countdown", "days until", "days since", "date calculator", "anniversary", "디데이", "기념일", "날짜 계산"],
+  "icon": { "symbol": "calendar.badge.clock", "tint": "#C2410C" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your dates are stored only on this device. The app makes no network requests.",
+      "ko": "날짜는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published"
+}

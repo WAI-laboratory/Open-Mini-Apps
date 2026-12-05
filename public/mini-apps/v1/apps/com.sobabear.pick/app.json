@@ -1,0 +1,78 @@
+{
+  "id": "com.sobabear.pick",
+  "slug": "pick",
+  "version": "1.1.0",
+  "name": {
+    "en": "Pick",
+    "ko": "뽑기"
+  },
+  "subtitle": {
+    "en": "Coin, dice, numbers, lists and teams",
+    "ko": "동전, 주사위, 번호, 목록, 팀 나누기"
+  },
+  "description": {
+    "en": "Settle it fairly. Flip a coin, roll up to six dice, draw numbers with or without repeats for a raffle or a lottery pick, pick one item from a list or shuffle its order, and split a group into even teams. Picks can leave the list so no one wins twice. Results come from your device's secure random generator, and everything works offline.",
+    "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
+  },
+  "releaseNotes": {
+    "en": "Number draws start at one number from 1 to 100, and the examples are easier to pick from.",
+    "ko": "영어 화면의 기본값과 예시를 미국에 맞췄어요. 한국어 화면은 그대로 로또(1~45 중 6개)로 시작해요."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "random",
+    "picker",
+    "coin flip",
+    "dice",
+    "roll",
+    "lottery",
+    "raffle",
+    "draw",
+    "shuffle",
+    "team generator",
+    "decide",
+    "뽑기",
+    "랜덤",
+    "동전",
+    "주사위",
+    "로또",
+    "추첨",
+    "제비뽑기",
+    "팀 나누기",
+    "점심 메뉴"
+  ],
+  "icon": {
+    "symbol": "die.face.5",
+    "tint": "#6D28D9",
+    "url": "apps/com.sobabear.pick/1.1.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.pick/1.1.0/screenshots/1-numbers.webp",
+    "apps/com.sobabear.pick/1.1.0/screenshots/2-teams.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/pick",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your lists and settings are stored only on this device. The app makes no network requests.",
+      "ko": "목록과 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-04T06:23:43.907Z",
+  "package": {
+    "url": "apps/com.sobabear.pick/1.1.0/package.zip",
+    "size": 17597,
+    "sha256": "0d01d91a181f37d82b4abc9921daf0b2cabf487d44b19395be6965c0c78bb451",
+    "unpackedSize": 48646,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.pick/1.1.0/web/index.html"
+}

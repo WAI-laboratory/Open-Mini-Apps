@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.devtools",
+  "slug": "devtools",
+  "version": "1.0.2",
+  "name": { "en": "Dev Tools", "ko": "개발 도구" },
+  "subtitle": { "en": "JSON, Base64, hashes, JWT, time", "ko": "JSON, Base64, 해시, JWT, 시간" },
+  "description": {
+    "en": "Nine everyday developer tools that work offline: format and validate JSON, encode and decode Base64 and URLs, SHA-1/256/384/512 hashes, decode JWTs with their expiry, convert Unix timestamps, generate UUIDs, change text case and count characters, and convert number bases of any size. Nothing you paste is stored or sent anywhere.",
+    "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
+  },
+  "releaseNotes": {
+    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+  },
+  "category": "developer",
+  "tags": ["json", "base64", "url encode", "sha256", "hash", "jwt", "uuid", "timestamp", "epoch", "hex", "developer", "개발자"],
+  "icon": { "symbol": "curlybraces", "tint": "#2563EB" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Everything runs on this device. Only the last tool you opened is remembered; what you paste is never stored or sent.",
+      "ko": "모든 작업은 이 기기에서 처리돼요. 마지막으로 연 도구만 기억하고, 붙여 넣은 내용은 저장하거나 보내지 않아요."
+    }
+  },
+  "status": "published"
+}

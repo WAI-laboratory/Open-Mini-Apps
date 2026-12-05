@@ -1,0 +1,29 @@
+{
+  "name": "open-mini-apps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small, sandboxed web tools that install into host apps. Signed catalog, packages, contract and tooling.",
+  "license": "MIT",
+  "repository": "github:WAI-laboratory/Open-Mini-Apps",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "miniapps": "node tools/cli.js",
+    "verify": "node tools/cli.js verify",
+    "test": "jest",
+    "test:browser": "MINIAPPS_BROWSER=1 jest test/browser.test.ts test/ecosystem-apps.browser.test.ts",
+    "build": "node tools/site.js",
+    "dev": "node tools/site.js && wrangler dev",
+    "deploy": "node tools/site.js && wrangler deploy"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-typescript": "^7.26.0",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "puppeteer": "^24.11.2",
+    "wrangler": "^4.0.0"
+  }
+}

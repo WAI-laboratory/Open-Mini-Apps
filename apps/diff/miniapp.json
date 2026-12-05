@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.diff",
+  "slug": "diff",
+  "version": "1.0.0",
+  "name": {
+    "en": "Diff & Compare",
+    "ko": "텍스트 비교"
+  },
+  "subtitle": {
+    "en": "See exactly what changed",
+    "ko": "두 텍스트의 차이를 한눈에"
+  },
+  "description": {
+    "en": "Compare two texts line by line or word by word. See added and removed lines, inline word changes, counts and a copyable unified diff. Ignore whitespace or case, swap sides, and keep both texts on this device. Works fully offline.",
+    "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release: line and word diff, ignore whitespace/case, inline changes, and a copyable unified diff.",
+    "ko": "첫 출시: 줄·단어 비교, 공백·대소문자 무시, 인라인 변경 표시, 복사 가능한 통합 diff."
+  },
+  "category": "developer",
+  "tags": [
+    "diff",
+    "compare",
+    "text diff",
+    "changes",
+    "review",
+    "unified diff",
+    "비교",
+    "차이",
+    "텍스트"
+  ],
+  "icon": {
+    "symbol": "arrow.left.arrow.right",
+    "tint": "#7C3AED"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Both texts stay on this device. Nothing is uploaded, saved or sent.",
+      "ko": "두 텍스트는 이 기기에만 있어요. 업로드하거나 저장하거나 보내지 않아요."
+    }
+  },
+  "status": "published"
+}

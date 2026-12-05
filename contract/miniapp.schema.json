@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sobabear.com/mini-apps/contract/miniapp.schema.json",
+  "title": "Mini-app source manifest (apps/<slug>/miniapp.json)",
+  "description": "Authored by hand. The validator in tools/lib/contract.js is authoritative; test/contract.test.ts keeps the enums here in step with it.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "slug", "version", "name", "subtitle", "description", "releaseNotes", "category", "tags", "icon", "executionMode", "offline", "runtime", "network", "permissions", "ageRating", "privacy", "status"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,30}(\\.[a-z0-9][a-z0-9-]{0,30}){2,4}$", "description": "Permanent reverse-DNS identifier. Also the host of the app's origin in Snapnote (snapnote-miniapp://<id>/), so its data is keyed to it." },
+    "slug": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$", "description": "Permanent URL name: https://sobabear.com/mini-apps/<slug>." },
+    "version": { "type": "string", "pattern": "^(0|[1-9]\\d{0,5})\\.(0|[1-9]\\d{0,5})\\.(0|[1-9]\\d{0,5})$" },
+    "name": { "$ref": "#/$defs/localized" },
+    "subtitle": { "$ref": "#/$defs/localized" },
+    "description": { "$ref": "#/$defs/localized" },
+    "releaseNotes": { "$ref": "#/$defs/localized" },
+    "category": { "enum": ["utilities", "productivity", "developer", "education", "lifestyle", "finance"] },
+    "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+    "icon": {
+      "type": "object",
+      "required": ["symbol", "tint"],
+      "properties": {
+        "symbol": { "type": "string", "description": "SF Symbol name shown on Snapnote's Explore grid." },
+        "tint": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "executionMode": { "enum": ["packaged-web", "remote-web"] },
+    "offline": { "enum": ["full", "partial", "none"] },
+    "entry": { "type": "string", "description": "Package-relative HTML entry point (packaged-web)." },
+    "remote": { "type": "object", "required": ["url"], "properties": { "url": { "type": "string", "pattern": "^https://" } } },
+    "runtime": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "widget": {
+      "type": "object",
+      "required": ["entry", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "entry": { "type": "string", "pattern": "\\.html$", "description": "Package-relative HTML page the host shows, without touch, above its tools; not the app entry." },
+        "size": { "enum": ["small", "medium"], "description": "small is 120 pt tall in Snapnote, medium 164 pt; always full width." }
+      },
+      "description": "Optional widget (packaged-web only). It runs in the app's origin and reads the app's storage."
+    },
+    "minimumHostVersion": { "type": "string", "description": "The Snapnote iOS minimum (legacy alias of hostVersions[\"snapnote-ios\"])." },
+    "hosts": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "enum": ["snapnote-ios"] }, "description": "Hosts that offer the app; every host when absent." },
+    "hostVersions": { "type": "object", "propertyNames": { "enum": ["snapnote-ios"] }, "additionalProperties": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }, "description": "Minimum version per host." },
+    "network": { "type": "array", "items": { "type": "string", "pattern": "^https://[a-z0-9.-]+(:\\d{1,5})?$" }, "description": "Origins the app may fetch from; enforced by the runtime CSP connect-src." },
+    "permissions": { "type": "array", "maxItems": 0, "description": "Runtime 1 grants no native permissions." },
+    "ageRating": { "enum": ["4+", "9+", "13+", "16+", "18+"] },
+    "privacy": {
+      "type": "object",
+      "required": ["collectsData", "summary"],
+      "properties": { "collectsData": { "type": "boolean" }, "summary": { "$ref": "#/$defs/localized" } }
+    },
+    "status": { "enum": ["draft", "published", "deprecated", "unlisted"] }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": ["en"],
+      "properties": { "en": { "type": "string", "minLength": 1 } },
+      "additionalProperties": { "type": "string" },
+      "propertyNames": { "enum": ["en", "ko", "ja", "zh-Hans", "zh-Hant", "fr", "es", "pt-BR", "ru", "nl", "ar"] }
+    }
+  }
+}

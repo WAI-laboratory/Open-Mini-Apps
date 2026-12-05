@@ -1,0 +1,7 @@
+{
+  "comment": "Public keys that may sign the mini-app catalog. Snapnote pins the same list in MiniAppTrust.swift. The backup key's private half is kept offline and signs only if the primary is lost or revoked (see docs/mini-apps/security.md).",
+  "keys": [
+    { "keyId": "sobabear-2026-a", "algorithm": "ed25519", "publicKey": "hEg9G+asDyfo03N8VpEt19piAtUv0Ru5pfaoInh019M=", "role": "primary" },
+    { "keyId": "sobabear-2026-backup", "algorithm": "ed25519", "publicKey": "ZApWBQM5pB0qfDxttkbDOxSwu7/3wUFXNwepUtl2ze8=", "role": "backup" }
+  ]
+}

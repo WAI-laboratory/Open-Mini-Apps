@@ -1,0 +1,436 @@
+/**
+ * The mini-app contract shared by this repository (publisher) and the host apps.
+ *
+ * The human-readable spec is contract/README.md. The JSON Schemas in
+ * contract/ describe the same shapes for other tools. Snapnote's
+ * Swift decoder mirrors these rules (MiniAppContract.swift) and both sides run
+ * the fixtures in contract/fixtures, so a change here needs the same
+ * change there.
+ */
+
+const CONTRACT_VERSION = 1;
+const RUNTIME_VERSION = 1;
+
+/** The envelope `format` and the string prepended to the payload before signing. */
+const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
+const SIGNING_CONTEXT = 'snapnote-miniapp-catalog/v1\n';
+
+const EXECUTION_MODES = ['packaged-web', 'remote-web'];
+const OFFLINE_LEVELS = ['full', 'partial', 'none'];
+const LISTING_STATUSES = ['published', 'deprecated'];
+const SOURCE_STATUSES = ['draft', 'published', 'deprecated', 'unlisted'];
+const AGE_RATINGS = ['4+', '9+', '13+', '16+', '18+'];
+/**
+ * Widget sizes a host can show above its tools. The host picks the height:
+ * Snapnote draws `small` 120 pt and `medium` 164 pt tall, full width. A host
+ * that does not know a size skips the widget.
+ */
+const WIDGET_SIZES = ['small', 'medium'];
+/**
+ * Apps that host mini-apps. A listing's `hosts` limits where it is offered and
+ * `hostVersions` sets each host's minimum version. `minimumHostVersion` is the
+ * Snapnote iOS minimum: Snapnote 8.14.0 reads only that field and ignores
+ * `hosts`, so it stays the legacy alias of `hostVersions["snapnote-ios"]`.
+ */
+const HOSTS = ['snapnote-ios'];
+const LEGACY_HOST = 'snapnote-ios';
+const HOST_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+/**
+ * The first Snapnote iOS version that reads `hosts`. An app not offered to
+ * Snapnote must require at least this, or 8.14.0 (which ignores `hosts`) installs it.
+ */
+const HOSTS_AWARE_LEGACY_VERSION = '8.14.1';
+/**
+ * Origins a remote-web app may load from. Must match MiniAppKit's
+ * `MiniAppPlatformConfig.production.remoteOrigins`: iOS refuses any other origin,
+ * so a listing outside this list would install nowhere.
+ */
+const REMOTE_ORIGINS = [require('./config').origin];
+/** Permissions a runtime-1 host can grant. None exist yet: see ADR 0006. */
+const PERMISSIONS = [];
+const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
+const CATEGORIES = {
+  utilities: { en: 'Utilities', ko: '유틸리티' },
+  productivity: { en: 'Productivity', ko: '생산성' },
+  developer: { en: 'Developer', ko: '개발자' },
+  education: { en: 'Education', ko: '교육' },
+  lifestyle: { en: 'Lifestyle', ko: '라이프스타일' },
+  finance: { en: 'Finance', ko: '금융' },
+};
+
+/** Slugs that would collide with routes under /mini-apps. */
+const RESERVED_SLUGS = ['v1', 'v2', 'api', 'new', 'launch', 'apps', 'catalog', 'packages', 'index'];
+
+const APP_ID = /^[a-z][a-z0-9-]{0,30}(\.[a-z0-9][a-z0-9-]{0,30}){2,4}$/;
+const SLUG = /^[a-z][a-z0-9-]{1,30}$/;
+const SEMVER = /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
+const HEX_COLOR = /^#[0-9A-Fa-f]{6}$/;
+const SHA256_HEX = /^[0-9a-f]{64}$/;
+const SF_SYMBOL = /^[a-z0-9]+(\.[a-z0-9]+)*$/;
+const HTTPS_ORIGIN = /^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/;
+
+/**
+ * Package safety policy. Snapnote enforces the same numbers when it extracts a
+ * package, so a package that passes `verify` also installs.
+ */
+const PACKAGE_LIMITS = {
+  maxPackageBytes: 5 * 1024 * 1024,
+  maxUnpackedBytes: 20 * 1024 * 1024,
+  maxFiles: 400,
+  maxPathLength: 180,
+  maxPathDepth: 8,
+  /** Per-entry inflate ratio above which an entry is treated as a decompression bomb. */
+  maxCompressionRatio: 200,
+  /** Size above which `build` warns that a package is getting heavy. */
+  warnPackageBytes: 1024 * 1024,
+};
+
+/** Lower-case extensions a package may contain, with the MIME type the host serves. */
+const MIME_TYPES = {
+  html: 'text/html; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  mjs: 'text/javascript; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  webmanifest: 'application/manifest+json; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  ico: 'image/x-icon',
+  woff2: 'font/woff2',
+  woff: 'font/woff',
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+};
+
+const PATH_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+
+/** The manifest every package carries at its root. */
+const PACKAGE_MANIFEST = 'miniapp.json';
+
+class ContractError extends Error {
+  constructor(message, problems = []) {
+    super(problems.length ? `${message}\n  - ${problems.join('\n  - ')}` : message);
+    this.problems = problems;
+  }
+}
+
+/** "https://sobabear.com/tools/x" → "https://sobabear.com"; "" when not a URL. */
+function originOf(url) {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return '';
+  }
+}
+
+function parseSemver(value) {
+  const match = typeof value === 'string' ? SEMVER.exec(value) : null;
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function compareSemver(a, b) {
+  const left = parseSemver(a);
+  const right = parseSemver(b);
+  if (!left || !right) throw new ContractError(`Not a version: ${!left ? a : b}`);
+  for (let i = 0; i < 3; i += 1) {
+    if (left[i] !== right[i]) return left[i] < right[i] ? -1 : 1;
+  }
+  return 0;
+}
+
+/** Validates a package-relative path. Returns an error string or null. */
+function pathProblem(path) {
+  if (typeof path !== 'string' || path.length === 0) return 'empty path';
+  if (path.length > PACKAGE_LIMITS.maxPathLength) return `path too long: ${path}`;
+  if (path.includes('\\') || path.includes('\0')) return `bad character in path: ${path}`;
+  if (path.startsWith('/')) return `absolute path: ${path}`;
+  const segments = path.split('/');
+  if (segments.length > PACKAGE_LIMITS.maxPathDepth) return `path too deep: ${path}`;
+  for (const segment of segments) {
+    if (segment === '.' || segment === '..') return `path traversal: ${path}`;
+    if (!PATH_SEGMENT.test(segment)) return `disallowed path segment "${segment}" in ${path}`;
+  }
+  const ext = extensionOf(path);
+  if (!MIME_TYPES[ext]) return `file type not allowed: ${path}`;
+  return null;
+}
+
+function extensionOf(path) {
+  const name = path.split('/').pop() || '';
+  const dot = name.lastIndexOf('.');
+  return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
+}
+
+/** Mach-O, fat Mach-O and ELF headers. Packages may never carry native code. */
+function isNativeBinary(bytes) {
+  if (!bytes || bytes.length < 4) return false;
+  const magic = bytes.readUInt32BE(0);
+  return [0xfeedface, 0xfeedfacf, 0xcefaedfe, 0xcffaedfe, 0xcafebabe, 0xbebafeca, 0x7f454c46].includes(magic);
+}
+
+/**
+ * The Content-Security-Policy every packaged app runs under, in Snapnote
+ * (sent by the scheme handler), on the website (dist/_headers, tools/lib/published.js) and
+ * in `preview`. Network access exists only for the origins an app declares.
+ */
+function runtimeCsp(networkOrigins = []) {
+  return [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "media-src 'self' data: blob:",
+    `connect-src ${["'self'", ...networkOrigins].join(' ')}`,
+    "worker-src 'self' blob:",
+    "frame-src 'none'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ');
+}
+
+function isLocalized(value, { required = true } = {}) {
+  if (value === undefined) return !required;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  if (typeof value.en !== 'string' || value.en.trim() === '') return false;
+  return Object.entries(value).every(([locale, text]) => LOCALES.includes(locale) && typeof text === 'string');
+}
+
+/** The metadata file each app keeps in apps/<slug>/miniapp.json. */
+function validateSourceManifest(manifest, { slugFromFolder } = {}) {
+  const problems = [];
+  const m = manifest || {};
+  if (m.schemaVersion !== CONTRACT_VERSION) problems.push(`schemaVersion must be ${CONTRACT_VERSION}`);
+  if (!APP_ID.test(m.id || '')) problems.push('id must be a lower-case reverse-DNS identifier such as com.sobabear.units');
+  if (!SLUG.test(m.slug || '')) problems.push('slug must be 2–31 lower-case letters, digits or hyphens');
+  if (RESERVED_SLUGS.includes(m.slug)) problems.push(`slug "${m.slug}" is reserved`);
+  if (slugFromFolder && m.slug !== slugFromFolder) problems.push(`slug "${m.slug}" must match its folder "${slugFromFolder}"`);
+  if (!parseSemver(m.version)) problems.push('version must be MAJOR.MINOR.PATCH');
+  if (!isLocalized(m.name)) problems.push('name needs at least an "en" string');
+  if (m.name && Object.values(m.name).some((text) => text.length > 30)) problems.push('name must be 30 characters or fewer');
+  if (!isLocalized(m.subtitle)) problems.push('subtitle needs at least an "en" string');
+  if (!isLocalized(m.description)) problems.push('description needs at least an "en" string');
+  if (!isLocalized(m.releaseNotes)) problems.push('releaseNotes needs at least an "en" string');
+  if (!CATEGORIES[m.category]) problems.push(`category must be one of ${Object.keys(CATEGORIES).join(', ')}`);
+  if (!Array.isArray(m.tags) || m.tags.some((tag) => typeof tag !== 'string' || tag.length > 40)) problems.push('tags must be a list of short strings');
+  if (!m.icon || !SF_SYMBOL.test(m.icon.symbol || '') || !HEX_COLOR.test(m.icon.tint || '')) {
+    problems.push('icon needs an SF Symbol name (symbol) and a #RRGGBB tint');
+  }
+  if (!EXECUTION_MODES.includes(m.executionMode)) problems.push(`executionMode must be one of ${EXECUTION_MODES.join(', ')}`);
+  if (!OFFLINE_LEVELS.includes(m.offline)) problems.push(`offline must be one of ${OFFLINE_LEVELS.join(', ')}`);
+  if (m.executionMode === 'remote-web') {
+    if (m.offline !== 'none') problems.push('a remote-web app cannot claim offline support');
+    if (!m.remote || typeof m.remote.url !== 'string' || !m.remote.url.startsWith('https://')) problems.push('remote-web needs remote.url (https)');
+    else if (!REMOTE_ORIGINS.includes(originOf(m.remote.url))) {
+      problems.push(`remote.url must be served from ${REMOTE_ORIGINS.join(' or ')} (the origins iOS hosts allow)`);
+    }
+  }
+  if (m.executionMode === 'packaged-web') {
+    if (pathProblem(m.entry) || extensionOf(m.entry || '') !== 'html') problems.push('entry must be a package-relative .html path');
+    if (m.offline === 'none') problems.push('a packaged app should declare full or partial offline support');
+  }
+  problems.push(...widgetProblems(m));
+  if (!Number.isInteger(m.runtime) || m.runtime < 1 || m.runtime > RUNTIME_VERSION) problems.push(`runtime must be an integer from 1 to ${RUNTIME_VERSION}`);
+  if (m.minimumHostVersion !== undefined && !parseSemver(m.minimumHostVersion)) problems.push('minimumHostVersion must be MAJOR.MINOR.PATCH');
+  problems.push(...hostProblems(m));
+  if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network must be a list of https origins (no paths)');
+  if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
+  if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
+  if (!Array.isArray(m.permissions) || m.permissions.some((p) => !PERMISSIONS.includes(p))) problems.push('permissions must be empty in runtime 1');
+  if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
+  if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
+    problems.push('privacy needs collectsData (boolean) and a localized summary');
+  }
+  if (!SOURCE_STATUSES.includes(m.status)) problems.push(`status must be one of ${SOURCE_STATUSES.join(', ')}`);
+  if (problems.length) throw new ContractError(`Invalid miniapp.json${m.slug ? ` for ${m.slug}` : ''}`, problems);
+  return m;
+}
+
+/**
+ * Checks the optional `widget`: a second HTML page in the package that a host
+ * shows, without touch, above its tools. It runs in the app's own origin, so it
+ * reads the same storage as the app.
+ */
+function widgetProblems(m) {
+  if (m.widget === undefined) return [];
+  const w = m.widget;
+  const problems = [];
+  if (m.executionMode !== 'packaged-web') problems.push('widget needs a packaged-web app');
+  if (!w || typeof w !== 'object' || Array.isArray(w)) return [...problems, 'widget must be an object with entry and size'];
+  if (pathProblem(w.entry) || extensionOf(w.entry || '') !== 'html') problems.push('widget.entry must be a package-relative .html path');
+  else if (w.entry === m.entry) problems.push('widget.entry must be its own page, not the app entry');
+  if (!WIDGET_SIZES.includes(w.size)) problems.push(`widget.size must be one of ${WIDGET_SIZES.join(', ')}`);
+  const extra = Object.keys(w).filter((key) => !['entry', 'size'].includes(key));
+  if (extra.length) problems.push(`widget has unknown fields: ${extra.join(', ')}`);
+  return problems;
+}
+
+/** Checks `hosts` and `hostVersions` in a source manifest. */
+function hostProblems(m) {
+  const problems = [];
+  if (m.hosts !== undefined) {
+    if (!Array.isArray(m.hosts) || m.hosts.length === 0 || m.hosts.some((h) => !HOSTS.includes(h)) || new Set(m.hosts).size !== m.hosts.length) {
+      problems.push(`hosts must be a non-empty list of known hosts (${HOSTS.join(', ')}), without repeats`);
+    } else if (
+      !m.hosts.includes(LEGACY_HOST) &&
+      !(parseSemver(m.minimumHostVersion || '') && compareSemver(m.minimumHostVersion, HOSTS_AWARE_LEGACY_VERSION) >= 0)
+    ) {
+      // Snapnote 8.14.0 ignores `hosts`; only a minimum version keeps it from installing the app.
+      problems.push(`an app not offered to ${LEGACY_HOST} must set minimumHostVersion (${HOSTS_AWARE_LEGACY_VERSION} or later) so Snapnote 8.14.0 cannot install it`);
+    }
+  }
+  if (m.hostVersions !== undefined) {
+    const entries = m.hostVersions && typeof m.hostVersions === 'object' && !Array.isArray(m.hostVersions) ? Object.entries(m.hostVersions) : null;
+    if (!entries || entries.some(([host, version]) => !HOSTS.includes(host) || !parseSemver(version))) {
+      problems.push(`hostVersions must map known hosts (${HOSTS.join(', ')}) to MAJOR.MINOR.PATCH versions`);
+    } else if (m.hostVersions[LEGACY_HOST] && m.minimumHostVersion && m.hostVersions[LEGACY_HOST] !== m.minimumHostVersion) {
+      problems.push(`minimumHostVersion is the ${LEGACY_HOST} minimum; it must match hostVersions["${LEGACY_HOST}"]`);
+    }
+  }
+  return problems;
+}
+
+/** `hostVersions` with sorted keys, plus the legacy `minimumHostVersion` for Snapnote iOS. */
+function hostRequirements(source) {
+  const versions = source.hostVersions && Object.keys(source.hostVersions).length ? source.hostVersions : null;
+  const sorted = versions ? Object.fromEntries(Object.keys(versions).sort().map((host) => [host, versions[host]])) : null;
+  const legacy = source.minimumHostVersion || (versions && versions[LEGACY_HOST]) || null;
+  return { ...(legacy ? { minimumHostVersion: legacy } : {}), ...(sorted ? { hostVersions: sorted } : {}) };
+}
+
+/** The subset of the source manifest that ships inside the package and is fixed per version. */
+function packageManifestFor(source) {
+  return {
+    schemaVersion: CONTRACT_VERSION,
+    id: source.id,
+    version: source.version,
+    entry: source.entry,
+    runtime: source.runtime,
+    offline: source.offline,
+    network: [...source.network].sort(),
+    permissions: [...source.permissions].sort(),
+    ...hostRequirements(source),
+    ...(source.widget ? { widget: { entry: source.widget.entry, size: source.widget.size } } : {}),
+  };
+}
+
+function validatePackageManifest(manifest) {
+  const problems = [];
+  const m = manifest || {};
+  if (m.schemaVersion !== CONTRACT_VERSION) problems.push('schemaVersion');
+  if (!APP_ID.test(m.id || '')) problems.push('id');
+  if (!parseSemver(m.version)) problems.push('version');
+  if (pathProblem(m.entry)) problems.push('entry');
+  if (!Number.isInteger(m.runtime) || m.runtime < 1) problems.push('runtime');
+  if (!OFFLINE_LEVELS.includes(m.offline)) problems.push('offline');
+  if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network');
+  if (!Array.isArray(m.permissions)) problems.push('permissions');
+  if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
+  if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
+  if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
+  return m;
+}
+
+/** Checks the signed catalog payload. Unknown fields are allowed for forward compatibility. */
+function validateCatalogPayload(payload) {
+  const problems = [];
+  const p = payload || {};
+  if (p.schemaVersion !== CONTRACT_VERSION) problems.push('schemaVersion');
+  if (!Number.isInteger(p.sequence) || p.sequence < 1) problems.push('sequence must be a positive integer');
+  if (typeof p.generatedAt !== 'string' || Number.isNaN(Date.parse(p.generatedAt))) problems.push('generatedAt');
+  if (!Array.isArray(p.apps)) problems.push('apps');
+  if (!Array.isArray(p.revocations)) problems.push('revocations');
+  const ids = new Set();
+  const slugs = new Set();
+  for (const app of p.apps || []) {
+    const where = app && app.id ? app.id : '(unknown app)';
+    if (!APP_ID.test(app.id || '')) problems.push(`${where}: id`);
+    if (ids.has(app.id)) problems.push(`${where}: duplicate id`);
+    ids.add(app.id);
+    if (slugs.has(app.slug)) problems.push(`${where}: duplicate slug`);
+    slugs.add(app.slug);
+    if (!parseSemver(app.version)) problems.push(`${where}: version`);
+    if (!isLocalized(app.name) || !isLocalized(app.description)) problems.push(`${where}: name/description`);
+    if (!LISTING_STATUSES.includes(app.status)) problems.push(`${where}: status`);
+    if (app.executionMode === 'packaged-web') {
+      const pkg = app.package || {};
+      if (typeof pkg.url !== 'string' || !Number.isInteger(pkg.size) || !SHA256_HEX.test(pkg.sha256 || '')) {
+        problems.push(`${where}: package url/size/sha256`);
+      }
+      if (pkg.size > PACKAGE_LIMITS.maxPackageBytes) problems.push(`${where}: package exceeds ${PACKAGE_LIMITS.maxPackageBytes} bytes`);
+    } else if (app.executionMode === 'remote-web') {
+      if (!app.remote || typeof app.remote.url !== 'string' || !app.remote.url.startsWith('https://')) problems.push(`${where}: remote.url`);
+    }
+    if (typeof app.canonicalUrl !== 'string' || !app.canonicalUrl.startsWith('https://')) problems.push(`${where}: canonicalUrl`);
+    // Hosts a client does not know are fine here: it shows the listing only if its own id is listed.
+    if (app.hosts !== undefined && (!Array.isArray(app.hosts) || app.hosts.length === 0 || app.hosts.some((h) => !HOST_ID.test(h)))) problems.push(`${where}: hosts`);
+    if (app.hostVersions !== undefined && !validHostVersions(app.hostVersions)) problems.push(`${where}: hostVersions`);
+    // A size this publisher does not know is allowed: hosts skip sizes they cannot draw.
+    if (app.widget !== undefined && (app.executionMode !== 'packaged-web' || !validWidget(app.widget, { anySize: true }))) problems.push(`${where}: widget`);
+  }
+  for (const revocation of p.revocations || []) {
+    if (!APP_ID.test(revocation.id || '') || !Array.isArray(revocation.versions) || revocation.versions.length === 0) {
+      problems.push('revocations entries need id and versions');
+    }
+  }
+  if (problems.length) throw new ContractError('Invalid catalog payload', problems);
+  return p;
+}
+
+/** A widget in a package manifest or listing: an .html entry and a size. */
+function validWidget(value, { anySize = false } = {}) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  if (pathProblem(value.entry) || extensionOf(value.entry) !== 'html') return false;
+  return anySize ? typeof value.size === 'string' && value.size.length > 0 : WIDGET_SIZES.includes(value.size);
+}
+
+/** Any host id (known or not) mapped to MAJOR.MINOR.PATCH. */
+function validHostVersions(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value) && Object.entries(value).every(([host, version]) => HOST_ID.test(host) && Boolean(parseSemver(version)));
+}
+
+module.exports = {
+  AGE_RATINGS,
+  APP_ID,
+  CATEGORIES,
+  CONTRACT_VERSION,
+  ContractError,
+  ENVELOPE_FORMAT,
+  EXECUTION_MODES,
+  HOSTS,
+  HOSTS_AWARE_LEGACY_VERSION,
+  HTTPS_ORIGIN,
+  LEGACY_HOST,
+  LISTING_STATUSES,
+  LOCALES,
+  MIME_TYPES,
+  OFFLINE_LEVELS,
+  PACKAGE_LIMITS,
+  PACKAGE_MANIFEST,
+  PERMISSIONS,
+  REMOTE_ORIGINS,
+  RESERVED_SLUGS,
+  RUNTIME_VERSION,
+  SHA256_HEX,
+  SIGNING_CONTEXT,
+  SLUG,
+  SOURCE_STATUSES,
+  WIDGET_SIZES,
+  compareSemver,
+  extensionOf,
+  isNativeBinary,
+  packageManifestFor,
+  parseSemver,
+  pathProblem,
+  runtimeCsp,
+  validateCatalogPayload,
+  validatePackageManifest,
+  validateSourceManifest,
+};

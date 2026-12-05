@@ -1,0 +1,75 @@
+# Security and trust model
+
+## Trust anchors
+
+- **Signing keys** (Ed25519). Primary `sobabear-2026-a` signs every catalog; its private key is at
+  `~/.config/sobabear-miniapps/keys/` on the publisher's machine (mode 600). Backup
+  `sobabear-2026-backup` is pinned too; its private key was written to
+  `~/.config/sobabear-miniapps/backup-keys/` and **should be moved offline** (password manager or
+  encrypted USB) and deleted from the machine. Public keys: `contract/trusted-keys.json`
+  and `MiniAppTrust.production` in Snapnote. A test-only key signs the contract fixtures; tests assert
+  that production never trusts it.
+- **Origins.** The catalog URL is fixed in the release build (`https://sobabear.com/mini-apps/v1/catalog.json`).
+  Packages must come from the catalog's origin. Remote apps must be on `https://sobabear.com`. A debug
+  build may point at a local server with `-MiniAppCatalogURL`, but the catalog must still carry a
+  production signature.
+
+## Threats and controls
+
+| Threat | Control | Tested by |
+|---|---|---|
+| Tampered package on the CDN or in transit | Size and SHA-256 must match the signed listing before the archive is read | `testCorruptPackageIsRejected…`, `testDownloadLargerThanSignedSizeIsCut` |
+| Forged or tampered catalog | Ed25519 over context + exact payload bytes; pinned keys only | catalog fixtures (tampered, unknown key, wrong format) in both repos |
+| Compromised server serving an old catalog (rollback / freeze) | `sequence` floor persisted on device; same sequence with different bytes rejected | `testRefusesOlderOrConflictingCatalogs` |
+| Downgrade to an older, vulnerable version | Install refuses a version below the installed one | `testNeverDowngrades` |
+| Archive path traversal, absolute paths, backslashes | Path rules in both readers; containment re-checked on the resolved URL before writing | fixtures `path-traversal`, `absolute-path`, `backslash-path` |
+| Symlinks, directories, special files | Only Unix regular files (`0100xxx`) | fixtures `symlink`, `directory-entry` |
+| Decompression bombs, oversized archives | 5 MiB package, 20 MiB unpacked, 400 files, ratio ≤ 200:1 above 1 MiB, inflation capped at declared size | fixture `decompression-bomb`, limit tests |
+| Malformed archives (CRC, header mismatch, truncation, comments, ZIP64, encryption, data descriptors) | Strict reader rejects | 9 fixtures |
+| Native code in a package | Allow-list of file types; Mach-O/fat/ELF magic rejected | fixtures `native-binary`, `disallowed-type` |
+| Package that claims more than its listing (network, entry, version) | Package manifest must equal the signed listing's runtime fields | `testManifestThatDisagreesWithTheListingIsRejected` |
+| A mini-app reading another app's data | Own origin (`snapnote-miniapp://<id>`) **and** own persistent data store per app | `testDataSurvivesAnUpdateAndStaysPrivateToTheApp` |
+| A mini-app reading Snapnote's notes, files, keychain, credentials | No bridge beyond `ready`/`close`; the scheme handler only serves the package directory; the app's data store is separate from Snapnote's other web views | `testSchemeHandlerServesOnlyThePackage` |
+| Undeclared network access, exfiltration | CSP `connect-src 'self' <declared origins>`; `full` offline apps declare none | `testPackagedAppRunsOfflineUnderTheRuntimePolicy`, browser test |
+| Injected or inline script | `script-src 'self'` (no inline, no eval); build rejects inline scripts and handlers | runtime test, `platform.test.ts` |
+| Navigation away (phishing inside the app frame) | Only same-app URLs load; a tapped external link opens in Safari View, with its own URL bar; pop-ups refused | `testNavigationStaysInsideTheApp` |
+| Messages to the host from frames or other origins | Bridge accepts main-frame messages from the app's own origin only | code review |
+| Interrupted install leaving a half-written app | Staging directory + atomic rename + atomic registry write; recovery at launch | `testRecoversFromAnInterruptedInstall`, `testFailedUpdateKeepsTheWorkingVersion`, `testCancelledUpdate…` |
+| Low storage | Free-space check (package + unpacked + 20 MB margin) before downloading | `testLowStorageStopsBeforeDownloading` |
+| Publisher error: changing a published version | `publish` refuses different bytes under an existing version; `verify` checks every published file against `releases.json` | `platform.test.ts` |
+
+## Revocation
+
+`npm run miniapps -- revoke <id> <version|*> --reason "…"` adds a revocation to the signed catalog.
+
+- A device that fetches the catalog stops launching the revoked version immediately. If the revoked
+  version is an update and the previous version is still on the device and not revoked, Snapnote rolls
+  back to it automatically, keeping the app's data; otherwise the app shows "This version was withdrawn"
+  with Update or Delete.
+- The revocation is stored with the catalog, so it keeps applying offline and after relaunches.
+- The catalog listing falls back to the newest non-revoked release, so new installs get that one.
+
+**Limits.** A device that never fetches the newer catalog (offline for a long time, or Explore's store
+never opened) keeps running the revoked version until it does. Snapnote fetches the catalog when the
+store or an app page opens, at most every five minutes; a background refresh would shorten the window
+(roadmap). There is no remote kill switch that works without the device contacting sobabear.com.
+
+## Key rotation and compromise
+
+- **Rotation (planned):** generate a new key, add its public key to `trusted-keys.json` and
+  `MiniAppTrust.swift`, ship a Snapnote release, then sign with both keys until old builds age out, then
+  drop the old one.
+- **Primary key lost:** sign with the backup key (already pinned); no app update needed.
+- **Primary key compromised:** sign a catalog with the backup key that lists the primary in
+  `revokedKeys`. Clients remember revoked keys permanently and ignore their signatures. Ship a Snapnote
+  release that unpins it. Limitation: an attacker holding the primary could revoke the backup first;
+  devices that see the attacker's catalog first would then trust only the compromised key until the app
+  update. Keep the backup offline and act fast.
+- **Hosting (Cloudflare) compromise:** cannot forge catalogs or packages; can block or delete them (denial of service) or
+  serve an old catalog (refused by the sequence floor on devices that have seen a newer one).
+
+## Secrets
+
+No private key is in either repository. `.gitignore` is unchanged for keys because they never enter
+the tree; `verify` and the website only need public keys. Do not put the signing key into Cloudflare, GitHub Actions or any other CI.
+Pull requests are built by CI without secrets; only the owner's machine signs.

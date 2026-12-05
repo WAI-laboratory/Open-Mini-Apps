@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sobabear.com/mini-apps/contract/catalog.schema.json",
+  "title": "Signed mini-app catalog (https://sobabear.com/mini-apps/v1/catalog.json)",
+  "description": "The file is an envelope. `payload` is base64 of the UTF-8 JSON described by $defs/payload; each signature is Ed25519 over 'snapnote-miniapp-catalog/v1\\n' + those payload bytes. Clients ignore fields they do not know and listings whose executionMode they do not support.",
+  "type": "object",
+  "required": ["format", "payload", "signatures"],
+  "properties": {
+    "format": { "const": "snapnote-miniapp-catalog" },
+    "payload": { "type": "string", "contentEncoding": "base64", "contentMediaType": "application/json", "contentSchema": { "$ref": "#/$defs/payload" } },
+    "signatures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["keyId", "algorithm", "value"],
+        "properties": { "keyId": { "type": "string" }, "algorithm": { "const": "ed25519" }, "value": { "type": "string", "contentEncoding": "base64" } }
+      }
+    }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "required": ["schemaVersion", "sequence", "generatedAt", "apps", "revocations"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "sequence": { "type": "integer", "minimum": 1, "description": "Increases with every signed change. Clients refuse a catalog with a lower sequence than one they already accepted (rollback protection)." },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "categories": { "type": "array", "items": { "type": "object", "required": ["id", "name"] } },
+        "apps": { "type": "array", "items": { "$ref": "#/$defs/listing" } },
+        "revocations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "versions"],
+            "properties": {
+              "id": { "type": "string" },
+              "versions": { "type": "array", "items": { "type": "string" }, "description": "Exact versions, or [\"*\"] for every version." },
+              "reason": { "type": "object" },
+              "revokedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "revokedKeys": { "type": "array", "items": { "type": "string" }, "description": "Key ids that must no longer be trusted. A signature by a listed key is ignored." },
+        "support": { "type": "object", "properties": { "email": { "type": "string" } } }
+      }
+    },
+    "listing": {
+      "type": "object",
+      "required": ["id", "slug", "version", "name", "subtitle", "description", "category", "icon", "executionMode", "offline", "runtime", "network", "canonicalUrl", "ageRating", "privacy", "status", "webUrl"],
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "version": { "type": "string" },
+        "name": { "type": "object" },
+        "subtitle": { "type": "object" },
+        "description": { "type": "object" },
+        "releaseNotes": { "type": "object" },
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "icon": { "type": "object", "required": ["symbol", "tint"], "properties": { "symbol": { "type": "string" }, "tint": { "type": "string" }, "url": { "type": "string" } } },
+        "screenshots": { "type": "array", "items": { "type": "string" }, "description": "Catalog-relative URLs." },
+        "executionMode": { "type": "string", "description": "packaged-web or remote-web today. Unknown values mean 'needs a newer Snapnote'." },
+        "offline": { "enum": ["full", "partial", "none"] },
+        "runtime": { "type": "integer", "minimum": 1 },
+        "minimumHostVersion": { "type": "string" },
+        "hosts": { "type": "array", "items": { "type": "string" } },
+        "hostVersions": { "type": "object", "additionalProperties": { "type": "string" } },
+        "widget": { "type": "object", "required": ["entry", "size"], "properties": { "entry": { "type": "string" }, "size": { "enum": ["small", "medium"] } }, "description": "Fixed per version; hosts skip a size they do not know." },
+        "network": { "type": "array", "items": { "type": "string" } },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "canonicalUrl": { "type": "string", "pattern": "^https://", "description": "Universal link to the app's page; opens Snapnote when installed (Guideline 4.7.4)." },
+        "ageRating": { "enum": ["4+", "9+", "13+", "16+", "18+"] },
+        "privacy": { "type": "object" },
+        "status": { "enum": ["published", "deprecated"] },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "package": {
+          "type": "object",
+          "required": ["url", "size", "sha256"],
+          "properties": {
+            "url": { "type": "string", "description": "Relative to the catalog URL." },
+            "size": { "type": "integer", "maximum": 5242880 },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            "unpackedSize": { "type": "integer" },
+            "files": { "type": "integer" }
+          }
+        },
+        "remote": { "type": "object", "required": ["url"], "properties": { "url": { "type": "string", "pattern": "^https://" } } },
+        "webUrl": { "type": "string", "description": "Where the app runs in a browser; relative to the catalog URL for packaged apps." }
+      }
+    }
+  }
+}

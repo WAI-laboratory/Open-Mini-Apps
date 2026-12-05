@@ -1,0 +1,71 @@
+{
+  "id": "com.sobabear.units",
+  "slug": "units",
+  "version": "1.1.0",
+  "name": {
+    "en": "Units",
+    "ko": "단위 변환"
+  },
+  "subtitle": {
+    "en": "Length, weight, temperature, currency",
+    "ko": "길이, 무게, 온도, 환율"
+  },
+  "description": {
+    "en": "Convert between US and metric units without a connection: inches and centimeters, feet and meters, pounds and kilograms, °F and °C, gallons and liters, mph and km/h, mpg and L/100 km, plus area, data, pressure, energy, power, time and angles. Currency uses the European Central Bank's reference rates and keeps the last rates for offline use. Save the pairs you use most, and tap any result to copy it.",
+    "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
+  },
+  "releaseNotes": {
+    "en": "Unit names use US spelling, and each category opens with the units your device uses: feet, pounds, °F and mpg on a US device.",
+    "ko": "영어 단위 이름을 미국식 철자로 바꾸고, 기기 지역에 맞는 단위로 시작해요. 평·돈·근은 한국어 또는 한국 지역 기기에서 그대로 보여요."
+  },
+  "category": "utilities",
+  "tags": [
+    "convert",
+    "converter",
+    "unit",
+    "currency",
+    "exchange rate",
+    "pyeong",
+    "temperature",
+    "단위",
+    "변환",
+    "환율",
+    "평"
+  ],
+  "icon": {
+    "symbol": "ruler",
+    "tint": "#0F8A7A",
+    "url": "apps/com.sobabear.units/1.1.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.units/1.1.0/screenshots/1-length.webp",
+    "apps/com.sobabear.units/1.1.0/screenshots/2-temperature.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [
+    "https://sobabear.com"
+  ],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/units",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Saved pairs stay on this device. Currency downloads public exchange rates from sobabear.com; no personal data is sent.",
+      "ko": "저장한 조합은 이 기기에만 있어요. 환율 변환은 sobabear.com에서 공개 환율만 내려받으며 개인 정보는 보내지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-04T06:23:43.907Z",
+  "package": {
+    "url": "apps/com.sobabear.units/1.1.0/package.zip",
+    "size": 19339,
+    "sha256": "96f73772005597d3442c75f7a4312356745b87b2327a4ba21231d6e02f766174",
+    "unpackedSize": 52026,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.units/1.1.0/web/index.html"
+}

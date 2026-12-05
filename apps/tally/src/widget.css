@@ -1,0 +1,81 @@
+/* Drawn inside the host's rounded card: transparent background, no scrolling. */
+:root {
+  --accent: #0f766e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #4fd1c5;
+  }
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font: -apple-system-body;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: CanvasText;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.widget {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 10px;
+}
+.tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.name {
+  font-size: 13px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.value {
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.reached .value::after {
+  content: ' ✓';
+  font-size: 18px;
+}
+.more,
+.empty {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+.empty {
+  text-align: center;
+  font-size: 15px;
+}

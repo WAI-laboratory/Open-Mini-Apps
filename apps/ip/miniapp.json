@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.ip",
+  "slug": "ip",
+  "version": "1.0.0",
+  "name": {
+    "en": "IP & Subnet",
+    "ko": "IP·서브넷"
+  },
+  "subtitle": {
+    "en": "IPv4, IPv6, CIDR and subnets",
+    "ko": "IPv4, IPv6, CIDR, 서브넷"
+  },
+  "description": {
+    "en": "Parse IPv4 and IPv6 addresses, compute networks, broadcast, usable ranges and host counts, split an IPv4 network into subnets, expand IPv6 forms, and generate a random /48 ULA prefix. No lookup or network request; everything works offline.",
+    "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release: IPv4/IPv6, CIDR, subnet splitting, ranges and ULA prefix generation.",
+    "ko": "첫 출시: IPv4/IPv6, CIDR, 서브넷 분할, 범위, ULA 프리픽스 생성."
+  },
+  "category": "developer",
+  "tags": [
+    "ip",
+    "subnet",
+    "cidr",
+    "ipv4",
+    "ipv6",
+    "netmask",
+    "network",
+    "IP",
+    "서브넷",
+    "네트워크"
+  ],
+  "icon": {
+    "symbol": "network",
+    "tint": "#2563EB"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Addresses stay on this device. No lookup, scan or network request is made.",
+      "ko": "주소는 이 기기에만 있어요. 조회·스캔·네트워크 요청을 하지 않아요."
+    }
+  },
+  "status": "published"
+}

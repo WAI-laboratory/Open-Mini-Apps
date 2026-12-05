@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Pick">
+  <rect width="120" height="120" rx="27" fill="#6d28d9"/>
+  <rect x="30" y="30" width="60" height="60" rx="14" fill="#fff"/>
+  <g fill="#6d28d9"><circle cx="45" cy="45" r="6"/><circle cx="75" cy="45" r="6"/><circle cx="60" cy="60" r="6"/><circle cx="45" cy="75" r="6"/><circle cx="75" cy="75" r="6"/></g>
+</svg>

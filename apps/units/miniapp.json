@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.units",
+  "slug": "units",
+  "version": "1.1.1",
+  "name": { "en": "Units", "ko": "단위 변환" },
+  "subtitle": { "en": "Length, weight, temperature, currency", "ko": "길이, 무게, 온도, 환율" },
+  "description": {
+    "en": "Convert between US and metric units without a connection: inches and centimeters, feet and meters, pounds and kilograms, °F and °C, gallons and liters, mph and km/h, mpg and L/100 km, plus area, data, pressure, energy, power, time and angles. Currency uses the European Central Bank's reference rates and keeps the last rates for offline use. Save the pairs you use most, and tap any result to copy it.",
+    "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
+  },
+  "releaseNotes": {
+    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+  },
+  "category": "utilities",
+  "tags": ["convert", "converter", "unit", "currency", "exchange rate", "pyeong", "temperature", "단위", "변환", "환율", "평"],
+  "icon": { "symbol": "ruler", "tint": "#0F8A7A" },
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": ["https://sobabear.com"],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Saved pairs stay on this device. Currency downloads public exchange rates from sobabear.com; no personal data is sent.",
+      "ko": "저장한 조합은 이 기기에만 있어요. 환율 변환은 sobabear.com에서 공개 환율만 내려받으며 개인 정보는 보내지 않아요."
+    }
+  },
+  "status": "published"
+}
