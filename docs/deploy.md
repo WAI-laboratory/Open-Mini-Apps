@@ -49,15 +49,22 @@ Sign up (Free plan) and turn on two-factor authentication (My Profile → Authen
 
 The domain is registered at Squarespace (formerly Google Domains); only the nameservers change.
 
-1. Cloudflare → Add a domain → `sobabear.com` → Free.
-2. Compare the imported records with Squarespace's DNS page **before** changing anything. Today they are
-   `A sobabear.com 76.76.21.21` and `A www 76.76.21.21` (Vercel). Copy any record Cloudflare missed
-   (mail, verification TXT records).
-3. Set both records to **Proxied** (orange cloud). Worker routes only run on proxied hostnames.
+1. **Turn off DNSSEC first.** sobabear.com has DNSSEC on (a DS record at the registrar). Changing
+   nameservers while it is on makes the domain fail to resolve for validating resolvers, blog included.
+   Squarespace → Domains → sobabear.com → DNS → DNSSEC → off, then wait until `dig +short DS sobabear.com`
+   prints nothing (up to a day or two).
+2. Cloudflare → Add a domain → `sobabear.com` → Free. Compare the imported records with Squarespace's DNS
+   page **before** changing anything: the apex and `www` point at Vercel (`A 76.76.21.21`), and
+   subdomains such as `api` point at other servers. Copy every record Cloudflare missed (subdomains,
+   mail, verification TXT records). Keep subdomains that are not on Vercel **DNS only** (grey cloud)
+   unless you mean to proxy them.
+3. Set the apex and `www` records to **Proxied** (orange cloud). Worker routes only run on proxied hostnames.
 4. SSL/TLS → Overview → **Full (strict)**. Vercel keeps its own certificate behind the proxy.
 5. Squarespace → Domains → sobabear.com → DNS → Nameservers → use custom nameservers → the two that
    Cloudflare shows. Wait until Cloudflare says the domain is **Active** (minutes to a day).
-6. Check the blog still works: `curl -sI https://sobabear.com | grep -i server` shows `cloudflare`, and
+6. Turn DNSSEC back on in Cloudflare (DNS → Settings → Enable DNSSEC) and add the DS record it shows
+   at Squarespace.
+7. Check the blog still works: `curl -sI https://sobabear.com | grep -i server` shows `cloudflare`, and
    pages load. Vercel's Domains page may warn that the domain is not pointing at Vercel; with the proxy
    that is expected. If Vercel later cannot renew its certificate, add a Configuration Rule that turns
    off "Always Use HTTPS" for `/.well-known/acme-challenge/*`.
