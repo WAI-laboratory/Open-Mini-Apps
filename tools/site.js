@@ -6,7 +6,11 @@
  *   dist/index.html             what Open Mini Apps is
  *   dist/mini-apps/             the directory (Guideline 4.7.4 index)
  *   dist/mini-apps/<slug>/      one page per app: the universal link hosts open
+ *   dist/mini-apps/_site/       the pages' CSS and JS (slugs cannot start with "_")
  *   dist/_headers, _redirects   caching, CSP and "Open in browser"
+ *
+ * On sobabear.com only /mini-apps* and /api/mini-apps/* reach Cloudflare (docs/deploy.md), so
+ * everything a page loads lives under /mini-apps/. The home page at / is seen only on workers.dev.
  *
  * Pages are rendered only from the signed catalog, so a merged but unpublished
  * app never appears. No inline scripts or styles: the pages run under a CSP.
@@ -20,6 +24,7 @@ const config = require('./lib/config');
 const published = require('./lib/published');
 
 const ROOT = path.resolve(__dirname, '..');
+const SITE_ASSETS = '/mini-apps/_site';
 const OFFLINE_LABEL = {
   full: 'Works offline',
   partial: 'Works offline · some features need internet',
@@ -47,11 +52,11 @@ function layout({ title, description, canonical, body, jsonLd, scripts = [] }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="${SITE_ASSETS}/site.css">
 ${jsonLd ? `<script type="application/ld+json">${ldJson(jsonLd)}</script>` : ''}
 </head>
 <body>
-<header class="top"><a class="brand" href="/">${esc(config.name)}</a><nav><a href="/mini-apps/">Mini-apps</a><a href="${esc(config.repository)}">GitHub</a></nav></header>
+<header class="top"><a class="brand" href="/mini-apps/">${esc(config.name)}</a><nav><a href="/mini-apps/">Mini-apps</a><a href="${esc(config.repository)}">GitHub</a></nav></header>
 <main>
 ${body}
 </main>
@@ -114,7 +119,7 @@ function directoryPage(catalog) {
     description: 'Every published mini-app, with what it does, what it stores, and whether it works offline.',
     canonical: `${config.origin}/mini-apps`,
     jsonLd,
-    scripts: ['/assets/directory.js'],
+    scripts: [`${SITE_ASSETS}/directory.js`],
     body: `<h1>Mini-apps</h1>
 <p class="lead">Open any of them in the browser, or install them in a host app, where most keep working offline.</p>
 <div class="filters">
@@ -209,7 +214,7 @@ function build(out = path.join(ROOT, 'dist')) {
   const catalog = published.loadPublishedCatalog(ROOT);
   fs.rmSync(out, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'public'), out, { recursive: true });
-  fs.cpSync(path.join(ROOT, 'tools', 'site-assets'), path.join(out, 'assets'), { recursive: true });
+  fs.cpSync(path.join(ROOT, 'tools', 'site-assets'), path.join(out, ...SITE_ASSETS.split('/').filter(Boolean)), { recursive: true });
 
   write(path.join(out, 'index.html'), homePage(catalog));
   write(path.join(out, 'mini-apps', 'index.html'), directoryPage(catalog));

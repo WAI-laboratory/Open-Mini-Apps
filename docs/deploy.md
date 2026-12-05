@@ -1,8 +1,8 @@
 # Deploying on Cloudflare
 
-The website, the signed catalog and the packages are static files. A small Worker answers two paths:
-`/api/mini-apps/v1/fx` (exchange rates for Units) and `/.well-known/apple-app-site-association`
-(universal links). Everything is configured in [`wrangler.jsonc`](../wrangler.jsonc).
+The catalog, the packages and the directory pages are static files. A small Worker answers
+`/api/mini-apps/v1/fx` (exchange rates for Units) and, on its own hostnames,
+`/.well-known/apple-app-site-association`. Everything is configured in [`wrangler.jsonc`](../wrangler.jsonc).
 
 ```
 npm run build      tools/site.js: public/ + generated pages + _headers + _redirects → dist/
@@ -13,67 +13,113 @@ npm run deploy     build, then `wrangler deploy` (needs `npx wrangler login` onc
 `dist/` is never committed. Pages come only from the signed catalog, so merging a pull request changes
 nothing on the site until a maintainer publishes.
 
+## How sobabear.com is shared
+
+The catalog's URL, `https://sobabear.com/mini-apps/v1/catalog.json`, is compiled into Snapnote 8.14.0
+(on the App Store since 2026-12-04), and packages must come from the same origin. So the origin stays
+`sobabear.com`, which also serves the blog on Vercel. Cloudflare runs the domain's DNS and proxies it;
+two Worker routes take the mini-app paths, and every other request goes on to Vercel:
+
+```
+https://sobabear.com/mini-apps*          → Worker "open-mini-apps" (this repository)
+https://sobabear.com/api/mini-apps/*     → Worker "open-mini-apps"
+https://sobabear.com/everything else     → Vercel (MyBlog), through the Cloudflare proxy
+https://www.sobabear.com/*               → Vercel, which 308-redirects to the apex
+```
+
+`/.well-known/apple-app-site-association` stays with the blog on Vercel: it belongs to the whole domain.
+
+Rollback is removing the routes: the requests fall through to Vercel, which still has the same files
+until MyBlog's copy is deleted. Keep that copy until the Cloudflare routes have run for a while.
+
 ## Cost
 
-Workers Free covers this comfortably: static asset requests are served without running the Worker, and
-the Worker itself (fx and the association file) gets 100,000 requests a day; fx responses are cached at
-the edge for six hours. Workers Free allows 20,000 files per deployment; each published version adds
-about 14 files, so move `public/mini-apps/v1/apps/` to R2 before roughly 1,000 versions. Cloudflare's
-`_headers` allows 100 rules; `npm run build` fails before that limit (see `tools/lib/published.js`).
+Free plan. Static asset requests are served without running the Worker; the Worker (fx) has 100,000
+requests a day, and fx responses are cached at the edge for six hours. Workers Free allows 20,000 files
+per deployment; each published version adds about 14, so move `public/mini-apps/v1/apps/` to R2 before
+roughly 1,000 versions. `_headers` allows 100 rules; `npm run build` fails before that limit.
 
-## One-time setup
+## Setup, in order
 
-1. **Cloudflare account.** Free plan.
-2. **Domain.** Buy it in Cloudflare (Domain Registration → Register Domains; sold at cost), or add a
-   domain you already own (Add a domain → change its nameservers at your registrar to the two Cloudflare
-   gives you, then wait for "Active").
-3. **Connect the repository.** Workers & Pages → Create → Import a repository → GitHub →
-   `WAI-laboratory/Open-Mini-Apps`.
-   - Build command: `npm run build`
-   - Deploy command: `npx wrangler deploy`
-   - Production branch: `main`
-   - **Turn off builds for non-production branches.** Pull requests come from forks; their code must
-     never run with Cloudflare credentials. CI on GitHub already builds every pull request.
-   The Worker name comes from `wrangler.jsonc` (`open-mini-apps`).
-4. **Custom domain.** The Worker → Settings → Domains & Routes → Add → Custom domain → your apex domain
-   (for example `example.com`). Cloudflare creates the DNS record and the certificate. If you also add
-   `www`, redirect it to the apex with a Redirect Rule: Apple does not follow redirects for the
-   association file, so the apex is the canonical host.
-5. **Check it:**
+### 1. Cloudflare account
+
+Sign up (Free plan) and turn on two-factor authentication (My Profile → Authentication).
+
+### 2. Move sobabear.com's DNS to Cloudflare (the blog keeps working)
+
+The domain is registered at Squarespace (formerly Google Domains); only the nameservers change.
+
+1. Cloudflare → Add a domain → `sobabear.com` → Free.
+2. Compare the imported records with Squarespace's DNS page **before** changing anything. Today they are
+   `A sobabear.com 76.76.21.21` and `A www 76.76.21.21` (Vercel). Copy any record Cloudflare missed
+   (mail, verification TXT records).
+3. Set both records to **Proxied** (orange cloud). Worker routes only run on proxied hostnames.
+4. SSL/TLS → Overview → **Full (strict)**. Vercel keeps its own certificate behind the proxy.
+5. Squarespace → Domains → sobabear.com → DNS → Nameservers → use custom nameservers → the two that
+   Cloudflare shows. Wait until Cloudflare says the domain is **Active** (minutes to a day).
+6. Check the blog still works: `curl -sI https://sobabear.com | grep -i server` shows `cloudflare`, and
+   pages load. Vercel's Domains page may warn that the domain is not pointing at Vercel; with the proxy
+   that is expected. If Vercel later cannot renew its certificate, add a Configuration Rule that turns
+   off "Always Use HTTPS" for `/.well-known/acme-challenge/*`.
+
+### 3. Deploy the Worker from GitHub
+
+1. Workers & Pages → Create → Import a repository → connect GitHub. When GitHub asks which
+   repositories the Cloudflare app may access, choose **Only select repositories →
+   WAI-laboratory/Open-Mini-Apps**.
+2. Build settings: build command `npm run build`, deploy command `npx wrangler deploy`, root `/`,
+   production branch `main`.
+3. Settings → Build → **turn off builds for non-production branches**. Pull requests come from forks;
+   their code must never run with Cloudflare credentials. GitHub CI already builds every pull request.
+4. After the first build, check the workers.dev address it prints:
    ```bash
-   ORIGIN=https://example.com
-   curl -sI $ORIGIN/mini-apps/v1/catalog.json                # 200, application/json, max-age=60, ETag
-   curl -sI $ORIGIN/mini-apps/v1/apps/com.sobabear.units/1.1.0/package.zip   # 200, immutable
-   curl -sI $ORIGIN/mini-apps/v1/apps/com.sobabear.units/1.1.0/web/          # CSP with connect-src for its origin
-   curl -sI $ORIGIN/.well-known/apple-app-site-association   # 200, application/json, no redirect
-   curl -s  $ORIGIN/api/mini-apps/v1/fx | head -c 100         # rates
-   curl -sI $ORIGIN/mini-apps/units/launch                    # 302 to the browser copy
+   W=https://open-mini-apps.<your-subdomain>.workers.dev
+   curl -sI $W/mini-apps/v1/catalog.json | grep -iE 'HTTP|cache-control'
+   curl -s  $W/api/mini-apps/v1/fx | head -c 80
    ```
-   Then run Apple's check: `https://app-site-association.cdn-apple.com/a/v1/<domain>` returns the same
-   JSON once Apple's CDN has fetched it (it can take a while after the first deploy).
+
+### 4. Take over the mini-app paths
+
+Uncomment `routes` in `wrangler.jsonc`, commit and push. The next deploy attaches:
+
+- `sobabear.com/mini-apps*`
+- `sobabear.com/api/mini-apps/*`
+
+Then check that Cloudflare, not Vercel, answers:
+
+```bash
+curl -sI https://sobabear.com/mini-apps/v1/catalog.json   # 200, max-age=60, no x-vercel-id header
+curl -sI https://sobabear.com/mini-apps/v1/apps/com.sobabear.units/1.1.0/package.zip   # immutable
+curl -sI https://sobabear.com/mini-apps/v1/apps/com.sobabear.units/1.1.0/web/          # CSP, connect-src https://sobabear.com
+curl -s  https://sobabear.com/api/mini-apps/v1/fx | head -c 80
+curl -sI https://sobabear.com/mini-apps/units/launch       # 302 to the browser copy
+curl -sI https://sobabear.com/.well-known/apple-app-site-association   # still Vercel, application/json
+curl -sI https://sobabear.com/                              # the blog, via Vercel
+```
+
+Open Snapnote → Explore → Mini-App Store and install or update an app.
+
+### 5. Clean up MyBlog (after a week or so)
+
+Remove `mini-apps/`, `public/mini-apps/`, `scripts/mini-apps/`, `lib/mini-apps/`, `pages/mini-apps/` and
+`pages/api/mini-apps/` from MyBlog, and keep `public/.well-known/apple-app-site-association`. From step 4
+on, publish only from this repository; publishing from both would split `releases.json`.
 
 ## Moving the catalog origin
 
 `site.config.json` → `origin` decides where hosts fetch the catalog, which origin packages and remote
-apps must come from, and every listing's `canonicalUrl` (signed). The catalog's URL is compiled into
-each host's release build, so the origin can change freely only while no host build with the old origin
-is in users' hands. Once one is, the old origin must keep serving the same files until those builds age
-out.
+apps must come from, and every listing's `canonicalUrl` (signed). Host release builds compile the
+catalog URL in, so the old origin must keep serving the same files until every build that reads it has
+aged out. With Snapnote 8.14.0 live, `https://sobabear.com` stays the origin for the foreseeable future.
 
-To move it:
+If it ever moves:
 
-1. **This repository**
-   - `site.config.json`: set `origin` (and `appLinks.appIDs` if hosts changed).
-   - Apps that call the platform's own API declare that origin in `network` (Units). `network` is fixed
-     per version, so change it in a version that is not yet published, or bump the version.
-   - `kit/kit.js`: the fallback `platformOrigin` (used only when a page is not served over https).
-     The kit is copied into packages, so this affects new versions only.
-   - `npm run miniapps -- publish <changed apps>` and `npm run miniapps -- catalog` (re-signs every
-     listing with the new `canonicalUrl`, new sequence). Then `npm run verify`, commit, push.
-2. **Each host** (Snapnote: Edison `Projects/MiniAppKit`)
-   - `MiniAppCatalogClient.swift`: the production `catalogURL` and `remoteOrigins`.
-   - `MiniAppStoreView.swift`: the universal-link host check, the directory link and the developer line.
-   - Both entitlements files: `applinks:<new host>`.
-   - Ship that build only after the new origin serves the catalog and the association file.
-3. **The old origin**: keep it serving until no build that reads it remains in testers' or users' hands,
-   then redirect its `/mini-apps` pages to the new origin.
+1. **This repository:** `site.config.json` (`origin`, `appLinks`); apps that call the platform's API
+   declare the origin in `network` (Units), which needs a new version; the `platformOrigin` fallback in
+   `kit/kit.js` (new versions only); then publish the changed apps and run
+   `npm run miniapps -- catalog` to re-sign every listing.
+2. **Each host** (Snapnote: Edison `Projects/MiniAppKit`): `MiniAppCatalogClient.swift` (production
+   `catalogURL`, `remoteOrigins`), `MiniAppStoreView.swift` (universal-link host check, directory link,
+   developer line), and `applinks:` in both entitlements files.
+3. **The old origin** keeps serving until no build that reads it remains, then redirects its
+   `/mini-apps` pages.

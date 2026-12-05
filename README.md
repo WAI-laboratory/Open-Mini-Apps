@@ -8,8 +8,8 @@ This repository holds every mini-app's source, the shared kit, the contract that
 and the tooling that builds, signs and publishes the catalog.
 
 > **Status: early preview.** The first host app, [Snapnote](https://apps.apple.com/app/id1607455034) for iOS,
-> ships the mini-app store in its next release. We are onboarding contributors gradually, so expect a
-> few days for a review.
+> has shipped the mini-app store since 8.14. We are onboarding contributors gradually, so expect a few
+> days for a review.
 
 ## How it works
 
@@ -84,7 +84,7 @@ docs/                developer guide, publishing, security, deploy, design recor
 
 | Host | Platform | Status |
 |---|---|---|
-| Snapnote | iOS | Next release (Explore → Mini-App Store) |
+| Snapnote | iOS | 8.14 and later (Explore → Mini-App Store) |
 | Open Mini Apps | iOS, Android | Planned |
 
 A host implements the [contract](contract/README.md): it fetches the catalog, verifies the signature,

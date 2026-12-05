@@ -69,7 +69,7 @@ launching that version as soon as they fetch the catalog.
 ## Reporting a problem with a mini-app
 
 Open an issue with the "Report a mini-app" template, or use "Report a Problem" in the host app. For
-security issues, do not open a public issue; email the address in `site.config.json` (`supportEmail`).
+security issues, do not open a public issue: see [SECURITY.md](SECURITY.md).
 
 ## Changes to the platform
 

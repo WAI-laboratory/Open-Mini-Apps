@@ -134,6 +134,7 @@ signing model does not change: the key stays on the maintainer's machine, CI nev
 a pull request releases nothing. The iOS runtime (MiniAppKit) stays in Edison until a host outside it
 needs it.
 
-**Consequences.** Hosting costs nothing at current scale. Contributors need only Node.js. The origin is
-still `https://sobabear.com` until a domain is chosen; moving it is one config edit plus a re-signed
-catalog, and must happen before a host build with the old origin reaches users (docs/deploy.md).
+**Consequences.** Hosting costs nothing at current scale. Contributors need only Node.js. The origin
+stays `https://sobabear.com`: Snapnote 8.14.0, on the App Store since 2026-12-04, compiles it in. The
+domain is shared: Cloudflare runs the zone, Worker routes serve `/mini-apps*` and `/api/mini-apps/*`, and
+everything else still reaches the blog on Vercel (docs/deploy.md).

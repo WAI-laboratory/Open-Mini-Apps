@@ -10,4 +10,4 @@ labels: report
 
 **Host app and device** (e.g. Snapnote 8.14 on iPhone, or a browser):
 
-<!-- Security problems: do not file them here. Email the supportEmail in site.config.json instead. -->
+<!-- Security problems: do not file them here. See SECURITY.md. -->
