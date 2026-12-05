@@ -1,5 +1,7 @@
 # Agent onboarding: adding a mini-app
 
+> Continuing the Cloudflare migration or platform work? Start with [docs/migration-status.md](docs/migration-status.md).
+
 You can add a complete mini-app by changing only this repository. You do not need to read or change
 Snapnote (the iOS app). Read `docs/developer-guide.md` and `contract/README.md` §2, §3 and §5.
 
