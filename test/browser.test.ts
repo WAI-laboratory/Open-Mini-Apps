@@ -2,7 +2,7 @@ export {};
 /**
  * Drives the mini-apps in headless Chrome, served the way Snapnote serves
  * them (own origin, kit at kit/, runtime CSP). Opt-in because it starts a
- * browser: `npm run miniapps:test:browser`.
+ * browser: `npm run test:browser`.
  */
 const path = require('path');
 
@@ -29,6 +29,33 @@ run('mini-apps in a browser', () => {
     return { page, errors, url };
   }
 
+  /**
+   * Reloads once every write the app has started is committed. Apps save after they redraw, so an
+   * immediate reload can beat the last IndexedDB transaction (it did on Linux CI). Readwrite
+   * transactions on one store run in order, so an empty one completes only after the earlier ones.
+   */
+  async function reload(page: any) {
+    await page.evaluate(async () => {
+      const names = ((await indexedDB.databases()) || []).map((d) => d.name || '').filter((n) => n.startsWith('miniapp'));
+      for (const name of names) {
+        const db: IDBDatabase = await new Promise((resolve, reject) => {
+          const req = indexedDB.open(name);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (db.objectStoreNames.contains('kv')) {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('kv', 'readwrite');
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        }
+        db.close();
+      }
+    });
+    await page.reload({ waitUntil: 'networkidle0' });
+  }
+
   beforeAll(async () => {
     browser = await require('puppeteer').launch({ headless: true });
   });
@@ -45,7 +72,7 @@ run('mini-apps in a browser', () => {
     await page.waitForFunction(() => document.querySelector('.result')?.textContent?.startsWith('457.2'));
     await page.click('.star');
     await page.waitForSelector('.fav');
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     const pairs = await page.$$eval('.fav .mk-row-title', (nodes: Element[]) => nodes.map((n) => n.textContent));
     expect(pairs).toEqual(['in → cm']);
     expect(errors).toEqual([]);
@@ -63,7 +90,7 @@ run('mini-apps in a browser', () => {
     await page.$eval('dialog input[type=date]', (el: HTMLInputElement, value: string) => (el.value = value), target);
     await page.click('dialog .mk-sheet-header button.confirm');
     await page.waitForSelector('.event');
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     await page.waitForSelector('.event');
     const row = await page.$eval('.event', (el: Element) => el.textContent);
     expect(row).toContain('Launch');
@@ -134,7 +161,7 @@ run('mini-apps in a browser', () => {
     await page.click('.mk-actions.two .mk-button:first-child');
     expect(await page.$eval('.mk-error', (el: Element) => el.textContent)).toContain('Everything has been picked');
     // The list and what was picked survive a reload.
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     expect(await page.$eval('textarea', (el: HTMLTextAreaElement) => el.value)).toBe('Pizza\nSushi\nTacos');
     expect(await page.$eval('.result-card .mk-note', (el: Element) => el.textContent)).toBe('0 left');
 
@@ -151,7 +178,7 @@ run('mini-apps in a browser', () => {
     for (let i = 0; i < 3; i += 1) await page.click('.counter .plus');
     await page.click('.counter .minus');
     expect(await page.$eval('.counter-value', (el: Element) => el.textContent)).toBe('2');
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     expect(await page.$eval('.counter-value', (el: Element) => el.textContent)).toBe('2');
 
     await page.click('.mk-actions .mk-button.block');
@@ -168,7 +195,7 @@ run('mini-apps in a browser', () => {
     expect(await page.$eval('.status', (el: Element) => el.textContent)).toBe('Home leads by 1');
     await page.click('.board-actions .mk-button:first-child');
     expect(await page.$eval('.status', (el: Element) => el.textContent)).toBe('Home leads by 2');
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     expect(await texts(page, '.side-score')).toEqual(['2', '0']);
 
     // The widget page reads the same store, without touching it.
@@ -203,7 +230,7 @@ run('mini-apps in a browser', () => {
     await page.waitForSelector('.person-total');
     // $30 with the 18% dollar tip, split two ways.
     expect(await texts(page, '.person-total .amount')).toEqual(['$17.70', '$17.70']);
-    await page.reload({ waitUntil: 'networkidle0' });
+    await reload(page);
     await page.waitForSelector('.person-total');
     expect(await texts(page, '.item-row .mk-row-title')).toEqual(['Pizza']);
     expect(errors).toEqual([]);
