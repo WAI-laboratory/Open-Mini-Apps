@@ -1,8 +1,7 @@
 # Mini-apps: developer guide
 
-Small web tools that run on sobabear.com and install into Snapnote's Explore tab. A new mini-app is a
-change to this folder only: no Swift, no Snapnote release. Background: [README](../README.md).
-Contract: [contract/README.md](contract/README.md).
+Small web tools that run on sobabear.com and install into Snapnote's Explore tab. Author and ship
+new tools from this repository. [Project overview](../README.md) · [Host contract](../contract/README.md)
 
 ## Layout
 
@@ -53,6 +52,61 @@ Edit `src/`. Plain ES modules, no build step; what you see in preview is what sh
 - **Not allowed** (build fails): inline `<script>` or `on…=` attributes, `eval`/`new Function`, iframes,
   remote scripts, styles, fonts or images, root-absolute paths (`/x.js`), unknown file types.
 - Keep logic in pure modules (no DOM) so Jest can test them: see `apps/units/src/units.js`.
+
+## Native host bridge
+
+Snapnote injects a frozen `window.SnapnoteMiniApp` into the mini-app's top-level page at document
+start. The object contains a snapshot of the host context. Snapnote accepts bridge messages from
+the top-level frame at the mini-app's own origin. [Runtime contract](../contract/README.md#5-runtime-v1)
+
+### JavaScript to native
+
+| Call | Behavior |
+| --- | --- |
+| `host.ready()` or `window.SnapnoteMiniApp.ready()` | Call after the first render. This signals readiness to Snapnote and reveals the rendered content of an Explore widget. On Snapnote 8.14.1 and later, an installed app that finishes loading without signaling readiness can show a retry screen. |
+| `host.close()` or `window.SnapnoteMiniApp.close()` | Dismisses the mini-app screen. A widget ignores this call. |
+
+Both calls take zero arguments and return `undefined`. The kit treats them as no-ops in the browser.
+Use `host.inSnapnote` to show the Close button only inside the host.
+
+Load the following example as an external `app.js` module in a page containing `<main id="app"></main>`.
+
+```js
+import { h, host, render } from './kit/kit.js';
+
+const closeButton = host.inSnapnote
+  ? h('button', { type: 'button', onclick: () => host.close() }, 'Close')
+  : null;
+
+render(document.querySelector('#app'), h('p', {}, 'The tool is ready.'), closeButton);
+host.ready();
+```
+
+### Native context available to JavaScript
+
+| Fields on `window.SnapnoteMiniApp` | Meaning |
+| --- | --- |
+| `runtime`, `host`, `hostVersion` | Runtime contract version, host ID such as `snapnote-ios`, and host release version. |
+| `appId`, `appVersion` | ID and version of the running mini-app. |
+| `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
+| `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences exposed by Snapnote 8.14.1 and later. The kit derives region, measurement system, and temperature units from the locale if needed. `host.currency` is an empty string when the host provides no currency preference. |
+| `surface` | `app` for the full mini-app and `widget` for its Explore widget. Available in Snapnote 8.14.1 and later. |
+
+Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
+from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
+
+### Web APIs in the host
+
+| API | Behavior |
+| --- | --- |
+| `window.alert()`, `window.confirm()`, `window.prompt()` | Snapnote presents iOS dialogs titled with the mini-app's name. Use these on the full app screen. |
+| A user-tapped external HTTPS link | Snapnote opens the page in a Safari view. Use an anchor for external navigation. |
+| `copyText(text)` in `kit.js` | Writes text through the WebView's clipboard APIs and resolves to a boolean. Call it from a user action. |
+| `openStore({ keys: [...] })` in `store.js` | Saves data in the mini-app's isolated IndexedDB storage. Snapnote keeps the same data store across app updates. |
+| `fetch()` | Makes an HTTP request subject to the package's declared `network` origins and CSP. For example, Units calls `fetch(new URL('/api/mini-apps/v1/fx', host.platformOrigin))` and keeps the latest rates in IndexedDB. [Public HTTP endpoints](../README.md#public-http-endpoints) |
+
+Runtime v1 limits the JS bridge to lifecycle messages and read-only context. The `permissions`
+manifest field must be an empty array. [Security and trust model](security.md)
 
 ## Test it
 

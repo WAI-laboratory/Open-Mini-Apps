@@ -36,7 +36,7 @@ The host verifies the Ed25519 catalog signature and each package's size and SHA-
 installation. Each installed mini-app has its own sandbox and persistent storage. Network access is
 limited to declared origins, and most tools work offline. [Security and trust model](docs/security.md)
 
-## Public endpoints and developer APIs
+## Public HTTP endpoints
 
 Public routes are served at `https://sobabear.com`.
 
@@ -48,9 +48,20 @@ Public routes are served at `https://sobabear.com`.
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates`, and `source` with CORS and no API key. |
 
-Inside Snapnote, `window.SnapnoteMiniApp` exposes the host and app versions, locale, platform origin,
-and the `ready()` and `close()` methods. The kit provides localization, UI helpers, and IndexedDB
-storage for mini-app authors. [Runtime contract](contract/README.md#5-runtime-v1) · [Developer guide](docs/developer-guide.md)
+## JavaScript bridge to the native host
+
+Snapnote injects the read-only `window.SnapnoteMiniApp` object before the mini-app's JavaScript
+runs. Use the kit's `host` wrapper to keep the same code working in the browser.
+
+| Mini-app code | Native behavior in Snapnote |
+| --- | --- |
+| `host.ready()` | Signals that the first render is ready. Snapnote hides the loading indicator or reveals the widget content. |
+| `host.close()` | Dismisses the mini-app screen. In a widget, this call has no effect. |
+| `window.SnapnoteMiniApp` fields | Read the host ID and version, app ID and version, locale, and platform origin. Newer hosts also provide formatting preferences and the current surface. |
+
+For working examples, field names, and WebView features such as native dialogs and clipboard
+writes, see the [developer guide](docs/developer-guide.md#native-host-bridge) and the
+[runtime contract](contract/README.md#5-runtime-v1).
 
 ## Build a mini-app
 
