@@ -103,7 +103,7 @@ every network interface so your phone can reach it. Use `--local` on networks yo
 
 ## Run a pull request by number
 
-Every pull request gets a preview a few minutes after it is opened or updated:
+Every pull request gets a preview a few minutes after it is opened or updated (`PR preview build`, then `PR preview publish`):
 
 1. **PR preview build** runs on the pull request, with no secrets, and writes the same files as
    `npm run miniapps -- dev --out preview --packages-only`. For a first-time contributor from a
