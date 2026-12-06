@@ -6,12 +6,10 @@
   // https://open-mini-apps.<account>.workers.dev, for checking a deploy before it serves sobabear.com.
   "workers_dev": true,
   // sobabear.com is shared with the blog on Vercel: only these paths come here (docs/deploy.md).
-  // Enable them once the sobabear.com zone is active in this Cloudflare account; a deploy with routes
-  // for a zone the account does not have fails.
-  // "routes": [
-  //   { "pattern": "sobabear.com/mini-apps*", "zone_name": "sobabear.com" },
-  //   { "pattern": "sobabear.com/api/mini-apps/*", "zone_name": "sobabear.com" }
-  // ],
+  "routes": [
+    { "pattern": "sobabear.com/mini-apps*", "zone_name": "sobabear.com" },
+    { "pattern": "sobabear.com/api/mini-apps/*", "zone_name": "sobabear.com" }
+  ],
   "assets": {
     // Built by `npm run build` (tools/site.js) from public/ and the signed catalog.
     "directory": "./dist",

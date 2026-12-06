@@ -71,23 +71,29 @@ The domain is registered at Squarespace (formerly Google Domains); only the name
 
 ### 3. Deploy the Worker from GitHub
 
-1. Workers & Pages → Create → Import a repository → connect GitHub. When GitHub asks which
+1. Workers & Pages → Create application → GitHub. When GitHub asks which
    repositories the Cloudflare app may access, choose **Only select repositories →
    WAI-laboratory/Open-Mini-Apps**.
-2. Build settings: build command `npm run build`, deploy command `npx wrangler deploy`, root `/`,
-   production branch `main`.
-3. Settings → Build → **turn off builds for non-production branches**. Pull requests come from forks;
+2. Use Worker name `open-mini-apps`, build command `npm run build`, deploy command
+   `npx wrangler deploy`, repository root `/`, and production branch `main`.
+3. Settings → Build → Branch control → **turn off Enable Preview Builds**. Pull requests come from forks;
    their code must never run with Cloudflare credentials. GitHub CI already builds every pull request.
 4. After the first build, check the workers.dev address it prints:
    ```bash
-   W=https://open-mini-apps.<your-subdomain>.workers.dev
-   curl -sI $W/mini-apps/v1/catalog.json | grep -iE 'HTTP|cache-control'
-   curl -s  $W/api/mini-apps/v1/fx | head -c 80
+   W='https://open-mini-apps.<your-subdomain>.workers.dev'
+   units=/mini-apps/v1/apps/com.sobabear.units/1.1.0
+   curl -fsSI "$W/mini-apps/v1/catalog.json"   # 200, max-age=60
+   curl -fsSI "$W$units/package.zip"            # 200, immutable
+   curl -fsSL -D - -o /dev/null "$W$units/web/"  # 200, CSP with connect-src 'self' https://sobabear.com
+   curl -fsS "$W/api/mini-apps/v1/fx"          # JSON with base, date, rates and source
+   curl -fsS "$W/mini-apps/v1/catalog.json" | cmp - public/mini-apps/v1/catalog.json
+   curl -fsS "$W$units/package.zip" | cmp - "public$units/package.zip"
    ```
+   Both `cmp` commands should exit successfully. Run them from the repository root.
 
 ### 4. Take over the mini-app paths
 
-Uncomment `routes` in `wrangler.jsonc`, commit and push. The next deploy attaches:
+Declare `routes` in `wrangler.jsonc`, commit and push. The next deploy attaches:
 
 - `sobabear.com/mini-apps*`
 - `sobabear.com/api/mini-apps/*`
