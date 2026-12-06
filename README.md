@@ -1,21 +1,37 @@
 # Open Mini Apps
 
 Open Mini Apps is an open-source collection of small web tools, including unit converters,
-countdowns, bill splitters, and developer utilities. Run them in a browser or install them from the
-Mini-App Store in [Snapnote for iOS](https://apps.apple.com/app/id1607455034).
+countdowns, bill splitters, and developer utilities. Run them in a browser or install your
+favorites in OpenMiniApp for Android and Snapnote for iOS.
+
+[Get OpenMiniApp on Google Play](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) ·
+[Get Snapnote on the App Store](https://apps.apple.com/app/id1607455034) ·
+[Browse the web directory](https://sobabear.com/mini-apps/)
 
 This repository contains the apps' HTML, CSS, and JavaScript, a shared developer kit, a host contract,
-and the tools for building, signing, and deploying releases. [Browse the live directory](https://sobabear.com/mini-apps/).
+and the tools for building, signing, and deploying releases.
 
-> **Status: early preview.** The first host app, [Snapnote](https://apps.apple.com/app/id1607455034) for iOS,
-> has shipped the mini-app store since 8.14. We are onboarding contributors gradually, so expect a few
-> days for a review.
+## Install and run mini-apps
 
-## What users see in Snapnote
+| Where | How to start |
+| --- | --- |
+| **OpenMiniApp 1.1.0 on Android 9 or later** | Open **Explore → Store**, choose a mini-app, and tap **Get**. |
+| **Snapnote 8.14 or later for iOS** | Open **Explore → Mini-App Store**, choose a mini-app, and tap **Get**. |
+| **Web browser** | In the [directory](https://sobabear.com/mini-apps/), choose a mini-app and select **Open in browser**. |
 
-Open **Explore → Mini-App Store** in Snapnote 8.14 or later. The store lists published mini-apps and
-their details. Tap **Get** to install a mini-app, then **Open** to run it in Snapnote. Installed
-tools appear in Explore and keep their own storage across launches and updates.
+Installed tools appear in Explore. The store identifies tools that work offline and ones that
+need a connection for some features. Units, for example, converts lengths offline and uses an
+online exchange-rate feed for currency conversions.
+
+### OpenMiniApp for Android
+
+| Explore | Mini-App Store | Units offline |
+| :---: | :---: | :---: |
+| <img src="docs/images/openminiapp-android-explore.png" width="235" alt="OpenMiniApp Explore showing installed tools"> | <img src="docs/images/openminiapp-android-store.png" width="235" alt="Android Mini-App Store with search, categories, and offline labels"> | <img src="docs/images/openminiapp-android-units-offline.png" width="235" alt="Units converting one inch to 2.54 centimeters while offline on Android"> |
+
+OpenMiniApp 1.1.0 screenshots captured on a Pixel 8 emulator using the public catalog.
+
+### Snapnote for iOS
 
 | Mini-App Store | App details | Running in Snapnote |
 | :---: | :---: | :---: |
@@ -29,10 +45,10 @@ Screenshots from Snapnote 8.14.0 on an iPhone simulator using the live catalog.
    package, and tests. A maintainer reviews and merges the change.
 2. A maintainer publishes a version and signs the catalog. Pushing the generated catalog and
    versioned packages to `main` deploys them together to Cloudflare. [Publishing guide](docs/publishing.md)
-3. Snapnote fetches the catalog when the store opens and shows compatible listings on refresh. That
-   catalog update lets users install new tools or update existing ones without a new Snapnote release.
+3. OpenMiniApp and Snapnote refresh the signed catalog and show compatible listings. Users can
+   install or update mini-apps as signed releases become available, independently of host app releases.
 
-The host verifies the Ed25519 catalog signature and each package's size and SHA-256 before
+Both hosts verify the Ed25519 catalog signature and each package's size and SHA-256 before
 installation. Each installed mini-app has its own sandbox and persistent storage. Network access is
 limited to declared origins, and most tools work offline. [Security and trust model](docs/security.md)
 
@@ -58,18 +74,19 @@ Snapnote on iOS and OpenMiniApp on Android use the same injected `window.Snapnot
 | API | Purpose | Availability |
 | --- | --- | --- |
 | `host.ready()`, `host.close()`, read-only host context | Signal the first render, dismiss the mini-app, or read host and locale settings. | Runtime 1 and 2 |
-| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Runtime 2 development builds |
-| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Runtime 2 development builds |
-| `media.saveToLibrary()`, `share.open()` | Save an edited file to Photos or open the system share sheet. | Runtime 2 development builds and supported devices |
+| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Compatible Runtime 2 packages |
+| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Compatible Runtime 2 packages |
+| `media.saveToLibrary()`, `share.open()` | Save an edited file to the photo library or open the system share sheet. | Compatible Runtime 2 packages and supported devices |
 
-The public catalog currently serves Runtime 1. Native media controls check
-`window.SnapnoteMiniApp.capabilities` for the operation they need. See the
+OpenMiniApp 1.1.0 implements Runtime 2. The public catalog currently serves Runtime 1 tools.
+Runtime 2 packages require a compatible signed release, and mini-apps check
+`window.SnapnoteMiniApp.capabilities` before using a native media operation. See the
 [developer guide](docs/developer-guide.md#native-host-bridge) and the
 [native media API reference](docs/native-media-bridge.md).
 
 ## Build a mini-app
 
-Requirements: Node.js 22 or later.
+Use Node.js 22 or later.
 
 ```bash
 git clone https://github.com/WAI-laboratory/Open-Mini-Apps.git
@@ -81,10 +98,10 @@ npm run miniapps -- preview tip-split        # http://localhost:4300, with the s
 npm run miniapps -- dev                       # run it in Snapnote / OpenMiniApp on your phone, live
 ```
 
-`dev` serves your working tree to the host apps' developer mode (Settings → tap Version 7 times →
-Mini-App Developer). You can run an unpublished app on a real device, have it reload when you save,
-and read its console in your terminal, all without a commit or a pull request. Once you open a
-pull request, anyone can run it by number: Settings → Mini-App Developer → Pull Request.
+On host builds with Developer Mode, `dev` serves your working tree to **Settings → tap Version
+7 times → Mini-App Developer**. You can run an unpublished app on a device, have it reload on save,
+and read its console in your terminal. When a pull request preview is available, enter its number
+under **Mini-App Developer → Pull Request**.
 [Test in a real host](docs/host-developer-mode.md)
 
 Edit `apps/tip-split/src/`. Then:
@@ -105,8 +122,8 @@ context), and the [contract](contract/README.md) defines every field and limit.
    its tests; changes to the kit, contract or tooling are separate pull requests.
 2. CI checks the manifest, builds the package (offline, CSP and size rules), runs the tests, and
    verifies the published catalog.
-3. A maintainer reviews the code and the screenshots. Read [CONTRIBUTING.md](CONTRIBUTING.md) for what
-   we accept and what we look for.
+3. A maintainer reviews the code and screenshots. Allow a few days for review. Read
+   [CONTRIBUTING.md](CONTRIBUTING.md) for what we accept and what we look for.
 4. After merge, a maintainer publishes it. It appears in compatible hosts and the web directory
    once the signed release is deployed.
 
@@ -124,17 +141,6 @@ worker/              Cloudflare APIs for exchange rates, analytics and universal
 test/                Jest tests: contract, pipeline, apps, browser flows
 docs/                developer guide, host developer mode, publishing, security, deploy, design records
 ```
-
-## Host apps
-
-| Host | Platform | Status |
-|---|---|---|
-| Snapnote | iOS | 8.14 and later (Explore → Mini-App Store) |
-| OpenMiniApp | Android | Development build with Runtime 1 and the Runtime 2 media implementation |
-
-A host implements the [contract](contract/README.md): it fetches the catalog, verifies the signature,
-installs packages and runs them under the runtime rules. The shared fixtures in `contract/fixtures/`
-let any implementation prove it accepts and rejects the same inputs.
 
 ## License
 

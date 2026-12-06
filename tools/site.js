@@ -67,8 +67,12 @@ ${scripts.map((src) => `<script src="${esc(src)}" defer></script>`).join('\n')}
 `;
 }
 
-function hostLinks() {
-  return config.hosts
+function availableHosts(app) {
+  return config.hosts.filter((host) => !app?.hosts || app.hosts.includes(host.id));
+}
+
+function hostLinks(app) {
+  return availableHosts(app)
     .map((h) => `<a class="button secondary" href="${esc(h.url)}">Get ${esc(h.name)} (${esc(h.platform)})</a>`)
     .join('\n');
 }
@@ -126,6 +130,7 @@ function directoryPage(catalog) {
     scripts: [`${SITE_ASSETS}/directory.js`, `${SITE_ASSETS}/analytics.js`],
     body: `<h1>Mini-apps</h1>
 <p class="lead">Open any of them in the browser, or install them in a host app, where most keep working offline.</p>
+<p class="actions">${hostLinks()}</p>
 <div class="filters">
 <input type="search" id="q" placeholder="Search mini-apps" aria-label="Search mini-apps">
 <div class="chips" role="group" aria-label="Categories">
@@ -153,7 +158,7 @@ function appPage(app, catalog) {
     description: app.description.en,
     url: app.canonicalUrl,
     applicationCategory: `${categoryName}Application`,
-    operatingSystem: 'Web, iOS',
+    operatingSystem: ['Web', ...availableHosts(app).map((host) => host.platform)].join(', '),
     softwareVersion: app.version,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
@@ -180,7 +185,7 @@ ${app.icon.url ? `<img class="icon large" src="${esc(published.sitePath(app.icon
 <h1>${esc(app.name.en)}</h1>
 <p class="lead">${esc(app.subtitle.en)}</p>
 <p class="actions"><a class="button" href="/mini-apps/${esc(app.slug)}/launch" ${clickAttributes(app, 'browser_open_clicked')}>Open in browser</a>
-${hostLinks()}</p>
+${hostLinks(app)}</p>
 </div>
 </header>
 <section>

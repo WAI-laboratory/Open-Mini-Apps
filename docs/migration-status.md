@@ -27,6 +27,7 @@ apps for iOS and Android will join Snapnote.
 
 | Step | Result |
 |---|---|
+| Android host | [OpenMiniApp 1.1.0](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) is on Google Play and uses the signed catalog. |
 | Repository created from MyBlog's mini-app files, fresh history | `main`, commits `486958a` … `042d6af` |
 | Flat layout: `apps/ kit/ template/ contract/ tools/ test/ worker/` | `verify: ok`; Jest 173 pass; browser 17 pass |
 | Origin and host settings in one file | `site.config.json` (origin `https://sobabear.com`) |
@@ -110,9 +111,6 @@ countdowns 1.2.1, devtools 1.0.2, pick 1.1.1, split 1.1.1, units 1.1.1.
 - **Open Mini Apps iOS app**: a new Tuist project in Edison reusing `Projects/MiniAppKit` (host id such as
   `openminiapp-ios` added to `HOSTS` in `tools/lib/contract.js`); its App ID goes into
   `site.config.json` → `appLinks.appIDs` and into MyBlog's association file.
-- **Android host**: nothing exists yet. Port catalog verification (Ed25519), the strict ZIP reader,
-  the installer and a WebView runtime with per-app origins and storage; prove it with
-  `contract/fixtures/`.
 - **Scale**: Workers Free allows 20,000 files per deploy (about 1,000 published versions); move
   `public/mini-apps/v1/apps/` to R2 before then. The whole-catalog signature should be split into an
   index plus per-app listings once there are a few hundred apps.

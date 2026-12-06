@@ -7,6 +7,12 @@
   "repository": "https://github.com/WAI-laboratory/Open-Mini-Apps",
   "hosts": [
     {
+      "id": "openminiapp-android",
+      "name": "OpenMiniApp",
+      "platform": "Android",
+      "url": "https://play.google.com/store/apps/details?id=com.sobabear.openminiapp"
+    },
+    {
       "id": "snapnote-ios",
       "name": "Snapnote",
       "platform": "iOS",

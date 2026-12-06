@@ -7,13 +7,13 @@ and session-scoped handles.
 | Environment | Availability |
 | --- | --- |
 | Public Open Mini Apps catalog | Runtime 1 today. Use the [lifecycle bridge](developer-guide.md#native-host-bridge) for published packages. |
-| OpenMiniApp for Android | Runtime 2 is implemented in the 1.1.0 development build. Gallery export requires Android 10 (API 29) or later. |
+| [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.1.0 implements Runtime 2 for compatible signed packages. Gallery export requires Android 10 (API 29) or later. |
 | Snapnote for iOS | Runtime 2 is implemented in development. The build's approved-capability list is empty by default. Released builds need to enable the specific approved operations. |
 | Browser or Snapnote Explore widget | The native media API requires an installed package on the full app screen. |
 
 ## Manifest
 
-This excerpt targets Android development builds. The publisher validates Runtime 2 manifests.
+This example targets OpenMiniApp for Android 1.1.0. The publisher validates Runtime 2 manifests.
 Use a compatible test host and a signed test catalog to exercise the native calls. The public
 catalog currently offers Runtime 1 packages.
 
