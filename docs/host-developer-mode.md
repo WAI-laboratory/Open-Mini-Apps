@@ -117,7 +117,8 @@ Every pull request gets a preview a few minutes after it is opened or updated:
 3. In the host: **Settings → Mini-App Developer → Pull Request**, enter the number, and tap **Run**.
    **Reload** fetches the newest build after you push again. GitHub Pages takes a minute or two to
    update.
-4. When the pull request closes, **PR preview cleanup** deletes its preview.
+4. After the pull request closes, **PR preview cleanup** deletes its preview within an hour. It runs
+   from `main` every hour, and maintainers can run it from the Actions tab.
 
 A preview is a static copy (`"live": false`), so the host doesn't reload on save and the console
 stays on the device. Use Web Inspector or `chrome://inspect` instead. The published catalog adds

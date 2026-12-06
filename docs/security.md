@@ -90,5 +90,6 @@ treats the artifact as data:
 - every package's size and SHA-256 match its listing;
 - the published copy has no `webUrl` or icon URLs, so no HTML or SVG is ever published.
 
-**PR preview cleanup** (`pull_request_target`, closed) checks out only `gh-pages`. Nothing in these
+**PR preview cleanup** runs from `main` on a schedule, reads the open pull requests through the API and
+checks out only `gh-pages`. No workflow here uses `pull_request_target`. Nothing in these
 workflows signs anything or touches the production catalog.

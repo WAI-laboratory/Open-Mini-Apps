@@ -1,35 +1,50 @@
 name: PR preview cleanup
 
-# Removes a closed pull request's preview from GitHub Pages. pull_request_target
-# runs main's workflow with write access; it checks out only the Pages branch,
-# never the pull request's code.
+# Removes the GitHub Pages previews of pull requests that are no longer open.
+# Runs from main every hour and by hand (Actions → PR preview cleanup → Run
+# workflow). It reads the open pull requests through the API and checks out
+# only the Pages branch, never a pull request's code.
 
 on:
-  pull_request_target:
-    types: [closed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: pr-preview-pages
   cancel-in-progress: false
 
 jobs:
-  remove:
+  prune:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           ref: gh-pages
-      - name: Delete pr/<number>
+      - name: Delete previews of closed pull requests
         env:
-          NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          if [ ! -d "pr/${NUMBER}" ]; then echo "no preview"; exit 0; fi
+          if [ ! -d pr ]; then echo "no previews"; exit 0; fi
+          open=$(gh pr list --repo "$REPO" --state open --limit 1000 --json number --jq '.[].number')
+          removed=""
+          for dir in pr/*/; do
+            n=$(basename "$dir")
+            case "$n" in ''|*[!0-9]*) continue ;; esac
+            if ! printf '%s\n' $open | grep -qx "$n"; then
+              git rm -rq "pr/$n"
+              removed="$removed #$n"
+            fi
+          done
+          if [ -z "$removed" ]; then echo "nothing to remove"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -rq "pr/${NUMBER}"
-          git commit -q -m "Remove the preview of pull request #${NUMBER}"
+          git commit -q -m "Remove previews of closed pull requests:$removed"
           git push -q origin gh-pages
+          echo "removed:$removed"
