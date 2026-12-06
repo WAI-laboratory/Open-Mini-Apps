@@ -73,12 +73,16 @@ function hostLinks() {
     .join('\n');
 }
 
+function clickAttributes(app, event) {
+  return `data-miniapp-event="${event}" data-miniapp-id="${esc(app.id)}" data-miniapp-version="${esc(app.version)}"`;
+}
+
 function appCard(app) {
   const haystack = [...Object.values(app.name), ...Object.values(app.subtitle), ...Object.values(app.description), ...app.tags].join(' ').toLowerCase();
   const icon = app.icon.url
     ? `<img class="icon" src="${esc(published.sitePath(app.icon.url))}" alt="" width="56" height="56">`
     : `<span class="icon" aria-hidden="true"></span>`;
-  return `<a class="card" href="/mini-apps/${esc(app.slug)}/" data-category="${esc(app.category)}" data-search="${esc(haystack)}">
+  return `<a class="card" href="/mini-apps/${esc(app.slug)}/" ${clickAttributes(app, 'app_card_clicked')} data-category="${esc(app.category)}" data-search="${esc(haystack)}">
 ${icon}<span class="copy"><strong>${esc(app.name.en)}</strong><span>${esc(app.subtitle.en)}</span><span class="meta">${esc(OFFLINE_LABEL[app.offline])}</span></span>
 </a>`;
 }
@@ -119,7 +123,7 @@ function directoryPage(catalog) {
     description: 'Every published mini-app, with what it does, what it stores, and whether it works offline.',
     canonical: `${config.origin}/mini-apps`,
     jsonLd,
-    scripts: [`${SITE_ASSETS}/directory.js`],
+    scripts: [`${SITE_ASSETS}/directory.js`, `${SITE_ASSETS}/analytics.js`],
     body: `<h1>Mini-apps</h1>
 <p class="lead">Open any of them in the browser, or install them in a host app, where most keep working offline.</p>
 <div class="filters">
@@ -168,13 +172,14 @@ function appPage(app, catalog) {
     description: app.subtitle.en,
     canonical: app.canonicalUrl,
     jsonLd,
+    scripts: [`${SITE_ASSETS}/analytics.js`],
     body: `<nav class="meta" aria-label="Breadcrumb"><a href="/mini-apps/">Mini-apps</a> / ${esc(app.name.en)}</nav>
 <header class="app-hero">
 ${app.icon.url ? `<img class="icon large" src="${esc(published.sitePath(app.icon.url))}" alt="" width="96" height="96">` : ''}
 <div>
 <h1>${esc(app.name.en)}</h1>
 <p class="lead">${esc(app.subtitle.en)}</p>
-<p class="actions"><a class="button" href="/mini-apps/${esc(app.slug)}/launch">Open in browser</a>
+<p class="actions"><a class="button" href="/mini-apps/${esc(app.slug)}/launch" ${clickAttributes(app, 'browser_open_clicked')}>Open in browser</a>
 ${hostLinks()}</p>
 </div>
 </header>

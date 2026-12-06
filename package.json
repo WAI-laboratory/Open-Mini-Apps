@@ -14,7 +14,7 @@
     "test": "jest",
     "test:browser": "MINIAPPS_BROWSER=1 jest test/browser.test.ts test/ecosystem-apps.browser.test.ts",
     "build": "node tools/site.js",
-    "dev": "node tools/site.js && wrangler dev",
+    "dev": "node tools/site.js && wrangler dev --infer-origin-from-routes=false",
     "deploy": "node tools/site.js && wrangler deploy"
   },
   "devDependencies": {

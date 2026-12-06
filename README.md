@@ -48,6 +48,9 @@ Public routes are served at `https://sobabear.com`.
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates`, and `source` with CORS and no API key. |
 
+The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
+aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
+
 ## JavaScript bridge to the native host
 
 Snapnote on iOS and OpenMiniApp on Android use the same injected `window.SnapnoteMiniApp` object.
@@ -110,7 +113,7 @@ contract/            the spec, JSON Schemas, trusted public keys and shared test
 releases.json        what has been published (written by `publish`; never edit by hand)
 public/mini-apps/v1/ signed catalog, packages and browser copies (generated; never edit by hand)
 tools/               the CLI (`npm run miniapps -- <command>`) and the website build
-worker/              Cloudflare Worker: exchange-rate API and universal-link association
+worker/              Cloudflare APIs for exchange rates, analytics and universal-link association
 test/                Jest tests: contract, pipeline, apps, browser flows
 docs/                developer guide, publishing, security, deploy, design records
 ```

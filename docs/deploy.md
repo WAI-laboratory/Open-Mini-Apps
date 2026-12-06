@@ -1,7 +1,7 @@
 # Deploying on Cloudflare
 
 The catalog, the packages and the directory pages are static files. A small Worker answers
-`/api/mini-apps/v1/fx` (exchange rates for Units) and, on its own hostnames,
+`/api/mini-apps/v1/fx` (exchange rates for Units), the [analytics APIs](analytics.md), and, on its own hostnames,
 `/.well-known/apple-app-site-association`. Everything is configured in [`wrangler.jsonc`](../wrangler.jsonc).
 
 ```
@@ -34,8 +34,8 @@ until MyBlog's copy is deleted. Keep that copy until the Cloudflare routes have 
 
 ## Cost
 
-Free plan. Static asset requests are served without running the Worker; the Worker (fx) has 100,000
-requests a day, and fx responses are cached at the edge for six hours. Workers Free allows 20,000 files
+Free plan. Static asset requests are served without running the Worker. The API routes share the
+Workers Free limit of 100,000 requests a day, and fx responses are cached at the edge for six hours. Workers Free allows 20,000 files
 per deployment; each published version adds about 14, so move `public/mini-apps/v1/apps/` to R2 before
 roughly 1,000 versions. `_headers` allows 100 rules; `npm run build` fails before that limit.
 
