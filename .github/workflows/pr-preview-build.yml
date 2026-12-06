@@ -37,7 +37,8 @@ jobs:
       - name: Record the pull request number
         env:
           NUMBER: ${{ github.event.pull_request.number }}
-        run: echo "{\"number\": ${NUMBER}}" > preview/pull-request.json
+        run: |
+          printf '{"number": %d}\n' "$NUMBER" > preview/pull-request.json
       - uses: actions/upload-artifact@v4
         with:
           name: pr-preview
