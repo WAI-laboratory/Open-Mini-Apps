@@ -67,7 +67,7 @@ describe('mini-app contract', () => {
     expect(() => contract.validateSourceManifest({ ...units(), id: 'Units' }, {})).toThrow(/reverse-DNS/);
     expect(() => contract.validateSourceManifest({ ...units(), slug: 'v1' }, {})).toThrow(/reserved/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['camera'] }, {})).toThrow(/permissions/);
-    expect(() => contract.validateSourceManifest({ ...units(), runtime: 2 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 3 }, {})).toThrow(/runtime/);
     expect(() => contract.validateSourceManifest(units(), { slugFromFolder: 'other' })).toThrow(/must match its folder/);
   });
 

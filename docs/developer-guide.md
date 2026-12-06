@@ -125,7 +125,8 @@ const canPickPhotos = native?.capabilities?.includes('media.pick') ?? false;
 ```
 
 See the [native media API reference](native-media-bridge.md) for host availability, manifest fields,
-method arguments, Promise results, and browser fallback. See the [security and trust model](security.md)
+method arguments, Promise results, and browser fallback. [Media Prep](../apps/media-prep/miniapp.json)
+is a draft example. See the [security and trust model](security.md)
 for the public Runtime 1 platform.
 
 ## Test it

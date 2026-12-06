@@ -1,7 +1,7 @@
 # Mini-app contract, v1
 
 The agreement between **Open Mini Apps** (this repository, the publisher) and the **host apps** (Snapnote and others). This file is the
-source of truth; both implementations follow it:
+source of truth for the publisher and each host:
 
 | Concern | This repository | MiniAppKit (Snapnote and other iOS hosts, Edison `Projects/MiniAppKit`) |
 |---|---|---|
@@ -15,9 +15,9 @@ Machine-readable shapes: [`miniapp.schema.json`](miniapp.schema.json) (source ma
 [`catalog.schema.json`](catalog.schema.json) (catalog envelope and payload). A Jest test keeps their
 enums in step with the validator.
 
-**Changing the contract:** change both implementations, regenerate the fixtures, copy them to
-Snapnote, and run both test suites. A change that an older Snapnote cannot read needs a new
-`runtime` number (see "Compatibility").
+**Changing the contract.** Update the publisher and the hosts that support the change. Update and
+copy shared fixtures when a change affects their cases. A capability that existing hosts cannot
+provide needs a new `runtime` number and a compatible host declaration (see [Compatibility](#6-compatibility)).
 
 ## 1. Identifiers
 
@@ -47,12 +47,12 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `entry` | packaged apps: the HTML entry, usually `index.html` |
 | `widget` | optional, packaged apps only: `{ "entry": "widget.html", "size": "small" \| "medium" }`. A second page the host shows as a widget above its tools (§5 "Widgets"). Fixed per version, like `entry` |
 | `remote.url` | remote apps: an https URL on `sobabear.com` |
-| `runtime` | the runtime contract the app needs; `1` today |
+| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md) |
 | `minimumHostVersion` | optional Snapnote iOS version (`8.14.0`), compared with Snapnote's release marketing version. Kept because Snapnote 8.14.0 reads only this field; it is the legacy alias of `hostVersions["snapnote-ios"]` and must match it when both are set |
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | must be `[]` in runtime 1 |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native operations](../docs/native-media-bridge.md#operations) the package uses. These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -231,6 +231,13 @@ later"). New capabilities arrive as a new `runtime` number; an app that needs th
 older Snapnote builds show it as unavailable instead of running it badly. Unknown execution
 modes (for example a future `native-plugin`) decode and are shown as unavailable.
 
+Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
+target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and
+`network` to `[]`. Omit `widget`. For Snapnote, also use the actual approved release minimum
+in the iOS host requirements. Hosts match the package runtime and permissions against the signed
+listing before installing. The [media bridge contract](../docs/native-media-bridge.md) defines how
+hosts expose declared operations.
+
 ## 7. Hosts
 
 Apps that host mini-apps, by the id they send as `host` and match in `hosts` and `hostVersions`. The
@@ -240,6 +247,7 @@ ships.
 | Host id | App | Origin scheme | Version compared |
 |---|---|---|---|
 | `snapnote-ios` | Snapnote for iOS (MiniAppKit, `Projects/MiniAppKit` in Edison) | `snapnote-miniapp` | the release marketing version (8.14.0, 8.14.1…) |
+| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2) |
 
 A web or browser-extension host cannot install packages (an extension may not run downloaded code); it
 would show `remote-web` apps, or the `web/` copies, each on its own origin.

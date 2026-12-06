@@ -9,7 +9,7 @@
  */
 
 const CONTRACT_VERSION = 1;
-const RUNTIME_VERSION = 1;
+const RUNTIME_VERSION = 2;
 
 /** The envelope `format` and the string prepended to the payload before signing. */
 const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
@@ -32,7 +32,8 @@ const WIDGET_SIZES = ['small', 'medium'];
  * Snapnote iOS minimum: Snapnote 8.14.0 reads only that field and ignores
  * `hosts`, so it stays the legacy alias of `hostVersions["snapnote-ios"]`.
  */
-const HOSTS = ['snapnote-ios'];
+const ANDROID_HOST = 'openminiapp-android';
+const HOSTS = ['snapnote-ios', ANDROID_HOST];
 const LEGACY_HOST = 'snapnote-ios';
 const HOST_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 /**
@@ -46,8 +47,10 @@ const HOSTS_AWARE_LEGACY_VERSION = '8.14.1';
  * so a listing outside this list would install nowhere.
  */
 const REMOTE_ORIGINS = [require('./config').origin];
-/** Permissions a runtime-1 host can grant. None exist yet: see ADR 0006. */
-const PERMISSIONS = [];
+const MEDIA_PERMISSIONS = [
+  'media.pick', 'media.preview', 'image.resize', 'image.convert', 'video.trim',
+  'media.saveToLibrary', 'share.open',
+];
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
   utilities: { en: 'Utilities', ko: '유틸리티' },
@@ -243,7 +246,10 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network must be a list of https origins (no paths)');
   if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
   if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
-  if (!Array.isArray(m.permissions) || m.permissions.some((p) => !PERMISSIONS.includes(p))) problems.push('permissions must be empty in runtime 1');
+  if (!validPermissions(m.runtime, m.permissions)) problems.push('permissions must be empty in runtime 1 or a unique list of media capabilities in runtime 2');
+  if (m.runtime === 2 && !validMediaListing(m)) {
+    problems.push('runtime 2 requires an offline packaged-web app for explicitly listed Android or Snapnote hosts, without a widget');
+  }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
     problems.push('privacy needs collectsData (boolean) and a localized summary');
@@ -328,14 +334,34 @@ function validatePackageManifest(manifest) {
   if (!APP_ID.test(m.id || '')) problems.push('id');
   if (!parseSemver(m.version)) problems.push('version');
   if (pathProblem(m.entry)) problems.push('entry');
-  if (!Number.isInteger(m.runtime) || m.runtime < 1) problems.push('runtime');
+  if (!Number.isInteger(m.runtime) || m.runtime < 1 || m.runtime > RUNTIME_VERSION) problems.push('runtime');
   if (!OFFLINE_LEVELS.includes(m.offline)) problems.push('offline');
   if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network');
-  if (!Array.isArray(m.permissions)) problems.push('permissions');
+  if (!validPermissions(m.runtime, m.permissions)) problems.push('permissions');
+  if (m.runtime === 2 && !validMediaPackage(m)) problems.push('runtime 2 requires an offline package without a widget');
   if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
   if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
   if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
   return m;
+}
+
+function validPermissions(runtime, permissions) {
+  if (!Array.isArray(permissions)) return false;
+  if (runtime !== 2) return permissions.length === 0;
+  return new Set(permissions).size === permissions.length && permissions.every((p) => MEDIA_PERMISSIONS.includes(p));
+}
+
+function validMediaPackage(manifest) {
+  return manifest.offline === 'full' && Array.isArray(manifest.network) &&
+    manifest.network.length === 0 && manifest.widget === undefined;
+}
+
+function validMediaListing(listing) {
+  return validMediaPackage(listing) && listing.executionMode === 'packaged-web' &&
+    Array.isArray(listing.hosts) && listing.hosts.length > 0 &&
+    new Set(listing.hosts).size === listing.hosts.length && listing.hosts.every((host) => HOSTS.includes(host)) &&
+    Boolean(parseSemver(listing.minimumHostVersion)) &&
+    compareSemver(listing.minimumHostVersion, HOSTS_AWARE_LEGACY_VERSION) >= 0;
 }
 
 /** Checks the signed catalog payload. Unknown fields are allowed for forward compatibility. */
@@ -359,6 +385,9 @@ function validateCatalogPayload(payload) {
     if (!parseSemver(app.version)) problems.push(`${where}: version`);
     if (!isLocalized(app.name) || !isLocalized(app.description)) problems.push(`${where}: name/description`);
     if (!LISTING_STATUSES.includes(app.status)) problems.push(`${where}: status`);
+    if (app.runtime === 2 && (!validMediaListing(app) || !validPermissions(2, app.permissions))) {
+      problems.push(`${where}: runtime 2 requirements/permissions`);
+    }
     if (app.executionMode === 'packaged-web') {
       const pkg = app.package || {};
       if (typeof pkg.url !== 'string' || !Number.isInteger(pkg.size) || !SHA256_HEX.test(pkg.sha256 || '')) {
@@ -414,7 +443,7 @@ module.exports = {
   OFFLINE_LEVELS,
   PACKAGE_LIMITS,
   PACKAGE_MANIFEST,
-  PERMISSIONS,
+  MEDIA_PERMISSIONS,
   REMOTE_ORIGINS,
   RESERVED_SLUGS,
   RUNTIME_VERSION,

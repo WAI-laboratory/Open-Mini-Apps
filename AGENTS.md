@@ -23,7 +23,8 @@ Rules that are enforced (the build fails otherwise):
 - plain ES modules under `src/`; import the kit as `./kit/kit.js` and `./kit/store.js`;
 - no inline scripts or handlers, no eval, no iframes, no remote assets, relative paths only;
 - `network` empty unless a feature needs a server (then `offline: "partial"` and an https origin);
-- `permissions: []`, `runtime: 1`, `ageRating: "4+"`;
+- `ageRating: "4+"`; use `permissions: []` and `runtime: 1` by default. For native
+  media tools, follow [the runtime 2 contract](docs/native-media-bridge.md);
 - `category` is the app's section in Snapnote and on the website: pick the broadest fit from
   `CATEGORIES`. `tags` feed search: add the words people would type, in English and Korean;
 - durable data via `openStore({ keys: [...] })` (IndexedDB), never only localStorage; list every key the app

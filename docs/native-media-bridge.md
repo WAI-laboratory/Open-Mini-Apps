@@ -13,9 +13,9 @@ and session-scoped handles.
 
 ## Manifest
 
-This excerpt targets Android development builds. The publisher on the default branch currently
-accepts Runtime 1. Use a Runtime 2 toolchain and a compatible test host before
-trying this configuration.
+This excerpt targets Android development builds. The publisher validates Runtime 2 manifests.
+Use a compatible test host and a signed test catalog to exercise the native calls. The public
+catalog currently offers Runtime 1 packages.
 
 ```json
 {
