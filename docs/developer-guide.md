@@ -55,19 +55,22 @@ Edit `src/`. Plain ES modules, no build step; what you see in preview is what sh
 
 ## Native host bridge
 
-Snapnote injects a frozen `window.SnapnoteMiniApp` into the mini-app's top-level page at document
-start. The object contains a snapshot of the host context. Snapnote accepts bridge messages from
-the top-level frame at the mini-app's own origin. [Runtime contract](../contract/README.md#5-runtime-v1)
+Snapnote on iOS and OpenMiniApp on Android inject a frozen `window.SnapnoteMiniApp` into the
+mini-app's top-level page at document start. Bridge calls come from the top-level frame at the
+mini-app's own origin. Runtime 1, the version available in the public catalog, provides lifecycle
+calls and read-only context. Packages declare `"permissions": []` for Runtime 1.
+[Runtime 1 contract](../contract/README.md#5-runtime-v1)
 
 ### JavaScript to native
 
 | Call | Behavior |
 | --- | --- |
-| `host.ready()` or `window.SnapnoteMiniApp.ready()` | Call after the first render. This signals readiness to Snapnote and reveals the rendered content of an Explore widget. On Snapnote 8.14.1 and later, an installed app that finishes loading without signaling readiness can show a retry screen. |
+| `host.ready()` or `window.SnapnoteMiniApp.ready()` | Call after the first render so the native host can clear its loading UI. In a Snapnote Explore widget this reveals the rendered content. |
 | `host.close()` or `window.SnapnoteMiniApp.close()` | Dismisses the mini-app screen. A widget ignores this call. |
 
 Both calls take zero arguments and return `undefined`. The kit treats them as no-ops in the browser.
-Use `host.inSnapnote` to show the Close button only inside the host.
+The kit's historical `host.inSnapnote` flag means a native host is present, including Android.
+Use `window.SnapnoteMiniApp?.host` to tell the hosts apart.
 
 Load the following example as an external `app.js` module in a page containing `<main id="app"></main>`.
 
@@ -86,11 +89,12 @@ host.ready();
 
 | Fields on `window.SnapnoteMiniApp` | Meaning |
 | --- | --- |
-| `runtime`, `host`, `hostVersion` | Runtime contract version, host ID such as `snapnote-ios`, and host release version. |
+| `runtime`, `host`, `hostVersion` | Runtime number, host ID (`snapnote-ios` or `openminiapp-android`), and host build's version. |
 | `appId`, `appVersion` | ID and version of the running mini-app. |
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
-| `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences exposed by Snapnote 8.14.1 and later. The kit derives region, measurement system, and temperature units from the locale if needed. `host.currency` is an empty string when the host provides no currency preference. |
-| `surface` | `app` for the full mini-app and `widget` for its Explore widget. Available in Snapnote 8.14.1 and later. |
+| `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
+| `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
+| `capabilities` | An optional Runtime 2 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -99,14 +103,30 @@ from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
 
 | API | Behavior |
 | --- | --- |
-| `window.alert()`, `window.confirm()`, `window.prompt()` | Snapnote presents iOS dialogs titled with the mini-app's name. Use these on the full app screen. |
-| A user-tapped external HTTPS link | Snapnote opens the page in a Safari view. Use an anchor for external navigation. |
+| `window.alert()`, `window.confirm()`, `window.prompt()` | Both hosts present native dialogs titled with the mini-app's name. Use these on the full app screen. |
+| A user-tapped external HTTPS link | On Runtime 1, Snapnote opens a Safari view and OpenMiniApp opens the Android browser. Use an anchor for external navigation. |
 | `copyText(text)` in `kit.js` | Writes text through the WebView's clipboard APIs and resolves to a boolean. Call it from a user action. |
-| `openStore({ keys: [...] })` in `store.js` | Saves data in the mini-app's isolated IndexedDB storage. Snapnote keeps the same data store across app updates. |
-| `fetch()` | Makes an HTTP request subject to the package's declared `network` origins and CSP. For example, Units calls `fetch(new URL('/api/mini-apps/v1/fx', host.platformOrigin))` and keeps the latest rates in IndexedDB. [Public HTTP endpoints](../README.md#public-http-endpoints) |
+| `openStore({ keys: [...] })` in `store.js` | Saves data in the mini-app's isolated IndexedDB storage, which each host keeps across app updates. |
+| `fetch()` | In Runtime 1, the manifest, CSP, and host policy all apply. OpenMiniApp's external network support is limited to `GET /api/mini-apps/v1/fx` without a query string, for compatible packages that declare the origin. Units caches the latest rates in IndexedDB. [Public HTTP endpoints](../README.md#public-http-endpoints) |
 
-Runtime v1 limits the JS bridge to lifecycle messages and read-only context. The `permissions`
-manifest field must be an empty array. [Security and trust model](security.md)
+### Runtime 2 native media
+
+Development builds implement a native media bridge for signed, offline packages opened full-screen.
+It covers selection, image resize and conversion, video trimming, preview, gallery export, sharing,
+and cleanup of temporary handles. Snapnote keeps its media capability approval list empty by default.
+
+Use the kit for lifecycle calls and `window.SnapnoteMiniApp` directly for media. Check the operation
+by name before showing a control. Being available in `capabilities` means that the host offers the
+operation. Permission prompts and user consent are handled per request.
+
+```js
+const native = window.SnapnoteMiniApp;
+const canPickPhotos = native?.capabilities?.includes('media.pick') ?? false;
+```
+
+See the [native media API reference](native-media-bridge.md) for host availability, manifest fields,
+method arguments, Promise results, and browser fallback. See the [security and trust model](security.md)
+for the public Runtime 1 platform.
 
 ## Test it
 

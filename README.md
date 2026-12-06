@@ -50,18 +50,19 @@ Public routes are served at `https://sobabear.com`.
 
 ## JavaScript bridge to the native host
 
-Snapnote injects the read-only `window.SnapnoteMiniApp` object before the mini-app's JavaScript
-runs. Use the kit's `host` wrapper to keep the same code working in the browser.
+Snapnote on iOS and OpenMiniApp on Android use the same injected `window.SnapnoteMiniApp` object.
 
-| Mini-app code | Native behavior in Snapnote |
-| --- | --- |
-| `host.ready()` | Signals that the first render is ready. Snapnote hides the loading indicator or reveals the widget content. |
-| `host.close()` | Dismisses the mini-app screen. In a widget, this call has no effect. |
-| `window.SnapnoteMiniApp` fields | Read the host ID and version, app ID and version, locale, and platform origin. Newer hosts also provide formatting preferences and the current surface. |
+| API | Purpose | Availability |
+| --- | --- | --- |
+| `host.ready()`, `host.close()`, read-only host context | Signal the first render, dismiss the mini-app, or read host and locale settings. | Runtime 1 and 2 |
+| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Runtime 2 development builds |
+| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Runtime 2 development builds |
+| `media.saveToLibrary()`, `share.open()` | Save an edited file to Photos or open the system share sheet. | Runtime 2 development builds and supported devices |
 
-For working examples, field names, and WebView features such as native dialogs and clipboard
-writes, see the [developer guide](docs/developer-guide.md#native-host-bridge) and the
-[runtime contract](contract/README.md#5-runtime-v1).
+The public catalog currently serves Runtime 1. Native media controls check
+`window.SnapnoteMiniApp.capabilities` for the operation they need. See the
+[developer guide](docs/developer-guide.md#native-host-bridge) and the
+[native media API reference](docs/native-media-bridge.md).
 
 ## Build a mini-app
 
@@ -119,7 +120,7 @@ docs/                developer guide, publishing, security, deploy, design recor
 | Host | Platform | Status |
 |---|---|---|
 | Snapnote | iOS | 8.14 and later (Explore → Mini-App Store) |
-| Open Mini Apps | iOS, Android | Planned |
+| OpenMiniApp | Android | Development build with Runtime 1 and the Runtime 2 media implementation |
 
 A host implements the [contract](contract/README.md): it fetches the catalog, verifies the signature,
 installs packages and runs them under the runtime rules. The shared fixtures in `contract/fixtures/`
