@@ -73,6 +73,10 @@ curl -s  $ORIGIN/api/mini-apps/v1/fx | head -c 100           # rates
 
 ## Testing against a local server
 
+To try an app that is not published yet on a device, use developer mode instead
+(`npm run miniapps -- dev`, [test in a real host](host-developer-mode.md)): it needs no signing key.
+The setup below checks the signed catalog itself end to end.
+
 ```bash
 npm run dev                                   # builds dist/ and serves the Worker on http://localhost:8787
 xcrun simctl launch <udid> com.WAI.Edison.dev -MiniAppCatalogURL http://localhost:8787/mini-apps/v1/catalog.json

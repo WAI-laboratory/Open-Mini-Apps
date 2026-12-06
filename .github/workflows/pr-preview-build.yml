@@ -1,0 +1,47 @@
+name: PR preview build
+
+# Builds the pull request's apps as an unsigned dev catalog, the same files
+# `npm run miniapps -- dev --out` writes, for hosts' developer mode
+# (docs/host-developer-mode.md). Runs with the pull request's code, so it has
+# a read-only token and no secrets; "PR preview publish" takes the artifact
+# from here as data and publishes it.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-preview-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Export the dev catalog (catalog.json and package.zip files only)
+        # An app that cannot be packaged is listed under "problems" and the export
+        # exits 1; the hosts still show those problems, so publish anyway.
+        run: npm run miniapps -- dev --out preview --packages-only || test -f preview/dev/v1/catalog.json
+      - name: Record the pull request number
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          printf '{"number": %d}\n' "$NUMBER" > preview/pull-request.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr-preview
+          path: preview/
+          retention-days: 3
+          if-no-files-found: error

@@ -73,3 +73,22 @@ store or an app page opens, at most every five minutes; a background refresh wou
 No private key is in either repository. `.gitignore` is unchanged for keys because they never enter
 the tree; `verify` and the website only need public keys. Do not put the signing key into Cloudflare, GitHub Actions or any other CI.
 Pull requests are built by CI without secrets; only the owner's machine signs.
+
+## Developer mode and pull request previews
+
+Hosts install unsigned code only in a developer mode the user turns on (Settings → tap Version 7 times).
+Those installs have their own folder, origin and website data, and the host runs them through the same
+installer checks and runtime as signed packages ([host developer mode](host-developer-mode.md)).
+
+Pull request previews follow GitHub's split for untrusted pull requests. **PR preview build** runs the
+pull request's code with a read-only token and no secrets. **PR preview publish** has write access to
+`gh-pages` and the pull request's comments. It runs only `main`'s `tools/pr-preview-check.js`, which
+treats the artifact as data:
+
+- the pull request is open, and its head commit is the one that was built;
+- the artifact contains only `catalog.json` and `apps/<slug>/package.zip` files, within size limits;
+- every package's size and SHA-256 match its listing;
+- the published copy has no `webUrl` or icon URLs, so no HTML or SVG is ever published.
+
+**PR preview cleanup** (`pull_request_target`, closed) checks out only `gh-pages`. Nothing in these
+workflows signs anything or touches the production catalog.

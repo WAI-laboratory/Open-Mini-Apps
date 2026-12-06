@@ -17,7 +17,10 @@ Snapnote (the iOS app). Read `docs/developer-guide.md` and `contract/README.md` 
 ```bash
 npm run miniapps -- new <slug> --name "<Name>"      # status starts as "draft"
 npm run miniapps -- preview <slug>                  # http://localhost:4300
+npm run miniapps -- dev [<slug>]                    # serves the working tree to hosts' developer mode
 ```
+
+`dev` is for a person with a phone. See `docs/host-developer-mode.md`. Don't leave it running in CI.
 
 Rules that are enforced (the build fails otherwise):
 - plain ES modules under `src/`; import the kit as `./kit/kit.js` and `./kit/store.js`;

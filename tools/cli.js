@@ -5,6 +5,8 @@
  *
  *   new <slug> [--id com.sobabear.x] [--name "Name"]  scaffold apps/<slug> from the template
  *   preview <slug> [--port 4300]   serve the source with the kit and the runtime CSP
+ *   dev [slug...] [--port 4310] [--local]   serve unpublished apps to a host's developer mode (docs/host-developer-mode.md)
+ *   dev [slug...] --out <dir> [--packages-only]   write the same dev catalog and packages as static files
  *   build [slug...]                build packages into .mini-apps/build and print sizes (no publishing)
  *   publish [slug...]              build, write immutable packages, sign the catalog (needs a signing key)
  *   catalog                        re-sign the catalog after a metadata-only change (needs a signing key)
@@ -54,6 +56,23 @@ async function main(argv) {
     case 'preview': {
       const port = Number(option(args, 'port', '4300'));
       await require('./preview').serve(args[0], { port });
+      return;
+    }
+    case 'dev': {
+      const out = option(args, 'out');
+      const port = Number(option(args, 'port', '4310'));
+      const local = args.includes('--local');
+      const packagesOnly = args.includes('--packages-only');
+      const slugs = args.filter((arg) => !arg.startsWith('--'));
+      const dev = require('./dev-server');
+      if (out) {
+        const { root, doc } = dev.exportDevCatalog(new dev.DevBuilds({ slugs }), path.resolve(out), { web: !packagesOnly });
+        console.log(`Wrote ${doc.catalog.apps.length} apps to ${path.relative(process.cwd(), root) || root}; serve ${path.resolve(out)} over https and enter that address in the host.`);
+        doc.problems.forEach((problem) => console.log(`  ✗ ${problem.slug}: ${problem.messages.join('; ')}`));
+        if (doc.problems.length) process.exitCode = 1;
+        return;
+      }
+      await dev.serve({ slugs, port, host: local ? '127.0.0.1' : '0.0.0.0' });
       return;
     }
     case 'build': {
