@@ -251,3 +251,12 @@ ships.
 
 A web or browser-extension host cannot install packages (an extension may not run downloaded code); it
 would show `remote-web` apps, or the `web/` copies, each on its own origin.
+
+### Developer mode
+
+A host may also offer a developer mode that the user turns on. In that mode it installs from an
+**unsigned** dev catalog that `npm run miniapps -- dev` serves from a working tree. That trust
+exception is allowed only under these isolation rules: developer installs keep their own folder,
+origin and website data, never appear among store installs, and go through the same installer checks
+and runtime. The protocol and the host checklist are in
+[docs/host-developer-mode.md](../docs/host-developer-mode.md#protocol-for-host-implementers).

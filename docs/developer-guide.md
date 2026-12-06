@@ -27,9 +27,12 @@ test/                   Jest tests (contract, pipeline, apps' logic, browser)
 ```bash
 npm run miniapps -- new tip-split --name "Tip Split"     # copies template/, status "draft"
 npm run miniapps -- preview tip-split                     # http://localhost:4300, same CSP as Snapnote
+npm run miniapps -- dev                                   # the same apps on your phone, in Snapnote or OpenMiniApp
 ```
 
-Edit `src/`. Plain ES modules, no build step; what you see in preview is what ships.
+Edit `src/`. Plain ES modules, no build step; what you see in preview is what ships. To see it in the
+real hosts before anything is published, turn on developer mode in the host's Settings and connect to
+`dev`: [test in a real host](host-developer-mode.md).
 
 - **Kit** (`./kit/kit.js`): `createI18n`, `h`, `render`, `header`, `segments`, `openSheet`, `toast`,
   `copyText`, `prefs`, and `host` (`host.inSnapnote`, `host.locale`, `host.region`, `host.measurementSystem`,
@@ -137,7 +140,15 @@ npm run test:browser                     # add a browser flow in test/browser.te
 npm run miniapps -- build <slug>         # sizes; keep packages under 1 MB
 ```
 
-Check it in Snapnote (Debug build) against your local server: see [publishing guide](publishing.md#testing-against-a-local-server).
+Check it in a real host on your phone, simulator or emulator, without publishing:
+
+```bash
+npm run miniapps -- dev                  # then Settings → Mini-App Developer in Snapnote or OpenMiniApp
+```
+
+Saving a file reloads the open app, and its `console` output and uncaught errors print in the
+terminal. Details, addresses for each device and troubleshooting: [test in a real host](host-developer-mode.md).
+Maintainers checking a signed catalog end to end use the [local catalog server](publishing.md#testing-against-a-local-server) instead.
 
 ## Publish it
 

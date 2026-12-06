@@ -1,0 +1,90 @@
+name: PR preview publish
+
+# Publishes a pull request's dev catalog to GitHub Pages, at
+#   https://<owner>.github.io/<repo>/pr/<number>/dev/v1/catalog.json
+# so hosts' developer mode can run it by pull request number.
+#
+# This workflow has write access, so it never runs code from the pull request:
+# the artifact is checked as data by main's own tools/pr-preview-check.js
+# (pull request open at that commit, only catalog.json and package.zip files,
+# sizes and SHA-256 match) before anything is copied. No HTML or SVG is published.
+
+on:
+  workflow_run:
+    workflows: ["PR preview build"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: pr-preview-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out main's tools (not the pull request)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: main
+          persist-credentials: false
+      - name: Download the build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pr-preview
+          path: artifact
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Check the artifact and find its pull request
+        id: check
+        env:
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: node main/tools/pr-preview-check.js artifact staged
+      - name: Check out the Pages branch
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - name: Publish pr/<number>
+        env:
+          NUMBER: ${{ steps.check.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          cd site
+          rm -rf "pr/${NUMBER}"
+          mkdir -p "pr/${NUMBER}"
+          cp -R ../staged/. "pr/${NUMBER}/"
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Preview pull request #${NUMBER} at ${HEAD_SHA:0:7}"
+          git push -q origin gh-pages
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ steps.check.outputs.number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          SUMMARY: ${{ steps.check.outputs.summary }}
+          PAGES: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          MARKER="<!-- open-mini-apps-pr-preview -->"
+          BODY=$(printf '%s\n### Try this pull request on a phone\n\nIn Snapnote (iOS) or OpenMiniApp (Android): **Settings → Mini-App Developer → Pull Request → `%s`**, then **Run**.\nTo turn on developer mode, tap **Version** 7 times in Settings. See [test in a real host](https://github.com/%s/blob/main/docs/host-developer-mode.md).\n\nBuilt from %s. GitHub Pages can take a few minutes to update.\n%s\n\n<sub>Dev catalog: %s/pr/%s/dev/v1/catalog.json</sub>' \
+            "$MARKER" "$NUMBER" "$REPO" "${HEAD_SHA:0:7}" "$SUMMARY" "$PAGES" "$NUMBER")
+          EXISTING=$(gh api "repos/${REPO}/issues/${NUMBER}/comments" --paginate --jq ".[] | select(.user.login == \"github-actions[bot]\") | select(.body | startswith(\"${MARKER}\")) | .id" | head -1)
+          if [ -n "$EXISTING" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${EXISTING}" -f body="$BODY" > /dev/null
+          else
+            gh api -X POST "repos/${REPO}/issues/${NUMBER}/comments" -f body="$BODY" > /dev/null
+          fi

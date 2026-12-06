@@ -75,7 +75,14 @@ npm ci
 
 npm run miniapps -- new tip-split --id io.github.yourname.tipsplit --name "Tip Split"
 npm run miniapps -- preview tip-split        # http://localhost:4300, with the same CSP hosts use
+npm run miniapps -- dev                       # run it in Snapnote / OpenMiniApp on your phone, live
 ```
+
+`dev` serves your working tree to the host apps' developer mode (Settings → tap Version 7 times →
+Mini-App Developer). You can run an unpublished app on a real device, have it reload when you save,
+and read its console in your terminal, all without a commit or a pull request. Once you open a
+pull request, anyone can run it by number: Settings → Mini-App Developer → Pull Request.
+[Test in a real host](docs/host-developer-mode.md)
 
 Edit `apps/tip-split/src/`. Then:
 
@@ -112,7 +119,7 @@ public/mini-apps/v1/ signed catalog, packages and browser copies (generated; nev
 tools/               the CLI (`npm run miniapps -- <command>`) and the website build
 worker/              Cloudflare Worker: exchange-rate API and universal-link association
 test/                Jest tests: contract, pipeline, apps, browser flows
-docs/                developer guide, publishing, security, deploy, design records
+docs/                developer guide, host developer mode, publishing, security, deploy, design records
 ```
 
 ## Host apps
