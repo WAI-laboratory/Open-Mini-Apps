@@ -1,33 +1,56 @@
 # Open Mini Apps
 
-Small, focused tools (unit converters, timers, calculators, developer utilities) written in plain
-HTML, CSS and JavaScript. Each one runs in the browser and installs into a host app in one tap, where
-it lives in its own sandbox and usually works with no connection.
+Open Mini Apps is an open-source collection of small web tools, including unit converters,
+countdowns, bill splitters, and developer utilities. Run them in a browser or install them from the
+Mini-App Store in [Snapnote for iOS](https://apps.apple.com/app/id1607455034).
 
-This repository holds every mini-app's source, the shared kit, the contract that host apps implement,
-and the tooling that builds, signs and publishes the catalog.
+This repository contains the apps' HTML, CSS, and JavaScript, a shared developer kit, a host contract,
+and the tools for building, signing, and deploying releases. [Browse the live directory](https://sobabear.com/mini-apps/).
 
 > **Status: early preview.** The first host app, [Snapnote](https://apps.apple.com/app/id1607455034) for iOS,
 > has shipped the mini-app store since 8.14. We are onboarding contributors gradually, so expect a few
 > days for a review.
 
-## How it works
+## What users see in Snapnote
 
-```
-apps/<slug>/  ──PR──▶  review  ──merge──▶  owner signs a release  ──push──▶  catalog + packages on the web
-                                                                                  │
-                                              host apps verify the signature ◀────┘
-                                              and every package checksum, then install
-```
+Open **Explore → Mini-App Store** in Snapnote 8.14 or later. The store lists published mini-apps and
+their details. Tap **Get** to install a mini-app, then **Open** to run it in Snapnote. Installed
+tools appear in Explore and keep their own storage across launches and updates.
 
-- **A mini-app is a folder** under `apps/` with a `miniapp.json` and a `src/` directory of web files.
-  No bundler and no framework: what you see in `preview` is what ships.
-- **Hosts run it in a sandbox.** Each mini-app gets its own origin and its own storage. It cannot read
-  the host app's data, other mini-apps, or device features, and it can only reach the network origins
-  it declares (most declare none). Inline scripts, `eval`, iframes and remote assets are blocked.
-- **Releases are signed.** The catalog is signed with an Ed25519 key that never leaves the maintainer's
-  machine; hosts pin the public key and check every package's size and SHA-256 before installing.
-  Merging a pull request does not release anything. Details: [docs/security.md](docs/security.md).
+| Mini-App Store | App details | Running in Snapnote |
+| :---: | :---: | :---: |
+| <img src="docs/images/snapnote-mini-app-store.png" width="245" alt="Snapnote's Mini-App Store with published mini-apps"> | <img src="docs/images/snapnote-units-details.png" width="245" alt="Units app details in Snapnote before installation"> | <img src="docs/images/snapnote-units-running.png" width="245" alt="The installed Units mini-app running in Snapnote"> |
+
+Screenshots from Snapnote 8.14.0 on an iPhone simulator using the live catalog.
+
+## How a release reaches the store
+
+1. A contributor opens a pull request with a mini-app under `apps/<slug>/`. CI checks the manifest,
+   package, and tests. A maintainer reviews and merges the change.
+2. A maintainer publishes a version and signs the catalog. Pushing the generated catalog and
+   versioned packages to `main` deploys them together to Cloudflare. [Publishing guide](docs/publishing.md)
+3. Snapnote fetches the catalog when the store opens and shows compatible listings on refresh. That
+   catalog update lets users install new tools or update existing ones without a new Snapnote release.
+
+The host verifies the Ed25519 catalog signature and each package's size and SHA-256 before
+installation. Each installed mini-app has its own sandbox and persistent storage. Network access is
+limited to declared origins, and most tools work offline. [Security and trust model](docs/security.md)
+
+## Public endpoints and developer APIs
+
+Public routes are served at `https://sobabear.com`.
+
+| Endpoint | What it provides |
+| --- | --- |
+| [`GET /mini-apps/v1/catalog.json`](https://sobabear.com/mini-apps/v1/catalog.json) | Signed JSON envelope with app listings, versions, package hashes, and revocations. Supports ETag-based refresh. |
+| `GET /mini-apps/v1/apps/<id>/app.json` | Current listing for one mini-app, as informational JSON. Hosts use the signed catalog for installation. |
+| `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
+| [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
+| [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates`, and `source` with CORS and no API key. |
+
+Inside Snapnote, `window.SnapnoteMiniApp` exposes the host and app versions, locale, platform origin,
+and the `ready()` and `close()` methods. The kit provides localization, UI helpers, and IndexedDB
+storage for mini-app authors. [Runtime contract](contract/README.md#5-runtime-v1) · [Developer guide](docs/developer-guide.md)
 
 ## Build a mini-app
 
@@ -38,7 +61,7 @@ git clone https://github.com/WAI-laboratory/Open-Mini-Apps.git
 cd Open-Mini-Apps
 npm ci
 
-npm run miniapps -- new tip-split --id io.github.<your-github-username>.tipsplit --name "Tip Split"
+npm run miniapps -- new tip-split --id io.github.yourname.tipsplit --name "Tip Split"
 npm run miniapps -- preview tip-split        # http://localhost:4300, with the same CSP hosts use
 ```
 
@@ -62,8 +85,8 @@ context), and the [contract](contract/README.md) defines every field and limit.
    verifies the published catalog.
 3. A maintainer reviews the code and the screenshots. Read [CONTRIBUTING.md](CONTRIBUTING.md) for what
    we accept and what we look for.
-4. After merge, a maintainer publishes it in the next release. It then appears in every host app's
-   mini-app store and at the directory on the website.
+4. After merge, a maintainer publishes it. It appears in compatible hosts and the web directory
+   once the signed release is deployed.
 
 ## Repository layout
 
