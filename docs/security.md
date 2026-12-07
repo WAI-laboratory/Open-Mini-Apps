@@ -76,7 +76,7 @@ Pull requests are built by CI without secrets; only the owner's machine signs.
 
 ## Developer mode and pull request previews
 
-Hosts install unsigned code only in a developer mode the user turns on (Settings → tap Version 7 times).
+Hosts install unsigned code only in a developer mode the user turns on (Settings → Debug Miniapp).
 Those installs have their own folder, origin and website data, and the host runs them through the same
 installer checks and runtime as signed packages ([host developer mode](host-developer-mode.md)).
 

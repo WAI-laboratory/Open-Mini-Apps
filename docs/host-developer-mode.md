@@ -11,7 +11,7 @@ Snapnote on iPhone and OpenMiniApp on Android, before anything is published. It 
 ```
 your computer                                     phone / simulator / emulator
 ─────────────                                     ─────────────────────────────
-apps/<slug>/src  ──►  npm run miniapps -- dev  ◄──  Settings → Mini-App Developer
+apps/<slug>/src  ──►  npm run miniapps -- dev  ◄──  Settings → Debug Miniapp
                        (http://<you>:4310)          Run → real runtime, same CSP and bridge
                        ▲                                  │
                        └──── console.log / errors ◄───────┘
@@ -35,10 +35,10 @@ The command prints addresses such as:
 
 Then, in the host:
 
-| Host | Turn on developer mode | Address to use |
+| Host | Open developer mode | Address to use |
 |---|---|---|
-| **Snapnote** (iOS) | Settings → tap **Version** 7 times → **Mini-App Developer** | Simulator: `localhost:4310`. iPhone: the `.local` name or the IP, on the same Wi-Fi. Allow **Local Network** when iOS asks |
-| **OpenMiniApp** (Android) | Explore → ⚙︎ Settings → tap **Version** 7 times → **Mini-App Developer** | Emulator: `10.0.2.2:4310`. Phone over USB: run `adb reverse tcp:4310 tcp:4310`, then `localhost:4310` |
+| **Snapnote** (iOS) | Settings → **Debug Miniapp** (the same panel is also a built-in item in Explore) | Simulator: `localhost:4310`. iPhone: the `.local` name or the IP, on the same Wi-Fi. Allow **Local Network** when iOS asks |
+| **OpenMiniApp** (Android) | Explore → ⚙︎ Settings → **Debug Miniapp** | Emulator: `10.0.2.2:4310`. Phone over USB: run `adb reverse tcp:4310 tcp:4310`, then `localhost:4310` |
 
 Enter the address, tap **Connect**, then **Run** next to your app. You can leave out `http://` and the
 port: `192.168.0.23` means `http://192.168.0.23:4310`.
@@ -83,7 +83,8 @@ Developer installs never mix with installs from the store:
 | Saved data (IndexedDB, localStorage) | the app's own store | a separate store, so testing never touches real data |
 
 From the panel you can clear one app's developer data or delete every developer install.
-**Turn Off Developer Mode** does both and hides the panel again.
+**Turn Off Developer Mode** deletes the installs and their data; the **Debug Miniapp** entry stays
+in Settings, and opening it again turns developer mode back on.
 
 ## Troubleshooting
 
@@ -114,7 +115,7 @@ Every pull request gets a preview a few minutes after it is opened or updated:
    and SHA-256 must match. The check then publishes the files to GitHub Pages at
    `https://wai-laboratory.github.io/Open-Mini-Apps/pr/<number>/` and comments on the pull request
    with instructions. No HTML or SVG is published.
-3. In the host: **Settings → Mini-App Developer → Pull Request**, enter the number, and tap **Run**.
+3. In the host: **Settings → Debug Miniapp → Pull Request**, enter the number, and tap **Run**.
    **Reload** fetches the newest build after you push again. GitHub Pages takes a minute or two to
    update.
 4. After the pull request closes, **PR preview cleanup** deletes its preview within an hour. It runs
@@ -193,7 +194,8 @@ Answer: 204. Hosts batch lines in order and drop them when the server is unreach
 
 ### Host checklist
 
-- [ ] Hidden behind a user action, such as tapping Version 7 times in Settings. Off by default.
+- [ ] Listed in Settings as **Debug Miniapp**, so it is discoverable without a hidden gesture.
+      Developer mode starts off; opening the entry turns it on.
 - [ ] Accept plain http only to local addresses. Allow https anywhere.
 - [ ] Install through the store's installer with the dev listing: same size, hash, zip, manifest and
       runtime checks.

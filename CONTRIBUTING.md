@@ -46,8 +46,8 @@ tools that download media from other services, or anything that imitates another
    npm run miniapps -- screenshots <slug>
    ```
    Look at the screenshots in light and dark mode before you push.
-8. **Try it in a host.** Run `npm run miniapps -- dev` and open the app from Settings → Mini-App
-   Developer in Snapnote (iPhone) or OpenMiniApp (Android). Developer mode runs your branch in the
+8. **Try it in a host.** Run `npm run miniapps -- dev` and open the app from
+   Settings → Debug Miniapp in Snapnote (iPhone) or OpenMiniApp (Android). Developer mode runs your branch in the
    real runtime before anyone reviews it. Check that it calls `host.ready()`, works offline, and
    prints no errors in the terminal. After you open the pull request, a bot comments with its
    preview: anyone can run it by number from the same panel (**Pull Request** tab).

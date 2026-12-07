@@ -156,10 +156,10 @@ and check both color schemes before you push.
 npm run miniapps -- dev
 ```
 
-In Snapnote, open **Settings → tap Version 7 times → Mini-App Developer**. In OpenMiniApp, open
-**Explore → Settings → tap Version 7 times → Mini-App Developer**. Connect to the address printed in
-your terminal. You can run an unpublished app, see edits reload on save, and read its console in the
-terminal. If you open a pull request, the same panel can run its preview by number.
+In Snapnote, open **Settings → Debug Miniapp** (or **Explore → Debug Miniapp**). In OpenMiniApp,
+open **Explore → Settings → Debug Miniapp**. Connect to the address printed in your terminal. You
+can run an unpublished app, see edits reload on save, and read its console in the terminal. If you
+open a pull request, the same panel can run its preview by number.
 [Test in a real host](docs/host-developer-mode.md)
 
 ### Rules the build and reviewers enforce
@@ -324,7 +324,7 @@ docs/                developer guide, AI guide, host developer mode, publishing,
 | The build rejects a network call | Remove the call, or declare the https origin in `network` and set `offline: "partial"`. |
 | The build rejects an inline script | Move the code into a file under `src/` and load it with `<script type="module" src="…">`. |
 | The store says **Needs an update** | The app needs a newer host or runtime than the installed build. Update Snapnote or OpenMiniApp. |
-| Developer mode shows nothing | Enable **Settings → Mini-App Developer** (on Android, **Explore → Settings**), use the same network as your computer, and keep port 4310 open. |
+| Developer mode shows nothing | Open **Settings → Debug Miniapp** (on Android, **Explore → Settings → Debug Miniapp**), use the same network as your computer, and keep port 4310 open. |
 | `verify` fails after editing a published app | Published versions are immutable. Bump `version` and publish a new one. |
 
 ## License

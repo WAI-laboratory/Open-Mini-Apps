@@ -199,7 +199,7 @@ npm run miniapps -- build <slug>         # sizes; keep packages under 1 MB
 Check it in a real host on your phone, simulator or emulator, without publishing:
 
 ```bash
-npm run miniapps -- dev                  # then Settings → Mini-App Developer in Snapnote or OpenMiniApp
+npm run miniapps -- dev                  # then Settings → Debug Miniapp in Snapnote or OpenMiniApp
 ```
 
 Saving a file reloads the open app, and its `console` output and uncaught errors print in the
