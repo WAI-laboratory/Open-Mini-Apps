@@ -13,7 +13,7 @@ const RUNTIME_VERSION = 4;
 /**
  * Runtime 2 added declared native media operations; runtime 3 adds host UI
  * operations and events; runtime 4 adds files, sharing, haptics, clipboard
- * reads, and app storage.
+ * reads, app storage, printing, calendar and maps handoff, and a device-owner check.
  */
 const MEDIA_RUNTIME = 2;
 const HOST_UI_RUNTIME = 3;
@@ -72,15 +72,27 @@ const HOST_UI_PERMISSIONS = [
 ];
 /**
  * Runtime 4 data operations (docs/native-data-bridge.md): files the app
- * generated, the system share sheet, haptics, clipboard reads, and app-scoped
- * local or secure storage. None of them reads personal data, so they do not
+ * generated, the system share sheet, haptics, clipboard reads, app-scoped
+ * local or secure storage, printing, handing an event to the system calendar
+ * editor or a point to the maps app, and a device-owner check that returns
+ * only success or failure. None of them reads personal data, so they do not
  * carry the media constraints; an app that also declares a media operation
  * follows the runtime 2 rules too.
  */
 const DATA_PERMISSIONS = [
   'files.export', 'files.open', 'share.compose', 'haptics.play',
   'clipboard.read', 'storage.local', 'storage.secure',
+  'files.print', 'calendar.compose', 'maps.open', 'auth.biometric',
+  'camera.capture', 'media.read',
 ];
+/**
+ * Runtime 4 operations that put the person's photos and videos in front of the
+ * app: the system camera, and the pixels of a picked or captured image. They
+ * follow the media rules (offline package, no network origins, no widget), so
+ * what the app sees cannot leave the device except through a share or save the
+ * person confirms.
+ */
+const CAPTURE_PERMISSIONS = ['camera.capture', 'media.read'];
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
   utilities: { en: 'Utilities', ko: '유틸리티' },
@@ -399,7 +411,8 @@ function validPermissions(runtime, permissions) {
 }
 
 function usesMedia(permissions) {
-  return Array.isArray(permissions) && permissions.some((p) => MEDIA_PERMISSIONS.includes(p));
+  return Array.isArray(permissions) &&
+    permissions.some((p) => MEDIA_PERMISSIONS.includes(p) || CAPTURE_PERMISSIONS.includes(p));
 }
 
 function validMediaPackage(manifest) {
@@ -515,6 +528,7 @@ module.exports = {
   ContractError,
   DATA_HOST_VERSION,
   DATA_PERMISSIONS,
+  CAPTURE_PERMISSIONS,
   DATA_RUNTIME,
   ENVELOPE_FORMAT,
   EXECUTION_MODES,

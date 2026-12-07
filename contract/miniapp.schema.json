@@ -43,7 +43,7 @@
     "hosts": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "enum": ["snapnote-ios", "openminiapp-android"] }, "description": "Hosts that offer the app; every host when absent." },
     "hostVersions": { "type": "object", "propertyNames": { "enum": ["snapnote-ios", "openminiapp-android"] }, "additionalProperties": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }, "description": "Minimum version per host." },
     "network": { "type": "array", "items": { "type": "string", "pattern": "^https://[a-z0-9.-]+(:\\d{1,5})?$" }, "description": "Origins the app may fetch from; enforced by the runtime CSP connect-src." },
-    "permissions": { "type": "array", "uniqueItems": true, "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure"] }, "description": "Declared native operations. Must be empty in runtime 1; media operations only in runtime 2; media and host UI operations in runtime 3; media, host UI and data operations in runtime 4." },
+    "permissions": { "type": "array", "uniqueItems": true, "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure", "files.print", "calendar.compose", "maps.open", "auth.biometric", "camera.capture", "media.read"] }, "description": "Declared native operations. Must be empty in runtime 1; media operations only in runtime 2; media and host UI operations in runtime 3; media, host UI and data operations in runtime 4; camera.capture and media.read follow the media rules." },
     "ageRating": { "enum": ["4+", "9+", "13+", "16+", "18+"] },
     "privacy": {
       "type": "object",
@@ -92,7 +92,7 @@
         "properties": {
           "executionMode": { "const": "packaged-web" },
           "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
-          "permissions": { "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure"] } }
+          "permissions": { "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure", "files.print", "calendar.compose", "maps.open", "auth.biometric", "camera.capture", "media.read"] } }
         }
       }
     },

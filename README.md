@@ -245,7 +245,9 @@ Guideline 4.7.2; Snapnote's `MiniAppApprovedCapabilities` list ships empty, so a
 **Needs an update** there until the approved operations are enabled. A Runtime 3 app that declares a
 media permission also follows the Runtime 2 rules (offline package, no network origins, no widget).
 
-Runtime 4 adds files, sharing, haptics, clipboard reads and app storage. It requires Snapnote 8.15.0
+Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
+handoff, a device-owner check, and the system camera with photo pixels (`camera.capture`,
+`media.read`, which keep the media rules). It requires Snapnote 8.15.0
 or later, the first build that implements it. A Runtime 4 app that declares a media permission also
 follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.15.0 are the first builds that implement it.
 The [host reference implementation](reference/runtime4/README.md) has Swift and Kotlin starting
@@ -285,6 +287,7 @@ Public routes are served at `https://sobabear.com`.
 | `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates` and `source` with CORS and no API key. |
+| [`GET /api/mini-apps/v1/currency/currencies`](https://sobabear.com/api/mini-apps/v1/currency/currencies) and `GET /api/mini-apps/v1/currency/rates` | Cached Frankfurter v2 reference rates for FX Board: the fiat currency list, latest rates, historical dates and grouped time series. CORS, no key. |
 
 The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
 aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.

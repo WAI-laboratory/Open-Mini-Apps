@@ -107,8 +107,13 @@ or closes. Release unused sources and generated results to free temporary storag
 
 Picker access is scoped to selected items. Android can fall back to the system file picker.
 Each descriptor contains only the listed metadata and handle. Selecting media grants access to
-those items for this session. Camera, microphone, location,
-and broader gallery access remain proposals in the [native bridge roadmap](native-bridge-todo.md).
+those items for this session.
+
+Runtime 4 adds the system camera (`camera.capture`, which returns a descriptor like `media.pick`) and
+`media.read`, which hands the app an image's pixels as base64. Both follow the media rules on this
+page. See [Camera and photo data](native-data-bridge.md#camera-and-photo-data). Microphone-only
+recording, location, and broader gallery access remain proposals in the
+[native bridge roadmap](native-bridge-todo.md).
 
 ## Results and limits
 
@@ -139,7 +144,9 @@ share copies and cleans up expired copies after 24 hours at the next launch or s
 ## Browser fallback
 
 Use a standard file input with `accept="image/*,video/*"` for browser selection and object URLs
-for local previews. Revoke object URLs after use. Offer downloads of results that the browser can
+for local previews. Both hosts also honor `<input type="file">` in every runtime, without a declared
+permission: Snapnote shows the iOS photo, camera, and file menu, and OpenMiniApp opens the Android
+system picker. The page receives only the files the person chose. Revoke object URLs after use. Offer downloads of results that the browser can
 generate. Check `navigator.canShare({ files })` before offering file sharing.
 
 [Apple Photos Picker](https://developer.apple.com/documentation/photokit/selecting-photos-and-videos-in-ios) ·

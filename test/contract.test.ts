@@ -102,6 +102,7 @@ describe('mini-app contract', () => {
     const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, ...native, ...extra }, {})).toThrow(message);
     // Data operations read no personal data: network, partial offline and a widget stay available.
     ok({ permissions: ['files.export', 'files.open', 'share.compose', 'haptics.play', 'clipboard.read', 'storage.local', 'storage.secure'] });
+    ok({ permissions: ['files.print', 'calendar.compose', 'maps.open', 'auth.biometric'], widget: { entry: 'widget.html', size: 'small' } });
     ok({ permissions: [] });
     ok({ permissions: ['files.export'], widget: { entry: 'widget.html', size: 'small' } });
     ok({ permissions: ['media.pick', 'files.export'], offline: 'full', network: [] });
@@ -113,6 +114,14 @@ describe('mini-app contract', () => {
     bad({ permissions: ['files.export'], minimumHostVersion: '8.14.1' }, /runtime 4/);
     expect(contract.DATA_PERMISSIONS).toContain('storage.secure');
     expect(contract.DATA_PERMISSIONS).toContain('storage.local');
+    expect(contract.DATA_PERMISSIONS).toEqual(expect.arrayContaining(['files.print', 'calendar.compose', 'maps.open', 'auth.biometric']));
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, permissions: ['auth.biometric'] }, {})).toThrow(/permissions/);
+    // The camera and image pixels follow the media rules.
+    expect(contract.CAPTURE_PERMISSIONS).toEqual(['camera.capture', 'media.read']);
+    ok({ permissions: ['camera.capture', 'media.read', 'files.export'], offline: 'full', network: [] });
+    bad({ permissions: ['camera.capture'] }, /runtime 4/);
+    bad({ permissions: ['media.read'], offline: 'full', network: [], widget: { entry: 'widget.html', size: 'small' } }, /runtime 4/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 2, hosts: native.hosts, minimumHostVersion: '8.14.1', offline: 'full', network: [], permissions: ['camera.capture'] }, {})).toThrow(/permissions/);
     // Runtime 3 apps cannot declare the new operations.
     expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, permissions: ['files.export'] }, {})).toThrow(/permissions/);
 

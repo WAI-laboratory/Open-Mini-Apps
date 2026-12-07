@@ -52,7 +52,7 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`). These names also appear in the signed listing. |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -239,8 +239,10 @@ operation a runtime 3 app may use `partial` offline support, `network` origins a
 one, the runtime 2 rules below apply too. The widget page gets runtime 1 context.
 
 Runtime 4 adds [data operations](../docs/native-data-bridge.md) to the host UI and media
-operations: saving and opening generated files, composing a share, haptics, clipboard reads, and
-app-scoped local or secure storage. It is for packaged apps that list their hosts explicitly, with
+operations: saving, opening and printing generated files, composing a share, haptics, clipboard
+reads, app-scoped local or secure storage, handing an event to the calendar editor or a point to the
+maps app, a device-owner check, the system camera, and an image's pixels (`camera.capture` and
+`media.read` count as media operations). It is for packaged apps that list their hosts explicitly, with
 `minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and the host
 minimums in `hostVersions`. Without a media operation it may use `partial` offline support,
 `network` origins and a widget; with one, the runtime 2 rules below apply too. Hosts that do not

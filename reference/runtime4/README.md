@@ -22,8 +22,8 @@ A runtime 4 package declares permissions in `miniapp.json`. The host must:
 3. Return the result objects from the contract, not thrown errors.
 4. Pass `userActivated: true` only when the call came from a tap (or when
    `navigator.userActivation.isActive` is true).
-5. Require the app to be on screen for `files.*`, `share.compose` and `clipboard.readText`
-   (`foreground_required`).
+5. Require the app to be on screen for `files.*`, `share.compose`, `clipboard.readText`,
+   `calendar.composeEvent`, `maps.open` and `auth.authenticate` (`foreground_required`).
 
 The operations:
 
@@ -36,6 +36,18 @@ The operations:
 | `clipboard.read` | `clipboard.readText()` |
 | `storage.local` | `storage.local.get/set/remove/keys/clear` |
 | `storage.secure` | `storage.secure.get/set/remove/clear` |
+| `files.print` | `files.print({ name, mimeType, data })` |
+| `calendar.compose` | `calendar.composeEvent({ title, start, end, allDay, location, notes, url })` |
+| `maps.open` | `maps.open({ latitude, longitude, name })` |
+| `auth.biometric` | `auth.status()`, `auth.authenticate({ reason })` |
+| `camera.capture` | `camera.capture({ type, maxDurationMs })` (media channel; media rules) |
+| `media.read` | `media.read({ file, maxEdge, format, quality })` (media channel; media rules) |
+
+The code in this directory covers the first seven. `files.print`, `calendar.compose`, `maps.open`,
+`auth.biometric`, `camera.capture` and `media.read` were added to Runtime 4 before its first release; their host notes are in the
+[contract](../docs/native-data-bridge.md#host-implementation-notes), and Snapnote's MiniAppKit
+(`MiniAppDataBridge.swift`, `MiniAppMediaBridge.swift`) and OpenMiniApp (`MiniAppDataBridge.kt`,
+`MiniAppMediaBridge.kt`) implement them.
 
 The JavaScript object is injected by the host. A minimal wrapper looks like this; keep the host's
 existing `ready`, `close`, locale and lifecycle fields:

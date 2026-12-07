@@ -98,7 +98,7 @@
               "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
               "permissions": {
                 "uniqueItems": true,
-                "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure"] }
+                "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure", "files.print", "calendar.compose", "maps.open", "auth.biometric", "camera.capture", "media.read"] }
               }
             }
           }

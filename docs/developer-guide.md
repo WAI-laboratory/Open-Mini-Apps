@@ -166,7 +166,8 @@ and web fallbacks.
 
 ### Runtime 4 native data
 
-Runtime 4 adds files, sharing, haptics, clipboard reads, and app storage to the media and host UI
+Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
+handoff, a device-owner check, the system camera, and photo pixels to the media and host UI
 operations. It reads no personal data, so an app without a media operation keeps `partial` offline
 support, `network` origins, and a widget. OpenMiniApp 1.3.0 and Snapnote 8.15.0 are the first builds
 that implement it; on iOS the operations appear only when the build's approved-capability list
@@ -181,6 +182,12 @@ enables them.
 | `clipboard.read` | `clipboard.readText()` |
 | `storage.local` | `storage.local.get/set/remove/keys/clear` |
 | `storage.secure` | `storage.secure.get/set/remove/clear` |
+| `files.print` | `files.print({ name, mimeType, data })` prints a generated PDF or image |
+| `calendar.compose` | `calendar.composeEvent({ title, start, end, allDay, location, notes, url })` opens the system event editor |
+| `maps.open` | `maps.open({ latitude, longitude, name })` opens the maps app at a point |
+| `auth.biometric` | `auth.status()`, `auth.authenticate({ reason })`: Face ID, Touch ID, fingerprint, or passcode; success or failure only |
+| `camera.capture` | `camera.capture({ type, maxDurationMs })` takes a photo or video with the system camera and returns a file handle. Media rules apply |
+| `media.read` | `media.read({ file, maxEdge, format, quality })` returns an image's pixels as base64 (JPEG or PNG, no metadata). Media rules apply |
 
 Keep IndexedDB (`openStore()`) for larger data. Use `storage.local` only for small data that must
 survive a WebView data reset, and `storage.secure` only for secrets such as API keys.
