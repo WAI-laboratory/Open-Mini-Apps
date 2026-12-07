@@ -27,7 +27,8 @@ tools that download media from other services, or anything that imitates another
      scripts, styles, fonts or images, relative paths only;
    - `network` empty unless a feature needs a server, then `offline: "partial"` and an https origin;
    - `ageRating: "4+"` and package under 1 MB (hard limit 5 MiB). Use `permissions: []` and
-     `runtime: 1` by default. Native media tools follow [the runtime 2 contract](docs/native-media-bridge.md).
+     `runtime: 1` by default. Native media tools follow [the runtime 2 contract](docs/native-media-bridge.md);
+     host UI operations follow [the runtime 3 contract](docs/native-host-ui-bridge.md).
 4. **Readable source.** No minified or obfuscated code. Third-party code is fine only if it is small,
    vendored into `src/` with its license header, and under a license compatible with MIT.
 5. **Text.** English is required (US spelling and US examples; defaults follow the device's

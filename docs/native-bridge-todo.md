@@ -2,7 +2,8 @@
 
 Proposed APIs for OpenMiniApp on Android and Snapnote on iOS. Runtime 1 currently exposes
 `host.ready()`, `host.close()`, and read-only host context. Its manifest requires `permissions: []`.
-The Android and Snapnote implementations share the [Runtime 2 media bridge](native-media-bridge.md). The public catalog currently serves Runtime 1.
+The Android and Snapnote implementations share the [Runtime 2 media bridge](native-media-bridge.md)
+and the [Runtime 3 host UI bridge](native-host-ui-bridge.md). The public catalog currently serves Runtime 1.
 [Runtime 1 bridge](developer-guide.md#native-host-bridge) ·
 [Runtime compatibility](../contract/README.md#6-compatibility)
 
@@ -70,11 +71,54 @@ The Android and Snapnote implementations share the [Runtime 2 media bridge](nati
   hardware use when the mini-app closes or leaves the foreground.
 - [ ] **Accessories.** `nfc.scanTag()` and `bluetooth.pickDevice({ service })` launch explicit
   scan or selection flows for a supported accessory use case.
-- [ ] **Native-to-JS events.** `host.getLaunchContext()` supplies a selected share-in file or an
-  item ID from a widget or deep link. `host.on("resume", listener)` lets the screen refresh on
-  return. Route payloads only to the intended mini-app.
+- [x] **Native-to-JS events.** `on("pause" | "resume" | "back" | "menu", listener)` shipped in Runtime 3.
+- [ ] **Launch context.** `host.getLaunchContext()` supplies a selected share-in file or an
+  item ID from a widget or deep link. Route payloads only to the intended mini-app.
 
-## 4. Review Snapnote iOS support
+## 4. Runtime 3 host UI (from Toss, Telegram, and WeChat mini-app research)
+
+Operations that read no personal data, so a runtime 3 app without media keeps network access and
+widgets. [API reference](native-host-ui-bridge.md)
+
+- [x] `screen.keepAwake`, `screen.brightness` (restored on pause and close), `screen.orientation`.
+- [x] `ui.navigation`: title, up to five menu items with a `menu` event, a back button with a
+  `back` event (and the Android back gesture), close confirmation.
+- [x] `ui.dialogs`: action sheet (1–8 options), popup (1–3 buttons), toast.
+- [x] `links.compose`: `tel:` (dialer only), `sms:`, `mailto:` from `links.open()` or a tapped link.
+- [x] `clipboard.write`, tied to a user action; iOS shows a "Copied" toast.
+- [x] `pause` and `resume` events for every runtime 3 app.
+- [x] Publisher validation, JSON Schemas, and contract tests for runtime 3.
+- [ ] Validate on a device: every operation, state reset on reload and close, brightness and
+  keep-awake restore in the background, rotation, dialogs while another is open, links and
+  clipboard without a tap (Android prompt), and that runtime 1 and 2 apps behave as before.
+- [ ] Publish a runtime 3 sample (for example a Countdowns update that keeps the screen awake).
+
+## 5. Next: proposals from the same research
+
+Each needs its own review of data exposure and, for Snapnote, Apple's approval.
+
+- [ ] **Files from JavaScript.** `files.export({ data, name, mimeType })` saves a Blob or base64 the
+  app generated (CSV, JSON, PDF), not only media handles. Toss `saveBase64`, Telegram `downloadFile`.
+- [ ] **Secure storage.** `secureStorage.get/set` backed by Keychain and Keystore, about ten items.
+  Telegram `SecureStorage`.
+- [ ] **Biometric lock.** `auth.biometric({ reason })` returns only success or failure. Telegram
+  `BiometricManager`, WeChat SOTER.
+- [ ] **Sync.** `cloudStorage` per app in iCloud key-value storage (about 1,024 keys of 4 KB) so
+  data survives a new device. Telegram `CloudStorage`.
+- [ ] **On-device AI.** `ai.generateText()`, `ai.summarize()`, `text.translate()` through the host's
+  local models. WeChat `InferenceSession`.
+- [ ] **App links.** `share.appLink({ path, params })` returns a universal link that opens the
+  mini-app with launch parameters. Toss `Share.createLink`, Telegram `shareMessage`.
+- [ ] **Open another mini-app.** `host.openMiniApp(id, params)`. WeChat `navigateToMiniProgram`.
+- [ ] **Place picker.** `maps.pickPlace()` lets the person choose a place without location
+  access. WeChat `chooseLocation`.
+- [ ] **Add a contact.** `contacts.add()` through the system editor. WeChat `addPhoneContact`.
+- [ ] **Pin.** `host.pin()` adds the app to the host's home grid or an Android shortcut. Telegram
+  `addToHomeScreen`.
+- [ ] **Later, platform decisions first:** in-app purchases through the host's store, rewarded
+  ads, a host-signed anonymous user id for remote apps, and review prompts.
+
+## 6. Review Snapnote iOS support
 
 - [ ] Obtain Apple's prior permission for the specific native APIs the downloaded mini-apps
   would use. Document where Snapnote obtains explicit user consent each time it shares data

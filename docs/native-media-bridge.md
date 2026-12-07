@@ -11,6 +11,9 @@ and session-scoped handles.
 | Snapnote for iOS | Runtime 2 is implemented in development. The build's approved-capability list is empty by default. Released builds need to enable the specific approved operations. |
 | Browser or Snapnote Explore widget | The native media API requires an installed package on the full app screen. |
 
+Runtime 3 includes these operations alongside the [host UI operations](native-host-ui-bridge.md).
+A runtime 3 package that declares any media operation follows the same rules as runtime 2.
+
 ## Manifest
 
 This example targets OpenMiniApp for Android 1.1.0. The publisher validates Runtime 2 manifests.

@@ -67,8 +67,33 @@ describe('mini-app contract', () => {
     expect(() => contract.validateSourceManifest({ ...units(), id: 'Units' }, {})).toThrow(/reverse-DNS/);
     expect(() => contract.validateSourceManifest({ ...units(), slug: 'v1' }, {})).toThrow(/reserved/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['camera'] }, {})).toThrow(/permissions/);
-    expect(() => contract.validateSourceManifest({ ...units(), runtime: 3 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 4 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), permissions: ['screen.keepAwake'] }, {})).toThrow(/permissions/);
     expect(() => contract.validateSourceManifest(units(), { slugFromFolder: 'other' })).toThrow(/must match its folder/);
+  });
+
+  test('runtime 3: host UI operations for explicitly listed hosts; media keeps its runtime 2 rules', () => {
+    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.14.1' };
+    const ok = (extra: any) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, ...extra }, {})).not.toThrow();
+    const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, ...extra }, {})).toThrow(message);
+    // Units uses the network and partial offline support: allowed without media.
+    ok({ permissions: ['screen.keepAwake', 'ui.dialogs'] });
+    ok({ permissions: [] });
+    ok({ permissions: ['ui.navigation'], widget: { entry: 'widget.html', size: 'small' } });
+    bad({ permissions: ['screen.keepAwake', 'screen.keepAwake'] }, /permissions/);
+    bad({ permissions: ['camera'] }, /permissions/);
+    bad({ permissions: ['media.pick'] }, /runtime 3/);
+    ok({ permissions: ['media.pick', 'clipboard.write'], offline: 'full', network: [] });
+    bad({ permissions: ['screen.keepAwake'], hosts: undefined }, /runtime 3/);
+    bad({ permissions: ['screen.keepAwake'], minimumHostVersion: '8.14.0' }, /runtime 3/);
+    expect(contract.HOST_UI_PERMISSIONS).toContain('links.compose');
+
+    const manifest = contract.packageManifestFor({ ...units(), runtime: 3, ...native, permissions: ['ui.dialogs', 'screen.keepAwake'] });
+    expect(manifest.runtime).toBe(3);
+    expect(manifest.permissions).toEqual(['screen.keepAwake', 'ui.dialogs']);
+    expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 3/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'], offline: 'full', network: [] })).not.toThrow();
   });
 
   test('hosts and hostVersions: known hosts only, and Snapnote 8.14.0 stays safe', () => {
