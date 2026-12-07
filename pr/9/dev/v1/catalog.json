@@ -1,0 +1,1059 @@
+{
+  "format": "open-mini-apps-dev",
+  "formatVersion": 1,
+  "live": false,
+  "revision": "7e07489f778b694a",
+  "server": {
+    "name": "ip-10-0-132-145",
+    "repository": "Open-Mini-Apps"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "sequence": 1,
+    "generatedAt": "2026-12-07T18:20:29.088Z",
+    "categories": [
+      {
+        "id": "utilities",
+        "name": {
+          "en": "Utilities",
+          "ko": "유틸리티"
+        }
+      },
+      {
+        "id": "productivity",
+        "name": {
+          "en": "Productivity",
+          "ko": "생산성"
+        }
+      },
+      {
+        "id": "developer",
+        "name": {
+          "en": "Developer",
+          "ko": "개발자"
+        }
+      },
+      {
+        "id": "education",
+        "name": {
+          "en": "Education",
+          "ko": "교육"
+        }
+      },
+      {
+        "id": "lifestyle",
+        "name": {
+          "en": "Lifestyle",
+          "ko": "라이프스타일"
+        }
+      },
+      {
+        "id": "finance",
+        "name": {
+          "en": "Finance",
+          "ko": "금융"
+        }
+      }
+    ],
+    "apps": [
+      {
+        "id": "com.sobabear.chemistry",
+        "slug": "chemistry",
+        "version": "1.0.0",
+        "name": {
+          "en": "Periodic Table & Chemistry",
+          "ko": "주기율표·화학"
+        },
+        "subtitle": {
+          "en": "Elements, molar mass, solutions, pH, gas",
+          "ko": "원소, 몰질량, 용액, pH, 기체"
+        },
+        "description": {
+          "en": "Explore all 118 elements, compute molar mass from a chemical formula (including parentheses and hydrates), solve dilution and molarity, calculate pH/pOH and buffer pH, and use the ideal gas law. Data and calculations stay on this device; works offline. For education, not lab safety or medical advice.",
+          "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.090Z"
+        },
+        "category": "education",
+        "tags": [
+          "periodic table",
+          "chemistry",
+          "molar mass",
+          "dilution",
+          "molarity",
+          "ph",
+          "gas law",
+          "화학",
+          "주기율표",
+          "몰질량",
+          "용액"
+        ],
+        "icon": {
+          "symbol": "atom",
+          "tint": "#0E7490"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/chemistry",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "All data and calculations stay on this device. Nothing is uploaded or sent.",
+            "ko": "모든 데이터와 계산은 이 기기에만 있어요. 업로드하거나 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.090Z",
+        "package": {
+          "url": "apps/chemistry/package.zip?sha256=790d979cee64c209f60d49cd1cec6f002d2e26e76de79468dcf2137079f3f880",
+          "size": 24625,
+          "sha256": "790d979cee64c209f60d49cd1cec6f002d2e26e76de79468dcf2137079f3f880",
+          "unpackedSize": 87146,
+          "files": 11
+        }
+      },
+      {
+        "id": "com.sobabear.color",
+        "slug": "color",
+        "version": "1.0.0",
+        "name": {
+          "en": "Color & Contrast",
+          "ko": "색상·대비"
+        },
+        "subtitle": {
+          "en": "Convert, check contrast, build palettes",
+          "ko": "색상 변환·대비 확인·팔레트"
+        },
+        "description": {
+          "en": "Convert between HEX, RGB, HSL and OKLCH, check WCAG AA/AAA contrast for text and UI, generate tints, shades and harmonies, copy CSS variables, and simulate common color-vision deficiencies. Everything runs on this device and works offline.",
+          "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.098Z"
+        },
+        "category": "developer",
+        "tags": [
+          "color",
+          "hex",
+          "rgb",
+          "hsl",
+          "oklch",
+          "contrast",
+          "wcag",
+          "palette",
+          "색상",
+          "대비",
+          "팔레트",
+          "접근성"
+        ],
+        "icon": {
+          "symbol": "paintpalette.fill",
+          "tint": "#0F8A7A"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/color",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Colors and settings stay on this device. Nothing is uploaded or sent.",
+            "ko": "색상과 설정은 이 기기에만 있어요. 업로드하거나 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.098Z",
+        "package": {
+          "url": "apps/color/package.zip?sha256=de1c0fa550393738651f04f24cd34508856af121aac954f0d1cc35ee6fd76d0c",
+          "size": 18422,
+          "sha256": "de1c0fa550393738651f04f24cd34508856af121aac954f0d1cc35ee6fd76d0c",
+          "unpackedSize": 50430,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.countdowns",
+        "slug": "countdowns",
+        "version": "1.2.1",
+        "name": {
+          "en": "Countdowns",
+          "ko": "디데이"
+        },
+        "subtitle": {
+          "en": "Days until, days since, date math",
+          "ko": "남은 날, 지난 날, 날짜 계산"
+        },
+        "description": {
+          "en": "Keep the dates that matter (a trip, an exam, a birthday) and see at a glance how many days are left or how many have passed. The date calculator counts the days between two dates and adds or subtracts days, weeks, months or years. Works fully offline; your dates stay on this device.",
+          "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.101Z"
+        },
+        "category": "productivity",
+        "tags": [
+          "d-day",
+          "countdown",
+          "days until",
+          "days since",
+          "date calculator",
+          "anniversary",
+          "디데이",
+          "기념일",
+          "날짜 계산"
+        ],
+        "icon": {
+          "symbol": "calendar.badge.clock",
+          "tint": "#C2410C"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/countdowns",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your dates are stored only on this device. The app makes no network requests.",
+            "ko": "날짜는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.101Z",
+        "package": {
+          "url": "apps/countdowns/package.zip?sha256=5f4abf30eba16479fde649b8cb514efe9d051acd30f2f1d1eb740d2504d83ef7",
+          "size": 18693,
+          "sha256": "5f4abf30eba16479fde649b8cb514efe9d051acd30f2f1d1eb740d2504d83ef7",
+          "unpackedSize": 50017,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.devtools",
+        "slug": "devtools",
+        "version": "1.0.2",
+        "name": {
+          "en": "Dev Tools",
+          "ko": "개발 도구"
+        },
+        "subtitle": {
+          "en": "JSON, Base64, hashes, JWT, time",
+          "ko": "JSON, Base64, 해시, JWT, 시간"
+        },
+        "description": {
+          "en": "Nine everyday developer tools that work offline: format and validate JSON, encode and decode Base64 and URLs, SHA-1/256/384/512 hashes, decode JWTs with their expiry, convert Unix timestamps, generate UUIDs, change text case and count characters, and convert number bases of any size. Nothing you paste is stored or sent anywhere.",
+          "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.104Z"
+        },
+        "category": "developer",
+        "tags": [
+          "json",
+          "base64",
+          "url encode",
+          "sha256",
+          "hash",
+          "jwt",
+          "uuid",
+          "timestamp",
+          "epoch",
+          "hex",
+          "developer",
+          "개발자"
+        ],
+        "icon": {
+          "symbol": "curlybraces",
+          "tint": "#2563EB"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/devtools",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Everything runs on this device. Only the last tool you opened is remembered; what you paste is never stored or sent.",
+            "ko": "모든 작업은 이 기기에서 처리돼요. 마지막으로 연 도구만 기억하고, 붙여 넣은 내용은 저장하거나 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.104Z",
+        "package": {
+          "url": "apps/devtools/package.zip?sha256=7352b0df5390bfc853fdf9fbaaf445d421c422772f50c77701e35feb6c65cb65",
+          "size": 18463,
+          "sha256": "7352b0df5390bfc853fdf9fbaaf445d421c422772f50c77701e35feb6c65cb65",
+          "unpackedSize": 50565,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.diff",
+        "slug": "diff",
+        "version": "1.0.0",
+        "name": {
+          "en": "Diff & Compare",
+          "ko": "텍스트 비교"
+        },
+        "subtitle": {
+          "en": "See exactly what changed",
+          "ko": "두 텍스트의 차이를 한눈에"
+        },
+        "description": {
+          "en": "Compare two texts line by line or word by word. See added and removed lines, inline word changes, counts and a copyable unified diff. Ignore whitespace or case, swap sides, and keep both texts on this device. Works fully offline.",
+          "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.107Z"
+        },
+        "category": "developer",
+        "tags": [
+          "diff",
+          "compare",
+          "text diff",
+          "changes",
+          "review",
+          "unified diff",
+          "비교",
+          "차이",
+          "텍스트"
+        ],
+        "icon": {
+          "symbol": "arrow.left.arrow.right",
+          "tint": "#7C3AED"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/diff",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Both texts stay on this device. Nothing is uploaded, saved or sent.",
+            "ko": "두 텍스트는 이 기기에만 있어요. 업로드하거나 저장하거나 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.107Z",
+        "package": {
+          "url": "apps/diff/package.zip?sha256=4345ecfe56f0dbbb526d66a228c8f77fda169f614137aa15c2c2b94911764534",
+          "size": 16327,
+          "sha256": "4345ecfe56f0dbbb526d66a228c8f77fda169f614137aa15c2c2b94911764534",
+          "unpackedSize": 44192,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.electronics",
+        "slug": "electronics",
+        "version": "1.0.0",
+        "name": {
+          "en": "Electronics & Engineering",
+          "ko": "전자·공학 계산기"
+        },
+        "subtitle": {
+          "en": "Ohm, resistor codes, LEDs, dividers",
+          "ko": "옴의 법칙, 저항 코드, LED, 분압"
+        },
+        "description": {
+          "en": "Solve Ohm's law, decode 4/5/6-band resistor colors, pick an LED series resistor, calculate a voltage divider, estimate battery life and frequency/wavelength, and convert torque, power and energy. Supports SI prefixes and shows formulas and assumptions. Works offline; estimates only, not a safety certification.",
+          "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.109Z"
+        },
+        "category": "education",
+        "tags": [
+          "electronics",
+          "ohm",
+          "resistor",
+          "led",
+          "voltage divider",
+          "battery",
+          "frequency",
+          "전자",
+          "저항",
+          "회로",
+          "공학"
+        ],
+        "icon": {
+          "symbol": "bolt.fill",
+          "tint": "#B45309"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/electronics",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "All calculations happen on this device. Nothing is uploaded or sent.",
+            "ko": "모든 계산은 이 기기에서 처리돼요. 업로드하거나 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.109Z",
+        "package": {
+          "url": "apps/electronics/package.zip?sha256=985da70b3d7709a13beec863eb7b1900838ae2ffa84f3145abdcb41cb634113a",
+          "size": 18990,
+          "sha256": "985da70b3d7709a13beec863eb7b1900838ae2ffa84f3145abdcb41cb634113a",
+          "unpackedSize": 52813,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.fx-board",
+        "slug": "fx-board",
+        "version": "1.0.0",
+        "name": {
+          "en": "FX Board",
+          "ko": "FX 보드"
+        },
+        "subtitle": {
+          "en": "Multi-currency converter with charts",
+          "ko": "여러 통화 환율과 차트"
+        },
+        "description": {
+          "en": "For travelers, freelancers, and anyone comparing prices across currencies: follow up to eight currencies at once, type an amount in any of them, and see the others update. Check reference-rate history, convert on a past date, estimate a markup, and keep the last rates offline. Rates are daily reference rates from Frankfurter and central banks, not live market or card rates.",
+          "ko": "여행자, 프리랜서, 여러 통화로 가격을 비교하는 사람을 위한 앱입니다. 최대 8개 통화를 한 화면에서 보고, 아무 통화에나 금액을 입력하면 나머지가 함께 바뀝니다. 환율 차트와 과거 날짜 변환, 수수료 추정을 제공하고 마지막 환율을 오프라인에 보관합니다. 실시간 시장 환율이나 카드사 환율이 아닌 일별 기준 환율입니다."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.112Z"
+        },
+        "category": "finance",
+        "tags": [
+          "currency",
+          "exchange rate",
+          "converter",
+          "fx",
+          "travel",
+          "finance",
+          "환율",
+          "환전",
+          "통화",
+          "달러",
+          "유로",
+          "차트"
+        ],
+        "icon": {
+          "symbol": "chart.line.uptrend.xyaxis",
+          "tint": "#1F6FEB"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "partial",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "hostVersions": {
+          "openminiapp-android": "1.3.1"
+        },
+        "network": [
+          "https://api.frankfurter.dev",
+          "https://sobabear.com"
+        ],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/fx-board",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Selected currencies, favorites and cached rates stay on this device. Public reference rates are downloaded from sobabear.com or Frankfurter; no personal data is sent.",
+            "ko": "선택한 통화, 즐겨찾기, 저장한 환율은 이 기기에만 있어요. 공개 기준 환율만 sobabear.com 또는 Frankfurter에서 내려받으며 개인 정보는 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.112Z",
+        "package": {
+          "url": "apps/fx-board/package.zip?sha256=12d2b4e4a73ec67b6f34e32fecb82a0298721052866e01c0edc8658f96eae033",
+          "size": 36196,
+          "sha256": "12d2b4e4a73ec67b6f34e32fecb82a0298721052866e01c0edc8658f96eae033",
+          "unpackedSize": 121977,
+          "files": 11
+        }
+      },
+      {
+        "id": "com.sobabear.ip",
+        "slug": "ip",
+        "version": "1.0.0",
+        "name": {
+          "en": "IP & Subnet",
+          "ko": "IP·서브넷"
+        },
+        "subtitle": {
+          "en": "IPv4, IPv6, CIDR and subnets",
+          "ko": "IPv4, IPv6, CIDR, 서브넷"
+        },
+        "description": {
+          "en": "Parse IPv4 and IPv6 addresses, compute networks, broadcast, usable ranges and host counts, split an IPv4 network into subnets, expand IPv6 forms, and generate a random /48 ULA prefix. No lookup or network request; everything works offline.",
+          "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.117Z"
+        },
+        "category": "developer",
+        "tags": [
+          "ip",
+          "subnet",
+          "cidr",
+          "ipv4",
+          "ipv6",
+          "netmask",
+          "network",
+          "IP",
+          "서브넷",
+          "네트워크"
+        ],
+        "icon": {
+          "symbol": "network",
+          "tint": "#2563EB"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/ip",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Addresses stay on this device. No lookup, scan or network request is made.",
+            "ko": "주소는 이 기기에만 있어요. 조회·스캔·네트워크 요청을 하지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.117Z",
+        "package": {
+          "url": "apps/ip/package.zip?sha256=701f22a851c53012dec109f1f49ae936623405b69fc1c5171c7d3d9c07d60143",
+          "size": 16846,
+          "sha256": "701f22a851c53012dec109f1f49ae936623405b69fc1c5171c7d3d9c07d60143",
+          "unpackedSize": 45996,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.media-prep",
+        "slug": "media-prep",
+        "version": "1.0.0",
+        "name": {
+          "en": "Media Prep",
+          "ko": "미디어 손질"
+        },
+        "subtitle": {
+          "en": "Resize photos and trim videos",
+          "ko": "사진 크기 조절과 동영상 자르기"
+        },
+        "description": {
+          "en": "Prepare a photo or a video before sharing. Choose an item, resize or convert the photo, or trim a clip from the video. Preview the result and save a separate copy to your photo library.",
+          "ko": "공유하기 전에 사진이나 동영상을 손질하세요. 사진의 크기나 형식을 바꾸거나 동영상의 필요한 구간만 자른 후, 미리 보고 사진 보관함에 별도 파일로 저장할 수 있습니다."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.119Z"
+        },
+        "category": "utilities",
+        "tags": [
+          "photo",
+          "video",
+          "resize",
+          "trim",
+          "convert",
+          "사진",
+          "동영상",
+          "자르기",
+          "변환"
+        ],
+        "icon": {
+          "symbol": "photo.on.rectangle",
+          "tint": "#0F766E"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 2,
+        "minimumHostVersion": "8.14.1",
+        "hostVersions": {
+          "openminiapp-android": "1.1.0",
+          "snapnote-ios": "8.14.1"
+        },
+        "hosts": [
+          "snapnote-ios",
+          "openminiapp-android"
+        ],
+        "network": [],
+        "permissions": [
+          "image.convert",
+          "image.resize",
+          "media.pick",
+          "media.preview",
+          "media.saveToLibrary",
+          "share.open",
+          "video.trim"
+        ],
+        "canonicalUrl": "https://sobabear.com/mini-apps/media-prep",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Selected files and edits stay on your device. The mini-app sees file descriptors for this session. Save and Share send the chosen result to the destination you confirm.",
+            "ko": "선택한 파일과 편집 결과는 기기에서 처리됩니다. 미니앱에는 현재 세션의 파일 정보만 전달됩니다. 저장 또는 공유를 누르면 사용자가 확인한 위치로 결과를 보냅니다."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.119Z",
+        "package": {
+          "url": "apps/media-prep/package.zip?sha256=cffcf2c7ba0955c97cf1260da6fe6b80f2e5cd486b4e06b3a1a7499a8c0ed430",
+          "size": 13409,
+          "sha256": "cffcf2c7ba0955c97cf1260da6fe6b80f2e5cd486b4e06b3a1a7499a8c0ed430",
+          "unpackedSize": 34776,
+          "files": 8
+        }
+      },
+      {
+        "id": "com.sobabear.password",
+        "slug": "password",
+        "version": "1.0.0",
+        "name": {
+          "en": "Password Generator",
+          "ko": "비밀번호 생성기"
+        },
+        "subtitle": {
+          "en": "Strong passwords and passphrases",
+          "ko": "강력한 비밀번호와 패스프레이즈"
+        },
+        "description": {
+          "en": "Generate strong random passwords or memorable passphrases with explicit rules, an entropy estimate and an honest crack-time range. Exclude look-alike characters, require one from each selected set, copy the result, and hide it. Nothing is stored or sent; the value disappears when you close the app. Works fully offline.",
+          "ko": "규칙을 직접 정해 강력한 무작위 비밀번호나 기억하기 쉬운 패스프레이즈를 만드세요. 엔트로피와 현실적인 추측 시간 범위를 보여 주고, 헷갈리는 문자를 제외하거나 각 문자 종류를 하나 이상 포함하게 할 수 있어요. 결과를 복사하거나 가릴 수 있으며, 아무것도 저장하거나 보내지 않아요. 앱을 닫으면 생성한 값은 사라지고, 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.122Z"
+        },
+        "category": "developer",
+        "tags": [
+          "password",
+          "passphrase",
+          "random",
+          "security",
+          "entropy",
+          "diceware",
+          "비밀번호",
+          "암호",
+          "보안",
+          "패스프레이즈"
+        ],
+        "icon": {
+          "symbol": "key.fill",
+          "tint": "#0F766E"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/password",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Passwords are generated on this device and never stored or sent. Only your settings are remembered.",
+            "ko": "비밀번호는 이 기기에서 만들고 저장하거나 보내지 않아요. 설정만 기억해요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.122Z",
+        "package": {
+          "url": "apps/password/package.zip?sha256=998f2c03bc298145400799714cbbb782e8942949d09d38b7cf910a48860d9be8",
+          "size": 21043,
+          "sha256": "998f2c03bc298145400799714cbbb782e8942949d09d38b7cf910a48860d9be8",
+          "unpackedSize": 56303,
+          "files": 11
+        }
+      },
+      {
+        "id": "com.sobabear.pick",
+        "slug": "pick",
+        "version": "1.1.1",
+        "name": {
+          "en": "Pick",
+          "ko": "뽑기"
+        },
+        "subtitle": {
+          "en": "Coin, dice, numbers, lists and teams",
+          "ko": "동전, 주사위, 번호, 목록, 팀 나누기"
+        },
+        "description": {
+          "en": "Settle it fairly. Flip a coin, roll up to six dice, draw numbers with or without repeats for a raffle or a lottery pick, pick one item from a list or shuffle its order, and split a group into even teams. Picks can leave the list so no one wins twice. Results come from your device's secure random generator, and everything works offline.",
+          "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.125Z"
+        },
+        "category": "lifestyle",
+        "tags": [
+          "random",
+          "picker",
+          "coin flip",
+          "dice",
+          "roll",
+          "lottery",
+          "raffle",
+          "draw",
+          "shuffle",
+          "team generator",
+          "decide",
+          "뽑기",
+          "랜덤",
+          "동전",
+          "주사위",
+          "로또",
+          "추첨",
+          "제비뽑기",
+          "팀 나누기",
+          "점심 메뉴"
+        ],
+        "icon": {
+          "symbol": "die.face.5",
+          "tint": "#6D28D9"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/pick",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your lists and settings are stored only on this device. The app makes no network requests.",
+            "ko": "목록과 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.125Z",
+        "package": {
+          "url": "apps/pick/package.zip?sha256=9a7c5afb425a9700087c877d76fbd72acf351d9f1277d000ae7961ead4a63b09",
+          "size": 19111,
+          "sha256": "9a7c5afb425a9700087c877d76fbd72acf351d9f1277d000ae7961ead4a63b09",
+          "unpackedSize": 52758,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.regex",
+        "slug": "regex",
+        "version": "1.0.0",
+        "name": {
+          "en": "Regex Lab",
+          "ko": "정규식 실험실"
+        },
+        "subtitle": {
+          "en": "Test patterns, matches and replacements",
+          "ko": "패턴·매치·치환 테스트"
+        },
+        "description": {
+          "en": "Test JavaScript regular expressions against your own text: see matches, capture groups, named groups and a replacement preview. A concise cheat sheet and examples help you build patterns, while input caps and a backtracking warning keep the page responsive. Nothing is uploaded or saved; works offline.",
+          "ko": "JavaScript 정규식을 직접 만든 텍스트에 적용해 매치, 캡처 그룹, 이름 있는 그룹, 치환 결과를 확인하세요. 간단한 치트 시트와 예제로 패턴을 만들 수 있고, 입력 제한과 백트래킹 경고로 화면이 멈추지 않게 했어요. 업로드하거나 저장하지 않으며 오프라인에서 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.128Z"
+        },
+        "category": "developer",
+        "tags": [
+          "regex",
+          "regular expression",
+          "pattern",
+          "test",
+          "match",
+          "groups",
+          "정규식",
+          "패턴",
+          "매칭"
+        ],
+        "icon": {
+          "symbol": "text.magnifyingglass",
+          "tint": "#C2410C"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/regex",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "The pattern and test text stay on this device. Nothing is uploaded or saved.",
+            "ko": "패턴과 테스트 텍스트는 이 기기에만 있어요. 업로드하거나 저장하지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.128Z",
+        "package": {
+          "url": "apps/regex/package.zip?sha256=aea247d18b033c40cc46eb1470e4a92fce25bd56016853350854fd4e42d9c8a8",
+          "size": 16923,
+          "sha256": "aea247d18b033c40cc46eb1470e4a92fce25bd56016853350854fd4e42d9c8a8",
+          "unpackedSize": 45621,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.split",
+        "slug": "split",
+        "version": "1.1.1",
+        "name": {
+          "en": "Split",
+          "ko": "더치페이"
+        },
+        "subtitle": {
+          "en": "Split the bill, evenly or by item",
+          "ko": "N분의 1, 또는 먹은 만큼 나누기"
+        },
+        "description": {
+          "en": "Work out who pays what in seconds. Split a bill evenly with an optional tip, and round each share up to a cash amount; the app shows exactly what is left over. Or split by item: list what was ordered and who shared it, add a tip and a shared fee such as delivery, and get each person's total. Shares always add up to the bill, 14 currencies are supported, and it works offline.",
+          "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.130Z"
+        },
+        "category": "finance",
+        "tags": [
+          "split bill",
+          "bill splitter",
+          "tip calculator",
+          "split check",
+          "dutch pay",
+          "share expenses",
+          "per person",
+          "group dinner",
+          "더치페이",
+          "N빵",
+          "엔빵",
+          "N분의 1",
+          "정산",
+          "회비 계산",
+          "팁 계산",
+          "배달비 나누기"
+        ],
+        "icon": {
+          "symbol": "divide.circle",
+          "tint": "#15803D"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/split",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Amounts and names are stored only on this device. The app makes no network requests.",
+            "ko": "금액과 이름은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.130Z",
+        "package": {
+          "url": "apps/split/package.zip?sha256=90ae60a72a2fd4bfce5e3df37a1cf17e4a61bbb3e66799cdf9484c13161ee469",
+          "size": 20734,
+          "sha256": "90ae60a72a2fd4bfce5e3df37a1cf17e4a61bbb3e66799cdf9484c13161ee469",
+          "unpackedSize": 58251,
+          "files": 10
+        }
+      },
+      {
+        "id": "com.sobabear.tally",
+        "slug": "tally",
+        "version": "1.1.0",
+        "name": {
+          "en": "Tally",
+          "ko": "카운터"
+        },
+        "subtitle": {
+          "en": "Tap counters and a two-team scoreboard",
+          "ko": "탭 카운터와 2팀 점수판"
+        },
+        "description": {
+          "en": "Count anything with big buttons: laps, visitors, reps or stock. Keep as many counters as you need, set how much each tap adds, and add a goal with a progress bar. Scoreboard mode keeps score for two sides with undo, swapping ends and team names. Counts are saved on this device the moment you tap, and everything works offline.",
+          "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.133Z"
+        },
+        "category": "utilities",
+        "tags": [
+          "counter",
+          "tally",
+          "clicker",
+          "tally counter",
+          "count",
+          "scoreboard",
+          "score keeper",
+          "points",
+          "reps",
+          "카운터",
+          "계수기",
+          "숫자 세기",
+          "점수판",
+          "스코어보드",
+          "점수 기록",
+          "횟수"
+        ],
+        "icon": {
+          "symbol": "plusminus.circle",
+          "tint": "#0F766E"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "widget": {
+          "entry": "widget.html",
+          "size": "small"
+        },
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/tally",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your counters and scores are stored only on this device. The app makes no network requests.",
+            "ko": "카운터와 점수는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.133Z",
+        "package": {
+          "url": "apps/tally/package.zip?sha256=54cf0d90fcaf5c2465c0effefbaf176a5351fa32177b8a7bd4559c385a6369fe",
+          "size": 19091,
+          "sha256": "54cf0d90fcaf5c2465c0effefbaf176a5351fa32177b8a7bd4559c385a6369fe",
+          "unpackedSize": 49938,
+          "files": 13
+        }
+      },
+      {
+        "id": "com.sobabear.units",
+        "slug": "units",
+        "version": "1.1.1",
+        "name": {
+          "en": "Units",
+          "ko": "단위 변환"
+        },
+        "subtitle": {
+          "en": "Length, weight, temperature, currency",
+          "ko": "길이, 무게, 온도, 환율"
+        },
+        "description": {
+          "en": "Convert between US and metric units without a connection: inches and centimeters, feet and meters, pounds and kilograms, °F and °C, gallons and liters, mph and km/h, mpg and L/100 km, plus area, data, pressure, energy, power, time and angles. Currency uses the European Central Bank's reference rates and keeps the last rates for offline use. Save the pairs you use most, and tap any result to copy it.",
+          "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-07T18:20:29.136Z"
+        },
+        "category": "utilities",
+        "tags": [
+          "convert",
+          "converter",
+          "unit",
+          "currency",
+          "exchange rate",
+          "pyeong",
+          "temperature",
+          "단위",
+          "변환",
+          "환율",
+          "평"
+        ],
+        "icon": {
+          "symbol": "ruler",
+          "tint": "#0F8A7A"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "partial",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [
+          "https://sobabear.com"
+        ],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/units",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Saved pairs stay on this device. Currency downloads public exchange rates from sobabear.com; no personal data is sent.",
+            "ko": "저장한 조합은 이 기기에만 있어요. 환율 변환은 sobabear.com에서 공개 환율만 내려받으며 개인 정보는 보내지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-07T18:20:29.136Z",
+        "package": {
+          "url": "apps/units/package.zip?sha256=0b3ef1fc1159ecb873c5ebf0d9888add476bb2dc740d6c3036f622e9cb2125ff",
+          "size": 20900,
+          "sha256": "0b3ef1fc1159ecb873c5ebf0d9888add476bb2dc740d6c3036f622e9cb2125ff",
+          "unpackedSize": 56147,
+          "files": 10
+        }
+      }
+    ],
+    "revocations": [],
+    "revokedKeys": [],
+    "support": {
+      "email": "aringod7@gmail.com"
+    }
+  },
+  "problems": [],
+  "pullRequest": {
+    "number": 9,
+    "headSha": "7b2079f7a1a2883a7cd51593b6fff93795123e98",
+    "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/9",
+    "title": "Require OpenMiniApp 1.3.1 for FX Board",
+    "author": "sobabear"
+  }
+}
