@@ -97,7 +97,7 @@ describe('mini-app contract', () => {
   });
 
   test('runtime 4: files, sharing, haptics, clipboard reads and app storage', () => {
-    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.15.0' };
+    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.14.2' };
     const ok = (extra: any) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, ...native, ...extra }, {})).not.toThrow();
     const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, ...native, ...extra }, {})).toThrow(message);
     // Data operations read no personal data: network, partial offline and a widget stay available.
@@ -146,8 +146,8 @@ describe('mini-app contract', () => {
     // minimumHostVersion is the Snapnote iOS minimum; the two must not disagree.
     bad({ minimumHostVersion: '8.14.0', hostVersions: { 'snapnote-ios': '9.0.0' } }, /must match/);
     // The package carries sorted hostVersions and the legacy minimum for Snapnote 8.14.0.
-    expect(contract.packageManifestFor({ ...units(), minimumHostVersion: undefined, hostVersions: { 'snapnote-ios': '8.15.0' } })).toEqual(
-      expect.objectContaining({ minimumHostVersion: '8.15.0', hostVersions: { 'snapnote-ios': '8.15.0' } }),
+    expect(contract.packageManifestFor({ ...units(), minimumHostVersion: undefined, hostVersions: { 'snapnote-ios': '8.14.2' } })).toEqual(
+      expect.objectContaining({ minimumHostVersion: '8.14.2', hostVersions: { 'snapnote-ios': '8.14.2' } }),
     );
     expect(contract.packageManifestFor(units())).not.toHaveProperty('hostVersions');
   });

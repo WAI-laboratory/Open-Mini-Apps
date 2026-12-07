@@ -169,7 +169,7 @@ and web fallbacks.
 Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
 handoff, a device-owner check, the system camera, and photo pixels to the media and host UI
 operations. It reads no personal data, so an app without a media operation keeps `partial` offline
-support, `network` origins, and a widget. OpenMiniApp 1.3.0 and Snapnote 8.15.0 are the first builds
+support, `network` origins, and a widget. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first builds
 that implement it; on iOS the operations appear only when the build's approved-capability list
 enables them.
 

@@ -50,7 +50,7 @@ const HOST_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
  */
 const HOSTS_AWARE_LEGACY_VERSION = '8.14.1';
 /** The first Snapnote build that implements Runtime 4; a runtime 4 app must require it. */
-const DATA_HOST_VERSION = '8.15.0';
+const DATA_HOST_VERSION = '8.14.2';
 /**
  * Origins a remote-web app may load from. Must match MiniAppKit's
  * `MiniAppPlatformConfig.production.remoteOrigins`: iOS refuses any other origin,
@@ -298,7 +298,7 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
     problems.push('runtime 3 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.14.1 or later; with media capabilities it must also be offline, without network or widget');
   }
   if (m.runtime === DATA_RUNTIME && !validDataListing(m)) {
-    problems.push('runtime 4 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.15.0 or later; with media capabilities it must also be offline, without network or widget');
+    problems.push('runtime 4 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.14.2 or later; with media capabilities it must also be offline, without network or widget');
   }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
@@ -435,7 +435,7 @@ function validHostUiListing(listing) {
 
 /**
  * Runtime 4: the runtime 3 shape plus files, sharing, haptics, clipboard reads,
- * and app storage. Snapnote 8.15.0 is the first build that implements it, so a
+ * and app storage. Snapnote 8.14.2 is the first build that implements it, so a
  * runtime 4 app must require that version. Only an app that also declares media
  * operations takes on the offline, no-network and no-widget rules.
  */

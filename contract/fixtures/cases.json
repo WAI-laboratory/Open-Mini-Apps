@@ -12,7 +12,7 @@
     },
     "runtime-4.zip": {
       "expect": "ok",
-      "sha256": "aa9af15c716b437fa040819ad815b57a07244895273aefc590a09e8d3949b00c",
+      "sha256": "f0c25b736de491e1262ecf3a64fa8ea2a91257327a2b3565b5819c9a23299504",
       "files": [
         "app.js",
         "index.html",

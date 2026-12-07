@@ -243,7 +243,7 @@ operations: saving, opening and printing generated files, composing a share, hap
 reads, app-scoped local or secure storage, handing an event to the calendar editor or a point to the
 maps app, a device-owner check, the system camera, and an image's pixels (`camera.capture` and
 `media.read` count as media operations). It is for packaged apps that list their hosts explicitly, with
-`minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and the host
+`minimumHostVersion` `8.14.2` or later (the first Snapnote build that implements it) and the host
 minimums in `hostVersions`. Without a media operation it may use `partial` offline support,
 `network` origins and a widget; with one, the runtime 2 rules below apply too. Hosts that do not
 implement runtime 4 show the app as needing an update.

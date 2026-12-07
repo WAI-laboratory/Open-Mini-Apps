@@ -121,7 +121,7 @@ points for the two apps.
 - [x] Implement on OpenMiniApp 1.3.0: SAF document create/open, printing, `ACTION_SEND`, haptics,
   clipboard, app-private storage, Keystore-backed secure storage, `ACTION_INSERT` events, `geo:`
   maps, and `BiometricPrompt`.
-- [x] Implement on Snapnote 8.15.0: document picker, Quick Look, printing, share sheet, haptics,
+- [x] Implement on Snapnote 8.14.2: document picker, Quick Look, printing, share sheet, haptics,
   pasteboard, app-scoped storage, Keychain, the event editor, Maps, and LocalAuthentication.
 - [ ] Add the operations to Snapnote's approved-capability list after Apple approves them.
 - [ ] Validate on a device: save/open/print/share, size and MIME rejection, cancellation, clipboard

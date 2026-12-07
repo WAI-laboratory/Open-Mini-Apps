@@ -17,7 +17,7 @@ keeps network access and widgets, like a runtime 3 app without media.
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.3.0 is the first build that implements Runtime 4. |
-| Snapnote for iOS | The first build is Snapnote 8.15.0. The build's approved-capability list (`MiniAppApprovedCapabilities`) must enable each operation before a released build offers it. |
+| Snapnote for iOS | The first build is Snapnote 8.14.2. The build's approved-capability list (`MiniAppApprovedCapabilities`) must enable each operation before a released build offers it. |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
 The host versions above are the first builds that implement this contract. Until those builds ship,
@@ -33,7 +33,7 @@ a runtime 4 app shows as needing an update.
   "offline": "partial",
   "network": ["https://sobabear.com"],
   "hosts": ["openminiapp-android", "snapnote-ios"],
-  "minimumHostVersion": "8.15.0",
+  "minimumHostVersion": "8.14.2",
   "hostVersions": { "openminiapp-android": "1.3.0" },
   "permissions": [
     "files.export",
@@ -51,7 +51,7 @@ a runtime 4 app shows as needing an update.
 }
 ```
 
-- `hosts` must name the hosts explicitly, and `minimumHostVersion` must be `8.15.0` or later,
+- `hosts` must name the hosts explicitly, and `minimumHostVersion` must be `8.14.2` or later,
   the first Snapnote build that implements Runtime 4. Hosts that do not implement Runtime 4 show
   the app as needing an update.
 - `permissions` lists the operations the package uses, from this page and the

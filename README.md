@@ -237,7 +237,7 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | **1** | `ready`, `close` and read-only host context | Snapnote 8.14.0+, OpenMiniApp 1.0.0+, and browsers |
 | **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote 8.14.1 engine, approval-gated; file picker and download fallbacks in browsers |
 | **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1 engine, approval-gated; web fallbacks only in browsers |
-| **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.15.0 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
+| **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
 
 Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
 operations are available. On iOS, each native operation also needs Apple's approval under App Store
@@ -247,9 +247,9 @@ media permission also follows the Runtime 2 rules (offline package, no network o
 
 Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
 handoff, a device-owner check, and the system camera with photo pixels (`camera.capture`,
-`media.read`, which keep the media rules). It requires Snapnote 8.15.0
+`media.read`, which keep the media rules). It requires Snapnote 8.14.2
 or later, the first build that implements it. A Runtime 4 app that declares a media permission also
-follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.15.0 are the first builds that implement it.
+follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first builds that implement it.
 The [host reference implementation](reference/runtime4/README.md) has Swift and Kotlin starting
 points for both apps.
 
