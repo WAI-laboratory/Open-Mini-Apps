@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.fx-board",
+  "slug": "fx-board",
+  "version": "1.0.0",
+  "name": { "en": "FX Board", "ko": "FX 보드" },
+  "subtitle": { "en": "Multi-currency converter with charts", "ko": "여러 통화 환율과 차트" },
+  "description": {
+    "en": "For travelers, freelancers, and anyone comparing prices across currencies: follow up to eight currencies at once, type an amount in any of them, and see the others update. Check reference-rate history, convert on a past date, estimate a markup, and keep the last rates offline. Rates are daily reference rates from Frankfurter and central banks, not live market or card rates.",
+    "ko": "여행자, 프리랜서, 여러 통화로 가격을 비교하는 사람을 위한 앱입니다. 최대 8개 통화를 한 화면에서 보고, 아무 통화에나 금액을 입력하면 나머지가 함께 바뀝니다. 환율 차트와 과거 날짜 변환, 수수료 추정을 제공하고 마지막 환율을 오프라인에 보관합니다. 실시간 시장 환율이나 카드사 환율이 아닌 일별 기준 환율입니다."
+  },
+  "releaseNotes": { "en": "First release.", "ko": "첫 버전입니다." },
+  "category": "finance",
+  "tags": ["currency", "exchange rate", "converter", "fx", "travel", "finance", "환율", "환전", "통화", "달러", "유로", "차트"],
+  "icon": { "symbol": "chart.line.uptrend.xyaxis", "tint": "#1F6FEB" },
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": ["https://sobabear.com", "https://api.frankfurter.dev"],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Selected currencies, favorites and cached rates stay on this device. Public reference rates are downloaded from sobabear.com or Frankfurter; no personal data is sent.",
+      "ko": "선택한 통화, 즐겨찾기, 저장한 환율은 이 기기에만 있어요. 공개 기준 환율만 sobabear.com 또는 Frankfurter에서 내려받으며 개인 정보는 보내지 않아요."
+    }
+  },
+  "status": "draft"
+}
