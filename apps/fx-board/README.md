@@ -37,10 +37,11 @@ fixed fee, and keeps the last rates on the device for offline use.
 - The app caches the currency list, latest rates, chart series and historical
   conversions in IndexedDB. Latest rates are reused for up to one hour; offline
   conversions use the cached table with a visible offline badge.
-- `network` declares both origins. OpenMiniApp's host policy must allow the new
-  `/api/mini-apps/v1/currency/*` path before the cached path works there;
-  otherwise the app still works in a browser and on Snapnote where the declared
-  origin is allowed.
+- `network` declares both origins. OpenMiniApp 1.3.1 adds the
+  `/api/mini-apps/v1/currency/*` paths to its host allowlist; the manifest
+  requires that version so older Android builds show "needs an update" instead
+  of failing network calls. The web and Snapnote direct fallback works without
+  the host cache.
 
 ## Privacy
 
