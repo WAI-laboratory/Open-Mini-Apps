@@ -4,6 +4,9 @@ Thanks for building a mini-app. This page covers what we accept, how to prepare 
 what a reviewer checks. Every mini-app we publish ships inside host apps on the App Store and Google
 Play, and we answer for it there, so the bar is "would we be comfortable shipping this ourselves".
 
+Building with an AI agent? Start with [docs/building-with-ai.md](docs/building-with-ai.md) for prompts
+and a review checklist.
+
 ## What makes a good mini-app
 
 - **One clear job** that someone can finish in a minute: convert, calculate, count, look up, decode.

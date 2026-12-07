@@ -254,7 +254,7 @@ ships.
 | Host id | App | Origin scheme | Version compared |
 |---|---|---|---|
 | `snapnote-ios` | Snapnote for iOS (MiniAppKit, `Projects/MiniAppKit` in Edison) | `snapnote-miniapp` | the release marketing version (8.14.0, 8.14.1…) |
-| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2) |
+| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2, 1.2.0 for runtime 3) |
 
 A web or browser-extension host cannot install packages (an extension may not run downloaded code); it
 would show `remote-web` apps, or the `web/` copies, each on its own origin.

@@ -1,0 +1,45 @@
+---
+description: Rules for adding or changing a mini-app in Open Mini Apps
+alwaysApply: true
+---
+
+Open Mini Apps ships small sandboxed web apps for Snapnote (iOS) and OpenMiniApp (Android). Apps are
+plain HTML, CSS and ES modules with no build step. `releases.json` and `public/mini-apps/` are
+generated and never edited by hand.
+
+Read [`AGENTS.md`](../../AGENTS.md) first. The developer guide is
+[`docs/developer-guide.md`](../../docs/developer-guide.md), the manifest spec is
+[`contract/README.md`](../../contract/README.md), and prompts plus a review checklist are in
+[`docs/building-with-ai.md`](../../docs/building-with-ai.md).
+
+## Scope
+
+- An app change touches only `apps/<slug>/` and `test/apps/<slug>.test.ts`.
+- Changes to `kit/`, `contract/`, `tools/` or `worker/` belong in a separate pull request.
+- Leave `status` as `"draft"`. Never run `publish`, `catalog`, `revoke` or `keygen`.
+
+## Code rules
+
+- Plain ES modules. Import the kit as `./kit/kit.js` and `./kit/store.js`.
+- No inline `<script>` or `on…=` handlers, no `eval` or `new Function`, no iframes, no remote
+  scripts, styles, fonts or images, and no root-absolute paths.
+- `network` stays empty unless a feature needs a server. Then set `offline: "partial"` and list the
+  exact https origin.
+- Default to `runtime: 1` and `permissions: []`. Read `docs/native-media-bridge.md` before Runtime 2
+  and `docs/native-host-ui-bridge.md` before Runtime 3. Keep a web fallback for native calls.
+- Call `host.ready()` after the first render. Put strings in `strings.js` with `en` and `ko`.
+- Keep durable data in `openStore()` (IndexedDB) and list every stored key.
+- Keep packages under 1 MB. No minified, obfuscated or incompatibly licensed third-party code.
+
+## Verify
+
+```bash
+npx jest
+npm run test:browser
+npm run miniapps -- build <slug>
+npm run miniapps -- screenshots <slug>
+npm run miniapps -- verify
+```
+
+Look at the screenshots in light and dark. If a command could not run, say so instead of claiming it
+passed.

@@ -13,7 +13,7 @@ that declares any media operation follows the media rules as well.
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.2.0 implements Runtime 3. |
-| Snapnote for iOS | Runtime 3 is implemented in development. The build's approved-capability list (`MiniAppApprovedCapabilities`) is empty by default, so released builds show Runtime 3 apps as needing an update until Apple approves the operations and the list enables them. |
+| Snapnote for iOS | Ships in Snapnote 8.14.1. The build's approved-capability list (`MiniAppApprovedCapabilities`) is empty, so released builds show Runtime 3 apps as needing an update until Apple approves the operations and the list enables them. |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
 ## Manifest

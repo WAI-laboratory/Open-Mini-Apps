@@ -1,6 +1,6 @@
 # Mini-apps: developer guide
 
-Small web tools that run on sobabear.com and install into Snapnote's Explore tab. Author and ship
+Small web tools that run on sobabear.com and install into Snapnote or OpenMiniApp. Author and ship
 new tools from this repository. [Project overview](../README.md) · [Host contract](../contract/README.md)
 
 ## Layout
@@ -114,9 +114,10 @@ from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
 
 ### Runtime 2 native media
 
-Development builds implement a native media bridge for signed, offline packages opened full-screen.
-It covers selection, image resize and conversion, video trimming, preview, gallery export, sharing,
-and cleanup of temporary handles. Snapnote keeps its media capability approval list empty by default.
+Both hosts implement a native media bridge for signed, offline packages opened full-screen. It
+covers selection, image resize and conversion, video trimming, preview, gallery export, sharing, and
+cleanup of temporary handles. Snapnote keeps its media capability approval list empty by default; the
+operations appear only when a build enables the approved ones.
 
 Use the kit for lifecycle calls and `window.SnapnoteMiniApp` directly for media. Check the operation
 by name before showing a control. Being available in `capabilities` means that the host offers the
@@ -136,7 +137,8 @@ for the public Runtime 1 platform.
 
 Runtime 3 adds operations on the host's screen and chrome, and events, to the media operations.
 Declare the ones the package uses in `permissions`; without a media operation the app keeps
-network access and widgets.
+network access and widgets. OpenMiniApp 1.2.0 and Snapnote 8.14.1 implement it; on iOS the
+operations appear only when the build's approved-capability list enables them.
 
 | Permission | Calls |
 | --- | --- |

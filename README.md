@@ -1,27 +1,62 @@
 # Open Mini Apps
 
-Open Mini Apps is an open-source collection of small web tools, including unit converters,
-countdowns, bill splitters, and developer utilities. Run them in a browser or install your
-favorites in OpenMiniApp for Android and Snapnote for iOS.
+**Small web apps that install like apps.**
+
+Open Mini Apps is an open-source collection of tiny, useful tools — unit converters, countdowns,
+bill splitters, color checkers, developer utilities — that run in a browser or install into
+[Snapnote](https://apps.apple.com/app/id1607455034) on iOS and
+[OpenMiniApp](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) on Android.
+
+The mini-apps have no accounts, no ads and no tracking. Most tools work fully offline, and every app
+here is plain HTML, CSS and JavaScript you can read, audit and copy.
 
 [Get OpenMiniApp on Google Play](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) ·
 [Get Snapnote on the App Store](https://apps.apple.com/app/id1607455034) ·
 [Browse the web directory](https://sobabear.com/mini-apps/)
 
-This repository contains the apps' HTML, CSS, and JavaScript, a shared developer kit, a host contract,
-and the tools for building, signing, and deploying releases.
-
-## Install and run mini-apps
-
-| Where | How to start |
+| I want to… | Start here |
 | --- | --- |
-| **OpenMiniApp 1.1.0 on Android 9 or later** | Open **Explore → Store**, choose a mini-app, and tap **Get**. |
-| **Snapnote 8.14 or later for iOS** | Open **Explore → Mini-App Store**, choose a mini-app, and tap **Get**. |
-| **Web browser** | In the [directory](https://sobabear.com/mini-apps/), choose a mini-app and select **Open in browser**. |
+| Use a tool on my phone or in a browser | [Install a mini-app](#install-a-mini-app) |
+| Build one from scratch | [Build a mini-app in five minutes](#build-a-mini-app-in-five-minutes) |
+| Build one by talking to an AI | [Build with AI](#build-with-ai) |
+| Understand how installing and signing work | [How it works](#how-it-works) |
 
-Installed tools appear in Explore. The store identifies tools that work offline and ones that
-need a connection for some features. Units, for example, converts lengths offline and uses an
-online exchange-rate feed for currency conversions.
+## What is a mini-app?
+
+A mini-app is a small web app that lives inside another app. Instead of installing a new app from
+the store, you install a mini-app from the host's store. It appears next to your other tools,
+remembers its own data, and updates without updating the host app.
+
+- **Small.** A package is a handful of files, under 1 MB in practice. No framework, bundler or build
+  step — what you write is what ships.
+- **Sandboxed.** Each mini-app runs in its own WebView with its own storage. It cannot read the
+  host's notes, files or accounts.
+- **Signed.** Hosts download a signed catalog and verify the Ed25519 signature and each package's
+  SHA-256 before installing anything.
+- **Offline first.** Tools that do not need a server declare no network access at all.
+
+### Why build one?
+
+- **Write once, run in three places.** The same HTML, CSS and JavaScript runs in Snapnote,
+  OpenMiniApp and the browser.
+- **No backend to run.** Most tools are static and offline. If a feature needs data, this repository
+  already has a Cloudflare Worker for small public APIs.
+- **No app-store review for every update.** Accepted apps update through the signed catalog, without
+  shipping a new host app.
+- **A small surface.** A few files, a manifest, tests and screenshots. You can read the whole thing
+  in an afternoon.
+
+## Install a mini-app
+
+| Where | How |
+| --- | --- |
+| **Snapnote** on iPhone or iPad (8.14.1 or later, iOS 17+) | Open **Explore → Mini-App Store**, choose a tool, tap **Get**, then **Open**. |
+| **OpenMiniApp** on Android (1.2.0 or later, Android 9+) | Open **Explore → Store**, choose a tool, tap **Get**, then **Open**. |
+| **Any browser** | Open the [web directory](https://sobabear.com/mini-apps/), choose a tool and select **Open in browser**. |
+
+Installed tools stay in Explore and keep their data across launches and updates. The store labels
+tools that work offline, and shows **Needs an update** when a tool requires a newer host than the
+one you have.
 
 ### OpenMiniApp for Android
 
@@ -29,7 +64,7 @@ online exchange-rate feed for currency conversions.
 | :---: | :---: | :---: |
 | <img src="docs/images/openminiapp-android-explore.png" width="235" alt="OpenMiniApp Explore showing installed tools"> | <img src="docs/images/openminiapp-android-store.png" width="235" alt="Android Mini-App Store with search, categories, and offline labels"> | <img src="docs/images/openminiapp-android-units-offline.png" width="235" alt="Units converting one inch to 2.54 centimeters while offline on Android"> |
 
-OpenMiniApp 1.1.0 screenshots captured on a Pixel 8 emulator using the public catalog.
+Screenshots captured on a Pixel 8 emulator using the public catalog.
 
 ### Snapnote for iOS
 
@@ -37,62 +72,33 @@ OpenMiniApp 1.1.0 screenshots captured on a Pixel 8 emulator using the public ca
 | :---: | :---: | :---: |
 | <img src="docs/images/snapnote-mini-app-store.png" width="245" alt="Snapnote's Mini-App Store with published mini-apps"> | <img src="docs/images/snapnote-units-details.png" width="245" alt="Units app details in Snapnote before installation"> | <img src="docs/images/snapnote-units-running.png" width="245" alt="The installed Units mini-app running in Snapnote"> |
 
-Screenshots from Snapnote 8.14.0 on an iPhone simulator using the live catalog.
+Screenshots from Snapnote on an iPhone simulator using the live catalog.
 
-## How a release reaches the store
+## What's inside
 
-1. A contributor opens a pull request with a mini-app under `apps/<slug>/`. CI checks the manifest,
-   package, and tests. A maintainer reviews and merges the change.
-2. A maintainer publishes a version and signs the catalog. Pushing the generated catalog and
-   versioned packages to `main` deploys them together to Cloudflare. [Publishing guide](docs/publishing.md)
-3. OpenMiniApp and Snapnote refresh the signed catalog and show compatible listings. Users can
-   install or update mini-apps as signed releases become available, independently of host app releases.
-
-Both hosts verify the Ed25519 catalog signature and each package's size and SHA-256 before
-installation. Each installed mini-app has its own sandbox and persistent storage. Network access is
-limited to declared origins, and most tools work offline. [Security and trust model](docs/security.md)
-
-## Public HTTP endpoints
-
-Public routes are served at `https://sobabear.com`.
-
-| Endpoint | What it provides |
-| --- | --- |
-| [`GET /mini-apps/v1/catalog.json`](https://sobabear.com/mini-apps/v1/catalog.json) | Signed JSON envelope with app listings, versions, package hashes, and revocations. Supports ETag-based refresh. |
-| `GET /mini-apps/v1/apps/<id>/app.json` | Current listing for one mini-app, as informational JSON. Hosts use the signed catalog for installation. |
-| `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
-| [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
-| [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates`, and `source` with CORS and no API key. |
-
-The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
-aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
-
-## JavaScript bridge to the native host
-
-Snapnote on iOS and OpenMiniApp on Android use the same injected `window.SnapnoteMiniApp` object.
-
-| API | Purpose | Availability |
+| Tool | What it does | Category |
 | --- | --- | --- |
-| `host.ready()`, `host.close()`, read-only host context | Signal the first render, dismiss the mini-app, or read host and locale settings. | Every runtime |
-| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Compatible Runtime 2 and 3 packages |
-| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Compatible Runtime 2 and 3 packages |
-| `media.saveToLibrary()`, `share.open()` | Save an edited file to the photo library or open the system share sheet. | Compatible Runtime 2 and 3 packages and supported devices |
-| `screen.keepAwake()`, `screen.setBrightness()`, `screen.lockOrientation()` | Keep the screen on, brighten it for a code or ticket, or lock the orientation while the app is open. | Compatible Runtime 3 packages |
-| `ui.setTitle()`, `ui.setMenu()`, `ui.setBackButton()`, `ui.setCloseConfirmation()` | Set the host's title and menu items, show a back button, or confirm before closing. | Compatible Runtime 3 packages |
-| `ui.showActionSheet()`, `ui.showPopup()`, `ui.showToast()` | Show native choice sheets, popups with up to three buttons, and toasts. | Compatible Runtime 3 packages |
-| `links.open()`, `clipboard.writeText()` | Open the phone, messages, or email app with `tel:`, `sms:`, or `mailto:`, or copy text. | Compatible Runtime 3 packages |
-| `on("pause" \| "resume" \| "back" \| "menu", listener)` | Save on pause, refresh on resume, handle the back button and menu items. | Runtime 3 |
+| **Units** | Converts length, area, volume, weight, temperature, speed, data, pressure, energy, power, fuel economy, time and angles, with offline ECB currency rates. | Utilities |
+| **Countdowns** | D-days and a date calculator: days between dates, add or subtract days, weeks, months or years. | Productivity |
+| **Split** | Splits a bill evenly with a tip, or by item with shared fees, in 14 currencies. | Finance |
+| **Tally** | Tap counters with goals and a two-team scoreboard, plus an Explore widget. | Utilities |
+| **Pick** | Coin flips, dice, number draws, list picks and team splits using secure random. | Lifestyle |
+| **Color & Contrast** | HEX, RGB, HSL and OKLCH conversion, WCAG contrast checks, palettes and color-vision simulation. | Developer |
+| **Dev Tools** | JSON formatting, Base64 and URL encoding, hashes, JWT decoding, timestamps, UUIDs and number bases. | Developer |
+| **Diff & Compare** | Line and word diffs with inline changes, whitespace and case options, and a copyable unified diff. | Developer |
+| **Regex Lab** | Tests JavaScript regular expressions with capture groups, replacements and a cheat sheet. | Developer |
+| **IP & Subnet** | IPv4 and IPv6 parsing, CIDR math, subnet splitting and ULA prefix generation. | Developer |
+| **Password Generator** | Strong passwords and passphrases with entropy and honest crack-time estimates. | Developer |
+| **Periodic Table & Chemistry** | 118 elements, molar mass, dilution, pH and the ideal gas law. | Education |
+| **Electronics & Engineering** | Ohm's law, resistor color codes, LED resistors, voltage dividers and unit conversions. | Education |
+| **Media Prep** (draft) | Resizes and converts photos and trims videos on the device. Draft example of a Runtime 2 app. | Utilities |
 
-OpenMiniApp 1.1.0 implements Runtime 2 and 1.2.0 Runtime 3. The public catalog currently serves
-Runtime 1 tools. Runtime 2 and 3 packages require a compatible signed release, and mini-apps check
-`window.SnapnoteMiniApp.capabilities` before using a native operation. See the
-[developer guide](docs/developer-guide.md#native-host-bridge), the
-[native media API reference](docs/native-media-bridge.md), and the
-[native host UI API reference](docs/native-host-ui-bridge.md).
+The public catalog currently carries the Runtime 1 tools. **Media Prep** is a draft example and not
+published yet.
 
-## Build a mini-app
+## Build a mini-app in five minutes
 
-Use Node.js 22 or later.
+You need Node.js 22 or later and git. No other tooling.
 
 ```bash
 git clone https://github.com/WAI-laboratory/Open-Mini-Apps.git
@@ -100,38 +106,188 @@ cd Open-Mini-Apps
 npm ci
 
 npm run miniapps -- new tip-split --id io.github.yourname.tipsplit --name "Tip Split"
-npm run miniapps -- preview tip-split        # http://localhost:4300, with the same CSP hosts use
-npm run miniapps -- dev                       # run it in Snapnote / OpenMiniApp on your phone, live
+npm run miniapps -- preview tip-split
 ```
 
-On host builds with Developer Mode, `dev` serves your working tree to **Settings → tap Version
-7 times → Mini-App Developer**. You can run an unpublished app on a device, have it reload on save,
-and read its console in your terminal. When a pull request preview is available, enter its number
-under **Mini-App Developer → Pull Request**.
-[Test in a real host](docs/host-developer-mode.md)
+Open <http://localhost:4300>, edit a file, and reload the page. The preview serves the app with the
+same Content-Security-Policy the hosts use, so if it runs here, it will run there.
 
-Edit `apps/tip-split/src/`. Then:
+`new` copied the template into `apps/tip-split/`:
+
+```
+apps/tip-split/
+  miniapp.json      name, icon, category, runtime, permissions, privacy text
+  icon.svg          web icon (hosts draw icon.symbol instead)
+  src/index.html    the page
+  src/app.js        the app
+  src/app.css       styles
+  src/strings.js    English and Korean text
+```
+
+The template is a small counter: a title, a card, a button and IndexedDB storage. Replace it with
+your idea.
+
+### What makes a good mini-app
+
+- **One clear job** someone can finish in a minute: convert, calculate, count, look up, decode.
+- **Better than a web search**: remembers your inputs, handles edge cases, or saves steps.
+- **Offline by default.** Most apps declare no network access at all.
+- **Not something the host already does** (notes, OCR, QR scanning, timers, to-dos).
+- **Readable source.** No minified or obfuscated code.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full list of what we accept.
+
+### Test, package and look at it
 
 ```bash
-npx jest                                      # logic tests (add yours under test/apps/)
+npx jest                                      # contract tests and pure logic tests
 npm run test:browser                          # end-to-end flows in headless Chrome
-npm run miniapps -- build tip-split           # package sizes and warnings
+npm run miniapps -- build tip-split           # package size and rule violations
 npm run miniapps -- screenshots tip-split     # store screenshots, light and dark
 ```
 
-The [developer guide](docs/developer-guide.md) covers the kit (UI helpers, storage, localization, host
-context), and the [contract](contract/README.md) defines every field and limit.
+`build` fails on inline scripts, `eval`, iframes, remote assets, undeclared network origins and
+packages over the size limit. `screenshots` writes `apps/tip-split/screenshots/*.webp`; open them
+and check both color schemes before you push.
+
+### Run it on your phone
+
+```bash
+npm run miniapps -- dev
+```
+
+In Snapnote, open **Settings → tap Version 7 times → Mini-App Developer**. In OpenMiniApp, open
+**Explore → Settings → tap Version 7 times → Mini-App Developer**. Connect to the address printed in
+your terminal. You can run an unpublished app, see edits reload on save, and read its console in the
+terminal. If you open a pull request, the same panel can run its preview by number.
+[Test in a real host](docs/host-developer-mode.md)
+
+### Rules the build and reviewers enforce
+
+- Plain ES modules under `src/`; import the kit as `./kit/kit.js` and `./kit/store.js`.
+- No inline `<script>` or `on…=` handlers, no `eval` or `new Function`, no iframes, no remote
+  scripts, styles, fonts or images, and relative paths only.
+- `network` is empty unless a feature needs a server; then set `offline: "partial"` and list the
+  https origin.
+- `runtime: 1` and `permissions: []` by default. Use Runtime 2 or 3 only when you need native media
+  or host UI.
+- Call `host.ready()` after the first render. Put strings in `strings.js` with `en` and `ko`.
+- Keep durable data in `openStore()` (IndexedDB) and list every key the app stores.
+
+## Build with AI
+
+You do not have to write the code yourself. This repository is set up so an AI agent can add a
+complete mini-app, run the checks and show you screenshots. People use Claude Code, OpenAI Codex,
+Cursor, GitHub Copilot and plain chat models.
+
+**1. Open the repository in your AI tool.** The agent finds its instructions in the repo:
+
+| File | Read by |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Codex, Cursor, and most coding agents — the canonical workflow |
+| [`CLAUDE.md`](CLAUDE.md) | Claude Code |
+| [`GEMINI.md`](GEMINI.md) | Gemini CLI |
+| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | GitHub Copilot |
+| [`docs/building-with-ai.md`](docs/building-with-ai.md) | Prompts, review checklist and guardrails |
+
+**2. Describe one clear job.** For example:
+
+```text
+Read AGENTS.md, docs/developer-guide.md and contract/README.md first.
+
+Create a mini-app called "Tip Split" (slug: tip-split) that splits a bill with a tip and
+rounds each share up to a whole dollar. One job, fully offline, runtime 1, plain ES modules,
+English and Korean strings, durable settings through openStore(). Put the math in a pure
+module, add tests in test/apps/tip-split.test.ts, then run npx jest,
+npm run miniapps -- build tip-split and npm run miniapps -- screenshots tip-split.
+Fix everything until those pass. Do not touch releases.json, public/mini-apps/, kit/,
+contract/ or tools/. Leave status "draft" and show me the screenshots.
+```
+
+**3. Review what it made.** Check the listing text, the privacy summary and the screenshots in light
+and dark. Run the same commands yourself. AI is good at the boilerplate; you are responsible for
+whether the tool is honest and useful.
+
+If you are using a chat window that cannot read the repository, paste the prompt above together with
+the link to [AGENTS.md](AGENTS.md) and [contract/README.md](contract/README.md).
+
+> Only a maintainer with the signing key can publish. AI can build and test; a person publishes.
+
+## How it works
+
+1. A contributor opens a pull request with a mini-app under `apps/<slug>/`. CI checks the manifest,
+   builds the package, runs the tests and verifies the published catalog.
+2. A maintainer publishes a version and signs the catalog. Pushing the generated catalog and
+   versioned packages to `main` deploys them together to Cloudflare.
+   [Publishing guide](docs/publishing.md)
+3. Snapnote and OpenMiniApp refresh the signed catalog and show compatible listings. Users install
+   or update mini-apps independently of host app releases.
+
+Both hosts verify the catalog signature and each package's size and SHA-256 before installation.
+Each installed mini-app gets its own sandbox and persistent storage. Network access is limited to
+declared origins. [Security and trust model](docs/security.md)
+
+## Runtime and native capabilities
+
+Every package declares a `runtime`. Higher runtimes add native operations. A host that does not know
+a runtime shows the app as **Needs an update**, so keep a web fallback for every native call.
+
+| Runtime | What it adds | Where it runs |
+| --- | --- | --- |
+| **1** | `ready`, `close` and read-only host context | Snapnote 8.14.0+, OpenMiniApp 1.0.0+, and browsers |
+| **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote 8.14.1 engine, approval-gated; file picker and download fallbacks in browsers |
+| **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1 engine, approval-gated; web fallbacks only in browsers |
+
+Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
+operations are available. On iOS, each native operation also needs Apple's approval under App Store
+Guideline 4.7.2; Snapnote's `MiniAppApprovedCapabilities` list ships empty, so a Runtime 3 app shows
+**Needs an update** there until the approved operations are enabled. A Runtime 3 app that declares a
+media permission also follows the Runtime 2 rules (offline package, no network origins, no widget).
+
+All published catalog apps are Runtime 1 today. Runtime 2 and 3 packages install only on compatible
+signed hosts. Check `window.SnapnoteMiniApp.capabilities` before showing a native control.
+
+### API quick reference
+
+| Group | Calls | Runtime |
+| --- | --- | --- |
+| Host | `host.ready()`, `host.close()`, read-only host and locale context | 1 |
+| Media | `media.pick()`, `media.preview()`, `media.release()`, `image.resize()`, `image.convert()`, `video.trim()`, `media.saveToLibrary()`, `share.open()` | 2 |
+| Screen | `screen.keepAwake()`, `screen.setBrightness()`, `screen.resetBrightness()`, `screen.lockOrientation()`, `screen.unlockOrientation()` | 3 |
+| UI | `ui.setTitle()`, `ui.setMenu()`, `ui.setBackButton()`, `ui.setCloseConfirmation()`, `ui.showActionSheet()`, `ui.showPopup()`, `ui.showToast()` | 3 |
+| Links and clipboard | `links.open()`, `clipboard.writeText()` | 3 |
+| Events | `on("pause" \| "resume" \| "back" \| "menu", listener)` | 3 |
+
+Both hosts inject the same frozen `window.SnapnoteMiniApp` object. See the
+[developer guide](docs/developer-guide.md#native-host-bridge), the
+[native media reference](docs/native-media-bridge.md) and the
+[native host UI reference](docs/native-host-ui-bridge.md).
+
+## Public HTTP endpoints
+
+Public routes are served at `https://sobabear.com`.
+
+| Endpoint | What it provides |
+| --- | --- |
+| [`GET /mini-apps/v1/catalog.json`](https://sobabear.com/mini-apps/v1/catalog.json) | Signed JSON envelope with app listings, versions, package hashes and revocations. Supports ETag-based refresh. |
+| `GET /mini-apps/v1/apps/<id>/app.json` | Current listing for one mini-app, as informational JSON. Hosts use the signed catalog for installation. |
+| `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
+| [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
+| [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates` and `source` with CORS and no API key. |
+
+The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
+aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
 
 ## Submit it
 
-1. Fork, add your app under `apps/<slug>/`, and open a pull request. Keep it to your app's folder and
-   its tests; changes to the kit, contract or tooling are separate pull requests.
-2. CI checks the manifest, builds the package (offline, CSP and size rules), runs the tests, and
-   verifies the published catalog.
-3. A maintainer reviews the code and screenshots. Allow a few days for review. Read
-   [CONTRIBUTING.md](CONTRIBUTING.md) for what we accept and what we look for.
-4. After merge, a maintainer publishes it. It appears in compatible hosts and the web directory
-   once the signed release is deployed.
+1. Fork the repository, add your app under `apps/<slug>/`, and open a pull request. Keep it to your
+   app's folder and its tests; changes to the kit, contract or tooling are separate pull requests.
+2. CI checks the manifest, builds the package, runs the tests and verifies the published catalog.
+3. A maintainer reviews the code and screenshots. Allow a few days for review.
+4. After merge, a maintainer publishes it. It appears in compatible hosts and the web directory once
+   the signed release is deployed.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for what we accept and what we look for.
 
 ## Repository layout
 
@@ -144,9 +300,21 @@ releases.json        what has been published (written by `publish`; never edit b
 public/mini-apps/v1/ signed catalog, packages and browser copies (generated; never edit by hand)
 tools/               the CLI (`npm run miniapps -- <command>`) and the website build
 worker/              Cloudflare APIs for exchange rates, analytics and universal-link association
-test/                Jest tests: contract, pipeline, apps, browser flows
-docs/                developer guide, host developer mode, publishing, security, deploy, design records
+test/                Jest tests: contract, pipeline, apps and browser flows
+docs/                developer guide, AI guide, host developer mode, publishing, security, deploy
 ```
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `npm ci` fails or the CLI prints an engine error | Check `node --version`; use Node.js 22 or later. |
+| Port 4300 is already in use | `npm run miniapps -- preview tip-split --port 4301` |
+| The build rejects a network call | Remove the call, or declare the https origin in `network` and set `offline: "partial"`. |
+| The build rejects an inline script | Move the code into a file under `src/` and load it with `<script type="module" src="…">`. |
+| The store says **Needs an update** | The app needs a newer host or runtime than the installed build. Update Snapnote or OpenMiniApp. |
+| Developer mode shows nothing | Enable **Settings → Mini-App Developer** (on Android, **Explore → Settings**), use the same network as your computer, and keep port 4310 open. |
+| `verify` fails after editing a published app | Published versions are immutable. Bump `version` and publish a new one. |
 
 ## License
 
