@@ -10,6 +10,10 @@ media rules: a runtime 3 app without media operations can use the network and ha
 Runtime 3 includes the [Runtime 2 media operations](native-media-bridge.md). A runtime 3 app
 that declares any media operation follows the media rules as well.
 
+Runtime 4 includes these operations and adds the [native data bridge](native-data-bridge.md):
+saving and opening generated files, composing a share, haptics, clipboard reads, and app-scoped
+local or secure storage. Hosts that implement runtime 4 also implement runtime 3.
+
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.2.0 implements Runtime 3. |

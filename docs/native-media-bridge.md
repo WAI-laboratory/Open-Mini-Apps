@@ -12,7 +12,8 @@ and session-scoped handles.
 | Browser or Snapnote Explore widget | The native media API requires an installed package on the full app screen. |
 
 Runtime 3 includes these operations alongside the [host UI operations](native-host-ui-bridge.md).
-A runtime 3 package that declares any media operation follows the same rules as runtime 2.
+Runtime 4 includes them alongside the host UI and [data operations](native-data-bridge.md).
+A runtime 3 or 4 package that declares any media operation follows the same rules as runtime 2.
 
 ## Manifest
 

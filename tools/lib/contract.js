@@ -9,10 +9,15 @@
  */
 
 const CONTRACT_VERSION = 1;
-const RUNTIME_VERSION = 3;
-/** Runtime 2 added declared native media operations; runtime 3 adds host UI operations and events. */
+const RUNTIME_VERSION = 4;
+/**
+ * Runtime 2 added declared native media operations; runtime 3 adds host UI
+ * operations and events; runtime 4 adds files, sharing, haptics, clipboard
+ * reads, and app storage.
+ */
 const MEDIA_RUNTIME = 2;
 const HOST_UI_RUNTIME = 3;
+const DATA_RUNTIME = 4;
 
 /** The envelope `format` and the string prepended to the payload before signing. */
 const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
@@ -44,6 +49,8 @@ const HOST_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
  * Snapnote must require at least this, or 8.14.0 (which ignores `hosts`) installs it.
  */
 const HOSTS_AWARE_LEGACY_VERSION = '8.14.1';
+/** The first Snapnote build that implements Runtime 4; a runtime 4 app must require it. */
+const DATA_HOST_VERSION = '8.15.0';
 /**
  * Origins a remote-web app may load from. Must match MiniAppKit's
  * `MiniAppPlatformConfig.production.remoteOrigins`: iOS refuses any other origin,
@@ -62,6 +69,17 @@ const MEDIA_PERMISSIONS = [
 const HOST_UI_PERMISSIONS = [
   'screen.keepAwake', 'screen.brightness', 'screen.orientation',
   'ui.navigation', 'ui.dialogs', 'links.compose', 'clipboard.write',
+];
+/**
+ * Runtime 4 data operations (docs/native-data-bridge.md): files the app
+ * generated, the system share sheet, haptics, clipboard reads, and app-scoped
+ * local or secure storage. None of them reads personal data, so they do not
+ * carry the media constraints; an app that also declares a media operation
+ * follows the runtime 2 rules too.
+ */
+const DATA_PERMISSIONS = [
+  'files.export', 'files.open', 'share.compose', 'haptics.play',
+  'clipboard.read', 'storage.local', 'storage.secure',
 ];
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
@@ -259,13 +277,16 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
   if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
   if (!validPermissions(m.runtime, m.permissions)) {
-    problems.push('permissions must be empty in runtime 1, a unique list of media capabilities in runtime 2, or a unique list of media and host UI capabilities in runtime 3');
+    problems.push('permissions must be empty in runtime 1, media capabilities in runtime 2, media and host UI capabilities in runtime 3, or media, host UI and data capabilities in runtime 4');
   }
   if (m.runtime === MEDIA_RUNTIME && !validMediaListing(m)) {
     problems.push('runtime 2 requires an offline packaged-web app for explicitly listed Android or Snapnote hosts, without a widget');
   }
   if (m.runtime === HOST_UI_RUNTIME && !validHostUiListing(m)) {
     problems.push('runtime 3 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.14.1 or later; with media capabilities it must also be offline, without network or widget');
+  }
+  if (m.runtime === DATA_RUNTIME && !validDataListing(m)) {
+    problems.push('runtime 4 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.15.0 or later; with media capabilities it must also be offline, without network or widget');
   }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
@@ -359,6 +380,9 @@ function validatePackageManifest(manifest) {
   if (m.runtime === HOST_UI_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
     problems.push('runtime 3 with media capabilities requires an offline package without a widget');
   }
+  if (m.runtime === DATA_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
+    problems.push('runtime 4 with media capabilities requires an offline package without a widget');
+  }
   if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
   if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
   if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
@@ -369,6 +393,7 @@ function validPermissions(runtime, permissions) {
   if (!Array.isArray(permissions)) return false;
   const allowed = runtime === MEDIA_RUNTIME ? MEDIA_PERMISSIONS
     : runtime === HOST_UI_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS]
+    : runtime === DATA_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS]
     : [];
   return new Set(permissions).size === permissions.length && permissions.every((p) => allowed.includes(p));
 }
@@ -393,6 +418,18 @@ function validMediaListing(listing) {
  */
 function validHostUiListing(listing) {
   return validNativeListing(listing) && (!usesMedia(listing.permissions) || validMediaPackage(listing));
+}
+
+/**
+ * Runtime 4: the runtime 3 shape plus files, sharing, haptics, clipboard reads,
+ * and app storage. Snapnote 8.15.0 is the first build that implements it, so a
+ * runtime 4 app must require that version. Only an app that also declares media
+ * operations takes on the offline, no-network and no-widget rules.
+ */
+function validDataListing(listing) {
+  return validNativeListing(listing) &&
+    compareSemver(listing.minimumHostVersion, DATA_HOST_VERSION) >= 0 &&
+    (!usesMedia(listing.permissions) || validMediaPackage(listing));
 }
 
 function validNativeListing(listing) {
@@ -429,6 +466,9 @@ function validateCatalogPayload(payload) {
     }
     if (app.runtime === HOST_UI_RUNTIME && (!validHostUiListing(app) || !validPermissions(HOST_UI_RUNTIME, app.permissions))) {
       problems.push(`${where}: runtime 3 requirements/permissions`);
+    }
+    if (app.runtime === DATA_RUNTIME && (!validDataListing(app) || !validPermissions(DATA_RUNTIME, app.permissions))) {
+      problems.push(`${where}: runtime 4 requirements/permissions`);
     }
     if (app.executionMode === 'packaged-web') {
       const pkg = app.package || {};
@@ -473,6 +513,9 @@ module.exports = {
   CATEGORIES,
   CONTRACT_VERSION,
   ContractError,
+  DATA_HOST_VERSION,
+  DATA_PERMISSIONS,
+  DATA_RUNTIME,
   ENVELOPE_FORMAT,
   EXECUTION_MODES,
   HOSTS,

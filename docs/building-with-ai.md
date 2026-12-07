@@ -28,6 +28,7 @@ cannot read the repository, paste them into the conversation.
 | [`CLAUDE.md`](../CLAUDE.md), [`GEMINI.md`](../GEMINI.md) and [`.github/copilot-instructions.md`](../.github/copilot-instructions.md) | Tool-specific entry points. They repeat the non-negotiables and point back to `AGENTS.md`. |
 | [`docs/native-media-bridge.md`](native-media-bridge.md) | Runtime 2, only if the app handles photos or videos. |
 | [`docs/native-host-ui-bridge.md`](native-host-ui-bridge.md) | Runtime 3, only if the app needs the screen, navigation, dialogs, links or clipboard. |
+| [`docs/native-data-bridge.md`](native-data-bridge.md) | Runtime 4, only if the app saves files, shares generated content, uses haptics, reads the clipboard, or needs app-scoped local or secure storage. |
 
 The short version the agent must not miss:
 

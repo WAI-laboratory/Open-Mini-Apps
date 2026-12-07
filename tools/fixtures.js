@@ -33,6 +33,21 @@ const validFiles = () => [
   { path: 'app.js', data: js },
   { path: 'assets/logo.svg', data: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>\n') },
 ];
+const runtime4Files = () => [
+  {
+    path: PACKAGE_MANIFEST,
+    data: manifest({
+      runtime: 4,
+      offline: 'partial',
+      network: ['https://sobabear.com'],
+      permissions: ['files.export', 'storage.secure'],
+      minimumHostVersion: '8.15.0',
+      hostVersions: { 'openminiapp-android': '1.3.0', 'snapnote-ios': '8.15.0' },
+    }),
+  },
+  { path: 'index.html', data: html },
+  { path: 'app.js', data: js },
+];
 
 /** Rewrites one central-directory field of the first entry, and the matching local header field when given. */
 function patch(zip, { central, local }) {
@@ -85,7 +100,9 @@ function rawZip(name, data, { mode = 0o100644, method = 0 } = {}) {
 function main() {
   const packages = {};
   const valid = writeZip(validFiles());
+  const runtime4 = writeZip(runtime4Files());
   packages['valid.zip'] = { bytes: valid, expect: 'ok', files: validFiles().map((f) => f.path).sort() };
+  packages['runtime-4.zip'] = { bytes: runtime4, expect: 'ok', files: runtime4Files().map((f) => f.path).sort() };
   packages['path-traversal.zip'] = { bytes: rawZip('../escape.js', js), expect: 'reject' };
   packages['absolute-path.zip'] = { bytes: rawZip('/etc/escape.js', js), expect: 'reject' };
   packages['backslash-path.zip'] = { bytes: rawZip('dir\\escape.js', js), expect: 'reject' };
@@ -175,6 +192,27 @@ function main() {
       // Per-host minimums. snapnote-ios reads hostVersions first, then the legacy minimumHostVersion;
       // a host with no entry has no minimum.
       { ...listing, id: 'com.example.hostversions', slug: 'hostversions', minimumHostVersion: '2.0.0', hostVersions: { 'example-host': '3.0.0', 'snapnote-ios': '2.0.0' } },
+      // Runtime 4 data operations: files and secure storage without a media operation, so the
+      // package keeps network access and partial offline support. The package manifest matches.
+      {
+        ...listing,
+        id: 'com.example.runtime4',
+        slug: 'runtime4',
+        runtime: 4,
+        permissions: ['files.export', 'storage.secure'],
+        hosts: ['snapnote-ios', 'openminiapp-android'],
+        minimumHostVersion: '8.15.0',
+        hostVersions: { 'openminiapp-android': '1.3.0', 'snapnote-ios': '8.15.0' },
+        offline: 'partial',
+        network: ['https://sobabear.com'],
+        package: {
+          url: 'packages/runtime-4.zip',
+          size: runtime4.length,
+          sha256: sha256Hex(runtime4),
+          unpackedSize: runtime4Files().reduce((n, f) => n + f.data.length, 0),
+          files: runtime4Files().length,
+        },
+      },
       // A widget page next to the app; and one in a size no host knows yet, which hosts skip
       // while keeping the app.
       { ...listing, id: 'com.example.widget', slug: 'widget', widget: { entry: 'widget.html', size: 'small' } },

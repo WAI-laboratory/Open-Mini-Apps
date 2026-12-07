@@ -67,7 +67,7 @@ describe('mini-app contract', () => {
     expect(() => contract.validateSourceManifest({ ...units(), id: 'Units' }, {})).toThrow(/reverse-DNS/);
     expect(() => contract.validateSourceManifest({ ...units(), slug: 'v1' }, {})).toThrow(/reserved/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['camera'] }, {})).toThrow(/permissions/);
-    expect(() => contract.validateSourceManifest({ ...units(), runtime: 4 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 5 }, {})).toThrow(/runtime/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['screen.keepAwake'] }, {})).toThrow(/permissions/);
     expect(() => contract.validateSourceManifest(units(), { slugFromFolder: 'other' })).toThrow(/must match its folder/);
   });
@@ -93,6 +93,34 @@ describe('mini-app contract', () => {
     expect(manifest.permissions).toEqual(['screen.keepAwake', 'ui.dialogs']);
     expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 3/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'], offline: 'full', network: [] })).not.toThrow();
+  });
+
+  test('runtime 4: files, sharing, haptics, clipboard reads and app storage', () => {
+    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.15.0' };
+    const ok = (extra: any) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, ...native, ...extra }, {})).not.toThrow();
+    const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, ...native, ...extra }, {})).toThrow(message);
+    // Data operations read no personal data: network, partial offline and a widget stay available.
+    ok({ permissions: ['files.export', 'files.open', 'share.compose', 'haptics.play', 'clipboard.read', 'storage.local', 'storage.secure'] });
+    ok({ permissions: [] });
+    ok({ permissions: ['files.export'], widget: { entry: 'widget.html', size: 'small' } });
+    ok({ permissions: ['media.pick', 'files.export'], offline: 'full', network: [] });
+    bad({ permissions: ['files.export', 'files.export'] }, /permissions/);
+    bad({ permissions: ['camera'] }, /permissions/);
+    bad({ permissions: ['media.pick'] }, /runtime 4/);
+    bad({ permissions: ['files.export'], hosts: undefined }, /runtime 4/);
+    bad({ permissions: ['files.export'], minimumHostVersion: '8.14.0' }, /runtime 4/);
+    bad({ permissions: ['files.export'], minimumHostVersion: '8.14.1' }, /runtime 4/);
+    expect(contract.DATA_PERMISSIONS).toContain('storage.secure');
+    expect(contract.DATA_PERMISSIONS).toContain('storage.local');
+    // Runtime 3 apps cannot declare the new operations.
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, permissions: ['files.export'] }, {})).toThrow(/permissions/);
+
+    const manifest = contract.packageManifestFor({ ...units(), runtime: 4, ...native, permissions: ['storage.secure', 'files.export'] });
+    expect(manifest.runtime).toBe(4);
+    expect(manifest.permissions).toEqual(['files.export', 'storage.secure']);
+    expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 4/);
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'], offline: 'full', network: [] })).not.toThrow();
   });
 
@@ -162,6 +190,12 @@ describe('mini-app contract', () => {
     const manifestSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'contract/miniapp.schema.json'), 'utf8'));
     expect(manifestSchema.properties.executionMode.enum).toEqual(contract.EXECUTION_MODES);
     expect(manifestSchema.properties.category.enum).toEqual(Object.keys(contract.CATEGORIES));
+    expect(manifestSchema.properties.runtime.maximum).toBe(contract.RUNTIME_VERSION);
+    expect(manifestSchema.properties.permissions.items.enum).toEqual([
+      ...contract.MEDIA_PERMISSIONS,
+      ...contract.HOST_UI_PERMISSIONS,
+      ...contract.DATA_PERMISSIONS,
+    ]);
     expect(manifestSchema.properties.hosts.items.enum).toEqual(contract.HOSTS);
     expect(manifestSchema.properties.hostVersions.propertyNames.enum).toEqual(contract.HOSTS);
     expect(manifestSchema.properties.widget.properties.size.enum).toEqual(contract.WIDGET_SIZES);

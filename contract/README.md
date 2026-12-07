@@ -47,12 +47,12 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `entry` | packaged apps: the HTML entry, usually `index.html` |
 | `widget` | optional, packaged apps only: `{ "entry": "widget.html", "size": "small" \| "medium" }`. A second page the host shows as a widget above its tools (§5 "Widgets"). Fixed per version, like `entry` |
 | `remote.url` | remote apps: an https URL on `sobabear.com` |
-| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations) |
+| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations), `4` for the [native data bridge](../docs/native-data-bridge.md) (which includes the media and host UI operations) |
 | `minimumHostVersion` | optional Snapnote iOS version (`8.14.0`), compared with Snapnote's release marketing version. Kept because Snapnote 8.14.0 reads only this field; it is the legacy alias of `hostVersions["snapnote-ios"]` and must match it when both are set |
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). These names also appear in the signed listing. |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`). These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -186,7 +186,7 @@ What a packaged app can rely on in Snapnote:
   `pt-BR-BR`, which `Intl` rejects; the kit's `host.locale` repairs it. `ready()` hides the loading
   indicator and must be called after the first render: from 8.14.1 a packaged app that loads but does not
   call it within a few seconds gets an error with Retry; `close()` closes the app. Runtime 1 has no other
-  bridge; runtimes 2 and 3 add `capabilities` and the declared operations (§6);
+  bridge; runtimes 2, 3 and 4 add `capabilities` and the declared operations (§6);
 - formatting preferences a host may add to the same object (Snapnote 8.14.1 and later send them,
   read from Settings › Language & Region; 8.14.0 does not): `region` (`"US"`), `measurementSystem` (`"us"`, `"uk"`, `"metric"`), `temperatureUnit`
   (`"fahrenheit"`, `"celsius"`), `currency` (ISO 4217). They are device settings, never personal data. The
@@ -237,6 +237,14 @@ operations. It is for packaged apps that list their hosts explicitly, with `mini
 `8.14.1` or later and the host minimums in `hostVersions` (OpenMiniApp `1.2.0`). Without a media
 operation a runtime 3 app may use `partial` offline support, `network` origins and a widget; with
 one, the runtime 2 rules below apply too. The widget page gets runtime 1 context.
+
+Runtime 4 adds [data operations](../docs/native-data-bridge.md) to the host UI and media
+operations: saving and opening generated files, composing a share, haptics, clipboard reads, and
+app-scoped local or secure storage. It is for packaged apps that list their hosts explicitly, with
+`minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and the host
+minimums in `hostVersions`. Without a media operation it may use `partial` offline support,
+`network` origins and a widget; with one, the runtime 2 rules below apply too. Hosts that do not
+implement runtime 4 show the app as needing an update.
 
 Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
 target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and
