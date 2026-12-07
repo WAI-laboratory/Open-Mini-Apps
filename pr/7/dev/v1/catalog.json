@@ -2,15 +2,15 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "e512cfa9779ef657",
+  "revision": "e02c85ba4d468799",
   "server": {
-    "name": "runnervmdxvd2",
+    "name": "ip-10-0-135-253",
     "repository": "Open-Mini-Apps"
   },
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-07T18:06:12.794Z",
+    "generatedAt": "2026-12-07T18:09:21.911Z",
     "categories": [
       {
         "id": "utilities",
@@ -73,7 +73,7 @@
           "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.796Z"
+          "en": "Local build from 2026-12-07T18:09:21.913Z"
         },
         "category": "education",
         "tags": [
@@ -110,7 +110,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.796Z",
+        "publishedAt": "2026-12-07T18:09:21.913Z",
         "package": {
           "url": "apps/chemistry/package.zip?sha256=790d979cee64c209f60d49cd1cec6f002d2e26e76de79468dcf2137079f3f880",
           "size": 24625,
@@ -136,7 +136,7 @@
           "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.806Z"
+          "en": "Local build from 2026-12-07T18:09:21.921Z"
         },
         "category": "developer",
         "tags": [
@@ -174,7 +174,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.806Z",
+        "publishedAt": "2026-12-07T18:09:21.921Z",
         "package": {
           "url": "apps/color/package.zip?sha256=de1c0fa550393738651f04f24cd34508856af121aac954f0d1cc35ee6fd76d0c",
           "size": 18422,
@@ -200,7 +200,7 @@
           "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.809Z"
+          "en": "Local build from 2026-12-07T18:09:21.924Z"
         },
         "category": "productivity",
         "tags": [
@@ -235,7 +235,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.809Z",
+        "publishedAt": "2026-12-07T18:09:21.924Z",
         "package": {
           "url": "apps/countdowns/package.zip?sha256=5f4abf30eba16479fde649b8cb514efe9d051acd30f2f1d1eb740d2504d83ef7",
           "size": 18693,
@@ -261,7 +261,7 @@
           "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.812Z"
+          "en": "Local build from 2026-12-07T18:09:21.927Z"
         },
         "category": "developer",
         "tags": [
@@ -299,7 +299,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.812Z",
+        "publishedAt": "2026-12-07T18:09:21.927Z",
         "package": {
           "url": "apps/devtools/package.zip?sha256=7352b0df5390bfc853fdf9fbaaf445d421c422772f50c77701e35feb6c65cb65",
           "size": 18463,
@@ -325,7 +325,7 @@
           "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.815Z"
+          "en": "Local build from 2026-12-07T18:09:21.929Z"
         },
         "category": "developer",
         "tags": [
@@ -360,7 +360,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.815Z",
+        "publishedAt": "2026-12-07T18:09:21.929Z",
         "package": {
           "url": "apps/diff/package.zip?sha256=4345ecfe56f0dbbb526d66a228c8f77fda169f614137aa15c2c2b94911764534",
           "size": 16327,
@@ -386,7 +386,7 @@
           "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.818Z"
+          "en": "Local build from 2026-12-07T18:09:21.932Z"
         },
         "category": "education",
         "tags": [
@@ -423,7 +423,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.818Z",
+        "publishedAt": "2026-12-07T18:09:21.932Z",
         "package": {
           "url": "apps/electronics/package.zip?sha256=985da70b3d7709a13beec863eb7b1900838ae2ffa84f3145abdcb41cb634113a",
           "size": 18990,
@@ -449,7 +449,7 @@
           "ko": "여행자, 프리랜서, 여러 통화로 가격을 비교하는 사람을 위한 앱입니다. 최대 8개 통화를 한 화면에서 보고, 아무 통화에나 금액을 입력하면 나머지가 함께 바뀝니다. 환율 차트와 과거 날짜 변환, 수수료 추정을 제공하고 마지막 환율을 오프라인에 보관합니다. 실시간 시장 환율이나 카드사 환율이 아닌 일별 기준 환율입니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.821Z"
+          "en": "Local build from 2026-12-07T18:09:21.935Z"
         },
         "category": "finance",
         "tags": [
@@ -490,7 +490,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.821Z",
+        "publishedAt": "2026-12-07T18:09:21.935Z",
         "package": {
           "url": "apps/fx-board/package.zip?sha256=7e5fcc9fcd0747065f01743838fe1b82e6a775cb5b0a03b28d5e05c594ee670e",
           "size": 36172,
@@ -516,7 +516,7 @@
           "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.827Z"
+          "en": "Local build from 2026-12-07T18:09:21.940Z"
         },
         "category": "developer",
         "tags": [
@@ -552,7 +552,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.827Z",
+        "publishedAt": "2026-12-07T18:09:21.940Z",
         "package": {
           "url": "apps/ip/package.zip?sha256=701f22a851c53012dec109f1f49ae936623405b69fc1c5171c7d3d9c07d60143",
           "size": 16846,
@@ -578,7 +578,7 @@
           "ko": "공유하기 전에 사진이나 동영상을 손질하세요. 사진의 크기나 형식을 바꾸거나 동영상의 필요한 구간만 자른 후, 미리 보고 사진 보관함에 별도 파일로 저장할 수 있습니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.830Z"
+          "en": "Local build from 2026-12-07T18:09:21.942Z"
         },
         "category": "utilities",
         "tags": [
@@ -629,7 +629,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.830Z",
+        "publishedAt": "2026-12-07T18:09:21.942Z",
         "package": {
           "url": "apps/media-prep/package.zip?sha256=cffcf2c7ba0955c97cf1260da6fe6b80f2e5cd486b4e06b3a1a7499a8c0ed430",
           "size": 13409,
@@ -655,7 +655,7 @@
           "ko": "규칙을 직접 정해 강력한 무작위 비밀번호나 기억하기 쉬운 패스프레이즈를 만드세요. 엔트로피와 현실적인 추측 시간 범위를 보여 주고, 헷갈리는 문자를 제외하거나 각 문자 종류를 하나 이상 포함하게 할 수 있어요. 결과를 복사하거나 가릴 수 있으며, 아무것도 저장하거나 보내지 않아요. 앱을 닫으면 생성한 값은 사라지고, 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.833Z"
+          "en": "Local build from 2026-12-07T18:09:21.948Z"
         },
         "category": "developer",
         "tags": [
@@ -691,7 +691,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.833Z",
+        "publishedAt": "2026-12-07T18:09:21.948Z",
         "package": {
           "url": "apps/password/package.zip?sha256=998f2c03bc298145400799714cbbb782e8942949d09d38b7cf910a48860d9be8",
           "size": 21043,
@@ -717,7 +717,7 @@
           "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.837Z"
+          "en": "Local build from 2026-12-07T18:09:21.951Z"
         },
         "category": "lifestyle",
         "tags": [
@@ -763,7 +763,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.837Z",
+        "publishedAt": "2026-12-07T18:09:21.951Z",
         "package": {
           "url": "apps/pick/package.zip?sha256=9a7c5afb425a9700087c877d76fbd72acf351d9f1277d000ae7961ead4a63b09",
           "size": 19111,
@@ -789,7 +789,7 @@
           "ko": "JavaScript 정규식을 직접 만든 텍스트에 적용해 매치, 캡처 그룹, 이름 있는 그룹, 치환 결과를 확인하세요. 간단한 치트 시트와 예제로 패턴을 만들 수 있고, 입력 제한과 백트래킹 경고로 화면이 멈추지 않게 했어요. 업로드하거나 저장하지 않으며 오프라인에서 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.840Z"
+          "en": "Local build from 2026-12-07T18:09:21.953Z"
         },
         "category": "developer",
         "tags": [
@@ -824,7 +824,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.840Z",
+        "publishedAt": "2026-12-07T18:09:21.953Z",
         "package": {
           "url": "apps/regex/package.zip?sha256=aea247d18b033c40cc46eb1470e4a92fce25bd56016853350854fd4e42d9c8a8",
           "size": 16923,
@@ -850,7 +850,7 @@
           "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.843Z"
+          "en": "Local build from 2026-12-07T18:09:21.956Z"
         },
         "category": "finance",
         "tags": [
@@ -892,7 +892,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.843Z",
+        "publishedAt": "2026-12-07T18:09:21.956Z",
         "package": {
           "url": "apps/split/package.zip?sha256=90ae60a72a2fd4bfce5e3df37a1cf17e4a61bbb3e66799cdf9484c13161ee469",
           "size": 20734,
@@ -918,7 +918,7 @@
           "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.848Z"
+          "en": "Local build from 2026-12-07T18:09:21.958Z"
         },
         "category": "utilities",
         "tags": [
@@ -964,7 +964,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.848Z",
+        "publishedAt": "2026-12-07T18:09:21.958Z",
         "package": {
           "url": "apps/tally/package.zip?sha256=54cf0d90fcaf5c2465c0effefbaf176a5351fa32177b8a7bd4559c385a6369fe",
           "size": 19091,
@@ -990,7 +990,7 @@
           "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-07T18:06:12.852Z"
+          "en": "Local build from 2026-12-07T18:09:21.961Z"
         },
         "category": "utilities",
         "tags": [
@@ -1029,7 +1029,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-07T18:06:12.852Z",
+        "publishedAt": "2026-12-07T18:09:21.961Z",
         "package": {
           "url": "apps/units/package.zip?sha256=0b3ef1fc1159ecb873c5ebf0d9888add476bb2dc740d6c3036f622e9cb2125ff",
           "size": 20900,
@@ -1048,7 +1048,7 @@
   "problems": [],
   "pullRequest": {
     "number": 7,
-    "headSha": "d5942eb57faf61e30ce92a355b11e95c98ee7241",
+    "headSha": "fc008f09d3d8991a35360b4cbe799573e1ce1570",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/7",
     "title": "Add FX Board multi-currency mini-app",
     "author": "sobabear"
