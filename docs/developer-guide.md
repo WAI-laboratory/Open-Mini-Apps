@@ -97,7 +97,7 @@ host.ready();
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
 | `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
 | `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
-| `capabilities` | An optional Runtime 2 array of operations the package declared and the current host build offers. Read it from the injected object. |
+| `capabilities` | An optional Runtime 2 and 3 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -131,6 +131,36 @@ See the [native media API reference](native-media-bridge.md) for host availabili
 method arguments, Promise results, and browser fallback. [Media Prep](../apps/media-prep/miniapp.json)
 is a draft example. See the [security and trust model](security.md)
 for the public Runtime 1 platform.
+
+### Runtime 3 host UI
+
+Runtime 3 adds operations on the host's screen and chrome, and events, to the media operations.
+Declare the ones the package uses in `permissions`; without a media operation the app keeps
+network access and widgets.
+
+| Permission | Calls |
+| --- | --- |
+| `screen.keepAwake` | `screen.keepAwake({ enabled })` |
+| `screen.brightness` | `screen.setBrightness({ value })`, `screen.resetBrightness()` |
+| `screen.orientation` | `screen.lockOrientation({ orientation })`, `screen.unlockOrientation()` |
+| `ui.navigation` | `ui.setTitle()`, `ui.setMenu()`, `ui.setBackButton()`, `ui.setCloseConfirmation()`; `back` and `menu` events |
+| `ui.dialogs` | `ui.showActionSheet()`, `ui.showPopup()`, `ui.showToast()` |
+| `links.compose` | `links.open({ url })` for `tel:`, `sms:`, `mailto:`, and tapped links with those schemes |
+| `clipboard.write` | `clipboard.writeText({ text })` |
+
+`on(name, listener)` delivers `pause`, `resume`, `back`, and `menu` and returns a function that
+removes the listener. Everything the app sets ends when the page reloads or closes.
+
+```js
+const native = window.SnapnoteMiniApp;
+if (native?.capabilities?.includes('screen.keepAwake')) {
+  startButton.addEventListener('click', () => native.screen.keepAwake({ enabled: true }));
+}
+native?.on?.('pause', () => saveDraft());
+```
+
+See the [native host UI API reference](native-host-ui-bridge.md) for limits, results, events,
+and web fallbacks.
 
 ## Test it
 

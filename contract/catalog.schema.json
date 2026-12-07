@@ -48,21 +48,48 @@
     "listing": {
       "type": "object",
       "required": ["id", "slug", "version", "name", "subtitle", "description", "category", "icon", "executionMode", "offline", "runtime", "network", "canonicalUrl", "ageRating", "privacy", "status", "webUrl"],
-      "if": { "properties": { "runtime": { "const": 2 } } },
-      "then": {
-        "required": ["hosts", "minimumHostVersion", "package", "permissions"],
-        "properties": {
-          "executionMode": { "const": "packaged-web" },
-          "offline": { "const": "full" },
-          "network": { "maxItems": 0 },
-          "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
-          "widget": false,
-          "permissions": {
-            "uniqueItems": true,
-            "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open"] }
+      "allOf": [
+        {
+          "if": { "properties": { "runtime": { "const": 2 } } },
+          "then": {
+            "required": ["hosts", "minimumHostVersion", "package", "permissions"],
+            "properties": {
+              "executionMode": { "const": "packaged-web" },
+              "offline": { "const": "full" },
+              "network": { "maxItems": 0 },
+              "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
+              "widget": false,
+              "permissions": {
+                "uniqueItems": true,
+                "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open"] }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "runtime": { "const": 3 } } },
+          "then": {
+            "required": ["hosts", "minimumHostVersion", "package", "permissions"],
+            "properties": {
+              "executionMode": { "const": "packaged-web" },
+              "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
+              "permissions": {
+                "uniqueItems": true,
+                "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write"] }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "runtime": { "const": 3 }, "permissions": { "contains": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open"] } } },
+            "required": ["permissions"]
+          },
+          "then": {
+            "properties": { "offline": { "const": "full" }, "network": { "maxItems": 0 }, "widget": false }
           }
         }
-      },
+      ],
       "properties": {
         "id": { "type": "string" },
         "slug": { "type": "string" },

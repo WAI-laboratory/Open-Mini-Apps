@@ -27,7 +27,9 @@ Rules that are enforced (the build fails otherwise):
 - no inline scripts or handlers, no eval, no iframes, no remote assets, relative paths only;
 - `network` empty unless a feature needs a server (then `offline: "partial"` and an https origin);
 - `ageRating: "4+"`; use `permissions: []` and `runtime: 1` by default. For native
-  media tools, follow [the runtime 2 contract](docs/native-media-bridge.md);
+  media tools, follow [the runtime 2 contract](docs/native-media-bridge.md); for host UI
+  (keep awake, brightness, title and menu, native dialogs, tel/sms/mailto, clipboard), follow
+  [the runtime 3 contract](docs/native-host-ui-bridge.md) and keep a web fallback;
 - `category` is the app's section in Snapnote and on the website: pick the broadest fit from
   `CATEGORIES`. `tags` feed search: add the words people would type, in English and Korean;
 - durable data via `openStore({ keys: [...] })` (IndexedDB), never only localStorage; list every key the app

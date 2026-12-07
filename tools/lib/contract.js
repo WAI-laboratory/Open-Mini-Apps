@@ -9,7 +9,10 @@
  */
 
 const CONTRACT_VERSION = 1;
-const RUNTIME_VERSION = 2;
+const RUNTIME_VERSION = 3;
+/** Runtime 2 added declared native media operations; runtime 3 adds host UI operations and events. */
+const MEDIA_RUNTIME = 2;
+const HOST_UI_RUNTIME = 3;
 
 /** The envelope `format` and the string prepended to the payload before signing. */
 const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
@@ -50,6 +53,15 @@ const REMOTE_ORIGINS = [require('./config').origin];
 const MEDIA_PERMISSIONS = [
   'media.pick', 'media.preview', 'image.resize', 'image.convert', 'video.trim',
   'media.saveToLibrary', 'share.open',
+];
+/**
+ * Runtime 3 host UI operations (docs/native-host-ui-bridge.md). None of them reads
+ * personal data, so they do not carry the media constraints; a runtime 3 app that
+ * also declares media operations follows the runtime 2 rules too.
+ */
+const HOST_UI_PERMISSIONS = [
+  'screen.keepAwake', 'screen.brightness', 'screen.orientation',
+  'ui.navigation', 'ui.dialogs', 'links.compose', 'clipboard.write',
 ];
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
@@ -246,9 +258,14 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network must be a list of https origins (no paths)');
   if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
   if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
-  if (!validPermissions(m.runtime, m.permissions)) problems.push('permissions must be empty in runtime 1 or a unique list of media capabilities in runtime 2');
-  if (m.runtime === 2 && !validMediaListing(m)) {
+  if (!validPermissions(m.runtime, m.permissions)) {
+    problems.push('permissions must be empty in runtime 1, a unique list of media capabilities in runtime 2, or a unique list of media and host UI capabilities in runtime 3');
+  }
+  if (m.runtime === MEDIA_RUNTIME && !validMediaListing(m)) {
     problems.push('runtime 2 requires an offline packaged-web app for explicitly listed Android or Snapnote hosts, without a widget');
+  }
+  if (m.runtime === HOST_UI_RUNTIME && !validHostUiListing(m)) {
+    problems.push('runtime 3 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.14.1 or later; with media capabilities it must also be offline, without network or widget');
   }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
@@ -338,7 +355,10 @@ function validatePackageManifest(manifest) {
   if (!OFFLINE_LEVELS.includes(m.offline)) problems.push('offline');
   if (!Array.isArray(m.network) || m.network.some((origin) => !HTTPS_ORIGIN.test(origin))) problems.push('network');
   if (!validPermissions(m.runtime, m.permissions)) problems.push('permissions');
-  if (m.runtime === 2 && !validMediaPackage(m)) problems.push('runtime 2 requires an offline package without a widget');
+  if (m.runtime === MEDIA_RUNTIME && !validMediaPackage(m)) problems.push('runtime 2 requires an offline package without a widget');
+  if (m.runtime === HOST_UI_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
+    problems.push('runtime 3 with media capabilities requires an offline package without a widget');
+  }
   if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
   if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
   if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
@@ -347,8 +367,14 @@ function validatePackageManifest(manifest) {
 
 function validPermissions(runtime, permissions) {
   if (!Array.isArray(permissions)) return false;
-  if (runtime !== 2) return permissions.length === 0;
-  return new Set(permissions).size === permissions.length && permissions.every((p) => MEDIA_PERMISSIONS.includes(p));
+  const allowed = runtime === MEDIA_RUNTIME ? MEDIA_PERMISSIONS
+    : runtime === HOST_UI_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS]
+    : [];
+  return new Set(permissions).size === permissions.length && permissions.every((p) => allowed.includes(p));
+}
+
+function usesMedia(permissions) {
+  return Array.isArray(permissions) && permissions.some((p) => MEDIA_PERMISSIONS.includes(p));
 }
 
 function validMediaPackage(manifest) {
@@ -357,7 +383,20 @@ function validMediaPackage(manifest) {
 }
 
 function validMediaListing(listing) {
-  return validMediaPackage(listing) && listing.executionMode === 'packaged-web' &&
+  return validMediaPackage(listing) && validNativeListing(listing);
+}
+
+/**
+ * Runtime 3: a signed package for hosts named explicitly, like runtime 2. Only an
+ * app that also declares media operations takes on the offline, no-network and
+ * no-widget rules.
+ */
+function validHostUiListing(listing) {
+  return validNativeListing(listing) && (!usesMedia(listing.permissions) || validMediaPackage(listing));
+}
+
+function validNativeListing(listing) {
+  return listing.executionMode === 'packaged-web' &&
     Array.isArray(listing.hosts) && listing.hosts.length > 0 &&
     new Set(listing.hosts).size === listing.hosts.length && listing.hosts.every((host) => HOSTS.includes(host)) &&
     Boolean(parseSemver(listing.minimumHostVersion)) &&
@@ -385,8 +424,11 @@ function validateCatalogPayload(payload) {
     if (!parseSemver(app.version)) problems.push(`${where}: version`);
     if (!isLocalized(app.name) || !isLocalized(app.description)) problems.push(`${where}: name/description`);
     if (!LISTING_STATUSES.includes(app.status)) problems.push(`${where}: status`);
-    if (app.runtime === 2 && (!validMediaListing(app) || !validPermissions(2, app.permissions))) {
+    if (app.runtime === MEDIA_RUNTIME && (!validMediaListing(app) || !validPermissions(MEDIA_RUNTIME, app.permissions))) {
       problems.push(`${where}: runtime 2 requirements/permissions`);
+    }
+    if (app.runtime === HOST_UI_RUNTIME && (!validHostUiListing(app) || !validPermissions(HOST_UI_RUNTIME, app.permissions))) {
+      problems.push(`${where}: runtime 3 requirements/permissions`);
     }
     if (app.executionMode === 'packaged-web') {
       const pkg = app.package || {};
@@ -435,6 +477,8 @@ module.exports = {
   EXECUTION_MODES,
   HOSTS,
   HOSTS_AWARE_LEGACY_VERSION,
+  HOST_UI_PERMISSIONS,
+  HOST_UI_RUNTIME,
   HTTPS_ORIGIN,
   LEGACY_HOST,
   LISTING_STATUSES,
@@ -444,6 +488,7 @@ module.exports = {
   PACKAGE_LIMITS,
   PACKAGE_MANIFEST,
   MEDIA_PERMISSIONS,
+  MEDIA_RUNTIME,
   REMOTE_ORIGINS,
   RESERVED_SLUGS,
   RUNTIME_VERSION,

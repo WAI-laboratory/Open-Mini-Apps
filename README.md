@@ -73,16 +73,22 @@ Snapnote on iOS and OpenMiniApp on Android use the same injected `window.Snapnot
 
 | API | Purpose | Availability |
 | --- | --- | --- |
-| `host.ready()`, `host.close()`, read-only host context | Signal the first render, dismiss the mini-app, or read host and locale settings. | Runtime 1 and 2 |
-| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Compatible Runtime 2 packages |
-| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Compatible Runtime 2 packages |
-| `media.saveToLibrary()`, `share.open()` | Save an edited file to the photo library or open the system share sheet. | Compatible Runtime 2 packages and supported devices |
+| `host.ready()`, `host.close()`, read-only host context | Signal the first render, dismiss the mini-app, or read host and locale settings. | Every runtime |
+| `media.pick()`, `media.preview()`, `media.release()` | Select photos or videos, preview a file, and release temporary storage. | Compatible Runtime 2 and 3 packages |
+| `image.resize()`, `image.convert()`, `video.trim()` | Edit a selected file on the device. | Compatible Runtime 2 and 3 packages |
+| `media.saveToLibrary()`, `share.open()` | Save an edited file to the photo library or open the system share sheet. | Compatible Runtime 2 and 3 packages and supported devices |
+| `screen.keepAwake()`, `screen.setBrightness()`, `screen.lockOrientation()` | Keep the screen on, brighten it for a code or ticket, or lock the orientation while the app is open. | Compatible Runtime 3 packages |
+| `ui.setTitle()`, `ui.setMenu()`, `ui.setBackButton()`, `ui.setCloseConfirmation()` | Set the host's title and menu items, show a back button, or confirm before closing. | Compatible Runtime 3 packages |
+| `ui.showActionSheet()`, `ui.showPopup()`, `ui.showToast()` | Show native choice sheets, popups with up to three buttons, and toasts. | Compatible Runtime 3 packages |
+| `links.open()`, `clipboard.writeText()` | Open the phone, messages, or email app with `tel:`, `sms:`, or `mailto:`, or copy text. | Compatible Runtime 3 packages |
+| `on("pause" \| "resume" \| "back" \| "menu", listener)` | Save on pause, refresh on resume, handle the back button and menu items. | Runtime 3 |
 
-OpenMiniApp 1.1.0 implements Runtime 2. The public catalog currently serves Runtime 1 tools.
-Runtime 2 packages require a compatible signed release, and mini-apps check
-`window.SnapnoteMiniApp.capabilities` before using a native media operation. See the
-[developer guide](docs/developer-guide.md#native-host-bridge) and the
-[native media API reference](docs/native-media-bridge.md).
+OpenMiniApp 1.1.0 implements Runtime 2 and 1.2.0 Runtime 3. The public catalog currently serves
+Runtime 1 tools. Runtime 2 and 3 packages require a compatible signed release, and mini-apps check
+`window.SnapnoteMiniApp.capabilities` before using a native operation. See the
+[developer guide](docs/developer-guide.md#native-host-bridge), the
+[native media API reference](docs/native-media-bridge.md), and the
+[native host UI API reference](docs/native-host-ui-bridge.md).
 
 ## Build a mini-app
 
