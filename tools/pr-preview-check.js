@@ -12,7 +12,7 @@
  *   - accepts only dev/v1/catalog.json and dev/v1/apps/<slug>/package.zip, within
  *     size limits, and checks every package's size and SHA-256 against the catalog;
  *   - removes browser-copy and icon URLs (no HTML or SVG is published), and
- *     records the pull request in the catalog;
+ *     records the pull request and the apps it changed in the catalog;
  *   - writes the result to <out-dir> and the pull request number to $GITHUB_OUTPUT.
  *
  * Environment: REPO (owner/name), HEAD_SHA, GH_TOKEN, GITHUB_OUTPUT (optional).
@@ -78,6 +78,19 @@ async function main() {
   }
   const number = claimed && claimed.number;
   if (!Number.isInteger(number) || number < 1 || number > 10_000_000) fail('pull-request.json has no valid number');
+  // The app folders the pull request changed. Optional so an artifact built
+  // before this field existed still publishes; then every app it carries shows.
+  let changedApps = null;
+  if (claimed.changedApps !== undefined) {
+    if (!Array.isArray(claimed.changedApps) || claimed.changedApps.length > MAX_APPS) fail('pull-request.json changedApps is not a list of app folders');
+    const seen = new Set();
+    for (const slug of claimed.changedApps) {
+      if (typeof slug !== 'string' || !SLUG.test(slug)) fail('pull-request.json changedApps has an invalid app folder');
+      if (seen.has(slug)) fail(`pull-request.json lists ${slug} twice`);
+      seen.add(slug);
+    }
+    changedApps = [...seen].sort();
+  }
   const pr = await pullRequest(REPO, number, GH_TOKEN);
   if (pr.state !== 'open') fail(`pull request #${number} is ${pr.state}`);
   if (!pr.head || pr.head.sha !== HEAD_SHA) fail(`pull request #${number} is now at ${pr.head && pr.head.sha}, not ${HEAD_SHA}; a newer build will publish`);
@@ -102,6 +115,16 @@ async function main() {
   if (!doc || doc.format !== 'open-mini-apps-dev' || doc.formatVersion !== 1) fail('catalog.json is not an open-mini-apps-dev v1 document');
   const apps = doc.catalog && doc.catalog.apps;
   if (!Array.isArray(apps) || apps.length > MAX_APPS) fail('catalog.apps is missing or too long');
+  if (changedApps) {
+    // The catalog may carry only the apps the pull request changed. Anything
+    // else means the build and the record disagree, so publish neither.
+    const changed = new Set(changedApps);
+    const stray = apps.map((listing) => listing && listing.slug).filter((slug) => SLUG.test(slug || '') && !changed.has(slug));
+    if (stray.length) fail(`catalog.json lists apps the pull request did not change: ${stray.slice(0, 5).join(', ')}`);
+    const problems = Array.isArray(doc.problems) ? doc.problems : [];
+    const strayProblems = problems.map((problem) => problem && problem.slug).filter((slug) => SLUG.test(slug || '') && !changed.has(slug));
+    if (strayProblems.length) fail(`catalog.json reports problems for apps the pull request did not change: ${strayProblems.slice(0, 5).join(', ')}`);
+  }
 
   // 3. Every listed package is present and matches its listing.
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -132,6 +155,7 @@ async function main() {
     url: pr.html_url,
     title: String(pr.title || '').slice(0, 200),
     author: pr.user && pr.user.login,
+    ...(changedApps ? { changedApps } : {}),
   };
   delete doc.states;
   const outCatalog = path.join(outDir, 'dev', 'v1', 'catalog.json');

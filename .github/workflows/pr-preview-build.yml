@@ -24,21 +24,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # `pr-preview-apps.js` diffs the base commit against the head, so the
+          # checkout needs the history both share.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Find the apps this pull request changed
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          APPS=$(node tools/pr-preview-apps.js "$BASE_SHA" "$HEAD_SHA")
+          echo "apps=$APPS" >> "$GITHUB_OUTPUT"
+          echo "Changed apps: ${APPS:-none}"
       - name: Export the dev catalog (catalog.json and package.zip files only)
         # An app that cannot be packaged is listed under "problems" and the export
         # exits 1; the hosts still show those problems, so publish anyway.
-        run: npm run miniapps -- dev --out preview --packages-only || test -f preview/dev/v1/catalog.json
-      - name: Record the pull request number
+        run: npm run miniapps -- dev --apps "${{ steps.changed.outputs.apps }}" --out preview --packages-only || test -f preview/dev/v1/catalog.json
+      - name: Record the pull request number and the apps it changed
         env:
           NUMBER: ${{ github.event.pull_request.number }}
+          APPS: ${{ steps.changed.outputs.apps }}
         run: |
-          printf '{"number": %d}\n' "$NUMBER" > preview/pull-request.json
+          node -e '
+            const apps = (process.env.APPS || "").split(",").filter(Boolean);
+            process.stdout.write(JSON.stringify({ number: Number(process.env.NUMBER), changedApps: apps }) + "\n");
+          ' > preview/pull-request.json
       - uses: actions/upload-artifact@v4
         with:
           name: pr-preview

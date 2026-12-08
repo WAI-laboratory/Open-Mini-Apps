@@ -107,8 +107,10 @@ every network interface so your phone can reach it. Use `--local` on networks yo
 Every pull request gets a preview a few minutes after it is opened or updated:
 
 1. **PR preview build** runs on the pull request, with no secrets, and writes the same files as
-   `npm run miniapps -- dev --out preview --packages-only`. For a first-time contributor from a
-   fork, a maintainer approves the run first, like every other check.
+   `npm run miniapps -- dev --out preview --packages-only`, but only for the app folders the pull
+   request added or changed (`tools/pr-preview-apps.js`). A pull request that changes no app gets an
+   empty preview. For a first-time contributor from a fork, a maintainer approves the run first,
+   like every other check.
 2. **PR preview publish** runs from `main` with write access. It never runs the pull request's code.
    `tools/pr-preview-check.js` checks the artifact as data: the pull request must be open at that
    exact commit, the artifact may contain only `catalog.json` and `package.zip` files, and every size
@@ -123,7 +125,9 @@ Every pull request gets a preview a few minutes after it is opened or updated:
 
 A preview is a static copy (`"live": false`), so the host doesn't reload on save and the console
 stays on the device. Use Web Inspector or `chrome://inspect` instead. The published catalog adds
-`pullRequest` (`number`, `headSha`, `url`, `title`, `author`), and the panel shows it.
+`pullRequest` (`number`, `headSha`, `url`, `title`, `author`, `changedApps`), and the panel shows it.
+`changedApps` names the app folders the pull request added or changed; hosts list only those apps
+(and their build problems). A preview built before this field existed lists every app.
 
 ## Sharing a build without a server: static export
 
@@ -204,4 +208,6 @@ Answer: 204. Hosts batch lines in order and drop them when the server is unreach
 - [ ] Inject the same bridge for the app's runtime. Leave `appId` and `appVersion` unchanged.
 - [ ] Forward console output and uncaught errors to `POST log`. Make the web view inspectable.
 - [ ] Reload on `changes`. Show `problems` for the open app instead of a blank page.
+- [ ] On a pull request preview, list only `pullRequest.changedApps` and their problems; fall back
+      to every app when the field is absent.
 - [ ] Never show developer installs in the store, the home grid or widgets.
