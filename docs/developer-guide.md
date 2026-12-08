@@ -116,8 +116,8 @@ from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
 
 Both hosts implement a native media bridge for signed, offline packages opened full-screen. It
 covers selection, image resize and conversion, video trimming, preview, gallery export, sharing, and
-cleanup of temporary handles. Snapnote keeps its media capability approval list empty by default; the
-operations appear only when a build enables the approved ones.
+cleanup of temporary handles. The current Snapnote and SnapnoteDev source configurations enable
+all runtime 2–4 capabilities through `MiniAppApprovedCapabilities`.
 
 Use the kit for lifecycle calls and `window.SnapnoteMiniApp` directly for media. Check the operation
 by name before showing a control. Being available in `capabilities` means that the host offers the
@@ -137,8 +137,8 @@ for the public Runtime 1 platform.
 
 Runtime 3 adds operations on the host's screen and chrome, and events, to the media operations.
 Declare the ones the package uses in `permissions`; without a media operation the app keeps
-network access and widgets. OpenMiniApp 1.2.0 and Snapnote 8.14.1 implement it; on iOS the
-operations appear only when the build's approved-capability list enables them.
+network access and widgets. OpenMiniApp 1.2.0 and the Snapnote 8.14.1 engine implement it.
+Check `capabilities` for the operations available on the installed host.
 
 | Permission | Calls |
 | --- | --- |
@@ -168,10 +168,9 @@ and web fallbacks.
 
 Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
 handoff, a device-owner check, the system camera, and photo pixels to the media and host UI
-operations. It reads no personal data, so an app without a media operation keeps `partial` offline
-support, `network` origins, and a widget. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first builds
-that implement it; on iOS the operations appear only when the build's approved-capability list
-enables them.
+operations. An app without a media operation keeps `partial` offline support, `network` origins,
+and a widget. OpenMiniApp 1.3.0 and the Snapnote 8.14.2 engine implement it. Check `capabilities`
+for the operations available on the installed host.
 
 | Permission | Calls |
 | --- | --- |

@@ -17,7 +17,7 @@ local or secure storage. Hosts that implement runtime 4 also implement runtime 3
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.2.0 implements Runtime 3. |
-| Snapnote for iOS | Ships in Snapnote 8.14.1. The build's approved-capability list (`MiniAppApprovedCapabilities`) is empty, so released builds show Runtime 3 apps as needing an update until Apple approves the operations and the list enables them. |
+| Snapnote for iOS | The engine implements Runtime 3 from 8.14.1. The current Snapnote and SnapnoteDev source configurations enable the full host UI capability set. Availability depends on the installed build. |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
 ## Manifest
@@ -36,8 +36,8 @@ local or secure storage. Hosts that implement runtime 4 also implement runtime 3
 }
 ```
 
-- `hosts` must name the hosts explicitly, and `minimumHostVersion` must be `8.14.1` or later,
-  as in Runtime 2. Hosts that do not implement Runtime 3 show the app as needing an update.
+- `hosts` must name the hosts explicitly. For Snapnote, use the earliest compatible release
+  with the required capabilities enabled as `minimumHostVersion`, at least `8.14.1`.
 - `permissions` lists the operations the package uses, from the table below and the
   [media operations](native-media-bridge.md#operations), without repeats. The signed listing and
   the installed manifest must agree.

@@ -236,21 +236,21 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | Runtime | What it adds | Where it runs |
 | --- | --- | --- |
 | **1** | `ready`, `close` and read-only host context | Snapnote 8.14.0+, OpenMiniApp 1.0.0+, and browsers |
-| **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote 8.14.1 engine, approval-gated; file picker and download fallbacks in browsers |
-| **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1 engine, approval-gated; web fallbacks only in browsers |
-| **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
+| **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote engine since 8.14.1; file picker and download fallbacks in browsers |
+| **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote engine since 8.14.1; web fallbacks in browsers |
+| **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote engine since 8.14.2; Blob, Web Share and IndexedDB fallbacks in browsers |
 
-Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
-operations are available. On iOS, each native operation also needs Apple's approval under App Store
-Guideline 4.7.2; Snapnote's `MiniAppApprovedCapabilities` list ships empty, so a Runtime 3 app shows
-**Needs an update** there until the approved operations are enabled. A Runtime 3 app that declares a
-media permission also follows the Runtime 2 rules (offline package, no network origins, no widget).
+Snapnote and SnapnoteDev enable all 27 runtime 2–4 capabilities in their current source
+configurations via `MiniAppApprovedCapabilities`. On iOS, availability depends on the installed
+build's configuration and the capabilities requested by the package. Use a Snapnote build with
+the required capabilities enabled when choosing the minimum host version for a native package.
+
+A runtime 3 or 4 package declaring a media capability follows the Runtime 2 media rules. It
+requires an offline package, an empty network origin list, and no widget.
 
 Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
 handoff, a device-owner check, and the system camera with photo pixels (`camera.capture`,
-`media.read`, which keep the media rules). It requires Snapnote 8.14.2
-or later, the first build that implements it. A Runtime 4 app that declares a media permission also
-follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first builds that implement it.
+`media.read`, which keep the media rules).
 The [host reference implementation](reference/runtime4/README.md) has Swift and Kotlin starting
 points for both apps.
 

@@ -8,7 +8,7 @@ and session-scoped handles.
 | --- | --- |
 | Public Open Mini Apps catalog | Runtime 1 today. Use the [lifecycle bridge](developer-guide.md#native-host-bridge) for published packages. |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.1.0 and later implement Runtime 2 for compatible signed packages. Gallery export requires Android 10 (API 29) or later. |
-| Snapnote for iOS | Ships in Snapnote 8.14.1. The build's approved-capability list is empty, so released builds need to enable the specific approved operations under App Store Guideline 4.7.2. |
+| Snapnote for iOS | The engine implements Runtime 2 from 8.14.1. The current Snapnote and SnapnoteDev source configurations enable the full media capability set. Availability depends on the installed build. |
 | Browser or Snapnote Explore widget | The native media API requires an installed package on the full app screen. |
 
 Runtime 3 includes these operations alongside the [host UI operations](native-host-ui-bridge.md).
@@ -37,8 +37,8 @@ catalog currently offers Runtime 1 packages.
 
 Declare only the operations the package uses. The signed listing and installed manifest must agree
 on runtime and permissions. Runtime 2 packages omit the widget entry and run offline. Android
-uses `hostVersions["openminiapp-android"]`. For a future approved Snapnote release, add
-`snapnote-ios` to `hosts` and use the minimum compatible release in both
+uses `hostVersions["openminiapp-android"]`. To target Snapnote, add `snapnote-ios` to `hosts`
+and use the earliest compatible release with the required capabilities enabled in both
 `minimumHostVersion` and `hostVersions["snapnote-ios"]`.
 
 ## Calling the API

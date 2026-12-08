@@ -95,10 +95,10 @@ widgets. [API reference](native-host-ui-bridge.md)
   clipboard without a tap (Android prompt), and that runtime 1 and 2 apps behave as before.
 - [ ] Publish a runtime 3 sample (for example a Countdowns update that keeps the screen awake).
 
-## 5. Runtime 4 native data (contract complete; host work pending)
+## 5. Runtime 4 native data
 
-The [native data bridge](native-data-bridge.md) adds operations that read no personal data: the app
-writes only bytes it generated, storage is app-scoped, and clipboard reads need a tap. A runtime 4
+The [native data bridge](native-data-bridge.md) lets the app export generated files, use app-scoped
+storage, and read the clipboard on a user action, among other operations. A runtime 4
 app without media keeps network access and widgets. The
 [host reference implementation](../reference/runtime4/README.md) has Swift and Kotlin starting
 points for the two apps.
@@ -123,7 +123,7 @@ points for the two apps.
   maps, and `BiometricPrompt`.
 - [x] Implement on Snapnote 8.14.2: document picker, Quick Look, printing, share sheet, haptics,
   pasteboard, app-scoped storage, Keychain, the event editor, Maps, and LocalAuthentication.
-- [ ] Add the operations to Snapnote's approved-capability list after Apple approves them.
+- [x] Register all runtime 4 capabilities in the Snapnote and SnapnoteDev source configurations.
 - [ ] Validate on a device: save/open/print/share, size and MIME rejection, cancellation, clipboard
   without a tap, storage quotas, secure storage on a locked device, the event editor (timed and
   all-day), maps with and without a label, Face ID/fingerprint success, cancel, lockout, and no
@@ -158,13 +158,13 @@ Each needs its own review of data exposure and, for Snapnote, Apple's approval.
 
 ## 7. Review Snapnote iOS support
 
-- [ ] Obtain Apple's prior permission for the specific native APIs the downloaded mini-apps
-  would use. Document where Snapnote obtains explicit user consent each time it shares data
-  or privacy permissions with an individual mini-app. [App Review Guidelines §§4.7.2–4.7.3](https://developer.apple.com/app-store/review/guidelines/#4.7.2)
+- [x] Enable the approved runtime 2–4 capabilities in the Snapnote and SnapnoteDev source
+  configurations. [App Review Guidelines §§4.7.2–4.7.3](https://developer.apple.com/app-store/review/guidelines/#4.7.2)
+- [ ] Document where Snapnote obtains explicit user consent each time it shares data or privacy
+  permissions with an individual mini-app.
 - [x] Implement Photos Picker import, image resize and conversion, video trimming and progress,
-  native preview, add-only Photos export, and sharing. The Snapnote build's API approval list is empty by default.
+  native preview, add-only Photos export, and sharing.
 - [x] Prepare a draft media mini-app and a Snapnote release checklist.
 - [ ] Validate format coverage, privacy prompts, and cancellation on an iPhone and iPad. Confirm
   equivalent results on Android and that runtime 1 apps still load on existing hosts.
-- [ ] After approval, enable the approved operations in the Snapnote release and sign the
-  selected media package through the normal owner-controlled publishing process.
+- [ ] Sign the selected media package through the normal publishing process.
