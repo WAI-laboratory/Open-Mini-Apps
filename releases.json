@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 18,
-    "contentSha256": "0856d2719c48df5ba1c38d64395d5caa3c4de461b9f80e5280bbf21dff56df22"
+    "sequence": 19,
+    "contentSha256": "cfbe3cf69dd81d09c2a31dfbfb4ee36acd679aac17ae26a4e117bc06d7933bdb"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -231,6 +231,51 @@
             "units.js": "02652767067a2275ad813d26863a674969b7f6172e7aab21295a4f27581c135c"
           },
           "icon": "apps/com.sobabear.units/1.1.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.1",
+          "publishedAt": "2026-12-08T10:47:58.040Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.units",
+            "version": "1.1.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+            "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.units/1.1.1/screenshots/1-length.webp",
+            "apps/com.sobabear.units/1.1.1/screenshots/2-temperature.webp"
+          ],
+          "package": {
+            "size": 20854,
+            "sha256": "e7726b8a4b8659ebf9e53ff54f2b32975ed5464e8a7ebbb70cf7642974739124",
+            "unpackedSize": 56147,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5e0d40c42128d4ca77f7eb40bddb3f96b52cb517cee36619ca05bbdc9aa1f998",
+            "app.js": "1404989b1ef0a39e8cf5d450cf579d05d240407d382e8db49f0230c49d94760e",
+            "icon.svg": "e29e5b8c381bcd53ac78e8b9f0dc3c7ef8e7ea8d86acc48fe2cb0ca6063c162e",
+            "index.html": "1800714ab161f1205cb786b19eb8e5559ec16d44e530c9a28ad7aba626786375",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "6d707959a5fa0bcc6825dfa9162e04326d5a4ed87d106d95d56b84c92f5f41f9",
+            "strings.js": "1087faa2de0cd70f90b02233833255fcf6b3f88cbd6707208f00e2c45c98419c",
+            "units.js": "02652767067a2275ad813d26863a674969b7f6172e7aab21295a4f27581c135c"
+          },
+          "icon": "apps/com.sobabear.units/1.1.1/web/icon.svg"
         }
       ]
     },
@@ -504,6 +549,49 @@
             "strings.js": "d9a6eaedd7640d26be0c0f2c49274bb515c5c9e79fafc8c7b33c00cb133f12a0"
           },
           "icon": "apps/com.sobabear.split/1.1.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.1",
+          "publishedAt": "2026-12-08T10:47:58.040Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.split",
+            "version": "1.1.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+            "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.split/1.1.1/screenshots/1-even.webp",
+            "apps/com.sobabear.split/1.1.1/screenshots/2-by-item.webp"
+          ],
+          "package": {
+            "size": 20730,
+            "sha256": "76efc6ccc2eb678a1938445b05f698d43c1ca57c2e4453b1d4fc6edd873f36b7",
+            "unpackedSize": 58251,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "7ab1edcc0bce49e01f4d30c0f4996f111081de39f4f19ae4512cdfc7e33524b2",
+            "app.js": "2115e88fec487e5c3842e4553bd1d416bca23bb38f97b26de545e70b91228e90",
+            "icon.svg": "b5f2e113f2fae543ae9fff76e31f4cea28f593407bdb4c655e71774cb72966f6",
+            "index.html": "a88d4eca01898d804f8a700fd18a70cc10bcf5e84b31f71ad86cec0f3e36c33b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "30712c1e4ffd33e3676ce05326fa70081b205a0348e3ea3795a79b90b81a69f6",
+            "split.js": "0f564641c94f0b39162c0193fd01157f437d6f5552295a3a55caf0d64235ed5e",
+            "strings.js": "d9a6eaedd7640d26be0c0f2c49274bb515c5c9e79fafc8c7b33c00cb133f12a0"
+          },
+          "icon": "apps/com.sobabear.split/1.1.1/web/icon.svg"
         }
       ]
     },

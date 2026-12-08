@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.units",
   "slug": "units",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": {
     "en": "Units",
     "ko": "단위 변환"
@@ -15,8 +15,8 @@
     "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
   },
   "releaseNotes": {
-    "en": "Unit names use US spelling, and each category opens with the units your device uses: feet, pounds, °F and mpg on a US device.",
-    "ko": "영어 단위 이름을 미국식 철자로 바꾸고, 기기 지역에 맞는 단위로 시작해요. 평·돈·근은 한국어 또는 한국 지역 기기에서 그대로 보여요."
+    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
+    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
   },
   "category": "utilities",
   "tags": [
@@ -35,11 +35,11 @@
   "icon": {
     "symbol": "ruler",
     "tint": "#0F8A7A",
-    "url": "apps/com.sobabear.units/1.1.0/web/icon.svg"
+    "url": "apps/com.sobabear.units/1.1.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.units/1.1.0/screenshots/1-length.webp",
-    "apps/com.sobabear.units/1.1.0/screenshots/2-temperature.webp"
+    "apps/com.sobabear.units/1.1.1/screenshots/1-length.webp",
+    "apps/com.sobabear.units/1.1.1/screenshots/2-temperature.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -59,13 +59,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-04T06:23:43.907Z",
+  "publishedAt": "2026-12-08T10:47:58.040Z",
   "package": {
-    "url": "apps/com.sobabear.units/1.1.0/package.zip",
-    "size": 19339,
-    "sha256": "96f73772005597d3442c75f7a4312356745b87b2327a4ba21231d6e02f766174",
-    "unpackedSize": 52026,
+    "url": "apps/com.sobabear.units/1.1.1/package.zip",
+    "size": 20854,
+    "sha256": "e7726b8a4b8659ebf9e53ff54f2b32975ed5464e8a7ebbb70cf7642974739124",
+    "unpackedSize": 56147,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.units/1.1.0/web/index.html"
+  "webUrl": "apps/com.sobabear.units/1.1.1/web/index.html"
 }
