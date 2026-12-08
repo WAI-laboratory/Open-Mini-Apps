@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 16,
-    "contentSha256": "0b33ed0b2369d2fb5fd6e4047c467f7df399ef37175e59e7b4005242e9559e09"
+    "sequence": 17,
+    "contentSha256": "722a1fa51be9eefd167f23dc397ce2eb40a0b15dc16e3f9d1b6a93929f7c0219"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -1353,6 +1353,205 @@
             "strings.js": "8dc2898585f92554bb24c63106b202dfbcea188173cc5b326caef86e02160923"
           },
           "icon": "apps/com.sobabear.earth-live/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.collider": {
+      "slug": "collider",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:17:20.768Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.collider",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.collider/1.0.0/screenshots/1-research.webp",
+            "apps/com.sobabear.collider/1.0.0/screenshots/2-article.webp",
+            "apps/com.sobabear.collider/1.0.0/screenshots/3-hire.webp"
+          ],
+          "package": {
+            "size": 40326,
+            "sha256": "c6803264f1a63911a1dc3e9c7b5b9b46444f2cc22186d2e219ad0b1bd35dfaaa",
+            "unpackedSize": 122746,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "6f9f337e36e41537514704d92c8cba2db1e5312dbc93301f4630fc94830ad1eb",
+            "app.js": "ebd713240cec54d3a2e6ae927606c72284a27381b351648a82323cbd8e425c49",
+            "collider.js": "db1121742154762f60fb75efe1b43603839b16e8fa5ecab3343376173a9a5b2c",
+            "detector.js": "ce603f09ff5d390c9b9971493f25efbae208737c68d33d6f4be7a8b9d07d4b97",
+            "icon.svg": "ac542d75100d42461b7074128ea78953401759e0737766e388d3a41ea77d2c68",
+            "index.html": "256940de4e0e98b1fb7c77e5a7151c6dedf24044e01c2edb10ad5a8314d4b62e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "7ab7d54b476dff86fde8be237bc527526abce4c29a3662f653671f4f215e0dea",
+            "strings.js": "7369310b83e82de3880dfc900402601cbd51bca795ea9eadffd1a0c82d7da591"
+          },
+          "icon": "apps/com.sobabear.collider/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.knightlife": {
+      "slug": "knight-life",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:17:20.768Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.knightlife",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.knightlife/1.0.0/screenshots/1-jobs.webp",
+            "apps/com.sobabear.knightlife/1.0.0/screenshots/2-shop.webp"
+          ],
+          "package": {
+            "size": 34602,
+            "sha256": "710f4dcb1552c7f631f558a28e14b794c5a788fad2305bce5cd41027c9699c5f",
+            "unpackedSize": 106657,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "f6669f2af209678ec174bc82740a1a32400d058b067fa84eeee5fdb8c64e5844",
+            "app.js": "8e503b4fe783d722a73638ff766ef71a0d699722e942968a5cfe5846de06b3bd",
+            "content.js": "3e62a62da1e4b8a0a43cac0648adc9fac439c2094f4687cfb550f3f5adba82c5",
+            "engine.js": "fb9cb032b94288b3f65ab64fabac8b16f76ea4e6e4dc3ddd99b0536dbf930a87",
+            "icon.svg": "20f6dbda3b1d0bc0e8698ad1af85cc9dc0a4774bed295c9785bb17c55919a645",
+            "index.html": "d6936e81e2e5b795149a268ead9fa65953769996c00b18756e0e180c166b1bec",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "001e4b62ccf1df8c78350af21e7ff7da6b741f48fd10c7a448f128c5001b6c77",
+            "strings.js": "19baebaaa705e237075683eb16a4e30162853d0bfda1d31cf46871f2a9f1c17d"
+          },
+          "icon": "apps/com.sobabear.knightlife/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.photonlab": {
+      "slug": "photon-lab",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:17:20.768Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.photonlab",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.photonlab/1.0.0/screenshots/1-interference.webp",
+            "apps/com.sobabear.photonlab/1.0.0/screenshots/2-interferometer.webp",
+            "apps/com.sobabear.photonlab/1.0.0/screenshots/3-levels.webp"
+          ],
+          "package": {
+            "size": 36900,
+            "sha256": "cee87751c6b723d30454d1a3d9f9ae9cd0f560e21ffca3e6189c54250cf3eb36",
+            "unpackedSize": 113545,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "92c10ee2ba8c31fe4506028a8de3c9b12fcb3dbaff2e8d872d2ac7aefe1be53d",
+            "app.js": "443ee7fcd132199a9e6d3fd6fb5619cc418618b5b9736b43971bad3e5350c3e0",
+            "icon.svg": "9ae7ab53302a997f8950c88ef905580fe170581f100d4b386b08b412174c5dd5",
+            "index.html": "0f1a957950b29920a87f867042ed633fefec88ace616ac4cd44f40a1450ae025",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "levels.js": "6d481dd9a5742d77767bfd59729a684a73e0afa9f7f68bb4e4b4eeda20ea7bb1",
+            "miniapp.json": "22f88694105c3f7a4e8a721ab8012551e06af0a0560c5e961812d261896a6555",
+            "optics.js": "7aa02a56920251a402c35d535f2993b1cdbe3888e24797db058e0ecba25b51cf",
+            "puzzle.js": "ab696e8344688a82e63c2389756ec6530dce2fb6a88513610280d6b42e838561",
+            "strings.js": "0ea5696ced37ddc66c496f2e62ebcb27f719ca2ce37fff84dcd6e29ad94ee15b",
+            "tiles.js": "ef9d98e22cecc95f61b5cd6c7c472346f6608adeb9094d11861a582fc8e39aed"
+          },
+          "icon": "apps/com.sobabear.photonlab/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.seabattle": {
+      "slug": "sea-battle",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:17:20.768Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seabattle",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seabattle/1.0.0/screenshots/1-place.webp",
+            "apps/com.sobabear.seabattle/1.0.0/screenshots/2-battle.webp"
+          ],
+          "package": {
+            "size": 21567,
+            "sha256": "e9b416ab5864f0fb2c80b8c34a7e304bbd6039b9e718d1cdda1d46edd49c29c7",
+            "unpackedSize": 61395,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "220e48dea6ebf0c45b421f27f422e30bb13c0be836d0c092e4d3e18b71c173ba",
+            "app.js": "bed1d50f1e148afd123a1f696d77afd2d78a21b0a4b90b4ac1a769c5a0dc80f8",
+            "battle.js": "f87bed9c1d9450c2c0ef92ad39e820577a370d9a74b8c5f4af6e2f1d257bc523",
+            "icon.svg": "3b83628c7348c9a326bd6e7f7f9bbdc0f25c748e5cc874088dfc6c23336846e9",
+            "index.html": "9d6ea5ff8a4d9c48d48b056e0f0f25716ae0c98fccf3286f6bca24a8761df211",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "9702235425ca393598373fe75d4aeb59a98863b4068501323150756ba2104b04",
+            "strings.js": "6888c751e491524eb857f1ef276a81a61924d32150539d02a44f0ae57954d252"
+          },
+          "icon": "apps/com.sobabear.seabattle/1.0.0/web/icon.svg"
         }
       ]
     }

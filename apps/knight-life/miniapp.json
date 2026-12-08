@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.knightlife",
+  "slug": "knight-life",
+  "version": "1.0.0",
+  "name": { "en": "Knight's Life", "ko": "기사의 일생" },
+  "subtitle": { "en": "An idle life sim from beggar to legend", "ko": "거지에서 전설까지, 방치형 인생 시뮬레이션" },
+  "description": {
+    "en": "A relaxing idle game about one life, then the next. Start as a 14-year-old beggar, pick a job to earn coins and a skill to train, and climb from farmer to knight or from student to wizard. Time passes on its own; your choices decide how fast you grow. When you grow old, a mysterious amulet lets you start over with bonuses from the life before. No ads, no purchases, and it works offline. Based on Progress Knight by ihtasham42 (public domain).",
+    "ko": "한 생애, 그리고 또 다음 생애를 사는 느긋한 방치형 게임이에요. 14살 거지로 시작해 코인을 벌 직업과 훈련할 기술을 고르고, 농부에서 기사로, 학생에서 마법사로 올라가세요. 시간은 저절로 흐르고, 무엇을 고르느냐에 따라 성장 속도가 달라져요. 나이가 들면 신비한 부적으로 지난 삶의 보너스를 안고 다시 시작할 수 있어요. 광고와 결제 없이 오프라인으로 동작해요. ihtasham42의 Progress Knight(퍼블릭 도메인)를 바탕으로 만들었어요."
+  },
+  "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
+  "category": "games",
+  "tags": [
+    "game", "games", "idle game", "incremental", "clicker", "life sim", "rpg", "knight", "fantasy", "offline game",
+    "게임", "방치형 게임", "방치형", "인생 시뮬레이션", "기사", "판타지", "키우기", "오프라인 게임"
+  ],
+  "icon": { "symbol": "shield.lefthalf.filled", "tint": "#B7791F" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your progress is stored only on this device. The app makes no network requests.",
+      "ko": "진행 상황은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published"
+}

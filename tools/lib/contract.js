@@ -101,6 +101,7 @@ const CATEGORIES = {
   education: { en: 'Education', ko: '교육' },
   lifestyle: { en: 'Lifestyle', ko: '라이프스타일' },
   finance: { en: 'Finance', ko: '금융' },
+  games: { en: 'Games', ko: '게임' },
 };
 
 /** Slugs that would collide with routes under /mini-apps. */

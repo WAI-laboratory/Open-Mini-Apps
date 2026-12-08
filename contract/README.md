@@ -39,7 +39,7 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `schemaVersion` | `1` |
 | `id`, `slug`, `version` | see §1 |
 | `name`, `subtitle`, `description`, `releaseNotes` | localized text: `{ "en": "…", "ko": "…" }`; `en` required |
-| `category` | `utilities`, `productivity`, `developer`, `education`, `lifestyle`, `finance`. The app's section: Snapnote groups and filters mini-apps by it (Add Features → Mini-Apps, and the store), and the website filters by it. Pick the broadest fit. Snapnote reads category names and their order from the catalog, so adding a category to `CATEGORIES` in `tools/lib/contract.js` and republishing needs no Snapnote release. |
+| `category` | `utilities`, `productivity`, `developer`, `education`, `lifestyle`, `finance`, `games`. The app's section: Snapnote groups and filters mini-apps by it (Add Features → Mini-Apps, and the store), and the website filters by it. Pick the broadest fit. Snapnote reads category names and their order from the catalog, so adding a category to `CATEGORIES` in `tools/lib/contract.js` and republishing needs no Snapnote release. |
 | `tags` | search words, any language. Snapnote and the website search the name, subtitle and description in every language plus these tags (Snapnote also the category name), so add the words people would type in English and Korean. |
 | `icon` | `{ "symbol": "<SF Symbol>", "tint": "#RRGGBB" }`. Snapnote draws the symbol on the Explore grid, so icons work offline. `icon.svg` next to the manifest is the web icon. |
 | `executionMode` | `packaged-web` (preferred) or `remote-web` |

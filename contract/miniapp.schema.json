@@ -14,7 +14,7 @@
     "subtitle": { "$ref": "#/$defs/localized" },
     "description": { "$ref": "#/$defs/localized" },
     "releaseNotes": { "$ref": "#/$defs/localized" },
-    "category": { "enum": ["utilities", "productivity", "developer", "education", "lifestyle", "finance"] },
+    "category": { "enum": ["utilities", "productivity", "developer", "education", "lifestyle", "finance", "games"] },
     "tags": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
     "icon": {
       "type": "object",
