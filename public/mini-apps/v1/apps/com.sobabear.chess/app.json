@@ -1,0 +1,74 @@
+{
+  "id": "com.sobabear.chess",
+  "slug": "chess",
+  "version": "1.0.0",
+  "name": {
+    "en": "Chess",
+    "ko": "체스"
+  },
+  "subtitle": {
+    "en": "Play the computer or a friend, offline",
+    "ko": "컴퓨터나 친구와 오프라인으로 두는 체스"
+  },
+  "description": {
+    "en": "A clean chessboard for one or two players. Play the computer at three levels, from Easy for beginners and kids to Hard for club players, or pass the phone to a friend. Tap or drag to move, take back a mistake, and follow the game in standard notation. Every rule is in, including castling, en passant, promotion, and draws by stalemate, repetition, the 50-move rule and lack of material. It saves your game, keeps your record against the computer, and works offline with no ads or accounts.",
+    "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release.",
+    "ko": "첫 출시."
+  },
+  "category": "games",
+  "tags": [
+    "game",
+    "games",
+    "chess",
+    "board game",
+    "strategy",
+    "chess computer",
+    "two player",
+    "checkmate",
+    "offline game",
+    "게임",
+    "체스",
+    "보드게임",
+    "전략 게임",
+    "2인용",
+    "체크메이트",
+    "오프라인 게임"
+  ],
+  "icon": {
+    "symbol": "checkerboard.rectangle",
+    "tint": "#3B5B8C",
+    "url": "apps/com.sobabear.chess/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.chess/1.0.0/screenshots/1-play.webp",
+    "apps/com.sobabear.chess/1.0.0/screenshots/2-checkmate.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/chess",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your game in progress, settings and record are stored only on this device. The app makes no network requests.",
+      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-08T06:49:40.700Z",
+  "package": {
+    "url": "apps/com.sobabear.chess/1.0.0/package.zip",
+    "size": 28924,
+    "sha256": "053c61c9f94ee61a4e80d83e5ad6f4cabc96f566a633c3cb87aa44207a468de9",
+    "unpackedSize": 82747,
+    "files": 12
+  },
+  "webUrl": "apps/com.sobabear.chess/1.0.0/web/index.html"
+}

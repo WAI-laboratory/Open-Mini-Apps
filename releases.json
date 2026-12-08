@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 17,
-    "contentSha256": "722a1fa51be9eefd167f23dc397ce2eb40a0b15dc16e3f9d1b6a93929f7c0219"
+    "sequence": 18,
+    "contentSha256": "0856d2719c48df5ba1c38d64395d5caa3c4de461b9f80e5280bbf21dff56df22"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -1552,6 +1552,104 @@
             "strings.js": "6888c751e491524eb857f1ef276a81a61924d32150539d02a44f0ae57954d252"
           },
           "icon": "apps/com.sobabear.seabattle/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.chess": {
+      "slug": "chess",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:49:40.700Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chess",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chess/1.0.0/screenshots/1-play.webp",
+            "apps/com.sobabear.chess/1.0.0/screenshots/2-checkmate.webp"
+          ],
+          "package": {
+            "size": 28924,
+            "sha256": "053c61c9f94ee61a4e80d83e5ad6f4cabc96f566a633c3cb87aa44207a468de9",
+            "unpackedSize": 82747,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "2cc7ecc0a8524a877d842798fb6541dc373045ef05b58fe1d816f1a47ea89e41",
+            "app.js": "dbc6d24f6b098a49e465cb54aa0c5a012a2e935a141274fd8ae86ff121dbf49c",
+            "chess.js": "91f03518eae22a9d2a4781d64d122f52e9c6625910212b6ddadeb4d22cfa8621",
+            "game.js": "3973c151403cac714f203911affa1d64c40f79b3fef2d0b302330bc4c739c2c1",
+            "icon.svg": "15dc0e58c87e0538ee63ae55b8047a427de7b761de22f131d461eb68a1cb2117",
+            "index.html": "81a4982435142a5531c4f7ac99d95b9d3be8f172b41effa4d484b43a086ad1f2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "56499705a70594d801662a30e977786b9eb1fabaa5e56f445ce7475fc527e7b6",
+            "pieces.js": "d80ecdf86bae9cac9eeea946d8bce6525c055d803989660e2ccf4c5c20f5e2b5",
+            "strings.js": "011a64211ae91454c9de958fa2990a508c03b3fbb1d9b000c6b7c5ff34aa6238"
+          },
+          "icon": "apps/com.sobabear.chess/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.numbermerge": {
+      "slug": "number-merge",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T06:49:40.700Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.numbermerge",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 출시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.numbermerge/1.0.0/screenshots/1-play.webp",
+            "apps/com.sobabear.numbermerge/1.0.0/screenshots/2-big-board.webp"
+          ],
+          "package": {
+            "size": 18947,
+            "sha256": "03cf474227d95df74dfc248b40396281e8685f3d150545db29a74c8250185482",
+            "unpackedSize": 50393,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "a5e25f15db1d0747e1c454b32c4b1ec6c07624a2098657711e93113ece4bc119",
+            "app.js": "da5ef2ac85d208c22c54792ee4cf6fb8e179dc2e8c9c1e99b186410660c6efd1",
+            "icon.svg": "7445f292be81f00acb3b79da244bf337a414a81803e60d61e7f9a6b813456e1a",
+            "index.html": "f0f1f82230faa87aac7dc28d838a7546a3bfe0760845bcd2e2d2b196ad488c89",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "merge.js": "649d05b22d6eead73a4dd14504c7be501a6c478fa272c6e16fcf14a84f143e4f",
+            "miniapp.json": "83f10f156d0e83506da63f85179c41b71f5e7baa34ac2995a4ea55c10d2c72dd",
+            "strings.js": "b1f2f6c94005199ee39c0b2883e9d5feb3dda527b589b211a2c14cac7e21ca38"
+          },
+          "icon": "apps/com.sobabear.numbermerge/1.0.0/web/icon.svg"
         }
       ]
     }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#2479BD"/>
+  <g font-family="-apple-system, system-ui, sans-serif" font-weight="800" text-anchor="middle">
+    <rect x="9" y="9" width="21" height="21" rx="5" fill="#9FE0CF"/>
+    <text x="19.5" y="25.5" font-size="14" fill="#17324D">2</text>
+    <rect x="34" y="9" width="21" height="21" rx="5" fill="#9FE0CF"/>
+    <text x="44.5" y="25.5" font-size="14" fill="#17324D">2</text>
+    <rect x="9" y="34" width="46" height="21" rx="5" fill="#ffffff"/>
+    <text x="32" y="50.5" font-size="14" fill="#2479BD">4</text>
+  </g>
+  <path d="M27 31.5h10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.numbermerge",
+  "slug": "number-merge",
+  "version": "1.0.0",
+  "name": { "en": "Number Merge", "ko": "숫자 합치기" },
+  "subtitle": { "en": "Slide tiles and merge equal numbers", "ko": "타일을 밀어 같은 숫자를 합치는 퍼즐" },
+  "description": {
+    "en": "A quick sliding-tile puzzle for spare minutes. Swipe to move every tile at once; two equal numbers that meet merge into their sum, and a new tile appears after each move. Keep the board from filling up and build the biggest tile you can. Play on 4 × 4, a roomier 5 × 5 or 6 × 6, undo a slip, and beat your best score for each size. It saves your game, and works offline with no ads or accounts.",
+    "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+  },
+  "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
+  "category": "games",
+  "tags": [
+    "game", "games", "puzzle", "number puzzle", "merge", "sliding tiles", "tile game", "swipe", "math game", "offline game",
+    "게임", "퍼즐", "숫자 퍼즐", "숫자 게임", "합치기", "타일", "오프라인 게임"
+  ],
+  "icon": { "symbol": "square.grid.3x3.fill", "tint": "#2479BD" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your game in progress and best scores are stored only on this device. The app makes no network requests.",
+      "ko": "진행 중인 게임과 최고 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published"
+}
