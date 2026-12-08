@@ -67,7 +67,7 @@ describe('mini-app contract', () => {
     expect(() => contract.validateSourceManifest({ ...units(), id: 'Units' }, {})).toThrow(/reverse-DNS/);
     expect(() => contract.validateSourceManifest({ ...units(), slug: 'v1' }, {})).toThrow(/reserved/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['camera'] }, {})).toThrow(/permissions/);
-    expect(() => contract.validateSourceManifest({ ...units(), runtime: 5 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 6 }, {})).toThrow(/runtime/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['screen.keepAwake'] }, {})).toThrow(/permissions/);
     expect(() => contract.validateSourceManifest(units(), { slugFromFolder: 'other' })).toThrow(/must match its folder/);
   });
@@ -117,7 +117,7 @@ describe('mini-app contract', () => {
     expect(contract.DATA_PERMISSIONS).toEqual(expect.arrayContaining(['files.print', 'calendar.compose', 'maps.open', 'auth.biometric']));
     expect(() => contract.validateSourceManifest({ ...units(), runtime: 3, ...native, permissions: ['auth.biometric'] }, {})).toThrow(/permissions/);
     // The camera and image pixels follow the media rules.
-    expect(contract.CAPTURE_PERMISSIONS).toEqual(['camera.capture', 'media.read']);
+    expect(contract.CAPTURE_PERMISSIONS).toEqual(expect.arrayContaining(['camera.capture', 'media.read']));
     ok({ permissions: ['camera.capture', 'media.read', 'files.export'], offline: 'full', network: [] });
     bad({ permissions: ['camera.capture'] }, /runtime 4/);
     bad({ permissions: ['media.read'], offline: 'full', network: [], widget: { entry: 'widget.html', size: 'small' } }, /runtime 4/);
@@ -131,6 +131,112 @@ describe('mini-app contract', () => {
     expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 4/);
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'], offline: 'full', network: [] })).not.toThrow();
+  });
+
+  test('runtime 5: device operations', () => {
+    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.15.0', hostVersions: { 'openminiapp-android': '1.4.0' } };
+    const source = (extra: any) => ({ ...units(), runtime: 5, ...native, ...extra });
+    const ok = (extra: any) => expect(() => contract.validateSourceManifest(source(extra), {})).not.toThrow();
+    const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest(source(extra), {})).toThrow(message);
+    const device = ['location.current', 'location.watch', 'notifications.schedule', 'scanner.scanCode', 'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch'];
+    expect(contract.RUNTIME_VERSION).toBe(5);
+    expect(contract.DEVICE_RUNTIME).toBe(5);
+    expect(contract.DEVICE_HOST_VERSION).toBe('8.15.0');
+    expect(contract.ANDROID_DEVICE_HOST_VERSION).toBe('1.4.0');
+    expect(contract.DEVICE_PERMISSIONS).toEqual([
+      'location.current', 'location.watch', 'notifications.schedule', 'scanner.scanCode', 'scanner.scanDocument',
+      'text.recognize', 'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch',
+    ]);
+    // Location, contacts, scanning codes, notifications, speech, torch and sensors keep the network, partial offline and a widget.
+    ok({ permissions: device, offline: 'partial', network: ['https://sobabear.com'] });
+    ok({ permissions: device, widget: { entry: 'widget.html', size: 'small' } });
+    ok({ permissions: [] });
+    // A runtime 5 app may declare every runtime 4 operation.
+    const runtime4 = [...contract.MEDIA_PERMISSIONS, ...contract.HOST_UI_PERMISSIONS, ...contract.DATA_PERMISSIONS];
+    ok({ permissions: runtime4, offline: 'full', network: [] });
+    ok({ permissions: [...runtime4, ...contract.DEVICE_PERMISSIONS], offline: 'full', network: [] });
+    // Reading text from an image and scanning documents follow the media rules.
+    expect(contract.CAPTURE_PERMISSIONS).toEqual(['camera.capture', 'media.read', 'text.recognize', 'scanner.scanDocument']);
+    ok({ permissions: ['text.recognize', 'scanner.scanDocument', 'media.read'], offline: 'full', network: [] });
+    bad({ permissions: ['text.recognize'], offline: 'partial', network: ['https://sobabear.com'] }, /runtime 5 requires/);
+    bad({ permissions: ['scanner.scanDocument'], offline: 'full', network: [], widget: { entry: 'widget.html', size: 'small' } }, /runtime 5 requires/);
+    bad({ permissions: ['scanner.scanDocument', 'location.current'], offline: 'partial', network: ['https://sobabear.com'] }, /runtime 5 requires/);
+    // Host versions: Snapnote 8.15.0 and OpenMiniApp 1.4.0 are the first with runtime 5.
+    bad({ permissions: device, minimumHostVersion: '8.14.2', hostVersions: { 'openminiapp-android': '1.4.0' } }, /runtime 5 requires/);
+    bad({ permissions: device, minimumHostVersion: undefined, hostVersions: { 'openminiapp-android': '1.4.0' } }, /runtime 5 requires/);
+    bad({ permissions: device, hostVersions: { 'openminiapp-android': '1.3.2' } }, /runtime 5 requires/);
+    bad({ permissions: device, hostVersions: { 'openminiapp-android': '1.3.99' } }, /runtime 5 requires/);
+    bad({ permissions: device, hostVersions: undefined }, /runtime 5 requires/);
+    bad({ permissions: device, hosts: undefined }, /runtime 5 requires/);
+    ok({ permissions: device, hostVersions: { 'openminiapp-android': '1.4.1' } });
+    ok({ permissions: device, hostVersions: { 'openminiapp-android': '2.0.0' } });
+    ok({ permissions: device, minimumHostVersion: '8.15.1', hostVersions: { 'openminiapp-android': '1.4.0' } });
+    ok({ permissions: device, hosts: ['snapnote-ios'], hostVersions: undefined });
+    ok({ permissions: device, hosts: ['openminiapp-android'], minimumHostVersion: '8.15.0', hostVersions: { 'openminiapp-android': '1.4.0' } });
+    // Permissions: unique, known, and only from runtime 5 on.
+    bad({ permissions: ['torch.set', 'torch.set'] }, /permissions/);
+    bad({ permissions: ['location.current', 'camera'] }, /permissions/);
+    bad({ permissions: ['location'] }, /device capabilities in runtime 5/);
+    for (const earlier of [1, 2, 3, 4]) {
+      expect(() => contract.validateSourceManifest({ ...units(), runtime: earlier, ...native, minimumHostVersion: '8.15.0', permissions: ['location.current'] }, {})).toThrow(/permissions/);
+    }
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, hosts: native.hosts, minimumHostVersion: '8.14.2', permissions: ['location.current'] }, {})).toThrow(/runtime 5/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, hosts: native.hosts, minimumHostVersion: '8.14.2', permissions: ['text.recognize'], offline: 'full', network: [] }, {})).toThrow(/permissions/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 6, ...native, permissions: [] }, {})).toThrow(/runtime must be an integer from 1 to 5/);
+
+    // validDeviceListing is the listing rule on its own.
+    const listing = { ...source({ permissions: device }) };
+    expect(contract.validDeviceListing(listing)).toBe(true);
+    expect(contract.validDeviceListing({ ...listing, minimumHostVersion: '8.14.2' })).toBe(false);
+    expect(contract.validDeviceListing({ ...listing, hostVersions: { 'openminiapp-android': '1.3.2' } })).toBe(false);
+    expect(contract.validDeviceListing({ ...listing, executionMode: 'remote-web' })).toBe(false);
+    expect(contract.validDeviceListing({ ...listing, permissions: ['text.recognize'] })).toBe(false);
+    expect(contract.validDeviceListing({ ...listing, permissions: ['text.recognize'], offline: 'full', network: [] })).toBe(true);
+
+    // The package manifest carries the runtime, sorted permissions and host versions.
+    const manifest = contract.packageManifestFor(source({ permissions: ['torch.set', 'location.current'] }));
+    expect(manifest.runtime).toBe(5);
+    expect(manifest.permissions).toEqual(['location.current', 'torch.set']);
+    expect(manifest.hostVersions).toEqual({ 'openminiapp-android': '1.4.0' });
+    expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['location.current', 'media.pick'] })).toThrow(/runtime 5/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['text.recognize'] })).toThrow(/runtime 5/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['scanner.scanDocument'], offline: 'full', network: [] })).not.toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['scanner.scanDocument'], offline: 'full', network: [], widget: { entry: 'widget.html', size: 'small' } })).toThrow(/runtime 5/);
+    expect(() => contract.validatePackageManifest({ ...manifest, runtime: 4 })).toThrow(/permissions/);
+    expect(() => contract.validatePackageManifest({ runtime: 6 })).toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, runtime: 6 })).toThrow(/runtime/);
+
+    // The signed catalog applies the same rules to a listing.
+    const entry = {
+      id: 'com.example.app', slug: 'app', version: '1.0.0', name: { en: 'A' }, description: { en: 'B' }, status: 'published', executionMode: 'packaged-web',
+      package: { url: 'packages/app.zip', size: 100, sha256: 'a'.repeat(64) }, canonicalUrl: 'https://sobabear.com/mini-apps/app',
+      runtime: 5, permissions: device, offline: 'partial', network: ['https://sobabear.com'], ...native,
+    };
+    const payload = (app: any) => ({ schemaVersion: 1, sequence: 1, generatedAt: '2026-12-08T00:00:00Z', apps: [app], revocations: [] });
+    expect(() => contract.validateCatalogPayload(payload(entry))).not.toThrow();
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, widget: { entry: 'widget.html', size: 'small' } }))).not.toThrow();
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, minimumHostVersion: '8.14.2' }))).toThrow(/runtime 5/);
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, hostVersions: { 'openminiapp-android': '1.3.2' } }))).toThrow(/runtime 5/);
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, permissions: ['text.recognize'] }))).toThrow(/runtime 5/);
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, permissions: ['text.recognize'], offline: 'full', network: [] }))).not.toThrow();
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, permissions: ['nope'] }))).toThrow(/runtime 5/);
+    expect(() => contract.validateCatalogPayload(payload({ ...entry, runtime: 4, permissions: ['location.current'], minimumHostVersion: '8.14.2' }))).toThrow(/runtime 4/);
+
+    // The shared fixtures, which both hosts copy: the listing and its package manifest pass these rules and agree.
+    const fixtures = path.join(ROOT, 'contract/fixtures');
+    const cases = JSON.parse(fs.readFileSync(path.join(fixtures, 'cases.json'), 'utf8'));
+    const { openEnvelope } = require('../tools/lib/signing');
+    const { readPackage } = require('../tools/lib/zip');
+    const catalog = openEnvelope(JSON.parse(fs.readFileSync(path.join(fixtures, 'catalog-valid.json'), 'utf8')), cases.trustedKeys).payload;
+    const fixture = catalog.apps.find((app: any) => app.id === 'com.example.runtime5');
+    expect(fixture.runtime).toBe(5);
+    expect(() => contract.validateCatalogPayload(payload(fixture))).not.toThrow();
+    const files = readPackage(fs.readFileSync(path.join(fixtures, 'packages/runtime-5.zip')));
+    const packaged = JSON.parse(files.find((file: any) => file.path === contract.PACKAGE_MANIFEST).data.toString());
+    expect(() => contract.validatePackageManifest(packaged)).not.toThrow();
+    expect(packaged).toEqual(expect.objectContaining({ runtime: 5, permissions: fixture.permissions, hostVersions: fixture.hostVersions, minimumHostVersion: fixture.minimumHostVersion }));
+    expect(cases.packages['runtime-5.zip'].expect).toBe('ok');
   });
 
   test('hosts and hostVersions: known hosts only, and Snapnote 8.14.0 stays safe', () => {
@@ -204,10 +310,24 @@ describe('mini-app contract', () => {
       ...contract.MEDIA_PERMISSIONS,
       ...contract.HOST_UI_PERMISSIONS,
       ...contract.DATA_PERMISSIONS,
+      ...contract.DEVICE_PERMISSIONS,
     ]);
     expect(manifestSchema.properties.hosts.items.enum).toEqual(contract.HOSTS);
     expect(manifestSchema.properties.hostVersions.propertyNames.enum).toEqual(contract.HOSTS);
     expect(manifestSchema.properties.widget.properties.size.enum).toEqual(contract.WIDGET_SIZES);
     expect(listing.widget.properties.size.enum).toEqual(contract.WIDGET_SIZES);
+    // Runtime 5: the same permission list, and the media rules for the capture operations.
+    const runtime5 = (rules: any[]) => rules.filter((rule) => rule.if.properties.runtime.const === 5);
+    const [manifestRule, manifestMedia] = runtime5(manifestSchema.allOf);
+    const [listingRule, listingMedia] = runtime5(catalogSchema.$defs.listing.allOf);
+    const allPermissions = [...contract.MEDIA_PERMISSIONS, ...contract.HOST_UI_PERMISSIONS, ...contract.DATA_PERMISSIONS, ...contract.DEVICE_PERMISSIONS];
+    expect(manifestRule.then.properties.permissions.items.enum).toEqual(allPermissions);
+    expect(listingRule.then.properties.permissions.items.enum).toEqual(allPermissions);
+    for (const media of [manifestMedia, listingMedia]) {
+      expect(media.if.properties.permissions.contains.enum).toEqual([...contract.MEDIA_PERMISSIONS, ...contract.CAPTURE_PERMISSIONS]);
+      expect(media.then.properties).toEqual({ offline: { const: 'full' }, network: { maxItems: 0 }, widget: false });
+    }
+    expect(manifestRule.then.required).toEqual(['hosts', 'minimumHostVersion']);
+    expect(listingRule.then.required).toEqual(['hosts', 'minimumHostVersion', 'package', 'permissions']);
   });
 });

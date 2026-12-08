@@ -48,6 +48,21 @@ const runtime4Files = () => [
   { path: 'index.html', data: html },
   { path: 'app.js', data: js },
 ];
+const runtime5Files = () => [
+  {
+    path: PACKAGE_MANIFEST,
+    data: manifest({
+      runtime: 5,
+      offline: 'partial',
+      network: ['https://sobabear.com'],
+      permissions: ['location.current', 'notifications.schedule'],
+      minimumHostVersion: '8.15.0',
+      hostVersions: { 'openminiapp-android': '1.4.0', 'snapnote-ios': '8.15.0' },
+    }),
+  },
+  { path: 'index.html', data: html },
+  { path: 'app.js', data: js },
+];
 
 /** Rewrites one central-directory field of the first entry, and the matching local header field when given. */
 function patch(zip, { central, local }) {
@@ -101,8 +116,10 @@ function main() {
   const packages = {};
   const valid = writeZip(validFiles());
   const runtime4 = writeZip(runtime4Files());
+  const runtime5 = writeZip(runtime5Files());
   packages['valid.zip'] = { bytes: valid, expect: 'ok', files: validFiles().map((f) => f.path).sort() };
   packages['runtime-4.zip'] = { bytes: runtime4, expect: 'ok', files: runtime4Files().map((f) => f.path).sort() };
+  packages['runtime-5.zip'] = { bytes: runtime5, expect: 'ok', files: runtime5Files().map((f) => f.path).sort() };
   packages['path-traversal.zip'] = { bytes: rawZip('../escape.js', js), expect: 'reject' };
   packages['absolute-path.zip'] = { bytes: rawZip('/etc/escape.js', js), expect: 'reject' };
   packages['backslash-path.zip'] = { bytes: rawZip('dir\\escape.js', js), expect: 'reject' };
@@ -211,6 +228,28 @@ function main() {
           sha256: sha256Hex(runtime4),
           unpackedSize: runtime4Files().reduce((n, f) => n + f.data.length, 0),
           files: runtime4Files().length,
+        },
+      },
+      // Runtime 5 device operations: location and reminders do not force the media rules, so the
+      // package keeps network access and partial offline support. Snapnote 8.15.0 and OpenMiniApp 1.4.0
+      // are the first hosts that implement it. The package manifest matches.
+      {
+        ...listing,
+        id: 'com.example.runtime5',
+        slug: 'runtime5',
+        runtime: 5,
+        permissions: ['location.current', 'notifications.schedule'],
+        hosts: ['snapnote-ios', 'openminiapp-android'],
+        minimumHostVersion: '8.15.0',
+        hostVersions: { 'openminiapp-android': '1.4.0', 'snapnote-ios': '8.15.0' },
+        offline: 'partial',
+        network: ['https://sobabear.com'],
+        package: {
+          url: 'packages/runtime-5.zip',
+          size: runtime5.length,
+          sha256: sha256Hex(runtime5),
+          unpackedSize: runtime5Files().reduce((n, f) => n + f.data.length, 0),
+          files: runtime5Files().length,
         },
       },
       // A widget page next to the app; and one in a size no host knows yet, which hosts skip

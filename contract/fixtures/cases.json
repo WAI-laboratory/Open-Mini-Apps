@@ -19,6 +19,15 @@
         "miniapp.json"
       ]
     },
+    "runtime-5.zip": {
+      "expect": "ok",
+      "sha256": "0e2d6cfc8c375e4e4c4a7df6b54962014037b4b049490224900a724a02243541",
+      "files": [
+        "app.js",
+        "index.html",
+        "miniapp.json"
+      ]
+    },
     "path-traversal.zip": {
       "expect": "reject",
       "sha256": "3675ddc07425f855a9dced42ed018043db29d044bb9806a25646c9317cf1dd3a"
