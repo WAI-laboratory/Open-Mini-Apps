@@ -40,7 +40,7 @@ h2 { font-size: 1.15rem; margin: 32px 0 8px; }
 .card { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--fg); text-decoration: none; }
 .card[hidden] { display: none; }
 .card .copy { display: grid; gap: 2px; }
-.card .copy span { color: var(--muted); font-size: 0.92rem; }
+.card .copy > span { color: var(--muted); font-size: 0.92rem; }
 .icon { width: 56px; height: 56px; border-radius: 14px; flex: none; background: var(--line); }
 .icon.large { width: 96px; height: 96px; border-radius: 22px; }
 .app-hero { display: flex; gap: 20px; align-items: flex-start; margin-top: 12px; }
@@ -50,3 +50,17 @@ h2 { font-size: 1.15rem; margin: 32px 0 8px; }
 .info dt { color: var(--muted); }
 .info dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .app-hero { flex-direction: column; } h1 { font-size: 1.7rem; } }
+
+/* Localized text: one language at a time. English is the no-script default. */
+.i18n { display: none; }
+.i18n[data-lang="en"] { display: revert; }
+html[data-locale="ko"] .i18n[data-lang="en"],
+html[data-locale="ja"] .i18n[data-lang="en"],
+html[data-locale="zh-Hans"] .i18n[data-lang="en"],
+html[data-locale="zh-Hant"] .i18n[data-lang="en"],
+html[data-locale="ru"] .i18n[data-lang="en"] { display: none; }
+html[data-locale="ko"] .i18n[data-lang="ko"],
+html[data-locale="ja"] .i18n[data-lang="ja"],
+html[data-locale="zh-Hans"] .i18n[data-lang="zh-Hans"],
+html[data-locale="zh-Hant"] .i18n[data-lang="zh-Hant"],
+html[data-locale="ru"] .i18n[data-lang="ru"] { display: revert; }
