@@ -97,7 +97,7 @@ host.ready();
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
 | `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
 | `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
-| `capabilities` | An optional Runtime 2, 3 and 4 array of operations the package declared and the current host build offers. Read it from the injected object. |
+| `capabilities` | An optional Runtime 2 to 5 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -194,6 +194,47 @@ survive a WebView data reset, and `storage.secure` only for secrets such as API 
 
 See the [native data API reference](native-data-bridge.md) for limits, results, and browser
 fallbacks.
+
+### Runtime 5 native device
+
+Runtime 5 adds the device itself to the data, host UI and media operations: location, local
+reminders, code and document scanning, text recognition, speech, contact picking, the torch, and
+heading and motion sensors. Each one asks the person, either through the host's consent sheet
+(location and reminders) or by showing system UI (scanners and the contact picker). Only
+`scanner.scanDocument` and `text.recognize` take on the media rules, so a weather or QR-link app
+keeps `partial` offline support and its `network` origins. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are
+the first builds that implement it. On iOS the operations appear only when the build's
+approved-capability list enables them, and the production build enables none yet. On Android the
+scanners and text recognition need Google Play services.
+
+| Permission | Calls |
+| --- | --- |
+| `location.current` | `location.getCurrent({ accuracy, maxAgeMs, timeoutMs })` |
+| `location.watch` | `location.watch({ accuracy, distanceFilter })`, `location.stopWatch()`; `location` event |
+| `notifications.schedule` | `notifications.schedule({ id, title, body, at, repeat })`, `notifications.cancel({ id })`, `notifications.list()`; `notification` event |
+| `scanner.scanCode` | `scanner.scanCode({ formats })` returns `{ text, format }` |
+| `scanner.scanDocument` | `scanner.scanDocument({ maxPages })` returns a PDF file handle. Media rules apply |
+| `text.recognize` | `text.recognize({ file, languages })` reads an image handle. Media rules apply |
+| `speech.speak` | `speech.speak({ text, language, rate })`, `speech.stop()` |
+| `contacts.pick` | `contacts.pick({ field })` returns one `{ name, value }` |
+| `torch.set` | `torch.set({ on, level })` |
+| `sensors.watch` | `sensors.watch({ type, intervalMs })`, `sensors.stop({ type })`; `sensor` event |
+
+The scanners, the contact picker, `speech.speak` and turning the torch on need a tap. Hardware stops
+when the app is paused. Check `capabilities`, because a phone without a torch or Google Play services
+leaves an operation out. A scanned PDF handle goes to `files.export`, `files.open`, `files.print`
+(as `file` in place of `data`) and `share.open`.
+
+```js
+const native = window.SnapnoteMiniApp;
+if (native?.capabilities?.includes('location.current')) {
+  const here = await native.location.getCurrent({ accuracy: 'approximate' });
+  if (here.status === 'ok') loadForecast(here.value.latitude, here.value.longitude);
+}
+```
+
+See the [native device API reference](native-device-bridge.md) for limits, results, events, and
+browser fallbacks.
 
 ## Test it
 

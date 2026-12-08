@@ -34,7 +34,11 @@ Rules that are enforced or reviewed (the build fails on the first block):
 - `ageRating: "4+"`; use `permissions: []` and `runtime: 1` by default. For native
   media tools, follow [the runtime 2 contract](docs/native-media-bridge.md); for host UI
   (keep awake, brightness, title and menu, native dialogs, tel/sms/mailto, clipboard), follow
-  [the runtime 3 contract](docs/native-host-ui-bridge.md) and keep a web fallback;
+  [the runtime 3 contract](docs/native-host-ui-bridge.md); for files, sharing, haptics and app storage,
+  [the runtime 4 contract](docs/native-data-bridge.md); for location, reminders, scanning, speech,
+  contacts, the torch and sensors, [the runtime 5 contract](docs/native-device-bridge.md)
+  (`scanner.scanDocument` and `text.recognize` force an offline package with no widget). Keep a web
+  fallback for every native call;
 - `category` is the app's section in Snapnote and on the website: pick the broadest fit from
   `CATEGORIES`. `tags` feed search: add the words people would type, in English and Korean;
 - durable data via `openStore({ keys: [...] })` (IndexedDB), never only localStorage; list every key the app

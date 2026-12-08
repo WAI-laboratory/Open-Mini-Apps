@@ -111,8 +111,10 @@ those items for this session.
 
 Runtime 4 adds the system camera (`camera.capture`, which returns a descriptor like `media.pick`) and
 `media.read`, which hands the app an image's pixels as base64. Both follow the media rules on this
-page. See [Camera and photo data](native-data-bridge.md#camera-and-photo-data). Microphone-only
-recording, location, and broader gallery access remain proposals in the
+page. See [Camera and photo data](native-data-bridge.md#camera-and-photo-data). Runtime 5 adds
+`text.recognize` (text from an image handle) and `scanner.scanDocument` (a PDF handle), which follow
+the same rules, and location in the [native device bridge](native-device-bridge.md). Microphone-only
+recording and broader gallery access remain proposals in the
 [native bridge roadmap](native-bridge-todo.md).
 
 ## Results and limits
