@@ -1,0 +1,1017 @@
+/* Golden Hour. Kit tokens (kit/kit.css) for surfaces and text; the light bands below are this app's own. */
+
+@property --sky-a {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #2f78c4;
+}
+@property --sky-b {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #79b8e8;
+}
+
+:root {
+  --accent: #c2621c;
+  --on-accent: #ffffff;
+  --band-night: #141a3c;
+  --band-astronomical: #232f66;
+  --band-nautical: #33499a;
+  --band-blue: #3f6fd8;
+  --band-golden: #f2a93b;
+  --band-day: #9dd3f3;
+  --golden-ink: #9a4a0c;
+  --blue-ink: #2a4fb0;
+  --map-sea: #dbe8f0;
+  --map-land: #f3eee3;
+  --map-coast: #bdb4a0;
+  --map-border: #cfc5ae;
+  --moon-dark: #2a2f45;
+  --moon-lit-a: #fffbea;
+  --moon-lit-b: #e6dcc0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #ffb25a;
+    --on-accent: #2a1400;
+    --band-day: #5aa6d6;
+    --golden-ink: #ffc06a;
+    --blue-ink: #9db8ff;
+    --map-sea: #0e1626;
+    --map-land: #1f2636;
+    --map-coast: #3c4660;
+    --map-border: #343d55;
+    --moon-dark: #151827;
+  }
+}
+
+.gh {
+  font-variant-numeric: tabular-nums;
+}
+
+/* MARK: Hero */
+
+.gh-hero {
+  --sky-a: #2f78c4;
+  --sky-b: #79b8e8;
+  position: relative;
+  margin: 8px 0 0;
+  padding: 16px 16px 14px;
+  border-radius: 22px;
+  color: #fff;
+  background:
+    radial-gradient(120% 70% at 50% 110%, rgba(255, 214, 150, 0.35), transparent 60%),
+    linear-gradient(180deg, var(--sky-a), var(--sky-b));
+  transition: --sky-a 1.2s ease, --sky-b 1.2s ease;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -18px rgba(20, 24, 60, 0.6);
+}
+.gh-hero[data-band='day'] { --sky-a: #2a6fb8; --sky-b: #6fb0e2; }
+.gh-hero[data-band='golden'] { --sky-a: #a8411c; --sky-b: #e39033; }
+.gh-hero[data-band='blue'] { --sky-a: #172a66; --sky-b: #3d62bf; }
+.gh-hero[data-band='nautical'] { --sky-a: #0f1840; --sky-b: #283c7c; }
+.gh-hero[data-band='astronomical'] { --sky-a: #0a102c; --sky-b: #1b2658; }
+.gh-hero[data-band='night'] { --sky-a: #05070f; --sky-b: #141a3c; }
+
+.gh-place-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.gh-place {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 4px 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.gh-place-name {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.gh-place-name::after {
+  content: ' ▾';
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.gh-place-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.gh-star {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.gh-star[aria-pressed='true'] {
+  color: #ffd27a;
+}
+
+.gh-countdown {
+  margin-top: 14px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+}
+.gh-countdown p {
+  margin: 0;
+}
+.gh-count-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+.gh-count-big {
+  font-size: 2.3rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-top: 2px !important;
+}
+.gh-count-big.small {
+  font-size: 1.3rem;
+}
+.gh-count-detail {
+  margin-top: 4px !important;
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+.gh-live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 0 0 rgba(255, 210, 122, 0.8);
+  animation: gh-pulse 2s infinite;
+  vertical-align: 1px;
+}
+@keyframes gh-pulse {
+  70% { box-shadow: 0 0 0 8px rgba(255, 210, 122, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 210, 122, 0); }
+}
+
+/* Solar arc */
+.gh-arc-box {
+  margin: 14px -16px 0;
+  height: 150px;
+}
+.gh-arc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gh-band-golden {
+  fill: rgba(255, 196, 92, 0.28);
+}
+.gh-band-blue {
+  fill: rgba(110, 150, 255, 0.28);
+}
+.gh-arc-horizon {
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.gh-arc-fill {
+  fill: rgba(255, 236, 190, 0.22);
+}
+.gh-arc-curve {
+  fill: none;
+  stroke: #fff4d6;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.gh-arc-curve.drawn {
+  animation: gh-draw 1.1s ease-out both;
+}
+@keyframes gh-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.gh-arc-now {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.gh-arc-sun {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gh-arc-sun .glow {
+  fill: rgba(255, 214, 120, 0.4);
+  animation: gh-glow 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gh-arc-sun .core {
+  fill: #ffe08a;
+  stroke: #fff;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.gh-arc-sun.below .core {
+  fill: rgba(255, 255, 255, 0.25);
+}
+.gh-arc-sun.below .glow {
+  fill: transparent;
+}
+@keyframes gh-glow {
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* Time scrubber */
+.gh-scrub {
+  margin-top: 8px;
+}
+.gh-scrub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+}
+.gh-scrub-time {
+  font-size: 1.05rem;
+  margin-inline-end: 8px;
+}
+.gh-scrub-phase {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+.gh-now {
+  flex: none;
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1b2340;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.gh-slider {
+  --track: linear-gradient(90deg, var(--band-night), var(--band-day));
+  width: 100%;
+  height: 32px;
+  margin: 6px 0 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.gh-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.gh-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--track);
+}
+.gh-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #ffbf47;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.gh-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #ffbf47;
+}
+
+/* MARK: Date */
+
+.gh-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+.gh-step,
+.gh-today {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.gh-today {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 12px;
+  color: var(--accent);
+}
+.gh-date-label {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: center;
+  cursor: pointer;
+}
+.gh-date-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 8px;
+}
+.gh-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* MARK: Sections */
+
+.gh-section {
+  margin-top: 22px;
+}
+.gh-section > h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+.gh-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Timeline */
+.gh-timeline {
+  position: relative;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--band-night);
+}
+.gh-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.band-night { --band: var(--band-night); }
+.band-astronomical { --band: var(--band-astronomical); }
+.band-nautical { --band: var(--band-nautical); }
+.band-blue { --band: var(--band-blue); }
+.band-golden { --band: var(--band-golden); }
+.band-day { --band: var(--band-day); }
+.gh-seg {
+  background: var(--band);
+}
+.gh-marker {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 0;
+}
+.gh-marker.now::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.9);
+}
+.gh-marker.selected::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #e58a1f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: left 0.2s;
+}
+.gh-ticks {
+  position: relative;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.gh-tick {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.gh-tick:first-child {
+  transform: none;
+}
+.gh-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.gh-legend li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 3px;
+  background: var(--band);
+  vertical-align: -1px;
+}
+
+/* Sun */
+.gh-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gh-tile {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  background-image: linear-gradient(160deg, rgba(242, 169, 59, 0.22), transparent 60%);
+}
+.gh-tile.sunset {
+  background-image: linear-gradient(200deg, rgba(214, 92, 52, 0.22), transparent 60%);
+}
+.gh-tile p {
+  margin: 0;
+}
+.gh-tile-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.gh-tile-time {
+  margin-top: 2px !important;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.gh-tile-detail {
+  margin-top: 4px !important;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.gh-arrow {
+  display: inline-block;
+  margin-inline-end: 6px;
+  color: var(--golden-ink);
+  font-weight: 700;
+}
+.gh-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 0;
+}
+.gh-facts > div {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.gh-facts dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.gh-facts dd {
+  margin: 2px 0 0;
+  font-weight: 650;
+}
+.gh-facts dd small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.78rem;
+}
+.gh-windows {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.gh-windows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name time' 'name length';
+  align-items: center;
+  gap: 0 12px;
+  padding: 10px 14px 10px 18px;
+  position: relative;
+}
+.gh-windows li + li {
+  border-top: 0.5px solid var(--line);
+}
+.gh-windows li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--band);
+}
+.gh-windows li.empty {
+  display: block;
+  color: var(--muted);
+}
+.gh-windows li.empty::before {
+  display: none;
+}
+.gh-window-name {
+  grid-area: name;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.gh-window-time {
+  grid-area: time;
+  text-align: end;
+  font-weight: 600;
+}
+.gh-window-length {
+  grid-area: length;
+  text-align: end;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.gh-twilight,
+.gh-more-tips {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.gh-twilight summary,
+.gh-more-tips summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+.gh-twilight dl {
+  margin: 8px 0 0;
+}
+.gh-twilight dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 0.5px solid var(--line);
+  font-size: 0.9rem;
+}
+.gh-twilight dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Map */
+.gh-map-readout {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.gh-map {
+  position: relative;
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--map-sea);
+  isolation: isolate;
+}
+.gh-map.leaflet-container {
+  background: var(--map-sea);
+  font: inherit;
+}
+.gh-map-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.88rem;
+}
+.gh-map-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  overflow: visible;
+}
+.gh-dome-rim {
+  fill: rgba(255, 255, 255, 0.18);
+  stroke: rgba(60, 60, 80, 0.55);
+  stroke-width: 1.2;
+}
+.gh-dome-grid {
+  fill: none;
+  stroke: rgba(60, 60, 80, 0.25);
+  stroke-dasharray: 2 4;
+}
+.gh-dome-label {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--map-sea);
+  stroke-width: 3px;
+}
+.gh-ray-rise,
+.gh-ray-set,
+.gh-ray-sun {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.gh-ray-rise { stroke: #f2a93b; }
+.gh-ray-set { stroke: #d6492e; }
+.gh-ray-rise-cap { fill: #f2a93b; }
+.gh-ray-set-cap { fill: #d6492e; }
+.gh-ray-sun {
+  stroke: #ffcc33;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.gh-ray-sun.below {
+  stroke: rgba(120, 120, 140, 0.6);
+}
+.gh-dome-path {
+  fill: none;
+  stroke: #ffbf47;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.gh-dome-sun {
+  fill: #ffd54a;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.gh-dome-sun-glow {
+  fill: rgba(255, 200, 60, 0.35);
+}
+.gh-dome-moon {
+  fill: #e9e6f5;
+  stroke: #6e6a8a;
+  stroke-width: 1.5;
+}
+.gh-dome-center {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2;
+}
+@media (prefers-color-scheme: dark) {
+  .gh-dome-rim {
+    fill: rgba(255, 255, 255, 0.05);
+    stroke: rgba(220, 220, 255, 0.45);
+  }
+  .gh-dome-grid {
+    stroke: rgba(220, 220, 255, 0.2);
+  }
+}
+.gh-map-legend li::before {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  vertical-align: 3px;
+}
+.gh-map-legend .rise::before { background: #f2a93b; }
+.gh-map-legend .set::before { background: #d6492e; }
+.gh-map-legend .path::before { background: repeating-linear-gradient(90deg, #ffbf47 0 3px, transparent 3px 6px); }
+.gh-map-legend .moon::before { width: 10px; height: 10px; border-radius: 50%; background: #e9e6f5; box-shadow: inset 0 0 0 1.5px #6e6a8a; vertical-align: -1px; }
+.gh .leaflet-control-zoom a {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+/* Moon */
+.gh-moon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #171b33, #2a2f52);
+  color: #f2f0ff;
+}
+.gh-moon-art {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+.gh-moon-art svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px rgba(255, 246, 214, 0.25));
+}
+.gh-moon-dark {
+  fill: var(--moon-dark);
+}
+.gh-moon-rim {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+}
+.lit-a { stop-color: var(--moon-lit-a); }
+.lit-b { stop-color: var(--moon-lit-b); }
+.gh-moon-main p {
+  margin: 0;
+}
+.gh-moon-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.gh-moon-lit-pct {
+  margin-top: 2px !important;
+  opacity: 0.9;
+}
+.gh-moon-pos {
+  margin-top: 4px !important;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.gh-facts.four {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Tips */
+.gh-tip h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+.gh-tip p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.gh-tip.current {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border-inline-start: 4px solid var(--accent);
+}
+.gh-tip.current.tip-golden,
+.gh-tip.current.tip-horizon { border-inline-start-color: var(--band-golden); }
+.gh-tip.current.tip-blue { border-inline-start-color: var(--band-blue); }
+.gh-tip.current.tip-night,
+.gh-tip.current.tip-moon { border-inline-start-color: var(--band-nautical); }
+.gh-tip.current p {
+  color: var(--ink);
+}
+.gh-more-tips .gh-tip {
+  padding: 10px 0;
+  border-top: 0.5px solid var(--line);
+}
+.gh-more-tips .gh-tip:first-of-type {
+  margin-top: 8px;
+}
+
+/* Week */
+@media (min-width: 900px) {
+  .gh-week {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .gh-week li + li {
+    border-top: 0;
+  }
+}
+.gh-week {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.gh-week li + li {
+  border-top: 0.5px solid var(--line);
+}
+.gh-week-day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'date sun' 'am pm';
+  gap: 6px 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.gh-week li.selected .gh-week-day {
+  background: color-mix(in srgb, var(--band-golden) 14%, transparent);
+}
+.gh-week-date { grid-area: date; }
+.gh-week-sun {
+  grid-area: sun;
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: pre;
+  text-align: end;
+}
+.gh-week-golden {
+  font-size: 0.85rem;
+  color: var(--golden-ink);
+  font-weight: 600;
+}
+.gh-week-golden.am { grid-area: am; }
+.gh-week-golden.pm { grid-area: pm; text-align: end; }
+.gh-week-golden em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* Footer */
+.gh-footer {
+  margin-top: 26px;
+}
+.gh-disclaimer {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.gh-settings {
+  margin-top: 12px;
+  width: 100%;
+}
+.gh-credits {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Location sheet */
+.gh-sheet {
+  display: grid;
+  gap: 12px;
+}
+.gh-status:empty {
+  display: none;
+}
+.gh-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.gh-results:empty {
+  display: none;
+}
+.gh-result {
+  padding: 0 8px 0 0;
+}
+.gh-result-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.gh-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.gh-remove {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.gh-sheet-title {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+.gh-presets {
+  display: grid;
+  gap: 10px;
+}
+.gh-preset {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.gh-preset input {
+  margin-top: 4px;
+  accent-color: var(--accent);
+}
+.gh-preset small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+/* MARK: Wide screens: two columns below the hero */
+@media (min-width: 900px) {
+  .mk-app.gh {
+    max-width: 1040px;
+  }
+  .gh {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: start;
+  }
+  .gh > .mk-header,
+  .gh > .gh-date,
+  .gh > .gh-timeline-section,
+  .gh > .gh-week-section,
+  .gh > .gh-footer {
+    grid-column: 1 / -1;
+  }
+  .gh > .gh-hero {
+    grid-column: 1 / -1;
+    padding: 22px 26px 18px;
+  }
+  .gh-arc-box {
+    height: 190px;
+    margin: 14px -26px 0;
+  }
+  .gh-map {
+    height: 420px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-hero,
+  .gh-arc-sun,
+  .gh-marker.selected::before {
+    transition: none;
+  }
+  .gh-arc-curve.drawn,
+  .gh-arc-sun .glow,
+  .gh-live {
+    animation: none;
+  }
+}
