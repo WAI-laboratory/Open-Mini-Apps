@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Earth Live">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1F2E"/>
+      <stop offset="1" stop-color="#041019"/>
+    </linearGradient>
+    <radialGradient id="globe" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0F766E"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2A93B" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#F2A93B"/>
+      <stop offset="1" stop-color="#F2A93B" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <circle cx="256" cy="256" r="150" fill="url(#globe)"/>
+  <g fill="none" stroke="#04222A" stroke-opacity="0.42" stroke-width="10">
+    <circle cx="256" cy="256" r="150"/>
+    <ellipse cx="256" cy="256" rx="62" ry="150"/>
+    <ellipse cx="256" cy="256" rx="118" ry="150"/>
+    <path d="M112 206h288M100 256h312M112 306h288"/>
+    <path d="M145 166c38 24 80 36 111 36s73-12 111-36M145 346c38-24 80-36 111-36s73 12 111 36"/>
+  </g>
+  <ellipse cx="256" cy="266" rx="228" ry="96" fill="none" stroke="url(#ring)" stroke-width="13" transform="rotate(-23 256 266)"/>
+  <g>
+    <circle cx="148" cy="320" r="19" fill="#F2A93B"/>
+    <circle cx="148" cy="320" r="30" fill="none" stroke="#F2A93B" stroke-opacity="0.34" stroke-width="8"/>
+    <circle cx="366" cy="178" r="15" fill="#FF6B35"/>
+    <circle cx="332" cy="356" r="12" fill="#8DD3E8"/>
+  </g>
+  <path d="M58 414c54-32 102-48 144-48 42 0 78 12 108 36 30-24 66-36 108-36 18 0 34 2 48 7" fill="none" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+</svg>

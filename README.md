@@ -91,6 +91,7 @@ Screenshots from Snapnote on an iPhone simulator using the live catalog.
 | **Password Generator** | Strong passwords and passphrases with entropy and honest crack-time estimates. | Developer |
 | **Periodic Table & Chemistry** | 118 elements, molar mass, dilution, pH and the ideal gas law. | Education |
 | **Electronics & Engineering** | Ohm's law, resistor color codes, LED resistors, voltage dividers and unit conversions. | Education |
+| **Earth Live** | USGS earthquakes and NASA EONET wildfires, volcanoes, storms, floods and more on one map, with filters, insights, saved views and an offline cache. | Education |
 | **Media Prep** (draft) | Resizes and converts photos and trims videos on the device. Draft example of a Runtime 2 app. | Utilities |
 
 The public catalog currently carries the Runtime 1 tools. **Media Prep** is a draft example and not

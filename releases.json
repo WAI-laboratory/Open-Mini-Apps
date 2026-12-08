@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 15,
-    "contentSha256": "6c9657842e197f2abafb85b4ef2809dbc5e381f595663659477d92482b2b7f84"
+    "sequence": 16,
+    "contentSha256": "0b33ed0b2369d2fb5fd6e4047c467f7df399ef37175e59e7b4005242e9559e09"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -1286,6 +1286,73 @@
             "strings.js": "e17f54e4bf5667a21969f7dec0b8922c7a09914f6ca0da43f76566f0949c7cf9"
           },
           "icon": "apps/com.sobabear.regex/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.earth-live": {
+      "slug": "earth-live",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-08T05:07:56.909Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.earth-live",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://earthquake.usgs.gov",
+              "https://eonet.gsfc.nasa.gov",
+              "https://gibs.earthdata.nasa.gov",
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: a map of recent earthquakes and natural events, with filters, insights, saved views and an offline cache.",
+            "ko": "첫 버전: 최근 지진과 자연 현상 지도, 필터, 통계, 저장한 화면, 오프라인 캐시."
+          },
+          "screenshots": [
+            "apps/com.sobabear.earth-live/1.0.0/screenshots/1-events-light.webp",
+            "apps/com.sobabear.earth-live/1.0.0/screenshots/2-events-dark.webp",
+            "apps/com.sobabear.earth-live/1.0.0/screenshots/3-details-light.webp",
+            "apps/com.sobabear.earth-live/1.0.0/screenshots/4-satellite-light.webp",
+            "apps/com.sobabear.earth-live/1.0.0/screenshots/5-insights-dark.webp"
+          ],
+          "package": {
+            "size": 776309,
+            "sha256": "590d8679579e0b8820c79d017ff022a4a9df0619d6f9d3418c69d586e65b5f5e",
+            "unpackedSize": 1932627,
+            "files": 21
+          },
+          "fileHashes": {
+            "app.css": "3c6851004e20eb594c102047167ef03aba457a01dab11f1c1e211d2bce086fd7",
+            "app.js": "c4105690688bc1a86d81df9cb03d50b3ee8ecf6914b26f47cb8137fe2e33e072",
+            "data/cities.json": "e274ce38cc8ac29a9d53e1d1c387e5e6f8d040740cf79f1c3639543bfb23a2d7",
+            "data/countries.geo.json": "a2041f3e8a436d73dc9d0f351b95a3620757dccd2624acf58f76c32b01c7ee0d",
+            "data/earth.webp": "3f0293adaaa263d33d7182b66fb9540d8b66c3cda9971eec57ccc0c20a8d9b89",
+            "data/lakes.geo.json": "0a9fdc04cd930b0b0875320b70890e50342ee17dedfd9914fa2eba7f0d1a4e31",
+            "data/rivers.geo.json": "df81dc4ee487fe038cb8375f510e11a565712562ef7996e983709fab7b3861de",
+            "earth.js": "fd1d3d1e07b225e052315a75ddc852c8c165963870826f7b77b9aff8eeb9dff5",
+            "geo.js": "2619b044e631e43b766083205569091ccfe4a50526a51bc5cc780ed1249d111e",
+            "icon.svg": "814368aa15429239f8e6aada0795f897d127b826c0be40d80e455ad47da16f89",
+            "icons.js": "edeb6a0a1c93e62f864cbc6f585ac00937490136ed34c80e8f15a18ca7cd951f",
+            "index.html": "935ccdc48cada9a9ec306c2a83f57ba9253ddb9b55f7164458e631d287a5874b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "map.js": "21533e1a7d2a36cfb94912121e165faf216d560932f39a145fa05244592b3a4a",
+            "maplibre-gl.css": "43c1d886b5fdf0aac4e7135bd6f84b823d9f48283a648012665f9be52c01389f",
+            "maplibre-gl.js": "825ef26352ed8e9f0f8bc24ebacbffa3e56031cbe5ee8d34586f460e27ed2f15",
+            "miniapp.json": "631c996763b5ecaab4b54366afd5c70750c66a75dd7eaeec3975c6354cded5ad",
+            "providers.js": "4487118c373f98ac40573cacca5873585363fc68a750227a004eee9378599142",
+            "strings.js": "8dc2898585f92554bb24c63106b202dfbcea188173cc5b326caef86e02160923"
+          },
+          "icon": "apps/com.sobabear.earth-live/1.0.0/web/icon.svg"
         }
       ]
     }
