@@ -199,8 +199,10 @@ fallbacks.
 
 Runtime 5 adds the device itself to the data, host UI and media operations: location, local
 reminders, code and document scanning, text recognition, speech, contact picking, the torch, and
-heading and motion sensors. Each one asks the person, either through the host's consent sheet
-(location and reminders) or by showing system UI (scanners and the contact picker). Only
+heading and motion sensors. Location and reminders show the host's consent sheet the first time,
+and the host remembers the answer. The scanners and the contact picker show system UI, and the app
+gets only what the person scans or picks. Speech, the torch and sensors need no consent, work only
+while the app is on screen, and stop on pause. Only
 `scanner.scanDocument` and `text.recognize` take on the media rules, so a weather or QR-link app
 keeps `partial` offline support and its `network` origins. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are
 the first builds that implement it. On iOS the operations appear only when the build's

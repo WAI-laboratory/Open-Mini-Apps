@@ -8,10 +8,12 @@ and motion sensors. It includes the [Runtime 4 data operations](native-data-brid
 [Runtime 3 host UI operations](native-host-ui-bridge.md) and the
 [Runtime 2 media operations](native-media-bridge.md).
 
-These operations reach the person's location, contacts, camera and documents, so every one of them
-is gated. Location and reminders show the host's own consent sheet, which names the mini-app, the
-first time it asks. Scanners and the contact picker are the person's own pick, shown in system UI. The
-mini-app never gets a contact list, a camera feed or a location history.
+These operations reach the person's location, contacts, camera and documents, and each is gated in
+the way that fits it. Location and reminders show the host's own consent sheet, which names the
+mini-app, the first time it asks. Scanners and the contact picker open system screens, and the
+mini-app gets only what the person scans or picks there. The torch, sensors and speech need no
+consent, but they run only while the app is on screen. The mini-app never gets a contact list, a
+camera feed or a location history.
 
 Of the Runtime 5 operations, only `text.recognize` and `scanner.scanDocument` take on the
 [media rules](#media-rules), because they expose the content of the person's photos and documents. The
@@ -111,9 +113,11 @@ scanButton.addEventListener('click', async () => {
 ## Operations
 
 Here `native` is `window.SnapnoteMiniApp`. Each call takes one argument object, except calls marked
-"none". Text limits count UTF-16 code units after trimming; control characters are refused, and
-line breaks are allowed only where noted. Ranges are inclusive. An argument outside its range, or of
-the wrong type, resolves `error` with `invalid_argument`.
+"none". Text limits count UTF-16 code units after trimming, and the host uses the trimmed text.
+Control characters are refused; line breaks are allowed only in a reminder's `body` and in the
+`text` of `speech.speak`. Ranges are inclusive. An argument outside its range, or of the wrong JSON
+type, resolves `error` with `invalid_argument`. The host converts nothing: a boolean is not a number,
+a number is not a string, a string is not a boolean, and `null` is not an omitted argument.
 
 ### Location
 
@@ -141,7 +145,7 @@ operating system provides.
 
 | Permission | Call | Value on success |
 | --- | --- | --- |
-| `notifications.schedule` | `native.notifications.schedule({ id, title, body, at, repeat? })`: `id` 1–64 characters from `A–Z a–z 0–9 _ -`; `title` up to 64; `body` up to 240; `at` in epoch milliseconds, from 60 seconds to 366 days from now; `repeat` is `"none"` (default), `"daily"` or `"weekly"` | `{ id }` |
+| `notifications.schedule` | `native.notifications.schedule({ id, title, body, at, repeat? })`: `id` 1–64 characters from `A–Z a–z 0–9 _ -`; `title` 1–64 characters (required, no line breaks); `body` 0–240 characters (optional, line breaks allowed); `at` in epoch milliseconds, from 60 seconds to 366 days from now; `repeat` is `"none"` (default), `"daily"` or `"weekly"` | `{ id }` |
 | `notifications.schedule` | `native.notifications.cancel({ id })` | `{}`; cancelling an absent `id` is not an error |
 | `notifications.schedule` | `native.notifications.list()` (none) | `{ items: [{ id, at, repeat }] }` |
 
@@ -161,7 +165,8 @@ operating system provides.
   instead of an exact alarm, which would need a special permission. Reminders survive a reboot.
   iOS delivers on time.
 - The first schedule call shows the host's reminders consent sheet, then the system notification
-  prompt.
+  prompt. After Don't Allow, the call resolves `denied` with `permission_denied` and shows no
+  sheet (see [Consent](#consent)).
 
 ### Scanning and text recognition
 
@@ -281,7 +286,7 @@ Operations that open system UI or start sound or light need a user action
 | `scanner.scanCode`, `scanner.scanDocument`, `contacts.pick`, `speech.speak`, `torch.set` with `on: true` | `location.getCurrent`, `location.watch`, `location.stopWatch`, `notifications.*`, `text.recognize`, `sensors.watch`, `sensors.stop`, `speech.stop`, `torch.set` with `on: false` |
 
 Location needs no tap, so a weather app can find the person on load. The first use still shows the
-consent sheet.
+consent sheet, unless the person already answered it.
 
 Every call that opens system UI, uses hardware or reads location needs the app on screen with
 nothing presented over it (`foreground_required` otherwise). That covers the scanners, the contact
@@ -306,13 +311,17 @@ picker, `speech.speak`, turning the torch on, `location.getCurrent`, `location.w
 - Before the first system prompt for a mini-app, the host shows its own sheet. It names the
   mini-app, says what it will get, and adds "It can send data to: <origins>" when the app declares
   `network`. There are two groups: location (both location operations share one answer) and
-  reminders. The choices are Allow and Don't Allow. Allow is remembered per mini-app and group, and
-  the mini-app's info screen can turn it off. Turning reminders off also removes the app's pending
-  reminders. The sheet counts as the one system sheet, so a call that arrives while it is open
-  resolves `busy`.
-- Don't Allow, and a refused system prompt, both resolve `denied` with `permission_denied`.
+  reminders. The choices are Allow and Don't Allow, and the host remembers both answers per
+  mini-app and group. The sheet counts as the one system sheet, so a call that arrives while it is
+  open resolves `busy`.
+- Don't Allow, and a refused system prompt, both resolve `denied` with `permission_denied`. After
+  Don't Allow, every later call in that group resolves `denied` with `permission_denied` and shows
+  no sheet, until the person turns access on in the mini-app's info screen. The info screen shows
+  each group and can turn it on or off at any time. Turning reminders off also removes the app's
+  pending reminders.
 - Contacts, scanners and text recognition need no extra sheet. The person's own pick or scan is the
-  consent, and the system UI shows the data. The torch, sensors and speech need no consent.
+  consent, and the system UI shows the data. The system scanner screens do not name the mini-app,
+  which is one reason they need a tap. The torch, sensors and speech need no consent.
 
 ## Results and limits
 
@@ -322,7 +331,7 @@ Results use the [media bridge's statuses](native-media-bridge.md#results-and-lim
 | --- | --- |
 | `ok` | The operation produced the value described above. |
 | `cancelled` | The person closed the scanner, camera or picker, or speech was stopped or replaced. |
-| `denied` | With `reason` `user_action_required` (no tap), `foreground_required` (the app is not on screen), or `permission_denied` (the person declined the host's sheet or the system permission, or revoked it in Settings). |
+| `denied` | With a `code`: `user_action_required` (no tap), `foreground_required` (the app is not on screen), or `permission_denied` (the person declined the host's sheet or the system permission, or turned access off). Like `error`, it carries `code`, as in `{ status: "denied", code: "user_action_required" }`. |
 | `unsupported` | The package, host build or device lacks the operation. It is not in `capabilities`. |
 | `error` | With a `code`: `invalid_argument`, `busy`, `unavailable`, `timeout`, `limit_reached`, or `wrong_media_type`. |
 
@@ -334,7 +343,7 @@ service that failed.
 | --- | --- |
 | `getCurrent` | `maxAgeMs` 0–600,000; `timeoutMs` 1,000–30,000, default 15,000 |
 | `watch` | one per app; `distanceFilter` 5–1,000 m, default 10 |
-| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64; `title` 64; `body` 240; `at` from 60 s to 366 days ahead |
+| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64; `title` 1–64; `body` 0–240; `at` from 60 s to 366 days ahead |
 | `scanDocument` | 1–20 pages, default 10 |
 | `speech.speak` | `text` 4,000; `rate` 0.5–2 |
 | `torch.set` | `level` 0.1–1 |
@@ -407,19 +416,24 @@ Android:
 
 ## Security and privacy
 
-- A mini-app cannot read location, contacts or sensors without the person knowing which mini-app
-  asked: the consent sheet and the system prompt both name it, and the person can revoke it from
-  the app's info screen or in system Settings.
-- Contacts and scans give the app only what the person picked or scanned. There is no address
+- Location and reminders are the operations behind the host's consent sheet. It names the mini-app
+  before the first system prompt, remembers the answer, and the person can turn each group on or off
+  in the app's info screen or in system Settings. A mini-app cannot read the location or schedule a
+  reminder without that answer.
+- Scanners, text recognition and the contact picker have no consent sheet, and the system scanner
+  screens do not name the mini-app. They need a tap (text recognition needs an image handle the
+  person already picked or took), and the app sees only what the person scans or picks: one scanned
+  code, one scanned document, the text in one chosen image, one contact value. There is no address
   book, no camera feed and no location history.
+- Sensors, the torch and speech need no consent. They work only while the app is on screen and stop
+  when it is paused or closed; the torch and speech also start only from a tap.
 - Reminders always carry the mini-app's name, so one app cannot pass its reminder off as the host's
   or as another app's.
-- Hardware stops when the app is paused or closed. Nothing keeps using the GPS, torch, sensors
-  or speaker in the background.
+- Nothing keeps using the GPS, torch, sensors or speaker in the background.
 - `text.recognize` and `scanner.scanDocument` keep the media rules, so the app that reads a photo
   or document has no network to send it over. Apps that use only location, contacts, scanning
-  codes, reminders, speech, torch or sensors can reach their declared origins, and the consent sheet
-  lists them.
+  codes, reminders, speech, torch or sensors can reach their declared origins. For location and
+  reminders, the consent sheet lists those origins.
 - A location can leave the device through a declared origin. Send as little as the feature needs, and
   prefer `"approximate"` accuracy.
 

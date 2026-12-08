@@ -1,7 +1,7 @@
 # Runtime 4 host reference
 
 This directory contains starting-point implementations of the
-[Runtime 4 native data bridge](../docs/native-data-bridge.md) for the two host apps:
+[Runtime 4 native data bridge](../../docs/native-data-bridge.md) for the two host apps:
 
 | Host | File | Language |
 | --- | --- | --- |
@@ -10,8 +10,8 @@ This directory contains starting-point implementations of the
 
 They are **reference code, not compiled in this repository**. Adapt the entry point and the
 presentation code to the host's existing bridge. The contract, limits, result shapes and manifest
-rules are authoritative in [`docs/native-data-bridge.md`](../docs/native-data-bridge.md) and
-[`contract/README.md`](../contract/README.md).
+rules are authoritative in [`docs/native-data-bridge.md`](../../docs/native-data-bridge.md) and
+[`contract/README.md`](../../contract/README.md).
 
 ## What the host must expose
 
@@ -45,7 +45,7 @@ The operations:
 
 The code in this directory covers the first seven. `files.print`, `calendar.compose`, `maps.open`,
 `auth.biometric`, `camera.capture` and `media.read` were added to Runtime 4 before its first release; their host notes are in the
-[contract](../docs/native-data-bridge.md#host-implementation-notes), and Snapnote's MiniAppKit
+[contract](../../docs/native-data-bridge.md#host-implementation-notes), and Snapnote's MiniAppKit
 (`MiniAppDataBridge.swift`, `MiniAppMediaBridge.swift`) and OpenMiniApp (`MiniAppDataBridge.kt`,
 `MiniAppMediaBridge.kt`) implement them.
 
@@ -236,7 +236,7 @@ Result shapes:
 ```js
 { "status": "ok", "value": … }
 { "status": "cancelled" }
-{ "status": "denied", "reason": "user_action_required" | "foreground_required" }
+{ "status": "denied", "code": "user_action_required" | "foreground_required" }
 { "status": "unsupported" }
 { "status": "error", "code": "invalid_argument" | "too_large" | "quota_exceeded" | "unavailable" | "busy" }
 ```
@@ -259,7 +259,7 @@ Result shapes:
 
 ## Related
 
-- [Runtime 4 contract](../docs/native-data-bridge.md)
-- [Contract compatibility](../contract/README.md#6-compatibility)
-- [Native bridge todo](../docs/native-bridge-todo.md)
-- [Security and trust model](../docs/security.md)
+- [Runtime 4 contract](../../docs/native-data-bridge.md)
+- [Contract compatibility](../../contract/README.md#6-compatibility)
+- [Native bridge todo](../../docs/native-bridge-todo.md)
+- [Security and trust model](../../docs/security.md)

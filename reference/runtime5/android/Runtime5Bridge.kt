@@ -53,6 +53,7 @@ class Runtime5Bridge(
             "qr", "ean13", "ean8", "upce", "code128", "code39", "pdf417", "aztec", "datamatrix",
         )
         private val ID_PATTERN = Regex("^[A-Za-z0-9_-]{1,64}$")
+        private val LANGUAGE_TAG = Regex("^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$")
 
         private const val MAX_APP_REMINDERS = 16
         private const val MAX_ALL_REMINDERS = 32
@@ -147,7 +148,7 @@ class Runtime5Bridge(
     /** Taps: the scanners, the contact picker, speech, and the torch only when it turns on. */
     private fun needsTap(method: String, args: JSONObject): Boolean = when (method) {
         "scanner.scanCode", "scanner.scanDocument", "contacts.pick", "speech.speak" -> true
-        "torch.set" -> args.optBoolean("on", false)
+        "torch.set" -> args.opt("on") == true
         else -> false
     }
 
@@ -158,7 +159,7 @@ class Runtime5Bridge(
     private fun needsForeground(method: String, args: JSONObject): Boolean = when (method) {
         "location.getCurrent", "location.watch", "sensors.watch",
         "scanner.scanCode", "scanner.scanDocument", "contacts.pick", "speech.speak" -> true
-        "torch.set" -> args.optBoolean("on", false)
+        "torch.set" -> args.opt("on") == true
         else -> false
     }
 
@@ -169,11 +170,11 @@ class Runtime5Bridge(
 
     private fun cancelled(): JSONObject = JSONObject().put("status", "cancelled")
     private fun unsupported(): JSONObject = JSONObject().put("status", "unsupported")
-    private fun denied(reason: String): JSONObject = JSONObject().put("status", "denied").put("reason", reason)
+    private fun denied(code: String): JSONObject = JSONObject().put("status", "denied").put("code", code)
     private fun error(code: String): JSONObject = JSONObject().put("status", "error").put("code", code)
 
     private fun fail(code: String): Nothing = throw Failure(error(code))
-    private fun refuse(reason: String): Nothing = throw Failure(denied(reason))
+    private fun refuse(code: String): Nothing = throw Failure(denied(code))
 
     private fun isForeground(): Boolean =
         !activity.isFinishing && activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
@@ -194,17 +195,24 @@ class Runtime5Bridge(
 
     // MARK: Consent
 
+    private fun consentPrefs() = activity.getSharedPreferences("miniapp_consent", 0)
+
     /**
      * Shows the host's own dialog before the first system prompt for this
-     * mini-app and group ("location" or "reminders"). The answer is remembered.
-     * The dialog names the app, says what it will get, and adds "It can send
-     * data to: <origins>" when [networkOrigins] is not empty. "Don't allow" ends
-     * the call with `denied: permission_denied`.
+     * mini-app and group ("location" or "reminders"). Both answers are
+     * remembered: after "Don't allow" every call in the group is
+     * `denied: permission_denied` with no dialog, until the person turns access
+     * on in the mini-app's info screen ([setConsent]). The dialog names the app,
+     * says what it will get, and adds "It can send data to: <origins>" when
+     * [networkOrigins] is not empty.
      */
     private suspend fun requireConsent(group: String) {
-        val prefs = activity.getSharedPreferences("miniapp_consent", 0)
+        val prefs = consentPrefs()
         val key = "$appId.$group"
-        if (prefs.getBoolean(key, false)) return
+        if (prefs.contains(key)) {
+            if (prefs.getBoolean(key, false)) return
+            refuse("permission_denied")
+        }
         if (sheetOpen) fail("busy")
         sheetOpen = true
         val allowed = try {
@@ -212,8 +220,8 @@ class Runtime5Bridge(
         } finally {
             sheetOpen = false
         }
+        prefs.edit().putBoolean(key, allowed).apply()
         if (!allowed) refuse("permission_denied")
-        prefs.edit().putBoolean(key, true).apply()
     }
 
     private suspend fun presentConsentDialog(group: String): Boolean {
@@ -223,10 +231,20 @@ class Runtime5Bridge(
         return false
     }
 
+    /**
+     * For the mini-app's info screen: turn a group on or off at any time.
+     * Turning reminders off also removes the app's pending reminders.
+     */
+    fun setConsent(group: String, allowed: Boolean) {
+        consentPrefs().edit().putBoolean("$appId.$group", allowed).apply()
+        if (!allowed && group == "reminders") {
+            // TODO host: cancel this app's AlarmManager alarms and delete its saved schedules.
+        }
+    }
+
     /** Removes remembered consent and reminders when the mini-app is uninstalled. */
     fun removeAll() {
-        val prefs = activity.getSharedPreferences("miniapp_consent", 0)
-        prefs.edit().remove("$appId.location").remove("$appId.reminders").apply()
+        consentPrefs().edit().remove("$appId.location").remove("$appId.reminders").apply()
         // TODO host: cancel this app's AlarmManager alarms and delete its saved schedules.
     }
 
@@ -387,7 +405,7 @@ class Runtime5Bridge(
         }
     }
 
-    // MARK: Arguments (every failure is invalid_argument)
+    // MARK: Arguments (every failure is invalid_argument; nothing is coerced)
 
     private class CurrentLocation(val precise: Boolean, val maxAgeMs: Int, val timeoutMs: Int)
     private class Reminder(val id: String, val title: String, val body: String, val at: Long, val repeat: String)
@@ -395,25 +413,46 @@ class Runtime5Bridge(
     private class Torch(val on: Boolean, val level: Double)
     private class Sensor(val type: String, val intervalMs: Int)
 
-    private fun precise(args: JSONObject): Boolean = when (args.opt("accuracy")) {
-        null, JSONObject.NULL, "approximate" -> false
-        "precise" -> true
-        else -> fail("invalid_argument")
+    /**
+     * Text: trimmed, counted in UTF-16 code units (String.length), no control
+     * characters. Line breaks pass only where [lineBreaks] is true (reminder
+     * body, speech text).
+     */
+    private fun text(raw: Any?, range: IntRange, lineBreaks: Boolean = false): String {
+        val trimmed = (raw as? String ?: fail("invalid_argument")).trim()
+        if (trimmed.length !in range) fail("invalid_argument")
+        if (trimmed.any { it.isISOControl() && !(lineBreaks && (it == '\n' || it == '\r')) }) fail("invalid_argument")
+        return trimmed
     }
 
+    private fun languageTag(raw: Any?): String {
+        val tag = raw as? String ?: fail("invalid_argument")
+        if (!LANGUAGE_TAG.matches(tag)) fail("invalid_argument")
+        return tag
+    }
+
+    /** A JSON number. org.json hands booleans back as Boolean, which is not a Number. */
     private fun int(args: JSONObject, key: String, range: IntRange, default: Int): Int {
         if (!args.has(key)) return default
-        val number = args.opt(key) as? Number ?: fail("invalid_argument")
-        val value = number.toDouble()
-        if (value != Math.floor(value) || value.toInt() !in range) fail("invalid_argument")
+        val value = (args.opt(key) as? Number)?.toDouble() ?: fail("invalid_argument")
+        if (value.isNaN() || value != Math.floor(value) || value < range.first || value > range.last) fail("invalid_argument")
         return value.toInt()
     }
 
     private fun double(args: JSONObject, key: String, range: ClosedFloatingPointRange<Double>, default: Double): Double {
         if (!args.has(key)) return default
         val value = (args.opt(key) as? Number)?.toDouble() ?: fail("invalid_argument")
-        if (value !in range) fail("invalid_argument")
+        if (value.isNaN() || value !in range) fail("invalid_argument")
         return value
+    }
+
+    private fun precise(args: JSONObject): Boolean {
+        if (!args.has("accuracy")) return false
+        return when (args.opt("accuracy")) {
+            "approximate" -> false
+            "precise" -> true
+            else -> fail("invalid_argument") // a number, a boolean, null, another word
+        }
     }
 
     private fun location(args: JSONObject) = CurrentLocation(
@@ -431,16 +470,16 @@ class Runtime5Bridge(
         return id
     }
 
+    /** `title` 1-64 (required, no line breaks); `body` 0-240 (optional, line breaks allowed). */
     private fun reminder(args: JSONObject, nowMs: Long): Reminder {
         val id = reminderId(args)
-        val title = args.opt("title") as? String ?: fail("invalid_argument")
-        val body = args.opt("body") as? String ?: fail("invalid_argument")
-        if (title.length !in 1..64 || body.length !in 1..240) fail("invalid_argument")
-        val at = (args.opt("at") as? Number)?.toLong() ?: fail("invalid_argument")
-        if (at < nowMs + 60_000L || at > nowMs + 366L * 86_400_000L) fail("invalid_argument")
+        val title = text(args.opt("title"), 1..64)
+        val body = if (args.has("body")) text(args.opt("body"), 0..240, lineBreaks = true) else ""
+        val at = (args.opt("at") as? Number)?.toDouble() ?: fail("invalid_argument")
+        if (at.isNaN() || at < nowMs + 60_000.0 || at > nowMs + 366.0 * 86_400_000.0) fail("invalid_argument")
         val repeat = if (args.has("repeat")) args.opt("repeat") as? String ?: fail("invalid_argument") else "none"
         if (repeat !in listOf("none", "daily", "weekly")) fail("invalid_argument")
-        return Reminder(id, title, body, at, repeat)
+        return Reminder(id, title, body, at.toLong(), repeat)
     }
 
     private fun codeFormats(args: JSONObject): List<String> {
@@ -462,15 +501,14 @@ class Runtime5Bridge(
     private fun languages(args: JSONObject): List<String> {
         if (!args.has("languages")) return emptyList()
         val list = args.opt("languages") as? JSONArray ?: fail("invalid_argument")
-        return (0 until list.length()).map {
-            (list.opt(it) as? String)?.takeIf { tag -> tag.isNotEmpty() } ?: fail("invalid_argument")
-        }
+        return (0 until list.length()).map { languageTag(list.opt(it)) }
     }
 
+    /** `text` 1-4,000 (line breaks allowed); `language` a BCP-47 tag; `rate` 0.5-2. */
     private fun speech(args: JSONObject): Speech {
-        val text = args.opt("text") as? String ?: fail("invalid_argument")
-        if (text.length !in 1..4_000) fail("invalid_argument")
-        return Speech(text, args.opt("language") as? String, double(args, "rate", 0.5..2.0, 1.0))
+        val text = text(args.opt("text"), 1..4_000, lineBreaks = true)
+        val language = if (args.has("language")) languageTag(args.opt("language")) else null
+        return Speech(text, language, double(args, "rate", 0.5..2.0, 1.0))
     }
 
     private fun contactField(args: JSONObject): String {

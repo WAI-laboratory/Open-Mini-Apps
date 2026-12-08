@@ -257,10 +257,10 @@ app lists `openminiapp-android`, `hostVersions["openminiapp-android"]` `1.4.0` o
 OpenMiniApp build). Only an app that declares a media operation, `scanner.scanDocument` or
 `text.recognize` takes on the runtime 2 rules below (offline `full`, no `network`, no `widget`);
 location, reminders, code scanning, speech, contacts, the torch and sensors keep `partial` offline
-support, `network` origins and a widget, and the host's consent sheet names the app and lists its
-origins. A runtime 5 operation can also be left out of a host's `capabilities` by the device itself
-(no torch, no Google Play services for the scanners). Hosts that do not implement runtime 5 show the
-app as needing an update.
+support, `network` origins and a widget. Where the host shows a consent sheet (location and
+reminders), it names the app and lists its origins. A runtime 5 operation can also be left out of a
+host's `capabilities` by the device itself (no torch, no Google Play services for the scanners).
+Hosts that do not implement runtime 5 show the app as needing an update.
 
 Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
 target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and

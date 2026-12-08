@@ -35,16 +35,25 @@ A runtime 5 package declares permissions in `miniapp.json`. The host must:
    compass or motion sensor, no camera for scanning, no Google Play services for the Google-provided
    scanners and text recognition.
 2. Refuse every call whose permission is not in that set (`unsupported`).
-3. Return the result objects from the contract, not thrown errors.
-4. Pass `userActivated: true` only when the call came from a tap (or when
+3. Return the result objects from the contract, not thrown errors. A `denied` result carries its
+   reason in `code`: `{ "status": "denied", "code": "user_action_required" }`.
+4. Check every argument exactly. Text limits count UTF-16 code units after trimming, and the host
+   uses the trimmed text. Control characters are refused; line breaks are allowed only in a
+   reminder's `body` and in the `text` of `speech.speak`. A value of the wrong JSON type is
+   `error` / `invalid_argument` with no coercion: a boolean is not a number, a number is not a
+   string, and `null` is not an omitted argument.
+5. Pass `userActivated: true` only when the call came from a tap (or when
    `navigator.userActivation.isActive` is true). A tap is required for `scanner.scanCode`,
    `scanner.scanDocument`, `contacts.pick`, `speech.speak` and `torch.set` with `on: true`.
-5. Require the app to be on screen for the scanners, the contact picker, `speech.speak`, turning the
+6. Require the app to be on screen for the scanners, the contact picker, `speech.speak`, turning the
    torch on, `location.getCurrent`, `location.watch` and `sensors.watch` (`foreground_required`).
-6. Show the host's own consent sheet before the first system prompt for location and for reminders.
-7. Add `location`, `sensor` and `notification` to the event names `native.on` accepts, each only when
+7. Show the host's own consent sheet before the first system prompt for location and for reminders.
+   Remember both answers per mini-app and group. After Don't Allow, return `denied` /
+   `permission_denied` with no sheet until the person turns access on in the mini-app's info
+   screen. Turning reminders off removes the app's pending reminders.
+8. Add `location`, `sensor` and `notification` to the event names `native.on` accepts, each only when
    its permission is offered.
-8. Stop the location watch, sensors, speech and torch on `pause`; restart the watch and sensors on
+9. Stop the location watch, sensors, speech and torch on `pause`; restart the watch and sensors on
    `resume`; end everything on close or reload; remove reminders and consent grants on uninstall.
 
 The operations:
@@ -204,10 +213,10 @@ Platform differences:
 | --- | --- |
 | `getCurrent` | `maxAgeMs` 0–600,000 (default 0); `timeoutMs` 1,000–30,000 (default 15,000) |
 | `watch` | one per app, a second call replaces it; `distanceFilter` 5–1,000 m (default 10) |
-| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64 from `A–Z a–z 0–9 _ -`; `title` ≤ 64; `body` ≤ 240; `at` from now + 60 s to now + 366 days; `repeat` is `none`, `daily` or `weekly`; the same `id` replaces |
+| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64 from `A–Z a–z 0–9 _ -`; `title` 1–64 (required); `body` 0–240 (optional); text is trimmed, no control characters, line breaks only in `body`; `at` from now + 60 s to now + 366 days; `repeat` is `none`, `daily` or `weekly`; the same `id` replaces |
 | `scanCode` | `formats` from `qr`, `ean13`, `ean8`, `upce`, `code128`, `code39`, `pdf417`, `aztec`, `datamatrix` |
 | `scanDocument` | `maxPages` 1–20 (default 10); the result is a PDF media handle |
-| `speech.speak` | `text` 1–4,000; `rate` 0.5–2 |
+| `speech.speak` | `text` 1–4,000 after trimming (line breaks allowed); `rate` 0.5–2 |
 | `contacts.pick` | `field` is `phone` or `email` |
 | `torch.set` | `level` 0.1–1 |
 | `sensors.watch` | `type` is `heading` or `motion`; `intervalMs` 50–1,000 (default 100) |
@@ -217,7 +226,7 @@ Result shapes:
 ```js
 { "status": "ok", "value": … }
 { "status": "cancelled" }
-{ "status": "denied", "reason": "user_action_required" | "foreground_required" | "permission_denied" }
+{ "status": "denied", "code": "user_action_required" | "foreground_required" | "permission_denied" }
 { "status": "unsupported" }
 { "status": "error", "code": "invalid_argument" | "busy" | "unavailable" | "timeout" | "limit_reached" | "wrong_media_type" }
 ```
@@ -231,9 +240,9 @@ Play services.
 
 | Operation | Allow | Deny | Cancel | Pause / resume | No GMS (Android) |
 | --- | --- | --- | --- | --- | --- |
-| `location.getCurrent` | The first call shows the host's sheet, then the system prompt, then `ok` with a Location. `precise` matches what the person chose. A second call shows no sheet. | Don't Allow, or a refused system prompt: `denied` / `permission_denied`. Location off in Settings: the same, without a prompt. | n/a (no UI after consent) | A call made while paused: `denied` / `foreground_required`. | Works through `LocationManager`; `precise` is honest. |
-| `location.watch` | `ok`, then `location` events about every `distanceFilter` meters. `stopWatch` ends them. A second `watch` replaces the first. | `denied` / `permission_denied`. | `stopWatch` stops the events; calling it with no watch is `ok`. | Events stop on pause. On resume they restart with the same options and no new prompt. | Events still arrive. |
-| `notifications.schedule` | `ok` with `{ id }`. The reminder shows the mini-app's name. It fires at `at`. Tapping it opens the app and sends `notification { id }`. `list` shows it. The same `id` replaces it. | Don't Allow, or a refused system prompt: `denied` / `permission_denied`, and nothing scheduled. The 17th reminder: `error` / `limit_reached`. | `cancel(id)` before it fires: it never shows. An unknown `id` is `ok`. | Reminders still fire while the app is paused or closed. After an Android reboot they are restored. | Unchanged. Reminders do not need Google Play services. |
+| `location.getCurrent` | The first call shows the host's sheet, then the system prompt, then `ok` with a Location. `precise` matches what the person chose. A second call shows no sheet. | Don't Allow, or a refused system prompt: `denied` / `permission_denied`. The next call is `denied` / `permission_denied` with no sheet, until the info screen turns location on. Location off in Settings: the same, without a prompt. | n/a (no UI after consent) | A call made while paused: `denied` / `foreground_required`. | Works through `LocationManager`; `precise` is honest. |
+| `location.watch` | `ok`, then `location` events about every `distanceFilter` meters. `stopWatch` ends them. A second `watch` replaces the first. | `denied` / `permission_denied`, with no sheet after a Don't Allow. | `stopWatch` stops the events; calling it with no watch is `ok`. | Events stop on pause. On resume they restart with the same options and no new prompt. | Events still arrive. |
+| `notifications.schedule` | `ok` with `{ id }`. The reminder shows the mini-app's name. It fires at `at`. Tapping it opens the app and sends `notification { id }`. `list` shows it. The same `id` replaces it. | Don't Allow, or a refused system prompt: `denied` / `permission_denied`, and nothing scheduled; later calls ask nothing until the info screen turns reminders on. The 17th reminder: `error` / `limit_reached`. | `cancel(id)` before it fires: it never shows. An unknown `id` is `ok`. | Reminders still fire while the app is paused or closed. After an Android reboot they are restored. | Unchanged. Reminders do not need Google Play services. |
 | `scanner.scanCode` | With a tap: `ok` with `{ text, format }` for each format. A restricted `formats` list ignores other codes. | iOS camera refused: `denied` / `permission_denied`. Without a tap: `denied` / `user_action_required`. | Closing the scanner: `cancelled`. | Backgrounding the app with the scanner open ends it without a crash, and the next call is not `busy`. | Left out of `capabilities`; a call is `unsupported`. |
 | `scanner.scanDocument` | With a tap: `ok` with `{ file, pageCount }`, `pageCount` ≤ `maxPages`. The handle opens with `files.open`, saves with `files.export` and prints with `files.print`. | iOS camera refused: `denied` / `permission_denied`. | Closing the scanner: `cancelled`. | As for `scanCode`. | Left out of `capabilities`. |
 | `text.recognize` | With an image handle from `media.pick` or `camera.capture`: `ok` with `text` and `blocks`. A box is 0–1 from the top-left. `languages: ["ko"]`, `["ja"]` and `["zh-Hans"]` read their scripts. | n/a (no prompt). An unknown, released or foreign handle: `error` / `invalid_argument`. A video: `error` / `wrong_media_type`. | n/a | Works any time the page runs. | Left out of `capabilities`. |
@@ -259,17 +268,23 @@ Play services.
 6. **No fix in time.** `location.getCurrent({ timeoutMs: 1000 })` in a place with no fix (airplane
    mode with Location Services on) resolves `error` / `timeout`.
 7. **Consent sheet.** It names the mini-app, says what it will get, and adds "It can send data to:
-   <origins>" for an app that declares `network`. The mini-app's info screen can turn the answer off,
-   and turning off reminders removes the pending ones.
+   <origins>" for an app that declares `network`. Allow and Don't Allow are both remembered. After
+   Don't Allow, calls return `denied` / `permission_denied` with no sheet, until the mini-app's info
+   screen turns the group on. The info screen can turn either group off or on at any time, and turning
+   off reminders removes the pending ones.
 8. **Reminder limits.** 16 reminders for one mini-app, then `limit_reached`. With two mini-apps at 16
    each, a third mini-app cannot add one. Replacing an existing `id` at the limit is `ok`.
-9. **Reminder window.** `at` less than 60 seconds ahead, or more than 366 days ahead, is
-   `invalid_argument`.
+9. **Reminder window and text.** `at` less than 60 seconds ahead, or more than 366 days ahead, is
+   `invalid_argument`. So are an empty or 65-character `title`, a 241-character `body`, a line break
+   in `title`, and a control character anywhere. A missing or empty `body` is valid.
 10. **Handles.** `files.export`, `files.open` and `files.print` with `file` and no `data` work for a
     scanned PDF. Both `data` and `file`, or neither, is `invalid_argument`. `share.open` shares the PDF.
 11. **Production gating.** The production Snapnote build offers none of the ten operations: a runtime
     5 app that declares them shows `unsupported` and an empty `capabilities`.
-12. **Older apps.** Runtime 1–4 apps still load and behave as before on both hosts, and a runtime 5
+12. **Wrong JSON types.** `torch.set({ on: 1 })`, `location.getCurrent({ accuracy: 1 })`,
+    `notifications.schedule({ …, repeat: 7 })`, `sensors.watch({ type: "heading", intervalMs: true })`
+    and `speech.speak({ text: "hi", rate: "1" })` are all `error` / `invalid_argument`, not a default.
+13. **Older apps.** Runtime 1–4 apps still load and behave as before on both hosts, and a runtime 5
     app shows as needing an update on Snapnote below 8.15.0 and OpenMiniApp below 1.4.0.
 
 ## Related
