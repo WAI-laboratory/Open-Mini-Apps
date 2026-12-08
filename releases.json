@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 8,
-    "contentSha256": "8d251acb91b8305c895d40f804a3e1b9d7649ad2053202bc97541983526371f4"
+    "sequence": 15,
+    "contentSha256": "6c9657842e197f2abafb85b4ef2809dbc5e381f595663659477d92482b2b7f84"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -694,6 +694,50 @@
             "strings.js": "58738733a9fba5b35b1f3403982d17f5723a5aa872dfe753ad5ab93f9d3655ab"
           },
           "icon": "apps/com.sobabear.chemistry/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:01.099Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chemistry",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chemistry/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.chemistry/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 24646,
+            "sha256": "d94c4ffa6b31e6e742964efe004ad5eedf006f5d980e632e763ca6da93f0f11d",
+            "unpackedSize": 87146,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "8f553a66d77a344d547a2c0b542f14209aa3a648f960020aa443e1d237db88a6",
+            "app.js": "e92a4e03bc2b0f1940ac7bc59c69cf8a2f2d1bb3ac8cf9d9fbbad40525d9f5c0",
+            "chemistry.js": "e5c60aa61574e4971e9b90c7fcd43480b52b5799a263386594b93326177ba8ae",
+            "elements.js": "dae39b054acf4c214bc0de911c4b798b0a36cb0f5c54f0b1767bb073d9e9fde9",
+            "icon.svg": "8dece86eb8dcc3f150532a03f3f3fd8d7592c43074a2141d433481cbf917bcf2",
+            "index.html": "fee4ba949ae5dcbb473b43ac2b61cff1ed689dca6f2c81c56eddf2add0d5c744",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "230a64e0aa935c8dc349e334b5badb541caf9b33928aece98c77ec993b700401",
+            "strings.js": "58738733a9fba5b35b1f3403982d17f5723a5aa872dfe753ad5ab93f9d3655ab"
+          },
+          "icon": "apps/com.sobabear.chemistry/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -742,6 +786,49 @@
             "strings.js": "127c705c8d8c88cabd502cbd7eb3b706e12bc6dd6d9d89ee825ca368abdab6c3"
           },
           "icon": "apps/com.sobabear.color/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:01.336Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.color",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.color/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.color/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 18428,
+            "sha256": "3d90f66728e4f9cf7cd237c3d30d001f6a3f8115764001fd5156a3a9257a3aa9",
+            "unpackedSize": 50430,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "247511e0ae445e5bc7afe72e3ee25fae287355ddfb4d250248bbec96cd91952f",
+            "app.js": "741f6bd5701d223eaeeb5648fbd09a2ced2c726e1135ca97bef1c55fa3645db1",
+            "color.js": "0144d8406899900218acbe9538832f82e6ef2745dfb77c34556d6bf20913f9d3",
+            "icon.svg": "94765e62749cdcdb1a30ec420013f80c0741446466fc6809b2d5aa85d03de8d8",
+            "index.html": "4b6450e420656eb7f3e6e2f79f5578ae103a6a085b7c9e31538f5f6ff7193c23",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "a75fec4d2c950a0dd04d4efb0dadb516d0cb0d1aed63619d3ad4309b8abd5ed9",
+            "strings.js": "127c705c8d8c88cabd502cbd7eb3b706e12bc6dd6d9d89ee825ca368abdab6c3"
+          },
+          "icon": "apps/com.sobabear.color/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -790,6 +877,49 @@
             "strings.js": "33039af0512c069144d8d530c57f7877272b23146a46034f33061eb749e3cbd0"
           },
           "icon": "apps/com.sobabear.diff/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:01.548Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.diff",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.diff/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.diff/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16341,
+            "sha256": "a67e35a8aa6ec7bf0746b1b249fb9333323bc0b5f43ed1f2569a417c990ac8be",
+            "unpackedSize": 44192,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "af94f83992aa5a9c1f601c136b44dcb54d42d86c7df60ab363da2260e72ccfb1",
+            "app.js": "9de492e8415dcedec8139626bffd367faf2c5e1991134e0f816f081e94457537",
+            "diff.js": "0a3279ad73f252fc4ef3def05f1b7c7dc6e23305e5bccde462d43dc0ee9cdbd9",
+            "icon.svg": "9453be5f7cbb39fa0062b6713bfe4f0a249b1a3d796528b8044a77fc46e35583",
+            "index.html": "30bf02a9f93d424042549b773467d67b19b0174f82d74dcc807aaafbe59317aa",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "df2d9077a281a3d667c8e80931a9abf7891de7f9f09a4947b46af27e66332e67",
+            "strings.js": "33039af0512c069144d8d530c57f7877272b23146a46034f33061eb749e3cbd0"
+          },
+          "icon": "apps/com.sobabear.diff/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -838,6 +968,49 @@
             "strings.js": "49a69064237a0a790f4c3debf83d819194b81be466687a60c4294440bdeb1a12"
           },
           "icon": "apps/com.sobabear.electronics/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:01.764Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.electronics",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.electronics/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.electronics/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 18977,
+            "sha256": "0b85b76eee9d014eb6e2d85b4d3e0483d69f161b24f5fddb3ab9e8f9aa7e8352",
+            "unpackedSize": 52813,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "1d0d6719d4a4afb1910217b0bbcba00332d81dce07005986983d95750a516c2b",
+            "app.js": "91b1f4d1b0ad1c19260a7af301edb46e90dc8af0b4bded581ed6931a54f360f6",
+            "electronics.js": "f08c6ec777cebe4e9971834bb62c62bc7a783e4148751faab36742a77d995bcf",
+            "icon.svg": "a19516fc38e3c2d0642402e139db16bdaf56ffa73380a6b27a5eb4f482361203",
+            "index.html": "fac538ca698f8031c2b2ebde9c1c5d9d7e2da426684876441d40f40c9aa47972",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "01f00ed9e832ca4ac0ffdfa3b123ed36d3c436b296dbb2362cd73e307e6d58e1",
+            "strings.js": "49a69064237a0a790f4c3debf83d819194b81be466687a60c4294440bdeb1a12"
+          },
+          "icon": "apps/com.sobabear.electronics/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -886,6 +1059,49 @@
             "strings.js": "b3c66f2e2b69a3912f303687db9e29b53f9ec3bd7821cf337876a8fd50191aa2"
           },
           "icon": "apps/com.sobabear.ip/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:01.978Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.ip",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.ip/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.ip/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16845,
+            "sha256": "4cc02ad7bc2f3ac3d036f1504b0392cbb5bf44dc7c93c8f7080091f1fecdc9a0",
+            "unpackedSize": 45996,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "1f84017ba88910213aaa061e9c36141fe7b9ae5c32d7abddc5279706433b24ff",
+            "app.js": "313c8fb351565d12efecacdc87729019a699f147625fb1eee9386516d1aa7d13",
+            "icon.svg": "83e65d159a4af181e7aa38ee94d78e1647c85a988d149e9414ab82d47439c515",
+            "index.html": "700b56bc45c6a35158cf291597060bcb5007e1fe15105b66c7de2ef46e8cb860",
+            "ip.js": "16347db22e3923d7b85b38eb90a3107192322b6b62355f8807b953f043ff125a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "69f9ba8e429138d23f3c485f8b0c7982e6e9fcc9957eb7d8c1bdecdb2c51461f",
+            "strings.js": "b3c66f2e2b69a3912f303687db9e29b53f9ec3bd7821cf337876a8fd50191aa2"
+          },
+          "icon": "apps/com.sobabear.ip/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -935,6 +1151,50 @@
             "words.js": "8e8324adebf560bf411691f564697bba3305d70139f36d4504c528ef369a6672"
           },
           "icon": "apps/com.sobabear.password/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:02.193Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.password",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.password/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.password/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 20948,
+            "sha256": "145c20d4e613664358fd0f7d4137d411ee969425f3792535a149e2849f133bb5",
+            "unpackedSize": 56303,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "59e5735e54a4f805bbe0593d36369121b2f8ba4beba217ee4b0b990d90416656",
+            "app.js": "ad1f8031644704141c1c1b4036b806c88d7cd11c29b9850cc934a1d565abb4d9",
+            "icon.svg": "8ea39804ac8e485a1eed74a99f30d9c100a923914c5275e64de41190ea293266",
+            "index.html": "23ac2097480cf0f5a8f43114c88f3dce4183617b0b3d512c38903eb0bbc4f382",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "5f879df29e242c835a926cb4638bf05559f3667f84e2d647e0316daefd118940",
+            "password.js": "4ce9608f3c7418b9d89378e62c2ba7170f25a261b42de563118278f6450e0038",
+            "strings.js": "8fad75d4f862113cef639d00c44ec759538324da3742874999c3d190dcc9456b",
+            "words.js": "8e8324adebf560bf411691f564697bba3305d70139f36d4504c528ef369a6672"
+          },
+          "icon": "apps/com.sobabear.password/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -983,6 +1243,49 @@
             "strings.js": "e17f54e4bf5667a21969f7dec0b8922c7a09914f6ca0da43f76566f0949c7cf9"
           },
           "icon": "apps/com.sobabear.regex/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-08T04:58:02.413Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.regex",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Updated store screenshots.",
+            "ko": "스토어 스크린샷을 업데이트했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.regex/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.regex/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 16946,
+            "sha256": "023fa87e548e9aca92b0bd553198735c514ab993d194867b16a74348c3834a79",
+            "unpackedSize": 45621,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0fd5aab8ab9d7165536f7cb73d0ab1ff28bd5b86d4856f399c17cd4b0037a702",
+            "app.js": "ed9123f53f9dff28e87824fc0ba417f0364d4f4181d2fbe83e8c7b5f21e8740c",
+            "icon.svg": "d4f3c42947d5896f7c563f5a6132053ba9f97dc8ca96b4ac59a30aebe49a1202",
+            "index.html": "0dc7a43ef572daeed613f6437fef6d7282ae559bddd0ddb66376534111a935b9",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "6183d5061a508680e005dfbbb58c710ae5f0e80bff1ae0a33ea546b3bf8c4d8f",
+            "regex.js": "b6f978f21b84f7b6bb23a133cd05d4f5239d0e701d1728da4bfe3415cf22bd32",
+            "strings.js": "e17f54e4bf5667a21969f7dec0b8922c7a09914f6ca0da43f76566f0949c7cf9"
+          },
+          "icon": "apps/com.sobabear.regex/1.0.1/web/icon.svg"
         }
       ]
     }

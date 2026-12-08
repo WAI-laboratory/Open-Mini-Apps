@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.color",
   "slug": "color",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Color & Contrast",
     "ko": "색상·대비"
@@ -15,8 +15,8 @@
     "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: HEX/RGB/HSL/OKLCH conversion, WCAG contrast, palettes and color-vision simulation.",
-    "ko": "첫 출시: HEX/RGB/HSL/OKLCH 변환, WCAG 대비, 팔레트, 색각 시뮬레이션."
+    "en": "Updated store screenshots.",
+    "ko": "스토어 스크린샷을 업데이트했어요."
   },
   "category": "developer",
   "tags": [
@@ -36,11 +36,11 @@
   "icon": {
     "symbol": "paintpalette.fill",
     "tint": "#0F8A7A",
-    "url": "apps/com.sobabear.color/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.color/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.color/1.0.0/screenshots/1-light.webp",
-    "apps/com.sobabear.color/1.0.0/screenshots/2-dark.webp"
+    "apps/com.sobabear.color/1.0.1/screenshots/1-light.webp",
+    "apps/com.sobabear.color/1.0.1/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -58,13 +58,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-05T02:23:54.349Z",
+  "publishedAt": "2026-12-08T04:58:01.336Z",
   "package": {
-    "url": "apps/com.sobabear.color/1.0.0/package.zip",
+    "url": "apps/com.sobabear.color/1.0.1/package.zip",
     "size": 18428,
-    "sha256": "0cae0a79c73b4086731ed833ed0e9cf672aab6e8b7ea92f596534ca755875ab1",
+    "sha256": "3d90f66728e4f9cf7cd237c3d30d001f6a3f8115764001fd5156a3a9257a3aa9",
     "unpackedSize": 50430,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.color/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.color/1.0.1/web/index.html"
 }

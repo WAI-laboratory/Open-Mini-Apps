@@ -6,7 +6,8 @@
  * An app can add apps/<slug>/screenshots.js exporting
  * `async (page) => [{ name, before? }]` to drive the page into the states worth
  * showing; otherwise one light and one dark capture of the first screen are
- * taken. Output: apps/<slug>/screenshots/*.webp, which publish
+ * taken. Shots render as a US device (en-US) unless a shot names another
+ * `locale`, so the store never shows the publisher's own Mac language. Output: apps/<slug>/screenshots/*.webp, which publish
  * copies into the release.
  */
 
@@ -22,7 +23,7 @@ async function capture(slug) {
   const server = createServer(slug);
   await new Promise((resolve) => server.listen(0, resolve));
   const { port } = server.address();
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true, args: ['--lang=en-US'] });
   const outDir = path.join(source.dir, 'screenshots');
   fs.mkdirSync(outDir, { recursive: true });
   try {
@@ -33,11 +34,12 @@ async function capture(slug) {
       const page = await browser.newPage();
       await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: shot.scheme || 'light' }]);
-      if (shot.locale) {
-        await page.evaluateOnNewDocument((locale) => {
-          Object.defineProperty(navigator, 'language', { get: () => locale });
-        }, shot.locale);
-      }
+      const locale = shot.locale || 'en-US';
+      await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
+      await page.evaluateOnNewDocument((value) => {
+        Object.defineProperty(navigator, 'language', { get: () => value });
+        Object.defineProperty(navigator, 'languages', { get: () => [value] });
+      }, locale);
       await page.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle0' });
       if (shot.before) await shot.before(page);
       await new Promise((resolve) => setTimeout(resolve, 300));

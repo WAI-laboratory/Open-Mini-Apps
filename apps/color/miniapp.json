@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.color",
   "slug": "color",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Color & Contrast",
     "ko": "색상·대비"
@@ -16,8 +16,8 @@
     "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: HEX/RGB/HSL/OKLCH conversion, WCAG contrast, palettes and color-vision simulation.",
-    "ko": "첫 출시: HEX/RGB/HSL/OKLCH 변환, WCAG 대비, 팔레트, 색각 시뮬레이션."
+    "en": "Updated store screenshots.",
+    "ko": "스토어 스크린샷을 업데이트했어요."
   },
   "category": "developer",
   "tags": [

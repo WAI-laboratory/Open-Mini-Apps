@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Diff &amp; Compare">
+  <rect width="120" height="120" rx="27" fill="#7c3aed"/>
+  <rect x="20" y="26" width="34" height="68" rx="6" fill="none" stroke="#fff" stroke-width="6"/>
+  <rect x="66" y="26" width="34" height="68" rx="6" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M27 44h20M27 58h20M73 44h20M73 58h20M60 76h0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 66l16 16m0-16L52 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>

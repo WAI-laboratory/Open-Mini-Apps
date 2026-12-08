@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.regex",
   "slug": "regex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Regex Lab",
     "ko": "정규식 실험실"
@@ -16,8 +16,8 @@
     "ko": "JavaScript 정규식을 직접 만든 텍스트에 적용해 매치, 캡처 그룹, 이름 있는 그룹, 치환 결과를 확인하세요. 간단한 치트 시트와 예제로 패턴을 만들 수 있고, 입력 제한과 백트래킹 경고로 화면이 멈추지 않게 했어요. 업로드하거나 저장하지 않으며 오프라인에서 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: matches, capture groups, replacement preview and a concise regex cheat sheet.",
-    "ko": "첫 출시: 매치, 캡처 그룹, 치환 미리보기, 정규식 치트 시트."
+    "en": "Updated store screenshots.",
+    "ko": "스토어 스크린샷을 업데이트했어요."
   },
   "category": "developer",
   "tags": [

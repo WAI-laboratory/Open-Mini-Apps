@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.password",
   "slug": "password",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Password Generator",
     "ko": "비밀번호 생성기"
@@ -16,8 +16,8 @@
     "ko": "규칙을 직접 정해 강력한 무작위 비밀번호나 기억하기 쉬운 패스프레이즈를 만드세요. 엔트로피와 현실적인 추측 시간 범위를 보여 주고, 헷갈리는 문자를 제외하거나 각 문자 종류를 하나 이상 포함하게 할 수 있어요. 결과를 복사하거나 가릴 수 있으며, 아무것도 저장하거나 보내지 않아요. 앱을 닫으면 생성한 값은 사라지고, 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: passwords and passphrases with entropy, strength and honest crack-time estimates.",
-    "ko": "첫 출시: 엔트로피·강도·추측 시간과 함께 비밀번호와 패스프레이즈 생성."
+    "en": "Updated store screenshots.",
+    "ko": "스토어 스크린샷을 업데이트했어요."
   },
   "category": "developer",
   "tags": [
