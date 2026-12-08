@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.fluidplayground",
+  "slug": "fluid-playground",
+  "version": "1.0.0",
+  "name": { "en": "Fluid Playground", "ko": "유체 놀이터" },
+  "subtitle": { "en": "Touch, flow, and create", "ko": "손끝에서 흐르는 색" },
+  "description": {
+    "en": "Turn your fingertips into flowing colors. Explore ten hand-tuned fluid worlds, create mesmerizing patterns, and relax with interactive simulations that run entirely offline. Choose Ambient to let slow currents play on their own, Burst to paint with explosions, Flow for constant streams, or Symmetry to mirror every touch. Every world has its own palette, background, glow, and physics; tune them, save your own looks, and capture a moment as a PNG. Made for anyone who likes color, motion, or a quiet moment with their phone. No account, ads, tracking, or network access.",
+    "ko": "손끝으로 흐르는 색을 만들어 보세요. 열 가지 유체 월드를 넘나들며 멋진 무늬를 그리고, 완전히 오프라인으로 동작하는 인터랙티브 시뮬레이션으로 쉬어 갈 수 있어요. 앰비언트는 느린 물결이 스스로 흐르고, 버스트는 색의 폭발을 그리고, 플로우는 끊임없는 흐름을 만들며, 대칭은 모든 터치를 거울처럼 비춰요. 월드마다 색, 배경, 빛 번짐, 물리가 달라서 직접 조율하고 나만의 모습을 저장하고 PNG로 남길 수 있어요. 색과 움직임, 또는 잠깐의 휴식을 좋아하는 누구에게나 어울려요. 계정, 광고, 추적, 네트워크 접속이 없습니다."
+  },
+  "releaseNotes": {
+    "en": "First release: ten worlds, five ways to play, saved looks, and PNG capture.",
+    "ko": "첫 버전: 열 가지 월드, 다섯 가지 놀이 방식, 저장한 모습, PNG 캡처."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "fluid", "fluid simulation", "interactive", "relaxing", "relaxation", "calm", "stress relief", "art", "creative", "colors", "ambient", "screensaver", "canvas", "playground", "visual", "offline",
+    "유체", "유체 시뮬레이션", "인터랙티브", "힐링", "휴식", "명상", "아트", "색", "색놀이", "창작", "앰비언트", "스크린세이버", "캔버스", "놀이터", "오프라인"
+  ],
+  "icon": { "symbol": "water.waves", "tint": "#7C3AED" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Settings, saved worlds, and the onboarding flag stay on this device in the app's own storage. The app makes no network requests and does not collect or share any data.",
+      "ko": "설정, 저장한 월드, 시작 안내 확인 여부는 앱 전용 저장소에만 남아요. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않아요."
+    }
+  },
+  "status": "draft"
+}

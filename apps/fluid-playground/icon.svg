@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A18" />
+      <stop offset="0.55" stop-color="#0D0B22" />
+      <stop offset="1" stop-color="#170D24" />
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" />
+      <stop offset="0.42" stop-color="#6366F1" />
+      <stop offset="0.74" stop-color="#A855F7" />
+      <stop offset="1" stop-color="#F472B6" />
+    </linearGradient>
+    <linearGradient id="flowWarm" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F472B6" />
+      <stop offset="0.55" stop-color="#C084FC" />
+      <stop offset="1" stop-color="#38BDF8" />
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="poolPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F472B6" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#F472B6" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="clip">
+      <rect width="1024" height="1024" rx="228" />
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)" />
+  <g clip-path="url(#clip)">
+    <ellipse cx="280" cy="720" rx="330" ry="300" fill="url(#pool)" />
+    <ellipse cx="790" cy="300" rx="300" ry="270" fill="url(#poolPink)" />
+
+    <g filter="url(#glow)" fill="none" stroke-linecap="round">
+      <path d="M118 700 C 236 470, 386 806, 522 614 C 628 462, 742 518, 906 352" stroke="url(#flow)" stroke-width="148" opacity="0.92" />
+      <path d="M182 394 C 310 250, 404 486, 540 418 C 676 350, 764 224, 892 262" stroke="url(#flowWarm)" stroke-width="86" opacity="0.82" />
+      <path d="M252 830 C 384 706, 502 900, 638 780 C 734 694, 810 690, 892 648" stroke="url(#flow)" stroke-width="58" opacity="0.62" />
+    </g>
+
+    <g fill="none" stroke-linecap="round" opacity="0.5">
+      <path d="M146 680 C 258 476, 386 792, 520 602 C 622 458, 742 510, 880 372" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="12" />
+      <path d="M198 382 C 318 254, 410 472, 540 406 C 662 344, 760 236, 868 268" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="7" />
+    </g>
+
+    <circle cx="856" cy="242" r="54" fill="url(#flowWarm)" opacity="0.66" />
+    <circle cx="878" cy="224" r="18" fill="#FFFFFF" opacity="0.35" />
+  </g>
+</svg>
