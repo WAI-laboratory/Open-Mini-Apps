@@ -8,3 +8,5 @@ dist/
 *.pem
 *.p8
 keys/
+__pycache__/
+*.pyc

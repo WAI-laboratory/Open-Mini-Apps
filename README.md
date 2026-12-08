@@ -288,6 +288,7 @@ Public routes are served at `https://sobabear.com`.
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates` and `source` with CORS and no API key. |
 | [`GET /api/mini-apps/v1/currency/currencies`](https://sobabear.com/api/mini-apps/v1/currency/currencies) and `GET /api/mini-apps/v1/currency/rates` | Cached Frankfurter v2 reference rates for FX Board: the fiat currency list, latest rates, historical dates and grouped time series. CORS, no key. |
+| `GET /api/mini-apps/v1/earthquakes` and `GET /api/mini-apps/v1/eonet` | Validated, edge-cached USGS earthquake and NASA EONET feeds for Earth Live. CORS, no key; the browser copy also uses the public APIs directly. |
 
 The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
 aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
