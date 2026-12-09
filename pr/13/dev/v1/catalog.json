@@ -2,15 +2,15 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "6208422d301a74c8",
+  "revision": "dc71eba79959a681",
   "server": {
-    "name": "ip-10-0-139-119",
+    "name": "runnervmdxvd2",
     "repository": "Open-Mini-Apps"
   },
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-09T14:10:13.918Z",
+    "generatedAt": "2026-12-09T14:52:47.665Z",
     "categories": [
       {
         "id": "utilities",
@@ -80,7 +80,7 @@
           "ko": "땅을 차지하고, 선을 지켜라. 국경의 몰락은 절차적으로 생성되는 세계에서 벌어지는 1인 영토 정복 전략 게임이에요. 수도를 고르고 중립 땅으로 퍼진 뒤, 최대 여덟 개의 AI 세력과 지도를 두고 싸우세요. 병력과 금화를 키우고 도시, 항구, 공장, 방어 초소, 미사일 사일로를 지으며 교역로와 해상 상륙, 핵무기, 5분 동맹과 배신을 활용할 수 있어요. 빠른 시작, 사용자 설정, 네 개의 역사 캠페인(몽골 제국, 로마 제국, 중세 유럽, 세계 정복), 샌드박스가 들어 있어요. 모든 게임은 기기 안에서만 돌아가고 자동 저장되며, 계정이나 광고 없이 오프라인으로 동작하고 세로와 가로 화면에 맞춰져요. 규칙은 OpenFront.io에서 영감을 받았고 코드와 지도, 그림은 이 앱을 위해 새로 만들었으며 OpenFront와 제휴하지 않았어요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-09T14:10:13.920Z"
+          "en": "Local build from 2026-12-09T14:52:47.667Z"
         },
         "category": "games",
         "tags": [
@@ -132,12 +132,12 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-09T14:10:13.920Z",
+        "publishedAt": "2026-12-09T14:52:47.667Z",
         "package": {
-          "url": "apps/borderfall/package.zip?sha256=51bd6d01cd3f344e769c3d32541b42508ef61cd9e9d49aeda1aca7215ff825fc",
-          "size": 84976,
-          "sha256": "51bd6d01cd3f344e769c3d32541b42508ef61cd9e9d49aeda1aca7215ff825fc",
-          "unpackedSize": 327197,
+          "url": "apps/borderfall/package.zip?sha256=6ba30623450f3aa11211a69c69ef9b200404daa29446c7b121ffc3caafcc120b",
+          "size": 85837,
+          "sha256": "6ba30623450f3aa11211a69c69ef9b200404daa29446c7b121ffc3caafcc120b",
+          "unpackedSize": 330314,
           "files": 14
         }
       }
@@ -151,7 +151,7 @@
   "problems": [],
   "pullRequest": {
     "number": 13,
-    "headSha": "007825a005d2c205459293e9cc03d76ddae1579c",
+    "headSha": "73e54420504314c9020a3d475b7a14962aa5e413",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/13",
     "title": "Add Borderfall: a territorial conquest strategy mini-app",
     "author": "sobabear",
