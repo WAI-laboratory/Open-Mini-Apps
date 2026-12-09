@@ -29,6 +29,7 @@ import {
   isComplete,
   landShare,
   launchPlayerNuke,
+  maxTroopsFor,
   playerAllies,
   playerPendingRequest,
   populationOf,
@@ -1191,7 +1192,9 @@ function showGameScreen({ resumed = false } = {}) {
   );
   const landValue = h('strong', { class: 'bf-hud-value' }, '0%');
   const landSub = h('small', { class: 'bf-hud-sub' }, '');
+  const landMeter = h('b');
   const troopsValue = h('strong', { class: 'bf-hud-value' }, '0');
+  const troopsMeter = h('b');
   const goldValue = h('strong', { class: 'bf-hud-value' }, '0');
   const timeValue = h('strong', { class: 'bf-hud-value bf-mono' }, '0:00');
   const speedButton = h(
@@ -1206,8 +1209,8 @@ function showGameScreen({ resumed = false } = {}) {
     h(
       'div',
       { class: 'bf-hud-stats' },
-      h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('land')), landValue, landSub),
-      h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('troops')), troopsValue),
+      h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('land')), landValue, landSub, h('i', { class: 'bf-meter is-land', 'aria-hidden': 'true' }, landMeter)),
+      h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('troops')), troopsValue, h('i', { class: 'bf-meter is-troops', 'aria-hidden': 'true' }, troopsMeter)),
       h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('gold')), goldValue),
       h('div', { class: 'bf-hud-stat' }, h('span', { class: 'bf-hud-label' }, t('timeLabel')), timeValue),
     ),
@@ -1286,6 +1289,9 @@ function showGameScreen({ resumed = false } = {}) {
 
   const thresholdLine = h('span', { class: 'bf-panel-threshold' }, '');
   const allyLine = h('span', { class: 'bf-panel-allies' }, '');
+  const progressFill = h('b');
+  const progressMark = h('em');
+  const standings = h('ol', { class: 'bf-standings' });
   const attackList = h('div', { class: 'bf-attack-list' });
   const dockPanel = h(
     'div',
@@ -1293,9 +1299,12 @@ function showGameScreen({ resumed = false } = {}) {
     h(
       'div',
       { class: 'bf-panel-head' },
-      h('div', null, h('span', { class: 'bf-kicker' }, t('threshold')), thresholdLine, h('small', { class: 'bf-population', 'data-population': '' }, '')),
+      h('div', null, thresholdLine, h('small', { class: 'bf-population', 'data-population': '' }, '')),
       allyLine,
     ),
+    h('div', { class: 'bf-progress-track', 'aria-hidden': 'true' }, progressFill, progressMark),
+    h('h3', { class: 'bf-panel-title' }, t('standings')),
+    standings,
     h('h3', { class: 'bf-panel-title' }, t('activeAttacks')),
     attackList,
     h(
@@ -1363,6 +1372,12 @@ function showGameScreen({ resumed = false } = {}) {
     attackList,
     thresholdLine,
     allyLine,
+    landMeter,
+    troopsMeter,
+    progressFill,
+    progressMark,
+    standings,
+    standingsKey: '',
     pauseVeil,
     endHost,
     last: {},
@@ -1623,11 +1638,18 @@ function updateHud(force = false) {
   hud.gold.textContent = count(human.gold);
   hud.time.textContent = clock(game.tick);
   hud.speed.textContent = `${app.speed}×`;
-  hud.thresholdLine.textContent = t('threshold', { n: threshold });
+  const share = landShare(game, human.id);
+  const max = maxTroopsFor(game, human);
+  hud.landMeter.style.transform = `scaleX(${Math.min(1, share / Math.max(1, threshold)).toFixed(3)})`;
+  hud.troopsMeter.style.transform = `scaleX(${Math.min(1, max > 0 ? human.troops / max : 0).toFixed(3)})`;
+  hud.progressFill.style.width = `${Math.min(100, share).toFixed(1)}%`;
+  hud.progressMark.style.left = `${threshold}%`;
+  hud.thresholdLine.textContent = `${t('land')} ${land}% · ${t('threshold', { n: threshold })}`;
   const population = hud.dockPanel.querySelector('[data-population]');
   if (population) population.textContent = `${t('population')} ${count(populationOf(game, human))}`;
   const allies = playerAllies(game);
-  hud.allyLine.textContent = allies.length ? allies.map((player) => player.name).join(', ') : t('neutralRelation');
+  hud.allyLine.textContent = `${t('alliances')} · ${allies.length ? allies.map((player) => player.name).join(', ') : t('neutralRelation')}`;
+  renderStandings();
   const incoming = game.attacks.some((attack) => attack.defender === human.id && attack.attacker !== human.id);
   hud.root.classList.toggle('is-threatened', incoming);
   hud.attackButton.disabled = game.phase !== 'playing';
@@ -1638,6 +1660,34 @@ function updateHud(force = false) {
   hud.rushCount.textContent = `${rushSeconds}s`;
   renderAttackList();
   updatePauseVeil();
+}
+
+function renderStandings() {
+  const game = app.game;
+  const hud = app.hud;
+  if (!game || !hud || !app.dockOpen) return;
+  const ranked = game.players.filter((player) => player.alive).sort((a, b) => b.tiles - a.tiles || a.id - b.id);
+  const top = ranked.slice(0, 5);
+  const you = ranked.findIndex((player) => player.id === game.humanId);
+  if (you >= 5) top.push(ranked[you]);
+  const lead = Math.max(1, landShare(game, ranked[0]?.id ?? 0));
+  const key = top.map((player) => `${player.id}:${landShare(game, player.id).toFixed(1)}`).join('|') + `:${you}`;
+  if (key === hud.standingsKey) return;
+  hud.standingsKey = key;
+  hud.standings.replaceChildren(
+    ...top.map((player) => {
+      const share = landShare(game, player.id);
+      const rank = ranked.indexOf(player) + 1;
+      return h(
+        'li',
+        { class: `bf-standing ${player.id === game.humanId ? 'is-you' : ''}`, style: `--swatch:${player.color}` },
+        h('span', { class: 'bf-standing-rank' }, String(rank)),
+        h('span', { class: 'bf-standing-name' }, localizedName(player)),
+        h('span', { class: 'bf-standing-bar' }, h('b', { style: `width:${Math.max(2, (share / lead) * 100).toFixed(1)}%` })),
+        h('span', { class: 'bf-standing-land' }, `${share < 1 && share > 0 ? share.toFixed(1) : Math.round(share)}%`),
+      );
+    }),
+  );
 }
 
 function renderAttackList() {
@@ -1684,6 +1734,8 @@ function toggleDock() {
   if (!hud) return;
   app.dockOpen = !app.dockOpen;
   hud.dockPanel.hidden = !app.dockOpen;
+  hud.standingsKey = '';
+  renderStandings();
   hud.dock.classList.toggle('is-open', app.dockOpen);
   hud.root.classList.toggle('is-dock-open', app.dockOpen);
   hud.moreButton.setAttribute('aria-expanded', app.dockOpen ? 'true' : 'false');
@@ -2171,8 +2223,11 @@ function openDiplomacySheet() {
         h('div', { class: 'bf-diplo-copy' },
           h('strong', null, player.name),
           h('small', null, `${t('land')} ${Math.round(landShare(game, player.id))}% · ${t('troops')} ${count(player.troops)}`),
-          h('em', null, t(player.personality === 'aggressive' ? 'aiPersonalityAggressive' : player.personality === 'defensive' ? 'aiPersonalityDefensive' : 'aiPersonalityExpansionist')),
-          h('em', { class: allied ? 'is-ally' : '' }, relationFor(game, player)),
+          h('em', null,
+            t(player.personality === 'aggressive' ? 'aiPersonalityAggressive' : player.personality === 'defensive' ? 'aiPersonalityDefensive' : 'aiPersonalityExpansionist'),
+            ' · ',
+            h('span', { class: allied ? 'is-ally' : '' }, relationFor(game, player)),
+          ),
         ),
         allied
           ? h('button', { type: 'button', class: 'bf-mini-button is-danger', onclick: () => confirmBreakAlliance(player) }, t('breakAlliance'))
@@ -2308,6 +2363,7 @@ function openPauseSheet() {
       h('div', null, h('span', null, t('gold')), h('strong', null, count(human.gold))),
       h('div', null, h('span', null, t('population')), h('strong', null, count(populationOf(game, human)))),
       h('div', null, h('span', null, t('duration')), h('strong', null, clock(game.tick))),
+      h('div', null, h('span', null, t('opponents')), h('strong', null, `${game.players.filter((player) => player.alive && player.id !== human.id).length}/${game.players.length - 1}`)),
     ),
     chipRow(t('theme'), [
       { id: 'system', label: t('themeSystem') },
