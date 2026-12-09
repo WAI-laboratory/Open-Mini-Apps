@@ -57,24 +57,24 @@ the [Runtime 3 host UI bridge](native-host-ui-bridge.md), and the
   is still open.
 - [x] **Camera and scanning.** Shipped in Runtime 4: `camera.capture({ type })` returns a photo or
   video handle from the system camera, and `media.read()` returns an image's pixels; both follow the
-  media rules. Shipped in Runtime 5: `scanner.scanDocument()` returns a PDF handle,
+  media rules. Defined in Runtime 5: `scanner.scanDocument()` returns a PDF handle,
   `text.recognize({ file })` (formerly proposed as `image.recognizeText`) extracts text locally, and
   `scanner.scanCode()` returns the scanned text for the user to act on. The first two follow the media
   rules. Keep camera and microphone requests tied to the selected capture mode.
 - [x] **Location and maps.** `location.getCurrent({ accuracy })` returns one foreground location
-  fix with coordinates and accuracy. Default to approximate and honor the user's setting. Shipped in
+  fix with coordinates and accuracy. Default to approximate and honor the user's setting. Defined in
   Runtime 5, with `location.watch` for live updates while the app is on screen.
   `maps.open({ latitude, longitude })` shipped in Runtime 4.
   [Android location permissions](https://developer.android.com/develop/sensors-and-location/location/permissions)
 - [ ] **Audio.** `audio.record()` uses a visible recording screen and returns a file handle.
   `audio.transcribe({ file })` returns text using on-device recognition where supported.
 - [x] **Reminders and calendar.** `notifications.schedule()` and `notifications.cancel()` manage
-  only the calling mini-app's reminders, with `notifications.list()`; shipped in Runtime 5.
+  only the calling mini-app's reminders, with `notifications.list()`; defined in Runtime 5.
   `calendar.composeEvent()` shipped in Runtime 4.
 - [x] **Contacts.** `contacts.pick({ field })` returns the one phone number or email address the
-  person picked, with the contact's name. Shipped in Runtime 5.
+  person picked, with the contact's name. Defined in Runtime 5.
 - [x] **Device feedback and sensors.** `torch.set()` and `sensors.watch()` (formerly proposed as
-  `sensors.subscribe`) provide flashlight control and foreground motion or compass readings, shipped
+  `sensors.subscribe`) provide flashlight control and foreground motion or compass readings, defined
   in Runtime 5 with `speech.speak()` (`haptics.play()` shipped in Runtime 4). Hardware stops when the
   mini-app closes or leaves the foreground.
 - [ ] **Accessories.** `nfc.scanTag()` and `bluetooth.pickDevice({ service })` launch explicit

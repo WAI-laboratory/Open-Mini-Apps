@@ -197,7 +197,8 @@ operating system provides.
 | `speech.speak` | `native.speech.stop()` (none) | `{}`; stopping when nothing is playing is not an error |
 
 A new `speak` call stops the one playing, and that earlier call resolves `cancelled`. The host
-chooses the voice for `language`, or the device voice when it is omitted.
+chooses the voice for `language`, or the device voice when it is omitted. When speech cannot start
+(no voice or speech engine is ready), the call resolves `error` with `unavailable`.
 
 ### Contacts
 
@@ -212,7 +213,7 @@ Contacts access, so the app cannot read or search the address book.
 
 | Permission | Call | Value on success |
 | --- | --- | --- |
-| `torch.set` | `native.torch.set({ on, level? })`: `on` is a boolean; `level` is 0.1–1 and defaults to 1 | `{ on, level }`. `level` is 1 on a device that cannot set the strength |
+| `torch.set` | `native.torch.set({ on, level? })`: `on` is a boolean; `level` is 0.1–1 and defaults to 1 | `{ on, level }`. `level` is the level the hardware set: 1 on a device that cannot set the strength, and on iOS the requested level capped at the torch's maximum |
 
 Turning the torch on needs a tap. Turning it off does not. If another app is using the camera or
 torch, the call resolves `error` with `unavailable`. A device with no torch leaves `torch.set` out
@@ -247,14 +248,16 @@ only when the matching permission is declared and offered.
 | `sensor` | Heading: `{ sensor: "heading", magneticHeading, trueHeading?, accuracy }`. Motion: `{ sensor: "motion", alpha, beta, gamma, x, y, z }` | `sensors.watch` |
 | `notification` | `{ id }`, when the person opened the app from one of this mini-app's reminders | `notifications.schedule` |
 
-- Headings are in degrees. `trueHeading` is present only where the host has a location fix to
-  correct with (iOS needs location already authorized).
+- Headings are in degrees. `trueHeading` is present only after the app was allowed location (the
+  host's location consent), and only where the host has a location fix to correct with. Without
+  location consent the event carries `magneticHeading` only.
 - Motion `alpha`, `beta` and `gamma` are in degrees, and `x`, `y` and `z` are the acceleration of
   the person's movement in m/s² with gravity removed. Axes and angles follow the W3C DeviceOrientation
   and DeviceMotion events, so code written for them works unchanged.
 - If the person turns location off for the app in Settings while a watch runs, the app gets one
-  `location` event with `{ error: "permission_denied" }` and the watch ends. A later `watch` call asks
-  again.
+  `location` event with `{ error: "permission_denied" }` and the watch ends. A later `watch` or
+  `getCurrent` call resolves `denied` / `permission_denied` until the person allows location again,
+  in system Settings or in the app's info screen in the host.
 
 ## Using a handle with files and sharing
 
@@ -300,7 +303,7 @@ picker, `speech.speak`, turning the torch on, `location.getCurrent`, `location.w
   starts them again from a tap.
 - Closing the mini-app, or reloading its page, ends everything it started.
 - Uninstalling the mini-app ends everything, and also removes its pending reminders and its
-  consent grants. Keeping the app's data when removing it does not keep reminders.
+  consent answers. Keeping the app's data when removing it does not keep reminders.
 - Only one system sheet shows at a time: the scanner, the document camera, the contact picker or a
   consent sheet. A second call while one is open resolves `error` with `busy`.
 
@@ -333,11 +336,13 @@ Results use the [media bridge's statuses](native-media-bridge.md#results-and-lim
 | `cancelled` | The person closed the scanner, camera or picker, or speech was stopped or replaced. |
 | `denied` | With a `code`: `user_action_required` (no tap), `foreground_required` (the app is not on screen), or `permission_denied` (the person declined the host's sheet or the system permission, or turned access off). Like `error`, it carries `code`, as in `{ status: "denied", code: "user_action_required" }`. |
 | `unsupported` | The package, host build or device lacks the operation. It is not in `capabilities`. |
-| `error` | With a `code`: `invalid_argument`, `busy`, `unavailable`, `timeout`, `limit_reached`, or `wrong_media_type`. |
+| `error` | With a `code`: `invalid_argument`, `busy`, `unavailable`, `timeout`, `limit_reached`, `wrong_media_type`, or, from `scanner.scanDocument`, the media bridge's `session_limit` and `file_too_large`. |
 
 `permission_denied`, `timeout` and `limit_reached` are new in Runtime 5. `unavailable` covers a
-fix that cannot be had (Location Services off), a torch or camera in use by another app, or a system
-service that failed.
+fix that cannot be had (Location Services off), a torch or camera in use by another app, speech
+that could not start (no voice or speech engine), or a system service that failed. `session_limit` and
+`file_too_large` come from `scanner.scanDocument` when the scanned PDF would not fit the media
+session's limits, exactly as the [media bridge](native-media-bridge.md#results-and-limits) reports them.
 
 | Item | Limit |
 | --- | --- |
@@ -348,9 +353,10 @@ service that failed.
 | `speech.speak` | `text` 4,000; `rate` 0.5–2 |
 | `torch.set` | `level` 0.1–1 |
 | `sensors.watch` | `intervalMs` 50–1,000, default 100 |
+| Calls waiting at once | up to 32 device calls may wait for a reply at the same time; a host may refuse more with `error` / `busy`. 32 is the most a host allows, so an app can schedule all 16 of its reminders in parallel |
 
 A device that cannot run an operation (no torch, no compass or motion sensor, no camera for
-scanning, no Google Play services for the Google-provided scanners and text recognition) leaves it
+scanning, no speech engine, no Google Play services for the Google-provided scanners and text recognition) leaves it
 out of `capabilities`, and a call resolves `unsupported`.
 
 ## Browser fallback

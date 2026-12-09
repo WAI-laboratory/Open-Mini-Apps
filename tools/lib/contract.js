@@ -98,9 +98,11 @@ const DATA_PERMISSIONS = [
  * Runtime 5 device operations (docs/native-device-bridge.md): the device's
  * location once or as a watch, local reminders, scanning a QR code or barcode and
  * a document, text recognition in an image, speaking text, picking one contact,
- * the torch and motion sensors. Every one asks the person (a consent sheet and
- * the system permission) and none carries the media rules except the two that
- * expose the content of photos and documents, listed in CAPTURE_PERMISSIONS.
+ * the torch and motion sensors. Only location and reminders show the host's
+ * consent sheet (before their system permission); scanners, text recognition and
+ * contacts rely on the person's own scan or pick, and torch, speech and sensors
+ * need no consent. None carries the media rules except the two that expose the
+ * content of photos and documents, listed in CAPTURE_PERMISSIONS.
  * Location, contacts, scanning codes, reminders, speech, torch and sensors keep
  * network access and a widget: weather, nearby-search and QR-link apps need them.
  */

@@ -54,7 +54,7 @@ A runtime 5 package declares permissions in `miniapp.json`. The host must:
 8. Add `location`, `sensor` and `notification` to the event names `native.on` accepts, each only when
    its permission is offered.
 9. Stop the location watch, sensors, speech and torch on `pause`; restart the watch and sensors on
-   `resume`; end everything on close or reload; remove reminders and consent grants on uninstall.
+   `resume`; end everything on close or reload; remove reminders and consent answers on uninstall.
 
 The operations:
 
@@ -202,7 +202,8 @@ Platform differences:
   are Google Play services screens and ask for nothing.
 - **Precise location.** iOS may show the temporary-full-accuracy prompt; Android shows its
   precise-or-approximate choice. Both report what was granted in `precise`.
-- **Torch strength.** Android sets it from API 33; elsewhere `level` is 1.
+- **Torch strength.** Android sets it from API 33; elsewhere `level` is 1. iOS returns the requested
+  level capped at the torch's maximum.
 - **Without Google Play services.** Android leaves `scanner.scanCode`, `scanner.scanDocument` and
   `text.recognize` out of `capabilities`. Location, reminders, speech, contacts, torch and sensors
   keep working.
@@ -228,8 +229,11 @@ Result shapes:
 { "status": "cancelled" }
 { "status": "denied", "code": "user_action_required" | "foreground_required" | "permission_denied" }
 { "status": "unsupported" }
-{ "status": "error", "code": "invalid_argument" | "busy" | "unavailable" | "timeout" | "limit_reached" | "wrong_media_type" }
+{ "status": "error", "code": "invalid_argument" | "busy" | "unavailable" | "timeout" | "limit_reached" | "wrong_media_type" | "session_limit" | "file_too_large" }
 ```
+
+`session_limit` and `file_too_large` come only from `scanner.scanDocument` (the media bridge's codes).
+Up to 32 device calls may wait for a reply at once; a host may answer more with `busy`.
 
 ## Device test matrix
 
@@ -255,7 +259,8 @@ Play services.
 
 1. **Location permission revoked while watching.** Start `location.watch`, then turn location off for
    the app in Settings. The app gets one `location` event `{ error: "permission_denied" }`, the watch
-   ends, and a later `watch` asks again.
+   ends, and a later `watch` or `getCurrent` is `denied` / `permission_denied` until location is
+   allowed again in system Settings or the app's info screen.
 2. **Pause with everything running.** With the torch on, speech playing, a location watch and both
    sensors, pause the app. All of it stops. On resume only the watch and the sensors restart.
 3. **Uninstall with pending reminders.** Schedule two reminders, uninstall the mini-app (keep its data

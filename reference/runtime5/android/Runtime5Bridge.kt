@@ -26,6 +26,7 @@ package com.sobabear.openminiapp.runtime5
 
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
+import kotlin.coroutines.cancellation.CancellationException
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -125,6 +126,9 @@ class Runtime5Bridge(
             }
         } catch (failure: Failure) {
             failure.result
+        } catch (cancelled: CancellationException) {
+            // A cancelled coroutine must stay cancelled, never turn into a result.
+            throw cancelled
         } catch (_: Exception) {
             error("unavailable")
         }
