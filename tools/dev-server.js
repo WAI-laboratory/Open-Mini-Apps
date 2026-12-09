@@ -81,7 +81,8 @@ const problemLines = (error) =>
  * host can show them.
  */
 class DevBuilds {
-  constructor({ paths = platform.pathsFor(), slugs = [] } = {}) {
+  /** `slugs: null` serves every app; an empty array serves none (an empty pull request preview). */
+  constructor({ paths = platform.pathsFor(), slugs = null } = {}) {
     this.paths = paths;
     this.slugs = slugs;
     this.cache = new Map();
@@ -89,7 +90,7 @@ class DevBuilds {
 
   folders() {
     const all = appFolders(this.paths);
-    if (!this.slugs.length) return all;
+    if (this.slugs === null) return all;
     const unknown = this.slugs.filter((slug) => !all.includes(slug));
     if (unknown.length) throw new ContractError(`Unknown app: ${unknown.join(', ')}`);
     return all.filter((slug) => this.slugs.includes(slug));
@@ -323,7 +324,7 @@ function addressesFor(port, bindHost) {
   return list;
 }
 
-function createDevServer({ slugs = [], paths = platform.pathsFor(), quiet = false } = {}) {
+function createDevServer({ slugs = null, paths = platform.pathsFor(), quiet = false } = {}) {
   const builds = new DevBuilds({ paths, slugs });
   builds.folders(); // fail early on an unknown slug
   const waiting = new Set();
@@ -437,7 +438,7 @@ function createDevServer({ slugs = [], paths = platform.pathsFor(), quiet = fals
   return server;
 }
 
-function serve({ slugs = [], port = 4310, host = '0.0.0.0' } = {}) {
+function serve({ slugs = null, port = 4310, host = '0.0.0.0' } = {}) {
   const server = createDevServer({ slugs });
   return new Promise((resolve, reject) => {
     server.once('error', reject);
