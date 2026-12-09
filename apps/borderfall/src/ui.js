@@ -240,7 +240,7 @@ export function openSheet({ title, body, actions = [], onClose = null, dismissib
   });
   document.body.append(dialog);
   dialog.showModal();
-  const api = { dialog, close, body: content };
+  const api = { dialog, close, body: content, dismissible };
   dialog.__borderfallSheet = api;
   return api;
 }

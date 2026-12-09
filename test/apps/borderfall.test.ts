@@ -8,8 +8,10 @@ import {
   canLaunchNuke,
   canPlaceBuilding,
   canPlayerAttack,
+  buildingProgress,
   costFor,
   createGame,
+  effectiveLevel,
   isComplete,
   landShare,
   launchPlayerNuke,
@@ -432,6 +434,75 @@ describe('Borderfall simulation', () => {
     }
     expect(Array.from(a.owner)).toEqual(Array.from(b.owner));
     expect(a.rng).toBe(b.rng);
+  });
+
+  test('upgrading a city keeps its current bonus and restarts the progress bar', () => {
+    const world = generateWorld({ seed: 42, type: 'world', size: 'small' });
+    const state: any = createGame({ world, humanSpawn: -1, opponents: 1, difficulty: 'easy', startingGold: 2_000_000, seed: 42 });
+    passLandRush(state);
+    const human = state.players[0];
+    let built: any = null;
+    for (let tile = 0; tile < state.owner.length && !built; tile += 1) {
+      if (state.owner[tile] !== 0) continue;
+      const result: any = buildAt(state, 0, 'city', tile);
+      if (result.ok) built = result.building;
+    }
+    expect(built).toBeTruthy();
+    while (!isComplete(state, built)) step(state);
+    const capBefore = maxTroopsFor(state, human);
+    human.troops = capBefore;
+    expect(upgradeBuilding(state, 0, built.id).ok).toBe(true);
+    expect(buildingProgress(state, built)).toBeLessThan(0.1);
+    expect(effectiveLevel(state, built)).toBe(1);
+    step(state);
+    // The cap did not drop while level 2 is under construction, so no troops vanish.
+    expect(maxTroopsFor(state, human)).toBeGreaterThanOrEqual(capBefore);
+    expect(human.troops).toBeGreaterThan(capBefore * 0.97);
+    while (!isComplete(state, built)) step(state);
+    expect(effectiveLevel(state, built)).toBe(2);
+    expect(maxTroopsFor(state, human)).toBeGreaterThan(capBefore);
+  });
+
+  test('troops above a lowered cap bleed away instead of vanishing at once', () => {
+    const world = generateWorld({ seed: 7, type: 'world', size: 'duel' });
+    const state: any = createGame({ world, humanSpawn: -1, opponents: 1, seed: 7 });
+    passLandRush(state);
+    const human = state.players[0];
+    const cap = maxTroopsFor(state, human);
+    human.troops = cap * 2;
+    step(state);
+    expect(human.troops).toBeGreaterThan(cap * 1.9);
+    for (let i = 0; i < 600; i += 1) step(state);
+    expect(human.troops).toBeLessThan(cap * 1.05);
+  });
+
+  test('a transport boat never leaves its owner with negative troops', () => {
+    const world = generateWorld({ seed: 3, type: 'archipelago', size: 'small' });
+    const state: any = createGame({ world, humanSpawn: -1, opponents: 2, startingGold: 2_000_000, seed: 3 });
+    passLandRush(state);
+    const human = state.players[0];
+    let port: any = null;
+    for (let tile = 0; tile < state.owner.length && !port; tile += 1) {
+      if (state.owner[tile] !== 0) continue;
+      const result: any = buildAt(state, 0, 'port', tile);
+      if (result.ok) port = result.building;
+    }
+    expect(port).toBeTruthy();
+    while (!isComplete(state, port)) step(state);
+    let target = -1;
+    for (let tile = 0; tile < state.owner.length && target < 0; tile += 1) {
+      if (state.owner[tile] === 0 || !claimable(world, tile)) continue;
+      if (canPlayerAttack(state, tile).mode === 'boat') target = tile;
+    }
+    expect(target).toBeGreaterThanOrEqual(0);
+    human.troops = 800;
+    const small: any = startPlayerBoat(state, target, 1);
+    expect(small.ok).toBe(false);
+    expect(human.troops).toBe(800);
+    human.troops = 5_000;
+    const ok: any = startPlayerBoat(state, target, 1);
+    expect(ok.ok).toBe(true);
+    expect(human.troops).toBeGreaterThanOrEqual(500);
   });
 });
 

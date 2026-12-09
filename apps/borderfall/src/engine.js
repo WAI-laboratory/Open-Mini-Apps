@@ -229,9 +229,7 @@ export function maxTroopsFor(state, player) {
   if (state.config.sandbox && state.config.unlimited) return 1_000_000_000;
   let cityLevels = 0;
   for (const building of state.buildings) {
-    if (building.owner === player.id && building.type === 'city' && isComplete(state, building)) {
-      cityLevels += building.level;
-    }
+    if (building.owner === player.id && building.type === 'city') cityLevels += effectiveLevel(state, building);
   }
   const base = 2 * (Math.pow(Math.max(1, player.tiles), 0.6) * 1000 + 50_000) + cityLevels * COMMAND.cityTroopBonus;
   if (player.isHuman) return base;
@@ -241,6 +239,9 @@ export function maxTroopsFor(state, player) {
 
 export function troopGrowthFor(state, player) {
   const max = maxTroopsFor(state, player);
+  // Above the cap (a city was lost, or land shrank) troops bleed away over a
+  // few seconds instead of vanishing in a single tick.
+  if (player.troops > max) return -Math.max(1, (player.troops - max) * 0.01);
   if (player.troops >= max) return 0;
   let add = 10 + Math.pow(Math.max(1, player.troops), 0.73) / 4;
   add *= 1 - player.troops / max;
@@ -255,8 +256,8 @@ export function goldRateFor(state, player) {
   if (state.config.sandbox && state.config.unlimited) return 10_000;
   let rate = player.isHuman ? COMMAND.humanGoldPerTick : COMMAND.botGoldBase;
   for (const building of state.buildings) {
-    if (building.owner !== player.id || building.type !== 'factory' || !isComplete(state, building)) continue;
-    rate += COMMAND.factoryGoldPerTick * building.level;
+    if (building.owner !== player.id || building.type !== 'factory') continue;
+    rate += COMMAND.factoryGoldPerTick * effectiveLevel(state, building);
   }
   if (!player.isHuman) {
     const profile = DIFFICULTY[player.difficulty] || DIFFICULTY.normal;
@@ -267,6 +268,16 @@ export function goldRateFor(state, player) {
 
 export function isComplete(state, building) {
   return state.tick >= building.completeAt;
+}
+
+/**
+ * The level a building contributes right now. A new building gives nothing
+ * until it is finished; an upgrade keeps paying the previous level while the
+ * next one is under construction, so upgrading never costs what you had.
+ */
+export function effectiveLevel(state, building) {
+  if (isComplete(state, building)) return building.level;
+  return Math.max(0, building.level - 1);
 }
 
 export function buildingProgress(state, building) {
@@ -305,7 +316,7 @@ export function populationOf(state, player) {
   if (!player) return 0;
   let cityLevels = 0;
   for (const building of state.buildings) {
-    if (building.owner === player.id && building.type === 'city' && isComplete(state, building)) cityLevels += building.level;
+    if (building.owner === player.id && building.type === 'city') cityLevels += effectiveLevel(state, building);
   }
   return Math.floor(player.tiles * 1200 + cityLevels * 25_000);
 }
@@ -718,6 +729,7 @@ export function upgradeBuilding(state, playerId, buildingId, events = []) {
   if (player.gold < cost) return { ok: false, reason: 'gold', cost };
   player.gold -= cost;
   building.level += 1;
+  building.startedAt = state.tick;
   building.completeAt = state.tick + (state.config.instantBuild ? 0 : Math.floor(type.buildTicks * 0.75));
   events.push({ type: 'upgraded', building, owner: playerId, cost });
   return { ok: true, building, cost };
@@ -761,8 +773,9 @@ function startBoat(state, playerId, targetTile, troops, events) {
   if (!port) return { ok: false, reason: 'no-port' };
   const distance = Math.sqrt(distSq(state.world, port.tile, targetTile));
   if (distance > COMMAND.boatRange) return { ok: false, reason: 'too-far' };
-  troops = Math.floor(Math.max(MIN_TROOPS, Math.min(troops, player.troops - 500)));
-  if (troops < MIN_TROOPS) return { ok: false, reason: 'troops' };
+  // A boat always leaves 500 troops at home and never carries fewer than 500.
+  troops = Math.floor(Math.min(Math.max(MIN_TROOPS, troops), player.troops - 500));
+  if (!(troops >= MIN_TROOPS)) return { ok: false, reason: 'troops' };
   player.troops -= troops;
   const boat = {
     id: state.next.boat++,
@@ -804,7 +817,7 @@ function landBoat(state, boat, events) {
   let landing = boat.troops;
   const landingLoss = Math.min(landing * 0.12, 5000);
   landing -= landingLoss;
-  events.push({ type: 'landing', tile: target, owner: boat.owner, defender: targetOwner });
+  events.push({ type: 'landing', tile: target, owner: boat.owner, defender: targetOwner, troops: Math.floor(landing) });
   captureTile(state, boat.owner, target, events);
   const focus = target;
   const seeds = neighbors(state.world, target).filter((next) => state.owner[next] === targetOwner && tileFree(state.world, next));
@@ -820,6 +833,7 @@ function landBoat(state, boat, events) {
       active: true,
       createdTick: state.tick,
       captures: 1,
+      maxCaptures: targetOwner === -1 ? (attacker.isHuman ? 180 : 90) : Number.MAX_SAFE_INTEGER,
       free: false,
       beachhead: true,
       source: target,
@@ -868,10 +882,10 @@ function spawnTradeShips(state, events) {
     if (!destinations.length) continue;
     const destination = pick(state, destinations);
     const distance = Math.sqrt(distSq(state.world, port.tile, destination.tile));
-    const level = port.level || 1;
+    const level = Math.max(1, effectiveLevel(state, port));
     let factories = 0;
     for (const building of state.buildings) {
-      if (building.owner === port.owner && building.type === 'factory' && isComplete(state, building)) factories += building.level;
+      if (building.owner === port.owner && building.type === 'factory') factories += effectiveLevel(state, building);
     }
     const value = Math.floor((650 + distance * 9) * (0.7 + level * 0.3) * (1 + factories * 0.08));
     state.tradeShips.push({
@@ -955,7 +969,7 @@ function launchNuke(state, playerId, typeId, targetTile, events) {
     targetOwner: state.owner[targetTile],
   };
   state.missiles.push(missile);
-  events.push({ type: 'nukeLaunched', missile, owner: playerId, target: targetTile, nuke: typeId });
+  events.push({ type: 'nukeLaunched', missile, owner: playerId, target: targetTile, targetOwner: missile.targetOwner, nuke: typeId });
   return { ok: true, missile };
 }
 
@@ -1005,6 +1019,8 @@ function nukeImpact(state, missile, events) {
     type: 'nukeImpact',
     tile: missile.to,
     owner: missile.owner,
+    targetOwner: missile.targetOwner,
+    hit: [...affected.keys()],
     nuke: missile.type,
     inner: type.inner,
     outer: type.outer,
@@ -1072,7 +1088,7 @@ function pruneDiplomacy(state, events) {
   for (const request of [...state.allianceRequests]) {
     if (state.tick < request.expiresAt) continue;
     state.allianceRequests = state.allianceRequests.filter((entry) => entry.id !== request.id);
-    events.push({ type: 'allianceExpired', from: request.from, to: request.to });
+    events.push({ type: 'allianceRequestExpired', request: request.id, from: request.from, to: request.to });
   }
   for (const alliance of [...state.alliances]) {
     if (state.tick < alliance.expiresAt) continue;
@@ -1603,7 +1619,7 @@ export function step(state) {
         player.troops = maxTroopsFor(state, player);
         player.gold = Math.max(player.gold, 2_000_000);
       } else {
-        player.troops = Math.min(maxTroopsFor(state, player), player.troops + troopGrowthFor(state, player));
+        player.troops = Math.max(0, player.troops + troopGrowthFor(state, player));
         player.gold += goldRateFor(state, player);
       }
       expandOnce(state, player, events);
@@ -1623,7 +1639,7 @@ export function step(state) {
       player.troops = maxTroopsFor(state, player);
       player.gold = Math.max(player.gold, 2_000_000);
     } else {
-      player.troops = Math.min(maxTroopsFor(state, player), player.troops + troopGrowthFor(state, player));
+      player.troops = Math.max(0, player.troops + troopGrowthFor(state, player));
       player.gold += goldRateFor(state, player);
     }
   }

@@ -81,7 +81,9 @@ renderer reads the game but never mutates it; `app.js` owns the document and per
   newly adjacent target tiles. Neutral claims are capped (180 tiles for the human, 90 for AI) so a
   single tap is a meaningful push, not a map-wide sweep. Defenders lose `troops / tiles` per tile;
   attackers pay a terrain-and-ratio cost. Defense posts multiply attacker loss by 5 and tile cost by
-  3. Fallout and traitor status also weaken defense.
+  3. Fallout makes a tile costlier to take (×2.5); a recent traitor defends at half strength.
+- Above the cap (after losing a city or land) troops bleed off 1% of the excess per tick rather than
+  vanishing at once. An upgrade keeps paying the previous level until the new one is finished.
 - Economy: gold per tick, city troop caps, ports generate trade ships and gold on arrival, factories
   add income and trade value, silos unlock atom and hydrogen bombs. Transport ships carry troops to
   coastal targets; the nearest port must have a clear straight water line.

@@ -704,10 +704,26 @@ function showAbout() {
       'div',
       { class: 'bf-about-links' },
       h('a', { class: 'bf-foot-link', href: 'https://openfront.io', target: '_blank', rel: 'noreferrer' }, `${t('sourceLink')} ↗`),
-      h('a', { class: 'bf-foot-link', href: 'notice.txt', target: '_blank' }, 'NOTICE'),
+      h('button', { type: 'button', class: 'bf-foot-link', onclick: showNotice }, 'NOTICE'),
     ),
   );
   openModal({ title: t('aboutTitle'), body, actions: [{ label: t('done'), kind: 'primary' }] });
+}
+
+/** Shows the packaged notice in place: a new window does nothing in most WebViews. */
+async function showNotice() {
+  let text = '';
+  try {
+    const response = await fetch('notice.txt');
+    if (response.ok) text = await response.text();
+  } catch {
+    // Fall through to the link below.
+  }
+  const body = text
+    ? h('pre', { class: 'bf-notice' }, text)
+    : h('a', { class: 'bf-foot-link', href: 'notice.txt' }, 'notice.txt');
+  closeSheet();
+  openModal({ title: 'NOTICE', body, actions: [{ label: t('done'), kind: 'primary' }] });
 }
 
 // MARK: - Setup
@@ -1484,8 +1500,13 @@ function handleGameEvents(events) {
         pushNews(t('nukeLaunchedBy', { name: nameOf(game, event.owner), target: nameOf(game, event.targetOwner) }));
       }
     } else if (event.type === 'nukeImpact') {
-      if (event.owner === humanId || event.targetOwner === humanId) {
-        pushNews(t('nukeIncoming', { name: nameOf(game, event.owner) }));
+      const hitHuman = event.targetOwner === humanId || (event.hit || []).includes(humanId);
+      if (event.owner === humanId) {
+        pushNews(t('nukeIncoming', { name: nameOf(game, event.targetOwner) }));
+        showHaptic('heavy');
+      } else if (hitHuman) {
+        showAlert(t('nukeHitYou', { name: nameOf(game, event.owner) }), 'danger', 3600);
+        pushNews(t('nukeHitYou', { name: nameOf(game, event.owner) }));
         showHaptic('heavy');
       }
     } else if (event.type === 'tradeArrived') {
@@ -1505,6 +1526,16 @@ function handleGameEvents(events) {
       if (event.from === humanId || event.to === humanId) {
         const other = event.from === humanId ? event.to : event.from;
         toast(t('allianceDeclined', { name: nameOf(game, other) }));
+      }
+    } else if (event.type === 'allianceRequestExpired') {
+      if (event.to === humanId) {
+        if (app.offerSheet && app.offerShownFor === event.request) {
+          app.offerSheet.close();
+          app.offerSheet = null;
+        }
+        toast(t('allianceOfferExpired', { name: nameOf(game, event.from) }));
+      } else if (event.from === humanId) {
+        toast(t('allianceDeclined', { name: nameOf(game, event.to) }));
       }
     } else if (event.type === 'allianceExpired') {
       if (event.from === humanId || event.to === humanId) {
@@ -2182,10 +2213,12 @@ function answerOffer(requestId, accept) {
   const game = app.game;
   if (!game) return;
   const events = [];
-  answerAllianceRequest(game, requestId, accept, events);
+  const result = answerAllianceRequest(game, requestId, accept, events);
+  if (!result.ok && accept) toast(t('allyLimit'));
   app.renderer?.handleEvents(events, performance.now());
   handleGameEvents(events);
   app.offerShownFor = null;
+  app.offerSheet = null;
   showHaptic(accept ? 'light' : 'warning');
   closeSheet();
   updateHud(true);
@@ -2239,10 +2272,13 @@ function maybeShowAllianceOffer() {
     ),
     h('p', { class: 'bf-copy' }, t('allianceOfferBody', { name: from.name })),
   );
-  openGameSheet({
+  app.offerSheet = openGameSheet({
     title: t('allianceOffer'),
     body,
     dismissible: false,
+    onClose: () => {
+      app.offerSheet = null;
+    },
     actions: [
       { label: t('decline'), kind: 'ghost', onClick: () => { answerOffer(request.id, false); } },
       { label: t('accept'), kind: 'primary', onClick: () => { answerOffer(request.id, true); } },
@@ -2521,14 +2557,20 @@ if (native?.on) {
       app.lastFrame = performance.now();
     });
     native.on('back', () => {
+      if (app.sheetOpen && app.sheet) {
+        if (app.sheet.dismissible !== false) closeSheet();
+        return;
+      }
       if (app.screen === 'game') {
         if (app.resultRecorded) showHome();
         else openPauseSheet();
       } else if (app.screen === 'home') {
         host.close();
       } else if (app.screen === 'spawn') {
-        if (app.pending?.config.mode === 'campaign') showCampaigns();
-        else showHome();
+        const mode = app.pending?.config.mode;
+        app.pending = null;
+        if (mode === 'campaign') showCampaigns();
+        else openSetup(mode === 'quick' ? 'quick' : mode === 'sandbox' ? 'sandbox' : 'custom');
       } else if (app.screen === 'setup' || app.screen === 'campaigns') {
         showHome();
       }
