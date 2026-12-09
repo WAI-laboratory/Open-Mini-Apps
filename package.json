@@ -12,7 +12,7 @@
     "miniapps": "node tools/cli.js",
     "verify": "node tools/cli.js verify",
     "test": "jest",
-    "test:browser": "MINIAPPS_BROWSER=1 jest test/browser.test.ts test/ecosystem-apps.browser.test.ts",
+    "test:browser": "MINIAPPS_BROWSER=1 jest test/browser.test.ts test/ecosystem-apps.browser.test.ts test/apps/borderfall.browser.test.ts",
     "build": "node tools/site.js",
     "dev": "node tools/site.js && wrangler dev --infer-origin-from-routes=false",
     "deploy": "node tools/site.js && wrangler deploy"

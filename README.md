@@ -92,9 +92,10 @@ Screenshots from Snapnote on an iPhone simulator using the live catalog.
 | **Periodic Table & Chemistry** | 118 elements, molar mass, dilution, pH and the ideal gas law. | Education |
 | **Electronics & Engineering** | Ohm's law, resistor color codes, LED resistors, voltage dividers and unit conversions. | Education |
 | **Earth Live** | USGS earthquakes and NASA EONET wildfires, volcanoes, storms, floods and more on one map, with filters, insights, saved views and an offline cache. | Education |
+| **Borderfall** | A single-player territorial conquest strategy game on procedural maps: expand, build, trade, ally, betray, and fight AI realms to 80% of the land. Four campaigns, custom matches, sandbox, autosave and a full report. | Games |
 | **Media Prep** (draft) | Resizes and converts photos and trims videos on the device. Draft example of a Runtime 2 app. | Utilities |
 
-The public catalog currently carries the Runtime 1 tools. **Media Prep** is a draft example and not
+The public catalog carries the published tools. **Media Prep** is a draft example and not
 published yet.
 
 ## Build a mini-app in five minutes
