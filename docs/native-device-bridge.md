@@ -155,6 +155,14 @@ operating system provides.
   reminders, because iOS allows only 64 pending requests in total.
 - `repeat` fires again at the same time of day (`daily`) or on the same day of the week and time
   (`weekly`). The app cancels a repeating reminder with `cancel`.
+- A repeating reminder also has a nearer window for `at`. With `repeat: "daily"`, `at` must be no
+  later than 24 hours from now. With `repeat: "weekly"`, no later than 7 days from now. Otherwise
+  the call resolves `error` with `invalid_argument`. The first fire is `at`, and later fires repeat
+  at the same local time (and on the same weekday for `weekly`).
+- Repeating reminders fire at minute precision; seconds are dropped.
+- `notifications.list` returns the `at` that was scheduled, not the next fire time.
+- The host checks `at` when it schedules the reminder, which comes after any consent sheet or
+  system prompt. A call with a bad `at` can therefore show those prompts first.
 - An app sees and cancels only its own reminders.
 - Reminders always show the mini-app's name. The app cannot set the notification's app name or
   icon, so a reminder never looks like it came from the host itself or from another mini-app.
@@ -348,12 +356,12 @@ session's limits, exactly as the [media bridge](native-media-bridge.md#results-a
 | --- | --- |
 | `getCurrent` | `maxAgeMs` 0–600,000; `timeoutMs` 1,000–30,000, default 15,000 |
 | `watch` | one per app; `distanceFilter` 5–1,000 m, default 10 |
-| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64; `title` 1–64; `body` 0–240; `at` from 60 s to 366 days ahead |
+| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64; `title` 1–64; `body` 0–240; `at` from 60 s to 366 days ahead (no later than 24 h for `daily`, 7 days for `weekly`) |
 | `scanDocument` | 1–20 pages, default 10 |
 | `speech.speak` | `text` 4,000; `rate` 0.5–2 |
 | `torch.set` | `level` 0.1–1 |
 | `sensors.watch` | `intervalMs` 50–1,000, default 100 |
-| Calls waiting at once | up to 32 device calls may wait for a reply at the same time; a host may refuse more with `error` / `busy`. 32 is the most a host allows, so an app can schedule all 16 of its reminders in parallel |
+| Calls waiting at once | Hosts accept at least 32 outstanding device calls; a host may answer more with `error` / `busy` |
 
 A device that cannot run an operation (no torch, no compass or motion sensor, no camera for
 scanning, no speech engine, no Google Play services for the Google-provided scanners and text recognition) leaves it

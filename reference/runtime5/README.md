@@ -214,7 +214,7 @@ Platform differences:
 | --- | --- |
 | `getCurrent` | `maxAgeMs` 0–600,000 (default 0); `timeoutMs` 1,000–30,000 (default 15,000) |
 | `watch` | one per app, a second call replaces it; `distanceFilter` 5–1,000 m (default 10) |
-| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64 from `A–Z a–z 0–9 _ -`; `title` 1–64 (required); `body` 0–240 (optional); text is trimmed, no control characters, line breaks only in `body`; `at` from now + 60 s to now + 366 days; `repeat` is `none`, `daily` or `weekly`; the same `id` replaces |
+| Reminders | 16 pending per mini-app, 32 for all mini-apps; `id` 1–64 from `A–Z a–z 0–9 _ -`; `title` 1–64 (required); `body` 0–240 (optional); text is trimmed, no control characters, line breaks only in `body`; `at` from now + 60 s to now + 366 days, and for `repeat: "daily"` no later than now + 24 h, for `"weekly"` no later than now + 7 days; `repeat` is `none`, `daily` or `weekly`; repeating reminders fire at minute precision (seconds dropped), later fires keep the same local time (and weekday); `list` returns the scheduled `at`; `at` is checked when the reminder is scheduled, after any consent or system prompt; the same `id` replaces |
 | `scanCode` | `formats` from `qr`, `ean13`, `ean8`, `upce`, `code128`, `code39`, `pdf417`, `aztec`, `datamatrix` |
 | `scanDocument` | `maxPages` 1–20 (default 10); the result is a PDF media handle |
 | `speech.speak` | `text` 1–4,000 after trimming (line breaks allowed); `rate` 0.5–2 |
@@ -233,7 +233,7 @@ Result shapes:
 ```
 
 `session_limit` and `file_too_large` come only from `scanner.scanDocument` (the media bridge's codes).
-Up to 32 device calls may wait for a reply at once; a host may answer more with `busy`.
+Hosts accept at least 32 outstanding device calls; a host may answer more with `busy`.
 
 ## Device test matrix
 
@@ -281,7 +281,12 @@ Play services.
    each, a third mini-app cannot add one. Replacing an existing `id` at the limit is `ok`.
 9. **Reminder window and text.** `at` less than 60 seconds ahead, or more than 366 days ahead, is
    `invalid_argument`. So are an empty or 65-character `title`, a 241-character `body`, a line break
-   in `title`, and a control character anywhere. A missing or empty `body` is valid.
+   in `title`, and a control character anywhere. A missing or empty `body` is valid. With
+   `repeat: "daily"`, `at` more than 24 hours ahead is `invalid_argument`, and so is `at` more than 7
+   days ahead with `repeat: "weekly"`; exactly 24 hours (or 7 days) minus a few seconds is `ok`. On a
+   first call, the consent sheet and system prompt come first and the bad `at` is refused after
+   them. A repeating reminder fires at the same local time on the next days (same weekday for
+   weekly), with seconds dropped, and `list` still shows the `at` that was scheduled.
 10. **Handles.** `files.export`, `files.open` and `files.print` with `file` and no `data` work for a
     scanned PDF. Both `data` and `file`, or neither, is `invalid_argument`. `share.open` shares the PDF.
 11. **Production gating.** The production Snapnote build offers none of the ten operations: a runtime
