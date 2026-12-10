@@ -1,0 +1,162 @@
+{
+  "format": "open-mini-apps-dev",
+  "formatVersion": 1,
+  "live": false,
+  "revision": "a61d1199d4ff563a",
+  "server": {
+    "name": "runnervmdxvd2",
+    "repository": "Open-Mini-Apps"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "sequence": 1,
+    "generatedAt": "2026-12-10T17:04:31.777Z",
+    "categories": [
+      {
+        "id": "utilities",
+        "name": {
+          "en": "Utilities",
+          "ko": "유틸리티"
+        }
+      },
+      {
+        "id": "productivity",
+        "name": {
+          "en": "Productivity",
+          "ko": "생산성"
+        }
+      },
+      {
+        "id": "developer",
+        "name": {
+          "en": "Developer",
+          "ko": "개발자"
+        }
+      },
+      {
+        "id": "education",
+        "name": {
+          "en": "Education",
+          "ko": "교육"
+        }
+      },
+      {
+        "id": "lifestyle",
+        "name": {
+          "en": "Lifestyle",
+          "ko": "라이프스타일"
+        }
+      },
+      {
+        "id": "finance",
+        "name": {
+          "en": "Finance",
+          "ko": "금융"
+        }
+      },
+      {
+        "id": "games",
+        "name": {
+          "en": "Games",
+          "ko": "게임"
+        }
+      }
+    ],
+    "apps": [
+      {
+        "id": "io.github.wai-laboratory.payoff",
+        "slug": "payoff",
+        "version": "1.0.0",
+        "name": {
+          "en": "Payoff",
+          "ko": "페이오프"
+        },
+        "subtitle": {
+          "en": "Installment & Debt Calculator",
+          "ko": "할부·부채 계산기"
+        },
+        "description": {
+          "en": "See what paying later really costs. Compare a cash purchase with up to three installment plans, including interest, upfront, financed and per-payment fees, then read the total repayment and an estimated effective annual rate. Save a plan to Track to see what is due this month, catch same-day payment collisions, and check a new purchase against the payments you already have. Pay off compares minimum payments, snowball and avalanche for revolving debts. Everything is local, offline and account-free.",
+          "ko": "나중에 낼 때 드는 진짜 비용을 확인하세요. 현금 결제와 최대 세 가지 할부안을 이자, 선불·할부·건당 수수료까지 포함해 비교하고 총 상환액과 예상 실효 연율을 볼 수 있어요. 마음에 드는 안을 관리 탭에 저장하면 이번 달 납부액, 같은 날 겹치는 납부, 새 구매가 기존 납부에 더해지는 영향을 확인할 수 있어요. 상환 탭에서는 리볼빙 부채의 최소 납부, 스노볼, 아발란치를 비교해요. 모든 계산은 기기 안에서 오프라인으로 동작하며 계정이 필요 없어요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-10T17:04:31.780Z"
+        },
+        "category": "finance",
+        "tags": [
+          "BNPL calculator",
+          "buy now pay later calculator",
+          "installment calculator",
+          "payment plan tracker",
+          "credit card payoff calculator",
+          "debt snowball calculator",
+          "debt avalanche calculator",
+          "interest and fee calculator",
+          "effective APR",
+          "installment loan",
+          "BNPL tracker",
+          "debt payoff",
+          "할부 계산기",
+          "할부 이자 계산기",
+          "무이자 할부",
+          "카드빚 상환 계산기",
+          "실효 금리 계산기",
+          "납부 일정 관리",
+          "부채 상환 계산기",
+          "스노볼",
+          "아발란치",
+          "후불 결제"
+        ],
+        "icon": {
+          "symbol": "chart.line.downtrend.xyaxis",
+          "tint": "#1F5C4A"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "widget": {
+          "entry": "widget.html",
+          "size": "small"
+        },
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/payoff",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Purchase prices, plan names, provider labels, payment dates, amounts, debts, simulation settings and display preferences are stored only on this device. The app makes no external network requests and does not connect to any provider.",
+            "ko": "구매 가격, 계획 이름, 제공사 표시, 납부 날짜와 금액, 부채, 시뮬레이션 설정, 화면 설정은 이 기기에만 저장돼요. 앱은 외부 네트워크를 쓰지 않고 어떤 제공사 계정에도 연결하지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-10T17:04:31.780Z",
+        "package": {
+          "url": "apps/payoff/package.zip?sha256=a92da34ed345137b6213739ada9cb6d1d448ed67931d2e6aae5920f10e1fd7f5",
+          "size": 73267,
+          "sha256": "a92da34ed345137b6213739ada9cb6d1d448ed67931d2e6aae5920f10e1fd7f5",
+          "unpackedSize": 270687,
+          "files": 18
+        }
+      }
+    ],
+    "revocations": [],
+    "revokedKeys": [],
+    "support": {
+      "email": "aringod7@gmail.com"
+    }
+  },
+  "problems": [],
+  "pullRequest": {
+    "number": 14,
+    "headSha": "b868b260673874a6fb4474e0a028b2a5b87a7f1d",
+    "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/14",
+    "title": "Add Payoff — installment, BNPL and debt calculator mini-app",
+    "author": "sobabear",
+    "changedApps": [
+      "payoff"
+    ]
+  }
+}
