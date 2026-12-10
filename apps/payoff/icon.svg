@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Payoff">
+  <rect width="64" height="64" rx="15" fill="#1f5c4a" />
+  <rect x="12" y="12" width="40" height="40" rx="9" fill="#f4f1e8" />
+  <rect x="18" y="24" width="6" height="16" rx="2" fill="#b7cbbf" />
+  <rect x="27" y="29" width="6" height="11" rx="2" fill="#6da58c" />
+  <rect x="36" y="34" width="6" height="6" rx="2" fill="#1f5c4a" />
+  <path d="M18 20h28" stroke="#c88a2e" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="46" cy="20" r="2.6" fill="#c88a2e" />
+</svg>
