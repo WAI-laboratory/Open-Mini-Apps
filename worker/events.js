@@ -2,15 +2,22 @@ import config from '../site.config.json';
 import releases from '../releases.json';
 
 export const DATASET = 'miniapp_events_v1';
-export const apps = Object.entries(releases.apps).map(([id, app]) => ({
-  id,
-  slug: app.slug,
-  versions: new Map(app.releases.map((release) => [release.version, Boolean(release.package)])),
-}));
+export const apps = Object.entries(releases.apps).map(([id, app]) => {
+  const published = app.releases.map((release) => release.publishedAt).filter(Boolean).sort();
+  return {
+    id,
+    slug: app.slug,
+    versions: new Map(app.releases.map((release) => [release.version, Boolean(release.package)])),
+    publishedAt: published.at(-1),
+    firstPublishedAt: published[0],
+  };
+});
 const appsById = new Map(apps.map((app) => [app.id, app]));
 const nativeHosts = new Set(['snapnote-ios', 'openminiapp-android']);
 const webEvents = new Set(['app_card_clicked', 'browser_open_clicked']);
 const nativeEvents = new Set(['app_detail_viewed', 'install_completed', 'update_completed', 'repair_completed']);
+/** Where a person found an app. Optional: four-field events from older hosts stay valid. */
+const sections = new Set(['all', 'featured', 'trending', 'popular', 'new', 'recommended', 'related', 'search', 'category', 'installed']);
 const MAX_EVENT_BYTES = 512;
 
 export function analyticsJson(body, status = 200, headers = {}) {
@@ -65,8 +72,10 @@ export async function handleEvent(request, env) {
   if (!success) return analyticsJson({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
   const data = await readEvent(request).catch(() => null);
+  const keys = data ? Object.keys(data) : [];
+  const hasSection = keys.length === 5 && typeof data.section === 'string' && sections.has(data.section);
   if (
-    !data || Object.keys(data).length !== 4 ||
+    !data || (keys.length !== 4 && !hasSection) ||
     !['appId', 'version', 'host', 'event'].every((field) => typeof data[field] === 'string') ||
     !appsById.get(data.appId)?.versions.has(data.version) ||
     !eventHasValidSource(request, data)
@@ -76,7 +85,7 @@ export async function handleEvent(request, env) {
   const { appId, version, host, event } = data;
   env.MINIAPP_EVENTS.writeDataPoint({
     indexes: [appId],
-    blobs: [appId, version, host, event],
+    blobs: [appId, version, host, event, hasSection ? data.section : ''],
   });
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }

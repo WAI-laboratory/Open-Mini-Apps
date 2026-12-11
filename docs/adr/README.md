@@ -138,3 +138,27 @@ needs it.
 stays `https://sobabear.com`: Snapnote 8.14.0, on the App Store since 2026-12-04, compiles it in. The
 domain is shared: Cloudflare runs the zone, Worker routes serve `/mini-apps*` and `/api/mini-apps/*`, and
 everything else still reaches the blog on Vercel (docs/deploy.md).
+
+## 0012. Discovery rankings are unsigned, cached and advisory
+
+**Context.** The signed catalog is a flat, alphabetical list. Hosts show it grouped by category, which
+works for twenty apps but gives no weekly or monthly ranking and no way to feature a new app. Ranking
+data changes constantly, while the catalog is signed offline and every content change increments a
+sequence that clients refuse to move backwards.
+
+**Decision.** Keep rankings out of the signed catalog. A public endpoint,
+`GET /api/mini-apps/v1/discover`, computes `trending` (installs in the last 7 days), `popular`
+(installs in the last 30 days), `new` (first published in the last 14 days) and editorial `featured`
+ids at the edge from Analytics Engine. The response is unsigned, cached for minutes, contains no raw
+counts and no user identifiers, and includes only app ids and slugs.
+
+Clients must intersect these ids with the signed catalog, ignore unknown ids, cache the response and
+fall back to the catalog when it is unavailable or offline. The catalog remains the only source of
+installable apps and package integrity. Personal recommendations stay on-device: a host can rank by
+the categories and tags of installed apps without sending the install list anywhere.
+
+**Consequences.** A ranking change never needs a catalog publish or a signing key, and a compromised
+ranking cannot add an installable app. Hosts need a release to render the sections. With a small
+catalog the endpoint reports `insufficient_data` until at least three apps have three native installs
+in the window, so featured and new sections carry discovery until then. Section attribution uses an
+optional fifth event field, `section`; four-field events from older hosts remain valid.

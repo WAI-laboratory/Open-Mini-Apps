@@ -6,11 +6,13 @@
     const link = click.target.closest('a[data-miniapp-event]');
     if (!link) return;
 
-    const { miniappId: appId, miniappVersion: version, miniappEvent: event } = link.dataset;
+    const { miniappId: appId, miniappVersion: version, miniappEvent: event, miniappSection: section } = link.dataset;
+    const body = { appId, version, event, host: 'web' };
+    if (section) body.section = section;
     void fetch('/api/mini-apps/v1/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ appId, version, event, host: 'web' }),
+      body: JSON.stringify(body),
       credentials: 'omit',
       keepalive: true,
       referrerPolicy: 'no-referrer',

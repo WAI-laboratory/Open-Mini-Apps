@@ -229,6 +229,10 @@ Both hosts verify the catalog signature and each package's size and SHA-256 befo
 Each installed mini-app gets its own sandbox and persistent storage. Network access is limited to
 declared origins. [Security and trust model](docs/security.md)
 
+The web directory and host stores can also request unsigned discovery sections (featured, popular
+this week, popular this month and new) from `/api/mini-apps/v1/discover`. The endpoint only orders
+app ids; it never adds an installable app. See [Discovery and rankings](#discovery-and-rankings).
+
 ## Runtime and native capabilities
 
 Every package declares a `runtime`. Higher runtimes add native operations. A host that does not know
@@ -302,12 +306,34 @@ Public routes are served at `https://sobabear.com`.
 | `GET /mini-apps/v1/apps/<id>/app.json` | Current listing for one mini-app, as informational JSON. Hosts use the signed catalog for installation. |
 | `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
+| `GET /api/mini-apps/v1/discover` | Unsigned weekly/monthly rankings, new apps and editorial picks for store sections. Advisory: hosts still install only from the signed catalog. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates` and `source` with CORS and no API key. |
 | [`GET /api/mini-apps/v1/currency/currencies`](https://sobabear.com/api/mini-apps/v1/currency/currencies) and `GET /api/mini-apps/v1/currency/rates` | Cached Frankfurter v2 reference rates for FX Board: the fiat currency list, latest rates, historical dates and grouped time series. CORS, no key. |
 | `GET /api/mini-apps/v1/earthquakes` and `GET /api/mini-apps/v1/eonet` | Validated, edge-cached USGS earthquake and NASA EONET feeds for Earth Live. CORS, no key; the browser copy also uses the public APIs directly. |
 
 The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
 aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
+
+### Discovery and rankings
+
+`GET /api/mini-apps/v1/discover` returns ordered app ids and slugs for four sections:
+
+- `featured` — up to three editorial picks from `site.config.json` → `discover.featured`;
+- `trending` — native installs in the last 7 days;
+- `popular` — native installs in the last 30 days;
+- `new` — first published in the last 14 days.
+
+The response is public, cached for minutes, unsigned and **advisory**. Hosts intersect the ids with
+the signed catalog, ignore unknown ids, and fall back to the catalog when the endpoint is offline or
+unavailable. It never returns raw counts or user identifiers; the operator stats API keeps counts and
+adds section-level rows for events that send `section`.
+
+The directory uses these sections above the full grid. Rankings need native analytics to be enabled
+in the host builds. Until at least three apps have three installs in a window, that ranked section is
+omitted and only `featured`/`new` appear; this is why a fresh catalog can show just "New mini-apps".
+See [analytics.md](docs/analytics.md#read-discovery-data) for the response shape and rules, and
+[ADR 0012](docs/adr/README.md#0012-discovery-rankings-are-unsigned-cached-and-advisory) for why the
+rankings stay out of the signed catalog.
 
 ## Submit it
 

@@ -128,6 +128,13 @@ function homePage(catalog) {
   });
 }
 
+function discoverSection(id, titleKey) {
+  return `<section class="discover-section" data-discover-section="${id}" aria-labelledby="discover-${id}-title" hidden>
+<h2 id="discover-${id}-title">${uiText(titleKey)}</h2>
+<div class="discover-row"></div>
+</section>`;
+}
+
 function directoryPage(catalog) {
   const apps = catalog.apps.filter((a) => a.status === 'published');
   const used = new Set(apps.map((a) => a.category));
@@ -148,6 +155,12 @@ function directoryPage(catalog) {
     body: `<h1 id="page-title">${uiText('miniApps')}</h1>
 <p class="lead" id="page-lead">${uiText('directoryLead')}</p>
 <p class="actions">${hostLinks()}</p>
+<div class="discover" id="discover" hidden>
+${discoverSection('featured', 'discoverFeatured')}
+${discoverSection('trending', 'discoverTrending')}
+${discoverSection('popular', 'discoverPopular')}
+${discoverSection('new', 'discoverNew')}
+</div>
 <div class="filters">
 <input type="search" id="q" placeholder="Search mini-apps" aria-label="Search mini-apps" ${dataStrings('i18n-placeholder', 'searchPlaceholder')} ${dataStrings('i18n-label', 'searchPlaceholder')}>
 <div class="chips" role="group" aria-label="Categories">
@@ -242,6 +255,13 @@ function build(out = path.join(ROOT, 'dist')) {
   const missing = catalog.apps.flatMap((app) => i18n.missingTranslations(app).map((item) => `${app.slug} ${item}`));
   if (missing.length) {
     console.warn(`site: ${missing.length} translation gaps fall back to English:\n  ${missing.join('\n  ')}`);
+  }
+  const featured = config.discover?.featured ?? [];
+  if (!Array.isArray(featured)) {
+    console.warn('site: discover.featured must be an array of app ids');
+  } else {
+    const unknown = featured.filter((id) => !catalog.apps.some((app) => app.id === id && app.status === 'published'));
+    if (unknown.length) console.warn(`site: discover.featured ignores unknown or unpublished app ids: ${unknown.join(', ')}`);
   }
   fs.rmSync(out, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'public'), out, { recursive: true });

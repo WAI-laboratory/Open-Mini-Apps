@@ -5,6 +5,10 @@
   "distPath": "/mini-apps/v1",
   "supportEmail": "aringod7@gmail.com",
   "repository": "https://github.com/WAI-laboratory/Open-Mini-Apps",
+  "discover": {
+    "$comment": "Editorial picks for /api/mini-apps/v1/discover. App ids only; unknown or unpublished ids are ignored. Leave empty to hide the section.",
+    "featured": []
+  },
   "hosts": [
     {
       "id": "openminiapp-android",

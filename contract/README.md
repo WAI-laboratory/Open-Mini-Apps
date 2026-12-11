@@ -162,7 +162,17 @@ also carry `hosts` (from the source manifest; it can change without a new versio
 | `/mini-apps/v1/apps/<id>/<version>/web/…` | the same files, runnable in a browser, under the runtime CSP |
 | `/mini-apps/<slug>` | the public page and canonical/universal link |
 | `/mini-apps/<slug>/launch` | redirect to the current browser copy |
-| `/api/mini-apps/v1/fx` | ECB reference exchange rates (the only function; edge-cached for 6 h) |
+| `/api/mini-apps/v1/fx` | ECB reference exchange rates (edge-cached for 6 h) |
+| `/api/mini-apps/v1/discover` | unsigned, cached section orderings for store discovery (below) |
+
+**Discovery is advisory.** `GET /api/mini-apps/v1/discover` returns ordered app ids and slugs for
+`featured`, `trending`, `popular` and `new` sections, with a `status` of `ok`,
+`insufficient_data` or `unavailable`. It is not signed and is not part of the install trust path.
+Hosts must intersect its ids with the signed catalog, ignore unknown ids, cache the response, and
+keep working from the catalog when it is unavailable or the device is offline. The endpoint carries
+no user identifiers, no per-user data and no raw counts; personalized ordering is computed on the
+device from the catalog's categories and tags. See
+[analytics.md](../docs/analytics.md#read-discovery-data) for the shape and ranking rules.
 
 ## 5. Runtime v1
 
