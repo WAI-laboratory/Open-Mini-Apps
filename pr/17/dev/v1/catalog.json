@@ -1,0 +1,168 @@
+{
+  "format": "open-mini-apps-dev",
+  "formatVersion": 1,
+  "live": false,
+  "revision": "cd605e0e4c440637",
+  "server": {
+    "name": "ip-10-0-137-101",
+    "repository": "Open-Mini-Apps"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "sequence": 1,
+    "generatedAt": "2026-12-11T07:06:14.387Z",
+    "categories": [
+      {
+        "id": "utilities",
+        "name": {
+          "en": "Utilities",
+          "ko": "유틸리티"
+        }
+      },
+      {
+        "id": "productivity",
+        "name": {
+          "en": "Productivity",
+          "ko": "생산성"
+        }
+      },
+      {
+        "id": "developer",
+        "name": {
+          "en": "Developer",
+          "ko": "개발자"
+        }
+      },
+      {
+        "id": "education",
+        "name": {
+          "en": "Education",
+          "ko": "교육"
+        }
+      },
+      {
+        "id": "lifestyle",
+        "name": {
+          "en": "Lifestyle",
+          "ko": "라이프스타일"
+        }
+      },
+      {
+        "id": "finance",
+        "name": {
+          "en": "Finance",
+          "ko": "금융"
+        }
+      },
+      {
+        "id": "games",
+        "name": {
+          "en": "Games",
+          "ko": "게임"
+        }
+      }
+    ],
+    "apps": [
+      {
+        "id": "com.sobabear.pocketevolution",
+        "slug": "pocket-evolution",
+        "version": "1.0.0",
+        "name": {
+          "en": "Pocket Evolution",
+          "ko": "포켓 에볼루션"
+        },
+        "subtitle": {
+          "en": "A living world in your pocket",
+          "ko": "주머니 속 살아 있는 세계"
+        },
+        "description": {
+          "en": "A microscopic artificial-life sandbox for anyone curious about evolution, ecosystems or just watching a tiny world find its own balance. Seed a petri dish, paint water, deserts and mountains, then let organisms with heritable genomes eat, hunt, court, reproduce, age and die. Every creature carries thirteen genes with real costs: speed burns energy, size needs food, camouflage narrows vision, fertility shrinks reserves. Mutations, crossover and reproductive isolation can branch a lineage into a new species while climate, food and predators choose who survives. Inspect any specimen, follow its family, run evolution challenges, read population and trait charts, keep several worlds, export one as JSON and capture a shareable still. Everything runs offline on this device with no account, ads, tracking or network access.",
+          "ko": "진화와 생태계, 또는 작은 세계가 스스로 균형을 찾는 모습이 궁금한 사람을 위한 미시적 인공 생명 샌드박스입니다. 페트리 디시에 생명을 뿌리고 물과 사막, 산을 칠한 뒤 유전 가능한 유전체를 가진 생명체가 먹고, 사냥하고, 구애하고, 번식하고, 늙고, 죽는 모습을 지켜보세요. 모든 생명체는 열세 개의 유전자를 지니며 각각 실제 비용이 따릅니다. 속도는 에너지를 태우고, 크기는 먹이를 더 필요로 하며, 위장은 시야를 줄이고, 높은 번식력은 비축량을 줄입니다. 돌연변이와 유전자 교차, 생식 격리는 한 계보를 새로운 종으로 갈라놓고, 기후와 먹이, 포식자가 누가 살아남을지 고릅니다. 개체를 관찰하고 가족을 따라가며, 진화 챌린지와 개체 수·형질 차트를 즐기고, 여러 세계를 보관하거나 JSON으로 내보내고, 한 장면을 캡처해 공유하세요. 계정, 광고, 추적, 네트워크 접속 없이 이 기기에서 완전히 오프라인으로 동작합니다."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-11T07:06:14.389Z"
+        },
+        "category": "games",
+        "tags": [
+          "evolution",
+          "artificial life",
+          "ecosystem",
+          "simulation",
+          "sandbox",
+          "biology",
+          "genetics",
+          "natural selection",
+          "predator",
+          "prey",
+          "petri dish",
+          "microscope",
+          "science",
+          "offline",
+          "creative",
+          "world builder",
+          "진화",
+          "인공 생명",
+          "생태계",
+          "시뮬레이션",
+          "샌드박스",
+          "생물학",
+          "유전",
+          "자연선택",
+          "포식자",
+          "먹이",
+          "페트리 디시",
+          "현미경",
+          "과학",
+          "오프라인",
+          "창작",
+          "세계 만들기"
+        ],
+        "icon": {
+          "symbol": "ant.fill",
+          "tint": "#7DF3C5"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/pocket-evolution",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Worlds, genomes, settings and challenge records stay in the mini-app's own storage on this device. The app makes no network requests and collects or shares no data. Captures and JSON files are created only when you ask for them.",
+            "ko": "세계, 유전체, 설정, 챌린지 기록은 이 기기의 미니앱 전용 저장소에만 남습니다. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않습니다. 캡처와 JSON 파일은 사용자가 요청할 때만 만들어집니다."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-11T07:06:14.389Z",
+        "package": {
+          "url": "apps/pocket-evolution/package.zip?sha256=a3d1f8fd29298cc7852408faa7708e80a394a9110492b323326ff0bf680ce135",
+          "size": 117138,
+          "sha256": "a3d1f8fd29298cc7852408faa7708e80a394a9110492b323326ff0bf680ce135",
+          "unpackedSize": 440744,
+          "files": 20
+        }
+      }
+    ],
+    "revocations": [],
+    "revokedKeys": [],
+    "support": {
+      "email": "aringod7@gmail.com"
+    }
+  },
+  "problems": [],
+  "pullRequest": {
+    "number": 17,
+    "headSha": "075012d49f47b50177bff106cf905eef4e0059a4",
+    "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/17",
+    "title": "Add Pocket Evolution artificial-life sandbox mini-app",
+    "author": "sobabear",
+    "changedApps": [
+      "pocket-evolution"
+    ]
+  }
+}
