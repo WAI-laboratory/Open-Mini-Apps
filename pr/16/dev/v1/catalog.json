@@ -2,7 +2,7 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "cc6e46c3a293bd03",
+  "revision": "b3bd8b1714a02e99",
   "server": {
     "name": "runnervmdxvd2",
     "repository": "Open-Mini-Apps"
@@ -10,7 +10,7 @@
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-11T04:19:17.921Z",
+    "generatedAt": "2026-12-11T04:25:55.512Z",
     "categories": [
       {
         "id": "utilities",
@@ -66,7 +66,7 @@
       {
         "id": "com.sobabear.pocketcivilization",
         "slug": "pocket-civilization",
-        "version": "1.0.2",
+        "version": "1.0.0",
         "name": {
           "en": "Pocket Civilization",
           "ko": "포켓 문명"
@@ -80,7 +80,7 @@
           "ko": "씨앗 하나로 세계를 만들고, 손대지 않아도 스스로 살아가는 모습을 지켜보세요. 사람들은 먹을거리를 모으고, 야영지를 짓고, 농사와 교역을 하며 가족을 이루고 왕을 세웁니다. 동물은 풀을 뜯고 사냥하며, 숲은 퍼지고 강은 땅을 가릅니다. 산을 세우고, 비를 부르고, 마을을 축복하거나 반란을 일으켜 보세요. 최대 속도로 돌려 세계가 어떻게 흘러가는지 지켜봐도 좋아요. 실제 사건이 기록되는 연대기, 여러 저장 슬롯, 공유할 수 있는 지도가 있습니다. 시나리오 6종, 도전 과제 6종, 씨앗 기반 생성, 완전한 오프라인 플레이. 계정도 광고도 네트워크도 없습니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-11T04:19:17.924Z"
+          "en": "Local build from 2026-12-11T04:25:55.517Z"
         },
         "category": "games",
         "tags": [
@@ -135,11 +135,11 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-11T04:19:17.924Z",
+        "publishedAt": "2026-12-11T04:25:55.517Z",
         "package": {
-          "url": "apps/pocket-civilization/package.zip?sha256=9a2b336a188580564b1998f69a39720bc3989df10e9e8d182d81f48d38497c10",
+          "url": "apps/pocket-civilization/package.zip?sha256=f3082060bba1788dc0205a5b4b3929c9c42e137d8284c41095da24fbada94f7a",
           "size": 153452,
-          "sha256": "9a2b336a188580564b1998f69a39720bc3989df10e9e8d182d81f48d38497c10",
+          "sha256": "f3082060bba1788dc0205a5b4b3929c9c42e137d8284c41095da24fbada94f7a",
           "unpackedSize": 579019,
           "files": 33
         }
@@ -154,7 +154,7 @@
   "problems": [],
   "pullRequest": {
     "number": 16,
-    "headSha": "5b464cfc55af07201a5ffccc4aa543cd2d930da9",
+    "headSha": "c09c77f59af47fc8d276a1fe7049673d94f01775",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/16",
     "title": "Add Pocket Civilization mini-app",
     "author": "sobabear",
