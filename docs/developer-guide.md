@@ -60,8 +60,8 @@ real hosts before anything is published, turn on developer mode in the host's Se
 
 Snapnote on iOS and OpenMiniApp on Android inject a frozen `window.SnapnoteMiniApp` into the
 mini-app's top-level page at document start. Bridge calls come from the top-level frame at the
-mini-app's own origin. Runtime 1, the version available in the public catalog, provides lifecycle
-calls and read-only context. Packages declare `"permissions": []` for Runtime 1.
+mini-app's own origin. Runtime 1 provides lifecycle calls and read-only context, and is what a
+browser or a widget page gets. Packages declare `"permissions": []` for Runtime 1.
 [Runtime 1 contract](../contract/README.md#5-runtime-v1)
 
 ### JavaScript to native
@@ -130,8 +130,7 @@ const canPickPhotos = native?.capabilities?.includes('media.pick') ?? false;
 
 See the [native media API reference](native-media-bridge.md) for host availability, manifest fields,
 method arguments, Promise results, and browser fallback. [Media Prep](../apps/media-prep/miniapp.json)
-is a draft example. See the [security and trust model](security.md)
-for the public Runtime 1 platform.
+is a draft example. See the [security and trust model](security.md) for the host platform.
 
 ### Runtime 3 host UI
 

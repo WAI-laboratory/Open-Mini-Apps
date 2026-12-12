@@ -262,8 +262,9 @@ the contact picker need a tap; nothing keeps using the GPS, torch, sensors or sp
 background. `scanner.scanDocument` and `text.recognize` keep the Runtime 2 media rules. The
 [native device reference](docs/native-device-bridge.md) has the calls, limits and web fallbacks.
 
-All published catalog apps are Runtime 1 today. Runtime 2–5 packages install only on compatible
-signed hosts. Check `window.SnapnoteMiniApp.capabilities` before showing a native control.
+Most catalog apps are Runtime 1 today. Runtime 2–5 packages install only on compatible signed
+hosts, and an older host shows the app as needing an update. Check
+`window.SnapnoteMiniApp.capabilities` before showing a native control.
 
 ### API quick reference
 

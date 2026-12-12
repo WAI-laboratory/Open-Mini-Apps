@@ -10,8 +10,8 @@
     "ko": "촬영을 계획하는 사진가, 여행자, 크리에이터를 위한 앱입니다. 원하는 장소와 날짜의 골든아워와 블루아워 시작 시각, 지도 위 일출·일몰 방향, 시간 슬라이더로 하루 동안 바뀌는 빛을 확인하세요. 박명, 남중, 낮 길이, 7일 일정, 달의 위상·월출·월몰·방향과 빛에 맞는 짧은 촬영 팁도 보여줘요. 현재 위치를 쓰고, 골든아워·블루아워 전에 알림을 받고, 나침반으로 해의 방향을 확인할 수 있어요. 모든 계산은 기기에서 이뤄져 도시 검색까지 오프라인에서 동작하며, 날씨는 예측하지 않아요."
   },
   "releaseNotes": {
-    "en": "Use your location, set a reminder before a golden or blue hour, and see the sun's bearing on a compass that follows the phone. Web builds get a calendar file instead of a notification.",
-    "ko": "현재 위치 사용, 골든아워·블루아워 전 알림, 휴대폰 방향을 따르는 나침반에서 해의 방위 표시를 추가했어요. 웹에서는 알림 대신 캘린더 파일을 받을 수 있어요."
+    "en": "First release: golden and blue hour, the sun's path on a map, a solar timeline, moon phase and a seven-day schedule, all offline. Use your location, set a reminder before a golden or blue hour, and point the sun compass at the light. Web builds get a calendar file instead of a notification.",
+    "ko": "첫 버전: 골든아워와 블루아워, 지도 위 해의 경로, 하루 빛 타임라인, 달의 위상, 7일 일정. 모두 오프라인에서 동작해요. 현재 위치 사용, 골든아워·블루아워 전 알림, 해 나침반까지 담았어요. 웹에서는 알림 대신 캘린더 파일을 받을 수 있어요."
   },
   "category": "utilities",
   "tags": [
@@ -59,5 +59,5 @@
       "ko": "계정, 광고, 추적, 네트워크 요청이 없습니다. 위치는 '현재 위치 사용'을 탭할 때만 읽어 이 기기에서 시각 계산에만 쓰며 어디로도 보내지 않습니다. 알림은 이 기기에서 예약되고, 나침반은 앱이 화면에 떠 있는 동안에만 휴대폰의 방향을 읽습니다. 저장한 위치와 설정은 이 기기에만 남습니다."
     }
   },
-  "status": "draft"
+  "status": "published"
 }
