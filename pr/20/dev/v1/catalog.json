@@ -2,15 +2,15 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "9ad46cb0eb03da73",
+  "revision": "546690fbaa5cec11",
   "server": {
-    "name": "ip-10-0-131-179",
+    "name": "runnervmdxvd2",
     "repository": "Open-Mini-Apps"
   },
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-12T11:57:45.409Z",
+    "generatedAt": "2026-12-12T12:58:22.796Z",
     "categories": [
       {
         "id": "utilities",
@@ -80,7 +80,7 @@
           "ko": "두 엄지로 즐기는 진짜 핀볼 물리. 네온 아케이드의 신스웨이브 레인, 딥 스페이스의 블랙홀, 사이버 시티의 데이터 고속도로, 고대 신전의 보물 함정까지 네 개의 오리지널 테이블에서 공을 튕기고, 받아 내고, 노려 치세요. 레인을 점등하고 드롭 타깃을 모두 쓰러뜨리고 스피너를 돌려 배수를 쌓고 멀티볼을 터뜨리세요. 미션, 스킬 샷, 잭팟, 로컬 최고 점수가 있어요. 클래식, 타임 어택, 서바이벌, 젠 모드를 지원해요. 모든 테이블과 사운드, 조명은 기기에서 생성되며 다운로드, 계정, 광고 없이 오프라인으로 즐길 수 있어요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-12T11:57:45.411Z"
+          "en": "Local build from 2026-12-12T12:58:22.800Z"
         },
         "category": "games",
         "tags": [
@@ -129,13 +129,13 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-12T11:57:45.411Z",
+        "publishedAt": "2026-12-12T12:58:22.800Z",
         "package": {
-          "url": "apps/pocket-pinball/package.zip?sha256=ea6f8bc1bdaf17a94b7a203a4e4debe0248a35ba569b1770c3c5a4ded0625c19",
-          "size": 89777,
-          "sha256": "ea6f8bc1bdaf17a94b7a203a4e4debe0248a35ba569b1770c3c5a4ded0625c19",
-          "unpackedSize": 355635,
-          "files": 17
+          "url": "apps/pocket-pinball/package.zip?sha256=36516662710e1676538c086282d11e7678a975f526d6501c1a76d6f43af33ee9",
+          "size": 99308,
+          "sha256": "36516662710e1676538c086282d11e7678a975f526d6501c1a76d6f43af33ee9",
+          "unpackedSize": 393096,
+          "files": 18
         }
       }
     ],
@@ -148,7 +148,7 @@
   "problems": [],
   "pullRequest": {
     "number": 20,
-    "headSha": "607ae5687bb225ad83ac5bec1d7ff74c78fb8010",
+    "headSha": "c9c99b83c6334dc973d36de350c3cca0bc8a1fee",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/20",
     "title": "Add Pocket Pinball arcade pinball mini-app",
     "author": "sobabear",
