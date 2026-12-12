@@ -52,7 +52,7 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). These names also appear in the signed listing. |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). In runtime 5, any of those and the [device operations](../docs/native-device-bridge.md#operations) (`location.current`, `location.watch`, `notifications.schedule`, `scanner.scanCode`, `scanner.scanDocument`, `text.recognize`, `speech.speak`, `contacts.pick`, `torch.set`, `sensors.watch`; `scanner.scanDocument` and `text.recognize` follow the media rules). These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -247,6 +247,17 @@ maps app, a device-owner check, the system camera, and an image's pixels (`camer
 minimums in `hostVersions`. Without a media operation it may use `partial` offline support,
 `network` origins and a widget; with one, the runtime 2 rules below apply too. Hosts that do not
 implement runtime 4 show the app as needing an update.
+
+Runtime 5 adds [device operations](../docs/native-device-bridge.md) to the data, host UI and media
+operations: the device's location once or as a watch, local reminders, the code and document
+scanners, text recognition, speech, one number or address from a contact the person picks, the
+torch, and the heading and motion sensors. It is for packaged apps that list their hosts explicitly,
+with `minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and, when
+the app lists `openminiapp-android`, `hostVersions["openminiapp-android"]` `1.4.0` or later. Location
+and reminders use the host's consent sheet; scanners and the contact picker need a tap. Without a
+media operation it may use `partial` offline support, `network` origins and a widget; with one, the
+runtime 2 rules below apply too. `scanner.scanDocument` and `text.recognize` count as media
+operations. Hosts that do not implement runtime 5 show the app as needing an update.
 
 Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
 target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and

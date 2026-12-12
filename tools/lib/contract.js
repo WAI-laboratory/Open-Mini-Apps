@@ -9,15 +9,18 @@
  */
 
 const CONTRACT_VERSION = 1;
-const RUNTIME_VERSION = 4;
+const RUNTIME_VERSION = 5;
 /**
  * Runtime 2 added declared native media operations; runtime 3 adds host UI
  * operations and events; runtime 4 adds files, sharing, haptics, clipboard
- * reads, app storage, printing, calendar and maps handoff, and a device-owner check.
+ * reads, app storage, printing, calendar and maps handoff, and a device-owner
+ * check; runtime 5 adds the device's location, reminders, scanners, text
+ * recognition, speech, one picked contact, the torch and the sensors.
  */
 const MEDIA_RUNTIME = 2;
 const HOST_UI_RUNTIME = 3;
 const DATA_RUNTIME = 4;
+const DEVICE_RUNTIME = 5;
 
 /** The envelope `format` and the string prepended to the payload before signing. */
 const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
@@ -93,6 +96,23 @@ const DATA_PERMISSIONS = [
  * person confirms.
  */
 const CAPTURE_PERMISSIONS = ['camera.capture', 'media.read'];
+/**
+ * Runtime 5 device operations (docs/native-device-bridge.md). Location and
+ * reminders are behind the host's consent sheet; scanners and the contact
+ * picker open system UI; the torch, sensors and speech need no consent. Only
+ * document scanning and text recognition expose the person's content, so only
+ * they carry the media rules.
+ */
+const DEVICE_PERMISSIONS = [
+  'location.current', 'location.watch', 'notifications.schedule',
+  'scanner.scanCode', 'scanner.scanDocument', 'text.recognize',
+  'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch',
+];
+const DEVICE_MEDIA_PERMISSIONS = ['scanner.scanDocument', 'text.recognize'];
+/** The first Snapnote build that implements Runtime 5; a runtime 5 app must require it. */
+const DEVICE_HOST_VERSION = '8.15.0';
+/** The first OpenMiniApp for Android build that implements Runtime 5. */
+const ANDROID_DEVICE_HOST_VERSION = '1.4.0';
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
   utilities: { en: 'Utilities', ko: '유틸리티' },
@@ -290,7 +310,7 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
   if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
   if (!validPermissions(m.runtime, m.permissions)) {
-    problems.push('permissions must be empty in runtime 1, media capabilities in runtime 2, media and host UI capabilities in runtime 3, or media, host UI and data capabilities in runtime 4');
+    problems.push('permissions must be empty in runtime 1, media capabilities in runtime 2, media and host UI capabilities in runtime 3, media, host UI and data capabilities in runtime 4, or any declared native capability in runtime 5');
   }
   if (m.runtime === MEDIA_RUNTIME && !validMediaListing(m)) {
     problems.push('runtime 2 requires an offline packaged-web app for explicitly listed Android or Snapnote hosts, without a widget');
@@ -300,6 +320,9 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   }
   if (m.runtime === DATA_RUNTIME && !validDataListing(m)) {
     problems.push('runtime 4 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.14.2 or later; with media capabilities it must also be offline, without network or widget');
+  }
+  if (m.runtime === DEVICE_RUNTIME && !validDeviceListing(m)) {
+    problems.push('runtime 5 requires a packaged-web app for explicitly listed hosts with minimumHostVersion 8.15.0 or later (OpenMiniApp 1.4.0 or later); with document scanning or text recognition it must also be offline, without network or widget');
   }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
@@ -396,6 +419,9 @@ function validatePackageManifest(manifest) {
   if (m.runtime === DATA_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
     problems.push('runtime 4 with media capabilities requires an offline package without a widget');
   }
+  if (m.runtime === DEVICE_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
+    problems.push('runtime 5 with media capabilities requires an offline package without a widget');
+  }
   if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
   if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
   if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
@@ -407,13 +433,14 @@ function validPermissions(runtime, permissions) {
   const allowed = runtime === MEDIA_RUNTIME ? MEDIA_PERMISSIONS
     : runtime === HOST_UI_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS]
     : runtime === DATA_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS]
+    : runtime === DEVICE_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS, ...DEVICE_PERMISSIONS]
     : [];
   return new Set(permissions).size === permissions.length && permissions.every((p) => allowed.includes(p));
 }
 
 function usesMedia(permissions) {
   return Array.isArray(permissions) &&
-    permissions.some((p) => MEDIA_PERMISSIONS.includes(p) || CAPTURE_PERMISSIONS.includes(p));
+    permissions.some((p) => MEDIA_PERMISSIONS.includes(p) || CAPTURE_PERMISSIONS.includes(p) || DEVICE_MEDIA_PERMISSIONS.includes(p));
 }
 
 function validMediaPackage(manifest) {
@@ -444,6 +471,23 @@ function validDataListing(listing) {
   return validNativeListing(listing) &&
     compareSemver(listing.minimumHostVersion, DATA_HOST_VERSION) >= 0 &&
     (!usesMedia(listing.permissions) || validMediaPackage(listing));
+}
+
+/**
+ * Runtime 5: the runtime 4 shape plus the device's location, reminders,
+ * scanners, text recognition, speech, a picked contact, the torch and the
+ * sensors. Snapnote 8.15.0 and OpenMiniApp 1.4.0 are the first builds that
+ * implement it. Only an app that also scans documents or recognizes text takes
+ * on the media rules.
+ */
+function validDeviceListing(listing) {
+  if (!validNativeListing(listing)) return false;
+  if (!parseSemver(listing.minimumHostVersion) || compareSemver(listing.minimumHostVersion, DEVICE_HOST_VERSION) < 0) return false;
+  if (listing.hosts.includes(ANDROID_HOST)) {
+    const android = listing.hostVersions && listing.hostVersions[ANDROID_HOST];
+    if (!parseSemver(android) || compareSemver(android, ANDROID_DEVICE_HOST_VERSION) < 0) return false;
+  }
+  return !usesMedia(listing.permissions) || validMediaPackage(listing);
 }
 
 function validNativeListing(listing) {
@@ -483,6 +527,9 @@ function validateCatalogPayload(payload) {
     }
     if (app.runtime === DATA_RUNTIME && (!validDataListing(app) || !validPermissions(DATA_RUNTIME, app.permissions))) {
       problems.push(`${where}: runtime 4 requirements/permissions`);
+    }
+    if (app.runtime === DEVICE_RUNTIME && (!validDeviceListing(app) || !validPermissions(DEVICE_RUNTIME, app.permissions))) {
+      problems.push(`${where}: runtime 5 requirements/permissions`);
     }
     if (app.executionMode === 'packaged-web') {
       const pkg = app.package || {};
@@ -531,6 +578,11 @@ module.exports = {
   DATA_PERMISSIONS,
   CAPTURE_PERMISSIONS,
   DATA_RUNTIME,
+  ANDROID_DEVICE_HOST_VERSION,
+  DEVICE_HOST_VERSION,
+  DEVICE_MEDIA_PERMISSIONS,
+  DEVICE_PERMISSIONS,
+  DEVICE_RUNTIME,
   ENVELOPE_FORMAT,
   EXECUTION_MODES,
   HOSTS,

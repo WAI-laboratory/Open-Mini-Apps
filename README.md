@@ -239,6 +239,7 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote 8.14.1 engine, approval-gated; file picker and download fallbacks in browsers |
 | **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1 engine, approval-gated; web fallbacks only in browsers |
 | **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
+| **5** | The phone itself: location, reminders, code and document scanners, text recognition, speech, one picked contact, the torch, and the heading and motion sensors | OpenMiniApp 1.4.0+; Snapnote 8.15.0 engine, approval-gated; geolocation, calendar file and `deviceorientation` fallbacks in browsers |
 
 Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
 operations are available. On iOS, each native operation also needs Apple's approval under App Store
@@ -254,8 +255,15 @@ follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first
 The [host reference implementation](reference/runtime4/README.md) has Swift and Kotlin starting
 points for both apps.
 
-All published catalog apps are Runtime 1 today. Runtime 2, 3 and 4 packages install only on
-compatible signed hosts. Check `window.SnapnoteMiniApp.capabilities` before showing a native control.
+Runtime 5 adds location, reminders, the code and document scanners, text recognition, speech, one
+picked contact, the torch, and the heading and motion sensors. It requires Snapnote 8.15.0 or later
+and OpenMiniApp 1.4.0 or later. Location and reminders show the host's consent sheet; scanners and
+the contact picker need a tap; nothing keeps using the GPS, torch, sensors or speaker in the
+background. `scanner.scanDocument` and `text.recognize` keep the Runtime 2 media rules. The
+[native device reference](docs/native-device-bridge.md) has the calls, limits and web fallbacks.
+
+All published catalog apps are Runtime 1 today. Runtime 2–5 packages install only on compatible
+signed hosts. Check `window.SnapnoteMiniApp.capabilities` before showing a native control.
 
 ### API quick reference
 
@@ -270,12 +278,17 @@ compatible signed hosts. Check `window.SnapnoteMiniApp.capabilities` before show
 | Haptics and clipboard | `haptics.play()`, `clipboard.readText()` | 4 |
 | Storage | `storage.local.get/set/remove/keys/clear()`, `storage.secure.get/set/remove/clear()` | 4 |
 | Events | `on("pause" \| "resume" \| "back" \| "menu", listener)` | 3 |
+| Location and reminders | `location.getCurrent()`, `location.watch()`, `notifications.schedule/cancel/list()` | 5 |
+| Scanning, text and speech | `scanner.scanCode()`, `scanner.scanDocument()`, `text.recognize()`, `speech.speak()`, `speech.stop()` | 5 |
+| Contact, torch and sensors | `contacts.pick()`, `torch.set()`, `sensors.watch()`, `sensors.stop()` | 5 |
+| Device events | `on("location" \| "sensor" \| "notification", listener)` | 5 |
 
 Both hosts inject the same frozen `window.SnapnoteMiniApp` object. See the
 [developer guide](docs/developer-guide.md#native-host-bridge), the
 [native media reference](docs/native-media-bridge.md), the
-[native host UI reference](docs/native-host-ui-bridge.md) and the
-[native data reference](docs/native-data-bridge.md).
+[native host UI reference](docs/native-host-ui-bridge.md), the
+[native data reference](docs/native-data-bridge.md) and the
+[native device reference](docs/native-device-bridge.md).
 
 ## Public HTTP endpoints
 

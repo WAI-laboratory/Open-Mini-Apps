@@ -111,6 +111,29 @@
           "then": {
             "properties": { "offline": { "const": "full" }, "network": { "maxItems": 0 }, "widget": false }
           }
+        },
+        {
+          "if": { "properties": { "runtime": { "const": 5 } } },
+          "then": {
+            "required": ["hosts", "minimumHostVersion", "package", "permissions"],
+            "properties": {
+              "executionMode": { "const": "packaged-web" },
+              "hosts": { "minItems": 1, "uniqueItems": true, "items": { "enum": ["snapnote-ios", "openminiapp-android"] } },
+              "permissions": {
+                "uniqueItems": true,
+                "items": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "screen.keepAwake", "screen.brightness", "screen.orientation", "ui.navigation", "ui.dialogs", "links.compose", "clipboard.write", "files.export", "files.open", "share.compose", "haptics.play", "clipboard.read", "storage.local", "storage.secure", "files.print", "calendar.compose", "maps.open", "auth.biometric", "camera.capture", "media.read", "location.current", "location.watch", "notifications.schedule", "scanner.scanCode", "scanner.scanDocument", "text.recognize", "speech.speak", "contacts.pick", "torch.set", "sensors.watch"] }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "runtime": { "const": 5 }, "permissions": { "contains": { "enum": ["media.pick", "media.preview", "image.resize", "image.convert", "video.trim", "media.saveToLibrary", "share.open", "camera.capture", "media.read", "scanner.scanDocument", "text.recognize"] } } },
+            "required": ["permissions"]
+          },
+          "then": {
+            "properties": { "offline": { "const": "full" }, "network": { "maxItems": 0 }, "widget": false }
+          }
         }
       ],
       "properties": {

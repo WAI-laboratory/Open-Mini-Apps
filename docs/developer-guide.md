@@ -97,7 +97,7 @@ host.ready();
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
 | `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
 | `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
-| `capabilities` | An optional Runtime 2, 3 and 4 array of operations the package declared and the current host build offers. Read it from the injected object. |
+| `capabilities` | An optional Runtime 2, 3, 4 and 5 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -194,6 +194,33 @@ survive a WebView data reset, and `storage.secure` only for secrets such as API 
 
 See the [native data API reference](native-data-bridge.md) for limits, results, and browser
 fallbacks.
+
+### Runtime 5 native device
+
+Runtime 5 adds the phone itself: its location, local reminders, the code and document scanners,
+text recognition, speech, one contact the person picks, the torch, and the heading and motion
+sensors. Location and reminders show the host's consent sheet; scanners and the contact picker open
+system UI; the torch, sensors and speech need no consent but work only while the app is on screen.
+Declare every operation in `permissions`. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are the first
+builds that implement it; on iOS the operations appear only when the build's approved-capability
+list enables them. `scanner.scanDocument` and `text.recognize` follow the media rules.
+
+| Permission | Calls |
+| --- | --- |
+| `location.current` | `location.getCurrent({ accuracy, maxAgeMs, timeoutMs })` |
+| `location.watch` | `location.watch({ accuracy, distanceFilter })`, `location.stopWatch()`; `location` events |
+| `notifications.schedule` | `notifications.schedule({ id, title, body, at, repeat })`, `cancel({ id })`, `list()`; `notification` events |
+| `scanner.scanCode` | `scanner.scanCode({ formats })` |
+| `scanner.scanDocument` | `scanner.scanDocument({ maxPages })` returns a PDF file handle. Media rules apply |
+| `text.recognize` | `text.recognize({ file, languages })` reads an image handle on the device. Media rules apply |
+| `speech.speak` | `speech.speak({ text, language, rate })`, `speech.stop()` |
+| `contacts.pick` | `contacts.pick({ field })` returns one name and one number or address |
+| `torch.set` | `torch.set({ on, level })` |
+| `sensors.watch` | `sensors.watch({ type, intervalMs })`, `sensors.stop({ type })`; `sensor` events |
+
+Every call returns a Promise with `{ status }` and never throws; check `capabilities` before showing
+a control and keep a browser fallback. See the [native device API reference](native-device-bridge.md)
+for limits, consent, events, and browser fallbacks.
 
 ## Test it
 

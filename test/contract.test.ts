@@ -67,7 +67,7 @@ describe('mini-app contract', () => {
     expect(() => contract.validateSourceManifest({ ...units(), id: 'Units' }, {})).toThrow(/reverse-DNS/);
     expect(() => contract.validateSourceManifest({ ...units(), slug: 'v1' }, {})).toThrow(/reserved/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['camera'] }, {})).toThrow(/permissions/);
-    expect(() => contract.validateSourceManifest({ ...units(), runtime: 5 }, {})).toThrow(/runtime/);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 6 }, {})).toThrow(/runtime/);
     expect(() => contract.validateSourceManifest({ ...units(), permissions: ['screen.keepAwake'] }, {})).toThrow(/permissions/);
     expect(() => contract.validateSourceManifest(units(), { slugFromFolder: 'other' })).toThrow(/must match its folder/);
   });
@@ -131,6 +131,47 @@ describe('mini-app contract', () => {
     expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 4/);
     expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'], offline: 'full', network: [] })).not.toThrow();
+  });
+
+  test('runtime 5: location, reminders, scanners, speech, contacts, torch and sensors', () => {
+    const native = { hosts: ['snapnote-ios', 'openminiapp-android'], minimumHostVersion: '8.15.0', hostVersions: { 'openminiapp-android': '1.4.0' } };
+    const ok = (extra: any) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 5, ...native, ...extra }, {})).not.toThrow();
+    const bad = (extra: any, message: RegExp) => expect(() => contract.validateSourceManifest({ ...units(), runtime: 5, ...native, ...extra }, {})).toThrow(message);
+    // Device operations read personal data only behind consent or system UI: network, partial offline and a widget stay available.
+    ok({ permissions: ['location.current', 'location.watch', 'notifications.schedule', 'scanner.scanCode', 'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch'] });
+    ok({ permissions: ['speech.speak'], widget: { entry: 'widget.html', size: 'small' } });
+    ok({ permissions: [] });
+    ok({ permissions: ['media.pick', 'location.current'], offline: 'full', network: [] });
+    bad({ permissions: ['location.current', 'location.current'] }, /permissions/);
+    bad({ permissions: ['microphone'] }, /permissions/);
+    bad({ permissions: ['media.pick'] }, /runtime 5/);
+    bad({ permissions: ['location.current'], hosts: undefined }, /runtime 5/);
+    bad({ permissions: ['location.current'], minimumHostVersion: '8.14.2' }, /runtime 5/);
+    bad({ permissions: ['location.current'], hostVersions: undefined }, /runtime 5/);
+    bad({ permissions: ['location.current'], hostVersions: { 'openminiapp-android': '1.3.0' } }, /runtime 5/);
+    expect(contract.DEVICE_PERMISSIONS).toEqual([
+      'location.current', 'location.watch', 'notifications.schedule',
+      'scanner.scanCode', 'scanner.scanDocument', 'text.recognize',
+      'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch',
+    ]);
+    expect(contract.DEVICE_MEDIA_PERMISSIONS).toEqual(['scanner.scanDocument', 'text.recognize']);
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 4, hosts: native.hosts, minimumHostVersion: '8.14.2', permissions: ['location.current'] }, {})).toThrow(/permissions/);
+    // Snapnote alone needs no Android minimum.
+    expect(() => contract.validateSourceManifest({ ...units(), runtime: 5, hosts: ['snapnote-ios'], minimumHostVersion: '8.15.0', permissions: ['location.current'] }, {})).not.toThrow();
+    // Document scanning and text recognition expose content, so they follow the media rules.
+    ok({ permissions: ['scanner.scanDocument', 'text.recognize', 'location.current'], offline: 'full', network: [] });
+    bad({ permissions: ['scanner.scanDocument'] }, /runtime 5/);
+    bad({ permissions: ['text.recognize'], offline: 'full', network: [], widget: { entry: 'widget.html', size: 'small' } }, /runtime 5/);
+
+    const manifest = contract.packageManifestFor({ ...units(), runtime: 5, ...native, permissions: ['sensors.watch', 'location.current'] });
+    expect(manifest.runtime).toBe(5);
+    expect(manifest.permissions).toEqual(['location.current', 'sensors.watch']);
+    expect(manifest.hostVersions).toEqual({ 'openminiapp-android': '1.4.0' });
+    expect(manifest.minimumHostVersion).toBe('8.15.0');
+    expect(() => contract.validatePackageManifest(manifest)).not.toThrow();
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['media.pick'] })).toThrow(/runtime 5/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['text.recognize'] })).toThrow(/runtime 5/);
+    expect(() => contract.validatePackageManifest({ ...manifest, permissions: ['text.recognize'], offline: 'full', network: [] })).not.toThrow();
   });
 
   test('hosts and hostVersions: known hosts only, and Snapnote 8.14.0 stays safe', () => {
@@ -204,6 +245,7 @@ describe('mini-app contract', () => {
       ...contract.MEDIA_PERMISSIONS,
       ...contract.HOST_UI_PERMISSIONS,
       ...contract.DATA_PERMISSIONS,
+      ...contract.DEVICE_PERMISSIONS,
     ]);
     expect(manifestSchema.properties.hosts.items.enum).toEqual(contract.HOSTS);
     expect(manifestSchema.properties.hostVersions.propertyNames.enum).toEqual(contract.HOSTS);
