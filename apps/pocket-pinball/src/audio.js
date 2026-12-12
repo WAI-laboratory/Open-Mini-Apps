@@ -11,6 +11,9 @@ const SFX_RATE_LIMIT = {
   target: 0.025,
   drop: 0.03,
   sling: 0.045,
+  mini: 0.03,
+  star: 0.05,
+  post: 0.05,
   lane: 0.04,
   spinner: 0.05,
   wall: 0.06,
@@ -317,6 +320,17 @@ export class AudioEngine {
         this.tone({ freq: (520 + (options.index || 0) * 80) * pitch, endFreq: 300, type: 'triangle', duration: 0.14, gain: 0.2 });
         this.tone({ freq: (1050 + (options.index || 0) * 120) * pitch, endFreq: 720, type: 'sine', duration: 0.08, gain: 0.07 });
         this.noise({ duration: 0.05, gain: 0.045, filterFrom: 5200, filterTo: 1600 });
+        break;
+      case 'mini':
+        this.tone({ freq: (760 + (options.index || 0) * 110) * pitch, endFreq: 520, type: 'triangle', duration: 0.09, gain: 0.13 });
+        this.noise({ duration: 0.03, gain: 0.03, filterFrom: 5600, filterTo: 2200 });
+        break;
+      case 'star':
+        this.tone({ freq: 1320 * pitch, endFreq: 1320, type: 'sine', duration: 0.12, gain: 0.1 });
+        this.tone({ freq: 1980 * pitch, endFreq: 1980, type: 'sine', duration: 0.1, gain: 0.05, delay: 0.04 });
+        break;
+      case 'post':
+        this.tone({ freq: 240, endFreq: 150, type: 'triangle', duration: 0.05, gain: 0.07 });
         break;
       case 'sling':
         this.tone({ freq: 330, endFreq: 180, type: 'square', duration: 0.07, gain: 0.09 });

@@ -11,6 +11,8 @@
  * are no image assets, remote fonts or third-party art.
  */
 
+import { buildArt, drawArtHardware, drawArtHardwareLights, drawArtLights, drawArtUnder } from './art.js';
+
 const WIDTH = 400;
 const HEIGHT = 720;
 const CACHE_SCALE = 2.4;
@@ -882,48 +884,7 @@ function drawInlaneMarker(ctx, table, x, side) {
   ctx.restore();
 }
 
-function drawOrbitHints(ctx, table) {
-  const theme = table.theme;
-  ctx.save();
-  ctx.strokeStyle = rgba(theme.primary, 0.16);
-  ctx.lineWidth = 1;
-  ctx.setLineDash([3, 8]);
-  for (const side of ['left', 'right']) {
-    const x = side === 'left' ? 30 : 326;
-    ctx.beginPath();
-    ctx.moveTo(x, 548);
-    ctx.lineTo(x, 330);
-    ctx.quadraticCurveTo(x, 200, side === 'left' ? 108 : 268, 108);
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
-  const chevrons = [520, 472, 424, 376];
-  for (const y of chevrons) {
-    ctx.save();
-    ctx.translate(32, y);
-    ctx.strokeStyle = rgba(theme.primary, 0.25);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(-2, 5);
-    ctx.lineTo(3, 0);
-    ctx.lineTo(-2, -5);
-    ctx.stroke();
-    ctx.restore();
-    ctx.save();
-    ctx.translate(324, y);
-    ctx.strokeStyle = rgba(theme.secondary, 0.22);
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(2, 5);
-    ctx.lineTo(-3, 0);
-    ctx.lineTo(2, -5);
-    ctx.stroke();
-    ctx.restore();
-  }
-  ctx.restore();
-}
-
-function drawStaticTable(ctx, table) {
+function drawStaticTable(ctx, table, art) {
   drawBackground(ctx, table);
 
   // Playfield inner border.
@@ -933,7 +894,7 @@ function drawStaticTable(ctx, table) {
   ctx.strokeRect(15, 15, WIDTH - 30, HEIGHT - 30);
   ctx.restore();
 
-  drawOrbitHints(ctx, table);
+  drawArtUnder(ctx, table, art);
 
   // Cabinet rails.
   drawNeonLine(ctx, table.visual.outer, table.theme.primary, 'rgba(255,255,255,0.86)', 2.3);
@@ -969,6 +930,7 @@ function drawStaticTable(ctx, table) {
   for (const bumper of table.visual.bumpers) drawBumperBase(ctx, table, bumper);
   for (const target of table.visual.standups) drawStandupBase(ctx, table, target);
   for (const bank of table.visual.dropBanks) for (const target of bank.targets) drawDropRecess(ctx, table, target);
+  drawArtHardware(ctx, table);
   if (table.visual.core) drawCoreBase(ctx, table, table.visual.core);
   for (const saucer of table.visual.saucers) drawSaucerBase(ctx, table, saucer);
   if (table.visual.spinner) drawSpinnerBase(ctx, table, table.visual.spinner);
@@ -1608,12 +1570,14 @@ function drawInlaneLights(ctx, table, scene) {
 
 function drawScene(ctx, table, scene, time, effects) {
   const balls = scene.balls || [];
+  drawArtLights(ctx, table, effects.art, scene, time, effects);
   drawSaucerDynamic(ctx, table, scene, time);
   drawDropTargets(ctx, table, scene, time);
   drawStandupLights(ctx, table, scene, time);
   drawLaneLights(ctx, table, scene, time);
   drawCoreDynamic(ctx, table, scene, time);
   drawBumperLights(ctx, table, scene, time, effects);
+  drawArtHardwareLights(ctx, table, scene, time, effects);
   drawSpinnerDynamic(ctx, table, scene, time, effects);
   drawSkillShot(ctx, table, scene, time);
   drawJackpotLight(ctx, table, scene, time);
@@ -1750,6 +1714,8 @@ function createEffects() {
     shake: 0,
     flash: 0,
     flashColor: '#ffffff',
+    show: 0,
+    art: null,
     time: 0,
   };
 }
@@ -1768,13 +1734,13 @@ function spawnLabel(effects, label) {
   Object.assign(item, label, { maxLife: label.life });
 }
 
-function buildStaticCanvas(table) {
+function buildStaticCanvas(table, art) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(WIDTH * CACHE_SCALE);
   canvas.height = Math.round(HEIGHT * CACHE_SCALE);
   const ctx = canvas.getContext('2d');
   ctx.scale(CACHE_SCALE, CACHE_SCALE);
-  drawStaticTable(ctx, table);
+  drawStaticTable(ctx, table, art);
   return canvas;
 }
 
@@ -1799,10 +1765,12 @@ export class PinballRenderer {
 
   setTable(table) {
     this.table = table;
-    this.staticCanvas = buildStaticCanvas(table);
+    this.art = buildArt(table);
+    this.staticCanvas = buildStaticCanvas(table, this.art);
     this.effects = createEffects();
     this.scene = null;
     this.effects.table = table;
+    this.effects.art = this.art;
   }
 
   resize(cssWidth, cssHeight, dpr = 1, { top = 0, bottom = 0, left = 0, right = 0, padding = 10 } = {}) {
@@ -1885,7 +1853,9 @@ export class PinballRenderer {
                     ? theme.bumperA
                     : event.source === 'drop'
                       ? theme.drop
-                      : theme.ink;
+                      : event.source === 'mini' || event.source === 'star' || event.source === 'stars'
+                        ? theme.accent
+                        : theme.ink;
             this.scoreText(event.amount, event.x, event.y, { color });
           }
           break;
@@ -1893,6 +1863,23 @@ export class PinballRenderer {
           this.effects.bumperPulse.set(event.id, 1);
           this.burst(event.x, event.y, theme.bumperA, 7, { speed: 150, size: 1.5 });
           this.shake(0.9);
+          break;
+        case 'miniHit':
+          this.effects.bumperPulse.set(event.id, 1);
+          this.burst(event.x, event.y, theme.accent, 5, { speed: 120, size: 1.2 });
+          this.shake(0.5);
+          break;
+        case 'postHit':
+          this.burst(event.x, event.y, theme.bumperC, 2, { speed: 70, size: 0.9 });
+          break;
+        case 'starHit':
+          this.burst(event.x, event.y, theme.accent, 8, { speed: 100, size: 1.3 });
+          break;
+        case 'starsComplete':
+          this.flash(theme.accent, 0.18);
+          this.shake(2);
+          this.effects.show = 1;
+          this.burst(200, 300, theme.accent, 26, { speed: 220, size: 1.8 });
           break;
         case 'slingHit':
           this.burst(event.x, event.y, theme.sling, 4, { speed: 90, size: 1.1 });
@@ -1904,6 +1891,7 @@ export class PinballRenderer {
           this.burst(event.x, event.y, theme.drop, 7, { speed: 125, size: 1.3 });
           break;
         case 'bankClear':
+          this.effects.show = Math.max(this.effects.show, 0.6);
           this.burst(200, 420, theme.accent, 18, { speed: 190, size: 1.7 });
           this.shake(2);
           break;
@@ -1911,6 +1899,7 @@ export class PinballRenderer {
           this.burst(event.x, event.y, theme.primary, 4, { speed: 80, size: 1 });
           break;
         case 'lanesComplete':
+          this.effects.show = Math.max(this.effects.show, 0.75);
           this.flash(theme.primary, 0.14);
           this.shake(2.5);
           break;
@@ -1922,6 +1911,7 @@ export class PinballRenderer {
           this.burst(event.x, event.y, theme.primary, 3, { speed: 55, size: 0.9 });
           break;
         case 'inlanesComplete':
+          this.effects.show = Math.max(this.effects.show, 0.5);
           this.flash(theme.primary, 0.13);
           this.shake(1.8);
           break;
@@ -1930,11 +1920,13 @@ export class PinballRenderer {
           this.shake(1.4);
           break;
         case 'skillShot':
+          this.effects.show = Math.max(this.effects.show, 0.85);
           this.flash(theme.accent, 0.2);
           this.shake(3.2);
           this.burst(event.x, event.y, theme.accent, 24, { speed: 210, size: 1.8 });
           break;
         case 'jackpot':
+          this.effects.show = Math.max(this.effects.show, 1);
           this.flash(theme.accent, 0.3);
           this.shake(7);
           this.burst(200, 300, theme.accent, 42, { speed: 280, size: 2.2 });
@@ -1947,6 +1939,7 @@ export class PinballRenderer {
           this.burst(event.x, event.y, theme.secondary, 9, { speed: 160, size: 1.2 });
           break;
         case 'multiball':
+          this.effects.show = Math.max(this.effects.show, 1);
           this.flash(theme.secondary, 0.2);
           this.shake(4.5);
           break;
@@ -1954,15 +1947,18 @@ export class PinballRenderer {
           this.flash(theme.primary, 0.12);
           break;
         case 'missionComplete':
+          this.effects.show = Math.max(this.effects.show, 0.9);
           this.flash(theme.primary, 0.16);
           this.shake(2.4);
           this.burst(200, 310, theme.primary, 20, { speed: 180, size: 1.6 });
           break;
         case 'missionsCleared':
+          this.effects.show = Math.max(this.effects.show, 1);
           this.flash(theme.accent, 0.24);
           this.shake(5);
           break;
         case 'extraBall':
+          this.effects.show = Math.max(this.effects.show, 0.7);
           this.flash(theme.accent, 0.16);
           this.shake(2);
           break;
@@ -1979,6 +1975,7 @@ export class PinballRenderer {
           this.flash(theme.accent, 0.18);
           break;
         case 'coreCharged':
+          this.effects.show = Math.max(this.effects.show, 0.7);
           this.flash(theme.accent, 0.14);
           this.shake(2.6);
           break;
@@ -2005,6 +2002,7 @@ export class PinballRenderer {
     effects.time += dt;
     effects.shake *= Math.exp(-7 * dt);
     if (effects.shake < 0.02) effects.shake = 0;
+    effects.show = Math.max(0, effects.show - dt * 0.4);
     effects.flash *= Math.exp(-5 * dt);
     if (effects.flash < 0.002) effects.flash = 0;
     effects.spinnerAngle += effects.spinnerSpeed * dt;
@@ -2089,6 +2087,7 @@ export class PinballRenderer {
     scene.flippers = game.world.flippers;
     scene.lanesLit = game.lanesLit;
     scene.standupsLit = game.standupsLit;
+    scene.starsLit = game.starsLit;
     scene.dataLit = game.dataLit;
     scene.dropState = game.dropState;
     scene.coreCharged = game.coreCharged;
@@ -2149,6 +2148,7 @@ export class PinballRenderer {
       flippers: this.table.flippers.map((flipper) => ({ ...flipper, angle: flipper.restAngle, raised: false })),
       lanesLit: lit,
       standupsLit: litStandups,
+      starsLit: new Set((this.table.elements.stars || []).slice(0, 2).map((item) => item.id)),
       dataLit: new Set(),
       dropState: new Map(),
       coreCharged: false,
@@ -2160,6 +2160,9 @@ export class PinballRenderer {
     // Gentle animated lamp pulses.
     for (const bumper of this.table.elements.bumpers) {
       this.effects.bumperPulse.set(bumper.id, 0.18 + Math.sin(time * 1.5 + bumper.index) * 0.12);
+    }
+    for (const mini of this.table.elements.minis || []) {
+      this.effects.bumperPulse.set(mini.id, 0.14 + Math.sin(time * 1.9 + mini.index * 2) * 0.1);
     }
     drawScene(ctx, this.table, scene, time, this.effects);
     // A soft light sweep across the glass.

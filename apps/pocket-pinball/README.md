@@ -24,6 +24,25 @@ tables, a custom 2D pinball solver, procedural synth audio and local progression
 Every table has its own palette, audio scale, bumper layout, target set,
 missions, scoring values and decoration painter.
 
+## Playfield
+
+Each table is dressed like a classic machine rather than a single backdrop:
+
+- **Mini bumpers** (three per table): small, bright pop bumpers in the upper
+  field. They score on their own and never count toward the three big A/B/C
+  bumpers, so bumper missions keep their meaning.
+- **Rubber posts**: lively, scoreless bounces between the minis.
+- **Orbit stars**: four rollover stars on the side lanes. Light all four for a
+  bonus; they carry over to the next ball like the top lanes.
+- **Ribbon lanes and painted swooshes** along the orbits, a dotted ring chase,
+  arrow/diamond/chevron insert lights, themed veins (lightning, circuit or
+  cracks) and a marquee of bulbs around the cabinet.
+- **Light show**: everything chases slowly while you play and speeds up and
+  cycles colour on missions, jackpots, multiball, lane and star bonuses.
+
+New elements are data in `tables.js` (`minis`, `posts`, `stars`, `art`); all of
+the art is procedural vector drawing, so it adds about 10 KB and no assets.
+
 ## Physics
 
 The solver is original and purpose-built (`src/physics.js`) instead of a general
@@ -51,7 +70,8 @@ focused solver is smaller, deterministic and easier to test.
 src/
   physics.js    collision solver and world state
   table.js      turns table data into walls, sensors and flippers
-  tables.js     four tables: layout, scoring, missions, palette, audio
+  tables.js     four tables: layout, scoring, missions, palette, audio, art data
+  art.js        playfield dressing: layout (pure), printed art, lit sprites
   game.js       score, combo, multiplier, missions, multiball, modes
   profile.js    high scores, stats, achievements, unlocks, settings
   input.js      multi-touch flippers, plunger drag, keyboard
@@ -91,6 +111,10 @@ about 60 fps at 390 × 844, DPR 2 on the development machine).
 
 - All tables share the cabinet shell and flipper geometry; their inner layouts,
   missions, scoring and art are distinct.
+- Ribbon lanes are painted art over the orbit paths, not tube colliders: the
+  ball rolls on the playfield beneath them.
+- Mini bumpers and posts are kept out of the flipper shot lane on purpose, so
+  straight flipper shots stay clean.
 - Loops are detected with upward entrance gates and a top gate rather than
   enclosed tube colliders.
 - Ball spin is friction-coupled and visual, not a full Magnus-force model.

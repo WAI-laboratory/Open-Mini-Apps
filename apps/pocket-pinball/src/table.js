@@ -237,6 +237,22 @@ export function buildTable(config) {
     );
   }
 
+  // Mini pop bumpers: smaller and softer than the A/B/C bumpers, and kept
+  // apart from them so bumper missions still mean "the three big ones".
+  const minis = (config.minis || []).map((mini, index) => {
+    colliders.push(
+      post(mini.x, mini.y, mini.r || 11, {
+        id: mini.id,
+        restitution: 0.5,
+        friction: 0.08,
+        kick: 300,
+        tag: 'mini',
+        data: { ...mini, index },
+      }),
+    );
+    return { ...mini, r: mini.r || 11, index };
+  });
+
   // Rubber posts.
   const posts = (config.posts || []).map((item, index) => {
     colliders.push(
@@ -283,6 +299,20 @@ export function buildTable(config) {
       data: { ...lane, index },
     });
     return { ...lane, index };
+  });
+
+  // Rollover stars: plain sensors, lit by a ball rolling over them.
+  const stars = (config.stars || []).map((star, index) => {
+    addSensor(sensors, {
+      id: star.id,
+      kind: 'star',
+      shape: 'circle',
+      x: star.x,
+      y: star.y,
+      r: star.r || 12,
+      data: { ...star, index },
+    });
+    return { ...star, r: star.r || 12, index };
   });
 
   // Inlane rollovers, used for the multiplier.
@@ -402,10 +432,12 @@ export function buildTable(config) {
     flippers,
     elements: {
       bumpers,
+      minis,
       standups,
       dropBanks,
       core,
       posts,
+      stars,
       saucers,
       topLanes,
       spinner,
@@ -419,10 +451,12 @@ export function buildTable(config) {
       topDividers,
       slings: slingVisuals,
       bumpers,
+      minis,
       standups,
       dropBanks,
       core,
       posts,
+      stars,
       saucers,
       topLanes,
       spinner,

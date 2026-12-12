@@ -6,6 +6,12 @@
  * never contain table-specific branches. Adding a table means adding an object
  * here (and, if desired, a decoration painter in render.js).
  *
+ * Extra playfield hardware (all optional, none of it changes a mission goal):
+ *   minis   small pop bumpers; score `scores.mini`, not counted as the A/B/C bumpers
+ *   posts   rubber posts; a lively, scoreless bounce
+ *   stars   rollover stars; light all of them for `scores.starsComplete`
+ *   art     painted ribbons, dotted rings, insert lights and veins (see art.js)
+ *
  * Mission types understood by the game:
  *   bumpers   hit N distinct bumpers
  *   orbits    complete both loops
@@ -53,6 +59,11 @@ const BASE_SCORES = {
   bonusOrbit: 80,
   bonusSaucer: 150,
   bonusCore: 20,
+  mini: 60,
+  star: 120,
+  starsComplete: 2500,
+  bonusMini: 10,
+  bonusStar: 15,
 };
 
 export const TABLES = {
@@ -115,6 +126,40 @@ export const TABLES = {
       },
     ],
     spinner: { id: 'neon-spinner', x: 56, y: 458, w: 38, h: 16, label: 'SPIN' },
+    minis: [
+      { id: 'neon-m1', x: 104, y: 216, r: 11 },
+      { id: 'neon-m2', x: 200, y: 194, r: 11 },
+      { id: 'neon-m3', x: 296, y: 216, r: 11 },
+    ],
+    posts: [
+      { id: 'neon-p1', x: 152, y: 206, r: 6 },
+      { id: 'neon-p2', x: 248, y: 206, r: 6 },
+    ],
+    stars: [
+      { id: 'neon-s1', x: 31, y: 404, r: 12 },
+      { id: 'neon-s2', x: 31, y: 318, r: 12 },
+      { id: 'neon-s3', x: 325, y: 318, r: 12 },
+      { id: 'neon-s4', x: 325, y: 404, r: 12 },
+    ],
+    art: {
+      ring: { x: 200, y: 254, r: 104, count: 34, colors: ['secondary', 'primary', 'accent'] },
+      swooshes: [
+        { points: [[48, 486], [66, 430], [100, 372], [150, 316]], width: 16, colors: ['secondary', 'primary'] },
+        { points: [[316, 486], [300, 430], [266, 372], [222, 316]], width: 16, colors: ['primary', 'secondary'] },
+      ],
+      inserts: [
+        { x: 66, y: 194, shape: 'diamond', size: 5, color: 'primary' },
+        { x: 66, y: 218, shape: 'diamond', size: 5, color: 'secondary' },
+        { x: 66, y: 242, shape: 'diamond', size: 5, color: 'accent' },
+        { x: 334, y: 194, shape: 'diamond', size: 5, color: 'accent' },
+        { x: 334, y: 218, shape: 'diamond', size: 5, color: 'secondary' },
+        { x: 334, y: 242, shape: 'diamond', size: 5, color: 'primary' },
+        { x: 168, y: 476, shape: 'arrow', size: 7, color: 'secondary', angle: -0.3 },
+        { x: 232, y: 476, shape: 'arrow', size: 7, color: 'primary', angle: 0.3 },
+        { x: 200, y: 520, shape: 'tri', size: 6, color: 'accent', angle: Math.PI },
+      ],
+      veins: { style: 'lightning', seed: 11, count: 5, colors: ['primary', 'secondary'] },
+    },
     saucers: [],
     flagships: [],
     topLanes: [
@@ -256,6 +301,38 @@ export const TABLES = {
       },
     ],
     spinner: { id: 'space-spinner', x: 328, y: 462, w: 30, h: 16, label: 'WARP' },
+    minis: [
+      { id: 'space-m1', x: 108, y: 206, r: 11 },
+      { id: 'space-m2', x: 200, y: 224, r: 11 },
+      { id: 'space-m3', x: 292, y: 206, r: 11 },
+    ],
+    posts: [
+      { id: 'space-p1', x: 154, y: 215, r: 6 },
+      { id: 'space-p2', x: 246, y: 215, r: 6 },
+    ],
+    stars: [
+      { id: 'space-s1', x: 31, y: 404, r: 12 },
+      { id: 'space-s2', x: 31, y: 318, r: 12 },
+      { id: 'space-s3', x: 325, y: 318, r: 12 },
+      { id: 'space-s4', x: 325, y: 404, r: 12 },
+    ],
+    art: {
+      ring: { x: 200, y: 422, r: 70, count: 26, colors: ['primary', 'secondary', 'accent'] },
+      swooshes: [
+        { points: [[30, 250], [110, 214], [190, 172], [282, 150]], width: 14, colors: ['secondary', 'primary'] },
+        { points: [[330, 330], [286, 292], [232, 262], [180, 256]], width: 12, colors: ['primary', 'secondary'] },
+      ],
+      inserts: [
+        { x: 62, y: 214, shape: 'diamond', size: 4.5, color: 'accent' },
+        { x: 340, y: 214, shape: 'diamond', size: 4.5, color: 'accent' },
+        { x: 56, y: 480, shape: 'tri', size: 5.5, color: 'secondary', angle: 0.4 },
+        { x: 318, y: 508, shape: 'tri', size: 5.5, color: 'primary', angle: -0.4 },
+        { x: 150, y: 442, shape: 'arrow', size: 6, color: 'primary', angle: -0.5 },
+        { x: 250, y: 442, shape: 'arrow', size: 6, color: 'secondary', angle: 0.5 },
+        { x: 200, y: 478, shape: 'chevron', size: 5.5, color: 'accent' },
+      ],
+      veins: { style: 'lightning', seed: 23, count: 4, colors: ['secondary', 'primary'] },
+    },
     saucers: [
       {
         id: 'black-hole',
@@ -406,6 +483,41 @@ export const TABLES = {
       },
     ],
     spinner: { id: 'city-spinner', x: 328, y: 448, w: 28, h: 16, label: 'NET' },
+    minis: [
+      { id: 'city-m1', x: 96, y: 238, r: 11 },
+      { id: 'city-m2', x: 200, y: 196, r: 11 },
+      { id: 'city-m3', x: 304, y: 238, r: 11 },
+    ],
+    posts: [
+      { id: 'city-p1', x: 150, y: 230, r: 6 },
+      { id: 'city-p2', x: 250, y: 230, r: 6 },
+      { id: 'city-p3', x: 108, y: 278, r: 6 },
+      { id: 'city-p4', x: 292, y: 278, r: 6 },
+    ],
+    stars: [
+      { id: 'city-s1', x: 31, y: 404, r: 12 },
+      { id: 'city-s2', x: 31, y: 318, r: 12 },
+      { id: 'city-s3', x: 325, y: 318, r: 12 },
+      { id: 'city-s4', x: 325, y: 404, r: 12 },
+    ],
+    art: {
+      ring: { x: 200, y: 395, r: 38, count: 20, colors: ['primary', 'secondary'] },
+      swooshes: [
+        { points: [[40, 190], [130, 190], [168, 232], [250, 232]], width: 12, colors: ['primary', 'secondary'] },
+        { points: [[150, 556], [176, 544], [224, 544], [250, 556]], width: 9, colors: ['secondary', 'primary'] },
+      ],
+      inserts: [
+        { x: 64, y: 292, shape: 'chevron', size: 5.5, color: 'primary' },
+        { x: 64, y: 270, shape: 'chevron', size: 5.5, color: 'primary' },
+        { x: 64, y: 248, shape: 'chevron', size: 5.5, color: 'primary' },
+        { x: 336, y: 292, shape: 'chevron', size: 5.5, color: 'secondary' },
+        { x: 336, y: 270, shape: 'chevron', size: 5.5, color: 'secondary' },
+        { x: 336, y: 248, shape: 'chevron', size: 5.5, color: 'secondary' },
+        { x: 200, y: 232, shape: 'diamond', size: 5, color: 'accent' },
+        { x: 200, y: 556, shape: 'tri', size: 5.5, color: 'accent', angle: Math.PI },
+      ],
+      veins: { style: 'circuit', seed: 37, count: 7, colors: ['primary', 'secondary'] },
+    },
     saucers: [],
     core: {
       id: 'energy-core',
@@ -553,6 +665,39 @@ export const TABLES = {
       },
     ],
     spinner: { id: 'temple-spinner', x: 46, y: 466, w: 32, h: 16, label: 'SUN' },
+    minis: [
+      { id: 'temple-m1', x: 98, y: 222, r: 11 },
+      { id: 'temple-m2', x: 200, y: 208, r: 11 },
+      { id: 'temple-m3', x: 302, y: 222, r: 11 },
+    ],
+    posts: [
+      { id: 'temple-p1', x: 149, y: 215, r: 6 },
+      { id: 'temple-p2', x: 251, y: 215, r: 6 },
+    ],
+    stars: [
+      { id: 'temple-s1', x: 31, y: 404, r: 12 },
+      { id: 'temple-s2', x: 31, y: 318, r: 12 },
+      { id: 'temple-s3', x: 325, y: 318, r: 12 },
+      { id: 'temple-s4', x: 325, y: 404, r: 12 },
+    ],
+    art: {
+      ring: { x: 200, y: 250, r: 98, count: 32, colors: ['primary', 'secondary', 'accent'] },
+      swooshes: [
+        { points: [[78, 500], [84, 452], [116, 406], [150, 360]], width: 14, colors: ['secondary', 'primary'] },
+        { points: [[322, 500], [316, 456], [290, 430], [250, 392]], width: 14, colors: ['primary', 'accent'] },
+      ],
+      inserts: [
+        { x: 64, y: 200, shape: 'diamond', size: 5.5, color: 'primary' },
+        { x: 64, y: 232, shape: 'diamond', size: 5.5, color: 'secondary' },
+        { x: 336, y: 200, shape: 'diamond', size: 5.5, color: 'secondary' },
+        { x: 336, y: 232, shape: 'diamond', size: 5.5, color: 'primary' },
+        { x: 130, y: 462, shape: 'tri', size: 5.5, color: 'accent', angle: -0.5 },
+        { x: 270, y: 462, shape: 'tri', size: 5.5, color: 'accent', angle: 0.5 },
+        { x: 200, y: 476, shape: 'arrow', size: 6.5, color: 'secondary' },
+        { x: 200, y: 540, shape: 'diamond', size: 5, color: 'primary' },
+      ],
+      veins: { style: 'crack', seed: 53, count: 5, colors: ['primary', 'accent'] },
+    },
     saucers: [
       {
         id: 'temple-trap',

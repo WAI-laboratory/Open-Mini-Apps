@@ -9,6 +9,7 @@ import {
   wall,
 } from '../../apps/pocket-pinball/src/physics.js';
 import { buildTable } from '../../apps/pocket-pinball/src/table.js';
+import { buildArt, insertLevel } from '../../apps/pocket-pinball/src/art.js';
 import { MODES, TABLES, TABLE_ORDER, localized, tableById, tableList } from '../../apps/pocket-pinball/src/tables.js';
 import { COMBO_WINDOW, MAX_MULTIPLIER, PinballGame, TIME_ATTACK_SECONDS, missionValue } from '../../apps/pocket-pinball/src/game.js';
 import {
@@ -728,5 +729,183 @@ describe('Pocket Pinball game shapes', () => {
     expect(table('deep-space').scores.saucer).toBeGreaterThan(1000);
     expect(table('neon-arcade').scores.inlane).toBeGreaterThan(0);
     expect(table('neon-arcade').scores.allMissions).toBeGreaterThan(0);
+  });
+});
+
+describe('Pocket Pinball playfield hardware', () => {
+  const solids = (built: any) => [
+    ...built.elements.bumpers.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: item.r })),
+    ...built.elements.minis.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: item.r })),
+    ...built.elements.posts.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: item.r || 7 })),
+    ...built.elements.standups.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: item.r || 10 })),
+    ...built.elements.dropBanks.flatMap((bank: any) => bank.targets.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: 9 }))),
+    ...(built.elements.core ? [{ id: built.elements.core.id, x: built.elements.core.x, y: built.elements.core.y, r: built.elements.core.r }] : []),
+    ...built.elements.saucers.map((item: any) => ({ id: item.id, x: item.x, y: item.y, r: item.r })),
+  ];
+
+  test('every table has three mini bumpers, rubber posts and four orbit stars', () => {
+    for (const config of tableList()) {
+      const built = buildTable(config);
+      expect(built.elements.bumpers).toHaveLength(3);
+      expect(built.elements.minis).toHaveLength(3);
+      expect(built.elements.posts.length).toBeGreaterThanOrEqual(2);
+      expect(built.elements.stars).toHaveLength(4);
+      for (const mini of built.elements.minis) {
+        expect(built.colliders.find((item: any) => item.id === mini.id).tag).toBe('mini');
+      }
+      for (const star of built.elements.stars) {
+        expect(built.sensors.find((item: any) => item.id === star.id).kind).toBe('star');
+      }
+    }
+  });
+
+  test('new hardware never wedges a ball: it is clear of everything else by more than a ball', () => {
+    // A ball is 18 units wide. A gap under 22 would trap it between a post or
+    // mini and its neighbour. (Drop banks are deliberately a tight row, so only
+    // pairs that include a new mini or post are checked.)
+    for (const config of tableList()) {
+      const built = buildTable(config);
+      const items = solids(built);
+      const added = new Set([...built.elements.minis, ...built.elements.posts].map((item: any) => item.id));
+      expect(new Set(items.map((item: any) => item.id)).size).toBe(items.length);
+      for (let i = 0; i < items.length; i += 1) {
+        for (let j = i + 1; j < items.length; j += 1) {
+          if (!added.has(items[i].id) && !added.has(items[j].id)) continue;
+          const gap = Math.hypot(items[i].x - items[j].x, items[i].y - items[j].y) - items[i].r - items[j].r;
+          if (gap < 22) throw new Error(`${config.id}: ${items[i].id} and ${items[j].id} leave a ${gap.toFixed(1)} unit gap`);
+        }
+      }
+    }
+  });
+
+  test('new hardware keeps out of the flipper shot lane and the orbit channels', () => {
+    for (const config of tableList()) {
+      const built = buildTable(config);
+      for (const item of [...built.elements.minis, ...built.elements.posts]) {
+        // Straight shots from the flippers travel x 120..280 below y 330.
+        expect(item.y).toBeLessThan(300);
+        // Orbits run along the side walls.
+        expect(item.x).toBeGreaterThan(70);
+        expect(item.x).toBeLessThan(330);
+      }
+    }
+  });
+
+  test('a mini bumper scores on its own and never advances a bumper mission', () => {
+    const game = freshGame();
+    game.startMission(findMissionIndex(game, 'bumpers'));
+    game.drainEvents();
+    const before = game.score;
+    for (const mini of game.table.elements.minis) {
+      sendHit(game, 'mini', mini.id, mini, mini.x, mini.y);
+    }
+    const events = game.drainEvents();
+    expect(events.filter((event: any) => event.type === 'miniHit')).toHaveLength(3);
+    expect(game.score).toBeGreaterThanOrEqual(before + game.table.scores.mini * 3);
+    expect(game.missionsCompleted).toBe(0);
+    expect(game.missionValue).toBe(0);
+    expect(game.stats.bumpers).toBe(0);
+  });
+
+  test('stars light once, pay once, and a full set pays the bonus and starts over', () => {
+    const game = freshGame();
+    const stars = game.table.elements.stars;
+    const scores = game.table.scores;
+    game.drainEvents();
+    const first = stars[0];
+    sendSensor(game, 'star', first, first.x, first.y, { id: first.id });
+    const once = game.score;
+    expect(once).toBeGreaterThan(0);
+    expect(game.starsLit.has(first.id)).toBe(true);
+    sendSensor(game, 'star', first, first.x, first.y, { id: first.id });
+    expect(game.score).toBe(once);
+    for (const star of stars.slice(1)) sendSensor(game, 'star', star, star.x, star.y, { id: star.id });
+    const events = game.drainEvents();
+    expect(events.filter((event: any) => event.type === 'starHit')).toHaveLength(4);
+    expect(events.some((event: any) => event.type === 'starsComplete')).toBe(true);
+    expect(game.score).toBeGreaterThanOrEqual(scores.star * 4 + scores.starsComplete);
+    expect(game.starsLit.size).toBe(0);
+  });
+
+  test('lit stars carry over to the next ball, like the top lanes', () => {
+    const game = freshGame();
+    const star = game.table.elements.stars[0];
+    sendSensor(game, 'star', star, star.x, star.y, { id: star.id });
+    launch(game);
+    drainBall(game);
+    for (let i = 0; i < 400 && game.phase !== 'launch'; i += 1) game.update(PHYSICS_STEP);
+    expect(game.starsLit.has(star.id)).toBe(true);
+  });
+
+  test('every table is balanced: new scores exist and stay below a mission reward', () => {
+    for (const config of tableList()) {
+      expect(config.scores.mini).toBeGreaterThan(0);
+      expect(config.scores.star).toBeGreaterThan(0);
+      expect(config.scores.starsComplete).toBeGreaterThan(config.scores.star);
+      expect(config.scores.starsComplete).toBeLessThan(config.scores.mission);
+    }
+  });
+});
+
+describe('Pocket Pinball playfield art', () => {
+  test('art is deterministic and stays inside the cabinet', () => {
+    for (const config of tableList()) {
+      const built = buildTable(config);
+      const a = buildArt(built);
+      const b = buildArt(buildTable(config));
+      expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+      expect(a.inserts.length).toBeGreaterThan(25);
+      expect(a.bulbs.length).toBeGreaterThan(60);
+      expect(a.ribbons).toHaveLength(2);
+      expect(a.swooshes.length).toBeGreaterThanOrEqual(2);
+      expect(a.veins.length).toBeGreaterThanOrEqual(4);
+      expect(a.ring && a.ring.dots.length).toBeGreaterThanOrEqual(20);
+      for (const item of [...a.inserts, ...a.bulbs]) {
+        expect(item.x).toBeGreaterThan(0);
+        expect(item.x).toBeLessThan(400);
+        expect(item.y).toBeGreaterThan(0);
+        expect(item.y).toBeLessThan(720);
+        expect(item.color).toMatch(/^#[0-9a-f]{6}$/i);
+      }
+      for (const vein of a.veins) {
+        for (const point of vein.points) {
+          expect(point.x).toBeGreaterThanOrEqual(14);
+          expect(point.x).toBeLessThanOrEqual(340);
+        }
+      }
+    }
+  });
+
+  test('tables are dressed differently, not just recoloured', () => {
+    const signatures = new Set(tableList().map((config) => {
+      const art = buildArt(buildTable(config));
+      return art.inserts.map((item: any) => `${item.shape}@${Math.round(item.x)},${Math.round(item.y)}`).join('|');
+    }));
+    expect(signatures.size).toBe(4);
+  });
+
+  test('insert lights chase over time and the light show lifts every one of them', () => {
+    const art = buildArt(table());
+    const levels = (time: number, show: number) => art.inserts.map((insert: any) => insertLevel(insert, art.inserts.length, time, show));
+    for (const time of [0, 0.37, 1.1, 4.2]) {
+      for (const value of levels(time, 0)) {
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(1);
+      }
+    }
+    const idleLit = (t: number) => levels(t, 0).filter((value: number) => value > 0.05).length;
+    expect(idleLit(0)).toBeGreaterThan(0);
+    expect(idleLit(0)).toBeLessThan(art.inserts.length);
+    expect(levels(0.4, 0).join()).not.toBe(levels(0.9, 0).join());
+    const average = (list: number[]) => list.reduce((sum, value) => sum + value, 0) / list.length;
+    expect(average(levels(2, 1))).toBeGreaterThan(average(levels(2, 0)));
+  });
+
+  test('the new callout is localized in both languages', () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { STRINGS } = require('../../apps/pocket-pinball/src/strings.js');
+    expect(STRINGS.en.starsComplete).toBeTruthy();
+    expect(STRINGS.ko.starsComplete).toBeTruthy();
+    expect(STRINGS.ko.starsComplete).not.toBe(STRINGS.en.starsComplete);
   });
 });

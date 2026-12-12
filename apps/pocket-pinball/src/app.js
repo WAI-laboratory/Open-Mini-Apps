@@ -1006,6 +1006,21 @@ function handleGameEvents(events, options = {}) {
         audio.play('bumper', { index: table.elements.bumpers.findIndex((item) => item.id === event.id) });
         haptics.play('light');
         break;
+      case 'miniHit':
+        audio.play('mini', { index: table.elements.minis.findIndex((item) => item.id === event.id) });
+        haptics.play('light');
+        break;
+      case 'postHit':
+        audio.play('post');
+        break;
+      case 'starHit':
+        audio.play('star');
+        break;
+      case 'starsComplete':
+        audio.play('multiplier');
+        announce(t('starsComplete'), '', 'accent', 900);
+        haptics.play('medium');
+        break;
       case 'slingHit':
         audio.play('sling');
         haptics.play('light');

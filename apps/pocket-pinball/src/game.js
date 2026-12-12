@@ -121,6 +121,7 @@ export class PinballGame {
     this.lanesLit = new Set();
     this.bumpersHit = new Set();
     this.standupsLit = new Set();
+    this.starsLit = new Set();
     this.laneCompletions = 0;
     this.inlanes = { left: false, right: false };
     this.dataLit = new Set();
@@ -476,6 +477,11 @@ export class PinballGame {
       }
       return;
     }
+    if (tag === 'mini') {
+      this.emit('miniHit', { id: event.id, x, y, speed: event.speed });
+      this.awardPoints(scores.mini, { x, y, source: 'mini', bonus: scores.bonusMini });
+      return;
+    }
     if (tag === 'sling') {
       this.emit('slingHit', { side: data ? data.side : '', x, y });
       this.awardPoints(scores.sling, { x, y, source: 'sling', bonus: scores.bonusSling });
@@ -494,7 +500,7 @@ export class PinballGame {
       return;
     }
     if (tag === 'post') {
-      this.emit('postHit', { x, y });
+      this.emit('postHit', { id: event.id, x, y });
     }
   }
 
@@ -597,6 +603,19 @@ export class PinballGame {
         this.awardPoints(this.table.scores.lanesComplete, { x: 200, y: 150, source: 'lanes', combo: false });
         if (!this.multiball) this.startMultiball();
         else this.awardPoints(this.table.scores.lanesMultiball, { x: 200, y: 150, source: 'multiballLanes', combo: false });
+      }
+      return;
+    }
+    if (kind === 'star') {
+      const starId = data ? data.id : id;
+      if (this.starsLit.has(starId)) return;
+      this.starsLit.add(starId);
+      this.awardPoints(scores.star, { x, y, source: 'star', bonus: scores.bonusStar });
+      this.emit('starHit', { id: starId, x, y });
+      if (this.starsLit.size >= this.table.elements.stars.length) {
+        this.starsLit.clear();
+        this.emit('starsComplete', {});
+        this.awardPoints(scores.starsComplete, { x: 200, y: 300, source: 'stars', combo: false });
       }
       return;
     }
