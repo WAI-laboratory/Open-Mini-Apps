@@ -142,8 +142,8 @@ class Runtime4Bridge(
 
     private fun cancelled(): JSONObject = JSONObject().put("status", "cancelled")
 
-    private fun denied(reason: String): JSONObject =
-        JSONObject().put("status", "denied").put("reason", reason)
+    private fun denied(code: String): JSONObject =
+        JSONObject().put("status", "denied").put("code", code)
 
     private fun error(code: String): JSONObject =
         JSONObject().put("status", "error").put("code", code)

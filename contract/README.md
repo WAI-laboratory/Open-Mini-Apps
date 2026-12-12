@@ -47,12 +47,12 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `entry` | packaged apps: the HTML entry, usually `index.html` |
 | `widget` | optional, packaged apps only: `{ "entry": "widget.html", "size": "small" \| "medium" }`. A second page the host shows as a widget above its tools (§5 "Widgets"). Fixed per version, like `entry` |
 | `remote.url` | remote apps: an https URL on `sobabear.com` |
-| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations), `4` for the [native data bridge](../docs/native-data-bridge.md) (which includes the media and host UI operations) |
+| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations), `4` for the [native data bridge](../docs/native-data-bridge.md) (which includes the media and host UI operations), `5` for the [native device bridge](../docs/native-device-bridge.md) (which includes the media, host UI and data operations) |
 | `minimumHostVersion` | optional Snapnote iOS version (`8.14.0`), compared with Snapnote's release marketing version. Kept because Snapnote 8.14.0 reads only this field; it is the legacy alias of `hostVersions["snapnote-ios"]` and must match it when both are set |
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). In runtime 5, any of those and the [device operations](../docs/native-device-bridge.md#operations) (`location.current`, `location.watch`, `notifications.schedule`, `scanner.scanCode`, `scanner.scanDocument`, `text.recognize`, `speech.speak`, `contacts.pick`, `torch.set`, `sensors.watch`; `scanner.scanDocument` and `text.recognize` follow the media rules). These names also appear in the signed listing. |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). In runtime 5, all of those and the [device operations](../docs/native-device-bridge.md#operations) (`location.current`, `location.watch`, `notifications.schedule`, `scanner.scanCode`, `scanner.scanDocument`, `text.recognize`, `speech.speak`, `contacts.pick`, `torch.set`, `sensors.watch`; `scanner.scanDocument` and `text.recognize` follow the media rules). These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -162,7 +162,17 @@ also carry `hosts` (from the source manifest; it can change without a new versio
 | `/mini-apps/v1/apps/<id>/<version>/web/…` | the same files, runnable in a browser, under the runtime CSP |
 | `/mini-apps/<slug>` | the public page and canonical/universal link |
 | `/mini-apps/<slug>/launch` | redirect to the current browser copy |
-| `/api/mini-apps/v1/fx` | ECB reference exchange rates (the only function; edge-cached for 6 h) |
+| `/api/mini-apps/v1/fx` | ECB reference exchange rates (edge-cached for 6 h) |
+| `/api/mini-apps/v1/discover` | unsigned, cached section orderings for store discovery (below) |
+
+**Discovery is advisory.** `GET /api/mini-apps/v1/discover` returns ordered app ids and slugs for
+`featured`, `trending`, `popular` and `new` sections, with a `status` of `ok`,
+`insufficient_data` or `unavailable`. It is not signed and is not part of the install trust path.
+Hosts must intersect its ids with the signed catalog, ignore unknown ids, cache the response, and
+keep working from the catalog when it is unavailable or the device is offline. The endpoint carries
+no user identifiers, no per-user data and no raw counts; personalized ordering is computed on the
+device from the catalog's categories and tags. See
+[analytics.md](../docs/analytics.md#read-discovery-data) for the shape and ranking rules.
 
 ## 5. Runtime v1
 
@@ -186,7 +196,7 @@ What a packaged app can rely on in Snapnote:
   `pt-BR-BR`, which `Intl` rejects; the kit's `host.locale` repairs it. `ready()` hides the loading
   indicator and must be called after the first render: from 8.14.1 a packaged app that loads but does not
   call it within a few seconds gets an error with Retry; `close()` closes the app. Runtime 1 has no other
-  bridge; runtimes 2, 3 and 4 add `capabilities` and the declared operations (§6);
+  bridge; runtimes 2, 3, 4 and 5 add `capabilities` and the declared operations (§6);
 - formatting preferences a host may add to the same object (Snapnote 8.14.1 and later send them,
   read from Settings › Language & Region; 8.14.0 does not): `region` (`"US"`), `measurementSystem` (`"us"`, `"uk"`, `"metric"`), `temperatureUnit`
   (`"fahrenheit"`, `"celsius"`), `currency` (ISO 4217). They are device settings, never personal data. The
@@ -249,15 +259,18 @@ minimums in `hostVersions`. Without a media operation it may use `partial` offli
 implement runtime 4 show the app as needing an update.
 
 Runtime 5 adds [device operations](../docs/native-device-bridge.md) to the data, host UI and media
-operations: the device's location once or as a watch, local reminders, the code and document
-scanners, text recognition, speech, one number or address from a contact the person picks, the
-torch, and the heading and motion sensors. It is for packaged apps that list their hosts explicitly,
-with `minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and, when
-the app lists `openminiapp-android`, `hostVersions["openminiapp-android"]` `1.4.0` or later. Location
-and reminders use the host's consent sheet; scanners and the contact picker need a tap. Without a
-media operation it may use `partial` offline support, `network` origins and a widget; with one, the
-runtime 2 rules below apply too. `scanner.scanDocument` and `text.recognize` count as media
-operations. Hosts that do not implement runtime 5 show the app as needing an update.
+operations: the device's location once or as a foreground watch, local reminders, scanning a code or a
+document, reading the text in an image, speaking text, picking one contact value, the torch, and
+heading and motion sensors. It is for packaged apps that list their hosts explicitly, with
+`minimumHostVersion` `8.15.0` or later (the first Snapnote build that implements it) and, when the
+app lists `openminiapp-android`, `hostVersions["openminiapp-android"]` `1.4.0` or later (the first
+OpenMiniApp build). Only an app that declares a media operation, `scanner.scanDocument` or
+`text.recognize` takes on the runtime 2 rules below (offline `full`, no `network`, no `widget`);
+location, reminders, code scanning, speech, contacts, the torch and sensors keep `partial` offline
+support, `network` origins and a widget. Where the host shows a consent sheet (location and
+reminders), it names the app and lists its origins. A runtime 5 operation can also be left out of a
+host's `capabilities` by the device itself (no torch, no Google Play services for the scanners).
+Hosts that do not implement runtime 5 show the app as needing an update.
 
 Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
 target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and
@@ -275,7 +288,7 @@ ships.
 | Host id | App | Origin scheme | Version compared |
 |---|---|---|---|
 | `snapnote-ios` | Snapnote for iOS (MiniAppKit, `Projects/MiniAppKit` in Edison) | `snapnote-miniapp` | the release marketing version (8.14.0, 8.14.1…) |
-| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2, 1.2.0 for runtime 3) |
+| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2, 1.2.0 for runtime 3, 1.3.0 for runtime 4, 1.4.0 for runtime 5) |
 
 A web or browser-extension host cannot install packages (an extension may not run downloaded code); it
 would show `remote-web` apps, or the `web/` copies, each on its own origin.

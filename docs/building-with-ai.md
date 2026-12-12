@@ -29,6 +29,7 @@ cannot read the repository, paste them into the conversation.
 | [`docs/native-media-bridge.md`](native-media-bridge.md) | Runtime 2, only if the app handles photos or videos. |
 | [`docs/native-host-ui-bridge.md`](native-host-ui-bridge.md) | Runtime 3, only if the app needs the screen, navigation, dialogs, links or clipboard. |
 | [`docs/native-data-bridge.md`](native-data-bridge.md) | Runtime 4, only if the app saves files, shares generated content, uses haptics, reads the clipboard, or needs app-scoped local or secure storage. |
+| [`docs/native-device-bridge.md`](native-device-bridge.md) | Runtime 5, only if the app needs the device's location, local reminders, a code or document scan, text from a photo, speech, a picked contact, the torch or motion sensors. |
 
 The short version the agent must not miss:
 

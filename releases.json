@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 20,
-    "contentSha256": "457e0edc24a61b88e8ec730938a12d797a5d15e2bbb44387d99b92cf6ff343c5"
+    "sequence": 21,
+    "contentSha256": "013158accb9b1d01ff7c127397c990fa565a2f05d338cedf1a58983330b6ed78"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -1741,12 +1741,76 @@
         }
       ]
     },
+    "com.sobabear.pocketsandbox": {
+      "slug": "pocket-sandbox",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-12T09:34:26.503Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketsandbox",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: 29 materials, eight experiments, six challenges, multiple local worlds, JSON/PNG export and three visualization modes.",
+            "ko": "첫 버전: 29가지 물질, 8가지 실험, 6가지 도전, 여러 로컬 세계, JSON/PNG 내보내기, 3가지 시각화 모드."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/1-volcano.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/2-forest.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/3-temperature.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/4-experiments.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/5-challenges.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/6-worlds.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/7-circuit-landscape.webp"
+          ],
+          "package": {
+            "size": 91122,
+            "sha256": "bcfa01ad13dbd97ab12c383fb3b171f59498bbac53ee3fac4f3ce0d229c6de44",
+            "unpackedSize": 329286,
+            "files": 21
+          },
+          "fileHashes": {
+            "app.css": "ee76a4236ff0e4b0ca0f8ce1a1d9ee1cbcf5fa415d445e55f1b0cc5cf94134e3",
+            "app.js": "ce42700930fa3449ed123bd48af15cbbe73b97836c4ab2fd973bd045f22108af",
+            "icon.svg": "ef17934e0d77a49ea107b84101e088e501254f82f9fbf76fa0862d0ebce97e60",
+            "index.html": "f4b3cbe3b2ffc99bf6887d96eccffdc70d2ac17dbd5e48f1ac3278bc65ae5d1e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "cac9536f560dfe7da199d9a87fb92c9578d88fa7cdb6b7bcc8bf5bce5df83411",
+            "sim/behaviors.js": "66e26a46c46909eea50f58bd31eb81e861c1bead2a8cd93ea58d3f90ad638112",
+            "sim/challenges.js": "01df05393780096bd83ca03c35afe21bb5a36e1d793f5f818ea42313cb7b6238",
+            "sim/experiments.js": "a4cb62625daa3eec7aa1b667d445a208d78f3813ad725df26ca74616baefa1b3",
+            "sim/layout.js": "81ffa2828814e3a6d193326c5ace96e96c0834915e8a3d3ef694fd2fb467d956",
+            "sim/materials.js": "8b7ff4f12ca5419663dc65f7ad06b37d2c19c98b7d95e48dfb4db7d47699dc33",
+            "sim/reactions.js": "4919c68ef9419934b3429ade9b71e110629a25c7ee40aaefb5524f6ae0149285",
+            "sim/render.js": "756efe121342a42cccb8c5ab67a06d7707de18be4c97b04172ee1dd4698b8321",
+            "sim/rng.js": "90ba2ad1dfbac0cf93f7d1f718455acd64f5e0e4c5115f42e2ba5d6ca55035fe",
+            "sim/serialize.js": "5e22a2024e7d85643f1937a5a617cf0352067268356a1329ab6cd3655598d399",
+            "sim/tools.js": "5907ac0d6f7c6b7b4e96d301caed025cd3a62b250d260922a59e2ab4f860ffed",
+            "sim/world.js": "e452e36b397afd1c3d32f27d960ad6767ecaf3ee99a22f6d25c5af256386c2f3",
+            "strings.js": "c553fdad3f7e14614842c6dcb19789d79388cd7cac66742977b3a9c96e20ad47",
+            "ui.js": "ddfe628ed2962cc3bf5409b2a6a7526f8d3944e86e37a6f483237029b0f7a7e6"
+          },
+          "icon": "apps/com.sobabear.pocketsandbox/1.0.0/web/icon.svg"
+        }
+      ]
+    },
     "com.sobabear.golden-hour": {
       "slug": "golden-hour",
       "releases": [
         {
           "version": "1.1.0",
-          "publishedAt": "2026-12-12T10:28:25.640Z",
+          "publishedAt": "2026-12-12T10:34:18.878Z",
           "executionMode": "packaged-web",
           "manifest": {
             "schemaVersion": 1,

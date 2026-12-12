@@ -5,8 +5,8 @@
  *
  *   new <slug> [--id com.sobabear.x] [--name "Name"]  scaffold apps/<slug> from the template
  *   preview <slug> [--port 4300]   serve the source with the kit and the runtime CSP
- *   dev [slug...] [--port 4310] [--local]   serve unpublished apps to a host's developer mode (docs/host-developer-mode.md)
- *   dev [slug...] --out <dir> [--packages-only]   write the same dev catalog and packages as static files
+ *   dev [slug...] [--apps <slug,...>] [--port 4310] [--local]   serve unpublished apps to a host's developer mode (docs/host-developer-mode.md)
+ *   dev [slug...] [--apps <slug,...>] --out <dir> [--packages-only]   write the same dev catalog and packages as static files
  *   build [slug...]                build packages into .mini-apps/build and print sizes (no publishing)
  *   publish [slug...]              build, write immutable packages, sign the catalog (needs a signing key)
  *   catalog                        re-sign the catalog after a metadata-only change (needs a signing key)
@@ -63,7 +63,19 @@ async function main(argv) {
       const port = Number(option(args, 'port', '4310'));
       const local = args.includes('--local');
       const packagesOnly = args.includes('--packages-only');
-      const slugs = args.filter((arg) => !arg.startsWith('--'));
+      // `--apps` is for CI: it names the apps to build even when the list is
+      // empty (`--apps ""`), where no argument at all means every app.
+      const appsIndex = args.indexOf('--apps');
+      const onlyApps = appsIndex === -1 ? null : (args[appsIndex + 1] || '').split(',').map((slug) => slug.trim()).filter(Boolean);
+      if (appsIndex !== -1) {
+        if (args[appsIndex + 1] === undefined || args[appsIndex + 1].startsWith('--')) {
+          throw new ContractError('Usage: --apps <slug,...> (use --apps "" to build no app)');
+        }
+        args.splice(appsIndex, 2);
+      }
+      const positional = args.filter((arg) => !arg.startsWith('--'));
+      if (onlyApps !== null && positional.length) throw new ContractError('Use app names or --apps, not both');
+      const slugs = onlyApps !== null ? onlyApps : positional.length ? positional : null;
       const dev = require('./dev-server');
       if (out) {
         const { root, doc } = dev.exportDevCatalog(new dev.DevBuilds({ slugs }), path.resolve(out), { web: !packagesOnly });

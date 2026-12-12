@@ -7,6 +7,7 @@
 import config from '../site.config.json';
 import { appSiteAssociation } from './aasa.js';
 import { handleCurrency } from './currency.js';
+import { handleDiscover } from './discover.js';
 import { handleEarthquakes, handleEonet } from './earth.js';
 import { handleEvent } from './events.js';
 import { handleFx } from './fx.js';
@@ -28,6 +29,9 @@ export default {
       return handleEonet(request, { cache: caches.default, waitUntil: (p) => ctx.waitUntil(p) });
     }
     if (pathname === '/api/mini-apps/v1/events') return handleEvent(request, env);
+    if (pathname === '/api/mini-apps/v1/discover') {
+      return handleDiscover(request, env, { cache: caches.default, waitUntil: (p) => ctx.waitUntil(p) });
+    }
     if (pathname === '/api/mini-apps/v1/stats') return handleStats(request, env);
     if (pathname === '/.well-known/apple-app-site-association') {
       return new Response(JSON.stringify(appSiteAssociation(config.appLinks.appIDs, config.distPath), null, 2), {

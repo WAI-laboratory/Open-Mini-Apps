@@ -131,8 +131,8 @@ public final class Runtime4Bridge: NSObject {
         ["status": "ok", "value": value]
     }
 
-    private static func denied(_ reason: String) -> [String: Any] {
-        ["status": "denied", "reason": reason]
+    private static func denied(_ code: String) -> [String: Any] {
+        ["status": "denied", "code": code]
     }
 
     private static func error(_ code: String) -> [String: Any] {

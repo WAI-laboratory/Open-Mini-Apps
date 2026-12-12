@@ -1,7 +1,8 @@
 # Deploying on Cloudflare
 
 The catalog, the packages and the directory pages are static files. A small Worker answers
-`/api/mini-apps/v1/fx` (exchange rates for Units), the [analytics APIs](analytics.md), and, on its own hostnames,
+`/api/mini-apps/v1/fx` (exchange rates for Units), `/api/mini-apps/v1/discover` (advisory store
+sections), the [analytics APIs](analytics.md), and, on its own hostnames,
 `/.well-known/apple-app-site-association`. Everything is configured in [`wrangler.jsonc`](../wrangler.jsonc).
 
 ```
@@ -86,6 +87,7 @@ The domain is registered at Squarespace (formerly Google Domains); only the name
    curl -fsSI "$W$units/package.zip"            # 200, immutable
    curl -fsSL -D - -o /dev/null "$W$units/web/"  # 200, CSP with connect-src 'self' https://sobabear.com
    curl -fsS "$W/api/mini-apps/v1/fx"          # JSON with base, date, rates and source
+   curl -fsS "$W/api/mini-apps/v1/discover"    # JSON sections; status may be insufficient_data
    curl -fsS "$W/mini-apps/v1/catalog.json" | cmp - public/mini-apps/v1/catalog.json
    curl -fsS "$W$units/package.zip" | cmp - "public$units/package.zip"
    ```
@@ -105,6 +107,7 @@ curl -sI https://sobabear.com/mini-apps/v1/catalog.json   # 200, max-age=60, no 
 curl -sI https://sobabear.com/mini-apps/v1/apps/com.sobabear.units/1.1.0/package.zip   # immutable
 curl -sI https://sobabear.com/mini-apps/v1/apps/com.sobabear.units/1.1.0/web/          # CSP, connect-src https://sobabear.com
 curl -s  https://sobabear.com/api/mini-apps/v1/fx | head -c 80
+curl -s  https://sobabear.com/api/mini-apps/v1/discover | head -c 120
 curl -sI https://sobabear.com/mini-apps/units/launch       # 302 to the browser copy
 curl -sI https://sobabear.com/.well-known/apple-app-site-association   # still Vercel, application/json
 curl -sI https://sobabear.com/                              # the blog, via Vercel

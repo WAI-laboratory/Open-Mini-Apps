@@ -97,7 +97,7 @@ host.ready();
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
 | `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
 | `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
-| `capabilities` | An optional Runtime 2, 3, 4 and 5 array of operations the package declared and the current host build offers. Read it from the injected object. |
+| `capabilities` | An optional Runtime 2 to 5 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -196,30 +196,46 @@ fallbacks.
 
 ### Runtime 5 native device
 
-Runtime 5 adds the phone itself: its location, local reminders, the code and document scanners,
-text recognition, speech, one contact the person picks, the torch, and the heading and motion
-sensors. Location and reminders show the host's consent sheet; scanners and the contact picker open
-system UI; the torch, sensors and speech need no consent but work only while the app is on screen.
-Declare every operation in `permissions`. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are the first
-builds that implement it; on iOS the operations appear only when the build's approved-capability
-list enables them. `scanner.scanDocument` and `text.recognize` follow the media rules.
+Runtime 5 adds the device itself to the data, host UI and media operations: location, local
+reminders, code and document scanning, text recognition, speech, contact picking, the torch, and
+heading and motion sensors. Location and reminders show the host's consent sheet the first time,
+and the host remembers the answer. The scanners and the contact picker show system UI, and the app
+gets only what the person scans or picks. Speech, the torch and sensors need no consent, work only
+while the app is on screen, and stop on pause. Only
+`scanner.scanDocument` and `text.recognize` take on the media rules, so a weather or QR-link app
+keeps `partial` offline support and its `network` origins. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are
+the first builds that implement it. On iOS the operations appear only when the build's
+approved-capability list enables them, and the production build enables none yet. On Android the
+scanners and text recognition need Google Play services.
 
 | Permission | Calls |
 | --- | --- |
 | `location.current` | `location.getCurrent({ accuracy, maxAgeMs, timeoutMs })` |
-| `location.watch` | `location.watch({ accuracy, distanceFilter })`, `location.stopWatch()`; `location` events |
-| `notifications.schedule` | `notifications.schedule({ id, title, body, at, repeat })`, `cancel({ id })`, `list()`; `notification` events |
-| `scanner.scanCode` | `scanner.scanCode({ formats })` |
+| `location.watch` | `location.watch({ accuracy, distanceFilter })`, `location.stopWatch()`; `location` event |
+| `notifications.schedule` | `notifications.schedule({ id, title, body, at, repeat })`, `notifications.cancel({ id })`, `notifications.list()`; `notification` event |
+| `scanner.scanCode` | `scanner.scanCode({ formats })` returns `{ text, format }` |
 | `scanner.scanDocument` | `scanner.scanDocument({ maxPages })` returns a PDF file handle. Media rules apply |
-| `text.recognize` | `text.recognize({ file, languages })` reads an image handle on the device. Media rules apply |
+| `text.recognize` | `text.recognize({ file, languages })` reads an image handle. Media rules apply |
 | `speech.speak` | `speech.speak({ text, language, rate })`, `speech.stop()` |
-| `contacts.pick` | `contacts.pick({ field })` returns one name and one number or address |
+| `contacts.pick` | `contacts.pick({ field })` returns one `{ name, value }` |
 | `torch.set` | `torch.set({ on, level })` |
-| `sensors.watch` | `sensors.watch({ type, intervalMs })`, `sensors.stop({ type })`; `sensor` events |
+| `sensors.watch` | `sensors.watch({ type, intervalMs })`, `sensors.stop({ type })`; `sensor` event |
 
-Every call returns a Promise with `{ status }` and never throws; check `capabilities` before showing
-a control and keep a browser fallback. See the [native device API reference](native-device-bridge.md)
-for limits, consent, events, and browser fallbacks.
+The scanners, the contact picker, `speech.speak` and turning the torch on need a tap. Hardware stops
+when the app is paused. Check `capabilities`, because a phone without a torch or Google Play services
+leaves an operation out. A scanned PDF handle goes to `files.export`, `files.open`, `files.print`
+(as `file` in place of `data`) and `share.open`.
+
+```js
+const native = window.SnapnoteMiniApp;
+if (native?.capabilities?.includes('location.current')) {
+  const here = await native.location.getCurrent({ accuracy: 'approximate' });
+  if (here.status === 'ok') loadForecast(here.value.latitude, here.value.longitude);
+}
+```
+
+See the [native device API reference](native-device-bridge.md) for limits, results, events, and
+browser fallbacks.
 
 ## Test it
 

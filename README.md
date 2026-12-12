@@ -92,9 +92,10 @@ Screenshots from Snapnote on an iPhone simulator using the live catalog.
 | **Periodic Table & Chemistry** | 118 elements, molar mass, dilution, pH and the ideal gas law. | Education |
 | **Electronics & Engineering** | Ohm's law, resistor color codes, LED resistors, voltage dividers and unit conversions. | Education |
 | **Earth Live** | USGS earthquakes and NASA EONET wildfires, volcanoes, storms, floods and more on one map, with filters, insights, saved views and an offline cache. | Education |
+| **Borderfall** | A single-player territorial conquest strategy game on procedural maps: expand, build, trade, ally, betray, and fight AI realms to 80% of the land. Four campaigns, custom matches, sandbox, autosave and a full report. | Games |
 | **Media Prep** (draft) | Resizes and converts photos and trims videos on the device. Draft example of a Runtime 2 app. | Utilities |
 
-The public catalog currently carries the Runtime 1 tools. **Media Prep** is a draft example and not
+The public catalog carries the published tools. **Media Prep** is a draft example and not
 published yet.
 
 ## Build a mini-app in five minutes
@@ -228,6 +229,10 @@ Both hosts verify the catalog signature and each package's size and SHA-256 befo
 Each installed mini-app gets its own sandbox and persistent storage. Network access is limited to
 declared origins. [Security and trust model](docs/security.md)
 
+The web directory and host stores can also request unsigned discovery sections (featured, popular
+this week, popular this month and new) from `/api/mini-apps/v1/discover`. The endpoint only orders
+app ids; it never adds an installable app. See [Discovery and rankings](#discovery-and-rankings).
+
 ## Runtime and native capabilities
 
 Every package declares a `runtime`. Higher runtimes add native operations. A host that does not know
@@ -239,7 +244,7 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | **2** | Photos and videos: pick, preview, resize, convert, trim, save and share | OpenMiniApp 1.1.0+; Snapnote 8.14.1 engine, approval-gated; file picker and download fallbacks in browsers |
 | **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1 engine, approval-gated; web fallbacks only in browsers |
 | **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
-| **5** | The phone itself: location, reminders, code and document scanners, text recognition, speech, one picked contact, the torch, and the heading and motion sensors | OpenMiniApp 1.4.0+; Snapnote 8.15.0 engine, approval-gated; geolocation, calendar file and `deviceorientation` fallbacks in browsers |
+| **5** | The device: location (once or live), local reminders, QR and barcode scanning, document scanning to PDF, text recognition, speech, picking one contact value, the torch, and heading and motion sensors | OpenMiniApp 1.4.0+; Snapnote 8.15.0 engine, approval-gated; Geolocation, Notification, speech synthesis and device-orientation fallbacks in browsers |
 
 Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
 operations are available. On iOS, each native operation also needs Apple's approval under App Store
@@ -255,15 +260,16 @@ follows the Runtime 2 rules. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first
 The [host reference implementation](reference/runtime4/README.md) has Swift and Kotlin starting
 points for both apps.
 
-Runtime 5 adds location, reminders, the code and document scanners, text recognition, speech, one
-picked contact, the torch, and the heading and motion sensors. It requires Snapnote 8.15.0 or later
-and OpenMiniApp 1.4.0 or later. Location and reminders show the host's consent sheet; scanners and
-the contact picker need a tap; nothing keeps using the GPS, torch, sensors or speaker in the
-background. `scanner.scanDocument` and `text.recognize` keep the Runtime 2 media rules. The
-[native device reference](docs/native-device-bridge.md) has the calls, limits and web fallbacks.
+Runtime 5 adds the [device operations](docs/native-device-bridge.md): location, local reminders,
+scanning, text recognition, speech, contact picking, the torch and sensors. It requires Snapnote
+8.15.0 or later, and OpenMiniApp 1.4.0 or later for an app that lists Android. Only
+`scanner.scanDocument` and `text.recognize` take on the media rules; the others keep `partial`
+offline support, `network` origins and a widget. The production Snapnote build enables none of them
+until Apple approves them. The [host reference](reference/runtime5/README.md) has Swift and Kotlin
+skeletons and the device test matrix.
 
-Most catalog apps are Runtime 1 today. Runtime 2–5 packages install only on compatible signed
-hosts, and an older host shows the app as needing an update. Check
+The catalog's apps are mostly Runtime 1 today; **Golden Hour** 1.1.0 is the first Runtime 5 app.
+Runtime 2–5 packages install only on compatible signed hosts. Check
 `window.SnapnoteMiniApp.capabilities` before showing a native control.
 
 ### API quick reference
@@ -279,9 +285,9 @@ hosts, and an older host shows the app as needing an update. Check
 | Haptics and clipboard | `haptics.play()`, `clipboard.readText()` | 4 |
 | Storage | `storage.local.get/set/remove/keys/clear()`, `storage.secure.get/set/remove/clear()` | 4 |
 | Events | `on("pause" \| "resume" \| "back" \| "menu", listener)` | 3 |
-| Location and reminders | `location.getCurrent()`, `location.watch()`, `notifications.schedule/cancel/list()` | 5 |
-| Scanning, text and speech | `scanner.scanCode()`, `scanner.scanDocument()`, `text.recognize()`, `speech.speak()`, `speech.stop()` | 5 |
-| Contact, torch and sensors | `contacts.pick()`, `torch.set()`, `sensors.watch()`, `sensors.stop()` | 5 |
+| Location and reminders | `location.getCurrent()`, `location.watch()`, `location.stopWatch()`, `notifications.schedule()`, `notifications.cancel()`, `notifications.list()` | 5 |
+| Scanning and text | `scanner.scanCode()`, `scanner.scanDocument()`, `text.recognize()` | 5 |
+| Speech, contacts, torch, sensors | `speech.speak()`, `speech.stop()`, `contacts.pick()`, `torch.set()`, `sensors.watch()`, `sensors.stop()` | 5 |
 | Device events | `on("location" \| "sensor" \| "notification", listener)` | 5 |
 
 Both hosts inject the same frozen `window.SnapnoteMiniApp` object. See the
@@ -301,12 +307,34 @@ Public routes are served at `https://sobabear.com`.
 | `GET /mini-apps/v1/apps/<id>/app.json` | Current listing for one mini-app, as informational JSON. Hosts use the signed catalog for installation. |
 | `GET /mini-apps/v1/apps/<id>/<version>/package.zip` | Immutable package downloaded by compatible hosts. |
 | [`GET /mini-apps/`](https://sobabear.com/mini-apps/) and `GET /mini-apps/<slug>/launch` | Public directory and a redirect to the current browser version of a mini-app. |
+| `GET /api/mini-apps/v1/discover` | Unsigned weekly/monthly rankings, new apps and editorial picks for store sections. Advisory: hosts still install only from the signed catalog. |
 | [`GET /api/mini-apps/v1/fx`](https://sobabear.com/api/mini-apps/v1/fx) | Public ECB reference exchange rates for Units. Returns `base`, `date`, `rates` and `source` with CORS and no API key. |
 | [`GET /api/mini-apps/v1/currency/currencies`](https://sobabear.com/api/mini-apps/v1/currency/currencies) and `GET /api/mini-apps/v1/currency/rates` | Cached Frankfurter v2 reference rates for FX Board: the fiat currency list, latest rates, historical dates and grouped time series. CORS, no key. |
 | `GET /api/mini-apps/v1/earthquakes` and `GET /api/mini-apps/v1/eonet` | Validated, edge-cached USGS earthquake and NASA EONET feeds for Earth Live. CORS, no key; the browser copy also uses the public APIs directly. |
 
 The [analytics APIs](docs/analytics.md) record clicks and host events and let the operator query
 aggregate traffic, including package ZIP requests. Mini-app code does not need to call them.
+
+### Discovery and rankings
+
+`GET /api/mini-apps/v1/discover` returns ordered app ids and slugs for four sections:
+
+- `featured` — up to three editorial picks from `site.config.json` → `discover.featured`;
+- `trending` — native installs in the last 7 days;
+- `popular` — native installs in the last 30 days;
+- `new` — first published in the last 14 days.
+
+The response is public, cached for minutes, unsigned and **advisory**. Hosts intersect the ids with
+the signed catalog, ignore unknown ids, and fall back to the catalog when the endpoint is offline or
+unavailable. It never returns raw counts or user identifiers; the operator stats API keeps counts and
+adds section-level rows for events that send `section`.
+
+The directory uses these sections above the full grid. Rankings need native analytics to be enabled
+in the host builds. Until at least three apps have three installs in a window, that ranked section is
+omitted and only `featured`/`new` appear; this is why a fresh catalog can show just "New mini-apps".
+See [analytics.md](docs/analytics.md#read-discovery-data) for the response shape and rules, and
+[ADR 0012](docs/adr/README.md#0012-discovery-rankings-are-unsigned-cached-and-advisory) for why the
+rankings stay out of the signed catalog.
 
 ## Submit it
 

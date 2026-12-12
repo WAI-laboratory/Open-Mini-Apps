@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.pocketcivilization",
+  "slug": "pocket-civilization",
+  "version": "1.0.0",
+  "name": {
+    "en": "Pocket Civilization",
+    "ko": "포켓 문명"
+  },
+  "subtitle": {
+    "en": "A living pixel world in your pocket",
+    "ko": "주머니 속 살아 있는 픽셀 세계"
+  },
+  "description": {
+    "en": "Grow a world from a seed and watch it live without you. People gather food, build camps, farm, trade, start families and crown kings; animals graze and hunt; forests spread and rivers carve the land. Paint mountains, call down rain, bless a town, spark a rebellion, or put the world on maximum speed and simply see what happens. Every world has a real chronicle, save slots and a shareable map. Six scenarios, six challenges, seeded generation and full offline play. No accounts, ads or network.",
+    "ko": "씨앗 하나로 세계를 만들고, 손대지 않아도 스스로 살아가는 모습을 지켜보세요. 사람들은 먹을거리를 모으고, 야영지를 짓고, 농사와 교역을 하며 가족을 이루고 왕을 세웁니다. 동물은 풀을 뜯고 사냥하며, 숲은 퍼지고 강은 땅을 가릅니다. 산을 세우고, 비를 부르고, 마을을 축복하거나 반란을 일으켜 보세요. 최대 속도로 돌려 세계가 어떻게 흘러가는지 지켜봐도 좋아요. 실제 사건이 기록되는 연대기, 여러 저장 슬롯, 공유할 수 있는 지도가 있습니다. 시나리오 6종, 도전 과제 6종, 씨앗 기반 생성, 완전한 오프라인 플레이. 계정도 광고도 네트워크도 없습니다."
+  },
+  "releaseNotes": {
+    "en": "First release: seeded worlds, autonomous people and kingdoms, ecosystems, god powers, scenarios, challenges, history, overlays, saves and map export.",
+    "ko": "첫 출시: 씨앗 기반 세계, 자율적인 사람과 왕국, 생태계, 신의 권능, 시나리오, 도전 과제, 역사, 겹쳐보기, 저장과 지도 내보내기."
+  },
+  "category": "games",
+  "tags": [
+    "game",
+    "games",
+    "simulation",
+    "civilization",
+    "god game",
+    "sandbox",
+    "world",
+    "colony",
+    "kingdom",
+    "pixel art",
+    "offline game",
+    "strategy",
+    "city builder",
+    "idle",
+    "emergent",
+    "게임",
+    "시뮬레이션",
+    "문명",
+    "신 게임",
+    "샌드박스",
+    "세계",
+    "왕국",
+    "건설",
+    "픽셀 아트",
+    "오프라인 게임",
+    "전략",
+    "도시 건설",
+    "방치형",
+    "창발"
+  ],
+  "icon": {
+    "symbol": "globe.americas.fill",
+    "tint": "#2E8F7C"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your worlds and settings stay in this app's storage on this device. The app makes no network requests.",
+      "ko": "세계와 설정은 이 기기의 앱 저장 공간에만 남아요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "draft"
+}

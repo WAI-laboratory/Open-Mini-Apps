@@ -1,9 +1,8 @@
 import config from '../site.config.json';
+import { analyticsEngineQuery, cloudflareRequest } from './cloudflare.js';
 import { analyticsJson, apps, DATASET } from './events.js';
 
-const API = 'https://api.cloudflare.com/client/v4';
 const DAY = 24 * 60 * 60 * 1000;
-const TIMEOUT = 8000;
 
 const trafficPaths = { details: new Map(), launches: new Map(), downloads: new Map() };
 for (const app of apps) {
@@ -26,19 +25,8 @@ async function hasStatsAccess(request, secret) {
   return crypto.subtle.timingSafeEqual(supplied, expected);
 }
 
-async function cloudflare(path, token, body, contentType) {
-  const response = await fetch(`${API}/${path}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': contentType },
-    body,
-    signal: AbortSignal.timeout(TIMEOUT),
-  });
-  if (!response.ok) throw new Error('Analytics request failed');
-  return response.json();
-}
-
 async function zoneQuery(env, query) {
-  const json = await cloudflare('graphql', env.MINIAPP_ANALYTICS_TOKEN, JSON.stringify({ query }), 'application/json');
+  const json = await cloudflareRequest('graphql', env.MINIAPP_ANALYTICS_TOKEN, JSON.stringify({ query }), 'application/json');
   const zone = json.data?.viewer?.zones?.[0];
   if (json.errors?.length || !zone) throw new Error('Zone analytics query failed');
   return zone;
@@ -72,7 +60,7 @@ async function readTraffic(env, start, end) {
     !(available >= end - start) || !(limits.maxPageSize >= Math.max(...Object.values(trafficPaths).map((paths) => paths.size)))
   ) throw new Error('Zone analytics limits do not cover this report');
 
-  // Leave room for the settings and event queries within the Workers Free subrequest budget.
+  // Leave room for the settings and Analytics Engine queries within the Workers Free subrequest budget.
   if (Math.ceil((end - start) / duration) > 30) throw new Error('Zone analytics requires too many queries');
   const windows = [];
   for (let since = start; since < end; since += duration) {
@@ -112,11 +100,18 @@ async function readEvents(env, start, end) {
     SUM(_sample_interval) AS count FROM ${DATASET}
     WHERE timestamp >= toDateTime('${dateTime(start)}') AND timestamp < toDateTime('${dateTime(end)}')
     GROUP BY blob1, blob2, blob3, blob4 FORMAT JSON`;
-  const { data } = await cloudflare(
-    `accounts/${encodeURIComponent(env.MINIAPP_ACCOUNT_ID)}/analytics_engine/sql`,
-    env.MINIAPP_ANALYTICS_TOKEN, sql, 'text/plain',
-  );
-  if (!Array.isArray(data)) throw new Error('Invalid Analytics Engine response');
+  const data = await analyticsEngineQuery(env, sql);
+  return data.map((row) => ({ ...row, count: Number(row.count) }));
+}
+
+async function readSections(env, start, end) {
+  const dateTime = (ms) => new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
+  const sql = `SELECT blob1 AS appId, blob4 AS event, blob5 AS section,
+    SUM(_sample_interval) AS count FROM ${DATASET}
+    WHERE timestamp >= toDateTime('${dateTime(start)}') AND timestamp < toDateTime('${dateTime(end)}')
+      AND blob5 != ''
+    GROUP BY blob1, blob4, blob5 FORMAT JSON`;
+  const data = await analyticsEngineQuery(env, sql);
   return data.map((row) => ({ ...row, count: Number(row.count) }));
 }
 
@@ -140,9 +135,10 @@ export async function handleStats(request, env) {
 
   const end = Math.floor(Date.now() / 1000) * 1000;
   const start = end - Number(days) * DAY;
-  const [traffic, events] = await Promise.all([
+  const [traffic, events, sections] = await Promise.all([
     source(env.MINIAPP_ANALYTICS_TOKEN && env.MINIAPP_ZONE_ID, () => readTraffic(env, start, end)),
     source(env.MINIAPP_ANALYTICS_TOKEN && env.MINIAPP_ACCOUNT_ID, () => readEvents(env, start, end)),
+    source(env.MINIAPP_ANALYTICS_TOKEN && env.MINIAPP_ACCOUNT_ID, () => readSections(env, start, end)),
   ]);
   return analyticsJson({
     from: new Date(start).toISOString(),
@@ -150,5 +146,6 @@ export async function handleStats(request, env) {
     apps: apps.map(({ id, slug }) => ({ id, slug })),
     traffic,
     events,
-  }, traffic.status === 'ok' || events.status === 'ok' ? 200 : 503);
+    sections,
+  }, traffic.status === 'ok' || events.status === 'ok' || sections.status === 'ok' ? 200 : 503);
 }
