@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.golden-hour",
+  "version": "1.1.0",
+  "entry": "index.html",
+  "runtime": 5,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "location.current",
+    "notifications.schedule",
+    "sensors.watch"
+  ],
+  "minimumHostVersion": "8.15.0",
+  "hostVersions": {
+    "openminiapp-android": "1.4.0"
+  }
+}

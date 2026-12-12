@@ -268,8 +268,9 @@ offline support, `network` origins and a widget. The production Snapnote build e
 until Apple approves them. The [host reference](reference/runtime5/README.md) has Swift and Kotlin
 skeletons and the device test matrix.
 
-All published catalog apps are Runtime 1 today. Runtime 2, 3, 4 and 5 packages install only on
-compatible signed hosts. Check `window.SnapnoteMiniApp.capabilities` before showing a native control.
+The catalog's apps are mostly Runtime 1 today; **Golden Hour** 1.1.0 is the first Runtime 5 app.
+Runtime 2–5 packages install only on compatible signed hosts. Check
+`window.SnapnoteMiniApp.capabilities` before showing a native control.
 
 ### API quick reference
 
