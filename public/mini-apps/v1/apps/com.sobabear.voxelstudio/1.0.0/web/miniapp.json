@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.voxelstudio",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 4,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "files.export",
+    "share.compose"
+  ],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0"
+  }
+}

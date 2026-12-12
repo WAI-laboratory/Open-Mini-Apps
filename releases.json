@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 22,
-    "contentSha256": "8a0f08e39898cef0e9254f3b3ad3369e8080c45a8dd858d86f4b08df61173f1c"
+    "sequence": 23,
+    "contentSha256": "c717ff9b7c563a7b1c94b78834a71ad88d7210f18ca6ce9469c8d14f1ddc6407"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -2887,6 +2887,70 @@
             "world.js": "10d56197e289d9c8a3aa1e8add8040054ba6461d0bf319d2c94df79ae3935202"
           },
           "icon": "apps/com.sobabear.borderfall/1.1.5/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.voxelstudio": {
+      "slug": "voxel-studio",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-12T11:20:15.667Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.voxelstudio",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Build and paint voxels, edit regions, generate terrain, and start with original templates. Save projects on your device, exchange editable JSON, and export artwork as PNG.",
+            "ko": "복셀 쌓기와 칠하기, 영역 편집, 지형 생성, 오리지널 템플릿을 지원합니다. 프로젝트를 기기에 저장하거나 편집 가능한 JSON과 작품 PNG로 내보낼 수 있습니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.voxelstudio/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.voxelstudio/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 53209,
+            "sha256": "4f5d273b548ad551c3e8eecbde6f1211e78716abef4a1cae3f67a6733916422c",
+            "unpackedSize": 157827,
+            "files": 20
+          },
+          "fileHashes": {
+            "app.css": "529bf7300e1cc6c34833d7d0ab2809ed1faddb2fde9a2a28c8a86e1bb84f049c",
+            "app.js": "f1581520199812b6e02705fcb4485aac2ce8960832ab2c070fde90eb90aeb30e",
+            "art.js": "1a881d67e5cfdbc5839cd98a1f637b54a33d5790f348839bcc5305db6c002ced",
+            "camera.js": "3dcc68af24cf1c83cc234495d9bc938fc055cd662807ac59633ade05e2748bc5",
+            "edit.js": "33f9037f63f214a799e004bc16be9f4f4ba98ade7a3f945ecc22515c05c1e72e",
+            "export.js": "2c139308bcd277dbbc03645c14b08b7361e7175d89204457ef9002d7125619b2",
+            "icon.svg": "d9bf8eb2b3c40466c698b0d922fb5c4837d45ca93871a58595e218d94dcabc1b",
+            "index.html": "95a95d103b76033f5c06de9a44467e41b870d632584d85aeb5a07ba6396eb5e6",
+            "input.js": "8c15ff7ca61a7390341a392d5918abd95d055ab49d7d3a42deb7e8bb969b547f",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "mesh.js": "d9c66c9f589628e53bd95397cf5f586949834cc701224d04612bffa50b7f4b0e",
+            "miniapp.json": "1bde26433538aefc0c83b9cef599dc2c10450720d634c9a768a0a894d1ffb7aa",
+            "model.js": "0964464aa050f6c1abbcd4ad9de1cdf918d3346525a69119aee7ca587c883caf",
+            "panels.js": "a9849df432bb5cde799c6b4abc30bef91f242b653df7230eaf67f010fd4a9254",
+            "projects.js": "43d740b4e2485085d1b1a62bcce9083b009a13b5ae4d5e70dee4910c23b26255",
+            "render.js": "cf7c997c026594750db1affa8b6226bc31c73d9945918ffb1a3b0ca0d30d1053",
+            "strings.js": "6787257b1e2c22673f00c2d567e8296d5d4cfd60ba94850afbe99b38aa4e1e04",
+            "ui.js": "318df26dea9d64d51475fb30fcaeee4fbdaadcec3eb8c0d1c515bc87282a7691"
+          },
+          "icon": "apps/com.sobabear.voxelstudio/1.0.0/web/icon.svg"
         }
       ]
     }
