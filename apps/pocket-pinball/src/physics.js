@@ -725,7 +725,8 @@ export class PhysicsWorld {
     held.timer -= dt;
     if (held.timer > 0) return;
     const eject = held.eject || { x: 0, y: 1 };
-    const angle = Math.atan2(eject.y, eject.x);
+    // `spread` (radians) fans the ejection so a kicker never repeats one shot.
+    const angle = Math.atan2(eject.y, eject.x) + (eject.spread ? (this.rng() - 0.5) * eject.spread : 0);
     const speed = eject.speed || 430;
     const saucer = this.sensor(held.sensorId);
     const clearance = (saucer ? saucer.r : 18) + ball.r + 5;

@@ -13,6 +13,8 @@
  * Everything is procedural vector art tinted by the table theme.
  */
 
+import { guidePoints, shotPoints } from './shots.js';
+
 const TAU = Math.PI * 2;
 
 const BULB_SPACING = 15;
@@ -264,6 +266,45 @@ function buildInserts(table, theme) {
   return inserts;
 }
 
+/** Flat 80s-arcade-carpet shapes, scattered clear of the sun and the ramps. */
+function buildConfetti(config, theme, rng, table) {
+  const items = [];
+  // Keep clear of everything the player aims at or reads.
+  const e = table.elements;
+  const avoid = [
+    ...e.bumpers,
+    ...e.minis,
+    ...e.standups,
+    ...e.posts,
+    ...e.stars,
+    ...e.saucers,
+    ...e.topLanes,
+    ...e.dropBanks.flatMap((bank) => bank.targets),
+    ...(e.spinner ? [e.spinner] : []),
+    ...(e.core ? [e.core] : []),
+  ];
+  const colors = (config.colors || ['primary']).map((key) => themeColor(theme, key));
+  const shapes = ['tri', 'zig', 'ring', 'plus', 'dot'];
+  let tries = 0;
+  while (items.length < config.count && tries < config.count * 40) {
+    tries += 1;
+    const x = 52 + rng() * 256;
+    const y = 56 + rng() * 480;
+    if (Math.hypot(x - 200, y - 246) < 100) continue;
+    if (avoid.some((item) => Math.hypot(item.x - x, item.y - y) < 30 + (item.r || 0))) continue;
+    if (items.some((item) => Math.hypot(item.x - x, item.y - y) < 20)) continue;
+    items.push({
+      x,
+      y,
+      shape: shapes[Math.floor(rng() * shapes.length)],
+      size: 4 + rng() * 3.5,
+      angle: rng() * TAU,
+      color: colors[items.length % colors.length],
+    });
+  }
+  return items;
+}
+
 export function buildArt(table) {
   const theme = table.theme;
   const config = table.art || {};
@@ -307,6 +348,8 @@ export function buildArt(table) {
   }));
 
   return {
+    style: config.style || 'glow',
+    confetti: config.confetti ? buildConfetti(config.confetti, theme, rng, table) : [],
     inserts,
     bulbs: buildBulbs(table, theme),
     ring,
@@ -527,6 +570,239 @@ function drawRibbonBase(ctx, ribbon, theme) {
   ctx.restore();
 }
 
+/** An opaque plastic ramp: cast shadow, chrome rail, flat deck, lit edge. */
+function drawPlasticRamp(ctx, ribbon, theme) {
+  const trace = (dx = 0, dy = 0) => {
+    ctx.beginPath();
+    ctx.moveTo(ribbon.points[0].x + dx, ribbon.points[0].y + dy);
+    for (let i = 1; i < ribbon.points.length; i += 1) ctx.lineTo(ribbon.points[i].x + dx, ribbon.points[i].y + dy);
+  };
+  const deck = ribbon.colors[0];
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  trace(4, 6);
+  ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+  ctx.lineWidth = ribbon.width + 5;
+  ctx.stroke();
+  trace();
+  ctx.strokeStyle = '#05020f';
+  ctx.lineWidth = ribbon.width + 6;
+  ctx.stroke();
+  trace();
+  ctx.strokeStyle = '#c5cde0';
+  ctx.lineWidth = ribbon.width + 3.4;
+  ctx.stroke();
+  trace();
+  ctx.strokeStyle = '#2a3150';
+  ctx.lineWidth = ribbon.width + 0.6;
+  ctx.stroke();
+  trace();
+  ctx.strokeStyle = deck;
+  ctx.lineWidth = ribbon.width - 3;
+  ctx.stroke();
+  // Lit upper edge: the plastic catches the light from the top left.
+  trace(-1.6, -1.2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+  ctx.lineWidth = Math.max(1.4, ribbon.width * 0.2);
+  ctx.stroke();
+  ctx.setLineDash([5, 6]);
+  trace();
+  ctx.strokeStyle = 'rgba(255,246,190,0.85)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#fff6be';
+  ctx.strokeStyle = '#05020f';
+  ctx.lineWidth = 0.8;
+  for (const chevron of ribbon.chevrons) {
+    ctx.save();
+    ctx.translate(chevron.x, chevron.y);
+    ctx.rotate(chevron.angle);
+    ctx.beginPath();
+    ctx.moveTo(-3.4, -4.6);
+    ctx.lineTo(2.6, 0);
+    ctx.lineTo(-3.4, 4.6);
+    ctx.lineTo(-1, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+  void theme;
+}
+
+function drawConfettiShape(ctx, item) {
+  ctx.save();
+  ctx.translate(item.x, item.y);
+  ctx.rotate(item.angle);
+  const s = item.size;
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = item.color;
+  ctx.fillStyle = item.color;
+  ctx.lineWidth = 1.9;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  switch (item.shape) {
+    case 'tri':
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.lineTo(s * 0.95, s * 0.8);
+      ctx.lineTo(-s * 0.95, s * 0.8);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    case 'zig':
+      ctx.beginPath();
+      ctx.moveTo(-s * 1.4, s * 0.5);
+      ctx.lineTo(-s * 0.7, -s * 0.5);
+      ctx.lineTo(0, s * 0.5);
+      ctx.lineTo(s * 0.7, -s * 0.5);
+      ctx.lineTo(s * 1.4, s * 0.5);
+      ctx.stroke();
+      break;
+    case 'ring':
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.8, 0, TAU);
+      ctx.stroke();
+      break;
+    case 'plus':
+      ctx.beginPath();
+      ctx.moveTo(-s, 0);
+      ctx.lineTo(s, 0);
+      ctx.moveTo(0, -s);
+      ctx.lineTo(0, s);
+      ctx.stroke();
+      break;
+    default:
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.45, 0, TAU);
+      ctx.fill();
+  }
+  ctx.restore();
+}
+
+/**
+ * The printed playfield: flat spot colours and heavy outlines on an indigo
+ * base, a sunburst behind a banded sun, 80s arcade-carpet confetti and a
+ * striped curb along the rail. No gradients, no glow: the lights come later.
+ */
+export function drawPrintBackground(ctx, table, art) {
+  const theme = table.theme;
+  const cx = 200;
+  const cy = 246;
+  const ink = '#05020f';
+  ctx.save();
+  ctx.fillStyle = '#120a30';
+  ctx.fillRect(0, 0, 400, 720);
+
+  // Sunburst.
+  const wedges = 36;
+  ctx.fillStyle = '#1f1052';
+  for (let i = 0; i < wedges; i += 2) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, 640, (i / wedges) * TAU, ((i + 1) / wedges) * TAU);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Lower floor and a hard horizon.
+  ctx.fillStyle = '#0a0624';
+  ctx.fillRect(0, 520, 400, 200);
+  ctx.fillStyle = theme.secondary;
+  ctx.fillRect(0, 518, 400, 3);
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 521, 400, 2);
+
+  // Printed rings round the sun: outline first, colour on top.
+  for (const [radius, color, width] of [[188, theme.secondary, 3], [152, theme.primary, 2.4], [118, theme.accent, 2]]) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, TAU);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = width + 3;
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  // Confetti, under the sun so it never crosses it.
+  for (const item of art.confetti) drawConfettiShape(ctx, item);
+
+  // The sun: four flat bands, slits in the lower half, heavy outline.
+  const radius = 84;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, TAU);
+  ctx.clip();
+  const bands = ['#ffe14d', '#ffb02e', '#ff6a3d', '#ff2e8a'];
+  bands.forEach((color, index) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(cx - radius, cy - radius + (index * radius * 2) / 4, radius * 2, (radius * 2) / 4 + 1);
+  });
+  ctx.fillStyle = '#120a30';
+  [[24, 2.5], [38, 4], [52, 6], [66, 8]].forEach(([offset, height]) => ctx.fillRect(cx - radius, cy + offset - height / 2, radius * 2, height));
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, TAU);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 3.4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius - 8, Math.PI * 1.08, Math.PI * 1.42);
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Skyline at the lower edges, flat silhouettes with printed windows.
+  const rng = seeded(29);
+  for (let side = 0; side < 2; side += 1) {
+    let x = side === 0 ? 0 : 340;
+    while (x < (side === 0 ? 80 : 400)) {
+      const w = 9 + rng() * 15;
+      const h = 26 + rng() * 64;
+      ctx.fillStyle = '#04020f';
+      ctx.fillRect(x, 604 - h, w, h + 120);
+      for (let wy = 604 - h + 8; wy < 600; wy += 12) {
+        for (let wx = x + 4; wx < x + w - 3; wx += 8) {
+          if (rng() > 0.55) {
+            ctx.fillStyle = rng() > 0.5 ? theme.primary : theme.accent;
+            ctx.fillRect(wx, wy, 2.4, 3.4);
+          }
+        }
+      }
+      x += w + 2 + rng() * 5;
+    }
+  }
+
+  // Racing curb along the rail: a fat flat stripe with a dashed white edge.
+  const outer = table.visual.outer;
+  const curb = () => {
+    ctx.beginPath();
+    ctx.moveTo(outer[0].x, outer[0].y);
+    for (let i = 1; i < outer.length; i += 1) ctx.lineTo(outer[i].x, outer[i].y);
+  };
+  ctx.lineJoin = 'round';
+  curb();
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 17;
+  ctx.stroke();
+  curb();
+  ctx.strokeStyle = theme.secondary;
+  ctx.lineWidth = 12;
+  ctx.stroke();
+  ctx.setLineDash([9, 9]);
+  curb();
+  ctx.strokeStyle = '#fff6be';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
 function drawDimShape(ctx, insert) {
   ctx.save();
   ctx.translate(insert.x, insert.y);
@@ -544,7 +820,10 @@ function drawDimShape(ctx, insert) {
 export function drawArtUnder(ctx, table, art) {
   drawVeins(ctx, art);
   drawSwooshes(ctx, art);
-  for (const ribbon of art.ribbons) drawRibbonBase(ctx, ribbon, table.theme);
+  for (const ribbon of art.ribbons) {
+    if (art.style === 'print') drawPlasticRamp(ctx, ribbon, table.theme);
+    else drawRibbonBase(ctx, ribbon, table.theme);
+  }
 
   if (art.ring) {
     ctx.save();
@@ -809,5 +1088,83 @@ export function drawArtHardwareLights(ctx, table, scene, time, effects) {
     blit(ctx, 'star', theme.accent, star.r - 3, star.x, star.y, 0, level);
   });
   ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/**
+ * The lights that mean something: rings on what the mission still needs, a
+ * bright pulsing marker on the chain's lit shot, and the kicker's progress.
+ */
+export function drawShotMarkers(ctx, table, scene, time) {
+  if (!table.chain || !table.chain.length) return;
+  const theme = table.theme;
+  const litId = scene.chain ? scene.chain.lit : null;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+
+  for (const point of guidePoints(table, scene.mission, scene.missionProgress)) {
+    if (point.shot === litId) continue;
+    const pulse = 0.5 + 0.5 * Math.sin(time * 3.4 + point.x * 0.05);
+    ctx.strokeStyle = rgba(theme.primary, 0.3 + pulse * 0.4);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, 13 + pulse * 2, 0, TAU);
+    ctx.stroke();
+    ctx.fillStyle = rgba(theme.primary, 0.25 + pulse * 0.3);
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, 2.4, 0, TAU);
+    ctx.fill();
+  }
+
+  if (litId) {
+    const wave = mod1(time * 1.15);
+    for (const point of shotPoints(table, litId)) {
+      ctx.fillStyle = rgba(theme.accent, 0.2 + 0.12 * Math.sin(time * 9));
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 15, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = rgba(theme.accent, (1 - wave) * 0.95);
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 12 + wave * 22, 0, TAU);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 15, 0, TAU);
+      ctx.stroke();
+      for (let k = 0; k < 4; k += 1) {
+        const angle = time * 2.2 + (k * TAU) / 4;
+        ctx.strokeStyle = rgba(theme.accent, 0.9);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(point.x + Math.cos(angle) * 18, point.y + Math.sin(angle) * 18);
+        ctx.lineTo(point.x + Math.cos(angle) * 23, point.y + Math.sin(angle) * 23);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Kicker progress: one lamp per capture towards multiball.
+  for (const saucer of table.elements.saucers) {
+    if (!saucer.multiballEvery) continue;
+    const lit = (scene.kickerCaptures || 0) % saucer.multiballEvery;
+    for (let i = 0; i < saucer.multiballEvery; i += 1) {
+      const angle = -Math.PI / 2 + (i - (saucer.multiballEvery - 1) / 2) * 0.62;
+      const x = saucer.x + Math.cos(angle) * (saucer.r + 11);
+      const y = saucer.y + Math.sin(angle) * (saucer.r + 11);
+      ctx.fillStyle = i < lit ? theme.accent : rgba(theme.accent, 0.18);
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, TAU);
+      ctx.fill();
+      if (i < lit) {
+        ctx.fillStyle = rgba(theme.accent, 0.3);
+        ctx.beginPath();
+        ctx.arc(x, y, 7, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
   ctx.restore();
 }

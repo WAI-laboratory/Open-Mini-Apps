@@ -11,6 +11,8 @@
  *   posts   rubber posts; a lively, scoreless bounce
  *   stars   rollover stars; light all of them for `scores.starsComplete`
  *   art     painted ribbons, dotted rings, insert lights and veins (see art.js)
+ *   chain   shots (see shots.js) the shot chain may light; omit for no chain
+ *   saucers[].multiballEvery   every Nth capture starts multiball
  *
  * Mission types understood by the game:
  *   bumpers   hit N distinct bumpers
@@ -60,6 +62,7 @@ const BASE_SCORES = {
   bonusSaucer: 150,
   bonusCore: 20,
   mini: 60,
+  chain: 500,
   star: 120,
   starsComplete: 2500,
   bonusMini: 10,
@@ -72,12 +75,12 @@ export const TABLES = {
     order: 0,
     name: { en: 'Neon Arcade', ko: '네온 아케이드' },
     tagline: {
-      en: 'Synthwave loops, chrome bumpers and a midnight skyline.',
-      ko: '신스웨이브 루프와 크롬 범퍼, 자정의 스카이라인.',
+      en: 'Sunburst ramps, chrome bumpers and a kicker hidden in the sun.',
+      ko: '선버스트 램프와 크롬 범퍼, 태양 속에 숨은 키커.',
     },
     skill: {
-      en: 'Beginner-friendly. Two loops, three bumpers, one bright spinner.',
-      ko: '초보자에게 좋아요. 두 개의 루프, 세 개의 범퍼, 하나의 밝은 스피너.',
+      en: 'Beginner-friendly. Chase the flashing shot, then feed the sunset kicker four times for multiball.',
+      ko: '초보자에게 좋아요. 번쩍이는 샷을 쫓고, 선셋 키커에 네 번 넣어 멀티볼을 터뜨리세요.',
     },
     theme: {
       bg: '#05030f',
@@ -101,7 +104,7 @@ export const TABLES = {
       sun: '#ff5b9d',
       ball: '#eafcff',
     },
-    decor: 'synthwave',
+    decor: 'print',
     audio: { root: 55, scale: [0, 3, 5, 7, 10], tempo: 112, wave: 'triangle' },
     scores: { ...BASE_SCORES },
     bumpers: [
@@ -142,11 +145,11 @@ export const TABLES = {
       { id: 'neon-s4', x: 325, y: 404, r: 12 },
     ],
     art: {
-      ring: { x: 200, y: 254, r: 104, count: 34, colors: ['secondary', 'primary', 'accent'] },
-      swooshes: [
-        { points: [[48, 486], [66, 430], [100, 372], [150, 316]], width: 16, colors: ['secondary', 'primary'] },
-        { points: [[316, 486], [300, 430], [266, 372], [222, 316]], width: 16, colors: ['primary', 'secondary'] },
-      ],
+      // Printed look: flat spot colours and heavy outlines, like a screen-printed
+      // playfield, instead of glow on black.
+      style: 'print',
+      ring: { x: 200, y: 246, r: 104, count: 34, colors: ['secondary', 'primary', 'accent'] },
+      confetti: { seed: 5, count: 52, colors: ['primary', 'secondary', 'accent'] },
       inserts: [
         { x: 66, y: 194, shape: 'diamond', size: 5, color: 'primary' },
         { x: 66, y: 218, shape: 'diamond', size: 5, color: 'secondary' },
@@ -158,9 +161,24 @@ export const TABLES = {
         { x: 232, y: 476, shape: 'arrow', size: 7, color: 'primary', angle: 0.3 },
         { x: 200, y: 520, shape: 'tri', size: 6, color: 'accent', angle: Math.PI },
       ],
-      veins: { style: 'lightning', seed: 11, count: 5, colors: ['primary', 'secondary'] },
     },
-    saucers: [],
+    // The sun is a kicker: it swallows the ball, spits it down into the bumper
+    // cluster, and every fourth capture starts multiball.
+    saucers: [
+      {
+        id: 'neon-kicker',
+        x: 200,
+        y: 246,
+        r: 15,
+        kind: 'kicker',
+        hold: 0.75,
+        multiballEvery: 4,
+        eject: { x: 0, y: 1, speed: 380, spread: 0.7 },
+        name: { en: 'Sunset Kicker', ko: '선셋 키커' },
+      },
+    ],
+    // Shots the chain may light, in no particular order (see shots.js).
+    chain: ['orbit-left', 'orbit-right', 'kicker', 'drops', 'standups', 'spinner', 'minis', 'lanes'],
     flagships: [],
     topLanes: [
       { id: 'neon-n1', x: 54, y: 132, letter: 'N' },

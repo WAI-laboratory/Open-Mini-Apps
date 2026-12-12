@@ -12,6 +12,7 @@
 import { PHYSICS_STEP, PhysicsWorld, clamp } from './physics.js';
 import { buildTable } from './table.js';
 import { tableById } from './tables.js';
+import { CHAIN_MAX_STEP, CHAIN_MULTIPLIER_EVERY, CHAIN_SHOT_SECONDS, pickNextShot, shotMatches, shotPoints } from './shots.js';
 
 export const MODE_IDS = ['classic', 'time', 'survival', 'zen'];
 export const TIME_ATTACK_SECONDS = 180;
@@ -122,6 +123,9 @@ export class PinballGame {
     this.bumpersHit = new Set();
     this.standupsLit = new Set();
     this.starsLit = new Set();
+    this.kickerCaptures = 0;
+    this.chainRng = this.createRng(this.seed ^ 0x5bd1e995);
+    this.chain = { count: 0, best: 0, lit: null, last: null, timer: 0 };
     this.laneCompletions = 0;
     this.inlanes = { left: false, right: false };
     this.dataLit = new Set();
@@ -161,6 +165,7 @@ export class PinballGame {
     this.clock = 0;
     this.lastScoredAt = 0;
     this.startMission(0);
+    this.lightNextShot();
     this.events = [];
   }
 
@@ -192,6 +197,34 @@ export class PinballGame {
 
   emit(type, data = {}) {
     this.events.push({ type, ...data });
+    if (this.chain && this.chain.lit && shotMatches(this.chain.lit, type, data)) this.makeChainShot();
+  }
+
+  /** Light the next shot in the chain (not the last one, if there is a choice). */
+  lightNextShot() {
+    const next = pickNextShot(this.table.chain, this.chain, this.chainRng);
+    this.chain.lit = next;
+    this.chain.timer = CHAIN_SHOT_SECONDS;
+    if (next) this.emit('chainLit', { id: next });
+  }
+
+  resetChain() {
+    this.chain = { count: 0, best: this.chain ? this.chain.best : 0, lit: null, last: null, timer: 0 };
+    this.lightNextShot();
+  }
+
+  makeChainShot() {
+    const id = this.chain.lit;
+    const point = shotPoints(this.table, id)[0] || { x: 200, y: 300 };
+    this.chain.count += 1;
+    if (this.chain.count > this.chain.best) this.chain.best = this.chain.count;
+    this.chain.last = id;
+    this.chain.lit = null;
+    const step = Math.min(this.chain.count, CHAIN_MAX_STEP);
+    const amount = this.awardPoints(this.table.scores.chain * step, { x: point.x, y: point.y, source: 'chain', combo: false });
+    this.emit('chainShot', { id, count: this.chain.count, amount, x: point.x, y: point.y });
+    if (this.chain.count % CHAIN_MULTIPLIER_EVERY === 0) this.multiplierUp();
+    this.lightNextShot();
   }
 
   drainEvents() {
@@ -389,8 +422,8 @@ export class PinballGame {
     this.multiballStarted = this.clock;
     this.stats.multiballs += 1;
     const spread = this.rng() < 0.5 ? -1 : 1;
-    this.addMultiballBall(185, 196, spread * 150, 25);
-    this.addMultiballBall(215, 196, -spread * 150, 25);
+    this.addMultiballBall(185, 172, spread * 150, 25);
+    this.addMultiballBall(215, 172, -spread * 150, 25);
     this.multiballCount = 3;
     this.lanesLit.clear();
     this.emit('multiball', { count: 3 });
@@ -679,6 +712,13 @@ export class PinballGame {
     if (kind === 'saucer') {
       this.stats.saucerCaptures += 1;
       this.emit('saucerCapture', { id, x, y });
+      const saucer = this.table.elements.saucers.find((item) => item.id === id);
+      if (saucer && saucer.multiballEvery) {
+        this.kickerCaptures += 1;
+        const into = this.kickerCaptures % saucer.multiballEvery;
+        if (into === 0) this.startMultiball();
+        else this.emit('kickerProgress', { count: into, need: saucer.multiballEvery, x, y });
+      }
       this.awardPoints(scores.saucer, { x, y, source: 'saucer', bonus: scores.bonusSaucer });
       if (this.mission && this.mission.type === 'saucer') {
         this.missionProgress.count += 1;
@@ -708,6 +748,7 @@ export class PinballGame {
       return;
     }
     this.awardEndOfBallBonus();
+    this.resetChain();
     if (this.mode === 'zen') {
       this.emit('ballLost', { ballsLeft: Infinity });
       this.scheduleSpawn(1.1, { reason: 'zen' });
@@ -831,6 +872,14 @@ export class PinballGame {
     }
     this.modeTime += dt;
     if (this.activePlay) this.ballTime += dt;
+    if (this.chain.lit && this.activePlay) {
+      this.chain.timer -= dt;
+      if (this.chain.timer <= 0) {
+        // Nobody is going for it: move the light, keep the chain.
+        this.chain.last = this.chain.lit;
+        this.lightNextShot();
+      }
+    }
     if (this.mode === 'time') {
       this.timeLeft = Math.max(0, this.timeLeft - dt);
       if (this.timeLeft <= 0) {

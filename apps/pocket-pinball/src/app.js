@@ -1016,6 +1016,15 @@ function handleGameEvents(events, options = {}) {
       case 'starHit':
         audio.play('star');
         break;
+      case 'chainShot':
+        audio.play('chain', { step: Math.min(5, event.count - 1) });
+        announce(t('chainShot', { n: event.count }), `+${fmt(event.amount)}`, 'accent', 1000);
+        haptics.play('medium');
+        break;
+      case 'kickerProgress':
+        audio.play('target');
+        announce(t('kickerProgress', { n: event.count, m: event.need }), '', 'secondary', 800);
+        break;
       case 'starsComplete':
         audio.play('multiplier');
         announce(t('starsComplete'), '', 'accent', 900);

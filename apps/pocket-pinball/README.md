@@ -43,6 +43,27 @@ Each table is dressed like a classic machine rather than a single backdrop:
 New elements are data in `tables.js` (`minis`, `posts`, `stars`, `art`); all of
 the art is procedural vector drawing, so it adds about 10 KB and no assets.
 
+### Neon Arcade: printed look, shot chain and kicker
+
+Neon Arcade is the first table with the "classic machine" treatment; the others
+keep the glow look until this one is approved.
+
+- **Printed art** (`art.style: 'print'`): flat spot colours and heavy outlines
+  like a screen-printed playfield: a sunburst behind a banded sun, 80s
+  arcade-carpet confetti kept clear of everything you aim at, a striped curb and
+  opaque plastic ramps (cast shadow, chrome rail, lit edge) over the two orbits.
+- **Shot chain**: one shot at a time flashes. Make it for a growing bonus
+  (`scores.chain` × the chain length, capped) and the next one lights. Every
+  fourth shot in a row raises the multiplier. An ignored shot moves on after
+  16 s without breaking the chain; really losing the ball ends it, a saved ball
+  or a drained multiball ball does not. Defined by `chain: [...]` in the table
+  data and described once in `shots.js`.
+- **Guide lights**: rings on exactly what the active mission still needs
+  (the bumpers not yet hit, the loop not yet made).
+- **Sunset kicker**: the sun is a hole. It holds the ball, spits it back down
+  into the bumper cluster at a fanned angle, and every fourth capture
+  (`multiballEvery`) starts multiball. Three lamps beside it show progress.
+
 ## Physics
 
 The solver is original and purpose-built (`src/physics.js`) instead of a general
@@ -72,6 +93,7 @@ src/
   table.js      turns table data into walls, sensors and flippers
   tables.js     four tables: layout, scoring, missions, palette, audio, art data
   art.js        playfield dressing: layout (pure), printed art, lit sprites
+  shots.js      shot catalog, shot chain picking and mission guide points
   game.js       score, combo, multiplier, missions, multiball, modes
   profile.js    high scores, stats, achievements, unlocks, settings
   input.js      multi-touch flippers, plunger drag, keyboard
@@ -111,8 +133,9 @@ about 60 fps at 390 × 844, DPR 2 on the development machine).
 
 - All tables share the cabinet shell and flipper geometry; their inner layouts,
   missions, scoring and art are distinct.
-- Ribbon lanes are painted art over the orbit paths, not tube colliders: the
-  ball rolls on the playfield beneath them.
+- Ribbon lanes and plastic ramps are painted art over the orbit paths, not tube
+  colliders: the ball rolls on the playfield beneath them.
+- The shot chain and guide lights are on Neon Arcade only for now.
 - Mini bumpers and posts are kept out of the flipper shot lane on purpose, so
   straight flipper shots stay clean.
 - Loops are detected with upward entrance gates and a top gate rather than

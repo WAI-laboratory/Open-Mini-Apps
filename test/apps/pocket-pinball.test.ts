@@ -10,6 +10,16 @@ import {
 } from '../../apps/pocket-pinball/src/physics.js';
 import { buildTable } from '../../apps/pocket-pinball/src/table.js';
 import { buildArt, insertLevel } from '../../apps/pocket-pinball/src/art.js';
+import {
+  CHAIN_MULTIPLIER_EVERY,
+  CHAIN_SHOT_SECONDS,
+  MISSION_SHOTS,
+  SHOT_CATALOG,
+  guidePoints,
+  pickNextShot,
+  shotMatches,
+  shotPoints,
+} from '../../apps/pocket-pinball/src/shots.js';
 import { MODES, TABLES, TABLE_ORDER, localized, tableById, tableList } from '../../apps/pocket-pinball/src/tables.js';
 import { COMBO_WINDOW, MAX_MULTIPLIER, PinballGame, TIME_ATTACK_SECONDS, missionValue } from '../../apps/pocket-pinball/src/game.js';
 import {
@@ -857,8 +867,14 @@ describe('Pocket Pinball playfield art', () => {
       expect(a.inserts.length).toBeGreaterThan(25);
       expect(a.bulbs.length).toBeGreaterThan(60);
       expect(a.ribbons).toHaveLength(2);
-      expect(a.swooshes.length).toBeGreaterThanOrEqual(2);
-      expect(a.veins.length).toBeGreaterThanOrEqual(4);
+      if (a.style === 'print') {
+        // Printed tables use flat confetti and plastic ramps, not glow veins.
+        expect(a.confetti.length).toBeGreaterThanOrEqual(30);
+        expect(a.veins).toHaveLength(0);
+      } else {
+        expect(a.swooshes.length).toBeGreaterThanOrEqual(2);
+        expect(a.veins.length).toBeGreaterThanOrEqual(4);
+      }
       expect(a.ring && a.ring.dots.length).toBeGreaterThanOrEqual(20);
       for (const item of [...a.inserts, ...a.bulbs]) {
         expect(item.x).toBeGreaterThan(0);
@@ -907,5 +923,235 @@ describe('Pocket Pinball playfield art', () => {
     expect(STRINGS.en.starsComplete).toBeTruthy();
     expect(STRINGS.ko.starsComplete).toBeTruthy();
     expect(STRINGS.ko.starsComplete).not.toBe(STRINGS.en.starsComplete);
+  });
+});
+
+describe('Pocket Pinball shots, chain and kicker', () => {
+  const neon = () => freshGame({ tableId: 'neon-arcade' });
+  const litShot = (game: AnyGame) => game.chain.lit as string;
+  /** Make the lit shot by feeding the game the event that means "made it". */
+  function makeLitShot(game: AnyGame) {
+    const id = litShot(game);
+    const shot = (SHOT_CATALOG as any)[id];
+    const payload: any = { x: 200, y: 300, id, ...(shot.side ? { side: shot.side } : {}) };
+    game.emit(shot.event, payload);
+    return id;
+  }
+
+  test('every shot is described once: catalog events, points and mission mapping agree', () => {
+    for (const config of tableList()) {
+      const built = buildTable(config);
+      for (const id of Object.keys(SHOT_CATALOG)) {
+        expect(typeof (SHOT_CATALOG as any)[id].event).toBe('string');
+        for (const point of shotPoints(built, id)) {
+          expect(point.x).toBeGreaterThan(0);
+          expect(point.x).toBeLessThan(400);
+          expect(point.y).toBeGreaterThan(0);
+          expect(point.y).toBeLessThan(720);
+        }
+      }
+      for (const id of config.chain || []) expect(shotPoints(built, id).length).toBeGreaterThan(0);
+    }
+    for (const ids of Object.values(MISSION_SHOTS)) for (const id of ids) expect((SHOT_CATALOG as any)[id]).toBeTruthy();
+    expect(shotMatches('orbit-left', 'orbitComplete', { side: 'left' })).toBe(true);
+    expect(shotMatches('orbit-left', 'orbitComplete', { side: 'right' })).toBe(false);
+    expect(shotMatches('kicker', 'bumperHit', {})).toBe(false);
+    expect(shotMatches('nope', 'miniHit', {})).toBe(false);
+  });
+
+  test('the next lit shot is never the one just made while there is a choice', () => {
+    const ids = ['a', 'b', 'c'];
+    for (let i = 0; i < 40; i += 1) {
+      const next = pickNextShot(ids, { lit: 'a', last: 'b' }, () => i / 40);
+      expect(next).toBe('c');
+    }
+    expect(pickNextShot(['only'], { lit: 'only', last: 'only' }, () => 0.5)).toBe('only');
+    expect(pickNextShot([], {}, () => 0.5)).toBeNull();
+    expect(pickNextShot(['a', 'b'], { lit: 'a', last: 'b' }, () => 0.9)).toBe('b');
+  });
+
+  test('guide lights show only what the active mission still needs', () => {
+    const built = table();
+    const bumpers = guidePoints(built, { type: 'bumpers' }, { ids: new Set(['neon-a']) });
+    expect(bumpers.map((point: any) => point.id).sort()).toEqual(['neon-b', 'neon-c']);
+    expect(guidePoints(built, { type: 'orbits' }, { left: true, right: false }).map((point: any) => point.shot)).toEqual(['orbit-right']);
+    expect(guidePoints(built, { type: 'orbits' }, { left: true, right: true })).toEqual([]);
+    expect(guidePoints(built, { type: 'lanes' }, { ids: new Set(built.elements.topLanes.map((lane: any) => lane.id)) })).toEqual([]);
+    expect(guidePoints(built, null, null)).toEqual([]);
+    expect(guidePoints(built, { type: 'multiplier' }, { value: 1 })).toEqual([]);
+  });
+
+  test('Neon lights a first shot; other tables have no chain yet', () => {
+    const game = neon();
+    expect(game.table.chain).toContain(litShot(game));
+    for (const id of ['deep-space', 'cyber-city', 'ancient-temple']) {
+      const other = freshGame({ tableId: id });
+      expect(other.chain.lit).toBeNull();
+    }
+  });
+
+  test('only the lit shot counts, pays a growing bonus and lights a different one', () => {
+    const game = neon();
+    game.drainEvents();
+    const first = litShot(game);
+    const wrong = Object.keys(SHOT_CATALOG).find((id) => id !== first && (SHOT_CATALOG as any)[id].event !== (SHOT_CATALOG as any)[first].event) as string;
+    game.emit((SHOT_CATALOG as any)[wrong].event, { x: 1, y: 1, side: 'left' });
+    expect(game.chain.count).toBe(0);
+
+    const before = game.score;
+    makeLitShot(game);
+    expect(game.chain.count).toBe(1);
+    expect(game.score).toBeGreaterThanOrEqual(before + game.table.scores.chain);
+    expect(litShot(game)).not.toBe(first);
+    const second = litShot(game);
+    const mid = game.score;
+    makeLitShot(game);
+    expect(game.chain.count).toBe(2);
+    expect(game.score - mid).toBeGreaterThanOrEqual(game.table.scores.chain * 2);
+    expect(litShot(game)).not.toBe(second);
+    const events = game.drainEvents();
+    expect(events.filter((event: any) => event.type === 'chainShot').map((event: any) => event.count)).toEqual([1, 2]);
+  });
+
+  test('every fourth shot in a row raises the multiplier, and the bonus step is capped', () => {
+    const game = neon();
+    const start = game.multiplier;
+    for (let i = 0; i < CHAIN_MULTIPLIER_EVERY; i += 1) makeLitShot(game);
+    expect(game.multiplier).toBe(start + 1);
+    for (let i = 0; i < 10; i += 1) makeLitShot(game);
+    const before = game.score;
+    const multiplier = game.multiplier;
+    makeLitShot(game);
+    // The step stops growing, so a very long chain cannot run away.
+    expect(game.score - before).toBeLessThanOrEqual(game.table.scores.chain * 6 * multiplier + 1000 * multiplier + game.table.scores.maxMultiplier * 10);
+  });
+
+  test('an ignored shot moves on after a while without breaking the chain', () => {
+    const game = neon();
+    launch(game);
+    makeLitShot(game);
+    const count = game.chain.count;
+    const lit = litShot(game);
+    for (let i = 0; i < 240 * (CHAIN_SHOT_SECONDS + 1); i += 1) {
+      game.world.balls.forEach((ball: any) => {
+        ball.x = 366;
+        ball.y = 500;
+        ball.vx = 0;
+        ball.vy = 0;
+      });
+      game.update(PHYSICS_STEP);
+      if (litShot(game) !== lit) break;
+    }
+    expect(litShot(game)).not.toBe(lit);
+    expect(game.chain.count).toBe(count);
+  });
+
+  test('really losing the ball ends the chain but keeps the best', () => {
+    const game = activeGame();
+    game.ballSaveTimer = 0;
+    makeLitShot(game);
+    makeLitShot(game);
+    expect(game.chain.count).toBe(2);
+    drainBall(game);
+    expect(game.chain.count).toBe(0);
+    expect(game.chain.best).toBe(2);
+    expect(game.table.chain).toContain(litShot(game));
+  });
+
+  test('a saved ball or a drained multiball ball keeps the chain alive', () => {
+    const saved = activeGame();
+    expect(saved.ballSaveTimer).toBeGreaterThan(0);
+    makeLitShot(saved);
+    drainBall(saved);
+    expect(saved.chain.count).toBe(1);
+
+    const multi = activeGame();
+    multi.ballSaveTimer = 0;
+    multi.multiball = true;
+    multi.world.createBall(200, 300, { vx: 0, vy: 0 });
+    makeLitShot(multi);
+    drainBall(multi);
+    expect(multi.world.balls.length).toBeGreaterThan(0);
+    expect(multi.chain.count).toBe(1);
+  });
+
+  test('the chain is deterministic for a given seed', () => {
+    const run = () => {
+      const game = freshGame({ seed: 7 });
+      const seen: string[] = [litShot(game)];
+      for (let i = 0; i < 6; i += 1) {
+        makeLitShot(game);
+        seen.push(litShot(game));
+      }
+      return seen.join(',');
+    };
+    expect(run()).toBe(run());
+  });
+
+  test('the kicker counts up, and every Nth capture starts multiball', () => {
+    const game = activeGame({ tableId: 'neon-arcade' });
+    const kicker = game.table.elements.saucers[0];
+    const every = kicker.multiballEvery;
+    expect(every).toBeGreaterThanOrEqual(3);
+    game.drainEvents();
+    for (let n = 1; n <= every; n += 1) {
+      game.world.clearBalls();
+      const ball = game.world.createBall(kicker.x, kicker.y, { vx: 0, vy: 0 });
+      game.phase = 'playing';
+      game.started = true;
+      const events = game.update(PHYSICS_STEP);
+      expect(ball.held).toBeTruthy();
+      expect(events.some((event: any) => event.type === 'saucerCapture')).toBe(true);
+      if (n < every) {
+        expect(events.find((event: any) => event.type === 'kickerProgress')).toMatchObject({ count: n, need: every });
+        expect(game.multiball).toBe(false);
+      } else {
+        expect(events.some((event: any) => event.type === 'multiball')).toBe(true);
+        expect(game.multiball).toBe(true);
+      }
+    }
+    expect(game.kickerCaptures).toBe(every);
+  });
+
+  test('the kicker fans its ejection but always spits the ball down into the bumpers', () => {
+    const angles = new Set<number>();
+    for (let seed = 1; seed <= 12; seed += 1) {
+      const game = activeGame({ tableId: 'neon-arcade', seed });
+      game.world.clearBalls();
+      const kicker = game.table.elements.saucers[0];
+      const ball = game.world.createBall(kicker.x, kicker.y, { vx: 0, vy: 0 });
+      game.phase = 'playing';
+      game.started = true;
+      game.update(PHYSICS_STEP);
+      for (let i = 0; i < 240 * 1.2 && ball.held; i += 1) game.update(PHYSICS_STEP);
+      expect(ball.held).toBeNull();
+      const angle = Math.atan2(ball.vy, ball.vx);
+      expect(Math.abs(angle - Math.PI / 2)).toBeLessThanOrEqual(0.36 + 0.2);
+      expect(ball.vy).toBeGreaterThan(0);
+      angles.add(Math.round(angle * 100));
+    }
+    expect(angles.size).toBeGreaterThan(4);
+  });
+
+  test('multiball balls never spawn inside a mini bumper, post or other solid', () => {
+    for (const config of tableList()) {
+      const game = freshGame({ tableId: config.id });
+      game.startMultiball();
+      const solids = [
+        ...game.table.elements.bumpers,
+        ...game.table.elements.minis,
+        ...game.table.elements.posts,
+        ...game.table.elements.standups,
+        ...game.table.elements.dropBanks.flatMap((bank: any) => bank.targets),
+      ];
+      expect(game.world.balls.length).toBeGreaterThanOrEqual(3);
+      for (const ball of game.world.balls) {
+        if (ball.inLauncher) continue;
+        for (const item of solids) {
+          const gap = Math.hypot(ball.x - item.x, ball.y - item.y) - (item.r || 9) - ball.r;
+          if (gap < 0) throw new Error(`${config.id}: a multiball ball spawns inside ${item.id}`);
+        }
+      }
+    }
   });
 });

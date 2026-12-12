@@ -11,7 +11,7 @@
  * are no image assets, remote fonts or third-party art.
  */
 
-import { buildArt, drawArtHardware, drawArtHardwareLights, drawArtLights, drawArtUnder } from './art.js';
+import { buildArt, drawArtHardware, drawArtHardwareLights, drawArtLights, drawArtUnder, drawPrintBackground, drawShotMarkers } from './art.js';
 
 const WIDTH = 400;
 const HEIGHT = 720;
@@ -585,7 +585,11 @@ function drawTemple(ctx, table) {
   ctx.stroke();
 }
 
-function drawBackground(ctx, table) {
+function drawBackground(ctx, table, art) {
+  if (table.decor === 'print') {
+    drawPrintBackground(ctx, table, art);
+    return;
+  }
   if (table.decor === 'space') drawSpace(ctx, table);
   else if (table.decor === 'city') drawCity(ctx, table);
   else if (table.decor === 'temple') drawTemple(ctx, table);
@@ -885,7 +889,7 @@ function drawInlaneMarker(ctx, table, x, side) {
 }
 
 function drawStaticTable(ctx, table, art) {
-  drawBackground(ctx, table);
+  drawBackground(ctx, table, art);
 
   // Playfield inner border.
   ctx.save();
@@ -1578,6 +1582,7 @@ function drawScene(ctx, table, scene, time, effects) {
   drawCoreDynamic(ctx, table, scene, time);
   drawBumperLights(ctx, table, scene, time, effects);
   drawArtHardwareLights(ctx, table, scene, time, effects);
+  drawShotMarkers(ctx, table, scene, time);
   drawSpinnerDynamic(ctx, table, scene, time, effects);
   drawSkillShot(ctx, table, scene, time);
   drawJackpotLight(ctx, table, scene, time);
@@ -1853,7 +1858,7 @@ export class PinballRenderer {
                     ? theme.bumperA
                     : event.source === 'drop'
                       ? theme.drop
-                      : event.source === 'mini' || event.source === 'star' || event.source === 'stars'
+                      : event.source === 'mini' || event.source === 'star' || event.source === 'stars' || event.source === 'chain'
                         ? theme.accent
                         : theme.ink;
             this.scoreText(event.amount, event.x, event.y, { color });
@@ -1871,6 +1876,16 @@ export class PinballRenderer {
           break;
         case 'postHit':
           this.burst(event.x, event.y, theme.bumperC, 2, { speed: 70, size: 0.9 });
+          break;
+        case 'chainShot':
+          this.flash(theme.accent, 0.12 + Math.min(0.12, event.count * 0.02));
+          this.effects.show = Math.max(this.effects.show, 0.55);
+          this.burst(event.x, event.y, theme.accent, 14 + Math.min(14, event.count * 2), { speed: 200, size: 1.6 });
+          this.ring(event.x, event.y, theme.accent);
+          this.shake(1.4);
+          break;
+        case 'kickerProgress':
+          this.burst(event.x, event.y, theme.accent, 10, { speed: 140, size: 1.4 });
           break;
         case 'starHit':
           this.burst(event.x, event.y, theme.accent, 8, { speed: 100, size: 1.3 });
@@ -2088,6 +2103,10 @@ export class PinballRenderer {
     scene.lanesLit = game.lanesLit;
     scene.standupsLit = game.standupsLit;
     scene.starsLit = game.starsLit;
+    scene.mission = game.mission;
+    scene.missionProgress = game.missionProgress;
+    scene.chain = game.chain;
+    scene.kickerCaptures = game.kickerCaptures;
     scene.dataLit = game.dataLit;
     scene.dropState = game.dropState;
     scene.coreCharged = game.coreCharged;

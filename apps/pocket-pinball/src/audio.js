@@ -13,6 +13,7 @@ const SFX_RATE_LIMIT = {
   sling: 0.045,
   mini: 0.03,
   star: 0.05,
+  chain: 0.08,
   post: 0.05,
   lane: 0.04,
   spinner: 0.05,
@@ -328,6 +329,12 @@ export class AudioEngine {
       case 'star':
         this.tone({ freq: 1320 * pitch, endFreq: 1320, type: 'sine', duration: 0.12, gain: 0.1 });
         this.tone({ freq: 1980 * pitch, endFreq: 1980, type: 'sine', duration: 0.1, gain: 0.05, delay: 0.04 });
+        break;
+      case 'chain':
+        // A rising arpeggio: the longer the chain, the higher it climbs.
+        [0, 4, 7, 12].forEach((semi, i) => {
+          this.tone({ freq: 523 * Math.pow(2, (semi + (options.step || 0) * 2) / 12) * pitch, type: 'triangle', duration: 0.11, gain: 0.1, delay: i * 0.045 });
+        });
         break;
       case 'post':
         this.tone({ freq: 240, endFreq: 150, type: 'triangle', duration: 0.05, gain: 0.07 });
