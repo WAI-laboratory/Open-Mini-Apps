@@ -1,0 +1,166 @@
+{
+  "format": "open-mini-apps-dev",
+  "formatVersion": 1,
+  "live": false,
+  "revision": "8b8002091398d649",
+  "server": {
+    "name": "ip-10-0-138-65",
+    "repository": "Open-Mini-Apps"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "sequence": 1,
+    "generatedAt": "2026-12-12T12:44:01.990Z",
+    "categories": [
+      {
+        "id": "utilities",
+        "name": {
+          "en": "Utilities",
+          "ko": "유틸리티"
+        }
+      },
+      {
+        "id": "productivity",
+        "name": {
+          "en": "Productivity",
+          "ko": "생산성"
+        }
+      },
+      {
+        "id": "developer",
+        "name": {
+          "en": "Developer",
+          "ko": "개발자"
+        }
+      },
+      {
+        "id": "education",
+        "name": {
+          "en": "Education",
+          "ko": "교육"
+        }
+      },
+      {
+        "id": "lifestyle",
+        "name": {
+          "en": "Lifestyle",
+          "ko": "라이프스타일"
+        }
+      },
+      {
+        "id": "finance",
+        "name": {
+          "en": "Finance",
+          "ko": "금융"
+        }
+      },
+      {
+        "id": "games",
+        "name": {
+          "en": "Games",
+          "ko": "게임"
+        }
+      }
+    ],
+    "apps": [
+      {
+        "id": "com.sobabear.mergedrop",
+        "slug": "merge-drop",
+        "version": "1.0.0",
+        "name": {
+          "en": "Merge Drop",
+          "ko": "머지 드롭"
+        },
+        "subtitle": {
+          "en": "Drop and merge balls in a physics puzzle",
+          "ko": "공을 떨어뜨려 합치는 물리 퍼즐"
+        },
+        "description": {
+          "en": "A one-thumb physics puzzle built around the numbers you know. Aim the ball above the container, release, and let gravity do the rest: two matching balls merge into the next number, and the new ball is big enough to set off another merge. Chain reactions multiply the score up to ×5, while the stack rises toward the overflow line. Build 2, 4, 8 and up, clear a 2048 pair for a bonus, and keep playing. Realistic bouncing, soft stacking and generous aiming make every drop feel deliberate. Your best score, largest ball, best chain and game in progress stay on the device. It works offline with no ads, accounts or timers.",
+          "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 공이 넘침선에 닿기 전에 2, 4, 8을 키우고, 2048 두 개를 합쳐 보너스를 받으며 계속 플레이하세요. 자연스러운 튕김과 안정적인 쌓임, 여유 있는 조준 덕분에 모든 드롭이 의도대로 느껴져요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-12T12:44:01.991Z"
+        },
+        "category": "games",
+        "tags": [
+          "game",
+          "games",
+          "puzzle",
+          "physics",
+          "physics game",
+          "merge",
+          "merge game",
+          "number game",
+          "2048",
+          "suika",
+          "drop game",
+          "ball game",
+          "casual game",
+          "single player",
+          "offline game",
+          "high score",
+          "게임",
+          "퍼즐",
+          "물리",
+          "물리 게임",
+          "합치기",
+          "합치기 게임",
+          "숫자 게임",
+          "2048",
+          "수박 게임",
+          "공 게임",
+          "캐주얼 게임",
+          "싱글 플레이",
+          "오프라인 게임",
+          "최고 점수"
+        ],
+        "icon": {
+          "symbol": "circle.grid.2x2.fill",
+          "tint": "#F4C149"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/merge-drop",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your scores, settings and game in progress are stored only on this device. The app makes no network requests and has no accounts or ads.",
+            "ko": "점수와 설정, 진행 중인 게임은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고도 없어요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-12T12:44:01.991Z",
+        "package": {
+          "url": "apps/merge-drop/package.zip?sha256=db22a923b1260dca1e83cc436842ed7d1f7475bf16d7100ca3892ba01db8ebe8",
+          "size": 42110,
+          "sha256": "db22a923b1260dca1e83cc436842ed7d1f7475bf16d7100ca3892ba01db8ebe8",
+          "unpackedSize": 134305,
+          "files": 14
+        }
+      }
+    ],
+    "revocations": [],
+    "revokedKeys": [],
+    "support": {
+      "email": "aringod7@gmail.com"
+    }
+  },
+  "problems": [],
+  "pullRequest": {
+    "number": 21,
+    "headSha": "e3aea3fd3e462de060062feb084a3cbac1c0c9d5",
+    "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/21",
+    "title": "Add Merge Drop physics merge mini-app",
+    "author": "sobabear",
+    "changedApps": [
+      "merge-drop"
+    ]
+  }
+}
