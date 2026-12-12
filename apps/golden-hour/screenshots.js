@@ -30,6 +30,17 @@ async function evening(page) {
   await pause(1400);
 }
 
+/** Feeds the compass a steady heading, the way a phone held flat would. */
+async function face(page, heading) {
+  await page.evaluate((value) => {
+    const alpha = (360 - value + 360) % 360;
+    window.__ghHeading = setInterval(() => {
+      window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha, beta: 0, gamma: 0 }));
+    }, 100);
+  }, heading);
+  await pause(800);
+}
+
 module.exports = {
   shots: [
     {
@@ -73,6 +84,18 @@ module.exports = {
           input.dispatchEvent(new Event('change', { bubbles: true }));
         });
         await pause(1400);
+      },
+    },
+    {
+      name: '5-sun-compass',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await choose(page, 'San Francisco');
+        await evening(page);
+        await face(page, 245);
+        await page.evaluate(() => document.querySelector('.gh-compass-art').scrollIntoView({ block: 'center' }));
+        await pause(600);
       },
     },
   ],

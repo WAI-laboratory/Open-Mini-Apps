@@ -540,15 +540,19 @@
 }
 .gh-windows li {
   display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: 'name time' 'name length';
+  grid-template-columns: 1fr auto 40px;
+  grid-template-areas: 'name time bell' 'name length bell';
   align-items: center;
-  gap: 0 12px;
-  padding: 10px 14px 10px 18px;
+  gap: 0 10px;
+  padding: 10px 8px 10px 18px;
   position: relative;
 }
 .gh-windows li + li {
   border-top: 0.5px solid var(--line);
+}
+.gh-windows li.no-bell {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name time' 'name length';
 }
 .gh-windows li::before {
   content: '';
@@ -582,6 +586,174 @@
   text-align: end;
   color: var(--muted);
   font-size: 0.78rem;
+}
+.gh-bell {
+  grid-area: bell;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.gh-bell:hover {
+  background: var(--surface-2);
+}
+.gh-bell[aria-pressed='true'] {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.gh-bell-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gh-bell[aria-pressed='true'] .gh-bell-icon {
+  fill: currentColor;
+}
+
+/* Reminders */
+.gh-reminder-sheet {
+  display: grid;
+  gap: 12px;
+}
+.gh-reminder-window {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-weight: 600;
+}
+.gh-reminder-window span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.gh-leads {
+  padding: 0;
+}
+.gh-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+.gh-lead span {
+  display: grid;
+}
+.gh-lead strong {
+  font-weight: 600;
+}
+.gh-lead small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.gh-lead.off {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Compass */
+.gh-compass-place {
+  margin: -4px 0 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gh-compass-art {
+  display: grid;
+  place-items: center;
+  margin: 4px auto 10px;
+}.gh-compass-dial {
+  width: min(232px, 66vw);
+  height: auto;
+  overflow: visible;
+}
+.gh-compass-face {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+.gh-compass-axis {
+  stroke: var(--line);
+  opacity: 0.5;
+}
+.gh-compass-ring line {
+  stroke: var(--muted);
+}
+.gh-compass-ring line.minor {
+  opacity: 0.35;
+}
+.gh-compass-ring line.medium {
+  opacity: 0.6;
+}
+.gh-compass-ring line.major {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  opacity: 0.9;
+}
+.gh-compass-letter {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.gh-compass-letter.north {
+  fill: var(--accent);
+}
+.gh-compass-sun .glow {
+  fill: var(--band-golden);
+  opacity: 0.28;
+}
+.gh-compass-sun .core {
+  fill: var(--band-golden);
+  stroke: rgba(255, 255, 255, 0.6);
+}
+.gh-compass-sun.down .glow {
+  opacity: 0.08;
+}
+.gh-compass-sun.down .core {
+  fill: var(--muted);
+  opacity: 0.45;
+}
+.gh-compass-moon {
+  fill: var(--muted);
+  opacity: 0.55;
+}
+.gh-compass-moon.down {
+  opacity: 0.2;
+}
+.gh-compass-hub {
+  fill: var(--ink);
+  opacity: 0.7;
+}
+.gh-compass-facing {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.gh-compass-sunline {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.gh-compass-magnetic,
+.gh-compass-status {
+  margin-top: 6px;
+}
+.gh-compass-enable {
+  margin-top: 8px;
+}
+.gh-compass-enable[hidden] {
+  display: none;
 }
 .gh-twilight,
 .gh-more-tips {

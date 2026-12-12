@@ -17,7 +17,9 @@ import {
 } from './astro.js';
 import { arcFill, arcPath, arcScales, moonLitPath, timelineBars } from './geometry.js';
 import { formatCoordinates, loadPlaces, parseCoordinates, placeInZone, searchPlaces, zoneForPoint } from './places.js';
-import { LocationError, STORE_KEYS, isFavorite, locate, loadState, normalizeLocation, saveState, toggleFavorite } from './state.js';
+import { LocationError, STORE_KEYS, isFavorite, loadState, normalizeLocation, saveState, toggleFavorite } from './state.js';
+import { cancelReminder, listReminders, needsHeadingPermission, readLocation, relativeBearing, requestHeadingPermission, scheduleReminder, startHeading, supports } from './device.js';
+import { DEFAULT_REMINDER_LEAD, icsFilename, icsForWindow, parseReminderId, reminderId, reminderLeads, reminderWindow } from './reminders.js';
 import { addDays, dateKeyIn, formatOffset, instantAt, isValidZone, minutesOfDay, offsetMinutes, parseDateKey, TIME } from './tz.js';
 
 const t = createI18n(STRINGS);
@@ -56,6 +58,12 @@ function getPlaces() {
     .catch(() => []);
   return placesPromise;
 }
+
+/** The Runtime 5 bridge (null in a browser). */
+const native = typeof window !== 'undefined' ? window.SnapnoteMiniApp : null;
+/** Native reminders when the host offers them, a calendar file in a browser, nothing in an old host. */
+const reminderMode = supports(native, 'notifications.schedule') ? 'native' : native ? 'none' : 'calendar';
+let pendingReminders = new Set();
 
 function placeName(place) {
   return korean && place.nameKo ? place.nameKo : place.name;
@@ -286,11 +294,12 @@ const mapSection = h(
   h('p', { class: 'gh-hint' }, t('mapHint')),
 );
 const moonSection = h('section', { class: 'gh-section', 'aria-labelledby': 'gh-moon-title' });
+const compassSection = h('section', { class: 'gh-section gh-compass-section', 'aria-labelledby': 'gh-compass-title', hidden: true });
 const tipsSection = h('section', { class: 'gh-section', 'aria-labelledby': 'gh-tips-title' });
 const weekSection = h('section', { class: 'gh-section gh-week-section', 'aria-labelledby': 'gh-week-title' });
 const footer = h('footer', { class: 'gh-footer' });
 
-render(root, header(t('title'), t('subtitle')), hero, dateNav, timelineSection, sunSection, mapSection, moonSection, tipsSection, weekSection, footer);
+render(root, header(t('title'), t('subtitle')), hero, dateNav, timelineSection, sunSection, mapSection, compassSection, moonSection, tipsSection, weekSection, footer);
 
 // MARK: - Hero
 
@@ -526,6 +535,33 @@ function drawSun() {
   const change = Math.round((day.daylight - yesterday.daylight) / TIME.MINUTE);
   const changeText = change === 0 ? t('sameAsYesterday') : change > 0 ? t('longerThanYesterday', { d: fmtDuration(change * TIME.MINUTE) }) : t('shorterThanYesterday', { d: fmtDuration(-change * TIME.MINUTE) });
   const windows = lightWindows(day);
+  const windowRow = (w) => {
+    const id = reminderId(state.dateKey, w.band, w.morning);
+    const set = pendingReminders.has(id);
+    const target = { dateKey: state.dateKey, band: w.band, morning: w.morning, start: w.start };
+    // A window that has started, or starts inside the shortest lead, offers no bell.
+    const canRemind = reminderMode !== 'none' && reminderLeads(target, Date.now()).some((option) => option.available);
+    return h(
+      'li',
+      { class: `band-${w.band}${canRemind || set ? '' : ' no-bell'}` },
+      h('span', { class: 'gh-window-name' }, `${t(`band_${w.band}`)} · ${w.morning ? t('morning') : t('evening')}`),
+      h('span', { class: 'gh-window-time' }, fmtRange(w.start, w.end)),
+      h('span', { class: 'gh-window-length' }, fmtDuration(w.end - w.start)),
+      canRemind || set
+        ? h(
+            'button',
+            {
+              type: 'button',
+              class: 'gh-bell',
+              'aria-pressed': set ? 'true' : 'false',
+              'aria-label': set ? t('reminderCancel') : t('reminderAdd'),
+              onclick: () => (set ? cancelWindowReminder(id) : openReminderSheet(w)),
+            },
+            bellIcon(),
+          )
+        : null,
+    );
+  };
   const twilight = [
     ['astronomicalDawn', e.astronomicalDawn],
     ['nauticalDawn', e.nauticalDawn],
@@ -548,15 +584,7 @@ function drawSun() {
       'ul',
       { class: 'gh-windows' },
       windows.length
-        ? windows.map((w) =>
-            h(
-              'li',
-              { class: `band-${w.band}` },
-              h('span', { class: 'gh-window-name' }, `${t(`band_${w.band}`)} · ${w.morning ? t('morning') : t('evening')}`),
-              h('span', { class: 'gh-window-time' }, fmtRange(w.start, w.end)),
-              h('span', { class: 'gh-window-length' }, fmtDuration(w.end - w.start)),
-            ),
-          )
+        ? windows.map(windowRow)
         : h('li', { class: 'empty' }, t('noWindows')),
     ),
     h(
@@ -814,7 +842,7 @@ async function openLocationSheet() {
       locateButton.disabled = true;
       status.textContent = t('locating');
       try {
-        const position = await locate(typeof navigator !== 'undefined' ? navigator.geolocation : undefined);
+        const position = await readLocation(native, typeof navigator !== 'undefined' ? navigator.geolocation : undefined);
         const places = await getPlaces();
         const picked = zoneForPoint(places, position.lat, position.lon);
         const near = picked.near && picked.km < 30 ? placeName(picked.near) : '';
@@ -915,6 +943,357 @@ async function openLocationSheet() {
   await openSheet({ title: t('locationTitle'), cancel: t('close'), body });
 }
 
+// MARK: - Reminders
+
+/** The bell drawn on each golden or blue window. */
+function bellIcon() {
+  return s(
+    'svg',
+    { viewBox: '0 0 24 24', class: 'gh-bell-icon', 'aria-hidden': 'true' },
+    s('path', { d: 'M12 3.5A5.5 5.5 0 0 0 6.5 9v3.6L4.8 16h14.4l-1.7-3.4V9A5.5 5.5 0 0 0 12 3.5Z' }),
+    s('path', { d: 'M9.8 19a2.3 2.3 0 0 0 4.4 0' }),
+  );
+}
+
+/** The host's own list is the truth; it survives a reload and a time change. */
+async function loadPendingReminders() {
+  if (reminderMode !== 'native') return;
+  const result = await listReminders(native);
+  if (result.status === 'ok') pendingReminders = new Set(result.items.map((item) => item.id));
+}
+
+async function cancelWindowReminder(id) {
+  const result = await cancelReminder(native, id);
+  if (result.status === 'ok') {
+    pendingReminders.delete(id);
+    toast(t('reminderRemoved'));
+    draw();
+  } else {
+    toast(t('reminderFailed'));
+  }
+}
+
+/** The browser fallback: a calendar file with an alert before the window. */
+function downloadCalendar(window, lead) {
+  const place = state.location.name || formatCoordinates(state.location.lat, state.location.lon, 2);
+  const ics = icsForWindow({
+    start: window.start,
+    end: window.end,
+    lead,
+    title: t('calendarEventTitle', { band: t(`band_${window.band}`), place }),
+    description: t('calendarDescription', { range: fmtRange(window.start, window.end) }),
+    location: place,
+    uid: `${reminderId(state.dateKey, window.band, window.morning)}@golden-hour.sobabear.com`,
+    now: Date.now(),
+  });
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const link = h('a', { href: url, download: icsFilename(state.dateKey, window.band, window.morning) });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(t('calendarSaved'));
+}
+
+async function openReminderSheet(window) {
+  const now = Date.now();
+  const target = { dateKey: state.dateKey, band: window.band, morning: window.morning, start: window.start };
+  const options = reminderLeads(target, now);
+  const available = options.filter((option) => option.available);
+  const calendar = reminderMode === 'calendar';
+  let lead = available.some((option) => option.lead === DEFAULT_REMINDER_LEAD) ? DEFAULT_REMINDER_LEAD : (available[0]?.lead ?? DEFAULT_REMINDER_LEAD);
+  const note = h('p', { class: 'gh-hint' });
+  const showNote = () => {
+    note.textContent = calendar ? t('calendarNote', { minutes: lead }) : t('reminderNote');
+  };
+  showNote();
+  const bandName = t(`band_${window.band}`);
+  const result = await openSheet({
+    title: t('reminderSheetTitle', { band: bandName }),
+    cancel: t('cancel'),
+    confirm: available.length ? (calendar ? t('calendarAdd') : t('reminderAdd')) : undefined,
+    body: h(
+      'div',
+      { class: 'gh-reminder-sheet' },
+      h('p', { class: 'gh-reminder-window' }, `${bandName} · ${window.morning ? t('morning') : t('evening')}`, h('span', null, fmtRange(window.start, window.end))),
+      h(
+        'ul',
+        { class: 'mk-list gh-leads' },
+        options.map((option) =>
+          h(
+            'li',
+            null,
+            h(
+              'label',
+              { class: `gh-lead${option.available ? '' : ' off'}` },
+              h('input', {
+                type: 'radio',
+                name: 'gh-lead',
+                value: String(option.lead),
+                checked: option.lead === lead && option.available,
+                disabled: !option.available,
+                onchange: () => {
+                  lead = option.lead;
+                  showNote();
+                },
+              }),
+              h('span', null, h('strong', null, t('reminderLead', { minutes: option.lead })), h('small', null, option.available ? fmtTime(option.at) : t('reminderLeadTooSoon'))),
+            ),
+          ),
+        ),
+      ),
+      note,
+    ),
+    onConfirm: () => (available.length ? { lead } : undefined),
+  });
+  if (!result) return;
+  if (calendar) {
+    downloadCalendar(window, result.lead);
+    return;
+  }
+  const reminder = reminderWindow(target, result.lead, Date.now());
+  if (!reminder) {
+    toast(t('reminderTooSoon'));
+    return;
+  }
+  const place = state.location.name || formatCoordinates(state.location.lat, state.location.lon, 2);
+  const response = await scheduleReminder(native, reminder, {
+    title: t('reminderTitle', { minutes: result.lead, band: bandName }),
+    body: t('reminderBody', { place, range: fmtRange(window.start, window.end) }),
+  });
+  if (response.status === 'ok') {
+    pendingReminders.add(reminder.id);
+    toast(t('reminderSet', { time: fmtTime(reminder.at) }));
+    draw();
+  } else if (response.status === 'denied') {
+    toast(t('reminderDenied'));
+  } else {
+    toast(t('reminderFailed'));
+  }
+}
+
+/** A notification tap carries only the id: jump to that window. */
+function openReminder(reminder) {
+  goToDate(reminder.dateKey);
+  const { day } = derived();
+  const target = lightWindows(day).find((item) => item.band === reminder.band && item.morning === reminder.morning);
+  if (target) {
+    state.follow = false;
+    state.offset = target.start - day.start;
+    draw();
+  }
+  toast(t('reminderOpened'));
+  loadPendingReminders().then(() => draw());
+}
+
+// MARK: - Compass
+
+const COMPASS = { size: 196, center: 98, radius: 78 };
+const compassPlaceEl = h('p', { class: 'gh-compass-place' });
+const compassFacingEl = h('p', { class: 'gh-compass-facing' });
+const compassSunEl = h('p', { class: 'gh-compass-sunline' });
+const compassMagnetic = h('p', { class: 'gh-hint gh-compass-magnetic' });
+const compassStatus = h('p', { class: 'gh-hint gh-compass-status' });
+const compassButton = h('button', { type: 'button', class: 'mk-button secondary gh-compass-enable', onclick: enableCompassFromTap }, t('compassEnable'));
+let compassArt = null;
+let compassObserver = null;
+const compassState = { heading: null, trueNorth: false, hasReading: false, control: null, timer: 0, disabled: false };
+
+function buildCompassArt() {
+  const { size, center, radius } = COMPASS;
+  const ring = s('g', { class: 'gh-compass-ring' });
+  const ticks = [];
+  for (let deg = 0; deg < 360; deg += 5) {
+    const major = deg % 90 === 0;
+    const medium = deg % 30 === 0;
+    const inner = radius - (major ? 13 : medium ? 8 : 4);
+    const rad = (deg * Math.PI) / 180;
+    ticks.push(
+      s('line', {
+        x1: center + inner * Math.sin(rad),
+        y1: center - inner * Math.cos(rad),
+        x2: center + radius * Math.sin(rad),
+        y2: center - radius * Math.cos(rad),
+        class: major ? 'major' : medium ? 'medium' : 'minor',
+      }),
+    );
+  }
+  const points = t('compassPoints').split(',');
+  const letters = points.map((label, index) => {
+    const rad = (index * 90 * Math.PI) / 180;
+    return s('text', { x: center + 55 * Math.sin(rad), y: center - 55 * Math.cos(rad) + 4.5, class: index === 0 ? 'gh-compass-letter north' : 'gh-compass-letter' }, label);
+  });
+  const sun = s('g', { class: 'gh-compass-sun' }, s('circle', { r: 10, class: 'glow' }), s('circle', { r: 5, class: 'core' }));
+  const moon = s('circle', { r: 3.5, class: 'gh-compass-moon' });
+  ring.append(...ticks, ...letters, sun, moon);
+  const svg = s(
+    'svg',
+    { viewBox: `0 0 ${size} ${size}`, class: 'gh-compass-dial', role: 'img' },
+    s('circle', { cx: center, cy: center, r: radius + 10, class: 'gh-compass-face' }),
+    s('line', { x1: center, y1: center - radius + 14, x2: center, y2: center + radius - 14, class: 'gh-compass-axis' }),
+    s('line', { x1: center - radius + 14, y1: center, x2: center + radius - 14, y2: center, class: 'gh-compass-axis' }),
+    ring,
+    s('circle', { cx: center, cy: center, r: 3, class: 'gh-compass-hub' }),
+  );
+  return { svg, ring, sun, moon };
+}
+
+/** A marker rides the outer face, clear of the ticks and letters, and turns with the dial. */
+function placeCompassMarker(marker, azimuth) {
+  const rad = (azimuth * Math.PI) / 180;
+  const r = COMPASS.radius + 9;
+  marker.setAttribute('transform', `translate(${COMPASS.center + r * Math.sin(rad)} ${COMPASS.center - r * Math.cos(rad)})`);
+}
+
+function compassSide(offset) {
+  if (offset === null) return '';
+  const rounded = Math.round(Math.abs(offset));
+  if (rounded < 1) return t('compassAhead');
+  if (rounded > 179) return t('compassBehind');
+  return offset < 0 ? t('compassLeft', { deg: rounded }) : t('compassRight', { deg: rounded });
+}
+
+function updateCompass(selected) {
+  if (!compassArt) return;
+  const sun = phaseAt(selected, state.location.lat, state.location.lon);
+  const moon = moonAt(selected, state.location.lat, state.location.lon);
+  compassPlaceEl.textContent = t('compassPlace', { place: state.location.name || formatCoordinates(state.location.lat, state.location.lon, 2) });
+  placeCompassMarker(compassArt.sun, sun.azimuth);
+  placeCompassMarker(compassArt.moon, moon.azimuth);
+  compassArt.sun.classList.toggle('down', sun.altitude < -0.833);
+  compassArt.moon.classList.toggle('down', moon.altitude < 0);
+  const heading = compassState.heading;
+  compassArt.ring.setAttribute('transform', `rotate(${heading === null ? 0 : -heading} ${COMPASS.center} ${COMPASS.center})`);
+  const sunUp = sun.altitude > -0.833;
+  const sunLine = sunUp ? t('compassSunLine', { direction: fmtDirection(sun.azimuth), altitude: fmtAltitude(sun.altitude) }) : t('compassSunBelow');
+  compassSunEl.textContent = sunLine;
+  if (heading === null) {
+    compassFacingEl.textContent = sunLine;
+    compassSunEl.hidden = true;
+    compassMagnetic.hidden = true;
+  } else {
+    const side = sunUp ? compassSide(relativeBearing(sun.azimuth, heading)) : '';
+    compassFacingEl.textContent = [t('compassFacing', { direction: fmtDirection(heading) }), side].filter(Boolean).join(' · ');
+    compassSunEl.hidden = false;
+    compassMagnetic.hidden = compassState.trueNorth;
+  }
+  compassArt.svg.setAttribute('aria-label', `${compassFacingEl.textContent}. ${sunUp ? sunLine : ''}`.trim());
+}
+
+function startCompassWatch() {
+  if (compassState.control || compassState.disabled) return;
+  compassState.control = startHeading(native, onCompassReading, window);
+  if (compassState.control.kind === 'none') {
+    compassState.control = null;
+    failCompass();
+    return;
+  }
+  compassStatus.textContent = t('compassWaiting');
+  clearTimeout(compassState.timer);
+  // A sensor that never answers (no hardware, a desktop browser) leaves no dead card.
+  compassState.timer = setTimeout(() => {
+    if (!compassState.hasReading) failCompass();
+  }, 6000);
+}
+
+function stopCompassWatch() {
+  clearTimeout(compassState.timer);
+  compassState.timer = 0;
+  compassState.control?.stop();
+  compassState.control = null;
+  // Keep the last heading: the card is off screen, and on return a new reading
+  // replaces it within one interval instead of the dial flashing to north.
+  compassState.hasReading = false;
+  if (compassArt) updateCompass(selectedInstant());
+}
+
+function failCompass() {
+  stopCompassWatch();
+  compassState.disabled = true;
+  compassSection.hidden = true;
+  compassObserver?.disconnect();
+  compassObserver = null;
+}
+
+function observeCompass() {
+  if (compassObserver || compassState.disabled) return;
+  if (!('IntersectionObserver' in window)) {
+    startCompassWatch();
+    return;
+  }
+  compassObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) startCompassWatch();
+        else stopCompassWatch();
+      }
+    },
+    { rootMargin: '200px 0px' },
+  );
+  compassObserver.observe(compassSection);
+}
+
+function onCompassReading(reading) {
+  if (!reading) {
+    failCompass();
+    return;
+  }
+  compassState.heading = reading.heading;
+  compassState.trueNorth = reading.trueNorth;
+  compassState.hasReading = true;
+  clearTimeout(compassState.timer);
+  compassState.timer = 0;
+  compassStatus.hidden = true;
+  compassMagnetic.hidden = reading.trueNorth;
+  // The dial appears once a sensor answers, so a device without one shows no card.
+  compassSection.hidden = false;
+  updateCompass(selectedInstant());
+  observeCompass();
+}
+
+async function enableCompassFromTap() {
+  compassButton.disabled = true;
+  const granted = await requestHeadingPermission(window);
+  compassButton.disabled = false;
+  if (!granted) {
+    compassButton.hidden = true;
+    compassStatus.hidden = false;
+    compassStatus.textContent = t('compassUnavailable');
+    return;
+  }
+  compassButton.hidden = true;
+  compassStatus.hidden = false;
+  compassStatus.textContent = t('compassWaiting');
+  observeCompass();
+}
+
+function setupCompass() {
+  const hostCompass = supports(native, 'sensors.watch');
+  const webCompass = typeof window !== 'undefined' && typeof window.DeviceOrientationEvent !== 'undefined';
+  if (!hostCompass && !webCompass) return;
+  compassArt = buildCompassArt();
+  render(
+    compassSection,
+    h('h2', { id: 'gh-compass-title' }, t('compassTitle')),
+    compassPlaceEl,
+    h('div', { class: 'gh-compass-art' }, compassArt.svg),
+    compassFacingEl,
+    compassSunEl,
+    compassMagnetic,
+    compassStatus,
+    compassButton,
+    h('p', { class: 'gh-hint' }, t('compassHint')),
+  );
+  updateCompass(selectedInstant());
+  if (webCompass && !hostCompass && needsHeadingPermission()) {
+    compassSection.hidden = false;
+    compassStatus.textContent = t('compassEnableHint');
+    return;
+  }
+  compassButton.hidden = true;
+  startCompassWatch();
+}
+
 // MARK: - Draw loop
 
 function draw() {
@@ -939,10 +1318,22 @@ function draw() {
   drawWeek();
   drawFooter();
   updateMap(selected);
+  updateCompass(selected);
 }
 
 draw();
+
+if (reminderMode === 'native' && typeof native.on === 'function') {
+  native.on('notification', (event) => {
+    const reminder = parseReminderId(event?.id);
+    if (reminder) openReminder(reminder);
+  });
+}
+
 host.ready();
+await loadPendingReminders();
+draw();
+setupCompass();
 
 // The map loads when it scrolls near, so the first paint stays fast.
 if ('IntersectionObserver' in window) {
@@ -964,7 +1355,9 @@ setInterval(() => {
   if (!document.hidden) draw();
 }, 20_000);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) draw();
+  if (document.hidden) return;
+  if (reminderMode === 'native') loadPendingReminders().then(draw);
+  else draw();
 });
 window.addEventListener('resize', () => {
   sunMap?.invalidate();

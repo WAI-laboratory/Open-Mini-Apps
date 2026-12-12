@@ -33,6 +33,19 @@ import {
   toggleFavorite,
 } from '../../apps/golden-hour/src/state.js';
 import { arcScales, domePath, domePoint, moonLitPath, timelineBars } from '../../apps/golden-hour/src/geometry.js';
+import {
+  bridgeFrom,
+  cancelReminder,
+  headingFromOrientation,
+  listReminders,
+  normalizeHeading,
+  readLocation,
+  relativeBearing,
+  scheduleReminder,
+  startHeading,
+  supports,
+} from '../../apps/golden-hour/src/device.js';
+import { icsFilename, icsForWindow, icsText, parseReminderId, reminderId, reminderLeads, reminderWindow } from '../../apps/golden-hour/src/reminders.js';
 
 const APP = path.join(__dirname, '../../apps/golden-hour');
 const places = loadPlaces(JSON.parse(fs.readFileSync(path.join(APP, 'src/data/places.json'), 'utf8')));
@@ -440,9 +453,13 @@ describe('golden-hour: offline', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(APP, 'miniapp.json'), 'utf8'));
     expect(manifest.network).toEqual([]);
     expect(manifest.offline).toBe('full');
-    expect(manifest.permissions).toEqual([]);
+    expect(manifest.runtime).toBe(5);
+    expect(manifest.hosts).toEqual(['snapnote-ios', 'openminiapp-android']);
+    expect(manifest.minimumHostVersion).toBe('8.15.0');
+    expect(manifest.hostVersions).toEqual({ 'openminiapp-android': '1.4.0' });
+    expect(manifest.permissions).toEqual(['location.current', 'notifications.schedule', 'sensors.watch']);
     for (const file of ['places.json', 'land.json', 'borders.json']) expect(fs.existsSync(path.join(APP, 'src/data', file))).toBe(true);
-    const sources = ['app.js', 'astro.js', 'map.js', 'places.js', 'state.js', 'tz.js'].map((f) => fs.readFileSync(path.join(APP, 'src', f), 'utf8')).join('\n');
+    const sources = ['app.js', 'astro.js', 'device.js', 'map.js', 'places.js', 'reminders.js', 'state.js', 'tz.js'].map((f) => fs.readFileSync(path.join(APP, 'src', f), 'utf8')).join('\n');
     expect(sources).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
   });
 });
@@ -464,5 +481,182 @@ describe('golden-hour: drawing math', () => {
     expect(domePoint(90, 0, 100)).toEqual({ x: 100, y: 0 });
     expect(domePoint(180, 90, 100)).toEqual({ x: 0, y: 0 });
     expect(domePath([{ azimuth: 90, altitude: -5 }, { azimuth: 120, altitude: 10 }, { azimuth: 180, altitude: 30 }], 90)).toMatch(/^M[^M]+L[^M]+$/);
+  });
+});
+
+describe('golden-hour: reminders', () => {
+  const START = Date.UTC(2026, 11, 12, 17, 42);
+  const window = { dateKey: '2026-12-12', band: 'golden', morning: false, start: START };
+
+  test('ids fit the host charset, round-trip, and reject impossible dates', () => {
+    expect(reminderId('2026-12-12', 'golden', true)).toBe('gh-20261212-gm');
+    expect(reminderId('2026-12-12', 'blue', false)).toBe('gh-20261212-be');
+    expect(reminderId('2026-12-12', 'day', false)).toBe('');
+    expect(reminderId('Saturday', 'golden', true)).toBe('');
+    expect(parseReminderId('gh-20261212-gm')).toEqual({ dateKey: '2026-12-12', band: 'golden', morning: true });
+    expect(parseReminderId('gh-20261212-be')).toEqual({ dateKey: '2026-12-12', band: 'blue', morning: false });
+    expect(parseReminderId('gh-20260231-gm')).toBeNull();
+    expect(parseReminderId('gh-20261212-gx')).toBeNull();
+    expect(parseReminderId(undefined)).toBeNull();
+    expect(reminderId('2026-12-12', 'golden', true)).toMatch(/^[A-Za-z0-9_-]{1,64}$/);
+  });
+
+  test('a reminder is due before the window, inside the host limits', () => {
+    const now = START - 3 * 3600_000;
+    expect(reminderWindow(window, 30, now)).toEqual({ id: 'gh-20261212-ge', at: START - 30 * 60_000, lead: 30 });
+    expect(reminderWindow(window, 5, now)).toBeNull();
+    expect(reminderWindow(window, 30, START - 10 * 60_000)).toBeNull();
+    expect(reminderWindow({ ...window, start: now + 367 * 24 * 3600_000 }, 10, now)).toBeNull();
+    const leads = reminderLeads(window, START - 3600_000);
+    expect(leads.map((option) => option.lead)).toEqual([10, 30, 60]);
+    expect(leads.find((option) => option.lead === 60)?.available).toBe(false);
+    expect(leads.find((option) => option.lead === 30)?.available).toBe(true);
+  });
+
+  test('the calendar fallback escapes text, uses UTC, and adds the alert', () => {
+    const ics = icsForWindow({
+      start: START,
+      end: START + 30 * 60_000,
+      lead: 30,
+      title: 'Golden hour · Oslo, NO',
+      description: 'Line one; line two,\nline three',
+      location: 'Oslo',
+      uid: 'gh-20261212-ge@example.com',
+      now: Date.UTC(2026, 11, 10, 9, 0),
+    });
+    expect(ics.startsWith('BEGIN:VCALENDAR\r\n')).toBe(true);
+    expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
+    expect(ics).toContain('DTSTAMP:20261210T090000Z');
+    expect(ics).toContain('DTSTART:20261212T174200Z');
+    expect(ics).toContain('DTEND:20261212T181200Z');
+    expect(ics).toContain('SUMMARY:Golden hour · Oslo\\, NO');
+    expect(ics).toContain('DESCRIPTION:Line one\\; line two\\,\\nline three');
+    expect(ics).toContain('TRIGGER:-PT30M');
+    expect(ics).not.toMatch(/[^\r]\n[^ ]/);
+    expect(icsText('a\\b,c;d')).toBe('a\\\\b\\,c\\;d');
+    expect(icsFilename('2026-12-12', 'golden', true)).toBe('golden-hour-2026-12-12-golden-am.ics');
+    expect(icsFilename('2026-12-12', 'blue', false)).toBe('golden-hour-2026-12-12-blue-pm.ics');
+    expect(icsFilename('nope', 'golden')).toBe('golden-hour-light-golden-pm.ics');
+    const long = icsForWindow({ start: START, end: START + 1, title: 'x'.repeat(120), uid: 'u' });
+    expect(long).toMatch(/\r\n {1}x/);
+    expect(long).toContain('DTEND:20261212T174300Z');
+    const korean = icsForWindow({ start: START, end: START + 1, title: '골든아워 · 서울특별시 광화문', description: '빛이 좋은 시간이에요. '.repeat(6), uid: 'u2' });
+    for (const line of korean.split('\r\n')) expect(Buffer.byteLength(line, 'utf8')).toBeLessThanOrEqual(75);
+    expect(korean).toContain('SUMMARY:골든아워 · 서울특별시 광화문');
+  });
+});
+
+describe('golden-hour: runtime 5 device bridge', () => {
+  const codeOf = async (promise: Promise<unknown>) => promise.then(() => 'ok', (error) => (error instanceof LocationError ? error.code : 'other'));
+
+  test('location prefers the host, asks for an approximate fix, and falls back to the browser', async () => {
+    const options: unknown[] = [];
+    const native = {
+      capabilities: ['location.current'],
+      location: {
+        getCurrent: async (given: unknown) => {
+          options.push(given);
+          return { status: 'ok', value: { latitude: 37.5665, longitude: 126.978, accuracy: 40, precise: false } };
+        },
+      },
+    };
+    await expect(readLocation(native as never, undefined)).resolves.toEqual({ lat: 37.5665, lon: 126.978, accuracy: 40, precise: false, source: 'native' });
+    expect(options).toEqual([{ accuracy: 'approximate', timeoutMs: 15_000 }]);
+    const denied = { capabilities: ['location.current'], location: { getCurrent: async () => ({ status: 'denied', code: 'permission_denied' }) } };
+    expect(await codeOf(readLocation(denied as never, undefined))).toBe('denied');
+    const timedOut = { capabilities: ['location.current'], location: { getCurrent: async () => ({ status: 'error', code: 'timeout' }) } };
+    expect(await codeOf(readLocation(timedOut as never, undefined))).toBe('timeout');
+    const broken = { capabilities: ['location.current'], location: { getCurrent: async () => ({ status: 'ok', value: { latitude: 'x', longitude: 0 } }) } };
+    expect(await codeOf(readLocation(broken as never, undefined))).toBe('unavailable');
+    const browser = { getCurrentPosition: (done: (value: unknown) => void) => done({ coords: { latitude: 51.5, longitude: -0.12, accuracy: 25 } }) };
+    await expect(readLocation(null, browser as never)).resolves.toEqual({ lat: 51.5, lon: -0.12, accuracy: 25, precise: true, source: 'web' });
+    await expect(readLocation({ capabilities: [] } as never, browser as never)).resolves.toMatchObject({ source: 'web' });
+  });
+
+  test('supports and bridgeFrom read only a declared capability', () => {
+    const bridge = { capabilities: ['sensors.watch', 'location.current'] };
+    expect(bridgeFrom({ SnapnoteMiniApp: bridge } as never)).toBe(bridge);
+    expect(bridgeFrom({} as never)).toBeNull();
+    expect(bridgeFrom(undefined)).toBeNull();
+    expect(supports(bridge as never, 'sensors.watch')).toBe(true);
+    expect(supports(bridge as never, 'torch.set')).toBe(false);
+    expect(supports(null, 'sensors.watch')).toBe(false);
+  });
+
+  test('heading maths: absolute alpha, Safari compass, screen rotation', () => {
+    expect(normalizeHeading(-10)).toBe(350);
+    expect(normalizeHeading(370)).toBe(10);
+    expect(normalizeHeading(Number.NaN)).toBeNull();
+    expect(headingFromOrientation({ type: 'deviceorientationabsolute', absolute: true, alpha: 90 })).toBe(270);
+    expect(headingFromOrientation({ type: 'deviceorientationabsolute', alpha: 0 }, 90)).toBe(90);
+    expect(headingFromOrientation({ type: 'deviceorientation', absolute: false, alpha: 90 })).toBeNull();
+    expect(headingFromOrientation({ type: 'deviceorientation', webkitCompassHeading: 42 })).toBe(42);
+    expect(headingFromOrientation(null)).toBeNull();
+    expect(relativeBearing(350, 10)).toBe(-20);
+    expect(relativeBearing(10, 350)).toBe(20);
+    expect(relativeBearing(90, 90)).toBe(0);
+    expect(relativeBearing(Number.NaN, 0)).toBeNull();
+  });
+
+  test('reminders go through the host only when it declares the operation', async () => {
+    const calls: unknown[] = [];
+    const native = {
+      capabilities: ['notifications.schedule'],
+      notifications: {
+        schedule: async (given: unknown) => {
+          calls.push(given);
+          return { status: 'ok', value: { id: 'gh-20261212-ge' } };
+        },
+        cancel: async (given: unknown) => {
+          calls.push(given);
+          return { status: 'ok' };
+        },
+        list: async () => ({ status: 'ok', value: { items: [{ id: 'gh-20261212-ge', at: 1, repeat: 'none' }, { id: 3 }, null] } }),
+      },
+    };
+    await expect(
+      scheduleReminder(native as never, { id: 'gh-20261212-ge', at: 1_766_000_000_000 }, { title: 'Golden hour in 30 min', body: 'My location · 4:33 – 5:32 PM' }),
+    ).resolves.toEqual({ status: 'ok' });
+    expect(calls[0]).toEqual({
+      id: 'gh-20261212-ge',
+      title: 'Golden hour in 30 min',
+      body: 'My location · 4:33 – 5:32 PM',
+      at: 1_766_000_000_000,
+      repeat: 'none',
+    });
+    await expect(cancelReminder(native as never, 'gh-20261212-ge')).resolves.toEqual({ status: 'ok' });
+    expect(calls[1]).toEqual({ id: 'gh-20261212-ge' });
+    await expect(listReminders(native as never)).resolves.toEqual({ status: 'ok', items: [{ id: 'gh-20261212-ge', at: 1, repeat: 'none' }] });
+    await expect(scheduleReminder(null, { id: 'x', at: 1 }, { title: 't', body: '' })).resolves.toEqual({ status: 'unsupported' });
+    const denied = { capabilities: ['notifications.schedule'], notifications: { schedule: async () => ({ status: 'denied', code: 'permission_denied' }) } };
+    await expect(scheduleReminder(denied as never, { id: 'x', at: 1 }, { title: 't', body: '' })).resolves.toEqual({ status: 'denied', code: 'permission_denied' });
+    const broken = { capabilities: ['notifications.schedule'], notifications: { schedule: async () => { throw new Error('busy'); } } };
+    await expect(scheduleReminder(broken as never, { id: 'x', at: 1 }, { title: 't', body: '' })).resolves.toEqual({ status: 'error' });
+  });
+
+  test('the host compass subscribes to heading events and stops the sensor', async () => {
+    const listeners = new Map<string, (event: unknown) => void>();
+    const watch = jest.fn(async () => ({ status: 'ok' }));
+    const stop = jest.fn(async () => ({ status: 'ok' }));
+    const bridge = {
+      capabilities: ['sensors.watch'],
+      on: (name: string, listener: (event: unknown) => void) => {
+        listeners.set(name, listener);
+        return () => listeners.delete(name);
+      },
+      sensors: { watch, stop },
+    };
+    const readings: unknown[] = [];
+    const control = startHeading(bridge as never, (reading) => readings.push(reading), {} as never);
+    expect(control.kind).toBe('native');
+    expect(watch).toHaveBeenCalledWith({ type: 'heading', intervalMs: 250 });
+    listeners.get('sensor')?.({ sensor: 'heading', magneticHeading: 358, trueHeading: 12, accuracy: 5 });
+    expect(readings.at(-1)).toEqual({ heading: 12, trueNorth: true, accuracy: 5 });
+    listeners.get('sensor')?.({ sensor: 'motion', alpha: 1 });
+    expect(readings).toHaveLength(1);
+    control.stop();
+    expect(stop).toHaveBeenCalledWith({ type: 'heading' });
+    expect(listeners.has('sensor')).toBe(false);
+    expect(startHeading({ capabilities: [] } as never, () => {}, {} as never).kind).toBe('none');
   });
 });
