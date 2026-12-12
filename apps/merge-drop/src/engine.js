@@ -18,11 +18,14 @@ import {
   clampAim,
   drawSpawn,
   isBallValue,
+  isDateKey,
   mergeScore,
   nextChainStep,
+  previousUtcDate,
   randomSeed,
   radiusFor,
 } from './rules.js';
+import { THEME_IDS } from './themes.js';
 import { PhysicsWorld, makeBody } from './physics.js';
 
 export const SAVE_VERSION = 1;
@@ -43,6 +46,11 @@ export function emptyStats() {
     gamesPlayed: 0,
     totalMerges: 0,
     clears2048: 0,
+    dailyBestDate: '',
+    dailyBestScore: 0,
+    dailyStreak: 0,
+    dailyLastDate: '',
+    dailyGames: 0,
   };
 }
 
@@ -55,6 +63,11 @@ export function cleanStats(raw) {
   stats.gamesPlayed = whole(raw.gamesPlayed);
   stats.totalMerges = whole(raw.totalMerges);
   stats.clears2048 = whole(raw.clears2048);
+  stats.dailyBestDate = isDateKey(raw.dailyBestDate) ? raw.dailyBestDate : '';
+  stats.dailyBestScore = stats.dailyBestDate ? whole(raw.dailyBestScore) : 0;
+  stats.dailyStreak = whole(raw.dailyStreak);
+  stats.dailyLastDate = isDateKey(raw.dailyLastDate) ? raw.dailyLastDate : '';
+  stats.dailyGames = whole(raw.dailyGames);
   return stats;
 }
 
@@ -64,22 +77,48 @@ export function cleanSettings(raw) {
     sound: source.sound !== false,
     haptics: source.haptics !== false,
     reduceMotion: source.reduceMotion === true,
+    theme: THEME_IDS.includes(source.theme) ? source.theme : 'midnight',
   };
 }
 
 /**
  * Records a finished run. `stats.totalMerges` is maintained live by the app;
- * this folds the rest into the lifetime records.
+ * this folds the rest into the lifetime records. Daily runs keep their own
+ * best and streak, so a lucky practice run never replaces the classic record.
+ *
+ * `complete: false` is used when a run is abandoned, such as when the player
+ * switches mode; the score still counts as a daily best, but the streak does
+ * not advance.
  */
-export function recordRun(stats, game) {
-  return {
+export function recordRun(stats, game, { mode = 'classic', date = '', complete = true } = {}) {
+  const next = {
     ...stats,
-    bestScore: Math.max(stats.bestScore, whole(game.score)),
     largestBall: Math.max(stats.largestBall, isBallValue(game.largest) ? game.largest : 0),
     bestCombo: Math.max(stats.bestCombo, Math.min(5, whole(game.bestCombo))),
     gamesPlayed: stats.gamesPlayed + 1,
     clears2048: stats.clears2048 + whole(game.clears2048),
   };
+
+  if (mode === 'daily' && isDateKey(date)) {
+    const sameDay = stats.dailyBestDate === date;
+    next.dailyBestDate = date;
+    next.dailyBestScore = Math.max(sameDay ? stats.dailyBestScore : 0, whole(game.score));
+    if (complete) {
+      next.dailyGames = stats.dailyGames + 1;
+      if (stats.dailyLastDate === date) {
+        next.dailyStreak = Math.max(1, stats.dailyStreak);
+      } else if (stats.dailyLastDate === previousUtcDate(date)) {
+        next.dailyStreak = Math.max(1, stats.dailyStreak) + 1;
+      } else {
+        next.dailyStreak = 1;
+      }
+      next.dailyLastDate = date;
+    }
+    return next;
+  }
+
+  next.bestScore = Math.max(stats.bestScore, whole(game.score));
+  return next;
 }
 
 export class MergeDropGame {

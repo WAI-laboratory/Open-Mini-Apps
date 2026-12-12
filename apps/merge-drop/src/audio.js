@@ -8,11 +8,18 @@
 
 const VOICE_LIMIT = 14;
 
+const SOUND_STYLES = {
+  crystal: { main: 'triangle', accent: 'sine', drop: 'sine', detune: 0, sparkle: 19, duration: 0.12, long: 0.18 },
+  bell: { main: 'sine', accent: 'sine', drop: 'sine', detune: 4, sparkle: 24, duration: 0.18, long: 0.28 },
+  mallet: { main: 'triangle', accent: 'triangle', drop: 'triangle', detune: -3, sparkle: 12, duration: 0.095, long: 0.15 },
+};
+
 export function createAudio({ enabled = true } = {}) {
   let context = null;
   let master = null;
   let noiseBuffer = null;
   let soundOn = enabled !== false;
+  let style = 'crystal';
   let voices = 0;
   let lastImpact = 0;
   let lastMerge = 0;
@@ -102,13 +109,18 @@ export function createAudio({ enabled = true } = {}) {
       if (soundOn && context.state === 'suspended') context.resume().catch(() => {});
     },
 
+    setStyle(value) {
+      style = SOUND_STYLES[value] ? value : 'crystal';
+    },
+
     get enabled() {
       return soundOn;
     },
 
     drop() {
       if (!ready()) return;
-      tone({ freq: 300, end: 140, type: 'sine', duration: 0.13, gain: 0.075 });
+      const timbre = SOUND_STYLES[style];
+      tone({ freq: 300, end: 140, type: timbre.drop, duration: 0.13, gain: 0.075, detune: timbre.detune });
       noise({ duration: 0.035, gain: 0.03, frequency: 2200 });
     },
 
@@ -127,12 +139,13 @@ export function createAudio({ enabled = true } = {}) {
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       if (now - lastMerge < 38) return;
       lastMerge = now;
+      const timbre = SOUND_STYLES[style];
       const level = Math.max(1, Math.round(Math.log2(Math.max(2, value))));
       const note = 60 + Math.min(22, level) + Math.min(8, (combo - 1) * 3);
-      tone({ freq: midi(note), end: midi(note + 3), type: 'triangle', duration: 0.12, gain: 0.075 });
-      tone({ freq: midi(note + 7), type: 'sine', duration: 0.18, gain: 0.045, start: 0.035 });
-      if (combo >= 2) tone({ freq: midi(note + 12 + Math.min(5, combo)), type: 'sine', duration: 0.16, gain: 0.045, start: 0.07 });
-      if (value >= 256) tone({ freq: midi(note + 19), type: 'sine', duration: 0.24, gain: 0.035, start: 0.09 });
+      tone({ freq: midi(note), end: midi(note + 3), type: timbre.main, duration: timbre.duration, gain: 0.075, detune: timbre.detune });
+      tone({ freq: midi(note + 7), type: timbre.accent, duration: timbre.long, gain: 0.045, start: 0.035 });
+      if (combo >= 2) tone({ freq: midi(note + 12 + Math.min(5, combo)), type: timbre.accent, duration: timbre.long, gain: 0.045, start: 0.07 });
+      if (value >= 256) tone({ freq: midi(note + timbre.sparkle), type: timbre.accent, duration: timbre.long + 0.06, gain: 0.035, start: 0.09 });
       noise({ duration: 0.03, gain: 0.025, frequency: 3000 });
     },
 
@@ -166,8 +179,9 @@ export function createAudio({ enabled = true } = {}) {
 
     clear2048() {
       if (!ready()) return;
+      const timbre = SOUND_STYLES[style];
       [72, 76, 79, 84, 88, 91].forEach((note, index) => {
-        tone({ freq: midi(note), type: 'sine', duration: 0.4, gain: 0.055, start: index * 0.065 });
+        tone({ freq: midi(note), type: timbre.main, duration: timbre.long + 0.2, gain: 0.055, start: index * 0.065, detune: timbre.detune });
       });
       tone({ freq: 110, end: 55, type: 'triangle', duration: 0.6, gain: 0.08 });
     },

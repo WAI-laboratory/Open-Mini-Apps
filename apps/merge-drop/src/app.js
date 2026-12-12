@@ -5,7 +5,7 @@
  * renderer.js. This file owns the document and the fixed-rate animation loop.
  */
 
-import { createI18n, h, header, host, render, toast } from './kit/kit.js';
+import { createI18n, h, header, host, prefs, render, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import {
@@ -15,6 +15,9 @@ import {
   PROGRESSION,
   ballFor,
   clampAim,
+  dailySeed,
+  isDateKey,
+  utcDateKey,
 } from './rules.js';
 import {
   cleanSettings,
@@ -26,6 +29,7 @@ import {
 import { createAudio } from './audio.js';
 import { makeBody } from './physics.js';
 import { STAGE, ballCss, createRenderer } from './renderer.js';
+import { THEMES, THEME_IDS, themeFor } from './themes.js';
 
 const t = createI18n(STRINGS);
 document.documentElement.lang = t.locale;
@@ -35,6 +39,10 @@ const fmt = (value) => Math.floor(value).toLocaleString(locale);
 const coarsePointer =
   Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
   (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+// A harmless local shadow of the durable setting gives the first paint the
+// right colour while IndexedDB opens.
+applyThemeCss(prefs.get('mergeDrop.theme', 'midnight'));
 
 const store = await openStore({ schema: 1, keys: ['stats', 'settings', 'save'] });
 const savedSettings = await store.get('settings');
@@ -45,18 +53,35 @@ if (!reduceMotionExplicit) {
   settings.reduceMotion = Boolean(motionQuery && motionQuery.matches);
 }
 let stats = cleanStats(await store.get('stats'));
+applyThemeCss(settings.theme);
+prefs.set('mergeDrop.theme', settings.theme);
+document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
+
+const todayAtLoad = utcDateKey();
 const savedGame = await store.get('save');
 let restored = restoreGame(savedGame);
+let activeMode = 'classic';
+let activeDailyDate = '';
+if (restored && savedGame && savedGame.mode === 'daily') {
+  if (savedGame.dailyDate === todayAtLoad) {
+    activeMode = 'daily';
+    activeDailyDate = todayAtLoad;
+  } else {
+    // A daily board is tied to its UTC date; yesterday's challenge is not resumed.
+    restored = null;
+  }
+}
 let game = restored || newGame();
 let aimX = restored && Number.isFinite(savedGame.aimX) ? clampAim(savedGame.aimX, game.current) : CONTAINER.width / 2;
 
 const audio = createAudio({ enabled: settings.sound });
+audio.setStyle(themeFor(settings.theme).sound);
 const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
 let paused = false;
 let gameOverHandled = false;
 let runRecorded = false;
-let runStartBest = stats.bestScore;
+let runStartBest = activeMode === 'daily' ? dailyBestFor(activeDailyDate) : stats.bestScore;
 let recordNotified = false;
 let milestoneShown = restored ? restored.largest : 0;
 let activePointer = null;
@@ -103,8 +128,23 @@ function saveNow() {
   if (game.over || game.needsNewGame) {
     return queueWrite(() => store.delete('save'));
   }
-  const snapshot = { ...game.snapshot(), aimX: Math.round(aimX * 100) / 100 };
+  const snapshot = {
+    ...game.snapshot(),
+    aimX: Math.round(aimX * 100) / 100,
+    mode: activeMode,
+    dailyDate: activeDailyDate,
+  };
   return queueWrite(() => store.set('save', snapshot));
+}
+
+function dailyBestFor(date) {
+  return date && stats.dailyBestDate === date ? stats.dailyBestScore : 0;
+}
+
+function formatDailyDate(dateKey) {
+  if (!isDateKey(dateKey)) return '';
+  const date = new Date(`${dateKey}T00:00:00.000Z`);
+  return new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
 function scheduleStatsSave() {
@@ -116,7 +156,16 @@ function scheduleStatsSave() {
 }
 
 function recordLive() {
-  stats.bestScore = Math.max(stats.bestScore, game.score);
+  if (activeMode === 'daily' && isDateKey(activeDailyDate)) {
+    if (stats.dailyBestDate !== activeDailyDate) {
+      stats.dailyBestDate = activeDailyDate;
+      stats.dailyBestScore = game.score;
+    } else {
+      stats.dailyBestScore = Math.max(stats.dailyBestScore, game.score);
+    }
+  } else {
+    stats.bestScore = Math.max(stats.bestScore, game.score);
+  }
   stats.largestBall = Math.max(stats.largestBall, game.largest || 0);
   stats.bestCombo = Math.max(stats.bestCombo, game.bestCombo || 0);
   scheduleStatsSave();
@@ -132,6 +181,34 @@ function saveStats() {
 
 function saveSettings() {
   return queueWrite(() => store.set('settings', settings));
+}
+
+function applyThemeCss(id) {
+  const theme = themeFor(id);
+  document.documentElement.dataset.theme = theme.id;
+  for (const [name, value] of Object.entries(theme.css)) document.documentElement.style.setProperty(name, value);
+  if (themeMeta) themeMeta.setAttribute('content', theme.metaColor);
+}
+
+function updateThemeButtons() {
+  if (!refs.themeButtons) return;
+  for (const button of refs.themeButtons) {
+    const selected = button.getAttribute('data-theme') === settings.theme;
+    button.setAttribute('aria-pressed', String(selected));
+    button.classList.toggle('is-selected', selected);
+  }
+}
+
+function setTheme(id, { save = true } = {}) {
+  const theme = themeFor(id);
+  if (settings.theme === theme.id) return;
+  settings.theme = theme.id;
+  applyThemeCss(theme.id);
+  prefs.set('mergeDrop.theme', theme.id);
+  renderer?.setTheme(theme.id);
+  audio.setStyle(theme.sound);
+  if (save) saveSettings();
+  updateThemeButtons();
 }
 
 // MARK: - Views
@@ -175,6 +252,9 @@ function build() {
 
   const nextBallNode = h('span', { class: 'mini-ball-value' }, '2');
   const nextBall = h('span', { class: 'mini-ball', 'aria-hidden': 'true' }, nextBallNode);
+  const modeTag = h('span', { class: 'mode-tag', hidden: true }, t('dailyTag'));
+  const scoreLabel = h('span', { class: 'hud-label-row' }, h('span', { class: 'hud-label' }, t('score')), modeTag);
+  const bestLabel = h('span', { class: 'hud-label' }, t('best'));
   const scoreNode = h('strong', { class: 'score-value' }, '0');
   const bestNode = h('strong', { class: 'score-value small' }, fmt(stats.bestScore));
   const maxDot = h('i', { class: 'max-dot', 'aria-hidden': 'true' });
@@ -208,7 +288,7 @@ function build() {
       type: 'button',
       class: 'icon-button restart-button',
       'aria-label': t('restartAria'),
-      onclick: () => startNewGame(),
+      onclick: () => startNewGame({ mode: activeMode, date: activeDailyDate }),
     },
     h('span', { class: 'restart-glyph', 'aria-hidden': 'true' }, '↻'),
   );
@@ -218,8 +298,71 @@ function build() {
     { class: 'guide', role: 'img', 'aria-label': t('guideLabel') },
     PROGRESSION.map((value) => {
       const spec = ballFor(value);
-      return h('span', { class: `guide-ball digits-${String(value).length}`, style: ballCss(spec) }, String(value));
+      return h(
+        'span',
+        { class: `guide-ball digits-${String(value).length}`, 'aria-hidden': 'true', style: styleString(ballCss(spec)) },
+        String(value),
+      );
     }),
+  );
+
+  const modeSwitch = h(
+    'div',
+    { class: 'mode-switch', role: 'group', 'aria-label': t('mode') },
+    h('button', { type: 'button', class: 'mode-option', 'data-mode': 'classic', onclick: () => selectMode('classic') }, t('classic')),
+    h('button', { type: 'button', class: 'mode-option', 'data-mode': 'daily', onclick: () => selectMode('daily') }, t('daily')),
+  );
+  const dailySummary = h('p', { class: 'daily-summary' });
+
+  const themePicker = h(
+    'div',
+    { class: 'theme-picker', role: 'group', 'aria-label': t('theme') },
+    THEME_IDS.map((id) => {
+      const theme = THEMES[id];
+      return h(
+        'button',
+        {
+          type: 'button',
+          class: 'theme-option',
+          'aria-pressed': 'false',
+          'data-theme': id,
+          onclick: () => setTheme(id),
+        },
+        h('span', {
+          class: 'theme-swatch',
+          'aria-hidden': 'true',
+          style: `background:linear-gradient(135deg, ${theme.swatch[0]} 0 44%, ${theme.swatch[1]} 44% 70%, ${theme.swatch[2]} 70% 100%)`,
+        }),
+        h('span', { class: 'theme-name' }, t(`theme.${id}`)),
+      );
+    }),
+  );
+
+  const collectionBalls = PROGRESSION.map((value) =>
+    h('span', { class: 'collection-ball', 'aria-hidden': 'true', style: styleString(ballCss(ballFor(value))) }, String(value)),
+  );
+  const collectionStrip = h('div', { class: 'collection-strip', role: 'img', 'aria-label': '' }, collectionBalls);
+  const collectionLabel = h('p', { class: 'collection-label' }, '');
+  const statGames = h('strong', null, '0');
+  const statMerges = h('strong', null, '0');
+  const statStreak = h('strong', null, '0');
+  const recordsDetails = h(
+    'details',
+    { class: 'records-details' },
+    h('summary', null, t('records')),
+    h(
+      'div',
+      { class: 'records-body' },
+      collectionLabel,
+      collectionStrip,
+      h(
+        'div',
+        { class: 'pause-stats' },
+        h('div', { class: 'pause-stat' }, h('span', null, t('games')), statGames),
+        h('div', { class: 'pause-stat' }, h('span', null, t('merges')), statMerges),
+        h('div', { class: 'pause-stat' }, h('span', null, t('dailyStreak')), statStreak),
+      ),
+    ),
   );
 
   const pauseLayer = h(
@@ -228,36 +371,50 @@ function build() {
     h(
       'div',
       { class: 'pause-card' },
-      h('h2', null, t('paused')),
-      h('p', { class: 'pause-note' }, t('pausedNote')),
       h(
         'div',
-        { class: 'pause-toggles' },
-        toggleRow(t('sound'), () => settings.sound, () => setSound(!settings.sound)),
-        canVibrate ? toggleRow(t('haptics'), () => settings.haptics, () => setHaptics(!settings.haptics)) : null,
-        toggleRow(t('reduceMotion'), () => settings.reduceMotion, () => setReducedMotion(!settings.reduceMotion)),
+        { class: 'pause-scroll' },
+        h('h2', null, t('paused')),
+        modeSwitch,
+        dailySummary,
+        themePicker,
+        h(
+          'div',
+          { class: 'pause-toggles' },
+          toggleRow(t('sound'), () => settings.sound, () => setSound(!settings.sound)),
+          canVibrate ? toggleRow(t('haptics'), () => settings.haptics, () => setHaptics(!settings.haptics)) : null,
+          toggleRow(t('reduceMotion'), () => settings.reduceMotion, () => setReducedMotion(!settings.reduceMotion)),
+        ),
+        h(
+          'details',
+          { class: 'howto' },
+          h('summary', null, t('howToPlay')),
+          h(
+            'ul',
+            null,
+            h('li', null, t('howTo1')),
+            h('li', null, t('howTo2')),
+            h('li', null, t('howTo3')),
+            h('li', null, t('howTo4')),
+            h('li', null, t('howTo5')),
+          ),
+        ),
+        recordsDetails,
       ),
       h(
-        'details',
-        { class: 'howto' },
-        h('summary', null, t('howToPlay')),
-        h(
-          'ul',
-          null,
-          h('li', null, t('howTo1')),
-          h('li', null, t('howTo2')),
-          h('li', null, t('howTo3')),
-          h('li', null, t('howTo4')),
-        ),
+        'div',
+        { class: 'pause-actions' },
+        h('button', { type: 'button', class: 'primary-button resume-button', onclick: () => togglePause(false) }, t('resume')),
+        h('button', { type: 'button', class: 'quiet-button', onclick: () => startNewGame({ mode: activeMode, date: activeDailyDate }) }, t('restart')),
       ),
-      h('button', { type: 'button', class: 'primary-button resume-button', onclick: () => togglePause(false) }, t('resume')),
-      h('button', { type: 'button', class: 'quiet-button', onclick: () => startNewGame() }, t('restart')),
     ),
   );
 
+  const overMode = h('span', { class: 'over-mode', hidden: true });
   const overNewBest = h('span', { class: 'new-best-badge', hidden: true }, t('newBest'));
   const overScore = h('strong', { class: 'over-score-value' }, '0');
   const overBest = h('span', null, '0');
+  const overBestLabel = h('dt', null, t('personalBest'));
   const overLargest = h('span', null, '–');
   const overCombo = h('span', null, '–');
   const playAgain = h(
@@ -267,10 +424,22 @@ function build() {
       class: 'primary-button play-again',
       onclick: () => {
         audio.unlock();
-        startNewGame();
+        startNewGame({ mode: activeMode, date: activeDailyDate });
       },
     },
     t('playAgain'),
+  );
+  const overSecondary = h(
+    'button',
+    {
+      type: 'button',
+      class: 'quiet-button over-secondary',
+      onclick: () => {
+        audio.unlock();
+        switchMode(activeMode === 'daily' ? 'classic' : 'daily');
+      },
+    },
+    t('playDaily'),
   );
   const overLayer = h(
     'div',
@@ -278,6 +447,7 @@ function build() {
     h(
       'div',
       { class: 'over-card' },
+      overMode,
       overNewBest,
       h('h2', null, t('gameOver')),
       h('span', { class: 'over-score-label' }, t('finalScore')),
@@ -285,11 +455,12 @@ function build() {
       h(
         'dl',
         { class: 'result-grid' },
-        h('div', null, h('dt', null, t('personalBest')), h('dd', null, overBest)),
+        h('div', null, overBestLabel, h('dd', null, overBest)),
         h('div', null, h('dt', null, t('largest')), h('dd', null, overLargest)),
         h('div', null, h('dt', null, t('bestCombo')), h('dd', null, overCombo)),
       ),
       playAgain,
+      overSecondary,
     ),
   );
 
@@ -304,8 +475,8 @@ function build() {
     h(
       'div',
       { class: 'game-hud' },
-      h('div', { class: 'score-block' }, h('span', { class: 'hud-label' }, t('score')), scoreNode, maxLine),
-      h('div', { class: 'score-block best-block' }, h('span', { class: 'hud-label' }, t('best')), bestNode, h('span', { class: 'run-max is-spacer', 'aria-hidden': 'true' }, ' ')),
+      h('div', { class: 'score-block' }, scoreLabel, scoreNode, maxLine),
+      h('div', { class: 'score-block best-block' }, bestLabel, bestNode, h('span', { class: 'run-max is-spacer', 'aria-hidden': 'true' }, ' ')),
       h(
         'div',
         { class: 'next-block' },
@@ -335,6 +506,8 @@ function build() {
     canvas,
     scoreNode,
     bestNode,
+    modeTag,
+    bestLabel,
     maxDot,
     maxValue,
     maxLine,
@@ -343,12 +516,28 @@ function build() {
     pauseButton,
     pauseGlyph,
     pauseLayer,
+    pauseScroll: pauseLayer.querySelector('.pause-scroll'),
+    modeSwitch,
+    modeButtons: modeSwitch.querySelectorAll('.mode-option'),
+    dailySummary,
+    themePicker,
+    themeButtons: themePicker.querySelectorAll('.theme-option'),
+    collectionBalls,
+    collectionStrip,
+    collectionLabel,
+    statGames,
+    statMerges,
+    statStreak,
+    recordsDetails,
     overLayer,
+    overMode,
     overNewBest,
     overScore,
     overBest,
+    overBestLabel,
     overLargest,
     overCombo,
+    overSecondary,
     soundButton,
     restartButton,
     hintNode,
@@ -365,10 +554,15 @@ function build() {
       combo: (n) => t('combo', { n }),
     },
   });
+  renderer.setTheme(settings.theme);
   renderer.setReducedMotion(settings.reduceMotion);
   updateToggles();
   updateSoundButton();
   updatePauseButton();
+  updateThemeButtons();
+  updateModeUi();
+  updateRecordsUi();
+  updateHud();
   fitStage();
 }
 
@@ -391,17 +585,25 @@ function updateSoundButton() {
 function updatePauseButton() {
   if (!refs.pauseButton) return;
   refs.pauseButton.classList.toggle('is-paused', paused);
-  refs.pauseButton.setAttribute('aria-label', paused ? t('resumeAria') : t('pauseAria'));
+  const today = utcDateKey();
+  const dailyWaiting = stats.dailyLastDate !== today && !(activeMode === 'daily' && activeDailyDate === today);
+  refs.pauseButton.classList.toggle('has-daily', dailyWaiting);
+  refs.pauseButton.setAttribute('aria-label', paused ? t('resumeAria') : dailyWaiting ? t('pauseDailyAria') : t('pauseAria'));
 }
 
 function updateHud() {
   if (!refs.scoreNode) return;
+  const isDaily = activeMode === 'daily';
   const scoreText = fmt(game.score);
-  const bestText = fmt(Math.max(stats.bestScore, game.score));
+  const bestForRun = isDaily ? dailyBestFor(activeDailyDate) : stats.bestScore;
+  const bestText = fmt(Math.max(bestForRun, game.score));
   refs.scoreNode.textContent = scoreText;
   refs.scoreNode.classList.toggle('long', scoreText.length > 6);
   refs.bestNode.textContent = bestText;
   refs.bestNode.classList.toggle('long', bestText.length > 6);
+  refs.bestLabel.textContent = isDaily ? t('todayBest') : t('best');
+  refs.modeTag.hidden = !isDaily;
+  refs.modeTag.textContent = t('dailyTag');
   const maxBall = game.largest ? ballFor(game.largest) : null;
   refs.maxValue.textContent = game.largest ? String(game.largest) : '–';
   refs.maxDot.style.background = maxBall ? maxBall.base : 'transparent';
@@ -414,10 +616,58 @@ function updateHud() {
     refs.nextBall.setAttribute('style', styleString(ballCss(spec)));
     refs.nextBall.parentElement.setAttribute('aria-label', `${t('nextBall')} ${game.next}`);
   }
-  refs.canvas.setAttribute('aria-label', `${t('scoreboard')}. ${t('score')} ${fmt(game.score)}. ${t('next')} ${game.next}.`);
+  refs.canvas.setAttribute(
+    'aria-label',
+    `${isDaily ? `${t('dailyChallenge')}. ` : ''}${t('scoreboard')}. ${t('score')} ${fmt(game.score)}. ${t('next')} ${game.next}.`,
+  );
   const showHint = !game.over;
   refs.hintNode.hidden = !showHint;
   if (refs.startTip) refs.startTip.hidden = introDismissed || game.score > 0 || game.world.bodies.length > 0;
+  updateModeUi();
+  updateRecordsUi();
+}
+
+function updateModeUi() {
+  if (!refs.modeButtons) return;
+  for (const button of refs.modeButtons) {
+    const selected = button.getAttribute('data-mode') === activeMode;
+    button.setAttribute('aria-pressed', String(selected));
+    button.classList.toggle('is-selected', selected);
+  }
+  const today = utcDateKey();
+  const currentDailyScore = activeMode === 'daily' && activeDailyDate === today ? game.score : 0;
+  refs.dailySummary.textContent = t('dailySummary', {
+    date: formatDailyDate(today),
+    best: fmt(Math.max(dailyBestFor(today), currentDailyScore)),
+    streak: stats.dailyStreak,
+  });
+}
+
+function updateRecordsUi() {
+  if (!refs.collectionLabel || !refs.collectionBalls) return;
+  const unlocked = PROGRESSION.filter((value) => value <= stats.largestBall).length;
+  refs.collectionLabel.textContent = t('collectionCount', { n: unlocked, total: PROGRESSION.length });
+  refs.collectionStrip.setAttribute('aria-label', t('collectionCount', { n: unlocked, total: PROGRESSION.length }));
+  refs.collectionBalls.forEach((node, index) => {
+    node.classList.toggle('locked', PROGRESSION[index] > stats.largestBall);
+  });
+  refs.statGames.textContent = fmt(stats.gamesPlayed);
+  refs.statMerges.textContent = fmt(stats.totalMerges);
+  refs.statStreak.textContent = String(stats.dailyStreak);
+}
+
+function selectMode(mode) {
+  const next = mode === 'daily' ? 'daily' : 'classic';
+  const staleDaily = next === 'daily' && activeMode === 'daily' && activeDailyDate !== utcDateKey();
+  if (next === activeMode && !staleDaily) return;
+  switchMode(next);
+}
+
+function switchMode(mode) {
+  const next = mode === 'daily' ? 'daily' : 'classic';
+  audio.unlock();
+  startNewGame({ mode: next });
+  toast(next === 'daily' ? t('dailyStarted', { date: formatDailyDate(utcDateKey()) }) : t('classicStarted'));
 }
 
 function styleString(values) {
@@ -530,6 +780,7 @@ function setHaptics(value) {
 function setReducedMotion(value) {
   settings.reduceMotion = Boolean(value);
   reduceMotionExplicit = true;
+  document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
   renderer.setReducedMotion(settings.reduceMotion);
   saveSettings();
   updateToggles();
@@ -543,6 +794,10 @@ function togglePause(force) {
   refs.pauseLayer.hidden = !paused;
   updatePauseButton();
   if (paused) {
+    updateModeUi();
+    updateRecordsUi();
+    updateThemeButtons();
+    if (refs.pauseScroll) refs.pauseScroll.scrollTop = 0;
     audio.suspend();
     saveNow();
     requestAnimationFrame(() => refs.pauseLayer.querySelector('.resume-button')?.focus());
@@ -555,20 +810,24 @@ function togglePause(force) {
 
 // MARK: - Game lifecycle
 
-function startNewGame({ record = true, seed = null } = {}) {
+function startNewGame({ record = true, seed = null, mode = 'classic', date = null } = {}) {
+  const nextMode = mode === 'daily' ? 'daily' : 'classic';
+  const nextDate = nextMode === 'daily' ? (isDateKey(date) ? date : utcDateKey()) : '';
   if (record && !runRecorded && !game.over && (game.merges > 0 || game.score > 0)) {
-    stats = recordRun(stats, game);
+    stats = recordRun(stats, game, { mode: activeMode, date: activeDailyDate, complete: false });
     runRecorded = true;
     saveStats();
   }
-  game = seed === null ? newGame() : newGame(seed);
+  activeMode = nextMode;
+  activeDailyDate = nextDate;
+  game = nextMode === 'daily' ? newGame(dailySeed(nextDate)) : seed === null ? newGame() : newGame(seed);
   clearTimeout(recordTimer);
   recordTimer = 0;
   aimX = CONTAINER.width / 2;
   paused = false;
   gameOverHandled = false;
   runRecorded = false;
-  runStartBest = stats.bestScore;
+  runStartBest = activeMode === 'daily' ? dailyBestFor(activeDailyDate) : stats.bestScore;
   recordNotified = false;
   milestoneShown = 0;
   activePointer = null;
@@ -581,6 +840,7 @@ function startNewGame({ record = true, seed = null } = {}) {
   renderer.reset();
   updatePauseButton();
   updateToggles();
+  updateThemeButtons();
   nextShown = -1;
   updateHud();
   saveNow();
@@ -592,20 +852,30 @@ function finishGame() {
   if (gameOverHandled) return;
   gameOverHandled = true;
   if (!runRecorded) {
-    stats = recordRun(stats, game);
+    stats = recordRun(stats, game, { mode: activeMode, date: activeDailyDate, complete: true });
     runRecorded = true;
   }
   saveStats();
   queueWrite(() => store.delete('save'));
+  const isDaily = activeMode === 'daily';
+  const best = isDaily ? dailyBestFor(activeDailyDate) : stats.bestScore;
   const isNewBest = game.score > 0 && game.score > runStartBest;
+  refs.overMode.hidden = !isDaily;
+  refs.overMode.textContent = isDaily
+    ? `${t('dailyChallenge')} · ${formatDailyDate(activeDailyDate)} · ${t('streakShort', { n: stats.dailyStreak })}`
+    : '';
   refs.overNewBest.hidden = !isNewBest;
+  refs.overNewBest.textContent = isDaily ? t('newDailyBest') : t('newBest');
   refs.overScore.textContent = fmt(game.score);
-  refs.overBest.textContent = fmt(stats.bestScore);
+  refs.overBestLabel.textContent = isDaily ? t('dailyBest') : t('personalBest');
+  refs.overBest.textContent = fmt(best);
   refs.overLargest.textContent = game.largest ? String(game.largest) : '–';
   refs.overCombo.textContent = game.bestCombo ? `×${Math.min(MAX_COMBO, game.bestCombo)}` : '–';
+  refs.overSecondary.textContent = isDaily ? t('playClassic') : t('playDaily');
   refs.overLayer.hidden = false;
   refs.pauseButton.disabled = true;
-  refs.gameOverLive.textContent = `${t('gameOver')}. ${t('finalScore')} ${fmt(game.score)}.`;
+  document.querySelector('.mk-toast')?.remove();
+  refs.gameOverLive.textContent = `${isDaily ? `${t('dailyChallenge')}. ` : ''}${t('gameOver')}. ${t('finalScore')} ${fmt(game.score)}.`;
   audio.gameOver();
   if (isNewBest && !recordNotified) {
     recordNotified = true;
@@ -660,7 +930,7 @@ function handleEvents(events) {
     updateHud();
     if (!recordNotified && runStartBest > 0 && game.score > runStartBest) {
       recordNotified = true;
-      toast(t('newRecord'));
+      toast(activeMode === 'daily' ? t('newDailyBest') : t('newRecord'));
       audio.record();
     }
   }
@@ -693,9 +963,35 @@ function loop(now) {
 
 // MARK: - Keys and lifecycle
 
+function trapFocus(event, layer) {
+  const focusable = [...layer.querySelectorAll('button:not(:disabled), summary, [href], [tabindex]:not([tabindex="-1"])')].filter(
+    (node) => node instanceof HTMLElement && node.offsetParent !== null,
+  );
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!layer.contains(document.activeElement)) {
+    event.preventDefault();
+    first.focus();
+    return;
+  }
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 window.addEventListener('keydown', (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select')) return;
+  if (event.key === 'Tab') {
+    const layer = !refs.overLayer.hidden ? refs.overLayer : !refs.pauseLayer.hidden ? refs.pauseLayer : null;
+    if (layer) trapFocus(event, layer);
+    return;
+  }
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     if (paused || game.over) return;
@@ -744,6 +1040,7 @@ if (motionQuery && motionQuery.addEventListener) {
     if (!reduceMotionExplicit) {
       // Only the system-following default moves; an explicit choice stays put.
       settings.reduceMotion = event.matches;
+      document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
       renderer.setReducedMotion(settings.reduceMotion);
       updateToggles();
     }
@@ -775,7 +1072,7 @@ window.__mergeDrop = {
     paused = false;
     gameOverHandled = false;
     runRecorded = false;
-    runStartBest = stats.bestScore;
+    runStartBest = activeMode === 'daily' ? dailyBestFor(activeDailyDate) : stats.bestScore;
     recordNotified = false;
     milestoneShown = 0;
     refs.pauseLayer.hidden = true;
@@ -799,8 +1096,11 @@ window.__mergeDrop = {
     renderer.draw(game, { aimX, now: visualClock, paused, over: game.over });
     return events;
   },
-  restart: () => startNewGame({ record: false }),
-  restartSeed: (seed) => startNewGame({ record: false, seed: Number(seed) >>> 0 }),
+  restart: () => startNewGame({ record: false, mode: activeMode, date: activeDailyDate }),
+  restartSeed: (seed) => startNewGame({ record: false, seed: Number(seed) >>> 0, mode: 'classic' }),
+  startDaily: (date) => startNewGame({ record: false, mode: 'daily', date: date || utcDateKey() }),
+  setTheme: (id) => setTheme(id, { save: false }),
+  getMode: () => ({ mode: activeMode, dailyDate: activeDailyDate }),
   refreshHud: () => updateHud(),
   finish: () => {
     if (!game.over) {

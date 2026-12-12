@@ -8,6 +8,7 @@
  */
 
 import { BALLS, CONTAINER, MAX_VALUE, ballFor } from './rules.js';
+import { THEMES, themeFor } from './themes.js';
 
 export const STAGE = Object.freeze({
   width: 372,
@@ -57,7 +58,18 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
   let clock = 0;
   let shake = 0;
   let reduceMotion = false;
+  let activeTheme = THEMES.midnight;
   const drawOrder = [];
+
+  // Fixed ambient particles; positions wrap, nothing is allocated per frame.
+  const ambient = Array.from({ length: 22 }, (_, i) => ({
+    x: ((i * 0.61803398875 + 0.13) % 1) * STAGE.width,
+    y: ((i * 0.41421356237 + 0.07) % 1) * STAGE.height,
+    phase: i * 1.37,
+    size: 0.7 + (i % 4) * 0.48,
+    drift: 6 + (i % 5) * 2.6,
+    angle: i * 0.83,
+  }));
 
   const particles = Array.from({ length: 240 }, () => ({
     active: false,
@@ -367,7 +379,8 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     const width = CONTAINER.width;
     const height = CONTAINER.height;
 
-    drawGlow(left + width / 2, top + height * 0.55, Math.max(width, height) * 0.8, over ? 0.08 : 0.2);
+    drawGlow(left + width / 2, top + height * 0.55, Math.max(width, height) * 0.8, over);
+    drawAmbient(now);
     drawContainer(left, top, width, height);
 
     const aiming = !paused && !over && game && !game.needsNewGame;
@@ -394,20 +407,60 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.restore();
   }
 
-  function drawGlow(x, y, radius, alpha) {
+  function drawGlow(x, y, radius, over) {
     const gradient = ctx.createRadialGradient(x, y, 10, x, y, radius);
-    gradient.addColorStop(0, `rgba(69, 131, 214, ${alpha})`);
-    gradient.addColorStop(0.55, `rgba(50, 92, 158, ${alpha * 0.35})`);
-    gradient.addColorStop(1, 'rgba(10, 16, 28, 0)');
+    gradient.addColorStop(0, activeTheme.stage.glow);
+    gradient.addColorStop(0.55, activeTheme.stage.glowSoft);
+    gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.save();
+    ctx.globalAlpha = over ? 0.42 : 1;
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, STAGE.width, STAGE.height);
+    ctx.restore();
+  }
+
+  function drawAmbient(now) {
+    const t = reduceMotion ? 0 : now;
+    const color = activeTheme.stage.ambient;
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    if (activeTheme.ambient === 'petals') {
+      for (const mote of ambient) {
+        const y = ((mote.y + t * mote.drift) % (STAGE.height + 24)) - 12;
+        const x = mote.x + Math.sin(t * 0.28 + mote.phase) * 13;
+        ctx.globalAlpha = 0.35 + (mote.size % 0.8) * 0.5;
+        ctx.beginPath();
+        ctx.ellipse(x, y, mote.size * 2.1, mote.size * 0.85, mote.angle + t * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (activeTheme.ambient === 'bubbles') {
+      for (const mote of ambient) {
+        const y = STAGE.height - (((mote.y + t * mote.drift) % (STAGE.height + 24)) - 12);
+        const x = mote.x + Math.sin(t * 0.22 + mote.phase) * 8;
+        ctx.globalAlpha = 0.18 + mote.size * 0.16;
+        ctx.beginPath();
+        ctx.arc(x, y, mote.size * 2.4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else {
+      for (const mote of ambient) {
+        const alpha = 0.1 + (0.5 + 0.5 * Math.sin(t * 0.55 + mote.phase)) * 0.28;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(mote.x, mote.y, mote.size * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
   }
 
   function drawContainer(left, top, width, height) {
+    const stage = activeTheme.stage;
     const panelGradient = ctx.createLinearGradient(0, top, 0, top + height);
-    panelGradient.addColorStop(0, '#111d33');
-    panelGradient.addColorStop(0.45, '#0d1729');
-    panelGradient.addColorStop(1, '#0a1120');
+    panelGradient.addColorStop(0, stage.panelTop);
+    panelGradient.addColorStop(0.45, stage.panelMid);
+    panelGradient.addColorStop(1, stage.panelBottom);
     ctx.save();
     ctx.beginPath();
     roundRect(ctx, left, top, width, height, 22);
@@ -416,8 +469,8 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
 
     // Inner floor shade and a faint vignette keep the balls readable.
     const inner = ctx.createLinearGradient(0, top + height * 0.62, 0, top + height);
-    inner.addColorStop(0, 'rgba(4, 8, 16, 0)');
-    inner.addColorStop(1, 'rgba(3, 7, 14, 0.48)');
+    inner.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    inner.addColorStop(1, stage.floor);
     ctx.fillStyle = inner;
     ctx.fill();
 
@@ -429,14 +482,14 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.lineTo(left + width - 24, top + height);
     ctx.quadraticCurveTo(left + width, top + height, left + width, top + height - 24);
     ctx.lineTo(left + width - 0.5, top + 20);
-    ctx.strokeStyle = 'rgba(160, 196, 245, 0.27)';
+    ctx.strokeStyle = stage.wall;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(left + 1, top + 26);
     ctx.lineTo(left + 1, top + height - 26);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.strokeStyle = stage.wallSoft;
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -445,7 +498,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.moveTo(left, top + 16);
     ctx.lineTo(left, top + 4);
     ctx.quadraticCurveTo(left, top, left + 5, top);
-    ctx.strokeStyle = 'rgba(179, 212, 255, 0.5)';
+    ctx.strokeStyle = stage.rim;
     ctx.lineWidth = 2.2;
     ctx.stroke();
     ctx.beginPath();
@@ -458,12 +511,13 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
 
   function drawAim(left, top, height, aimX, now) {
     if (!Number.isFinite(aimX)) return;
+    const stage = activeTheme.stage;
     const x = left + aimX;
     ctx.save();
     const gradient = ctx.createLinearGradient(0, top, 0, top + height);
-    gradient.addColorStop(0, 'rgba(198, 224, 255, 0.22)');
-    gradient.addColorStop(0.5, 'rgba(198, 224, 255, 0.1)');
-    gradient.addColorStop(1, 'rgba(198, 224, 255, 0.04)');
+    gradient.addColorStop(0, stage.aimStart);
+    gradient.addColorStop(0.5, stage.aimMid);
+    gradient.addColorStop(1, stage.aimEnd);
     ctx.strokeStyle = gradient;
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 8]);
@@ -474,7 +528,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.setLineDash([]);
     ctx.beginPath();
     ctx.ellipse(x, top + height - 6, 17, 3.5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(210, 232, 255, 0.09)';
+    ctx.fillStyle = stage.aimFloor;
     ctx.fill();
     ctx.restore();
   }
@@ -497,7 +551,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
       const pulse = (now % 1.15) / 1.15;
       ctx.save();
       ctx.globalAlpha = 0.24 * (1 - pulse);
-      ctx.strokeStyle = '#dcebff';
+      ctx.strokeStyle = activeTheme.stage.rim;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(x - 5, y + spec.radius + 7 + pulse * 8);
@@ -571,7 +625,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.beginPath();
     ctx.moveTo(left + 16, y);
     ctx.lineTo(left + width - 16, y);
-    ctx.strokeStyle = danger ? `rgba(255, 116, 101, ${alpha})` : 'rgba(176, 205, 240, 0.18)';
+    ctx.strokeStyle = danger ? `rgba(255, 116, 101, ${alpha})` : activeTheme.stage.overflow;
     ctx.lineWidth = danger ? 2 : 1;
     ctx.stroke();
     ctx.setLineDash([]);
@@ -579,7 +633,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.font = '700 8px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = danger ? `rgba(255, 170, 158, ${alpha})` : 'rgba(176, 205, 240, 0.35)';
+    ctx.fillStyle = danger ? `rgba(255, 170, 158, ${alpha})` : activeTheme.stage.overflowText;
     ctx.fillText(labels.overflow || 'OVERFLOW', left + width - 17, y - 8);
 
     if (danger) {
@@ -605,7 +659,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
 
   function drawFrozenVeil(top, height) {
     ctx.save();
-    ctx.fillStyle = 'rgba(5, 9, 17, 0.26)';
+    ctx.fillStyle = activeTheme.stage.veil;
     roundRect(ctx, STAGE.offsetX, top, CONTAINER.width, height, 22);
     ctx.fill();
     ctx.restore();
@@ -683,6 +737,9 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     draw,
     setReducedMotion(value) {
       reduceMotion = Boolean(value);
+    },
+    setTheme(id) {
+      activeTheme = themeFor(id);
     },
     get stage() {
       return STAGE;

@@ -9,12 +9,12 @@
     "ko": "공을 떨어뜨려 합치는 물리 퍼즐"
   },
   "description": {
-    "en": "A one-thumb physics puzzle built around the numbers you know. Aim the ball above the container, release, and let gravity do the rest: two matching balls merge into the next number, and the new ball is big enough to set off another merge. Chain reactions multiply the score up to ×5, while the stack rises toward the overflow line. Build 2, 4, 8 and up, clear a 2048 pair for a bonus, and keep playing. Realistic bouncing, soft stacking and generous aiming make every drop feel deliberate. Your best score, largest ball, best chain and game in progress stay on the device. It works offline with no ads, accounts or timers.",
-    "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 공이 넘침선에 닿기 전에 2, 4, 8을 키우고, 2048 두 개를 합쳐 보너스를 받으며 계속 플레이하세요. 자연스러운 튕김과 안정적인 쌓임, 여유 있는 조준 덕분에 모든 드롭이 의도대로 느껴져요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요."
+    "en": "A one-thumb physics puzzle built around the numbers you know. Aim the ball above the container, release, and let gravity do the rest: two matching balls merge into the next number, and the new ball is big enough to set off another merge. Chain reactions multiply the score up to ×5, while the stack rises toward the overflow line. A seeded daily challenge gives everyone the same drops each UTC day, with a local daily best and a streak to keep alive. Choose Midnight, Blossom or Lagoon looks, and fill the ball collection as you improve. Your best score, largest ball, best chain and game in progress stay on the device. It works offline with no ads, accounts or timers.",
+    "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 매일 UTC 기준으로 모두에게 같은 공이 떨어지는 데일리 챌린지에서는 오늘의 최고 점수와 연속 기록에 도전할 수 있어요. 미드나이트, 블라썸, 라군 세 가지 테마와 공 컬렉션도 준비되어 있어요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: the full classic physics mode, chain scoring, synthesized sound, haptics, overflow warning, instant restart and saved progress.",
-    "ko": "첫 출시: 클래식 물리 모드 전체, 연쇄 점수, 합성 사운드, 진동, 넘침 경고, 바로 다시 시작, 진행 상황 저장이 들어 있어요."
+    "en": "First release: classic physics mode, chain scoring, three visual themes, a deterministic UTC daily challenge with streaks, a ball collection, synthesized sound, haptics, overflow warning, instant restart and saved progress.",
+    "ko": "첫 출시: 클래식 물리 모드, 연쇄 점수, 세 가지 테마, UTC 기준 데일리 챌린지와 연속 기록, 공 컬렉션, 합성 사운드, 진동, 넘침 경고, 바로 다시 시작, 진행 상황 저장이 들어 있어요."
   },
   "category": "games",
   "tags": [
@@ -32,6 +32,13 @@
     "ball game",
     "casual game",
     "single player",
+    "daily challenge",
+    "daily game",
+    "streak",
+    "themes",
+    "cozy game",
+    "neon game",
+    "collection",
     "offline game",
     "high score",
     "게임",
@@ -46,6 +53,11 @@
     "공 게임",
     "캐주얼 게임",
     "싱글 플레이",
+    "데일리 챌린지",
+    "데일리 게임",
+    "연속 기록",
+    "테마",
+    "컬렉션",
     "오프라인 게임",
     "최고 점수"
   ],

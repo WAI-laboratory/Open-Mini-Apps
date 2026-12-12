@@ -33,6 +33,7 @@ async function naturalBoard(page, { seed, drops, ticks = 30, bestScore = 0 }) {
   await page.evaluate(
     ({ seed, drops, ticks, bestScore }) => {
       const debug = window.__mergeDrop;
+      debug.setTheme('midnight');
       debug.restartSeed(seed);
       const game = debug.getGame();
       for (let i = 0; i < drops && !game.over; i += 1) {
@@ -54,12 +55,18 @@ async function naturalBoard(page, { seed, drops, ticks = 30, bestScore = 0 }) {
 async function chainShot(page) {
   await page.evaluate(() => {
     const debug = window.__mergeDrop;
-    debug.restartSeed(2026);
-    const game = debug.getGame();
+    const date = new Date().toISOString().slice(0, 10);
+    const previous = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const stats = debug.getStats();
-    stats.bestScore = 31240;
+    stats.dailyBestDate = date;
+    stats.dailyBestScore = 31240;
+    stats.dailyStreak = 3;
+    stats.dailyLastDate = previous;
     stats.largestBall = 1024;
     stats.bestCombo = 5;
+    debug.setTheme('blossom');
+    debug.startDaily(date);
+    const game = debug.getGame();
     game.score = 0;
     // A settled-looking base.
     debug.addBall(2, 38, 448);
@@ -85,30 +92,73 @@ async function chainShot(page) {
   });
 }
 
-async function lateBoard(page) {
+async function dailyOver(page) {
   await page.evaluate(() => {
     const debug = window.__mergeDrop;
+    const date = new Date().toISOString().slice(0, 10);
+    const previous = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
     const stats = debug.getStats();
-    stats.bestScore = 0;
-    debug.restartSeed(4242);
-    const game = debug.getGame();
-    for (let i = 0; i < 300 && !game.over; i += 1) {
-      game.dropCooldown = 0;
-      let x = 30 + ((i * 71 + 4242) % 280);
-      if (i % 3 === 0 && game.world.bodies.length) {
-        const body = game.world.bodies[Math.floor((i * 37) % game.world.bodies.length)];
-        x = body.x + (i % 2 ? 5 : -5);
-      }
-      game.dropAt(x);
-      for (let j = 0; j < 18; j += 1) game.update(1 / 60);
-    }
-    stats.bestScore = 15000;
+    stats.dailyBestDate = '';
+    stats.dailyBestScore = 0;
+    stats.dailyStreak = 4;
+    stats.dailyLastDate = previous;
     stats.largestBall = 512;
     stats.bestCombo = 4;
+    debug.setTheme('lagoon');
+    debug.startDaily(date);
+    const game = debug.getGame();
+    game.score = 18160;
+    game.largest = 512;
+    game.bestCombo = 5;
+    debug.addBall(512, 170, 300);
+    debug.addBall(256, 270, 380);
+    debug.addBall(128, 90, 350);
+    debug.addBall(64, 300, 430);
+    debug.addBall(32, 100, 440);
     debug.refreshHud();
     debug.render();
   });
+  await wait(250);
+  await page.evaluate(() => window.__mergeDrop.finish());
   await wait(400);
+}
+
+async function collectionShot(page) {
+  await page.evaluate(() => {
+    const debug = window.__mergeDrop;
+    const date = new Date().toISOString().slice(0, 10);
+    const stats = debug.getStats();
+    stats.gamesPlayed = 42;
+    stats.totalMerges = 318;
+    stats.largestBall = 1024;
+    stats.bestCombo = 5;
+    stats.bestScore = 42180;
+    stats.dailyBestDate = date;
+    stats.dailyBestScore = 28400;
+    stats.dailyStreak = 6;
+    stats.dailyLastDate = date;
+    debug.setTheme('lagoon');
+    debug.startDaily(date);
+    const game = debug.getGame();
+    game.score = 28400;
+    game.largest = 1024;
+    game.bestCombo = 5;
+    debug.addBall(1024, 170, 280);
+    debug.addBall(512, 280, 380);
+    debug.addBall(256, 90, 350);
+    debug.addBall(128, 250, 430);
+    debug.refreshHud();
+    debug.render();
+  });
+  await wait(300);
+  await page.click('.pause-button');
+  await wait(250);
+  await page.click('.records-details summary');
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  await page.evaluate(() => {
+    const scroll = document.querySelector('.pause-scroll');
+    scroll.scrollTop = scroll.scrollHeight;
+  });
 }
 
 module.exports = {
@@ -138,9 +188,7 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await page.waitForSelector('.game-canvas');
-        await lateBoard(page);
-        await page.evaluate(() => window.__mergeDrop.finish());
-        await wait(400);
+        await dailyOver(page);
       },
     },
     {
@@ -149,10 +197,21 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await page.waitForSelector('.game-canvas');
+        await page.evaluate(() => window.__mergeDrop.setTheme('blossom'));
         await simulate(page, { seed: 999, drops: 80, ticks: 32, bestScore: 18420, largest: 512, combo: 4 });
         await wait(550);
         await page.click('.pause-button');
         await wait(400);
+      },
+    },
+    {
+      name: '5-collection',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await page.waitForSelector('.game-canvas');
+        await collectionShot(page);
+        await wait(300);
       },
     },
   ],

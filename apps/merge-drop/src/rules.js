@@ -105,6 +105,38 @@ export function randomSeed() {
   return words[0] >>> 0;
 }
 
+/** A YYYY-MM-DD key that is a real UTC calendar date. */
+export function isDateKey(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+export function utcDateKey(date = new Date()) {
+  return date.toISOString().slice(0, 10);
+}
+
+export function previousUtcDate(dateKey) {
+  if (!isDateKey(dateKey)) return '';
+  const date = new Date(`${dateKey}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
+function hashText(text) {
+  let hash = 2166136261 >>> 0;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+/** The same calendar date always produces the same challenge sequence. */
+export function dailySeed(dateKey) {
+  return hashText(`merge-drop:${isDateKey(dateKey) ? dateKey : '1970-01-01'}:v1`);
+}
+
 /** Points for a merge. The multiplier is the chain step, capped at five. */
 export function mergeScore(value, step = 1) {
   return value * Math.min(MAX_COMBO, Math.max(1, Math.floor(step)));

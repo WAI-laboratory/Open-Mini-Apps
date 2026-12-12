@@ -9,10 +9,14 @@ import {
   activeChainStep,
   ballFor,
   clampAim,
+  dailySeed,
   drawSpawn,
+  isDateKey,
   mergeScore,
   nextChainStep,
   nextRandom,
+  previousUtcDate,
+  utcDateKey,
 } from '../../apps/merge-drop/src/rules.js';
 import {
   CLEAR_2048_BONUS,
@@ -26,6 +30,7 @@ import {
 } from '../../apps/merge-drop/src/engine.js';
 import { makeBody } from '../../apps/merge-drop/src/physics.js';
 import { STAGE } from '../../apps/merge-drop/src/renderer.js';
+import { THEMES, THEME_IDS, themeFor } from '../../apps/merge-drop/src/themes.js';
 
 jest.setTimeout(60000);
 
@@ -157,6 +162,39 @@ describe('Merge Drop rules', () => {
     expect(STAGE.width).toBeGreaterThanOrEqual(CONTAINER.width + STAGE.offsetX * 2);
     expect(STAGE.offsetY).toBeGreaterThan(50);
     expect(STAGE.height).toBeGreaterThanOrEqual(CONTAINER.height + STAGE.offsetY);
+  });
+
+  test('daily dates and seeds are stable and calendar-safe', () => {
+    expect(utcDateKey(new Date('2026-12-12T23:59:59.000Z'))).toBe('2026-12-12');
+    expect(isDateKey('2026-12-12')).toBe(true);
+    expect(isDateKey('2026-02-30')).toBe(false);
+    expect(isDateKey('2026-1-2')).toBe(false);
+    expect(previousUtcDate('2026-01-01')).toBe('2025-12-31');
+    expect(previousUtcDate('2024-03-01')).toBe('2024-02-29');
+    expect(previousUtcDate('bad')).toBe('');
+
+    const seed = dailySeed('2026-12-12');
+    expect(seed).toBe(dailySeed('2026-12-12'));
+    expect(seed).not.toBe(dailySeed('2026-12-13'));
+    expect(seed >>> 0).toBe(seed);
+    expect(newGame(seed).current).toBe(newGame(seed).current);
+    expect(newGame(seed).next).toBe(newGame(seed).next);
+  });
+});
+
+describe('Merge Drop themes', () => {
+  test('three complete looks share one palette contract', () => {
+    expect(THEME_IDS).toEqual(['midnight', 'blossom', 'lagoon']);
+    for (const id of THEME_IDS) {
+      const theme = themeFor(id);
+      expect(theme.id).toBe(id);
+      expect(theme.swatch).toHaveLength(3);
+      expect(['stars', 'petals', 'bubbles']).toContain(theme.ambient);
+      expect(['crystal', 'bell', 'mallet']).toContain(theme.sound);
+      for (const key of ['--accent', '--page-base', '--ui-card-top', '--ui-surface']) expect(typeof theme.css[key]).toBe('string');
+      for (const key of ['panelTop', 'panelBottom', 'wall', 'rim', 'ambient']) expect(typeof (theme.stage as any)[key]).toBe('string');
+    }
+    expect(themeFor('missing' as any).id).toBe('midnight');
   });
 });
 
@@ -407,7 +445,20 @@ describe('Merge Drop persistence', () => {
       clears2048: 1,
       junk: true,
     });
-    expect(stats).toEqual({ version: 1, bestScore: 123, largestBall: 512, bestCombo: 5, gamesPlayed: 4, totalMerges: 18, clears2048: 1 });
+    expect(stats).toEqual({
+      version: 1,
+      bestScore: 123,
+      largestBall: 512,
+      bestCombo: 5,
+      gamesPlayed: 4,
+      totalMerges: 18,
+      clears2048: 1,
+      dailyBestDate: '',
+      dailyBestScore: 0,
+      dailyStreak: 0,
+      dailyLastDate: '',
+      dailyGames: 0,
+    });
     expect(cleanStats({ largestBall: 3 })).toEqual(emptyStats());
 
     const game = newGame(1);
@@ -421,11 +472,63 @@ describe('Merge Drop persistence', () => {
     expect(next.bestCombo).toBe(5);
     expect(next.gamesPlayed).toBe(5);
     expect(next.clears2048).toBe(2);
+    expect(next.dailyBestScore).toBe(0);
+  });
+
+  test('daily records stay separate and streaks advance once per day', () => {
+    let records = emptyStats();
+    const game = newGame(3);
+    game.largest = 64;
+    game.bestCombo = 2;
+
+    game.score = 120;
+    records = recordRun(records, game, { mode: 'daily', date: '2026-12-12', complete: true });
+    expect(records.bestScore).toBe(0);
+    expect(records.dailyBestDate).toBe('2026-12-12');
+    expect(records.dailyBestScore).toBe(120);
+    expect(records.dailyStreak).toBe(1);
+    expect(records.dailyGames).toBe(1);
+
+    game.score = 80;
+    records = recordRun(records, game, { mode: 'daily', date: '2026-12-12', complete: true });
+    expect(records.dailyBestScore).toBe(120);
+    expect(records.dailyStreak).toBe(1);
+    expect(records.dailyGames).toBe(2);
+
+    game.score = 200;
+    records = recordRun(records, game, { mode: 'daily', date: '2026-12-13', complete: true });
+    expect(records.dailyBestScore).toBe(200);
+    expect(records.dailyStreak).toBe(2);
+    expect(records.dailyGames).toBe(3);
+
+    game.score = 300;
+    records = recordRun(records, game, { mode: 'daily', date: '2026-12-14', complete: false });
+    expect(records.dailyBestScore).toBe(300);
+    expect(records.dailyStreak).toBe(2);
+    expect(records.dailyGames).toBe(3);
+
+    game.score = 400;
+    records = recordRun(records, game, { mode: 'daily', date: '2026-12-16', complete: true });
+    expect(records.dailyBestScore).toBe(400);
+    expect(records.dailyStreak).toBe(1);
+    expect(records.dailyGames).toBe(4);
+
+    game.score = 500;
+    records = recordRun(records, game, { mode: 'classic' });
+    expect(records.bestScore).toBe(500);
+    expect(records.dailyBestScore).toBe(400);
+    expect(records.dailyStreak).toBe(1);
   });
 
   test('settings fall back safely', () => {
-    expect(cleanSettings(null)).toEqual({ sound: true, haptics: true, reduceMotion: false });
-    expect(cleanSettings({ sound: false, haptics: false, reduceMotion: true })).toEqual({ sound: false, haptics: false, reduceMotion: true });
+    expect(cleanSettings(null)).toEqual({ sound: true, haptics: true, reduceMotion: false, theme: 'midnight' });
+    expect(cleanSettings({ sound: false, haptics: false, reduceMotion: true, theme: 'blossom' })).toEqual({
+      sound: false,
+      haptics: false,
+      reduceMotion: true,
+      theme: 'blossom',
+    });
+    expect(cleanSettings({ theme: 'unknown' }).theme).toBe('midnight');
   });
 });
 
