@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.pocketpinball",
+  "slug": "pocket-pinball",
+  "version": "1.0.0",
+  "name": {
+    "en": "Pocket Pinball",
+    "ko": "포켓 핀볼"
+  },
+  "subtitle": {
+    "en": "Four original neon pinball tables in your pocket",
+    "ko": "주머니 속 네 개의 오리지널 네온 핀볼 테이블"
+  },
+  "description": {
+    "en": "Real pinball physics, built for two thumbs. Flip, nudge and trap the ball across four original tables: the synthwave lanes of Neon Arcade, the black hole of Deep Space, the data highways of Cyber City and the treasure traps of Ancient Temple. Light the lanes, clear drop targets, spin the wheel, stack multipliers and start multiball, with missions, skill shots, jackpots and local high scores. Classic, Time Attack, Survival and Zen modes are included. Every table, sound and light is generated on the device: no downloads, no accounts, no ads, and it plays fully offline.",
+    "ko": "두 엄지로 즐기는 진짜 핀볼 물리. 네온 아케이드의 신스웨이브 레인, 딥 스페이스의 블랙홀, 사이버 시티의 데이터 고속도로, 고대 신전의 보물 함정까지 네 개의 오리지널 테이블에서 공을 튕기고, 받아 내고, 노려 치세요. 레인을 점등하고 드롭 타깃을 모두 쓰러뜨리고 스피너를 돌려 배수를 쌓고 멀티볼을 터뜨리세요. 미션, 스킬 샷, 잭팟, 로컬 최고 점수가 있어요. 클래식, 타임 어택, 서바이벌, 젠 모드를 지원해요. 모든 테이블과 사운드, 조명은 기기에서 생성되며 다운로드, 계정, 광고 없이 오프라인으로 즐길 수 있어요."
+  },
+  "releaseNotes": {
+    "en": "First release: four original tables, custom pinball physics, touch flippers and plunger, missions, multiball, jackpots, four game modes, achievements and local high scores.",
+    "ko": "첫 출시: 네 개의 오리지널 테이블, 직접 만든 핀볼 물리, 터치 플리퍼와 플런저, 미션, 멀티볼, 잭팟, 네 가지 게임 모드, 업적, 로컬 최고 점수를 담았어요."
+  },
+  "category": "games",
+  "tags": [
+    "game",
+    "games",
+    "pinball",
+    "arcade",
+    "neon",
+    "synthwave",
+    "physics",
+    "flipper",
+    "multiball",
+    "high score",
+    "offline game",
+    "single player",
+    "게임",
+    "핀볼",
+    "아케이드",
+    "네온",
+    "신스웨이브",
+    "물리",
+    "플리퍼",
+    "멀티볼",
+    "최고 점수",
+    "오프라인 게임",
+    "싱글 플레이"
+  ],
+  "icon": {
+    "symbol": "gamecontroller.fill",
+    "tint": "#00E5FF"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Scores, records and settings are stored only on this device. The game makes no network requests and has no accounts or ads.",
+      "ko": "점수, 기록, 설정은 이 기기에만 저장돼요. 게임은 네트워크를 쓰지 않고 계정이나 광고도 없어요."
+    }
+  },
+  "status": "draft"
+}
