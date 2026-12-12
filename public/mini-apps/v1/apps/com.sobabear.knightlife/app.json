@@ -1,25 +1,27 @@
 {
   "id": "com.sobabear.knightlife",
   "slug": "knight-life",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
-    "en": "Knight's Life",
-    "ko": "기사의 일생"
+    "en": "A Knight from Nothing",
+    "ko": "맨손에서 기사로"
   },
   "subtitle": {
-    "en": "An idle life sim from beggar to legend",
-    "ko": "거지에서 전설까지, 방치형 인생 시뮬레이션"
+    "en": "Idle life sim from beggar to knight",
+    "ko": "맨손으로 시작해 기사가 되는 방치형 시뮬레이션"
   },
   "description": {
     "en": "A relaxing idle game about one life, then the next. Start as a 14-year-old beggar, pick a job to earn coins and a skill to train, and climb from farmer to knight or from student to wizard. Time passes on its own; your choices decide how fast you grow. When you grow old, a mysterious amulet lets you start over with bonuses from the life before. No ads, no purchases, and it works offline. Based on Progress Knight by ihtasham42 (public domain).",
     "ko": "한 생애, 그리고 또 다음 생애를 사는 느긋한 방치형 게임이에요. 14살 거지로 시작해 코인을 벌 직업과 훈련할 기술을 고르고, 농부에서 기사로, 학생에서 마법사로 올라가세요. 시간은 저절로 흐르고, 무엇을 고르느냐에 따라 성장 속도가 달라져요. 나이가 들면 신비한 부적으로 지난 삶의 보너스를 안고 다시 시작할 수 있어요. 광고와 결제 없이 오프라인으로 동작해요. ihtasham42의 Progress Knight(퍼블릭 도메인)를 바탕으로 만들었어요."
   },
   "releaseNotes": {
-    "en": "First release.",
-    "ko": "첫 출시."
+    "en": "New title and a new illustrated web icon.",
+    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
   },
   "category": "games",
   "tags": [
+    "Knight's Life",
+    "기사의 일생",
     "game",
     "games",
     "idle game",
@@ -42,11 +44,11 @@
   "icon": {
     "symbol": "shield.lefthalf.filled",
     "tint": "#B7791F",
-    "url": "apps/com.sobabear.knightlife/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.knightlife/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.knightlife/1.0.0/screenshots/1-jobs.webp",
-    "apps/com.sobabear.knightlife/1.0.0/screenshots/2-shop.webp"
+    "apps/com.sobabear.knightlife/1.0.1/screenshots/1-jobs.webp",
+    "apps/com.sobabear.knightlife/1.0.1/screenshots/2-shop.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -64,13 +66,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-08T06:17:20.768Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.knightlife/1.0.0/package.zip",
-    "size": 34602,
-    "sha256": "710f4dcb1552c7f631f558a28e14b794c5a788fad2305bce5cd41027c9699c5f",
-    "unpackedSize": 106657,
+    "url": "apps/com.sobabear.knightlife/1.0.1/package.zip",
+    "size": 68711,
+    "sha256": "533abfa677b177988b2ae6f57e52048c4b4495dbd51d4c5a8a84dbd9c2634922",
+    "unpackedSize": 151687,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.knightlife/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.knightlife/1.0.1/web/index.html"
 }

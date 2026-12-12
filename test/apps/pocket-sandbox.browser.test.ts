@@ -108,7 +108,7 @@ run('Pocket Sandbox in a browser', () => {
         swatches: document.querySelectorAll('.ps-swatch').length,
       };
     });
-    expect(info.title).toBe('Pocket Sandbox');
+    expect(info.title).toBe('Sand & Sparks');
     expect(info.world.width * info.world.height).toBeGreaterThan(10_000);
     expect(info.stage.height).toBeGreaterThan(300);
     expect(info.dock.height).toBeGreaterThan(150);

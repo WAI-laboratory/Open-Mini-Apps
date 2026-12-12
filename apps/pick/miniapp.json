@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.pick",
   "slug": "pick",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": { "en": "Pick", "ko": "뽑기" },
   "subtitle": { "en": "Coin, dice, numbers, lists and teams", "ko": "동전, 주사위, 번호, 목록, 팀 나누기" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
-    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "lifestyle",
   "tags": [

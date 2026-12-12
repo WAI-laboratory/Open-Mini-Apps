@@ -135,21 +135,8 @@ button:disabled {
 }
 
 .ps-logo {
-  display: grid;
-  grid-template-columns: repeat(3, 5px);
-  grid-template-rows: repeat(3, 5px);
-  gap: 2px;
-  width: 19px;
-  height: 19px;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 0 7px rgba(126, 240, 201, 0.2));
-}
-
-.ps-logo i {
   display: block;
-  background: var(--pixel);
-  border-radius: 1px;
-  opacity: 0.94;
+  flex: 0 0 auto;
 }
 
 .ps-brand {
@@ -542,15 +529,8 @@ button:disabled {
 }
 
 .ps-loading .ps-logo {
-  width: 39px;
-  height: 39px;
-  grid-template-columns: repeat(3, 11px);
-  grid-template-rows: repeat(3, 11px);
-  gap: 3px;
-}
-
-.ps-loading .ps-logo i {
-  border-radius: 2px;
+  width: 40px;
+  height: 40px;
 }
 
 .ps-loading-text {

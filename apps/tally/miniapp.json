@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.tally",
   "slug": "tally",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "name": { "en": "Tally", "ko": "카운터" },
   "subtitle": { "en": "Tap counters and a two-team scoreboard", "ko": "탭 카운터와 2팀 점수판" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Adds a widget: your first three counters at a glance above your tools in Explore. Also opens reliably in every language, and data saved on the website stays with this app.",
-    "ko": "위젯 추가: Explore 도구 위에서 처음 세 카운터를 한눈에 볼 수 있어요. 또한 모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "utilities",
   "tags": [

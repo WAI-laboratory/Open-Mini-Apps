@@ -1,5 +1,5 @@
 /**
- * Pocket Sandbox — English and Korean copy.
+ * Sand & Sparks — English and Korean copy.
  * Materials, experiments and challenges are named here so the simulation and
  * the UI can stay language-neutral.
  */
@@ -79,9 +79,9 @@ function materialStrings(table) {
 }
 
 const EN = {
-  title: 'Pocket Sandbox',
+  title: 'Sand & Sparks',
   subtitle: 'Pour, burn, freeze, grow.',
-  appName: 'Pocket Sandbox',
+  appName: 'Sand & Sparks',
   tagline: 'A tiny world in your pocket',
   worldDefault: 'My Sandbox',
   worldUntitled: 'Untitled world',
@@ -277,7 +277,7 @@ const EN = {
   emptyCell: 'That cell is empty.',
   fillNothing: 'That area is already filled.',
   maxHistory: 'Undo is limited to the last 12 operations.',
-  menuTitle: 'Pocket Sandbox',
+  menuTitle: 'Sand & Sparks',
   menuSubtitle: 'A pocket-sized physics toy',
   menuWorldSection: 'World',
   menuCreateSection: 'Create',
@@ -298,10 +298,10 @@ const EN = {
   worldsFooter: 'Autosave keeps the current world up to date.',
   experimentsFooter: 'Need a starting point? Load a scene and start changing it.',
   challengeFooter: 'Challenges are optional. You can leave at any time.',
-  importLabel: 'Import a Pocket Sandbox JSON file',
+  importLabel: 'Import a Sand & Sparks JSON file',
   fileTooLarge: 'That file is too large for a mini-app world.',
   helpTitle: 'How to play',
-  helpIntro: 'Pocket Sandbox is a tiny falling-sand toy. Drop materials on the canvas and watch them fall, flow, burn, freeze and react.',
+  helpIntro: 'Sand & Sparks is a tiny falling-sand toy. Drop materials on the canvas and watch them fall, flow, burn, freeze and react.',
   helpTip1Title: 'Draw',
   helpTip1: 'Drag on the canvas to paint. Pick a material in the tray, then choose Brush, Line, Box, Circle, Fill or Eyedropper.',
   helpTip2Title: 'Classic pairs',
@@ -317,8 +317,8 @@ const EN = {
   helpTip7Title: 'Shortcuts',
   helpTip7: '1–7 tools, Space play/pause, [ and ] brush size, Ctrl/Cmd+Z undo, Shift+Ctrl/Cmd+Z redo.',
   helpPrivacy: 'No account, ads, tracking or network requests. Everything stays on this device.',
-  aboutTitle: 'About Pocket Sandbox',
-  aboutP1: 'Pocket Sandbox is an original falling-sand toy built for Open Mini Apps. It is inspired by Sandspiel (MIT), The Powder Toy (GPL-3.0) and Sandboxels (R74n Content License), but no upstream code, assets or reaction tables are used. Every material, rule, scene and icon here is original.',
+  aboutTitle: 'About Sand & Sparks',
+  aboutP1: 'Sand & Sparks is an original falling-sand toy built for Open Mini Apps. It is inspired by Sandspiel (MIT), The Powder Toy (GPL-3.0) and Sandboxels (R74n Content License), but no upstream code, assets or reaction tables are used. Every material, rule, scene and icon here is original.',
   aboutP2: 'The simulation is a deterministic cellular automaton on typed arrays. It runs at a fixed tick inside requestAnimationFrame, paints through one ImageData buffer and pauses when the app is hidden.',
   aboutP3: 'The whole app works offline. Worlds, challenge progress and thumbnails live in the mini-app’s own IndexedDB storage. Export JSON or PNG whenever you want a copy.',
   aboutLicense: 'Open Mini Apps · runtime 1 · no network · no data collection',
@@ -405,9 +405,9 @@ const EN = {
 };
 
 const KO = {
-  title: '포켓 샌드박스',
+  title: '모래와 불꽃',
   subtitle: '붓고, 태우고, 얼리고, 키워 보세요.',
-  appName: '포켓 샌드박스',
+  appName: '모래와 불꽃',
   tagline: '주머니 속 작은 세계',
   worldDefault: '나의 샌드박스',
   worldUntitled: '이름 없는 세계',
@@ -603,7 +603,7 @@ const KO = {
   emptyCell: '그 칸은 비어 있어요.',
   fillNothing: '그 영역은 이미 채워져 있어요.',
   maxHistory: '실행 취소는 최근 12번까지만 가능해요.',
-  menuTitle: '포켓 샌드박스',
+  menuTitle: '모래와 불꽃',
   menuSubtitle: '주머니 속 물리 놀이터',
   menuWorldSection: '세계',
   menuCreateSection: '만들기',
@@ -624,10 +624,10 @@ const KO = {
   worldsFooter: '자동 저장이 현재 세계를 최신으로 유지해요.',
   experimentsFooter: '시작점이 필요할 때 장면을 불러와 바꿔 보세요.',
   challengeFooter: '도전은 선택 사항이에요. 언제든 나갈 수 있어요.',
-  importLabel: '포켓 샌드박스 JSON 파일 가져오기',
+  importLabel: '모래와 불꽃 JSON 파일 가져오기',
   fileTooLarge: '미니앱 세계로 쓰기에는 파일이 너무 커요.',
   helpTitle: '놀이 방법',
-  helpIntro: '포켓 샌드박스는 작은 낙하 샌드 장난감이에요. 캔버스에 물질을 떨어뜨리면 떨어지고, 흐르고, 타고, 얼고, 반응해요.',
+  helpIntro: '모래와 불꽃은 작은 낙하 샌드 장난감이에요. 캔버스에 물질을 떨어뜨리면 떨어지고, 흐르고, 타고, 얼고, 반응해요.',
   helpTip1Title: '그리기',
   helpTip1: '캔버스를 드래그해 칠해요. 트레이에서 물질을 고르고 브러시, 선, 사각형, 원, 채우기, 스포이드를 선택하세요.',
   helpTip2Title: '고전 조합',
@@ -643,8 +643,8 @@ const KO = {
   helpTip7Title: '단축키',
   helpTip7: '1–7 도구, Space 재생/정지, [ ] 붓 크기, Ctrl/Cmd+Z 실행 취소, Shift+Ctrl/Cmd+Z 다시 실행.',
   helpPrivacy: '계정, 광고, 추적, 네트워크 요청이 없어요. 모든 것이 이 기기에 남아요.',
-  aboutTitle: '포켓 샌드박스 정보',
-  aboutP1: '포켓 샌드박스는 Open Mini Apps를 위해 만든 독창적인 낙하 샌드 놀이예요. Sandspiel(MIT), The Powder Toy(GPL-3.0), Sandboxels(R74n Content License)에서 영감을 받았지만, 원본 코드나 자산, 반응표는 사용하지 않았어요. 모든 물질, 규칙, 장면, 아이콘은 직접 만들었어요.',
+  aboutTitle: '모래와 불꽃 정보',
+  aboutP1: '모래와 불꽃은 Open Mini Apps를 위해 만든 독창적인 낙하 샌드 놀이예요. Sandspiel(MIT), The Powder Toy(GPL-3.0), Sandboxels(R74n Content License)에서 영감을 받았지만, 원본 코드나 자산, 반응표는 사용하지 않았어요. 모든 물질, 규칙, 장면, 아이콘은 직접 만들었어요.',
   aboutP2: '시뮬레이션은 타입 배열 기반의 결정론적 세포 자동자예요. requestAnimationFrame 안에서 고정 틱으로 돌고, 하나의 ImageData 버퍼로 그리며, 앱이 가려지면 멈춰요.',
   aboutP3: '앱 전체가 오프라인으로 동작해요. 세계, 도전 진행, 썸네일은 미니앱 전용 IndexedDB에 저장돼요. 필요할 때 JSON이나 PNG로 내보내세요.',
   aboutLicense: 'Open Mini Apps · 런타임 1 · 네트워크 없음 · 데이터 수집 없음',

@@ -1,6 +1,6 @@
 export const STRINGS = {
   en: {
-    title: 'Number Merge',
+    title: 'Double Up Tiles',
     subtitle: 'Swipe to slide the tiles. Equal numbers merge into their sum.',
     score: 'Score',
     best: 'Best',
@@ -29,7 +29,7 @@ export const STRINGS = {
     moveButtons: 'Slide',
   },
   ko: {
-    title: '숫자 합치기',
+    title: '더블업 타일',
     subtitle: '밀어서 타일을 옮기세요. 같은 숫자는 더해져 하나가 돼요.',
     score: '점수',
     best: '최고',

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.split",
   "slug": "split",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": {
     "en": "Split",
     "ko": "더치페이"
@@ -15,8 +15,8 @@
     "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
-    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "finance",
   "tags": [
@@ -40,11 +40,11 @@
   "icon": {
     "symbol": "divide.circle",
     "tint": "#15803D",
-    "url": "apps/com.sobabear.split/1.1.1/web/icon.svg"
+    "url": "apps/com.sobabear.split/1.1.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.split/1.1.1/screenshots/1-even.webp",
-    "apps/com.sobabear.split/1.1.1/screenshots/2-by-item.webp"
+    "apps/com.sobabear.split/1.1.2/screenshots/1-even.webp",
+    "apps/com.sobabear.split/1.1.2/screenshots/2-by-item.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -62,13 +62,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-08T10:47:58.040Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.split/1.1.1/package.zip",
-    "size": 20730,
-    "sha256": "76efc6ccc2eb678a1938445b05f698d43c1ca57c2e4453b1d4fc6edd873f36b7",
-    "unpackedSize": 58251,
+    "url": "apps/com.sobabear.split/1.1.2/package.zip",
+    "size": 48793,
+    "sha256": "2f2b9ab125a3a04a28ad6ae8682be68e4733d7ece4136720738c218a74372060",
+    "unpackedSize": 95674,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.split/1.1.1/web/index.html"
+  "webUrl": "apps/com.sobabear.split/1.1.2/web/index.html"
 }

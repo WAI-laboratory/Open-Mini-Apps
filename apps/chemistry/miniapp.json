@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.chemistry",
   "slug": "chemistry",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Periodic Table & Chemistry",
     "ko": "주기율표·화학"
@@ -16,8 +16,8 @@
     "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
   },
   "releaseNotes": {
-    "en": "Updated store screenshots.",
-    "ko": "스토어 스크린샷을 업데이트했어요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "education",
   "tags": [

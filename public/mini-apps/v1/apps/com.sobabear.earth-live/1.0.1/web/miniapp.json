@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.earth-live",
+  "version": "1.0.1",
+  "entry": "index.html",
+  "runtime": 1,
+  "offline": "partial",
+  "network": [
+    "https://earthquake.usgs.gov",
+    "https://eonet.gsfc.nasa.gov",
+    "https://gibs.earthdata.nasa.gov",
+    "https://sobabear.com"
+  ],
+  "permissions": [],
+  "minimumHostVersion": "8.14.0"
+}

@@ -1,25 +1,27 @@
 {
   "id": "com.sobabear.pocketsandbox",
   "slug": "pocket-sandbox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
-    "en": "Pocket Sandbox",
-    "ko": "포켓 샌드박스"
+    "en": "Sand & Sparks",
+    "ko": "모래와 불꽃"
   },
   "subtitle": {
-    "en": "Pour, burn, freeze, grow",
-    "ko": "붓고, 태우고, 얼리고, 키우기"
+    "en": "A falling-sand sandbox with 29 materials",
+    "ko": "29가지 물질로 노는 낙하 샌드박스"
   },
   "description": {
     "en": "A pocket-sized falling-sand toy for anyone who likes to poke at a world and see what happens. Pour 29 materials onto a pixel canvas and watch them fall, flow, burn, freeze, grow and react: lava turns water into steam and stone, sand melts into glass, electricity runs through metal and water, and seeds sprout into forests. Load one of eight experiments, take on a short challenge, or start with a blank world. Everything runs offline on this device, with your worlds, thumbnails and challenge progress saved locally. No account, ads, tracking or network access.",
     "ko": "세계를 콕 찔러 보고 어떤 일이 벌어지는지 지켜보는 걸 좋아하는 사람을 위한 주머니 속 낙하 샌드 장난감이에요. 29가지 물질을 픽셀 캔버스에 부으면 떨어지고, 흐르고, 타고, 얼고, 자라고, 반응해요. 용암은 물을 증기와 돌로 바꾸고, 모래는 유리가 되고, 전기는 금속과 물을 따라 흐르고, 씨앗은 숲으로 자라요. 여덟 가지 실험 중 하나를 열거나 짧은 도전을 해 보거나 빈 세계에서 시작하세요. 모든 것이 이 기기에서 오프라인으로 동작하고, 세계와 썸네일, 도전 진행이 로컬에 저장돼요. 계정, 광고, 추적, 네트워크 접속이 없습니다."
   },
   "releaseNotes": {
-    "en": "First release: 29 materials, eight experiments, six challenges, multiple local worlds, JSON/PNG export and three visualization modes.",
-    "ko": "첫 버전: 29가지 물질, 8가지 실험, 6가지 도전, 여러 로컬 세계, JSON/PNG 내보내기, 3가지 시각화 모드."
+    "en": "New title and a new illustrated web icon.",
+    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
   },
   "category": "games",
   "tags": [
+    "Pocket Sandbox",
+    "포켓 샌드박스",
     "sandbox",
     "falling sand",
     "physics",
@@ -52,16 +54,16 @@
   "icon": {
     "symbol": "square.grid.3x3.fill",
     "tint": "#7EF0C9",
-    "url": "apps/com.sobabear.pocketsandbox/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.pocketsandbox/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/1-volcano.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/2-forest.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/3-temperature.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/4-experiments.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/5-challenges.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/6-worlds.webp",
-    "apps/com.sobabear.pocketsandbox/1.0.0/screenshots/7-circuit-landscape.webp"
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/1-volcano.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/2-forest.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/3-temperature.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/4-experiments.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/5-challenges.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/6-worlds.webp",
+    "apps/com.sobabear.pocketsandbox/1.0.1/screenshots/7-circuit-landscape.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -79,13 +81,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T09:34:26.503Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.pocketsandbox/1.0.0/package.zip",
-    "size": 91122,
-    "sha256": "bcfa01ad13dbd97ab12c383fb3b171f59498bbac53ee3fac4f3ce0d229c6de44",
-    "unpackedSize": 329286,
+    "url": "apps/com.sobabear.pocketsandbox/1.0.1/package.zip",
+    "size": 102143,
+    "sha256": "d2bc4ea19bd85c355f74bfae5cbd212952ce1662b55c22359cdfb6012faf4446",
+    "unpackedSize": 342799,
     "files": 21
   },
-  "webUrl": "apps/com.sobabear.pocketsandbox/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketsandbox/1.0.1/web/index.html"
 }

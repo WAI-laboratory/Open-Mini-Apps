@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.units",
   "slug": "units",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": { "en": "Units", "ko": "단위 변환" },
   "subtitle": { "en": "Length, weight, temperature, currency", "ko": "길이, 무게, 온도, 환율" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
   },
   "releaseNotes": {
-    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
-    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "utilities",
   "tags": ["convert", "converter", "unit", "currency", "exchange rate", "pyeong", "temperature", "단위", "변환", "환율", "평"],

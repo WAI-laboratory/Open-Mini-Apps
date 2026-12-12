@@ -1,6 +1,6 @@
 export const STRINGS = {
   en: {
-    title: 'Chess',
+    title: 'Crown & Rook Chess',
     subtitle: 'Play the computer or a friend on one phone.',
     white: 'White',
     black: 'Black',
@@ -62,7 +62,7 @@ export const STRINGS = {
     rules: 'Every rule is in: castling, en passant, promotion, and draws by stalemate, repetition, the 50-move rule and lack of material.',
   },
   ko: {
-    title: '체스',
+    title: '왕과 룩: 체스',
     subtitle: '컴퓨터나 친구와 한 휴대폰으로 두세요.',
     white: '백',
     black: '흑',

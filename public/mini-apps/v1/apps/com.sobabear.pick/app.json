@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.pick",
   "slug": "pick",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "name": {
     "en": "Pick",
     "ko": "뽑기"
@@ -15,8 +15,8 @@
     "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Number draws start at one number from 1 to 100, and the examples are easier to pick from.",
-    "ko": "영어 화면의 기본값과 예시를 미국에 맞췄어요. 한국어 화면은 그대로 로또(1~45 중 6개)로 시작해요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "lifestyle",
   "tags": [
@@ -44,11 +44,11 @@
   "icon": {
     "symbol": "die.face.5",
     "tint": "#6D28D9",
-    "url": "apps/com.sobabear.pick/1.1.0/web/icon.svg"
+    "url": "apps/com.sobabear.pick/1.1.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pick/1.1.0/screenshots/1-numbers.webp",
-    "apps/com.sobabear.pick/1.1.0/screenshots/2-teams.webp"
+    "apps/com.sobabear.pick/1.1.2/screenshots/1-numbers.webp",
+    "apps/com.sobabear.pick/1.1.2/screenshots/2-teams.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -66,13 +66,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-04T06:23:43.907Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.pick/1.1.0/package.zip",
-    "size": 17597,
-    "sha256": "0d01d91a181f37d82b4abc9921daf0b2cabf487d44b19395be6965c0c78bb451",
-    "unpackedSize": 48646,
+    "url": "apps/com.sobabear.pick/1.1.2/package.zip",
+    "size": 47182,
+    "sha256": "44a6025b5c8c6dbd8bd8d6e004514ba1ef7256dc596838bc9fe0444c7ad17f27",
+    "unpackedSize": 89949,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.pick/1.1.0/web/index.html"
+  "webUrl": "apps/com.sobabear.pick/1.1.2/web/index.html"
 }

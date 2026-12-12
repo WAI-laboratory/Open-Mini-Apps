@@ -1,25 +1,27 @@
 {
   "id": "com.sobabear.numbermerge",
   "slug": "number-merge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
-    "en": "Number Merge",
-    "ko": "숫자 합치기"
+    "en": "Double Up Tiles",
+    "ko": "더블업 타일"
   },
   "subtitle": {
-    "en": "Slide tiles and merge equal numbers",
-    "ko": "타일을 밀어 같은 숫자를 합치는 퍼즐"
+    "en": "Slide and merge matching numbers",
+    "ko": "같은 숫자를 밀어서 합치는 퍼즐"
   },
   "description": {
     "en": "A quick sliding-tile puzzle for spare minutes. Swipe to move every tile at once; two equal numbers that meet merge into their sum, and a new tile appears after each move. Keep the board from filling up and build the biggest tile you can. Play on 4 × 4, a roomier 5 × 5 or 6 × 6, undo a slip, and beat your best score for each size. It saves your game, and works offline with no ads or accounts.",
     "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "First release.",
-    "ko": "첫 출시."
+    "en": "New title and a new illustrated web icon.",
+    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
   },
   "category": "games",
   "tags": [
+    "Number Merge",
+    "숫자 합치기",
     "game",
     "games",
     "puzzle",
@@ -41,11 +43,11 @@
   "icon": {
     "symbol": "square.grid.3x3.fill",
     "tint": "#2479BD",
-    "url": "apps/com.sobabear.numbermerge/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.numbermerge/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.numbermerge/1.0.0/screenshots/1-play.webp",
-    "apps/com.sobabear.numbermerge/1.0.0/screenshots/2-big-board.webp"
+    "apps/com.sobabear.numbermerge/1.0.1/screenshots/1-play.webp",
+    "apps/com.sobabear.numbermerge/1.0.1/screenshots/2-big-board.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -63,13 +65,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-08T06:49:40.700Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.numbermerge/1.0.0/package.zip",
-    "size": 18947,
-    "sha256": "03cf474227d95df74dfc248b40396281e8685f3d150545db29a74c8250185482",
-    "unpackedSize": 50393,
+    "url": "apps/com.sobabear.numbermerge/1.0.1/package.zip",
+    "size": 52419,
+    "sha256": "1ca1bc7e923e8ff5602328ef0540111ae607bbebda77dd40af63177e96e14cf8",
+    "unpackedSize": 94404,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.numbermerge/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.numbermerge/1.0.1/web/index.html"
 }

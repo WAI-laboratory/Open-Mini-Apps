@@ -1,6 +1,6 @@
 export const STRINGS = {
   en: {
-    title: "Knight's Life",
+    title: "A Knight from Nothing",
     subtitle: 'From beggar to legend, one life at a time.',
     jobs: 'Jobs',
     skills: 'Skills',
@@ -228,7 +228,7 @@ export const STRINGS = {
     'tip.Library': 'Shelves of books on everything from life skills to complex spells.',
   },
   ko: {
-    title: '기사의 일생',
+    title: '맨손에서 기사로',
     subtitle: '거지에서 전설까지, 한 생애씩.',
     jobs: '직업',
     skills: '기술',

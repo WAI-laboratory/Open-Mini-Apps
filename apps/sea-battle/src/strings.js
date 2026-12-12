@@ -1,6 +1,6 @@
 export const STRINGS = {
   en: {
-    title: 'Sea Battle',
+    title: 'Fleet Hunt',
     subtitle: 'Sink the computer’s fleet before it sinks yours.',
     carrier: 'Carrier',
     battleship: 'Battleship',
@@ -55,7 +55,7 @@ export const STRINGS = {
     source: 'Source',
   },
   ko: {
-    title: '해전',
+    title: '함대 추적',
     subtitle: '컴퓨터의 함대를 먼저 모두 침몰시키세요.',
     carrier: '항공모함',
     battleship: '전함',

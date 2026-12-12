@@ -1,0 +1,243 @@
+:root {
+  --accent: #0b5cad;
+  --water: #dbeafe;
+  --water-line: rgba(11, 92, 173, 0.16);
+  --ship: #475569;
+  --hit: #dc2626;
+  --sunk: #7f1d1d;
+  --miss: #64748b;
+  --last: #f59e0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #60a5fa;
+    --on-accent: #001b3d;
+    --water: #0f2744;
+    --water-line: rgba(96, 165, 250, 0.18);
+    --ship: #94a3b8;
+    --hit: #f87171;
+    --sunk: #b91c1c;
+    --miss: #94a3b8;
+    --last: #fbbf24;
+  }
+}
+
+.center {
+  text-align: center;
+}
+
+/* Fleet roster */
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.ship-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ship-chip.placed {
+  opacity: 0.75;
+}
+.ship-chip .check {
+  color: var(--success);
+  font-weight: 700;
+}
+.ship-chip[aria-pressed='true'] .check {
+  color: inherit;
+}
+.pips {
+  display: inline-flex;
+  gap: 2px;
+}
+.pips i {
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.controls .mk-segments {
+  flex: 1;
+  margin: 0;
+}
+.control-label {
+  color: var(--muted);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.mk-actions.three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 8px;
+}
+
+/* Boards */
+.board-card {
+  padding: 10px 10px 12px;
+  margin: 12px 0;
+}
+.board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 2px 8px 22px;
+}
+.board-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.board {
+  --axis: 18px;
+  display: grid;
+  grid-template-columns: var(--axis) repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.board.small {
+  max-width: 260px;
+  margin: 0 auto;
+  --axis: 14px;
+}
+.axis,
+.corner {
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.board.small .axis {
+  font-size: 0.58rem;
+}
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--water-line);
+  border-radius: 4px;
+  background: var(--water);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.cell:not(:disabled):active {
+  filter: brightness(0.92);
+}
+.cell.ship {
+  background: var(--ship);
+  border-color: transparent;
+}
+.cell.hit {
+  background: var(--hit);
+  border-color: transparent;
+}
+.cell.hit::after,
+.cell.sunk::after {
+  content: '✕';
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.board.small .cell.hit::after,
+.board.small .cell.sunk::after {
+  font-size: 0.6rem;
+}
+.cell.sunk {
+  background: var(--sunk);
+  border-color: transparent;
+}
+.dot {
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--miss);
+}
+.cell.last {
+  outline: 2px solid var(--last);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+/* Battle status */
+.status {
+  margin: 12px 0 0;
+  min-height: 3em;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 500;
+}
+.status p {
+  margin: 0;
+}
+.status .note-player {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.status.busy {
+  color: var(--muted);
+}
+.result {
+  margin-top: 12px;
+  text-align: center;
+}
+.result h2 {
+  margin: 4px 0;
+}
+.result.won h2 {
+  color: var(--success);
+}
+.result p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* Record */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+  padding: 12px 8px;
+}
+.stat {
+  display: grid;
+  gap: 2px;
+}
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.credit {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.78rem;
+}
+.credit a {
+  color: var(--accent);
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.ip",
   "slug": "ip",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "IP & Subnet",
     "ko": "IP·서브넷"
@@ -16,8 +16,8 @@
     "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
   },
   "releaseNotes": {
-    "en": "Updated store screenshots.",
-    "ko": "스토어 스크린샷을 업데이트했어요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "developer",
   "tags": [

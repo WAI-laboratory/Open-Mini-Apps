@@ -75,12 +75,8 @@ export function icon(name, size = 20) {
   return svg;
 }
 
-/** The little 3×3 pixel mark used in the top bar and the app icon. */
 export function brandMark() {
-  const colors = ['#7ef0c9', '#ffd166', '#79c8ff', '#ff8d6b', '#e9f7f0', '#8be0b3', '#b9a7ff', '#ffb26b', '#56c6e8'];
-  const mark = h('span', { class: 'ps-logo', 'aria-hidden': 'true' });
-  for (const color of colors) mark.append(h('i', { style: `--pixel:${color}` }));
-  return mark;
+  return h('img', { class: 'ps-logo', src: 'icon.svg', alt: '', width: 24, height: 24 });
 }
 
 export function iconButton(name, label, onclick, extra = {}) {

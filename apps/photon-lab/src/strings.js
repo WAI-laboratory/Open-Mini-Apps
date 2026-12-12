@@ -5,7 +5,7 @@
  */
 export const STRINGS = {
   en: {
-    title: 'Photon Lab',
+    title: 'Mirror Circuit',
     subtitle: 'Guide single photons with mirrors, beam splitters and sugar.',
     levelOf: 'Level {n} of {total}',
     levels: 'Levels',
@@ -161,7 +161,7 @@ export const STRINGS = {
   },
 
   ko: {
-    title: '광자 실험실',
+    title: '빛의 미로',
     subtitle: '거울, 빔 분할기, 설탕으로 광자 하나를 길들여 보세요.',
     levelOf: '{total}단계 중 {n}단계',
     levels: '단계',

@@ -1,6 +1,9 @@
 export const STRINGS = {
   en: {
-    title: 'Borderfall',
+    title: 'Borderfall: Conquest',
+    wordmark: 'BORDER',
+    wordmarkAccent: 'FALL',
+    edition: 'Conquest',
     nativeTitle: 'Borderfall',
     tagline: 'Take the land. Hold the line.',
     subtitle: 'A territorial conquest game of growth, geography and nerve.',
@@ -315,7 +318,10 @@ export const STRINGS = {
     noSave: 'No saved match.',
   },
   ko: {
-    title: '국경의 몰락',
+    title: '보더폴: 영토 전쟁',
+    wordmark: '보더',
+    wordmarkAccent: '폴',
+    edition: '영토 전쟁',
     nativeTitle: 'Borderfall',
     tagline: '땅을 차지하고, 선을 지켜라.',
     subtitle: '성장과 지형, 그리고 담력으로 벌이는 영토 정복 게임.',

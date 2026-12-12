@@ -129,52 +129,7 @@ a {
 /* ---------- Brand mark ---------- */
 
 .bf-mark {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: #111b23;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
-  flex: 0 0 auto;
-}
-.bf-mark-land {
-  position: absolute;
-  background: #7ad4c8;
-  opacity: 0.95;
-}
-.bf-mark-a {
-  left: 4px;
-  top: 7px;
-  width: 25px;
-  height: 21px;
-  clip-path: polygon(0 35%, 38% 0, 100% 22%, 84% 100%, 24% 82%);
-}
-.bf-mark-b {
-  right: 3px;
-  bottom: 5px;
-  width: 22px;
-  height: 20px;
-  background: #3d9be9;
-  clip-path: polygon(22% 0, 100% 24%, 78% 100%, 0 76%);
-}
-.bf-mark-c {
-  left: 5px;
-  bottom: 4px;
-  width: 14px;
-  height: 11px;
-  background: #e2b45e;
-  clip-path: polygon(0 24%, 70% 0, 100% 78%, 18% 100%);
-}
-.bf-mark-front {
-  position: absolute;
-  left: 50%;
-  top: -12%;
-  width: 2px;
-  height: 124%;
-  background: rgba(255, 255, 255, 0.75);
-  transform: rotate(28deg);
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+  display: block;
 }
 
 /* ---------- Home ---------- */
@@ -260,6 +215,13 @@ a {
 }
 :root[data-bf-theme='light'] .bf-wordmark span {
   color: #267a86;
+}
+.bf-wordmark-edition {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: normal;
 }
 .bf-tagline {
   margin: 8px 0 0;

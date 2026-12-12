@@ -292,17 +292,6 @@ function updateProfile(result) {
 
 // MARK: - Shared bits
 
-function brandMark(extraClass = '') {
-  return h(
-    'div',
-    { class: `bf-mark ${extraClass}`.trim(), 'aria-hidden': 'true' },
-    h('span', { class: 'bf-mark-land bf-mark-a' }),
-    h('span', { class: 'bf-mark-land bf-mark-b' }),
-    h('span', { class: 'bf-mark-land bf-mark-c' }),
-    h('span', { class: 'bf-mark-front' }),
-  );
-}
-
 function localizedName(player) {
   if (!player) return t('unknown');
   return player.isHuman ? t('yourRealm') : player.name;
@@ -467,9 +456,12 @@ function showHome() {
       h(
         'header',
         { class: 'bf-home-header' },
-        brandMark(),
+        h('img', { class: 'bf-mark', src: 'icon.svg', alt: '', width: 44, height: 44 }),
         h('p', { class: 'bf-eyebrow' }, t('subtitle')),
-        h('h1', { class: 'bf-wordmark' }, 'BORDER', h('span', null, 'FALL')),
+        h('h1', { class: 'bf-wordmark', 'aria-label': t('title') },
+          t('wordmark'), h('span', null, t('wordmarkAccent')),
+          h('small', { class: 'bf-wordmark-edition' }, t('edition')),
+        ),
         h('p', { class: 'bf-tagline' }, t('tagline')),
       ),
       continueCard,

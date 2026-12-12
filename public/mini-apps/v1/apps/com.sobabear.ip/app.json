@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.ip",
   "slug": "ip",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "IP & Subnet",
     "ko": "IP·서브넷"
@@ -15,8 +15,8 @@
     "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
   },
   "releaseNotes": {
-    "en": "Updated store screenshots.",
-    "ko": "스토어 스크린샷을 업데이트했어요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "developer",
   "tags": [
@@ -34,11 +34,11 @@
   "icon": {
     "symbol": "network",
     "tint": "#2563EB",
-    "url": "apps/com.sobabear.ip/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.ip/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.ip/1.0.1/screenshots/1-light.webp",
-    "apps/com.sobabear.ip/1.0.1/screenshots/2-dark.webp"
+    "apps/com.sobabear.ip/1.0.2/screenshots/1-light.webp",
+    "apps/com.sobabear.ip/1.0.2/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -56,13 +56,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-08T04:58:01.978Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.ip/1.0.1/package.zip",
-    "size": 16845,
-    "sha256": "4cc02ad7bc2f3ac3d036f1504b0392cbb5bf44dc7c93c8f7080091f1fecdc9a0",
-    "unpackedSize": 45996,
+    "url": "apps/com.sobabear.ip/1.0.2/package.zip",
+    "size": 33923,
+    "sha256": "9246649aa0b9dc6e7280027196af4d0632b5976403752b7d34fbf17c4facf0be",
+    "unpackedSize": 68516,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.ip/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.ip/1.0.2/web/index.html"
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.split",
   "slug": "split",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": { "en": "Split", "ko": "더치페이" },
   "subtitle": { "en": "Split the bill, evenly or by item", "ko": "N분의 1, 또는 먹은 만큼 나누기" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Opens reliably in every language, and data saved on the website stays with this app.",
-    "ko": "모든 언어에서 안정적으로 열리고, 웹사이트에서 저장한 데이터가 이 앱에만 보관돼요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "finance",
   "tags": [

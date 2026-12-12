@@ -2,25 +2,26 @@
   "schemaVersion": 1,
   "id": "com.sobabear.borderfall",
   "slug": "borderfall",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "name": {
-    "en": "Borderfall",
-    "ko": "국경의 몰락"
+    "en": "Borderfall: Conquest",
+    "ko": "보더폴: 영토 전쟁"
   },
   "subtitle": {
-    "en": "A territorial conquest strategy game against local AI",
-    "ko": "로컬 AI와 벌이는 영토 정복 전략 게임"
+    "en": "Offline territory conquest against up to eight rivals",
+    "ko": "최대 8개 세력과 겨루는 오프라인 영토 정복 전략 게임"
   },
   "description": {
-    "en": "Take the land, hold the line. Borderfall is a single-player territorial conquest game on a procedurally generated world: choose a capital, spread across neutral ground, and fight up to eight AI realms for the map. Grow troops and gold, build cities, ports, factories, defense posts and missile silos, run trade routes, launch naval landings and nukes, and use five-minute alliances before someone betrays you. Quick Play, a full Custom setup, four historical campaigns (Mongol Empire, Roman Empire, Medieval Europe, World Conquest) and a sandbox are included. Every match runs entirely on the device, saves automatically, works offline with no account or ads, and fits the same screen in portrait and landscape. Its rules are inspired by OpenFront.io; the code, maps and art here are original and unaffiliated.",
-    "ko": "땅을 차지하고, 선을 지켜라. 국경의 몰락은 절차적으로 생성되는 세계에서 벌어지는 1인 영토 정복 전략 게임이에요. 수도를 고르고 중립 땅으로 퍼진 뒤, 최대 여덟 개의 AI 세력과 지도를 두고 싸우세요. 병력과 금화를 키우고 도시, 항구, 공장, 방어 초소, 미사일 사일로를 지으며 교역로와 해상 상륙, 핵무기, 5분 동맹과 배신을 활용할 수 있어요. 빠른 시작, 사용자 설정, 네 개의 역사 캠페인(몽골 제국, 로마 제국, 중세 유럽, 세계 정복), 샌드박스가 들어 있어요. 모든 게임은 기기 안에서만 돌아가고 자동 저장되며, 계정이나 광고 없이 오프라인으로 동작하고 세로와 가로 화면에 맞춰져요. 규칙은 OpenFront.io에서 영감을 받았고 코드와 지도, 그림은 이 앱을 위해 새로 만들었으며 OpenFront와 제휴하지 않았어요."
+    "en": "Take the land, hold the line. Borderfall: Conquest is a single-player territorial conquest game on a procedurally generated world: choose a capital, spread across neutral ground, and fight up to eight AI realms for the map. Grow troops and gold, build cities, ports, factories, defense posts and missile silos, run trade routes, launch naval landings and nukes, and use five-minute alliances before someone betrays you. Quick Play, a full Custom setup, four historical campaigns (Mongol Empire, Roman Empire, Medieval Europe, World Conquest) and a sandbox are included. Every match runs entirely on the device, saves automatically, works offline with no account or ads, and fits the same screen in portrait and landscape. Its rules are inspired by OpenFront.io; the code, maps and art here are original and unaffiliated.",
+    "ko": "땅을 차지하고, 선을 지켜라. 보더폴: 영토 전쟁은 절차적으로 생성되는 세계에서 벌어지는 1인 영토 정복 전략 게임이에요. 수도를 고르고 중립 땅으로 퍼진 뒤, 최대 여덟 개의 AI 세력과 지도를 두고 싸우세요. 병력과 금화를 키우고 도시, 항구, 공장, 방어 초소, 미사일 사일로를 지으며 교역로와 해상 상륙, 핵무기, 5분 동맹과 배신을 활용할 수 있어요. 빠른 시작, 사용자 설정, 네 개의 역사 캠페인(몽골 제국, 로마 제국, 중세 유럽, 세계 정복), 샌드박스가 들어 있어요. 모든 게임은 기기 안에서만 돌아가고 자동 저장되며, 계정이나 광고 없이 오프라인으로 동작하고 세로와 가로 화면에 맞춰져요. 규칙은 OpenFront.io에서 영감을 받았고 코드와 지도, 그림은 이 앱을 위해 새로 만들었으며 OpenFront와 제휴하지 않았어요."
   },
   "releaseNotes": {
-    "en": "First release: Quick Play, Custom, four campaigns and a sandbox against up to eight local AI realms, with cities, ports, factories, defense posts, silos, trade, naval landings, nukes and alliances. Runs offline with autosave.",
-    "ko": "첫 출시: 최대 여덟 개의 로컬 AI 세력을 상대로 빠른 시작, 사용자 설정, 네 개의 캠페인, 샌드박스를 즐겨요. 도시, 항구, 공장, 방어 초소, 사일로, 교역, 해상 상륙, 핵무기, 동맹이 들어 있어요. 오프라인에서 자동 저장돼요."
+    "en": "New title and a new illustrated web icon.",
+    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
   },
   "category": "games",
   "tags": [
+    "Borderfall", "국경의 몰락",
     "game",
     "games",
     "strategy",

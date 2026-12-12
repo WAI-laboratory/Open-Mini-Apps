@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "com.sobabear.earth-live",
   "slug": "earth-live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": { "en": "Earth Live", "ko": "어스 라이브" },
   "subtitle": { "en": "Global natural event monitor", "ko": "전 세계 자연 현상 모니터" },
   "description": {
     "en": "For anyone following earthquakes, wildfires, volcanoes, storms, floods and other natural events around the world: explore the latest available events on one map, filter them by category, region, magnitude and date, and open the official report from the agency that published each one. Insights show how the selected dataset breaks down; saved views and a recent-event cache keep your places and the last data available offline. Data comes from USGS and NASA EONET. This is an informational visualization, not an emergency warning or evacuation system.",
     "ko": "전 세계의 지진, 산불, 화산, 폭풍, 홍수 등 자연 현상을 살펴보는 사람을 위한 앱입니다. 최신 제공 이벤트를 한 장의 지도에서 보고, 분류·지역·규모·기간으로 필터링한 뒤 각 이벤트를 발표한 기관의 공식 보고서로 이동할 수 있어요. 통계는 현재 선택한 데이터셋의 구성을 보여주고, 저장한 화면과 최근 이벤트 캐시는 오프라인에서도 남습니다. 데이터는 USGS와 NASA EONET에서 가져옵니다. 정보 제공용 시각화이며 긴급 경보나 대피 시스템이 아닙니다."
   },
-  "releaseNotes": { "en": "First release: a map of recent earthquakes and natural events, with filters, insights, saved views and an offline cache.", "ko": "첫 버전: 최근 지진과 자연 현상 지도, 필터, 통계, 저장한 화면, 오프라인 캐시." },
+  "releaseNotes": { "en": "A new illustrated icon for the web catalog.", "ko": "웹 카탈로그 아이콘을 새로 디자인했어요." },
   "category": "education",
   "tags": [
     "earthquake",

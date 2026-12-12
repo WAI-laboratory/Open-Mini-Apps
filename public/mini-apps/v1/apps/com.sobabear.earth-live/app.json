@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.earth-live",
   "slug": "earth-live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Earth Live",
     "ko": "어스 라이브"
@@ -15,8 +15,8 @@
     "ko": "전 세계의 지진, 산불, 화산, 폭풍, 홍수 등 자연 현상을 살펴보는 사람을 위한 앱입니다. 최신 제공 이벤트를 한 장의 지도에서 보고, 분류·지역·규모·기간으로 필터링한 뒤 각 이벤트를 발표한 기관의 공식 보고서로 이동할 수 있어요. 통계는 현재 선택한 데이터셋의 구성을 보여주고, 저장한 화면과 최근 이벤트 캐시는 오프라인에서도 남습니다. 데이터는 USGS와 NASA EONET에서 가져옵니다. 정보 제공용 시각화이며 긴급 경보나 대피 시스템이 아닙니다."
   },
   "releaseNotes": {
-    "en": "First release: a map of recent earthquakes and natural events, with filters, insights, saved views and an offline cache.",
-    "ko": "첫 버전: 최근 지진과 자연 현상 지도, 필터, 통계, 저장한 화면, 오프라인 캐시."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "education",
   "tags": [
@@ -45,14 +45,14 @@
   "icon": {
     "symbol": "globe.americas.fill",
     "tint": "#0F766E",
-    "url": "apps/com.sobabear.earth-live/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.earth-live/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.earth-live/1.0.0/screenshots/1-events-light.webp",
-    "apps/com.sobabear.earth-live/1.0.0/screenshots/2-events-dark.webp",
-    "apps/com.sobabear.earth-live/1.0.0/screenshots/3-details-light.webp",
-    "apps/com.sobabear.earth-live/1.0.0/screenshots/4-satellite-light.webp",
-    "apps/com.sobabear.earth-live/1.0.0/screenshots/5-insights-dark.webp"
+    "apps/com.sobabear.earth-live/1.0.1/screenshots/1-events-light.webp",
+    "apps/com.sobabear.earth-live/1.0.1/screenshots/2-events-dark.webp",
+    "apps/com.sobabear.earth-live/1.0.1/screenshots/3-details-light.webp",
+    "apps/com.sobabear.earth-live/1.0.1/screenshots/4-satellite-light.webp",
+    "apps/com.sobabear.earth-live/1.0.1/screenshots/5-insights-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -75,13 +75,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-08T05:07:56.909Z",
+  "publishedAt": "2026-12-12T10:42:53.216Z",
   "package": {
-    "url": "apps/com.sobabear.earth-live/1.0.0/package.zip",
-    "size": 776309,
-    "sha256": "590d8679579e0b8820c79d017ff022a4a9df0619d6f9d3418c69d586e65b5f5e",
-    "unpackedSize": 1932627,
+    "url": "apps/com.sobabear.earth-live/1.0.1/package.zip",
+    "size": 801730,
+    "sha256": "00c1f87065b8cebce95222652a564cf607f4a4b5dd18cf5943fa614b3e1d835d",
+    "unpackedSize": 1965616,
     "files": 21
   },
-  "webUrl": "apps/com.sobabear.earth-live/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.earth-live/1.0.1/web/index.html"
 }

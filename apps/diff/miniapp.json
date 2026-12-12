@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.diff",
   "slug": "diff",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Diff & Compare",
     "ko": "텍스트 비교"
@@ -16,8 +16,8 @@
     "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "Updated store screenshots.",
-    "ko": "스토어 스크린샷을 업데이트했어요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "developer",
   "tags": [

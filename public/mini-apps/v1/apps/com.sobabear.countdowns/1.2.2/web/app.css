@@ -1,0 +1,83 @@
+:root {
+  --accent: #c2410c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #fb8a4c;
+    --on-accent: #2a0d00;
+  }
+}
+
+.event {
+  min-height: 64px;
+}
+.event-emoji {
+  font-size: 1.6rem;
+  width: 36px;
+  text-align: center;
+  flex: 0 0 auto;
+}
+.event-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  text-align: end;
+}
+.d-label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.event.now .d-label {
+  color: var(--success);
+}
+.event.past .d-label {
+  color: var(--muted);
+}
+.event.counting .d-label {
+  color: var(--accent);
+}
+.options {
+  padding: 4px 16px 10px;
+}
+.emoji-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+.emoji-picker button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: 1.3rem;
+}
+.emoji-picker button[aria-checked='true'] {
+  border: 2px solid var(--accent);
+  background: var(--surface-2);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pair .mk-field {
+  margin: 6px 0;
+  min-width: 0;
+}
+.calc-result {
+  display: block;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 8px;
+}
+input[type='date'].mk-input {
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: start;
+}

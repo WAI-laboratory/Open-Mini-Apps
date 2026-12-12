@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.borderfall",
+  "version": "1.1.5",
+  "entry": "index.html",
+  "runtime": 1,
+  "offline": "full",
+  "network": [],
+  "permissions": [],
+  "minimumHostVersion": "8.14.0"
+}

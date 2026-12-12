@@ -2,16 +2,17 @@
   "schemaVersion": 1,
   "id": "com.sobabear.collider",
   "slug": "collider",
-  "version": "1.0.0",
-  "name": { "en": "Collider Clicker", "ko": "입자 가속기 클리커" },
-  "subtitle": { "en": "An idle game about real particle physics", "ko": "진짜 입자물리를 배우는 방치형 게임" },
+  "version": "1.0.1",
+  "name": { "en": "Collider Tycoon", "ko": "콜라이더 타이쿤" },
+  "subtitle": { "en": "Run a particle lab in this idle game", "ko": "입자 연구소를 운영하는 방치형 게임" },
   "description": {
     "en": "Tap a particle detector to collect data, then use it to rediscover the Standard Model: CP violation, the J/ψ, the top quark and finally the Higgs boson. Discoveries earn reputation, reputation brings in funding, and funding hires students, postdocs and Nobel laureates who collect data for you. Every discovery opens a short article about the real physics and the people behind it, with more to read as you research further. Good for curious kids, students and anyone who liked physics class. No ads, works offline. Based on Particle Clicker, made at CERN Webfest 2014 (MIT License).",
     "ko": "입자 검출기를 눌러 데이터를 모으고, 그 데이터로 표준 모형을 다시 발견해 보세요. CP 대칭성 깨짐, J/ψ, 꼭대기 쿼크, 마지막으로 힉스 보손까지. 발견하면 명성이 오르고, 명성은 연구비를 가져오고, 연구비로 석사생, 박사후연구원, 노벨상 수상자를 뽑으면 대신 데이터를 모아 줘요. 발견할 때마다 실제 물리와 과학자 이야기를 담은 짧은 글이 열리고, 더 연구할수록 더 많이 읽을 수 있어요. 호기심 많은 아이, 학생, 물리를 좋아했던 누구에게나 좋아요. 광고 없이 오프라인으로 동작해요. CERN Webfest 2014에서 만든 Particle Clicker(MIT 라이선스)를 바탕으로 했어요."
   },
-  "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
+  "releaseNotes": { "en": "New title and a new illustrated web icon.", "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요." },
   "category": "games",
   "tags": [
+    "Collider Clicker", "입자 가속기 클리커",
     "game", "games", "idle game", "clicker", "incremental", "physics", "particle physics", "science", "CERN", "Higgs", "quark", "education", "offline game",
     "게임", "방치형 게임", "클리커", "물리", "입자물리", "과학", "힉스", "쿼크", "교육", "오프라인 게임"
   ],

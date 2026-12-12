@@ -7,7 +7,7 @@ const WIKI = 'https://en.wikipedia.org/wiki/';
 
 export const STRINGS = {
   en: {
-    title: 'Collider Clicker',
+    title: 'Collider Tycoon',
     subtitle: 'Run a particle physics lab and rediscover the Standard Model.',
     data: 'Data',
     funding: 'Funding',
@@ -477,7 +477,7 @@ export const STRINGS = {
   },
 
   ko: {
-    title: '입자 가속기 클리커',
+    title: '콜라이더 타이쿤',
     subtitle: '입자물리 연구소를 운영하며 표준 모형을 다시 발견해 보세요.',
     data: '데이터',
     funding: '연구비',

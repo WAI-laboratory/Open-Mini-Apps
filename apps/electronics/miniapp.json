@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.electronics",
   "slug": "electronics",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Electronics & Engineering",
     "ko": "전자·공학 계산기"
@@ -16,8 +16,8 @@
     "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요."
   },
   "releaseNotes": {
-    "en": "Updated store screenshots.",
-    "ko": "스토어 스크린샷을 업데이트했어요."
+    "en": "A new illustrated icon for the web catalog.",
+    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
   },
   "category": "education",
   "tags": [
