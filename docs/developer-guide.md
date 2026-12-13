@@ -205,7 +205,7 @@ while the app is on screen, and stop on pause. Only
 `scanner.scanDocument` and `text.recognize` take on the media rules, so a weather or QR-link app
 keeps `partial` offline support and its `network` origins. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are
 the first builds that implement it. On iOS the operations appear only when the build's
-approved-capability list enables them, and the production build enables none yet. On Android the
+approved-capability list enables them. On Android the
 scanners and text recognition need Google Play services.
 
 | Permission | Calls |

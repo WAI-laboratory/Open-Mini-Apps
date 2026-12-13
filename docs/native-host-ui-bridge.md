@@ -17,7 +17,7 @@ local or secure storage. Hosts that implement runtime 4 also implement runtime 3
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.2.0 implements Runtime 3. |
-| Snapnote for iOS | Ships in Snapnote 8.14.1. The build's approved-capability list (`MiniAppApprovedCapabilities`) is empty, so released builds show Runtime 3 apps as needing an update until Apple approves the operations and the list enables them. |
+| Snapnote for iOS | Snapnote 8.14.1 and later implement it; 8.15.0 has been on the App Store since 2026-12-11. A released build offers only the operations its approved-capability list (`MiniAppApprovedCapabilities`) enables, so a Runtime 3 app shows as needing an update until they are enabled. |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
 ## Manifest

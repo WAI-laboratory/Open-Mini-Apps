@@ -17,7 +17,8 @@ nothing on the site until a maintainer publishes.
 ## How sobabear.com is shared
 
 The catalog's URL, `https://sobabear.com/mini-apps/v1/catalog.json`, is compiled into Snapnote 8.14.0
-(on the App Store since 2026-12-04), and packages must come from the same origin. So the origin stays
+and later (8.15.0 on the App Store since 2026-12-11), and packages must come from the same origin.
+So the origin stays
 `sobabear.com`, which also serves the blog on Vercel. Cloudflare runs the domain's DNS and proxies it;
 two Worker routes take the mini-app paths, and every other request goes on to Vercel:
 

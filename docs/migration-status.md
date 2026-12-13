@@ -12,13 +12,13 @@ apps for iOS and Android will join Snapnote.
 
 ## Fixed facts (do not change without the owner)
 
-- **Snapnote 8.14.0 is on the App Store (released 2026-12-04).** It compiles in
+- **Snapnote 8.14.0 (2026-12-04) and 8.15.0 (2026-12-11) are on the App Store.** Every build compiles in
   `https://sobabear.com/mini-apps/v1/catalog.json` and only accepts packages from the same origin.
   So the origin stays `https://sobabear.com` (`site.config.json`). Do not move it.
 - `sobabear.com` is shared. The blog stays on Vercel. The Cloudflare Worker routes cover `/mini-apps*`
   and `/api/mini-apps/*`. `/.well-known/apple-app-site-association`
   stays on Vercel (MyBlog `public/.well-known/`).
-- The live catalog is **sequence 8** and is byte-identical to `public/mini-apps/v1/catalog.json` here.
+- The live catalog is **sequence 30** (2026-12-14) and is byte-identical to `public/mini-apps/v1/catalog.json` here.
 - The catalog signing key exists only on the owner's Mac (`~/.config/sobabear-miniapps/keys/`).
   Never generate a new key, never put a key in GitHub, CI or Cloudflare, and never run `publish` or
   `catalog` without the owner's explicit go-ahead.

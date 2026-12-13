@@ -18,11 +18,11 @@ keeps network access and widgets, like a runtime 3 app without media.
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.3.0 is the first build that implements Runtime 4. |
-| Snapnote for iOS | The first build is Snapnote 8.14.2. The build's approved-capability list (`MiniAppApprovedCapabilities`) must enable each operation before a released build offers it. |
+| Snapnote for iOS | Snapnote 8.14.2 is the first build, and 8.15.0 has been on the App Store since 2026-12-11. The build's approved-capability list (`MiniAppApprovedCapabilities`) must enable each operation before the build offers it. |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
-The host versions above are the first builds that implement this contract. Until those builds ship,
-a runtime 4 app shows as needing an update.
+The host versions above are the first builds that implement this contract. A runtime 4 app shows as
+needing an update on hosts older than these builds.
 
 ## Manifest
 

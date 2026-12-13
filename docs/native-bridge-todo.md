@@ -153,8 +153,9 @@ the device test matrix.
 - [x] `speech.speak`, `contacts.pick`, `torch.set` and `sensors.watch` with the `sensor` event.
 - [x] `file` handles for `files.export`, `files.open` and `files.print`.
 - [ ] Implement on OpenMiniApp 1.4.0 (Google Play services for the scanners and text recognition).
-- [ ] Implement on Snapnote 8.15.0, behind the approved-capability list. The production build enables
-  none of the ten until Apple approves them.
+- [x] Implement on Snapnote 8.15.0, behind the approved-capability list. It shipped to the App Store
+  on 2026-12-11, and a released build offers only the operations its approved-capability list
+  enables.
 - [ ] Validate on a device with the [test matrix](../reference/runtime5/README.md#device-test-matrix),
   including a phone without Google Play services.
 - [ ] Update the Play data-safety form before OpenMiniApp 1.4.0 goes to production.

@@ -135,7 +135,7 @@ a pull request releases nothing. The iOS runtime (MiniAppKit) stays in Edison un
 needs it.
 
 **Consequences.** Hosting costs nothing at current scale. Contributors need only Node.js. The origin
-stays `https://sobabear.com`: Snapnote 8.14.0, on the App Store since 2026-12-04, compiles it in. The
+stays `https://sobabear.com`: Snapnote 8.14.0 and later (8.15.0 on the App Store since 2026-12-11) compile it in. The
 domain is shared: Cloudflare runs the zone, Worker routes serve `/mini-apps*` and `/api/mini-apps/*`, and
 everything else still reaches the blog on Vercel (docs/deploy.md).
 

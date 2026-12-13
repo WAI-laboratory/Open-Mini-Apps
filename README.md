@@ -246,11 +246,12 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2 engine, approval-gated; Blob, Web Share and IndexedDB fallbacks in browsers |
 | **5** | The device: location (once or live), local reminders, QR and barcode scanning, document scanning to PDF, text recognition, speech, picking one contact value, the torch, and heading and motion sensors | OpenMiniApp 1.4.0+; Snapnote 8.15.0 engine, approval-gated; Geolocation, Notification, speech synthesis and device-orientation fallbacks in browsers |
 
-Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 on iOS. On Android the
-operations are available. On iOS, each native operation also needs Apple's approval under App Store
-Guideline 4.7.2; Snapnote's `MiniAppApprovedCapabilities` list ships empty, so a Runtime 3 app shows
-**Needs an update** there until the approved operations are enabled. A Runtime 3 app that declares a
-media permission also follows the Runtime 2 rules (offline package, no network origins, no widget).
+Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 and later on iOS.
+On Android the operations are available. On iOS, each native operation also needs Apple's approval
+under App Store Guideline 4.7.2, and the build's `MiniAppApprovedCapabilities` list decides which
+ones it offers, so a Runtime 3 app shows **Needs an update** until they are enabled. A Runtime 3 app
+that declares a media permission also follows the Runtime 2 rules (offline package, no network
+origins, no widget).
 
 Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, calendar and maps
 handoff, a device-owner check, and the system camera with photo pixels (`camera.capture`,
@@ -264,8 +265,8 @@ Runtime 5 adds the [device operations](docs/native-device-bridge.md): location, 
 scanning, text recognition, speech, contact picking, the torch and sensors. It requires Snapnote
 8.15.0 or later, and OpenMiniApp 1.4.0 or later for an app that lists Android. Only
 `scanner.scanDocument` and `text.recognize` take on the media rules; the others keep `partial`
-offline support, `network` origins and a widget. The production Snapnote build enables none of them
-until Apple approves them. The [host reference](reference/runtime5/README.md) has Swift and Kotlin
+offline support, `network` origins and a widget. A released Snapnote build offers only the
+operations its approved-capability list enables. The [host reference](reference/runtime5/README.md) has Swift and Kotlin
 skeletons and the device test matrix.
 
 The catalog's apps are mostly Runtime 1 today; **Golden Hour** 1.1.0 is the first Runtime 5 app.
