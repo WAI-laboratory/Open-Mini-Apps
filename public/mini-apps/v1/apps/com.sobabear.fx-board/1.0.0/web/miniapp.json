@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.fx-board",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 1,
+  "offline": "partial",
+  "network": [
+    "https://api.frankfurter.dev",
+    "https://sobabear.com"
+  ],
+  "permissions": [],
+  "minimumHostVersion": "8.14.0",
+  "hostVersions": {
+    "openminiapp-android": "1.3.1"
+  }
+}

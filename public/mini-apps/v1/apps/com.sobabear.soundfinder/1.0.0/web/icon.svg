@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sound Finder">
+  <rect width="120" height="120" rx="27" fill="#123e36"/>
+  <path d="M27 60v-8m0 8v8m16-8V42m0 18v18m16-18V30m0 30v30m16-30V46m0 14v14m16-14v-7m0 7v7" fill="none" stroke="#a8f2d0" stroke-linecap="round" stroke-width="8"/>
+</svg>

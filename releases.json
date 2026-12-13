@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 29,
-    "contentSha256": "b2b2ca390828b8d14e36d0d251d8377f417404b033af3d4b408e0c22d3c05941"
+    "sequence": 30,
+    "contentSha256": "eb030084c7d45b921db76035dfa4e3827f4f66e4fdeb299d067aba34e014bab1"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3263,6 +3263,608 @@
             "ui.js": "318df26dea9d64d51475fb30fcaeee4fbdaadcec3eb8c0d1c515bc87282a7691"
           },
           "icon": "apps/com.sobabear.voxelstudio/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.fluidplayground": {
+      "slug": "fluid-playground",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.fluidplayground",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: ten worlds, five ways to play, saved looks, and PNG capture.",
+            "ko": "첫 버전: 열 가지 월드, 다섯 가지 놀이 방식, 저장한 모습, PNG 캡처."
+          },
+          "screenshots": [
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/1-aurora.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/2-worlds.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/3-modes.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/4-settings.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/5-nebula.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/6-ink-art.webp",
+            "apps/com.sobabear.fluidplayground/1.0.0/screenshots/7-capture.webp"
+          ],
+          "package": {
+            "size": 91397,
+            "sha256": "2f3696fcc57e8998e32689c3ae185b741b60a6b48232b8c741e84cbb6c0714d4",
+            "unpackedSize": 275514,
+            "files": 19
+          },
+          "fileHashes": {
+            "THIRD_PARTY_NOTICES.txt": "4a34321fc14406fb416b3b86e3e6d0be28d56732bf499217d35f26a438210684",
+            "app.css": "9e8b7e6ea2bf00ef3e88c7256d9c7f5f37e989406361090bc6276d7676f7f296",
+            "app.js": "14e940783b26bfe1cb7228686a6e7939611a5cfd2e71c630dcd1002338c2f48e",
+            "capture.js": "9485fd812466e21f9b51339284dd146ebb19f3dc157efcc97628039bee988c13",
+            "fallback.js": "b31923100b56d1dbf097d6cb4a14cfaa24f194c9b984698ba41afe8e65cfd5e9",
+            "icon.svg": "1b782f972a494b17237ba66e7be1e9166fcb72bda3f80c8d1abfb501ca92623e",
+            "index.html": "23baabee757a0f5ee447ac3e1103967164b62437cff7d4a090e8174384710820",
+            "input.js": "99fd509fae89532f27fc36eebb2d62c811bd8e6ef58a4af959a72bbe5a2f721c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "lifecycle.js": "99e7b1f2736f7de70536cb8bc1604ce28e1a284971ae59d0c5369997afb97f9b",
+            "miniapp.json": "eed0874ada981f8283d9a09d82967ac378fcb7c170d76a493b3f5a13c19f9883",
+            "modes.js": "86379850bccc42d6c7f24cf43ddc86859d39cc9521229e35749b8d431449a64a",
+            "presets.js": "c41955953cc15e2f18d3a42f229b2d60745df3fb7bc9eb271f6a5f010bc5f470",
+            "settings.js": "11c817d3ff4d47559155bd942050c31ff0fe11b00e086fdebcf1b02daa106dee",
+            "shaders.js": "de7d37da2b86fd831a39326eef54de240d2ef0b076de29642a82be2783b14499",
+            "simulation.js": "f684684488510860c97d31059f8b7d8c67635507e93b54acb99f801e97d95229",
+            "strings.js": "1decd85c8302ca1eee62d3129405d533a07bca4be7fb1aa8bdb0b1fab6b3c088"
+          },
+          "icon": "apps/com.sobabear.fluidplayground/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.fx-board": {
+      "slug": "fx-board",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.fx-board",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://api.frankfurter.dev",
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "hostVersions": {
+              "openminiapp-android": "1.3.1"
+            }
+          },
+          "releaseNotes": {
+            "en": "First release.",
+            "ko": "첫 버전입니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.fx-board/1.0.0/screenshots/1-board-light.webp",
+            "apps/com.sobabear.fx-board/1.0.0/screenshots/2-chart-dark.webp",
+            "apps/com.sobabear.fx-board/1.0.0/screenshots/3-date-light.webp",
+            "apps/com.sobabear.fx-board/1.0.0/screenshots/4-picker-dark.webp"
+          ],
+          "package": {
+            "size": 59820,
+            "sha256": "acf59716f3cd2399e4c2d8b32546f61dec3b2a59b1dd0d2d88b60d8feb404403",
+            "unpackedSize": 153460,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "745f8f540061d92a136cce37d5cd09d15b61e3e9324782d6076642058bfd3716",
+            "app.js": "96302298d240d8bb6f4dd738a9b5a334af7e9902d73408f7edb3b31230e0238b",
+            "fx.js": "d6d8584ccb2b8bcea6c007f9e320081828505201dbc7847bbd36f03d74a23e03",
+            "icon.svg": "b5abc88c39e6ab79079d7a9f41c74269299821f4972d04aaa55e53d830fb79be",
+            "index.html": "76e98bc352e4ad3d9c3dede0cafeb700d7cc0fbc07f03307198a673ce4e7108a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "c5e2ce85361ca9d3b925e6c3bf9eb56db75b2c9ee5fd228a7a6a5efb797d1e7a",
+            "provider.js": "11ca573d3f305390ff6ed653ca49935b7d8fc08d3c925a1a965a7ffdcd998a72",
+            "strings.js": "742ee2ecb51f6a2f38711b6e290edbbb8b9f8da0569240230381e64bf1edbcba"
+          },
+          "icon": "apps/com.sobabear.fx-board/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.media-prep": {
+      "slug": "media-prep",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.media-prep",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 2,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "image.convert",
+              "image.resize",
+              "media.pick",
+              "media.preview",
+              "media.saveToLibrary",
+              "share.open",
+              "video.trim"
+            ],
+            "minimumHostVersion": "8.14.1",
+            "hostVersions": {
+              "openminiapp-android": "1.1.0",
+              "snapnote-ios": "8.14.1"
+            }
+          },
+          "releaseNotes": {
+            "en": "First release: resize or convert a photo, or trim a video, and save a separate copy.",
+            "ko": "첫 출시: 사진 크기·형식을 바꾸거나 동영상을 잘라 별도 파일로 저장할 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.media-prep/1.0.0/screenshots/1-resize-light.webp",
+            "apps/com.sobabear.media-prep/1.0.0/screenshots/2-trim-dark.webp"
+          ],
+          "package": {
+            "size": 33779,
+            "sha256": "e4db607e2b34bd035bce493b3452e4ff702bc43bc12ebd7ace106092ec2da433",
+            "unpackedSize": 62048,
+            "files": 9
+          },
+          "fileHashes": {
+            "app.js": "8bca22a633da0a596079c059175ff6ce4a404c876e1718c8c09b6c441296e63c",
+            "icon.svg": "ace268843971542474c79edceb0338f5e3bd69389ee0a5fc1776f6eb42d67dc6",
+            "index.html": "d632e1f84b5e64ef67703730229b09ef0f302a38673d28080344c5ef51a4154e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f5ea13279a4829ee5c4803f6b2e2fa755afbca5de0f8e84ff796eaf259db1250",
+            "strings.js": "28de8582c49bd9a9e9f28216e149851d121cfaa9a3741a96956dee35a995013b",
+            "styles.css": "d5a65567576329d61c17b1f4256c549082377a1095514ca4dea15fc6885ed239"
+          },
+          "icon": "apps/com.sobabear.media-prep/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.mergedrop": {
+      "slug": "merge-drop",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.mergedrop",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: classic physics mode, chain scoring, three visual themes, a deterministic UTC daily challenge with streaks, a ball collection, synthesized sound, haptics, overflow warning, instant restart and saved progress.",
+            "ko": "첫 출시: 클래식 물리 모드, 연쇄 점수, 세 가지 테마, UTC 기준 데일리 챌린지와 연속 기록, 공 컬렉션, 합성 사운드, 진동, 넘침 경고, 바로 다시 시작, 진행 상황 저장이 들어 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.mergedrop/1.0.0/screenshots/1-play.webp",
+            "apps/com.sobabear.mergedrop/1.0.0/screenshots/2-chain.webp",
+            "apps/com.sobabear.mergedrop/1.0.0/screenshots/3-over.webp",
+            "apps/com.sobabear.mergedrop/1.0.0/screenshots/4-pause.webp",
+            "apps/com.sobabear.mergedrop/1.0.0/screenshots/5-collection.webp"
+          ],
+          "package": {
+            "size": 49184,
+            "sha256": "61a6307b41fa77e335fbb6ccf21de7787e9717db6f9abea64882ca83819b4739",
+            "unpackedSize": 164103,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "4efe74e49c0d97c782d24efe4a7b1587fc3ccc8b08299ddb2790adefc65c6c91",
+            "app.js": "8302dd2889eb38e37323f00f620407271f36c9cc0285b58a68b78501aba777b8",
+            "audio.js": "b17bc202353d59c840b0adcd26e25a6250293429171c49c8ae9ef0ddffe8a014",
+            "engine.js": "8a606d034815ea01a55e83ad708c187d679c2c9cfe835a53d5014c0f4f039ad6",
+            "icon.svg": "e530bf69ab3af3cdab51405a644b3d71dc9bcdfbcd72bd6bedaaaadfc253e3e8",
+            "index.html": "f751fe15c0f7f5916a209d8312b9a8c498726dd7f5933c0708891634f49559c6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2b9a26042614a2110ee3a29f82adde27dcfc2972a6dd1abbf1fefc26312c16d2",
+            "physics.js": "cce9544224f13a13b7e20c4e9acb09c69fa1030c64529cdd3a8f66004df14563",
+            "renderer.js": "a4b68a08b9189189a68c148c46d1daf9189c4685297b268ea7abc9d0392657a4",
+            "rules.js": "8e15565510ee94b4e9b9466e3732b356bfea42f00dfe1db4e4f652a8f45f7689",
+            "strings.js": "147afcff3eca38648a2d7716a309c120204f291ae59e36493e636ee59f30ec55",
+            "themes.js": "cb9fc86c89899789f93723931fa4db1eb3eb5b65ee5f8bb6ad5c76206394f99b"
+          },
+          "icon": "apps/com.sobabear.mergedrop/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "io.github.wai-laboratory.payoff": {
+      "slug": "payoff",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "io.github.wai-laboratory.payoff",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "First release: compare installment costs, track BNPL payment plans, and simulate debt payoff.",
+            "ko": "첫 출시: 할부 비용 비교, 후불 결제 계획 관리, 부채 상환 시뮬레이션."
+          },
+          "screenshots": [
+            "apps/io.github.wai-laboratory.payoff/1.0.0/screenshots/1-compare.webp",
+            "apps/io.github.wai-laboratory.payoff/1.0.0/screenshots/2-track.webp",
+            "apps/io.github.wai-laboratory.payoff/1.0.0/screenshots/3-before-buy.webp",
+            "apps/io.github.wai-laboratory.payoff/1.0.0/screenshots/4-payoff.webp",
+            "apps/io.github.wai-laboratory.payoff/1.0.0/screenshots/5-korean.webp"
+          ],
+          "package": {
+            "size": 90178,
+            "sha256": "bf361a596c264149fe8592275fd6a3ff6b7049df3472cab7091e379ee7c12e5d",
+            "unpackedSize": 293355,
+            "files": 18
+          },
+          "fileHashes": {
+            "app.css": "3522f186be7596f17b1da32e51f06a473acd77ec46fa68b0f376950ecc1800fc",
+            "app.js": "75960ea7918dd609b66e3622785252fc2416fca601d31a340a2b0ec63ff4e8f8",
+            "commitments.js": "f5ad1df1f315de086f8672331a94414ddb613856a1ac721c81acc94227061f65",
+            "dates.js": "1bbdb190faf0758fb0d132ae11aaf7d5bfd5953d96c8ccbc34b3ea994e19789f",
+            "debt.js": "b261c0c7fc97cd6414b7d1061d0e09ea335a4d2e3d663039538ee2c78d5397dc",
+            "icon.svg": "0348d576ca805263bfc79be853a410eafcc2ecd842edacc0c3c8dbd8195d0aab",
+            "index.html": "a68a0da483f016d3a3dddcff3cec1ad5b0256449bb0ee13e6a124a54c8f5f956",
+            "installment.js": "ff327b2287255d274e18419ca7fe6a17e2c4176a9220b643cbae8e7fb51384ee",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "6ba2deec4b5df03f735ccfb25308ffd22a81ba0caab1822e6ca59f4d3dba9bf2",
+            "money.js": "d46a16d11211d924dafed06936074a8908514be45c371a7c06cbb174dc5ef8b5",
+            "strings.js": "8a20c729789b5720ba608a9210618fb6975e1df7b8f9aaf13132d0a3076e58fe",
+            "widget.css": "eee1dbccdc7a2d36e30426193a9900480af79cc1b71a34c366cdd109c8e0c15f",
+            "widget.html": "2290b2c7173f4a68f54b496cea9502a7fec5894a6e2878087c38a8d7a4244f1a",
+            "widget.js": "dff29f9a48a8c77dd175eaabd2e126170ab7de5ce52a327c305c4bb7dbb0b762",
+            "xirr.js": "7a1e9c1ec0da2a20aadd48ce99bf0a905b5dd4154d046b1994304ca278157dd5"
+          },
+          "icon": "apps/io.github.wai-laboratory.payoff/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.pocketcivilization": {
+      "slug": "pocket-civilization",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketcivilization",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: seeded worlds, autonomous people and kingdoms, ecosystems, god powers, scenarios, challenges, history, overlays, saves and map export.",
+            "ko": "첫 출시: 씨앗 기반 세계, 자율적인 사람과 왕국, 생태계, 신의 권능, 시나리오, 도전 과제, 역사, 겹쳐보기, 저장과 지도 내보내기."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/1-living-world.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/2-god-powers.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/3-chronicle.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/4-kingdom.webp"
+          ],
+          "package": {
+            "size": 152994,
+            "sha256": "5fe706b84b4b6b8f98577d856b4eff97183e3c7fb30e2f0362c29e7dbf6e852c",
+            "unpackedSize": 579019,
+            "files": 33
+          },
+          "fileHashes": {
+            "app.css": "eacafbee5a02005d34764a7c1303d8e2cecb63836cda0c1a8712c4ec75699da2",
+            "app.js": "791cffea26952b5709108892d8ed0a03274b8bd072f694d1edabb0ec2bdad1f7",
+            "engine/agents.js": "9dd3c31c46edb6ca13eadcd69a7881bf4cd5381cb652eeed6d62860f62570a7e",
+            "engine/buildings.js": "fba3b593e753fe20d35b93b0b20a2d0ae2ed0d6960cc0555c308d421e4104c40",
+            "engine/challenges.js": "bc617cd3cce7113d6ec917b18d368647fc151a5a7908344f7c25a5fc81ad40f7",
+            "engine/diplomacy.js": "7ef25e6f1ae5588411fdd960e55c06d1bfec920df53636d350e144f6981a41dd",
+            "engine/disasters.js": "e955cea6022e3b479861a7d4400b8c908e5197e13c4a4f688c4e0111ac024512",
+            "engine/economy.js": "f1d8f6a9e29f1f2bde53ce73496da1b085e119213e9184073fc670b307eea8f1",
+            "engine/ecosystem.js": "8368b5b322c23a2166353f06b7835701fbc2f8551478ec2c5eeadf27912e8a39",
+            "engine/entities.js": "2d046f206c3df999f35d1e5592b322c1f5ef556053c2bdcd0aa38c05a9935ad4",
+            "engine/history.js": "59351540b4ea8362bcb874d93db658400fd90a4083e670dc1270c3ee399e0031",
+            "engine/input.js": "d52c768dcf04711ed31696dbbfc721519f9a9781ab6b275c5fbd8927798430e5",
+            "engine/kingdoms.js": "d2d82b753c397547055effeb95307ef169dfaf17543469224fc3b5a5633a53a0",
+            "engine/names.js": "6f40cd2cbc6dc44bf7f688b4bdaa4e28f0d60b2fa406382215d2ac8d373c9f3a",
+            "engine/pathfinding.js": "c6301000354a0b6591b42833fb04ff80ff3aa71f696010e60eb2aaa25eafb1ba",
+            "engine/powers.js": "d39c67d32eaf123dc5c2b21e8462971fe20da16a675c1c1e90cdade0ba867a5f",
+            "engine/renderer.js": "950d2a396c94990c0ec29010732b99274c3f5ff9ee6df282514ada86abd5deb9",
+            "engine/rng.js": "37b00030656350840300677d2899ee2baac99c97e32308dd6b32ad797a0aebe5",
+            "engine/scenarios.js": "1660d717b20d145f101a7a3e1878294c09e0c34f2083b3db2a983b2e520d4fcc",
+            "engine/serialize.js": "fc52c3b9b59ed66b3d5255bf93d9cbae2b847372471b198d603e036bbe6a115c",
+            "engine/settlements.js": "eeff97aa1fa43304490faf80c46d21606c5dc923ceec1ee8841c9ea160a8c929",
+            "engine/sim.js": "85b64807ad510cf467823c76f378a20c421cb236917106f90b6e27075736d811",
+            "engine/spatial.js": "4cd54e3547b9d78ca5281ce595740593bcc39829a9ee59116b260e697b0a9584",
+            "engine/technology.js": "f49266c8018907c473b0fd2d9afbcdecb285df29847c2983d74958094f57e19f",
+            "engine/terrain.js": "ef22e35db181021ca61834af33c3acefdc6f5e7d88599869c1b5d4b676bafbd3",
+            "engine/worldgen.js": "b7f50b77d97f260a6bb6f247375866e496ab518758cb78adef7cfe9347d9c50c",
+            "icon.svg": "9bff38ccbb65fa27c9194865dce8cb3e2769f5dd1f3d1a61ca95bc46e0051ec9",
+            "index.html": "18b481c9c525994d5bbfadffddd73868ee74ac4e8a48ed56c5971a7364a0a396",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "58a52b6d67cac3c2c9e40b36ccc8a52cfa6de519013790201a558b68dd10ce08",
+            "strings.js": "a89d02937b4158855ca8f482d379fbfe7b695abdb5649dcd412333e94994ed43"
+          },
+          "icon": "apps/com.sobabear.pocketcivilization/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.pocketevolution": {
+      "slug": "pocket-evolution",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketevolution",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: heritable genomes, predator-prey ecosystems, a terrain and weather editor, species creator, specimen inspector, evolution analytics and seven challenges. Multiple worlds, JSON export/import and shareable captures run fully offline.",
+            "ko": "첫 버전: 유전 가능한 유전체, 포식자와 먹이의 생태계, 지형·날씨 편집기, 종 창조, 개체 관찰, 진화 분석, 일곱 가지 챌린지. 여러 세계, JSON 내보내기·가져오기, 공유용 캡처가 완전 오프라인으로 동작합니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/01-onboarding.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/02-living-world.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/03-specimen.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/04-analytics.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/05-traits.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/06-species-creator.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/07-world-tools.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/08-lineage-tree.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/09-challenges.webp",
+            "apps/com.sobabear.pocketevolution/1.0.0/screenshots/10-light.webp"
+          ],
+          "package": {
+            "size": 116965,
+            "sha256": "1346eb7136719c07c37765dbf6eed6fc85fd252d6e561b2a75b707389f9319df",
+            "unpackedSize": 440744,
+            "files": 20
+          },
+          "fileHashes": {
+            "app.css": "0ef9949c48cfbf308a4fec9977c6238c98340db23ce7806db4528682095358c8",
+            "app.js": "c41f11b2473e44fc5a122d3a9c5f219d5fb6bd8a9dfa65f37b52be461ccf6121",
+            "icon.svg": "2979a767234c52e48534591bc60d8803d2e56f8fe59853b21fba80e04568fdc3",
+            "icons.js": "ab10f30e7b78742243793be0dd0b6758826b20abf84d7c366b74631ab287601b",
+            "index.html": "1cdf7b39a7df2408a60da607e9fc1a8fc599ccdd6712f9089627265320279141",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "64324f8e1b2b681906ea6cffba14fcd7b7454a78465222111bb5c369300c5e81",
+            "sim/analytics.js": "1d2dd4115309a0b23f2d85a68ab75c8b58a579a03d4420d84b9edbdfa5a9ed1b",
+            "sim/challenges.js": "b09dd9920c630ad9dd0e3bc37172de45c15feacd5a7ab2cf200efa40b1f1d909",
+            "sim/events.js": "1a1b2eea3212ab93aa554267ca291fa6f59ed9ccd22525475c2f3098d4a39a01",
+            "sim/genome.js": "22ebf8313cd8faa641d2a865cea1fb9091fd1bd363fafab20dfbd3c009092920",
+            "sim/render.js": "0dfec6aaec86bf5a9a7396230ed18106d8f6e495efd973a5f21f43ec16fee8a9",
+            "sim/rng.js": "823dff9f5f383a82c6c5ecbd93a9e2eb63d40a454dbcd484b3292c336388ae63",
+            "sim/serialize.js": "f903b93b487e0a2e8e62820c99f13ffd50c9b18e52546b4f46b46ea5ddce34f9",
+            "sim/species.js": "8d9a5f0c18ea77c7f3619e5ab5d9716b1720094f8d03a84289ea4be649ab625a",
+            "sim/terrain.js": "1d43374df0fc4b9bffba7046c3827f99548eed9ab98f3722c99982eae7714734",
+            "sim/world.js": "f7e782fe0cce03393c74d3b726bcb3ab5495830c097cf7833a818e9aeaa0f043",
+            "strings.js": "a43ec83c189b06b166617be30d85ada2a1726c0ddd3f903ebb3b99886a49d0fe"
+          },
+          "icon": "apps/com.sobabear.pocketevolution/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.pocketpinball": {
+      "slug": "pocket-pinball",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketpinball",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: four original tables, custom pinball physics, touch flippers and plunger, missions, multiball, jackpots, four game modes, achievements and local high scores.",
+            "ko": "첫 출시: 네 개의 오리지널 테이블, 직접 만든 핀볼 물리, 터치 플리퍼와 플런저, 미션, 멀티볼, 잭팟, 네 가지 게임 모드, 업적, 로컬 최고 점수를 담았어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/01-home.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/02-neon-arcade.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/03-multiball.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/04-deep-space.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/05-cyber-city.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/06-ancient-temple.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/07-pause.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/08-result.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/09-records.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/10-how-to-play.webp",
+            "apps/com.sobabear.pocketpinball/1.0.0/screenshots/11-home-all-tables.webp"
+          ],
+          "package": {
+            "size": 104512,
+            "sha256": "d5a6a687e9316f0412805938cdcace8d8dd006ffb2791313eb0c936bbebe1c74",
+            "unpackedSize": 412631,
+            "files": 19
+          },
+          "fileHashes": {
+            "app.css": "f91ac08dab4c2f09543f0b5c4a77cf2ca9f1e38ea89f45144ad2b81ec13e3627",
+            "app.js": "4cf1eb65cf46a5f7ca6ebd435e9c7fcf16f8aa696e8628be884cb46a5434b106",
+            "art.js": "08c81f6d443a13877790858a47745ca25c1995be6f98770963efbfb607db6b7b",
+            "audio.js": "1431eddea05904f84c316244acbcabd5435476d1bb3c4823bfdae44f684a3d5e",
+            "game.js": "891062f8fec98f2c33377c85a9e3bf800d155632fe19065c0ab3b65022370113",
+            "icon.svg": "e0651330bf644c7b9c19f46c53419ad912e5b7e2e3a9340408f501b56495a250",
+            "index.html": "35d22cd30b7705176ddca74223cd600d44a3efdc503af020eea66c48ecd83bd6",
+            "input.js": "53ae0d63700080584adb45b0dee6b2ca04ef3295b762333f0757a34cff4f8a24",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "d0b94ad5d182bec2c77a57f28a7e24fe764144162c9dfd745b1adcd42a02b2ee",
+            "physics.js": "c2b6b6e01e713b1eb4271d587d79cebcc25d631d2b1083099ecd925790236935",
+            "profile.js": "3493dbdeee3387ca7a6e407ee614bf35c6db6f689f0d3a0ca6e5ca5a1d86d549",
+            "render.js": "3db58b8cbf8742b85f9aa88b79c24e21f1b8d3ae2e66e9ce0962dea426bac9fc",
+            "shots.js": "d50e2254a64244b06f9961af07adfbdc3823e9b69356df0dd3e84088fa200677",
+            "strings.js": "824c14b91782838fedc248ad952fe5fa3cc7e6708bfe1272d9ec8a3193d6537e",
+            "table.js": "9880251b032034d6c6ff66e11991a6160c239a0f2e4a3a3ddefb8276f4199ab7",
+            "tables.js": "c4c2feb76a03105136dc54b5fc89723ce340412450e9559a8f344c355e62feb9"
+          },
+          "icon": "apps/com.sobabear.pocketpinball/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.soundfinder": {
+      "slug": "sound-finder",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.soundfinder",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://api.openverse.org",
+              "https://cdn.freesound.org"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release with license filters, audio previews, attribution copy, and offline recent results.",
+            "ko": "라이선스 필터, 미리듣기, 출처 복사, 최근 결과 오프라인 조회를 제공하는 첫 버전입니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.soundfinder/1.0.0/screenshots/1-search-light.webp",
+            "apps/com.sobabear.soundfinder/1.0.0/screenshots/2-results-dark.webp",
+            "apps/com.sobabear.soundfinder/1.0.0/screenshots/3-preview-light.webp"
+          ],
+          "package": {
+            "size": 21343,
+            "sha256": "2fb8936bc30e43ad24aebab72c298cae7b9d9edf30c0157ae4e9163c98207536",
+            "unpackedSize": 59885,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "bfb35045f2c080f0627b85ec51845ef7972d8b100fe7bf313821e7b78da3eacc",
+            "app.js": "ebf5aa0de8a70228cdfe2180ce09a1e7939bfdde3fcf3810d6d809e5cb86661e",
+            "icon.svg": "dc26127c7093a233315e88d4560a5526e51374f32a93ad8dfcd22204e917cfe3",
+            "index.html": "5083398476666f040abe96efffc304c0615188bb968e3433e900455ca2e39113",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "e660876586136e913a8feb5071a734d2ae8a847d75f3a6c79ff6613cc38e54d3",
+            "sounds.js": "18d211bca0343276766f82eccaff8d61c7d8c37b471d551d8a728ef0df29fd62",
+            "strings.js": "db68b9e2fc684b2021a304997f00456606aa6d6f495a99768db1bdd6b43151dc"
+          },
+          "icon": "apps/com.sobabear.soundfinder/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.sudoku": {
+      "slug": "sudoku",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-13T15:38:16.836Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.sudoku",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release with three levels, pencil notes, hints, undo, and saved progress.",
+            "ko": "세 가지 난이도, 후보 메모, 힌트, 되돌리기, 이어 풀기를 지원하는 첫 버전이에요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.sudoku/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.sudoku/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 18707,
+            "sha256": "6860d6a13819a30bb3f931778b9f6b5d3130cb47625911b836839270555c9ca3",
+            "unpackedSize": 50302,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5d594936bd49004f5c9ae8664351194914b56291aea4993a3ab491dacd97cfbd",
+            "app.js": "902fe50935e2b68a9e667cd23d08ed6036a39d8e1046f7df351e4c27b0745cb9",
+            "icon.svg": "db0b215f44ae3fee8762e4c0aac09f7c633bab7f39578717b446b5fd778cf245",
+            "index.html": "7aedbb0e3883862b7aefbc9006364c7112dbd0c1416588a2eda3bdf0a11e92d2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "e7bed6819347546eb0a8a9b00a5e575d945e9ccbf5b4c1a135eaa63cd8846a6c",
+            "strings.js": "da09ccbd2995308f2786f77aa8021e2e805651abb9b97e7ba2e0a4fe08637b89",
+            "sudoku.js": "20536567a5e71b23ef773b546e3439e6b920fc2cc60ee29f40a8badab2c77cc1"
+          },
+          "icon": "apps/com.sobabear.sudoku/1.0.0/web/icon.svg"
         }
       ]
     }

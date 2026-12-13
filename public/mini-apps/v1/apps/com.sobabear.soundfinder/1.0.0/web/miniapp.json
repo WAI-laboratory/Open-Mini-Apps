@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.soundfinder",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 1,
+  "offline": "partial",
+  "network": [
+    "https://api.openverse.org",
+    "https://cdn.freesound.org"
+  ],
+  "permissions": [],
+  "minimumHostVersion": "8.14.0"
+}

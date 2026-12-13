@@ -1,0 +1,62 @@
+#app {
+  display: grid;
+  gap: 1rem;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.media {
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.media p {
+  margin: 0.35rem 0 0.65rem;
+}
+
+.fields {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  margin-top: 1rem;
+}
+
+.fields label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+button, input, select {
+  min-height: 2.75rem;
+  font: inherit;
+  color: inherit;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: transparent;
+}
+
+input, select {
+  width: 100%;
+}
+
+.media > button {
+  margin: 0.25rem 0.25rem 0.25rem 0;
+}
+
+button.primary {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+[role="status"] {
+  min-height: 1.4em;
+  margin: 0;
+}
