@@ -2,15 +2,15 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "0f2be0116cb3f4d5",
+  "revision": "a5f4829ec07f5f71",
   "server": {
-    "name": "ip-10-0-132-162",
+    "name": "ip-10-0-129-250",
     "repository": "Open-Mini-Apps"
   },
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-13T07:28:32.738Z",
+    "generatedAt": "2026-12-13T07:39:11.910Z",
     "categories": [
       {
         "id": "utilities",
@@ -64,6 +64,145 @@
     ],
     "apps": [
       {
+        "id": "com.sobabear.chess",
+        "slug": "chess",
+        "version": "1.0.2",
+        "name": {
+          "en": "Chess",
+          "ko": "체스"
+        },
+        "subtitle": {
+          "en": "Offline chess against the computer or a friend",
+          "ko": "컴퓨터나 친구와 두는 오프라인 체스"
+        },
+        "description": {
+          "en": "A clean chessboard for one or two players. Play the computer at three levels, from Easy for beginners and kids to Hard for club players, or pass the phone to a friend. Tap or drag to move, take back a mistake, and follow the game in standard notation. Every rule is in, including castling, en passant, promotion, and draws by stalemate, repetition, the 50-move rule and lack of material. It saves your game, keeps your record against the computer, and works offline with no ads or accounts.",
+          "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-13T07:39:11.912Z"
+        },
+        "category": "games",
+        "tags": [
+          "game",
+          "games",
+          "chess",
+          "board game",
+          "strategy",
+          "chess computer",
+          "two player",
+          "checkmate",
+          "offline game",
+          "게임",
+          "체스",
+          "보드게임",
+          "전략 게임",
+          "2인용",
+          "체크메이트",
+          "오프라인 게임"
+        ],
+        "icon": {
+          "symbol": "checkerboard.rectangle",
+          "tint": "#3B5B8C"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/chess",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your game in progress, settings and record are stored only on this device. The app makes no network requests.",
+            "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-13T07:39:11.912Z",
+        "package": {
+          "url": "apps/chess/package.zip?sha256=e7f409a247f84b221e68888297d60530a888c1c2b9b4d311914a7c3386717d91",
+          "size": 71023,
+          "sha256": "e7f409a247f84b221e68888297d60530a888c1c2b9b4d311914a7c3386717d91",
+          "unpackedSize": 138112,
+          "files": 12
+        }
+      },
+      {
+        "id": "com.sobabear.numbermerge",
+        "slug": "number-merge",
+        "version": "1.0.2",
+        "name": {
+          "en": "2048",
+          "ko": "2048"
+        },
+        "subtitle": {
+          "en": "Slide and merge matching numbers",
+          "ko": "같은 숫자를 밀어서 합치는 퍼즐"
+        },
+        "description": {
+          "en": "A quick sliding-tile puzzle for spare minutes. Swipe to move every tile at once; two equal numbers that meet merge into their sum, and a new tile appears after each move. Keep the board from filling up and build the biggest tile you can. Play on 4 × 4, a roomier 5 × 5 or 6 × 6, undo a slip, and beat your best score for each size. It saves your game, and works offline with no ads or accounts.",
+          "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-13T07:39:11.922Z"
+        },
+        "category": "games",
+        "tags": [
+          "Number Merge",
+          "숫자 합치기",
+          "game",
+          "games",
+          "puzzle",
+          "number puzzle",
+          "merge",
+          "sliding tiles",
+          "tile game",
+          "swipe",
+          "math game",
+          "offline game",
+          "게임",
+          "퍼즐",
+          "숫자 퍼즐",
+          "숫자 게임",
+          "합치기",
+          "타일",
+          "오프라인 게임"
+        ],
+        "icon": {
+          "symbol": "square.grid.3x3.fill",
+          "tint": "#2479BD"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/number-merge",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Your game in progress and best scores are stored only on this device. The app makes no network requests.",
+            "ko": "진행 중인 게임과 최고 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-13T07:39:11.922Z",
+        "package": {
+          "url": "apps/number-merge/package.zip?sha256=c4d705188e0b037ff6a3ec63b3515021a63d2ca6009008a67f234e2b6b027188",
+          "size": 52205,
+          "sha256": "c4d705188e0b037ff6a3ec63b3515021a63d2ca6009008a67f234e2b6b027188",
+          "unpackedSize": 94359,
+          "files": 10
+        }
+      },
+      {
         "id": "com.sobabear.sudoku",
         "slug": "sudoku",
         "version": "1.0.0",
@@ -80,7 +219,7 @@
           "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-13T07:28:32.739Z"
+          "en": "Local build from 2026-12-13T07:39:11.927Z"
         },
         "category": "games",
         "tags": [
@@ -116,7 +255,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-13T07:28:32.739Z",
+        "publishedAt": "2026-12-13T07:39:11.927Z",
         "package": {
           "url": "apps/sudoku/package.zip?sha256=46443e0de41269c593e2cfa30041d0da8e31644d9d405f536e71a4ecd89b9ea6",
           "size": 18701,
@@ -135,11 +274,13 @@
   "problems": [],
   "pullRequest": {
     "number": 22,
-    "headSha": "941aed2542c3d746504802a4e5dd673aa90398a0",
+    "headSha": "87babc98cac48324c90dfedab53b1da7ae9177ea",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/22",
-    "title": "Add offline Sudoku mini-app",
+    "title": "Add Sudoku and rename Chess and 2048 mini-apps",
     "author": "sobabear",
     "changedApps": [
+      "chess",
+      "number-merge",
       "sudoku"
     ]
   }
