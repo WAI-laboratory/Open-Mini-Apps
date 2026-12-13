@@ -129,7 +129,7 @@ points for the two apps.
   maps, and `BiometricPrompt`.
 - [x] Implement on Snapnote 8.14.2: document picker, Quick Look, printing, share sheet, haptics,
   pasteboard, app-scoped storage, Keychain, the event editor, Maps, and LocalAuthentication.
-- [ ] Add the operations to Snapnote's approved-capability list after Apple approves them.
+- [x] Add the operations to Snapnote's approved-capability list after Apple approves them.
 - [ ] Validate on a device: save/open/print/share, size and MIME rejection, cancellation, clipboard
   without a tap, storage quotas, secure storage on a locked device, the event editor (timed and
   all-day), maps with and without a label, Face ID/fingerprint success, cancel, lockout, and no
@@ -154,8 +154,7 @@ the device test matrix.
 - [x] `file` handles for `files.export`, `files.open` and `files.print`.
 - [ ] Implement on OpenMiniApp 1.4.0 (Google Play services for the scanners and text recognition).
 - [x] Implement on Snapnote 8.15.0, behind the approved-capability list. It shipped to the App Store
-  on 2026-12-11, and a released build offers only the operations its approved-capability list
-  enables.
+  on 2026-12-11 and enables the ten operations.
 - [ ] Validate on a device with the [test matrix](../reference/runtime5/README.md#device-test-matrix),
   including a phone without Google Play services.
 - [ ] Update the Play data-safety form before OpenMiniApp 1.4.0 goes to production.
@@ -193,9 +192,10 @@ Each needs its own review of data exposure and, for Snapnote, Apple's approval.
   would use. Document where Snapnote obtains explicit user consent each time it shares data
   or privacy permissions with an individual mini-app. [App Review Guidelines §§4.7.2–4.7.3](https://developer.apple.com/app-store/review/guidelines/#4.7.2)
 - [x] Implement Photos Picker import, image resize and conversion, video trimming and progress,
-  native preview, add-only Photos export, and sharing. The Snapnote build's API approval list is empty by default.
+  native preview, add-only Photos export, and sharing. The Snapnote build's API approval list decides
+  what a released build offers; 8.15.0 enables the approved operations.
 - [x] Prepare a draft media mini-app and a Snapnote release checklist.
 - [ ] Validate format coverage, privacy prompts, and cancellation on an iPhone and iPad. Confirm
   equivalent results on Android and that runtime 1 apps still load on existing hosts.
-- [ ] After approval, enable the approved operations in the Snapnote release and sign the
+- [x] After approval, enable the approved operations in the Snapnote release and sign the
   selected media package through the normal owner-controlled publishing process.

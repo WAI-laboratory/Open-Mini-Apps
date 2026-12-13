@@ -116,8 +116,8 @@ from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
 
 Both hosts implement a native media bridge for signed, offline packages opened full-screen. It
 covers selection, image resize and conversion, video trimming, preview, gallery export, sharing, and
-cleanup of temporary handles. Snapnote keeps its media capability approval list empty by default; the
-operations appear only when a build enables the approved ones.
+cleanup of temporary handles. Snapnote 8.15.0 enables the approved media operations; on an older
+build they appear only when its approval list enables them.
 
 Use the kit for lifecycle calls and `window.SnapnoteMiniApp` directly for media. Check the operation
 by name before showing a control. Being available in `capabilities` means that the host offers the
@@ -137,7 +137,8 @@ is a draft example. See the [security and trust model](security.md) for the host
 Runtime 3 adds operations on the host's screen and chrome, and events, to the media operations.
 Declare the ones the package uses in `permissions`; without a media operation the app keeps
 network access and widgets. OpenMiniApp 1.2.0 and Snapnote 8.14.1 implement it; on iOS the
-operations appear only when the build's approved-capability list enables them.
+operations appear when the build's approved-capability list enables them, and Snapnote 8.15.0
+enables them.
 
 | Permission | Calls |
 | --- | --- |
@@ -169,8 +170,8 @@ Runtime 4 adds files, printing, sharing, haptics, clipboard reads, app storage, 
 handoff, a device-owner check, the system camera, and photo pixels to the media and host UI
 operations. It reads no personal data, so an app without a media operation keeps `partial` offline
 support, `network` origins, and a widget. OpenMiniApp 1.3.0 and Snapnote 8.14.2 are the first builds
-that implement it; on iOS the operations appear only when the build's approved-capability list
-enables them.
+that implement it; on iOS the operations appear when the build's approved-capability list
+enables them, and Snapnote 8.15.0 enables them.
 
 | Permission | Calls |
 | --- | --- |
@@ -204,8 +205,8 @@ gets only what the person scans or picks. Speech, the torch and sensors need no 
 while the app is on screen, and stop on pause. Only
 `scanner.scanDocument` and `text.recognize` take on the media rules, so a weather or QR-link app
 keeps `partial` offline support and its `network` origins. OpenMiniApp 1.4.0 and Snapnote 8.15.0 are
-the first builds that implement it. On iOS the operations appear only when the build's
-approved-capability list enables them. On Android the
+the first builds that implement it. On iOS the operations appear when the build's
+approved-capability list enables them, and Snapnote 8.15.0 enables all ten. On Android the
 scanners and text recognition need Google Play services.
 
 | Permission | Calls |

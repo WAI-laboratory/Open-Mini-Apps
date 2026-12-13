@@ -24,7 +24,7 @@ sheet lists the origins the app declared in `network`.
 | Environment | Availability |
 | --- | --- |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.4.0 is the first build that implements Runtime 5. Android has no approval list, so the operations are live as soon as that build is. The code scanner, document scanner and text recognition use Google Play services; a device without it leaves those operations out of `capabilities`. Location works on every device. |
-| Snapnote for iOS | Snapnote 8.15.0 is the first build (App Store, 2026-12-11). The build's approved-capability list (`MiniAppApprovedCapabilities`) must enable each operation before the build offers it; Snapnote Dev builds enable all ten. |
+| Snapnote for iOS | Snapnote 8.15.0 (App Store, 2026-12-11) is the first build, and it enables all ten operations in its approved-capability list (`MiniAppApprovedCapabilities`). |
 | Browser or Snapnote Explore widget | The bridge requires an installed package on the full app screen. A widget page gets Runtime 1 context. |
 
 The host versions above are the first builds that implement this contract. A runtime 5 app shows as

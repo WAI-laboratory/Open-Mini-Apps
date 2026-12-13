@@ -142,7 +142,8 @@ reply(result)
    `bridge.close()` when the page reloads or the app closes, and `Runtime5Bridge.removeAll(for:)` on
    uninstall.
 5. Add the ten operations to the build's `MiniAppApprovedCapabilities` list only where Apple has
-   approved them. The production build leaves all ten out. A development build may enable them.
+   approved them. Snapnote 8.15.0 enables all ten; another production build leaves out whatever it
+   has not had approved, and a development build may enable them.
 6. Info.plist: update `NSLocationWhenInUseUsageDescription` to mention mini-apps; add
    `NSLocationTemporaryUsageDescriptionDictionary` with `MiniAppPreciseLocation`; keep
    `NSCameraUsageDescription` for the code scanner. No contacts, motion or microphone strings.

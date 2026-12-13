@@ -15,6 +15,8 @@ apps for iOS and Android will join Snapnote.
 - **Snapnote 8.14.0 (2026-12-04) and 8.15.0 (2026-12-11) are on the App Store.** Every build compiles in
   `https://sobabear.com/mini-apps/v1/catalog.json` and only accepts packages from the same origin.
   So the origin stays `https://sobabear.com` (`site.config.json`). Do not move it.
+- **Snapnote 8.15.0 enables the Runtime 2–5 operations** in its approved-capability list, so the
+  catalog's Runtime 2, 4 and 5 listings (Media Prep, Voxel Studio, Golden Hour) install and run there.
 - `sobabear.com` is shared. The blog stays on Vercel. The Cloudflare Worker routes cover `/mini-apps*`
   and `/api/mini-apps/*`. `/.well-known/apple-app-site-association`
   stays on Vercel (MyBlog `public/.well-known/`).
