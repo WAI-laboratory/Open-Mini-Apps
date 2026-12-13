@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 23,
-    "contentSha256": "c717ff9b7c563a7b1c94b78834a71ad88d7210f18ca6ce9469c8d14f1ddc6407"
+    "sequence": 24,
+    "contentSha256": "ae082c7ccbc32f43e554a648d9b9712cf3819e72ac765b6871a5e79e6eba0210"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -2546,6 +2546,51 @@
             "strings.js": "7c978d7cc5d67876d9c34aecfc43470f207d74b6f495d6960e5fa04f6bc6c4b5"
           },
           "icon": "apps/com.sobabear.chess/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-13T07:37:30.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chess",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "The game is now called Chess.",
+            "ko": "게임 이름을 체스로 바꿨어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chess/1.0.2/screenshots/1-play.webp",
+            "apps/com.sobabear.chess/1.0.2/screenshots/2-checkmate.webp"
+          ],
+          "package": {
+            "size": 71236,
+            "sha256": "10ecfc8d1861c0023c21fd91e48e9ea5bc1f7da0e453d20d31730b6ff23af4e3",
+            "unpackedSize": 138112,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "2cc7ecc0a8524a877d842798fb6541dc373045ef05b58fe1d816f1a47ea89e41",
+            "app.js": "dbc6d24f6b098a49e465cb54aa0c5a012a2e935a141274fd8ae86ff121dbf49c",
+            "chess.js": "91f03518eae22a9d2a4781d64d122f52e9c6625910212b6ddadeb4d22cfa8621",
+            "game.js": "3973c151403cac714f203911affa1d64c40f79b3fef2d0b302330bc4c739c2c1",
+            "icon.svg": "83175c784483f4b78e94a9f46f64137519d1ff31dfe515f91562f40ac00f4f53",
+            "index.html": "81a4982435142a5531c4f7ac99d95b9d3be8f172b41effa4d484b43a086ad1f2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "ad9766d3f1d3990966437389ce33740d2a8b534036a8825bf40b854cc0b529df",
+            "pieces.js": "d80ecdf86bae9cac9eeea946d8bce6525c055d803989660e2ccf4c5c20f5e2b5",
+            "strings.js": "011a64211ae91454c9de958fa2990a508c03b3fbb1d9b000c6b7c5ff34aa6238"
+          },
+          "icon": "apps/com.sobabear.chess/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -2637,6 +2682,49 @@
             "strings.js": "915f9a4ffd65fa0a21d2f7a974657143d9aa0ce84377cba4147cd6e40198f0bb"
           },
           "icon": "apps/com.sobabear.numbermerge/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-13T07:37:30.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.numbermerge",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "The game is now called 2048.",
+            "ko": "게임 이름을 2048로 바꿨어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.numbermerge/1.0.2/screenshots/1-play.webp",
+            "apps/com.sobabear.numbermerge/1.0.2/screenshots/2-big-board.webp"
+          ],
+          "package": {
+            "size": 52397,
+            "sha256": "3c0e103d510e0531bbe0101763f8c44bff0fc60ddaa7033bf33f8d091df2a03e",
+            "unpackedSize": 94359,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "a5e25f15db1d0747e1c454b32c4b1ec6c07624a2098657711e93113ece4bc119",
+            "app.js": "da5ef2ac85d208c22c54792ee4cf6fb8e179dc2e8c9c1e99b186410660c6efd1",
+            "icon.svg": "b2eb7598f0ff9e99f5ed8a98ae1c3f804172c9ad9733d3559f928fa1e36bc1ca",
+            "index.html": "adef72640998f1debf411df92091c6c4b7dfb7cc91a88f274bf30dc5165c4a58",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "merge.js": "649d05b22d6eead73a4dd14504c7be501a6c478fa272c6e16fcf14a84f143e4f",
+            "miniapp.json": "7d8c17e13082e209ecfd5559dca4890fc601d25c8cc9ee849b49afbaf88709b3",
+            "strings.js": "01e6c88226f7c8bcad9a4406c38894f16000941a5667d8ecba19aaf08144146c"
+          },
+          "icon": "apps/com.sobabear.numbermerge/1.0.2/web/icon.svg"
         }
       ]
     },
