@@ -2,7 +2,7 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "42e5818da3bb7a4c",
+  "revision": "e3b38c680781d4ed",
   "server": {
     "name": "runnervmdxvd2",
     "repository": "Open-Mini-Apps"
@@ -10,7 +10,7 @@
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-13T07:52:43.762Z",
+    "generatedAt": "2026-12-13T09:24:03.815Z",
     "categories": [
       {
         "id": "utilities",
@@ -80,7 +80,7 @@
           "ko": "영상·팟캐스트·게임·발표에 넣을 효과음이 필요한 사람을 위한 앱입니다. Openverse로 Freesound 녹음 파일을 찾고, 라이선스로 걸러 원본 페이지를 열기 전에 미리 들어보세요. 제목, 제작자, 라이선스, 원본 링크를 한 번에 복사할 수 있고, 최근 검색 결과는 오프라인에서도 볼 수 있습니다."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-13T07:52:43.764Z"
+          "en": "Local build from 2026-12-13T09:24:03.819Z"
         },
         "category": "utilities",
         "tags": [
@@ -106,6 +106,9 @@
         "offline": "partial",
         "runtime": 1,
         "minimumHostVersion": "8.14.0",
+        "hosts": [
+          "snapnote-ios"
+        ],
         "network": [
           "https://api.openverse.org",
           "https://cdn.freesound.org"
@@ -121,12 +124,12 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-13T07:52:43.764Z",
+        "publishedAt": "2026-12-13T09:24:03.819Z",
         "package": {
-          "url": "apps/sound-finder/package.zip?sha256=844cf366d523758b98437ef154953f8881136f607cd7ace68554c57815ab3282",
-          "size": 19313,
-          "sha256": "844cf366d523758b98437ef154953f8881136f607cd7ace68554c57815ab3282",
-          "unpackedSize": 52175,
+          "url": "apps/sound-finder/package.zip?sha256=0b7c9d2be965ad34274112537611709df4de421648e708c9b9e5111bf46395e1",
+          "size": 21365,
+          "sha256": "0b7c9d2be965ad34274112537611709df4de421648e708c9b9e5111bf46395e1",
+          "unpackedSize": 59885,
           "files": 10
         }
       }
@@ -140,7 +143,7 @@
   "problems": [],
   "pullRequest": {
     "number": 23,
-    "headSha": "bc032d0d237e8d73a4dfc4c353ee6bbe5eb15e92",
+    "headSha": "c3a72a74bc10c43adc7f259968a59baf22c303e2",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/23",
     "title": "Add Sound Finder mini-app",
     "author": "sobabear",
