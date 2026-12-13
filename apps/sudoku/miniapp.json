@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.sudoku",
+  "slug": "sudoku",
+  "version": "1.0.0",
+  "name": { "en": "Sudoku", "ko": "스도쿠" },
+  "subtitle": { "en": "Classic Sudoku with notes and hints", "ko": "메모와 힌트로 푸는 클래식 스도쿠" },
+  "description": {
+    "en": "Solve a 9 × 9 Sudoku in a quiet moment or come back to a harder puzzle later. Choose from three levels, pencil in candidates, undo moves, or reveal a cell when you’re stuck. Each puzzle has one solution. Your progress and best times stay on your device, so you can play offline.",
+    "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요."
+  },
+  "releaseNotes": {
+    "en": "First release with three levels, pencil notes, hints, undo, and saved progress.",
+    "ko": "세 가지 난이도, 후보 메모, 힌트, 되돌리기, 이어 풀기를 지원하는 첫 버전이에요."
+  },
+  "category": "games",
+  "tags": ["sudoku", "number puzzle", "logic puzzle", "brain game", "offline game", "스도쿠", "수도쿠", "숫자 퍼즐", "논리 퍼즐", "오프라인 게임"],
+  "icon": { "symbol": "square.grid.3x3", "tint": "#23654F" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Puzzle progress, notes, move history, and records are stored only on this device. The app sends no data.",
+      "ko": "퍼즐 진행 상황, 메모, 입력 내역, 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요."
+    }
+  },
+  "status": "draft"
+}
