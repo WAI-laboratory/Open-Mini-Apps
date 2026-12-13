@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.soundfinder",
+  "slug": "sound-finder",
+  "version": "1.0.0",
+  "name": { "en": "Sound Finder", "ko": "효과음 찾기" },
+  "subtitle": { "en": "Find, preview, and credit sound effects", "ko": "효과음 검색·미리듣기·출처 복사" },
+  "description": {
+    "en": "For video editors, podcasters, game makers, and students who need a sound effect for a project. Search Freesound recordings through Openverse, filter by license, and listen before opening the source. Copy the title, creator, license, and source link together, and revisit recent results offline.",
+    "ko": "영상·팟캐스트·게임·발표에 넣을 효과음이 필요한 사람을 위한 앱입니다. Openverse로 Freesound 녹음 파일을 찾고, 라이선스로 걸러 원본 페이지를 열기 전에 미리 들어보세요. 제목, 제작자, 라이선스, 원본 링크를 한 번에 복사할 수 있고, 최근 검색 결과는 오프라인에서도 볼 수 있습니다."
+  },
+  "releaseNotes": {
+    "en": "First release with license filters, audio previews, attribution copy, and offline recent results.",
+    "ko": "라이선스 필터, 미리듣기, 출처 복사, 최근 결과 오프라인 조회를 제공하는 첫 버전입니다."
+  },
+  "category": "utilities",
+  "tags": ["sound effects", "audio", "foley", "creative commons", "attribution", "Openverse", "Freesound", "효과음", "오디오", "무료 소리", "라이선스", "출처"],
+  "icon": { "symbol": "waveform", "tint": "#157664" },
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": ["https://api.openverse.org", "https://cdn.freesound.org"],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Search terms and license filters go to Openverse when you search. Freesound serves previews when you play a sound. Recent search results are saved on this device. No accounts or tracking.",
+      "ko": "검색할 때 검색어와 라이선스 필터를 Openverse에 보냅니다. 미리듣기를 누르면 Freesound에서 소리를 가져옵니다. 최근 검색 결과는 기기에 저장합니다. 계정이나 추적 기능은 없습니다."
+    }
+  },
+  "status": "draft"
+}
