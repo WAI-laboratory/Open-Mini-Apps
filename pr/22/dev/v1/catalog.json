@@ -1,0 +1,146 @@
+{
+  "format": "open-mini-apps-dev",
+  "formatVersion": 1,
+  "live": false,
+  "revision": "0f2be0116cb3f4d5",
+  "server": {
+    "name": "ip-10-0-132-162",
+    "repository": "Open-Mini-Apps"
+  },
+  "catalog": {
+    "schemaVersion": 1,
+    "sequence": 1,
+    "generatedAt": "2026-12-13T07:28:32.738Z",
+    "categories": [
+      {
+        "id": "utilities",
+        "name": {
+          "en": "Utilities",
+          "ko": "유틸리티"
+        }
+      },
+      {
+        "id": "productivity",
+        "name": {
+          "en": "Productivity",
+          "ko": "생산성"
+        }
+      },
+      {
+        "id": "developer",
+        "name": {
+          "en": "Developer",
+          "ko": "개발자"
+        }
+      },
+      {
+        "id": "education",
+        "name": {
+          "en": "Education",
+          "ko": "교육"
+        }
+      },
+      {
+        "id": "lifestyle",
+        "name": {
+          "en": "Lifestyle",
+          "ko": "라이프스타일"
+        }
+      },
+      {
+        "id": "finance",
+        "name": {
+          "en": "Finance",
+          "ko": "금융"
+        }
+      },
+      {
+        "id": "games",
+        "name": {
+          "en": "Games",
+          "ko": "게임"
+        }
+      }
+    ],
+    "apps": [
+      {
+        "id": "com.sobabear.sudoku",
+        "slug": "sudoku",
+        "version": "1.0.0",
+        "name": {
+          "en": "Sudoku",
+          "ko": "스도쿠"
+        },
+        "subtitle": {
+          "en": "Classic Sudoku with notes and hints",
+          "ko": "메모와 힌트로 푸는 클래식 스도쿠"
+        },
+        "description": {
+          "en": "Solve a 9 × 9 Sudoku in a quiet moment or come back to a harder puzzle later. Choose from three levels, pencil in candidates, undo moves, or reveal a cell when you’re stuck. Each puzzle has one solution. Your progress and best times stay on your device, so you can play offline.",
+          "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요."
+        },
+        "releaseNotes": {
+          "en": "Local build from 2026-12-13T07:28:32.739Z"
+        },
+        "category": "games",
+        "tags": [
+          "sudoku",
+          "number puzzle",
+          "logic puzzle",
+          "brain game",
+          "offline game",
+          "스도쿠",
+          "수도쿠",
+          "숫자 퍼즐",
+          "논리 퍼즐",
+          "오프라인 게임"
+        ],
+        "icon": {
+          "symbol": "square.grid.3x3",
+          "tint": "#23654F"
+        },
+        "screenshots": [],
+        "executionMode": "packaged-web",
+        "offline": "full",
+        "runtime": 1,
+        "minimumHostVersion": "8.14.0",
+        "network": [],
+        "permissions": [],
+        "canonicalUrl": "https://sobabear.com/mini-apps/sudoku",
+        "ageRating": "4+",
+        "privacy": {
+          "collectsData": false,
+          "summary": {
+            "en": "Puzzle progress, notes, move history, and records are stored only on this device. The app sends no data.",
+            "ko": "퍼즐 진행 상황, 메모, 입력 내역, 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요."
+          }
+        },
+        "status": "published",
+        "publishedAt": "2026-12-13T07:28:32.739Z",
+        "package": {
+          "url": "apps/sudoku/package.zip?sha256=46443e0de41269c593e2cfa30041d0da8e31644d9d405f536e71a4ecd89b9ea6",
+          "size": 18701,
+          "sha256": "46443e0de41269c593e2cfa30041d0da8e31644d9d405f536e71a4ecd89b9ea6",
+          "unpackedSize": 50302,
+          "files": 10
+        }
+      }
+    ],
+    "revocations": [],
+    "revokedKeys": [],
+    "support": {
+      "email": "aringod7@gmail.com"
+    }
+  },
+  "problems": [],
+  "pullRequest": {
+    "number": 22,
+    "headSha": "941aed2542c3d746504802a4e5dd673aa90398a0",
+    "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/22",
+    "title": "Add offline Sudoku mini-app",
+    "author": "sobabear",
+    "changedApps": [
+      "sudoku"
+    ]
+  }
+}
