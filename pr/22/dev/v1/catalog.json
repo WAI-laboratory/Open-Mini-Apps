@@ -2,15 +2,15 @@
   "format": "open-mini-apps-dev",
   "formatVersion": 1,
   "live": false,
-  "revision": "a5f4829ec07f5f71",
+  "revision": "16c3947d4757cdf2",
   "server": {
-    "name": "ip-10-0-129-250",
+    "name": "runnervmdxvd2",
     "repository": "Open-Mini-Apps"
   },
   "catalog": {
     "schemaVersion": 1,
     "sequence": 1,
-    "generatedAt": "2026-12-13T07:39:11.910Z",
+    "generatedAt": "2026-12-13T07:40:50.009Z",
     "categories": [
       {
         "id": "utilities",
@@ -80,7 +80,7 @@
           "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-13T07:39:11.912Z"
+          "en": "Local build from 2026-12-13T07:40:50.011Z"
         },
         "category": "games",
         "tags": [
@@ -122,7 +122,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-13T07:39:11.912Z",
+        "publishedAt": "2026-12-13T07:40:50.011Z",
         "package": {
           "url": "apps/chess/package.zip?sha256=e7f409a247f84b221e68888297d60530a888c1c2b9b4d311914a7c3386717d91",
           "size": 71023,
@@ -148,7 +148,7 @@
           "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-13T07:39:11.922Z"
+          "en": "Local build from 2026-12-13T07:40:50.023Z"
         },
         "category": "games",
         "tags": [
@@ -193,7 +193,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-13T07:39:11.922Z",
+        "publishedAt": "2026-12-13T07:40:50.023Z",
         "package": {
           "url": "apps/number-merge/package.zip?sha256=c4d705188e0b037ff6a3ec63b3515021a63d2ca6009008a67f234e2b6b027188",
           "size": 52205,
@@ -219,7 +219,7 @@
           "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요."
         },
         "releaseNotes": {
-          "en": "Local build from 2026-12-13T07:39:11.927Z"
+          "en": "Local build from 2026-12-13T07:40:50.027Z"
         },
         "category": "games",
         "tags": [
@@ -255,7 +255,7 @@
           }
         },
         "status": "published",
-        "publishedAt": "2026-12-13T07:39:11.927Z",
+        "publishedAt": "2026-12-13T07:40:50.027Z",
         "package": {
           "url": "apps/sudoku/package.zip?sha256=46443e0de41269c593e2cfa30041d0da8e31644d9d405f536e71a4ecd89b9ea6",
           "size": 18701,
@@ -274,7 +274,7 @@
   "problems": [],
   "pullRequest": {
     "number": 22,
-    "headSha": "87babc98cac48324c90dfedab53b1da7ae9177ea",
+    "headSha": "41cdff7fa6c4fe1ee663dc63c4ebda04c0b44b8d",
     "url": "https://github.com/WAI-laboratory/Open-Mini-Apps/pull/22",
     "title": "Add Sudoku and rename Chess and 2048 mini-apps",
     "author": "sobabear",
