@@ -2,7 +2,7 @@ import { copyText, createI18n, h, header, host, render, toast } from './kit/kit.
 import { openStore } from './kit/store.js';
 import {
   FILTERS, MAX_PREVIEW_BYTES, MAX_QUERY, appendResults, attributionText,
-  durationLabel, licenseLabel, normalizePage, normalizeQuery, resultKey, searchUrl,
+  durationLabel, licenseLabel, normalizePage, normalizeQuery, resultKey, sanitizeRecent, searchUrl,
 } from './sounds.js';
 import strings from './strings.js';
 
@@ -12,11 +12,14 @@ const recentLimit = 8;
 const examples = ['rain', 'door', 'steps', 'waves'];
 const root = document.getElementById('app');
 const audio = h('audio', { controls: true, preload: 'none' });
+const formatNumber = (value) => new Intl.NumberFormat(t.locale).format(value);
 let store;
+let storeReady;
 let recent = [];
 let current = null;
 let searchRequest;
 let preview;
+let previewPanelId = 0;
 
 document.documentElement.lang = t.locale;
 document.title = t('title');
@@ -29,8 +32,9 @@ const filterInput = h('select', { id: 'sound-license', class: 'mk-select' },
   Object.keys(FILTERS).map((filter) => h('option', { value: filter },
     filter === 'all' || filter === 'public' ? t(filter) : licenseLabel(filter))));
 const status = h('p', { class: 'sf-status', role: 'status' });
+const live = h('p', { class: 'mk-visually-hidden', 'aria-live': 'polite' });
 const recentSection = h('div', { class: 'sf-recent', hidden: true });
-const resultSection = h('section', { class: 'sf-results', 'aria-label': t('searchField') });
+const resultSection = h('section', { class: 'sf-results', 'aria-label': t('resultsLabel') });
 
 function external(label, href, className) {
   return h('a', { class: className, href, target: '_blank', rel: 'noopener noreferrer' }, label);
@@ -44,7 +48,12 @@ function waveform() {
 function choose(query, filter = filterInput.value) {
   searchInput.value = query;
   filterInput.value = filter;
+  searchInput.blur();
   void search(query, filter);
+}
+
+function announce(message) {
+  live.textContent = message;
 }
 
 function renderRecent() {
@@ -59,10 +68,25 @@ function renderRecent() {
         item.filter === 'public' ? 'CC0 · PDM' : licenseLabel(item.filter))))));
 }
 
+async function persist() {
+  if (!store) {
+    if (!storeReady) return;
+    await storeReady;
+  }
+  if (store) await store.set(storeKey, recent);
+}
+
 function remember(entry) {
-  const data = { key: resultKey(entry.query, entry.filter), query: entry.query, filter: entry.filter, results: entry.results };
-  recent = [data, ...recent.filter((item) => item.key !== data.key)].slice(0, recentLimit);
-  if (store) void store.set(storeKey, recent).catch(() => {});
+  const data = {
+    key: resultKey(entry.query, entry.filter),
+    query: entry.query,
+    filter: entry.filter,
+    results: entry.results,
+    total: Number.isSafeInteger(entry.total) ? entry.total : null,
+    savedAt: Date.now(),
+  };
+  recent = sanitizeRecent([data, ...recent], recentLimit);
+  void persist().catch(() => {});
 }
 
 function openverseSearch(query, filter) {
@@ -83,6 +107,20 @@ function searchError(response) {
   return error;
 }
 
+function showMoreError(message) {
+  const more = resultSection.querySelector('.sf-more');
+  if (!more) return;
+  more.disabled = false;
+  more.textContent = t('more');
+  more.removeAttribute('aria-busy');
+  let note = resultSection.querySelector('.sf-more-error');
+  if (!note) {
+    note = h('p', { class: 'sf-status sf-more-error', role: 'status' });
+    more.after(note);
+  }
+  note.textContent = message;
+}
+
 async function search(query, filter, page = 1) {
   const requested = query.trim().replace(/\s+/g, ' ');
   if (!normalizeQuery(requested)) {
@@ -94,34 +132,52 @@ async function search(query, filter, page = 1) {
   searchRequest = controller;
   const nextPage = page > 1;
   if (!nextPage) {
-    current = { query: requested, filter, page: 1, results: [], hasMore: false };
+    current = { query: requested, filter, page: 1, results: [], hasMore: false, total: null };
     drawResults();
   }
   const state = current;
   updateStatus(t(nextPage ? 'loadingMore' : 'loading'), { busy: true });
   const more = resultSection.querySelector('.sf-more');
-  if (more) more.disabled = true;
+  if (more) {
+    more.disabled = true;
+    more.textContent = t('loadingMore');
+    more.setAttribute('aria-busy', 'true');
+    const previousError = resultSection.querySelector('.sf-more-error');
+    if (previousError) previousError.remove();
+  }
   const timeout = setTimeout(() => controller.abort(), 14000);
   try {
     const response = await fetch(searchUrl(requested, filter, page), {
       signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
     });
     if (!response.ok) throw searchError(response);
-    const { results, hasMore } = normalizePage(await response.json(), filter, page);
+    const { results, hasMore, total } = normalizePage(await response.json(), filter, page);
     if (searchRequest !== controller) return;
     state.results = appendResults(state.results, results);
     state.hasMore = hasMore;
+    state.total = total ?? state.total;
     state.page = page;
     if (page === 1 && results.length) remember(state);
     updateStatus('');
     drawResults({ complete: true, focusId: nextPage ? results[0]?.id : null });
+    if (nextPage) {
+      announce(t('moreAnnounce', { count: formatNumber(state.results.length) }));
+    } else {
+      announce(state.results.length
+        ? t('resultsAnnounce', { count: formatNumber(state.results.length), query: state.query })
+        : t('noResults'));
+    }
   } catch (error) {
     if (searchRequest !== controller) return;
     const stored = !nextPage && recent.find((item) => item.key === resultKey(requested, filter));
     if (stored) {
       state.results = stored.results;
+      state.total = stored.total ?? null;
       drawResults({ complete: true });
       updateStatus(t('cached'));
+    } else if (nextPage) {
+      updateStatus('');
+      showMoreError(t('moreFailed'));
     } else {
       updateStatus(t(error.status === 429 ? 'rateLimited' : 'unavailable'), { link: true });
     }
@@ -129,12 +185,17 @@ async function search(query, filter, page = 1) {
     clearTimeout(timeout);
     if (searchRequest === controller) {
       searchRequest = null;
-      if (more) more.disabled = false;
+      if (more) {
+        more.disabled = false;
+        more.removeAttribute('aria-busy');
+        if (more.textContent === t('loadingMore')) more.textContent = t('more');
+      }
     }
   }
 }
 
 function stopPreview() {
+  resultSection.querySelectorAll('.sf-preview').forEach((panel) => panel.remove());
   if (!preview) return;
   preview.controller.abort();
   audio.pause();
@@ -142,16 +203,25 @@ function stopPreview() {
   audio.load();
   audio.remove();
   if (preview.blob) URL.revokeObjectURL(preview.blob);
-  preview.panel.remove();
   preview.button.textContent = t('preview');
   preview.button.setAttribute('aria-expanded', 'false');
+  preview.button.removeAttribute('aria-controls');
   preview = null;
 }
 
 function showPreviewError(item) {
   if (!item || preview !== item) return;
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
   audio.remove();
+  if (item.blob) URL.revokeObjectURL(item.blob);
+  item.blob = '';
   item.panel.textContent = t('failedPreview');
+  item.button.textContent = t('preview');
+  item.button.setAttribute('aria-expanded', 'false');
+  item.button.removeAttribute('aria-controls');
+  preview = null;
 }
 
 audio.addEventListener('error', () => showPreviewError(preview));
@@ -162,11 +232,13 @@ async function playPreview(sound, button, card) {
   if (wasOpen) return;
 
   const controller = new AbortController();
-  const panel = h('div', { class: 'sf-preview', role: 'status' }, t('loadingPreview'));
+  const panelId = `sf-preview-${++previewPanelId}`;
+  const panel = h('div', { class: 'sf-preview', role: 'status', id: panelId }, t('loadingPreview'));
   const item = { controller, panel, button, soundId: sound.id, blob: '' };
   preview = item;
   button.textContent = t('closePreview');
   button.setAttribute('aria-expanded', 'true');
+  button.setAttribute('aria-controls', panelId);
   card.append(panel);
   const timeout = setTimeout(() => controller.abort(), 16000);
   try {
@@ -242,12 +314,16 @@ function drawResults({ complete = false, focusId } = {}) {
     render(resultSection);
     return;
   }
-  const { query, filter, results, hasMore, page } = current;
+  const { query, filter, results, hasMore, page, total } = current;
   const cards = results.map(resultCard);
+  const shown = results.length;
+  const totalLabel = Number.isSafeInteger(total) && total > shown
+    ? t('countOf', { shown: formatNumber(shown), total: formatNumber(total) })
+    : t('count', { count: formatNumber(shown) });
   render(resultSection,
     h('div', { class: 'sf-results-head' },
       h('h2', null, t('results', { query })),
-      h('span', null, t('count', { count: new Intl.NumberFormat(t.locale).format(results.length) }))),
+      h('span', null, totalLabel)),
     cards.length ? h('div', { class: 'sf-sound-list' }, cards) :
       h('div', { class: 'sf-empty' }, h('strong', null, t('noResults')), h('p', null, t('tryAgain'))),
     hasMore ? h('button', {
@@ -283,9 +359,11 @@ render(root,
         }, t(example))))),
     recentSection),
   status,
+  live,
   resultSection,
   h('footer', { class: 'sf-footer' },
     external(t('madeWith'), 'https://openverse.org/', 'sf-link'),
+    h('p', null, t('licenseHint')),
     h('p', null, t('check'))));
 updateStatus('');
 host.ready();
@@ -295,17 +373,15 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', stopPreview);
 
-void (async () => {
+storeReady = (async () => {
   store = await openStore({ keys: [storeKey] });
-  const saved = await store.get(storeKey).catch(() => []);
-  if (Array.isArray(saved)) {
-    const existing = new Set(recent.map((item) => item.key));
-    recent = [...recent, ...saved.filter((item) => !existing.has(item.key))].slice(0, recentLimit);
-  }
+  const saved = sanitizeRecent(await store.get(storeKey).catch(() => []), recentLimit);
+  recent = sanitizeRecent([...recent, ...saved], recentLimit);
+  if (recent.length) await store.set(storeKey, recent).catch(() => {});
   renderRecent();
   if (!current && !searchInput.value && recent.length) {
-    const { query, filter, results } = recent[0];
-    current = { query, filter, results, hasMore: false, page: 1 };
+    const { query, filter, results, total } = recent[0];
+    current = { query, filter, results, hasMore: false, page: 1, total: total ?? null };
     searchInput.value = query;
     filterInput.value = filter;
     drawResults({ complete: true });

@@ -6,7 +6,7 @@
   --ink: #152821;
   --muted: #51655d;
   --line: #dce7e0;
-  --control-line: #aabfb5;
+  --control-line: #6f887c;
   --wave-bg: #e3f5ea;
   --wave-ink: #157664;
 }
@@ -103,7 +103,7 @@
 }
 
 .sf-chip {
-  min-height: 34px;
+  min-height: 38px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-2);
@@ -247,7 +247,7 @@
 .sf-link,
 .sf-play {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 40px;
   align-items: center;
   padding: 4px 6px;
   font-size: .77rem;
@@ -307,6 +307,10 @@
 .sf-more {
   display: block;
   width: 100%;
+  margin-top: 8px;
+}
+
+.sf-more-error {
   margin-top: 8px;
 }
 

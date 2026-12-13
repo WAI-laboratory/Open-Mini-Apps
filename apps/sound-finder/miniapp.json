@@ -20,6 +20,7 @@
   "offline": "partial",
   "entry": "index.html",
   "runtime": 1,
+  "hosts": ["snapnote-ios"],
   "minimumHostVersion": "8.14.0",
   "network": ["https://api.openverse.org", "https://cdn.freesound.org"],
   "permissions": [],
