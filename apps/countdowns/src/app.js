@@ -1,4 +1,4 @@
-import { createI18n, h, header, host, openSheet, prefs, render, segments, toast } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, openSheet, prefs, render, segments, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import {
@@ -79,6 +79,15 @@ function countText(days) {
   return days === -1 ? t('dayAgo') : t('daysAgo', { n: (-days).toLocaleString(locale) });
 }
 
+/** One line for copying to a message: emoji, name, count and date. */
+function eventLine(event) {
+  const days = daysUntil(event, state.today);
+  const counting = event.countFromOne && event.repeat !== 'yearly' && days <= 0;
+  const when = counting ? t('dayN', { n: dayCount(event.date, state.today).toLocaleString(locale) }) : countText(days);
+  const date = event.repeat === 'yearly' ? t('everyYear', { date: formatDate(targetDate(event, state.today), locale) }) : formatDate(event.date, locale);
+  return `${event.emoji || '📅'} ${event.title} — ${when} · ${date}`;
+}
+
 // MARK: - Countdown list
 
 function eventRow(event) {
@@ -109,8 +118,24 @@ function eventRow(event) {
 
 function listView() {
   const sorted = sortEvents(state.events, state.today);
+  const copyAll = sorted.length
+    ? h(
+        'button',
+        {
+          type: 'button',
+          class: 'mk-button secondary',
+          onclick: async () => toast((await copyText(sorted.map(eventLine).join('\n'))) ? t('copied') : t('copyFailed')),
+        },
+        t('copyAll'),
+      )
+    : null;
   return [
-    h('div', { class: 'mk-actions' }, h('button', { type: 'button', class: 'mk-button block', onclick: () => editEvent(null) }, `＋ ${t('add')}`)),
+    h(
+      'div',
+      { class: sorted.length ? 'list-actions' : 'mk-actions' },
+      h('button', { type: 'button', class: 'mk-button block add-event', onclick: () => editEvent(null) }, `＋ ${t('add')}`),
+      copyAll,
+    ),
     sorted.length
       ? h('ul', { class: 'mk-list', 'aria-label': t('tabCountdowns') }, sorted.map(eventRow))
       : h('div', { class: 'mk-empty' }, h('strong', null, t('emptyTitle')), t('emptyBody')),
@@ -164,20 +189,37 @@ async function editEvent(existing) {
     error,
     existing
       ? h(
-          'button',
-          {
-            type: 'button',
-            class: 'mk-button danger block',
-            onclick: async () => {
-              if (!window.confirm(t('deleteConfirm', { title: existing.title }))) return;
-              state.events = state.events.filter((e) => e.id !== existing.id);
-              await saveEvents();
-              body.closest('dialog').querySelector('.mk-sheet-header button').click();
-              toast(t('deleted'));
-              draw();
+          'div',
+          { class: 'sheet-actions' },
+          h(
+            'button',
+            {
+              type: 'button',
+              class: 'mk-button secondary block',
+              onclick: async () => {
+                const ok = await copyText(eventLine(existing));
+                body.closest('dialog').querySelector('.mk-sheet-header button').click();
+                toast(ok ? t('copied') : t('copyFailed'));
+              },
             },
-          },
-          t('delete'),
+            t('copy'),
+          ),
+          h(
+            'button',
+            {
+              type: 'button',
+              class: 'mk-button danger block',
+              onclick: async () => {
+                if (!window.confirm(t('deleteConfirm', { title: existing.title }))) return;
+                state.events = state.events.filter((e) => e.id !== existing.id);
+                await saveEvents();
+                body.closest('dialog').querySelector('.mk-sheet-header button').click();
+                toast(t('deleted'));
+                draw();
+              },
+            },
+            t('delete'),
+          ),
         )
       : null,
   );

@@ -297,6 +297,13 @@
   padding-right: 8px;
 }
 
+.share-card {
+  padding: 12px 16px;
+}
+.share-card .mk-actions {
+  margin: 10px 0 0;
+}
+
 .move-list {
   margin: 0;
   padding: 0;

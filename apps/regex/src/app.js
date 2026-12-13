@@ -17,6 +17,11 @@ const EXAMPLES = [
   { label: 'exampleDate', pattern: 'exampleDatePattern', text: '2026-12-05, 2025-01-01, not-a-date' },
   { label: 'exampleHex', pattern: 'exampleHexPattern', text: '#0f8a7a #fff #12345 #abcdef' },
   { label: 'exampleWhitespace', pattern: 'exampleWhitespacePattern', text: 'one  two\tthree\nfour' },
+  { label: 'examplePhone', pattern: 'examplePhonePattern', text: '(415) 555-0132, 415.555.0199' },
+  { label: 'exampleIpv4', pattern: 'exampleIpv4Pattern', text: '192.168.1.1, 10.0.0.255, 999.1.1.1' },
+  { label: 'exampleSlug', pattern: 'exampleSlugPattern', text: 'my-first-post, Hello World, hello--world' },
+  { label: 'exampleSemver', pattern: 'exampleSemverPattern', text: '1.2.3, 2.0.0-beta.1, v3.1' },
+  { label: 'exampleZip', pattern: 'exampleZipPattern', text: '94103, 94103-1234, 9410' },
 ];
 
 const CHEATS = [

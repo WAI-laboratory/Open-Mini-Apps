@@ -29,6 +29,7 @@ import {
   outcomeFor,
   recordGame,
   takeBack,
+  toPgn,
 } from '../../apps/chess/src/game.js';
 
 const sanList = (fen: string, moves: string[]) => replay(fen, moves).sans;
@@ -226,5 +227,23 @@ describe('Chess games', () => {
       { n: 1, white: 'e4', black: 'e5' },
       { n: 2, white: 'Nf3', black: '' },
     ]);
+  });
+
+  test('PGN has the seven tags, escaped names and the result', () => {
+    const game = { ...newGame({ mode: 'friend' }), result: '1-0' };
+    const pgn = toPgn(game, ['e4', 'e5', 'Nf3'], {
+      white: 'Ada "The Countess"',
+      black: 'Grace',
+      date: new Date(2026, 11, 13),
+    });
+    expect(pgn).toContain('[Event "Casual game"]');
+    expect(pgn).toContain('[Site "sobabear.com"]');
+    expect(pgn).toContain('[Date "2026.12.13"]');
+    expect(pgn).toContain('[White "Ada \\"The Countess\\""]');
+    expect(pgn).toContain('[Black "Grace"]');
+    expect(pgn).toContain('[Result "1-0"]');
+    expect(pgn).toContain('1. e4 e5 2. Nf3 1-0');
+    // An unfinished game is still a valid PGN with a "*" result.
+    expect(toPgn({ ...game, result: null }, [], { date: new Date(2026, 0, 2) })).toContain('[Result "*"]');
   });
 });

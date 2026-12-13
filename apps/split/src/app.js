@@ -13,6 +13,7 @@ import {
   parseAmount,
   roundingSteps,
   shareGroups,
+  tipGuide,
   tipPresets,
   toMinor,
 } from './split.js';
@@ -82,6 +83,13 @@ function chip(label, pressed, onclick, extra = {}) {
   return h('button', { type: 'button', class: 'mk-chip', 'aria-pressed': ariaPressed, onclick, ...extra }, label);
 }
 
+function tipGuideText(guide) {
+  if (guide.note === 'none') return t('tipGuideNone');
+  if (guide.note === 'service') return t('tipGuideService', { percent: guide.typical });
+  if (guide.note === 'optional') return t('tipGuideOptional', { percent: guide.typical });
+  return t('tipGuideTypical', { percent: guide.typical });
+}
+
 function tipControls(form, onChange) {
   const custom = h('input', {
     class: 'mk-input tip-input',
@@ -96,6 +104,7 @@ function tipControls(form, onChange) {
       onChange(false);
     },
   });
+  const guide = tipGuide(state.currency);
   return h(
     'div',
     { class: 'mk-field' },
@@ -117,6 +126,7 @@ function tipControls(form, onChange) {
         onChange(true);
       }),
     ),
+    guide ? h('p', { class: 'mk-note tip-guide' }, tipGuideText(guide)) : null,
     form.customTip ? h('div', { class: 'tip-custom' }, custom, h('span', { 'aria-hidden': 'true' }, '%')) : null,
   );
 }

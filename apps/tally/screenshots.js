@@ -24,7 +24,7 @@ module.exports = {
         await page.click('.counter-name');
         await fillSheet(page, 'Laps', '1', '');
         await tap(page, '.counter:nth-child(1) .plus', 12);
-        await page.click('.mk-actions .mk-button.block');
+        await page.click('.add-counter');
         await fillSheet(page, 'Push-ups', '10', '100');
         await tap(page, '.counter:nth-child(2) .plus', 6);
         await page.evaluate(() => window.scrollTo(0, 0));

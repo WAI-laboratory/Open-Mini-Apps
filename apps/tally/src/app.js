@@ -1,10 +1,11 @@
-import { createI18n, h, header, host, openSheet, prefs, render, segments, toast } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, openSheet, prefs, render, segments, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import {
   MAX_COUNTERS,
   MAX_NAME,
   bump,
+  countersCsv,
   leader,
   newCounter,
   newGame,
@@ -13,6 +14,7 @@ import {
   reset,
   resetGame,
   score,
+  scoreCsv,
   swapSides,
   total,
   undo,
@@ -45,6 +47,14 @@ async function saveCounters() {
 }
 async function saveGame() {
   await store.set('game', state.game);
+}
+
+async function copyCsv() {
+  const csv =
+    state.tab === 'score'
+      ? scoreCsv(state.game, { team: t('csvTeam'), score: t('csvScore') })
+      : countersCsv(state.counters, { name: t('csvName'), value: t('csvValue'), step: t('csvStep'), target: t('csvTarget') });
+  toast((await copyText(csv)) ? t('copied') : t('copyFailed'));
 }
 
 async function updateCounter(id, change) {
@@ -116,7 +126,7 @@ function countersView() {
         'button',
         {
           type: 'button',
-          class: 'mk-button secondary block',
+          class: 'mk-button secondary block add-counter',
           onclick: () => {
             if (state.counters.length >= MAX_COUNTERS) {
               toast(t('tooMany', { n: MAX_COUNTERS }));
@@ -127,6 +137,11 @@ function countersView() {
         },
         `＋ ${t('add')}`,
       ),
+    ),
+    h(
+      'div',
+      { class: 'mk-actions' },
+      h('button', { type: 'button', class: 'mk-button secondary block', onclick: copyCsv }, t('copyCsv')),
     ),
   ];
 }
@@ -296,6 +311,11 @@ function scoreView() {
         },
         t('newGame'),
       ),
+    ),
+    h(
+      'div',
+      { class: 'mk-actions' },
+      h('button', { type: 'button', class: 'mk-button secondary block', onclick: copyCsv }, t('copyCsv')),
     ),
   ];
 }

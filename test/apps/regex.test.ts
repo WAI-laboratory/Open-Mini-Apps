@@ -8,8 +8,15 @@ import {
   replaceText,
   stripDelimiters,
 } from '../../apps/regex/src/regex.js';
+import { STRINGS } from '../../apps/regex/src/strings.js';
 
 describe('Regex', () => {
+  test('built-in example patterns compile', () => {
+    const keys = Object.keys(STRINGS.en).filter((key) => key.startsWith('example') && key.endsWith('Pattern'));
+    expect(keys.length).toBeGreaterThanOrEqual(10);
+    for (const key of keys) expect(() => new RegExp((STRINGS.en as Record<string, string>)[key])).not.toThrow();
+  });
+
   test('strips delimiters', () => {
     expect(stripDelimiters('/ab+c/gi')).toEqual({ pattern: 'ab+c', flags: 'gi' });
     expect(stripDelimiters('/a\\/b/g')).toEqual({ pattern: 'a\\/b', flags: 'g' });

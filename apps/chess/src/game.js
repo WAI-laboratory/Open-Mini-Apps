@@ -98,3 +98,38 @@ export function movePairs(sans) {
   for (let i = 0; i < sans.length; i += 2) pairs.push({ n: i / 2 + 1, white: sans[i], black: sans[i + 1] || '' });
   return pairs;
 }
+
+/** A PGN tag value with quotes and backslashes escaped. */
+function pgnTag(value) {
+  return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
+/** PGN dates are local calendar dates in YYYY.MM.DD form. */
+function pgnDate(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
+}
+
+/**
+ * A portable PGN for the current game, so it can be pasted into an analysis
+ * board or sent to a coach. `sans` is the move list from `replay`.
+ */
+export function toPgn(game, sans, { white = 'White', black = 'Black', date = new Date(), event = 'Casual game', site = 'sobabear.com' } = {}) {
+  const result = game.result || '*';
+  const tags = [
+    ['Event', event],
+    ['Site', site],
+    ['Date', pgnDate(date)],
+    ['Round', '-'],
+    ['White', white],
+    ['Black', black],
+    ['Result', result],
+  ];
+  const moves = [];
+  for (let i = 0; i < sans.length; i += 2) {
+    moves.push(`${i / 2 + 1}.`, sans[i]);
+    if (sans[i + 1]) moves.push(sans[i + 1]);
+  }
+  moves.push(result);
+  return `${tags.map(([name, value]) => `[${name} "${pgnTag(value)}"]`).join('\n')}\n\n${moves.join(' ')}\n`;
+}

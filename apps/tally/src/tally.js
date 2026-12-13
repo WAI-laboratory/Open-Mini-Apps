@@ -101,3 +101,34 @@ export function leader(game) {
   if (game.a.score === game.b.score) return null;
   return game.a.score > game.b.score ? 'a' : 'b';
 }
+
+// MARK: - CSV export
+
+/** Quotes a CSV cell only when it contains a comma, quote or newline. */
+function csvCell(value) {
+  const text = String(value ?? '');
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function csvRows(header, rows) {
+  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n') + '\n';
+}
+
+/** Counters as CSV: Counter,Value,Step,Goal. */
+export function countersCsv(counters, header = { name: 'Counter', value: 'Value', step: 'Step', target: 'Goal' }) {
+  return csvRows(
+    [header.name, header.value, header.step, header.target],
+    counters.map((counter) => [counter.name, counter.value, counter.step, counter.target ?? '']),
+  );
+}
+
+/** The two-team scoreboard as CSV: Team,Score. */
+export function scoreCsv(game, header = { team: 'Team', score: 'Score' }) {
+  return csvRows(
+    [header.team, header.score],
+    [
+      [game.a.name, game.a.score],
+      [game.b.name, game.b.score],
+    ],
+  );
+}

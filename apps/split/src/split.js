@@ -9,9 +9,35 @@ export const CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY', 'KRW', 'CNY
 // Where restaurant tips are expected, offer the usual percentages and start at 18%.
 const TIPPING = ['USD', 'CAD'];
 
+// A rough guide for the currency's home market. It is a hint, not a rule:
+// service charges and local customs vary.
+const TIP_GUIDE = {
+  USD: { typical: 20, note: 'expected' },
+  CAD: { typical: 15, note: 'expected' },
+  GBP: { typical: 12.5, note: 'service' },
+  EUR: { typical: 10, note: 'service' },
+  AUD: { typical: 10, note: 'optional' },
+  JPY: { typical: 0, note: 'none' },
+  KRW: { typical: 0, note: 'none' },
+  CNY: { typical: 0, note: 'none' },
+  TWD: { typical: 10, note: 'service' },
+  HKD: { typical: 10, note: 'service' },
+  SGD: { typical: 10, note: 'service' },
+  THB: { typical: 10, note: 'service' },
+  VND: { typical: 5, note: 'service' },
+  PHP: { typical: 10, note: 'service' },
+};
+
+/** The usual tip for a currency's home market, or null when we have no guide. */
+export function tipGuide(code) {
+  return TIP_GUIDE[code] || null;
+}
+
 /** Tip percentages offered as chips for a currency. */
 export function tipPresets(code) {
-  return TIPPING.includes(code) ? [0, 15, 18, 20, 22, 25] : [0, 5, 10, 15, 18, 20];
+  const base = TIPPING.includes(code) ? [0, 15, 18, 20, 22, 25] : [0, 5, 10, 15, 18, 20];
+  const typical = TIP_GUIDE[code]?.typical;
+  return typical != null && !base.includes(typical) ? [...base, typical].sort((a, b) => a - b) : base;
 }
 
 /** The tip a new bill starts with. */

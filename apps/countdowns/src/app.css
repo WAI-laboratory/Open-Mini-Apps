@@ -11,6 +11,20 @@
 .event {
   min-height: 64px;
 }
+.list-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.list-actions .mk-button {
+  min-width: 0;
+}
+.sheet-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
 .event-emoji {
   font-size: 1.6rem;
   width: 36px;

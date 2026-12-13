@@ -45,6 +45,7 @@ import {
 import {
   UNDO_LIMIT,
   bump,
+  countersCsv,
   leader,
   newCounter,
   newGame,
@@ -53,6 +54,7 @@ import {
   readCounterForm,
   resetGame,
   score,
+  scoreCsv,
   swapSides,
   total as tallyTotal,
   undo,
@@ -69,6 +71,7 @@ import {
   percentOf,
   roundingSteps,
   shareGroups,
+  tipGuide,
   tipPresets,
 } from '../apps/split/src/split.js';
 
@@ -198,6 +201,12 @@ describe('US-first defaults', () => {
     expect(tipPresets('KRW')).toEqual([0, 5, 10, 15, 18, 20]);
     expect(defaultTip('KRW')).toBe(0);
     expect(defaultTip('EUR')).toBe(0);
+    expect(tipGuide('USD')).toEqual({ typical: 20, note: 'expected' });
+    expect(tipGuide('JPY')).toEqual({ typical: 0, note: 'none' });
+    expect(tipGuide('GBP')).toEqual({ typical: 12.5, note: 'service' });
+    expect(tipGuide('AUD')).toEqual({ typical: 10, note: 'optional' });
+    expect(tipPresets('GBP')).toContain(12.5);
+    expect(tipGuide('CHF')).toBeNull();
   });
 });
 
@@ -448,6 +457,16 @@ describe('Tally', () => {
     let long = newGame('a', 'b');
     for (let i = 0; i < UNDO_LIMIT + 10; i += 1) long = score(long, 'a', 1);
     expect(long.history).toHaveLength(UNDO_LIMIT);
+  });
+
+  test('CSV export quotes names and keeps blank goals blank', () => {
+    const counters = [
+      { name: 'Laps', value: 12, step: 1, target: 20 },
+      { name: 'Team "A", North', value: 3, step: 5, target: null },
+    ];
+    expect(countersCsv(counters)).toBe('Counter,Value,Step,Goal\nLaps,12,1,20\n"Team ""A"", North",3,5,\n');
+    const game = score(score(newGame('Home', 'Away'), 'a', 1), 'b', 1);
+    expect(scoreCsv(game)).toBe('Team,Score\nHome,1\nAway,1\n');
   });
 });
 

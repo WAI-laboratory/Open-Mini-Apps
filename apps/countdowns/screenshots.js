@@ -7,7 +7,7 @@ const addDays = (days) => {
 
 async function addEvent(page, title, days, emoji) {
   const before = await page.$$eval('.event', (rows) => rows.length);
-  await page.click('.mk-actions .mk-button');
+  await page.click('.add-event');
   await page.waitForSelector('dialog .mk-input');
   await page.type('dialog input[type=text]', title);
   await page.$eval('dialog input[type=date]', (el, value) => {

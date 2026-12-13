@@ -1,8 +1,8 @@
-import { createI18n, h, header, host, openSheet, render, segments } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, openSheet, render, segments, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import { LEVELS, capturedPieces, chooseMove, colorOf, gameStatus, legalMoves, materialBalance, replay, squareName, toUci, typeOf } from './chess.js';
-import { cleanGame, cleanSettings, cleanStats, canTakeBack, movePairs, newGame, outcomeFor, recordGame, takeBack } from './game.js';
+import { cleanGame, cleanSettings, cleanStats, canTakeBack, movePairs, newGame, outcomeFor, recordGame, takeBack, toPgn } from './game.js';
 import { pieceSvg } from './pieces.js';
 
 const t = createI18n(STRINGS);
@@ -208,6 +208,32 @@ function statusText() {
   return { headline: status.check ? `${t('check')} ${turn}` : turn, detail: state.note };
 }
 
+/** Names for PGN headers and shared results. */
+function playerNames() {
+  if (!vsComputer()) return { white: t('white'), black: t('black') };
+  const computer = t('vsComputer', { level: t(state.game.level) });
+  return state.game.human === 'w' ? { white: t('you'), black: computer } : { white: computer, black: t('you') };
+}
+
+function shareText() {
+  const g = state.game;
+  const moves = view.sans.length;
+  if (!g.result) return t('shareOngoing', { moves });
+  const reason = t(`end_${g.reason || 'checkmate'}`);
+  if (g.result === '1/2-1/2') return t('shareDraw', { reason, moves });
+  if (vsComputer()) return t('shareComputer', { outcome: outcomeFor(g.result, g.human) === 'won' ? t('won') : t('lost'), level: t(g.level), moves });
+  return t('shareFriend', { side: sideName(g.result === '1-0' ? 'w' : 'b'), reason, moves });
+}
+
+async function copyPgn() {
+  const { white, black } = playerNames();
+  toast((await copyText(toPgn(state.game, view.sans, { white, black }))) ? t('pgnCopied') : t('copyFailed'));
+}
+
+async function copyResult() {
+  toast((await copyText(shareText())) ? t('resultCopied') : t('copyFailed'));
+}
+
 function statusView() {
   const { headline, detail } = statusText();
   return h(
@@ -396,6 +422,18 @@ function statsView() {
   );
 }
 
+function shareView() {
+  if (!state.game.moves.length) return null;
+  const buttons = [h('button', { type: 'button', class: 'mk-button secondary', onclick: copyPgn }, t('copyPgn'))];
+  if (state.game.result) buttons.push(h('button', { type: 'button', class: 'mk-button secondary', onclick: copyResult }, t('copyResult')));
+  return h(
+    'section',
+    { class: 'mk-section' },
+    h('h2', null, t('share')),
+    h('div', { class: 'mk-card share-card' }, h('p', { class: 'mk-note' }, t('shareHint')), h('div', { class: 'mk-actions' }, buttons)),
+  );
+}
+
 function draw() {
   const top = bottom() === 'w' ? 'b' : 'w';
   render(
@@ -404,6 +442,7 @@ function draw() {
     statusView(),
     h('div', { class: 'table' }, capturedView(top), boardView(), capturedView(bottom())),
     actionsView(),
+    shareView(),
     movesView(),
     statsView(),
     h('p', { class: 'mk-note' }, t('rules')),
