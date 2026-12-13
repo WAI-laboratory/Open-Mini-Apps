@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 24,
-    "contentSha256": "ae082c7ccbc32f43e554a648d9b9712cf3819e72ac765b6871a5e79e6eba0210"
+    "sequence": 29,
+    "contentSha256": "b2b2ca390828b8d14e36d0d251d8377f417404b033af3d4b408e0c22d3c05941"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -179,6 +179,49 @@
             "strings.js": "1d3adc11e20ddda4aeb781adccecf155c1bae64df94ce6dfdbe37d15b8d1e301"
           },
           "icon": "apps/com.sobabear.countdowns/1.2.2/web/icon.svg"
+        },
+        {
+          "version": "1.2.3",
+          "publishedAt": "2026-12-13T11:55:19.986Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.countdowns",
+            "version": "1.2.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Copy one countdown or the whole list to a message.",
+            "ko": "디데이 하나 또는 전체 목록을 메시지로 복사할 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.countdowns/1.2.3/screenshots/1-countdowns.webp",
+            "apps/com.sobabear.countdowns/1.2.3/screenshots/2-calculator.webp"
+          ],
+          "package": {
+            "size": 40385,
+            "sha256": "24fb49c5ca9ef5de9afab1fe066730520e6b0fce5b7d694eecde0e7a5dd37bd8",
+            "unpackedSize": 80454,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "6d56f3bb8b1a7043fe8842b06fce91ced768eda0958c9281ee4076634dc86a69",
+            "app.js": "b79c616be5a4d0a76e674c35ad1ca869cf08db14db5120a01cd40cb0f77e27a7",
+            "dates.js": "b3e453db4a1ff1797718ccf7b17b0f91d701b65e9bb179c3f5af6bf0ce2bc8c5",
+            "icon.svg": "b5d1945795c18de814a72e97595446e1f9d0d1859c03995aff7b1c207342a849",
+            "index.html": "1cf5fe6c9326a2d6bb3ae3d26dac27d4ef74d7753ffe96fe7366f281d8083596",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2dfacd4fae05cd02d505aed1286f3135b4d408265e2e9e0901b84cdbd03487e4",
+            "strings.js": "e0c92367f53ebe3c84e1c965765bed9378a63aa2a357078e0da66f4932d64967"
+          },
+          "icon": "apps/com.sobabear.countdowns/1.2.3/web/icon.svg"
         }
       ]
     },
@@ -809,6 +852,49 @@
             "strings.js": "d9a6eaedd7640d26be0c0f2c49274bb515c5c9e79fafc8c7b33c00cb133f12a0"
           },
           "icon": "apps/com.sobabear.split/1.1.2/web/icon.svg"
+        },
+        {
+          "version": "1.1.3",
+          "publishedAt": "2026-12-13T11:55:20.544Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.split",
+            "version": "1.1.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "A tip guide for the selected currency, with no-tipping markets called out.",
+            "ko": "통화에 맞는 팁 안내를 추가했고, 팁을 주지 않는 나라도 알려 드려요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.split/1.1.3/screenshots/1-even.webp",
+            "apps/com.sobabear.split/1.1.3/screenshots/2-by-item.webp"
+          ],
+          "package": {
+            "size": 49456,
+            "sha256": "7c375f8350b83a43729e5be9dd60ab6766e703545592dc16a9e75a4694de8fbf",
+            "unpackedSize": 97892,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0b0f8e9f550e05ea8fd04344741dab36f4d46597b1fa76239b68ff70707d3e9a",
+            "app.js": "34b0bb3833164bdf796bfa6e577472f160880f5250335fcf534d3d895f5f92a2",
+            "icon.svg": "d7a7b2cd4396a042066a19454a95ef226b51cd5644c01de70508b719004c216f",
+            "index.html": "a88d4eca01898d804f8a700fd18a70cc10bcf5e84b31f71ad86cec0f3e36c33b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "bc1bca14803213a956ab04dd6f42989875d4d46728d69793b89975fb5aa60098",
+            "split.js": "35b551c710c78b81fe7248b5de788d8db7978de6a470be59214c3fcbe13d0749",
+            "strings.js": "b6870e6c2ce89c67369b5fd9f1bfca2bb02639ecd36089a629403c123a2ba99d"
+          },
+          "icon": "apps/com.sobabear.split/1.1.3/web/icon.svg"
         }
       ]
     },
@@ -1000,6 +1086,56 @@
             "widget.js": "afcf423cf9542497c5a32e1f2c5c410112a56e4ac883ca60c9c2026109248890"
           },
           "icon": "apps/com.sobabear.tally/1.1.1/web/icon.svg"
+        },
+        {
+          "version": "1.1.2",
+          "publishedAt": "2026-12-13T11:55:21.110Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.tally",
+            "version": "1.1.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "Copy counters or the scoreboard as CSV for a spreadsheet.",
+            "ko": "카운터와 점수판을 CSV로 복사해 스프레드시트에 붙여넣을 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.tally/1.1.2/screenshots/1-counters.webp",
+            "apps/com.sobabear.tally/1.1.2/screenshots/2-scoreboard.webp"
+          ],
+          "package": {
+            "size": 44491,
+            "sha256": "9cef766fdc127b14710194a7484280f5949c5e21d4dcf15698f5b8fb5090ed1d",
+            "unpackedSize": 85216,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "0bde92ae4a270e2cb6e6b2eff97da1ae45a07e9846a9911d64edeffe6227ce06",
+            "app.js": "d8801f4300b2604c29bae14077026f6a4d3e5631a51e1a88c0c2703c3a7a81b9",
+            "icon.svg": "0c44386c78b4b21c95f986cede30118a10e744337ba4df04e9fc321cd0db45fe",
+            "index.html": "a55ca489e2aa735b94f462c4eb29d32cf4a067680201ed0b7ce27c1b37f26481",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "e6f5d5c9e7b619f92223548775b3b0327c508a8c1a587c993b2c3c398ab3bc4d",
+            "strings.js": "66b360e716468b8b2df435151421bb73f1c6805d90272f0c8dd04b5eb9007842",
+            "tally.js": "12cf4eec28541ab8b12257d7a58abd9e1fb8cd9c3d30b28601a87630d6e3a248",
+            "widget.css": "79a6a53e24cbfc57e15291b5b737ec08901a5ebe8653b271ad1407b852b001a2",
+            "widget.html": "8a7f9215b89f915d6b633796d0074c0698a3b81d815e723a03bc8527d13c4a85",
+            "widget.js": "afcf423cf9542497c5a32e1f2c5c410112a56e4ac883ca60c9c2026109248890"
+          },
+          "icon": "apps/com.sobabear.tally/1.1.2/web/icon.svg"
         }
       ]
     },
@@ -1944,6 +2080,49 @@
             "strings.js": "e17f54e4bf5667a21969f7dec0b8922c7a09914f6ca0da43f76566f0949c7cf9"
           },
           "icon": "apps/com.sobabear.regex/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-13T11:55:21.679Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.regex",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Five more starting patterns: phone, IPv4, slug, version and ZIP code.",
+            "ko": "전화번호, IPv4, 슬러그, 버전, 우편번호 예제를 추가했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.regex/1.0.3/screenshots/1-light.webp",
+            "apps/com.sobabear.regex/1.0.3/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 40303,
+            "sha256": "e17ac113713cfc7cdec3fb86e28572dc992626b9c7eac441bdb3ae268416890a",
+            "unpackedSize": 77825,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0fd5aab8ab9d7165536f7cb73d0ab1ff28bd5b86d4856f399c17cd4b0037a702",
+            "app.js": "71963133433e114532c8cfe299051dbbc46af373cc675dd36495b618f828a53d",
+            "icon.svg": "d5c9cc909d92c3c24af6b759b08c03617206aa43827414eebd83a3a353513168",
+            "index.html": "0dc7a43ef572daeed613f6437fef6d7282ae559bddd0ddb66376534111a935b9",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "fccd897fdf70c18ddc356d566edfbd8b24f3416bedd8044255615adadda34fc9",
+            "regex.js": "b6f978f21b84f7b6bb23a133cd05d4f5239d0e701d1728da4bfe3415cf22bd32",
+            "strings.js": "74991cc6a89ec70dc4244562cef043ae740d6d0bf529c1e0d372391c4fa73118"
+          },
+          "icon": "apps/com.sobabear.regex/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -2591,6 +2770,51 @@
             "strings.js": "011a64211ae91454c9de958fa2990a508c03b3fbb1d9b000c6b7c5ff34aa6238"
           },
           "icon": "apps/com.sobabear.chess/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-13T11:55:19.264Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chess",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Copy any game as PGN or share a short result.",
+            "ko": "게임을 PGN으로 복사하거나 짧은 결과를 공유할 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chess/1.0.3/screenshots/1-play.webp",
+            "apps/com.sobabear.chess/1.0.3/screenshots/2-checkmate.webp"
+          ],
+          "package": {
+            "size": 72647,
+            "sha256": "9abbb4c80d1ae08c69f1ab9b7edef86a6820301a050f1477e28e989546d67e71",
+            "unpackedSize": 142776,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "61b3f9038f9381486195f839ee1bda77bdf935866576687fd8137d0dbdcd9ef7",
+            "app.js": "8154138702d96bfa62f3f1122d91bab522e8f45859e77cb6862fc4a20427ad50",
+            "chess.js": "91f03518eae22a9d2a4781d64d122f52e9c6625910212b6ddadeb4d22cfa8621",
+            "game.js": "d11be3a56fd843ed78b111bfa4854b3fc76ef3d35d06a239717c787492105e8e",
+            "icon.svg": "83175c784483f4b78e94a9f46f64137519d1ff31dfe515f91562f40ac00f4f53",
+            "index.html": "81a4982435142a5531c4f7ac99d95b9d3be8f172b41effa4d484b43a086ad1f2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "b986d9eae07fcf55a2240603e83dc319ea28b1a00f41fab31d6d71329056086e",
+            "pieces.js": "d80ecdf86bae9cac9eeea946d8bce6525c055d803989660e2ccf4c5c20f5e2b5",
+            "strings.js": "9e0aea26574bb5117377f627e4194d69d7f99ffb7a35fa0dea79792cd8cc9b2b"
+          },
+          "icon": "apps/com.sobabear.chess/1.0.3/web/icon.svg"
         }
       ]
     },

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.chess",
   "slug": "chess",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Chess",
     "ko": "체스"
@@ -15,8 +15,8 @@
     "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "The game is now called Chess.",
-    "ko": "게임 이름을 체스로 바꿨어요."
+    "en": "Copy any game as PGN or share a short result.",
+    "ko": "게임을 PGN으로 복사하거나 짧은 결과를 공유할 수 있어요."
   },
   "category": "games",
   "tags": [
@@ -40,11 +40,11 @@
   "icon": {
     "symbol": "checkerboard.rectangle",
     "tint": "#3B5B8C",
-    "url": "apps/com.sobabear.chess/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.chess/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.chess/1.0.2/screenshots/1-play.webp",
-    "apps/com.sobabear.chess/1.0.2/screenshots/2-checkmate.webp"
+    "apps/com.sobabear.chess/1.0.3/screenshots/1-play.webp",
+    "apps/com.sobabear.chess/1.0.3/screenshots/2-checkmate.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -62,13 +62,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-13T07:37:30.893Z",
+  "publishedAt": "2026-12-13T11:55:19.264Z",
   "package": {
-    "url": "apps/com.sobabear.chess/1.0.2/package.zip",
-    "size": 71236,
-    "sha256": "10ecfc8d1861c0023c21fd91e48e9ea5bc1f7da0e453d20d31730b6ff23af4e3",
-    "unpackedSize": 138112,
+    "url": "apps/com.sobabear.chess/1.0.3/package.zip",
+    "size": 72647,
+    "sha256": "9abbb4c80d1ae08c69f1ab9b7edef86a6820301a050f1477e28e989546d67e71",
+    "unpackedSize": 142776,
     "files": 12
   },
-  "webUrl": "apps/com.sobabear.chess/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.chess/1.0.3/web/index.html"
 }

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.countdowns",
   "slug": "countdowns",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "name": {
     "en": "Countdowns",
     "ko": "디데이"
@@ -15,8 +15,8 @@
     "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Copy one countdown or the whole list to a message.",
+    "ko": "디데이 하나 또는 전체 목록을 메시지로 복사할 수 있어요."
   },
   "category": "productivity",
   "tags": [
@@ -33,11 +33,11 @@
   "icon": {
     "symbol": "calendar.badge.clock",
     "tint": "#C2410C",
-    "url": "apps/com.sobabear.countdowns/1.2.2/web/icon.svg"
+    "url": "apps/com.sobabear.countdowns/1.2.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.countdowns/1.2.2/screenshots/1-countdowns.webp",
-    "apps/com.sobabear.countdowns/1.2.2/screenshots/2-calculator.webp"
+    "apps/com.sobabear.countdowns/1.2.3/screenshots/1-countdowns.webp",
+    "apps/com.sobabear.countdowns/1.2.3/screenshots/2-calculator.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -55,13 +55,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-13T11:55:19.986Z",
   "package": {
-    "url": "apps/com.sobabear.countdowns/1.2.2/package.zip",
-    "size": 39983,
-    "sha256": "fed323262b73f5ac713fa7e875af4f723303b7604ec9308e71410aa71a19120a",
-    "unpackedSize": 78461,
+    "url": "apps/com.sobabear.countdowns/1.2.3/package.zip",
+    "size": 40385,
+    "sha256": "24fb49c5ca9ef5de9afab1fe066730520e6b0fce5b7d694eecde0e7a5dd37bd8",
+    "unpackedSize": 80454,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.countdowns/1.2.2/web/index.html"
+  "webUrl": "apps/com.sobabear.countdowns/1.2.3/web/index.html"
 }

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.tally",
   "slug": "tally",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "name": {
     "en": "Tally",
     "ko": "카운터"
@@ -15,8 +15,8 @@
     "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Copy counters or the scoreboard as CSV for a spreadsheet.",
+    "ko": "카운터와 점수판을 CSV로 복사해 스프레드시트에 붙여넣을 수 있어요."
   },
   "category": "utilities",
   "tags": [
@@ -40,11 +40,11 @@
   "icon": {
     "symbol": "plusminus.circle",
     "tint": "#0F766E",
-    "url": "apps/com.sobabear.tally/1.1.1/web/icon.svg"
+    "url": "apps/com.sobabear.tally/1.1.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.tally/1.1.1/screenshots/1-counters.webp",
-    "apps/com.sobabear.tally/1.1.1/screenshots/2-scoreboard.webp"
+    "apps/com.sobabear.tally/1.1.2/screenshots/1-counters.webp",
+    "apps/com.sobabear.tally/1.1.2/screenshots/2-scoreboard.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -66,13 +66,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-13T11:55:21.110Z",
   "package": {
-    "url": "apps/com.sobabear.tally/1.1.1/package.zip",
-    "size": 43838,
-    "sha256": "9e33b92981a678b4888ec41c58f081cef36f922817fa6d11953a0ad85ca10b5a",
-    "unpackedSize": 83063,
+    "url": "apps/com.sobabear.tally/1.1.2/package.zip",
+    "size": 44491,
+    "sha256": "9cef766fdc127b14710194a7484280f5949c5e21d4dcf15698f5b8fb5090ed1d",
+    "unpackedSize": 85216,
     "files": 13
   },
-  "webUrl": "apps/com.sobabear.tally/1.1.1/web/index.html"
+  "webUrl": "apps/com.sobabear.tally/1.1.2/web/index.html"
 }
