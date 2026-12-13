@@ -6,7 +6,7 @@ and session-scoped handles.
 
 | Environment | Availability |
 | --- | --- |
-| Public Open Mini Apps catalog | Runtime 1 today. Use the [lifecycle bridge](developer-guide.md#native-host-bridge) for published packages. |
+| Public Open Mini Apps catalog | Runtime 1, except listings that declare Runtime 2–5; those install only on a compatible signed host. Use the [lifecycle bridge](developer-guide.md#native-host-bridge) for published Runtime 1 packages. |
 | [OpenMiniApp for Android](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) | Version 1.1.0 and later implement Runtime 2 for compatible signed packages. Gallery export requires Android 10 (API 29) or later. |
 | Snapnote for iOS | Ships in Snapnote 8.14.1. The build's approved-capability list is empty, so released builds need to enable the specific approved operations under App Store Guideline 4.7.2. |
 | Browser or Snapnote Explore widget | The native media API requires an installed package on the full app screen. |
@@ -18,8 +18,8 @@ A runtime 3 or 4 package that declares any media operation follows the same rule
 ## Manifest
 
 This example targets OpenMiniApp for Android 1.1.0. The publisher validates Runtime 2 manifests.
-Use a compatible test host and a signed test catalog to exercise the native calls. The public
-catalog currently offers Runtime 1 packages.
+Use a compatible test host and a signed test catalog to exercise the native calls. A Runtime 2
+listing installs only where `minimumHostVersion` and `hosts` allow it.
 
 ```json
 {
