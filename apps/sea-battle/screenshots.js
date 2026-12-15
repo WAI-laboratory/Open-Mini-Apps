@@ -2,7 +2,7 @@
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function placeFleet(page) {
-  // Random fills the board; then start.
+  // Auto-place the remaining ships so the battle can start.
   await page.click('.mk-actions.three .mk-button:nth-child(1)');
   await wait(100);
 }
@@ -23,7 +23,11 @@ module.exports = {
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
-        await placeFleet(page);
+        await page.click('[aria-label="A1, water"]');
+        await page.waitForSelector('[aria-label="A1, your ship"]');
+        await page.$eval('#app > .mk-section', (section) => {
+          window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top - 12);
+        });
       },
     },
     {

@@ -11,7 +11,6 @@ import {
   SUNK,
   VERTICAL,
   accuracy,
-  canPlace,
   computerFire,
   fleetReady,
   index,
@@ -42,13 +41,14 @@ const state = {
   level: (await store.get('level')) || 'hard',
   stats: (await store.get('stats')) || null,
   game: await store.get('game'),
-  selected: 'carrier',
+  selected: null,
   direction: HORIZONTAL,
   busy: false,
   message: '',
   playerNote: '',
 };
 if (!state.game || !state.game.player) state.game = newGame(Date.now(), state.level);
+if (state.game.phase === 'placing') state.selected = nextUnplaced(state.game.player);
 
 const root = document.getElementById('app');
 const save = () => store.set('game', state.game);
@@ -126,6 +126,7 @@ function placingView() {
   const game = state.game;
   const board = game.player;
   const ready = fleetReady(board);
+  const selectedShip = SHIPS.find(({ type }) => type === state.selected);
   const roster = h(
     'div',
     { class: 'roster', role: 'group', 'aria-label': t('placeTitle') },
@@ -165,12 +166,11 @@ function placingView() {
       return;
     }
     if (!state.selected) return;
-    const length = SHIPS.find((s) => s.type === state.selected).length;
-    if (!canPlace(board, length, row, col, state.direction)) {
+    const player = placeShip(board, state.selected, row, col, state.direction);
+    if (player === board) {
       toast(t('cantPlace'));
       return;
     }
-    const player = placeShip(board, state.selected, row, col, state.direction);
     state.game = { ...game, player };
     state.selected = nextUnplaced(player);
     save();
@@ -196,7 +196,17 @@ function placingView() {
         t('direction'),
       ),
     ),
-    h('div', { class: 'mk-card board-card' }, boardView(board, { reveal: true, onTap, label: t('yourWaters') })),
+    h(
+      'div',
+      { class: 'mk-card board-card' },
+      h(
+        'div',
+        { class: 'placement-summary' },
+        h('strong', null, selectedShip ? t('shipLength', { name: t(selectedShip.type), n: selectedShip.length }) : t('fleetReady')),
+        h('span', null, t('placementProgress', { placed: fmt(board.ships.length), total: fmt(SHIPS.length) })),
+      ),
+      boardView(board, { reveal: true, onTap, label: t('yourWaters') }),
+    ),
     h(
       'div',
       { class: 'controls' },
@@ -225,15 +235,16 @@ function placingView() {
         {
           type: 'button',
           class: 'mk-button secondary',
+          disabled: ready,
           onclick: () => {
-            const random = createRandom(Date.now());
-            state.game = { ...game, player: placeRemaining(board, random) };
-            state.selected = null;
+            const player = placeRemaining(board, createRandom(Date.now()));
+            state.game = { ...game, player };
+            state.selected = nextUnplaced(player);
             save();
             draw();
           },
         },
-        t('random'),
+        t('autoPlace'),
       ),
       h(
         'button',
@@ -266,7 +277,6 @@ function placingView() {
         t('start'),
       ),
     ),
-    ready ? null : h('p', { class: 'mk-note center' }, t('placeAll')),
   ];
 }
 

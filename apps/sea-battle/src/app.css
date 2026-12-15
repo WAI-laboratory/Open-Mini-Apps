@@ -22,10 +22,6 @@
   }
 }
 
-.center {
-  text-align: center;
-}
-
 /* Fleet roster */
 .roster {
   display: flex;
@@ -78,8 +74,25 @@
 
 .mk-actions.three {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.4fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 8px;
+}
+.mk-actions.three .mk-button {
+  padding-inline: 8px;
+  overflow-wrap: anywhere;
+}
+
+.placement-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0 2px 8px;
+}
+.placement-summary span {
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 /* Boards */
