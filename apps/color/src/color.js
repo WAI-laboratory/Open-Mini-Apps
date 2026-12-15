@@ -142,6 +142,12 @@ function composite(foreground, background) {
   };
 }
 
+// Match the opaque 8-bit color used to paint the preview and measure its contrast.
+export function backgroundOnWhite(background) {
+  const { r, g, b } = composite(background, WHITE);
+  return { r: round(r), g: round(g), b: round(b), a: 1 };
+}
+
 export function contrastRatio(foreground, background) {
   const fg = composite(foreground, background);
   const l1 = relativeLuminance(fg);

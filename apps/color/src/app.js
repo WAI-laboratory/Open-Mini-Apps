@@ -1,6 +1,7 @@
 import { copyText, createI18n, h, header, host, prefs, render, segments, toast } from './kit/kit.js';
 import { STRINGS } from './strings.js';
 import {
+  backgroundOnWhite,
   contrastRatio,
   cssVariables,
   formatHsl,
@@ -163,20 +164,31 @@ function conversionView() {
 function contrastView() {
   let fg = state.foreground;
   let bg = state.background;
-  const preview = h('div', { class: 'contrast-preview' });
+  const preview = h(
+    'section',
+    { class: 'contrast-preview', 'aria-label': t('preview') },
+    h('p', { class: 'preview-large' }, t('previewHeading')),
+    h('p', null, t('previewText')),
+  );
+  const backdropNote = h('p', { class: 'mk-note backdrop-note', hidden: true }, t('backgroundOnWhiteNote'));
   const result = h('div');
   const update = () => {
-    const ratio = contrastRatio(fg, bg);
+    const background = backgroundOnWhite(bg);
+    const ratio = contrastRatio(fg, background);
+    const formattedRatio = `${ratio.toFixed(2)}:1`;
     const levels = wcag(ratio);
     state.foreground = fg;
     state.background = bg;
     prefs.set('color.foreground', toHex(fg));
     prefs.set('color.background', toHex(bg));
-    preview.style.color = formatRgb(fg);
-    preview.style.background = formatRgb(bg);
+    preview.style.color = toHex(fg);
+    preview.style.backgroundColor = `rgb(${background.r}, ${background.g}, ${background.b})`;
+    const hasTransparentBackground = bg.a < 1;
+    backdropNote.hidden = !hasTransparentBackground;
+    const summary = `${t('foreground')} ${toHex(fg)} / ${t('background')} ${toHex(bg)} — ${formattedRatio}`;
     render(
       result,
-      h('div', { class: 'ratio-card' }, h('span', null, t('ratio')), h('strong', null, `${ratio.toFixed(2)}:1`)),
+      h('div', { class: 'ratio-card' }, h('span', null, t('ratio')), h('strong', null, formattedRatio)),
       h(
         'ul',
         { class: 'mk-list check-list' },
@@ -195,7 +207,11 @@ function contrastView() {
           ),
         ),
       ),
-      h('div', { class: 'mk-actions' }, copyButton(t('copy'), () => `${t('foreground')} ${toHex(fg)} / ${t('background')} ${toHex(bg)} — ${ratio.toFixed(2)}:1`)),
+      h(
+        'div',
+        { class: 'mk-actions' },
+        copyButton(t('copy'), () => (hasTransparentBackground ? `${summary}\n${t('backgroundOnWhiteNote')}` : summary)),
+      ),
     );
   };
   const fgControl = colorControl(t('foreground'), fg, (color) => {
@@ -210,7 +226,7 @@ function contrastView() {
   return [
     h('div', { class: 'contrast-controls' }, fgControl.node, bgControl.node),
     preview,
-    h('p', { class: 'preview-label' }, t('previewText')),
+    backdropNote,
     result,
   ];
 }

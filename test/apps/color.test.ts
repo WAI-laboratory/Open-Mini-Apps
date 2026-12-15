@@ -1,6 +1,7 @@
 import {
   BLACK,
   WHITE,
+  backgroundOnWhite,
   contrastRatio,
   cssVariables,
   formatHsl,
@@ -62,6 +63,17 @@ describe('Color', () => {
     const ratio = contrastRatio(semi, WHITE);
     expect(ratio).toBeLessThan(21);
     expect(ratio).toBeGreaterThan(1);
+  });
+
+  test('uses the painted 8-bit backdrop for transparent background contrast', () => {
+    const background = backgroundOnWhite(parseHex('#00000080'));
+    expect(background).toEqual(rgb(127, 127, 127));
+    close(contrastRatio(WHITE, background), 4.0041, 4);
+
+    const nearThreshold = backgroundOnWhite(parseHex('#01010189'));
+    expect(nearThreshold).toEqual(rgb(119, 119, 119));
+    expect(wcag(contrastRatio(WHITE, nearThreshold)).aaNormal).toBe(false);
+    expect(backgroundOnWhite(parseHex('#ff000000'))).toEqual(WHITE);
   });
 
   test('relative luminance and OKLCH round trip', () => {

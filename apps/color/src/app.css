@@ -79,14 +79,18 @@
   padding: 24px 18px;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
-.preview-label {
-  margin: 0 4px 8px;
-  color: var(--muted);
-  font-size: 0.82rem;
+.contrast-preview p {
+  margin: 0;
+}
+
+.contrast-preview .preview-large {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 .ratio-card {

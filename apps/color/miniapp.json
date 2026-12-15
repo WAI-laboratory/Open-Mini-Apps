@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.color",
   "slug": "color",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Color & Contrast",
     "ko": "색상·대비"
@@ -16,8 +16,8 @@
     "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Preview text in your chosen colors and check transparent backgrounds over white.",
+    "ko": "선택한 색으로 글자를 미리 보고, 투명한 배경은 흰색 위에 올려 대비를 확인할 수 있어요."
   },
   "category": "developer",
   "tags": [
