@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.devtools",
   "slug": "devtools",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": { "en": "Dev Tools", "ko": "개발 도구" },
   "subtitle": { "en": "JSON, Base64, hashes, JWT, time", "ko": "JSON, Base64, 해시, JWT, 시간" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Keep your input, options, and results when switching tools during the same session.",
+    "ko": "앱을 열어 둔 동안에는 다른 도구로 전환해도 입력, 옵션, 결과가 유지돼요."
   },
   "category": "developer",
   "tags": ["json", "base64", "url encode", "sha256", "hash", "jwt", "uuid", "timestamp", "epoch", "hex", "developer", "개발자"],

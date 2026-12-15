@@ -316,34 +316,45 @@ const views = {
 
 const LABELS = { json: 'json', base64: 'base64', url: 'url', hash: 'hash', jwt: 'jwt', time: 'time', uuid: 'uuid', text: 'text', base: 'base' };
 
-function draw() {
-  render(
-    root,
-    header(t('title'), t('subtitle')),
+const panelSlot = h('div');
+const panels = new Map();
+const toolbar = h('nav', { class: 'mk-chips', 'aria-label': t('tools') });
+
+function showTool(id) {
+  if (!panels.has(id)) {
+    panels.set(id, h('section', { class: 'tool', 'aria-label': t(LABELS[id]) }, views[id]()));
+  }
+  render(panelSlot, panels.get(id));
+}
+
+for (const id of TOOLS) {
+  toolbar.append(
     h(
-      'nav',
-      { class: 'mk-chips', 'aria-label': t('tools') },
-      TOOLS.map((id) =>
-        h(
-          'button',
-          {
-            type: 'button',
-            class: 'mk-chip',
-            'aria-pressed': id === tool ? 'true' : 'false',
-            onclick: () => {
-              tool = id;
-              prefs.set('devtools.tool', id);
-              draw();
-            },
-          },
-          t(LABELS[id]),
-        ),
-      ),
+      'button',
+      {
+        type: 'button',
+        class: 'mk-chip',
+        'aria-pressed': id === tool ? 'true' : 'false',
+        onclick: (event) => {
+          if (id === tool) return;
+          toolbar.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+          event.currentTarget.setAttribute('aria-pressed', 'true');
+          tool = id;
+          prefs.set('devtools.tool', id);
+          showTool(id);
+        },
+      },
+      t(LABELS[id]),
     ),
-    h('section', { class: 'tool', 'aria-label': t(LABELS[tool]) }, views[tool]()),
-    h('p', { class: 'mk-note' }, t('privacy')),
   );
 }
 
-draw();
+showTool(tool);
+render(
+  root,
+  header(t('title'), t('subtitle')),
+  toolbar,
+  panelSlot,
+  h('p', { class: 'mk-note' }, t('privacy')),
+);
 host.ready();
