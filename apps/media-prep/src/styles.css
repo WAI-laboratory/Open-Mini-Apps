@@ -1,62 +1,102 @@
-#app {
+/* Media Prep. Surfaces, type and controls come from kit/kit.css; this file adds
+   the crop stage and the one row above it. */
+
+:root {
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+}
+
+.summary {
   display: grid;
-  gap: 1rem;
-  max-width: 38rem;
-  margin-inline: auto;
-  padding: 1rem;
+  gap: 2px;
+  margin-top: 4px;
 }
 
-.media {
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  border-radius: 1rem;
-  padding: 1rem;
+.summary-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
-.media p {
-  margin: 0.35rem 0 0.65rem;
+.summary .mk-actions {
+  margin: 10px 0 0;
+}
+
+.summary .mk-button {
+  min-height: 36px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+/* The crop stage hugs the canvas; paint() fits the photo into the card width. */
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  background: var(--surface-2);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage-canvas {
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.stage-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.crop-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.crop-meta .mk-button {
+  min-height: 36px;
+  padding: 6px 14px;
 }
 
 .fields {
   display: grid;
   gap: 0.7rem;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  margin-top: 1rem;
+  margin-top: 12px;
 }
 
-.fields label {
-  display: grid;
-  gap: 0.25rem;
+.library {
+  margin: 4px 0 16px;
 }
 
-button, input, select {
-  min-height: 2.75rem;
-  font: inherit;
-  color: inherit;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.55rem;
-  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-  background: transparent;
+.library > summary {
+  cursor: pointer;
+  padding: 8px 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-input, select {
+.library[open] > summary {
+  margin-bottom: 6px;
+}
+
+.player {
+  display: block;
   width: 100%;
+  max-height: 46vh;
+  border-radius: var(--radius-small);
+  background: #000;
 }
 
-.media > button {
-  margin: 0.25rem 0.25rem 0.25rem 0;
-}
-
-button.primary {
-  background: #0f766e;
-  border-color: #0f766e;
-  color: white;
-}
-
-button:disabled {
-  opacity: 0.6;
-}
-
-[role="status"] {
+[data-status]:empty {
   min-height: 1.4em;
-  margin: 0;
 }
