@@ -29,11 +29,40 @@ const area = (label, attrs = {}) =>
     ...attrs,
   });
 
-const original = area(t('original'));
-const changed = area(t('changed'));
+const original = area(t('original'), { oninput: invalidateComparison });
+const changed = area(t('changed'), { oninput: invalidateComparison });
 const summary = h('p', { class: 'mk-note', 'aria-live': 'polite' });
 const diffView = h('div', { class: 'diff-view' });
 let lastUnified = '';
+const copyButton = h(
+  'button',
+  {
+    type: 'button',
+    class: 'mk-button secondary',
+    disabled: true,
+    onclick: async () => {
+      if (!lastUnified) return;
+      toast((await copyText(lastUnified)) ? t('copied') : t('copyFailed'));
+    },
+  },
+  t('copy'),
+);
+
+function setUnified(text) {
+  lastUnified = text;
+  copyButton.disabled = !text;
+}
+
+function clearComparison(message) {
+  setUnified('');
+  if (summary.textContent !== message) summary.textContent = message;
+  render(diffView);
+  diffView.hidden = true;
+}
+
+function invalidateComparison() {
+  clearComparison(t(original.value || changed.value ? 'compareAgain' : 'empty'));
+}
 
 function saveOptions() {
   prefs.set('diff.mode', state.mode);
@@ -117,24 +146,21 @@ function renderWordDiff(ops) {
 
 function run() {
   if (!original.value && !changed.value) {
-    lastUnified = '';
-    summary.textContent = t('empty');
-    render(diffView);
+    clearComparison(t('empty'));
     return;
   }
   if (tooLarge()) {
-    lastUnified = '';
-    summary.textContent = t('tooLarge', { lines: MAX_LINES.toLocaleString(), chars: MAX_CHARS.toLocaleString() });
-    render(diffView);
+    clearComparison(t('tooLarge', { lines: MAX_LINES.toLocaleString(), chars: MAX_CHARS.toLocaleString() }));
     return;
   }
   const options = { ignoreWhitespace: state.ignoreWhitespace, ignoreCase: state.ignoreCase };
   const lineResult = diffLines(original.value, changed.value, options);
-  lastUnified = unified(lineResult.ops, { context: 3, aLabel: t('original'), bLabel: t('changed') });
+  setUnified(unified(lineResult.ops, { context: 3, aLabel: t('original'), bLabel: t('changed') }));
   const counts = lineResult.counts;
   summary.textContent = counts.add === 0 && counts.remove === 0 ? t('noChanges') : t('summary', { added: counts.add, removed: counts.remove });
   if (state.mode === 'word') renderWordDiff(diffWords(original.value, changed.value, options));
   else renderLineDiff(lineResult);
+  diffView.hidden = false;
 }
 
 function toggle(label, checked, onChange) {
@@ -226,19 +252,7 @@ function draw() {
         },
         t('clear'),
       ),
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'mk-button secondary',
-          disabled: !lastUnified,
-          onclick: async () => {
-            if (!lastUnified) return;
-            toast((await copyText(lastUnified)) ? t('copied') : t('copyFailed'));
-          },
-        },
-        t('copy'),
-      ),
+      copyButton,
     ),
     summary,
     diffView,
