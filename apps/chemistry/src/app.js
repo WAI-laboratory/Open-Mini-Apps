@@ -155,30 +155,86 @@ function molarView() {
   return [h('label', { class: 'mk-field' }, h('span', null, t('formula')), formula), h('p', { class: 'mk-note' }, t('formulaHint')), error, result];
 }
 
-function dilutionCard() {
-  const c1 = field(t('c1'));
-  const v1 = field(t('v1'));
-  const c2 = field(t('c2'));
-  const v2 = field(t('v2'));
-  const error = h('p', { class: 'mk-error', role: 'alert' });
-  const result = h('div');
-  const run = () => {
-    const values = { c1: num(c1), v1: num(v1), c2: num(c2), v2: num(v2) };
-    const solved = solveDilution(values);
-    if (!solved.ok) {
-      error.textContent = t('enterThree');
-      return render(result);
+function solverCard({ title, hint, fields, solve }) {
+  const hintId = title + '-hint';
+  const errorId = title + '-error';
+  const inputs = fields.map(([key, labelKey, sample = '']) => {
+    const label = t(labelKey);
+    const wrapper = field(label);
+    const input = wrapper.querySelector('input');
+    input.setAttribute('aria-describedby', hintId);
+    return { key, label, sample, wrapper, input };
+  });
+
+  const error = h('p', { class: 'mk-error solver-error', id: errorId, role: 'alert' });
+  const result = h('div', { class: 'solver-result', 'aria-live': 'polite' });
+  const example = h('button', { class: 'mk-button secondary solver-example', type: 'button', onclick: loadExample }, t('tryExample'));
+
+  function loadExample() {
+    if (inputs.some(({ input }) => input.value !== '')) return;
+    for (const { input, sample } of inputs) input.value = sample;
+    run();
+    inputs.find(({ sample }) => sample === '')?.input.focus();
+  }
+
+  function run() {
+    const values = {};
+    let blanks = 0;
+    let hasInvalid = false;
+
+    for (const { key, input } of inputs) {
+      const raw = input.value.trim();
+      const value = raw === '' ? NaN : Number(raw);
+      const invalid = raw !== '' && (!Number.isFinite(value) || value <= 0);
+      if (raw === '') blanks += 1;
+      hasInvalid ||= invalid;
+      values[key] = value;
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      input.setAttribute('aria-describedby', invalid ? hintId + ' ' + errorId : hintId);
     }
-    error.textContent = '';
-    render(result, resultRows([
-      [t('c1'), solved.values.c1],
-      [t('v1'), solved.values.v1],
-      [t('c2'), solved.values.c2],
-      [t('v2'), solved.values.v2],
-    ]));
-  };
-  [c1, v1, c2, v2].forEach((node) => node.querySelector('input').addEventListener('input', run));
-  return h('section', { class: 'mk-section' }, h('h2', null, t('dilution')), h('p', { class: 'mk-note' }, t('dilutionHint')), h('div', { class: 'field-grid' }, c1, v1, c2, v2), error, result);
+
+    example.hidden = inputs.some(({ input }) => input.value !== '');
+    const solved = !hasInvalid && blanks === 1 ? solve(values) : null;
+    let message = '';
+    if (hasInvalid) message = t('invalidNumber');
+    else if (blanks === 0) message = t('enterThree');
+    else if (solved && !solved.ok) message = t('solverRange');
+    if (error.textContent !== message) error.textContent = message;
+
+    if (!solved?.ok) {
+      render(result);
+      return;
+    }
+
+    const calculated = inputs.find(({ key }) => key === solved.solved);
+    const rows = inputs
+      .filter(({ key }) => key !== solved.solved)
+      .map(({ key, label }) => [label, solved.values[key]]);
+    rows.unshift([t('calculatedValue', { field: calculated.label }), solved.values[calculated.key]]);
+    render(result, resultRows(rows));
+  }
+
+  for (const { input } of inputs) input.addEventListener('input', run);
+  return h(
+    'section',
+    { class: 'mk-section solver' },
+    h('h2', null, t(title)),
+    h('p', { class: 'mk-note', id: hintId }, t(hint)),
+    h('div', { class: 'field-grid solver-fields' }, inputs.map(({ wrapper }) => wrapper)),
+    example,
+    error,
+    result,
+  );
+}
+
+function dilutionCard() {
+  return solverCard({
+    title: 'dilution',
+    hint: 'dilutionHint',
+    fields: [['c1', 'c1', '2'], ['v1', 'v1', '50'], ['c2', 'c2', '0.5'], ['v2', 'v2']],
+    solve: solveDilution,
+  });
 }
 
 function molarityCard() {
@@ -239,23 +295,12 @@ function phView() {
 }
 
 function gasView() {
-  const p = field(t('pressure'));
-  const v = field(t('gasVolume'));
-  const n = field(t('gasMoles'));
-  const temp = field(t('temperature'));
-  const error = h('p', { class: 'mk-error', role: 'alert' });
-  const result = h('div');
-  const run = () => {
-    const solved = solveGas({ p: num(p), v: num(v), n: num(n), t: num(temp) });
-    if (!solved.ok) {
-      error.textContent = t('enterThree');
-      return render(result);
-    }
-    error.textContent = '';
-    render(result, resultRows([[t('pressure'), solved.values.p], [t('gasVolume'), solved.values.v], [t('gasMoles'), solved.values.n], [t('temperature'), solved.values.t]]));
-  };
-  [p, v, n, temp].forEach((node) => node.querySelector('input').addEventListener('input', run));
-  return [h('h2', { class: 'section-title' }, t('gasLaw')), h('p', { class: 'mk-note' }, t('gasHint')), h('div', { class: 'field-grid' }, p, v, n, temp), error, result];
+  return solverCard({
+    title: 'gasLaw',
+    hint: 'gasHint',
+    fields: [['p', 'pressure', '1'], ['v', 'gasVolume', '22.414'], ['n', 'gasMoles'], ['t', 'temperature', '273.15']],
+    solve: solveGas,
+  });
 }
 
 const views = { table: tableView, molar: molarView, solutions: solutionsView, ph: phView, gas: gasView };
