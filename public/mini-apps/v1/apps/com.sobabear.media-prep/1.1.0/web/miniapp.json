@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.media-prep",
+  "version": "1.1.0",
+  "entry": "index.html",
+  "runtime": 4,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "files.export",
+    "image.resize",
+    "media.pick",
+    "media.preview",
+    "media.read",
+    "media.saveToLibrary",
+    "share.compose",
+    "share.open",
+    "video.trim"
+  ],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0",
+    "snapnote-ios": "8.14.2"
+  }
+}

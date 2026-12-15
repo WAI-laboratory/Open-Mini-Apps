@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 30,
-    "contentSha256": "eb030084c7d45b921db76035dfa4e3827f4f66e4fdeb299d067aba34e014bab1"
+    "sequence": 31,
+    "contentSha256": "51e5ba0d970869be08e795e8b67ff75c1d2cb84950bcd5746dc91cf1dbbca661"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3441,6 +3441,65 @@
             "styles.css": "d5a65567576329d61c17b1f4256c549082377a1095514ca4dea15fc6885ed239"
           },
           "icon": "apps/com.sobabear.media-prep/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-15T13:02:44.498Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.media-prep",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "image.resize",
+              "media.pick",
+              "media.preview",
+              "media.read",
+              "media.saveToLibrary",
+              "share.compose",
+              "share.open",
+              "video.trim"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0",
+              "snapnote-ios": "8.14.2"
+            }
+          },
+          "releaseNotes": {
+            "en": "The photo you pick now appears in the app with a draggable crop frame, ratio choices, and JPEG or PNG output at the long edge you choose. Trimming video and saving a resized copy to Photos are still here.",
+            "ko": "고른 사진이 앱 안에 바로 보이고, 끌어서 움직이는 틀로 자를 수 있습니다. 비율과 형식, 긴 변 길이도 고를 수 있어요. 동영상 자르기와 사진 보관함에 줄여서 저장하기도 그대로 있습니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.media-prep/1.1.0/screenshots/1-crop-light.webp",
+            "apps/com.sobabear.media-prep/1.1.0/screenshots/2-move-dark.webp",
+            "apps/com.sobabear.media-prep/1.1.0/screenshots/3-trim-light.webp",
+            "apps/com.sobabear.media-prep/1.1.0/screenshots/4-crop-ko.webp"
+          ],
+          "package": {
+            "size": 42157,
+            "sha256": "8046b6b13f38dd86414b4acd6122f6fab5fca44e87078d277570041d743ce36d",
+            "unpackedSize": 89155,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.js": "cca94cedc3e4961cae1105564f4ae25c0bffc82327f781b235aa01313cba08e6",
+            "crop.js": "d20ba1e38a2ebd71da8035eb2a68224ae972a7bf42b4c892d7f1d4872c9d22b3",
+            "icon.svg": "ace268843971542474c79edceb0338f5e3bd69389ee0a5fc1776f6eb42d67dc6",
+            "index.html": "388dd4e27d0c25d4a57ec9e3536da0dc0ffc4ae24fce5d5bbd3ee0ea5d3956b4",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "faf0f80ca8dd7f51bf5f3e333263b4f71afcc5652a4f5c20f7bd1de1f75dccc6",
+            "strings.js": "143f6b4f4277b8e279bd6df948458332847d6bca155193921b38d3d0e25cedbc",
+            "styles.css": "ee889aa28439d1d956872a021d2b942a2cf32169cb4c3c20e190c76ef5ca968b"
+          },
+          "icon": "apps/com.sobabear.media-prep/1.1.0/web/icon.svg"
         }
       ]
     },
