@@ -1,0 +1,86 @@
+{
+  "id": "com.sobabear.coin-board",
+  "slug": "coin-board",
+  "version": "1.0.0",
+  "name": {
+    "en": "Coin Board",
+    "ko": "코인 보드"
+  },
+  "subtitle": {
+    "en": "Live crypto prices and fiat–coin converter",
+    "ko": "실시간 코인 시세와 환율·코인 환산"
+  },
+  "description": {
+    "en": "For anyone checking crypto prices and converting between coins and everyday currencies: follow up to twelve coins with live USD market prices, 24-hour change and range, switch the quote currency among common fiats, and convert any amount between coins and fiat currencies. Saved prices and rates keep the board and converter useful offline. Prices come from Kraken public market data and fiat reference rates from Frankfurter; this is an information tool, not a trading service or investment advice.",
+    "ko": "코인 시세를 확인하고 코인과 법정 통화 사이를 환산하려는 사람을 위한 앱입니다. 최대 12개 코인의 실시간 USD 시세·24시간 변동·범위를 보고, 표시 통화를 주요 법정 통화로 바꾸며, 코인과 법정 통화 사이의 금액을 환산할 수 있어요. 저장된 시세와 환율로 오프라인에서도 보드와 환산을 사용할 수 있습니다. 시세는 Kraken 공개 시장 데이터, 법정 통화 기준 환율은 Frankfurter 자료이며, 거래 서비스나 투자 자문이 아닌 정보 제공 도구입니다."
+  },
+  "releaseNotes": {
+    "en": "First release with a live coin board, quote currency switch, and fiat–coin converter.",
+    "ko": "실시간 코인 시세 보드, 표시 통화 전환, 법정 통화·코인 환산을 제공하는 첫 버전입니다."
+  },
+  "category": "finance",
+  "tags": [
+    "crypto",
+    "bitcoin",
+    "ethereum",
+    "coin",
+    "price",
+    "ticker",
+    "exchange rate",
+    "converter",
+    "currency",
+    "finance",
+    "코인",
+    "비트코인",
+    "이더리움",
+    "시세",
+    "환율",
+    "환산",
+    "가상자산",
+    "달러",
+    "원화"
+  ],
+  "icon": {
+    "symbol": "bitcoinsign.circle.fill",
+    "tint": "#C2410C",
+    "url": "apps/com.sobabear.coin-board/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.coin-board/1.0.0/screenshots/1-board-light.webp",
+    "apps/com.sobabear.coin-board/1.0.0/screenshots/2-board-dark.webp",
+    "apps/com.sobabear.coin-board/1.0.0/screenshots/3-convert-light.webp",
+    "apps/com.sobabear.coin-board/1.0.0/screenshots/4-picker-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "hosts": [
+    "snapnote-ios"
+  ],
+  "network": [
+    "https://api.frankfurter.dev",
+    "https://api.kraken.com",
+    "https://sobabear.com"
+  ],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/coin-board",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Selected coins, quote currency, converter pair and cached prices stay on this device. Anonymous market-data requests go to sobabear.com, Kraken and Frankfurter; no account or personal data is involved.",
+      "ko": "선택한 코인, 표시 통화, 환산 조합과 저장한 시세는 이 기기에만 있어요. 공개 시세 요청은 sobabear.com, Kraken, Frankfurter로만 전송되며 계정이나 개인 정보는 보내지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-16T12:46:15.986Z",
+  "package": {
+    "url": "apps/com.sobabear.coin-board/1.0.0/package.zip",
+    "size": 30666,
+    "sha256": "a3354ccd57ecfd8b52d5a40d8775c26d878ba80e5e5b305e851cc90f8c91cd13",
+    "unpackedSize": 94835,
+    "files": 11
+  },
+  "webUrl": "apps/com.sobabear.coin-board/1.0.0/web/index.html"
+}

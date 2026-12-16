@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.coin-board",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 1,
+  "offline": "partial",
+  "network": [
+    "https://api.frankfurter.dev",
+    "https://api.kraken.com",
+    "https://sobabear.com"
+  ],
+  "permissions": [],
+  "minimumHostVersion": "8.14.0"
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 31,
-    "contentSha256": "51e5ba0d970869be08e795e8b67ff75c1d2cb84950bcd5746dc91cf1dbbca661"
+    "sequence": 32,
+    "contentSha256": "2d875c5c8a0eb0a6f47b71d4e8672c1051bcb3e835275495cdf169d436fb1e42"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3924,6 +3924,61 @@
             "sudoku.js": "20536567a5e71b23ef773b546e3439e6b920fc2cc60ee29f40a8badab2c77cc1"
           },
           "icon": "apps/com.sobabear.sudoku/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.coin-board": {
+      "slug": "coin-board",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-16T12:46:15.986Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.coin-board",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "partial",
+            "network": [
+              "https://api.frankfurter.dev",
+              "https://api.kraken.com",
+              "https://sobabear.com"
+            ],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release with a live coin board, quote currency switch, and fiat–coin converter.",
+            "ko": "실시간 코인 시세 보드, 표시 통화 전환, 법정 통화·코인 환산을 제공하는 첫 버전입니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.coin-board/1.0.0/screenshots/1-board-light.webp",
+            "apps/com.sobabear.coin-board/1.0.0/screenshots/2-board-dark.webp",
+            "apps/com.sobabear.coin-board/1.0.0/screenshots/3-convert-light.webp",
+            "apps/com.sobabear.coin-board/1.0.0/screenshots/4-picker-dark.webp"
+          ],
+          "package": {
+            "size": 30666,
+            "sha256": "a3354ccd57ecfd8b52d5a40d8775c26d878ba80e5e5b305e851cc90f8c91cd13",
+            "unpackedSize": 94835,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "ea5f65d0a3de8f7b7114f56a5fbecfed055bc7f3afba167f681d40eaa2d3a5ce",
+            "app.js": "dd12936938f276b2e872db388d7b73fda507e7a595e3fe1a63d85452c9f43327",
+            "icon.svg": "2d61fb0eebd07940445998a7f91375c19116c249a4b72060b2ea522cc860db03",
+            "index.html": "b4b3b48adf5ea88745bbd488d30c1d6e293150168cc7d345aa5cf74aba1f1c95",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "markets.js": "9787a8580eb694d3974ad83def4e5ba4009a5c86ecff440066a8e37a6a1f753b",
+            "miniapp.json": "7cc99f5a66102011a35f4255baacd390791cd21e374a06bf2ef4b8d2c02b63b2",
+            "provider.js": "6f44f064cfac253d50ec80c0024b850ef3049b685780b14f05e7768699341199",
+            "strings.js": "ac82a64a89e5810ac94aab516a0dd007a3121b29fdaa26cd402eca926ad7a03b"
+          },
+          "icon": "apps/com.sobabear.coin-board/1.0.0/web/icon.svg"
         }
       ]
     }
