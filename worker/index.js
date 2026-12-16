@@ -6,6 +6,7 @@
  */
 import config from '../site.config.json';
 import { appSiteAssociation } from './aasa.js';
+import { handleCrypto } from './crypto.js';
 import { handleCurrency } from './currency.js';
 import { handleDiscover } from './discover.js';
 import { handleEarthquakes, handleEonet } from './earth.js';
@@ -18,6 +19,9 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/mini-apps/v1/fx') {
       return handleFx(request, { cache: caches.default, waitUntil: (p) => ctx.waitUntil(p) });
+    }
+    if (pathname === '/api/mini-apps/v1/crypto' || pathname.startsWith('/api/mini-apps/v1/crypto/')) {
+      return handleCrypto(request, { cache: caches.default, waitUntil: (p) => ctx.waitUntil(p) });
     }
     if (pathname === '/api/mini-apps/v1/currency' || pathname.startsWith('/api/mini-apps/v1/currency/')) {
       return handleCurrency(request, { cache: caches.default, waitUntil: (p) => ctx.waitUntil(p) });
