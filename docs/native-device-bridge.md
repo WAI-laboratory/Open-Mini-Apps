@@ -6,7 +6,8 @@ barcode, scan a paper document into a PDF, read the text in a photo, speak text 
 number or email address from a contact the person picks, switch the flashlight, and read the compass
 and motion sensors. It includes the [Runtime 4 data operations](native-data-bridge.md), the
 [Runtime 3 host UI operations](native-host-ui-bridge.md) and the
-[Runtime 2 media operations](native-media-bridge.md).
+[Runtime 2 media operations](native-media-bridge.md). Runtime 6 includes these operations alongside
+the [native input bridge](native-input-bridge.md).
 
 These operations reach the person's location, contacts, camera and documents, and each is gated in
 the way that fits it. Location and reminders show the host's own consent sheet, which names the
@@ -321,9 +322,10 @@ picker, `speech.speak`, turning the torch on, `location.getCurrent`, `location.w
   notifications, and on iOS the camera for the scanners.
 - Before the first system prompt for a mini-app, the host shows its own sheet. It names the
   mini-app, says what it will get, and adds "It can send data to: <origins>" when the app declares
-  `network`. There are two groups: location (both location operations share one answer) and
-  reminders. The choices are Allow and Don't Allow, and the host remembers both answers per
-  mini-app and group. The sheet counts as the one system sheet, so a call that arrives while it is
+  `network`. Runtime 5 has two groups: location (both location operations share one answer) and
+  reminders. Runtime 6 adds a third group, microphone (see the
+  [input bridge](native-input-bridge.md#consent)). The choices are Allow and Don't Allow, and the
+  host remembers both answers per mini-app and group. The sheet counts as the one system sheet, so a call that arrives while it is
   open resolves `busy`.
 - Don't Allow, and a refused system prompt, both resolve `denied` with `permission_denied`. After
   Don't Allow, every later call in that group resolves `denied` with `permission_denied` and shows

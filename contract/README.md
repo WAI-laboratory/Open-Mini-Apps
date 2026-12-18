@@ -47,12 +47,12 @@ Written by hand. Example: [`../apps/units/miniapp.json`](../apps/units/miniapp.j
 | `entry` | packaged apps: the HTML entry, usually `index.html` |
 | `widget` | optional, packaged apps only: `{ "entry": "widget.html", "size": "small" \| "medium" }`. A second page the host shows as a widget above its tools (§5 "Widgets"). Fixed per version, like `entry` |
 | `remote.url` | remote apps: an https URL on `sobabear.com` |
-| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations), `4` for the [native data bridge](../docs/native-data-bridge.md) (which includes the media and host UI operations), `5` for the [native device bridge](../docs/native-device-bridge.md) (which includes the media, host UI and data operations) |
+| `runtime` | `1` for the lifecycle bridge, `2` for the [native media bridge](../docs/native-media-bridge.md), `3` for the [native host UI bridge](../docs/native-host-ui-bridge.md) (which includes the media operations), `4` for the [native data bridge](../docs/native-data-bridge.md) (which includes the media and host UI operations), `5` for the [native device bridge](../docs/native-device-bridge.md) (which includes the media, host UI and data operations), `6` for the [native input bridge](../docs/native-input-bridge.md) (which includes all of those and the input and handoff operations) |
 | `minimumHostVersion` | optional Snapnote iOS version (`8.14.0`), compared with Snapnote's release marketing version. Kept because Snapnote 8.14.0 reads only this field; it is the legacy alias of `hostVersions["snapnote-ios"]` and must match it when both are set |
 | `hosts` | optional list of host ids (§7) that offer the app; every host when absent. An app not offered to `snapnote-ios` must set `minimumHostVersion` (8.14.1 or later), because Snapnote 8.14.0 ignores `hosts` |
 | `hostVersions` | optional `{ "<host id>": "MAJOR.MINOR.PATCH" }`, each host's minimum version. A host without an entry has no minimum, except `snapnote-ios`, which falls back to `minimumHostVersion` |
 | `network` | https **origins** the app may fetch from. Enforced by the CSP. Must be empty for `offline: full` and non-empty for `partial`. |
-| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). In runtime 5, all of those and the [device operations](../docs/native-device-bridge.md#operations) (`location.current`, `location.watch`, `notifications.schedule`, `scanner.scanCode`, `scanner.scanDocument`, `text.recognize`, `speech.speak`, `contacts.pick`, `torch.set`, `sensors.watch`; `scanner.scanDocument` and `text.recognize` follow the media rules). These names also appear in the signed listing. |
+| `permissions` | `[]` in runtime 1. In runtime 2, the unique names of the [native media operations](../docs/native-media-bridge.md#operations) the package uses. In runtime 3, media operations and [host UI operations](../docs/native-host-ui-bridge.md#operations) (`screen.keepAwake`, `screen.brightness`, `screen.orientation`, `ui.navigation`, `ui.dialogs`, `links.compose`, `clipboard.write`). In runtime 4, media, host UI and [data operations](../docs/native-data-bridge.md#operations) (`files.export`, `files.open`, `files.print`, `share.compose`, `haptics.play`, `clipboard.read`, `storage.local`, `storage.secure`, `calendar.compose`, `maps.open`, `auth.biometric`, `camera.capture`, `media.read`; the last two follow the media rules). In runtime 5, all of those and the [device operations](../docs/native-device-bridge.md#operations) (`location.current`, `location.watch`, `notifications.schedule`, `scanner.scanCode`, `scanner.scanDocument`, `text.recognize`, `speech.speak`, `contacts.pick`, `torch.set`, `sensors.watch`; `scanner.scanDocument` and `text.recognize` follow the media rules). In runtime 6, all of those and the [input operations](../docs/native-input-bridge.md#operations) (`launch.context`, `share.appLink`, `launch.openApp`, `files.pick`, `audio.record`, `audio.transcribe`; `files.pick`, `audio.record` and `audio.transcribe` follow the media rules, and so do shared files received through `launch.context`, which need `files.pick` too). These names also appear in the signed listing. |
 | `ageRating` | `4+`, `9+`, `13+`, `16+`, `18+`. Snapnote currently offers only `4+` (see compliance doc). |
 | `privacy` | `{ "collectsData": false, "summary": { "en": "…" } }`, shown in the store |
 | `status` | `draft` (never published), `published`, `deprecated` (installed copies keep working and updating; hidden from new installs), `unlisted` (published files stay, not in the catalog) |
@@ -272,6 +272,21 @@ reminders), it names the app and lists its origins. A runtime 5 operation can al
 host's `capabilities` by the device itself (no torch, no Google Play services for the scanners).
 Hosts that do not implement runtime 5 show the app as needing an update.
 
+Runtime 6 adds [input operations](../docs/native-input-bridge.md) to the device, data, host UI and
+media operations: the launch context from a link, a share or another mini-app and the `launch`
+event, app links with a path and flat parameters, opening another installed mini-app with those
+parameters, the system document picker, a visible recording screen with an audio handle, and
+on-device transcription of an audio handle. It is for packaged apps that list their hosts
+explicitly, with `minimumHostVersion` `8.16.0` or later (the first Snapnote build that implements
+it) and, when the app lists `openminiapp-android`, `hostVersions["openminiapp-android"]` `1.5.0` or
+later (the first OpenMiniApp build). `files.pick`, `audio.record` and `audio.transcribe` follow the
+runtime 2 rules below (offline `full`, no `network`, no `widget`), as does an app that accepts
+shared files (it declares both `launch.context` and `files.pick`); the launch context for links,
+shared text and URLs and app handoffs, `share.appLink` and `launch.openApp` keep `partial` offline
+support, `network` origins and a widget. A recording app adds the `microphone` group to the host's
+consent sheet, with the same remember-answer rules as location and reminders. Hosts that do not
+implement runtime 6 show the app as needing an update.
+
 Runtime 2 is for offline packaged apps on `openminiapp-android` and `snapnote-ios`. List the
 target hosts explicitly. Set `minimumHostVersion` to `8.14.1` or later, `offline` to `"full"`, and
 `network` to `[]`. Omit `widget`. For Snapnote, also use the actual approved release minimum
@@ -288,7 +303,7 @@ ships.
 | Host id | App | Origin scheme | Version compared |
 |---|---|---|---|
 | `snapnote-ios` | Snapnote for iOS (MiniAppKit, `Projects/MiniAppKit` in Edison) | `snapnote-miniapp` | the release marketing version (8.14.0, 8.14.1…) |
-| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2, 1.2.0 for runtime 3, 1.3.0 for runtime 4, 1.4.0 for runtime 5) |
+| `openminiapp-android` | OpenMiniApp for Android (`openminiapp-android` in Edison) | `https` on a per-app `.miniapp.invalid` origin | the Android version name (1.1.0 for runtime 2, 1.2.0 for runtime 3, 1.3.0 for runtime 4, 1.4.0 for runtime 5, 1.5.0 for runtime 6) |
 
 A web or browser-extension host cannot install packages (an extension may not run downloaded code); it
 would show `remote-web` apps, or the `web/` copies, each on its own origin.

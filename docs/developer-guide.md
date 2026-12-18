@@ -97,7 +97,7 @@ host.ready();
 | `locale`, `platformOrigin` | Language and region such as `en-US`, and the origin for public services such as `https://sobabear.com`. |
 | `region`, `measurementSystem`, `temperatureUnit`, `currency` | Formatting preferences from the native host. The kit derives region, measurement system, and temperature units from locale when needed. `host.currency` is an empty string when the host provides no currency preference. |
 | `surface` | `app` on Android and on the full Snapnote screen, or `widget` for a Snapnote Explore widget. Older Snapnote releases can omit it. |
-| `capabilities` | An optional Runtime 2 to 5 array of operations the package declared and the current host build offers. Read it from the injected object. |
+| `capabilities` | An optional Runtime 2 to 6 array of operations the package declared and the current host build offers. Read it from the injected object. |
 
 Use `host.locale` for the kit's normalized locale. Read `host`, `hostVersion`, and `surface` directly
 from the native context, for example `window.SnapnoteMiniApp?.hostVersion`.
@@ -236,6 +236,46 @@ if (native?.capabilities?.includes('location.current')) {
 ```
 
 See the [native device API reference](native-device-bridge.md) for limits, results, events, and
+browser fallbacks.
+
+### Runtime 6 native input
+
+Runtime 6 adds input and handoff operations to the device, data, host UI and media operations: the
+launch context (a link's path and flat params, a share from another app, or a handoff from another
+mini-app), app links that carry those params, opening another installed mini-app, importing existing
+files, audio recording behind a visible screen, and on-device transcription of an audio handle.
+`files.pick`, `audio.record` and `audio.transcribe` take on the media rules (offline `full`, no
+`network`, no widget), and so do shared files in the launch context, which need both
+`launch.context` and `files.pick`. Link, text/URL share, app handoff and `share.appLink` keep
+`partial` offline support, `network` origins and widgets. Recording adds a `microphone` group to the
+host's consent sheet. OpenMiniApp 1.5.0 and Snapnote 8.16.0 are the first builds that implement it;
+check `capabilities`, because a device without an on-device speech recognizer leaves
+`audio.transcribe` out.
+
+| Permission | Calls |
+| --- | --- |
+| `launch.context` | `launch.getContext()` returns `{ source, path?, params?, shared? }`; `launch` event |
+| `share.appLink` | `share.appLink({ path?, params? })` returns `{ url }` (`?launch=<base64url>`) |
+| `launch.openApp` | `launch.openApp({ id, path?, params? })` opens another eligible mini-app |
+| `files.pick` | `files.pick({ types?, limit? })` returns `{ files }` descriptors. Media rules apply |
+| `audio.record` | `audio.record({ maxDurationMs? })` returns `{ file, mimeType, sizeBytes, durationMs }`. Media rules apply |
+| `audio.transcribe` | `audio.transcribe({ file, language? })` returns `{ text, segments }`. Media rules apply |
+
+`launch.openApp`, `files.pick` and `audio.record` need a tap and the app on screen. Read
+`launch.getContext()` when the app loads; links, shared text and shared files are untrusted external
+data, so show them before acting.
+
+```js
+const native = window.SnapnoteMiniApp;
+if (native?.capabilities?.includes('launch.context')) {
+  const context = await native.launch.getContext();
+  if (context.status === 'ok' && context.value.source === 'link') {
+    route(context.value.path, context.value.params);
+  }
+}
+```
+
+See the [native input API reference](native-input-bridge.md) for limits, result codes, events, and
 browser fallbacks.
 
 ## Test it

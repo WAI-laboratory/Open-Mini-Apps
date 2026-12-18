@@ -9,18 +9,21 @@
  */
 
 const CONTRACT_VERSION = 1;
-const RUNTIME_VERSION = 5;
+const RUNTIME_VERSION = 6;
 /**
  * Runtime 2 added declared native media operations; runtime 3 adds host UI
  * operations and events; runtime 4 adds files, sharing, haptics, clipboard
  * reads, app storage, printing, calendar and maps handoff, and a device-owner check;
  * runtime 5 adds device operations: location, local reminders, code and document
- * scanning, text recognition, speech, contact picking, the torch and motion sensors.
+ * scanning, text recognition, speech, contact picking, the torch and motion sensors;
+ * runtime 6 adds input and handoff operations: launch context and app links, opening
+ * another mini-app, picking existing files, recording audio and transcribing it on device.
  */
 const MEDIA_RUNTIME = 2;
 const HOST_UI_RUNTIME = 3;
 const DATA_RUNTIME = 4;
 const DEVICE_RUNTIME = 5;
+const INPUT_RUNTIME = 6;
 
 /** The envelope `format` and the string prepended to the payload before signing. */
 const ENVELOPE_FORMAT = 'snapnote-miniapp-catalog';
@@ -60,6 +63,12 @@ const DATA_HOST_VERSION = '8.14.2';
  */
 const DEVICE_HOST_VERSION = '8.15.0';
 const ANDROID_DEVICE_HOST_VERSION = '1.4.0';
+/**
+ * The first Snapnote build (8.16.0) and the first OpenMiniApp Android build (1.5.0)
+ * that implement Runtime 6; a runtime 6 app must require them for the hosts it lists.
+ */
+const INPUT_HOST_VERSION = '8.16.0';
+const ANDROID_INPUT_HOST_VERSION = '1.5.0';
 /**
  * Origins a remote-web app may load from. Must match MiniAppKit's
  * `MiniAppPlatformConfig.production.remoteOrigins`: iOS refuses any other origin,
@@ -112,13 +121,29 @@ const DEVICE_PERMISSIONS = [
   'speech.speak', 'contacts.pick', 'torch.set', 'sensors.watch',
 ];
 /**
- * Operations that put the person's photos, videos and documents in front of the
- * app: the system camera, the pixels of a picked or captured image, the text
- * read from an image, and a scanned document. They follow the media rules
- * (offline package, no network origins, no widget), so what the app sees cannot
- * leave the device except through a share or save the person confirms.
+ * Runtime 6 input operations (docs/native-input-bridge.md): the launch context,
+ * app links, opening another mini-app, importing existing files, recording audio
+ * and transcribing an audio handle on device. Only shared files from the launch
+ * context follow the media rules through files.pick; launch.context for links,
+ * shared text and app handoff, share.appLink and launch.openApp keep network
+ * access and a widget.
  */
-const CAPTURE_PERMISSIONS = ['camera.capture', 'media.read', 'text.recognize', 'scanner.scanDocument'];
+const INPUT_PERMISSIONS = [
+  'launch.context', 'share.appLink', 'launch.openApp',
+  'files.pick', 'audio.record', 'audio.transcribe',
+];
+/**
+ * Operations that put the person's photos, videos, documents or audio in front
+ * of the app: the system camera, the pixels of a picked or captured image, the
+ * text read from an image, a scanned document, imported files, a recording and
+ * its transcript. They follow the media rules (offline package, no network
+ * origins, no widget), so what the app sees cannot leave the device except
+ * through a share or save the person confirms.
+ */
+const CAPTURE_PERMISSIONS = [
+  'camera.capture', 'media.read', 'text.recognize', 'scanner.scanDocument',
+  'files.pick', 'audio.record', 'audio.transcribe',
+];
 const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
 const CATEGORIES = {
   utilities: { en: 'Utilities', ko: '유틸리티' },
@@ -316,7 +341,7 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   if (m.offline === 'full' && m.network && m.network.length > 0) problems.push('an app that works fully offline must not declare network origins');
   if (m.offline === 'partial' && (!m.network || m.network.length === 0)) problems.push('partial offline support means some feature uses the network; declare its origin');
   if (!validPermissions(m.runtime, m.permissions)) {
-    problems.push('permissions must be empty in runtime 1, media capabilities in runtime 2, media and host UI capabilities in runtime 3, media, host UI and data capabilities in runtime 4, or media, host UI, data and device capabilities in runtime 5');
+    problems.push('permissions must be empty in runtime 1, media capabilities in runtime 2, media and host UI capabilities in runtime 3, media, host UI and data capabilities in runtime 4, media, host UI, data and device capabilities in runtime 5, or all of those and input capabilities in runtime 6');
   }
   if (m.runtime === MEDIA_RUNTIME && !validMediaListing(m)) {
     problems.push('runtime 2 requires an offline packaged-web app for explicitly listed Android or Snapnote hosts, without a widget');
@@ -329,6 +354,9 @@ function validateSourceManifest(manifest, { slugFromFolder } = {}) {
   }
   if (m.runtime === DEVICE_RUNTIME && !validDeviceListing(m)) {
     problems.push(`runtime 5 requires a packaged-web app for explicitly listed hosts with minimumHostVersion ${DEVICE_HOST_VERSION} or later, and hostVersions["${ANDROID_HOST}"] ${ANDROID_DEVICE_HOST_VERSION} or later when it lists that host; with media capabilities, scanner.scanDocument or text.recognize it must also be offline, without network or widget`);
+  }
+  if (m.runtime === INPUT_RUNTIME && !validInputListing(m)) {
+    problems.push(`runtime 6 requires a packaged-web app for explicitly listed hosts with minimumHostVersion ${INPUT_HOST_VERSION} or later, and hostVersions["${ANDROID_HOST}"] ${ANDROID_INPUT_HOST_VERSION} or later when it lists that host; with media capabilities, scanner.scanDocument, text.recognize, files.pick, audio.record or audio.transcribe it must also be offline, without network or widget`);
   }
   if (!AGE_RATINGS.includes(m.ageRating)) problems.push(`ageRating must be one of ${AGE_RATINGS.join(', ')}`);
   if (!m.privacy || typeof m.privacy.collectsData !== 'boolean' || !isLocalized(m.privacy.summary)) {
@@ -428,6 +456,9 @@ function validatePackageManifest(manifest) {
   if (m.runtime === DEVICE_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
     problems.push('runtime 5 with media capabilities, scanner.scanDocument or text.recognize requires an offline package without a widget');
   }
+  if (m.runtime === INPUT_RUNTIME && usesMedia(m.permissions) && !validMediaPackage(m)) {
+    problems.push('runtime 6 with media capabilities, scanner.scanDocument, text.recognize, files.pick, audio.record or audio.transcribe requires an offline package without a widget');
+  }
   if (m.hostVersions !== undefined && !validHostVersions(m.hostVersions)) problems.push('hostVersions');
   if (m.widget !== undefined && !validWidget(m.widget)) problems.push('widget');
   if (problems.length) throw new ContractError('Invalid package manifest', problems.map((p) => `bad ${p}`));
@@ -440,6 +471,7 @@ function validPermissions(runtime, permissions) {
     : runtime === HOST_UI_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS]
     : runtime === DATA_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS]
     : runtime === DEVICE_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS, ...DEVICE_PERMISSIONS]
+    : runtime === INPUT_RUNTIME ? [...MEDIA_PERMISSIONS, ...HOST_UI_PERMISSIONS, ...DATA_PERMISSIONS, ...DEVICE_PERMISSIONS, ...INPUT_PERMISSIONS]
     : [];
   return new Set(permissions).size === permissions.length && permissions.every((p) => allowed.includes(p));
 }
@@ -493,11 +525,33 @@ function validDeviceListing(listing) {
     (!usesMedia(listing.permissions) || validMediaPackage(listing));
 }
 
+/**
+ * Runtime 6: the runtime 5 shape plus input and handoff operations. Snapnote 8.16.0
+ * and OpenMiniApp Android 1.5.0 are the first builds that implement it, so a runtime 6
+ * app must require 8.16.0, and 1.5.0 for Android when it lists that host. Only an
+ * app that declares a media operation, `scanner.scanDocument`, `text.recognize`,
+ * `files.pick`, `audio.record` or `audio.transcribe` takes on the offline,
+ * no-network and no-widget rules.
+ */
+function validInputListing(listing) {
+  return validNativeListing(listing) &&
+    compareSemver(listing.minimumHostVersion, INPUT_HOST_VERSION) >= 0 &&
+    validAndroidInputVersion(listing) &&
+    (!usesMedia(listing.permissions) || validMediaPackage(listing));
+}
+
 /** An Android minimum, when given or when Android is listed, must be 1.4.0 or later. */
 function validAndroidDeviceVersion(listing) {
   const minimum = listing.hostVersions && typeof listing.hostVersions === 'object' ? listing.hostVersions[ANDROID_HOST] : undefined;
   if (minimum === undefined) return !listing.hosts.includes(ANDROID_HOST);
   return Boolean(parseSemver(minimum)) && compareSemver(minimum, ANDROID_DEVICE_HOST_VERSION) >= 0;
+}
+
+/** An Android minimum for runtime 6, when given or when Android is listed, must be 1.5.0 or later. */
+function validAndroidInputVersion(listing) {
+  const minimum = listing.hostVersions && typeof listing.hostVersions === 'object' ? listing.hostVersions[ANDROID_HOST] : undefined;
+  if (minimum === undefined) return !listing.hosts.includes(ANDROID_HOST);
+  return Boolean(parseSemver(minimum)) && compareSemver(minimum, ANDROID_INPUT_HOST_VERSION) >= 0;
 }
 
 function validNativeListing(listing) {
@@ -541,6 +595,9 @@ function validateCatalogPayload(payload) {
     if (app.runtime === DEVICE_RUNTIME && (!validDeviceListing(app) || !validPermissions(DEVICE_RUNTIME, app.permissions))) {
       problems.push(`${where}: runtime 5 requirements/permissions`);
     }
+    if (app.runtime === INPUT_RUNTIME && (!validInputListing(app) || !validPermissions(INPUT_RUNTIME, app.permissions))) {
+      problems.push(`${where}: runtime 6 requirements/permissions`);
+    }
     if (app.executionMode === 'packaged-web') {
       const pkg = app.package || {};
       if (typeof pkg.url !== 'string' || !Number.isInteger(pkg.size) || !SHA256_HEX.test(pkg.sha256 || '')) {
@@ -581,6 +638,7 @@ function validHostVersions(value) {
 module.exports = {
   AGE_RATINGS,
   ANDROID_DEVICE_HOST_VERSION,
+  ANDROID_INPUT_HOST_VERSION,
   APP_ID,
   CATEGORIES,
   CONTRACT_VERSION,
@@ -599,6 +657,9 @@ module.exports = {
   HOST_UI_PERMISSIONS,
   HOST_UI_RUNTIME,
   HTTPS_ORIGIN,
+  INPUT_HOST_VERSION,
+  INPUT_PERMISSIONS,
+  INPUT_RUNTIME,
   LEGACY_HOST,
   LISTING_STATUSES,
   LOCALES,
@@ -624,6 +685,7 @@ module.exports = {
   pathProblem,
   runtimeCsp,
   validDeviceListing,
+  validInputListing,
   validateCatalogPayload,
   validatePackageManifest,
   validateSourceManifest,

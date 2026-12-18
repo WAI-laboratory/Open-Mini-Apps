@@ -245,6 +245,7 @@ a runtime shows the app as **Needs an update**, so keep a web fallback for every
 | **3** | Screen, navigation and dialogs: keep awake, brightness, orientation, title and menu, back button, close confirmation, action sheets, popups, toasts, `tel:`/`sms:`/`mailto:`, clipboard, and `pause`/`resume`/`back`/`menu` events | OpenMiniApp 1.2.0+; Snapnote 8.14.1+, enabled in 8.15.0; web fallbacks only in browsers |
 | **4** | Files, sharing and app data: save and open generated files, system share sheet, haptics, clipboard reads, and app-scoped local or secure storage | OpenMiniApp 1.3.0+; Snapnote 8.14.2+, enabled in 8.15.0; Blob, Web Share and IndexedDB fallbacks in browsers |
 | **5** | The device: location (once or live), local reminders, QR and barcode scanning, document scanning to PDF, text recognition, speech, picking one contact value, the torch, and heading and motion sensors | OpenMiniApp 1.4.0+; Snapnote 8.15.0+, enabled; Geolocation, Notification, speech synthesis and device-orientation fallbacks in browsers |
+| **6** | Input and handoff: launch context from links, shares and other mini-apps, app links with a path and params, opening another mini-app, existing-file import, a visible audio recorder and on-device transcription | OpenMiniApp 1.5.0+; Snapnote 8.16.0+ (planned first builds); `?launch=` link, file input, MediaRecorder and manual-transcript fallbacks in browsers |
 
 Runtime 3 is in both hosts: OpenMiniApp 1.2.0 on Android and Snapnote 8.14.1 and later on iOS.
 On Android the operations are available. On iOS, each native operation also needs Apple's approval
@@ -269,8 +270,17 @@ offline support, `network` origins and a widget. Snapnote 8.15.0 (App Store, 202
 ten operations in its approved-capability list. The [host reference](reference/runtime5/README.md) has Swift and Kotlin
 skeletons and the device test matrix.
 
+Runtime 6 adds the [input operations](docs/native-input-bridge.md): the launch context and `launch`
+event, app links with a path and flat parameters, opening another installed mini-app, the system
+document picker, a visible recording screen with an audio handle, and on-device transcription. It
+requires Snapnote 8.16.0 or later, and OpenMiniApp 1.5.0 or later for an app that lists Android.
+`files.pick`, `audio.record`, `audio.transcribe` and apps that accept shared files take on the media
+rules; link context, shared text and URLs, `share.appLink` and `launch.openApp` keep `partial`
+offline support, `network` origins and a widget. The [host reference](reference/runtime6/README.md)
+has Swift and Kotlin skeletons and the device test matrix.
+
 The catalog's apps are mostly Runtime 1 today; **Golden Hour** 1.1.0 is the first Runtime 5 app.
-Runtime 2–5 packages install only on compatible signed hosts. Check
+Runtime 2–6 packages install only on compatible signed hosts. Check
 `window.SnapnoteMiniApp.capabilities` before showing a native control.
 
 ### API quick reference
@@ -290,13 +300,17 @@ Runtime 2–5 packages install only on compatible signed hosts. Check
 | Scanning and text | `scanner.scanCode()`, `scanner.scanDocument()`, `text.recognize()` | 5 |
 | Speech, contacts, torch, sensors | `speech.speak()`, `speech.stop()`, `contacts.pick()`, `torch.set()`, `sensors.watch()`, `sensors.stop()` | 5 |
 | Device events | `on("location" \| "sensor" \| "notification", listener)` | 5 |
+| Launch context and links | `launch.getContext()`, `share.appLink()`, `launch.openApp()` | 6 |
+| Files and audio | `files.pick()`, `audio.record()`, `audio.transcribe()` | 6 |
+| Launch event | `on("launch", listener)` | 6 |
 
 Both hosts inject the same frozen `window.SnapnoteMiniApp` object. See the
 [developer guide](docs/developer-guide.md#native-host-bridge), the
 [native media reference](docs/native-media-bridge.md), the
 [native host UI reference](docs/native-host-ui-bridge.md), the
-[native data reference](docs/native-data-bridge.md) and the
-[native device reference](docs/native-device-bridge.md).
+[native data reference](docs/native-data-bridge.md), the
+[native device reference](docs/native-device-bridge.md) and the
+[native input reference](docs/native-input-bridge.md).
 
 ## Public HTTP endpoints
 
