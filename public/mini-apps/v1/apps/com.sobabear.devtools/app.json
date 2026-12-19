@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.devtools",
   "slug": "devtools",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Dev Tools",
     "ko": "개발 도구"
@@ -15,8 +15,8 @@
     "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Keep your input, options, and results when switching tools during the same session.",
+    "ko": "앱을 열어 둔 동안에는 다른 도구로 전환해도 입력, 옵션, 결과가 유지돼요."
   },
   "category": "developer",
   "tags": [
@@ -36,11 +36,11 @@
   "icon": {
     "symbol": "curlybraces",
     "tint": "#2563EB",
-    "url": "apps/com.sobabear.devtools/1.0.3/web/icon.svg"
+    "url": "apps/com.sobabear.devtools/1.0.4/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.devtools/1.0.3/screenshots/1-json.webp",
-    "apps/com.sobabear.devtools/1.0.3/screenshots/2-jwt.webp"
+    "apps/com.sobabear.devtools/1.0.4/screenshots/1-json.webp",
+    "apps/com.sobabear.devtools/1.0.4/screenshots/2-jwt.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -58,13 +58,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-19T10:53:43.489Z",
   "package": {
-    "url": "apps/com.sobabear.devtools/1.0.3/package.zip",
-    "size": 34018,
-    "sha256": "6996436bf6218f6009a42a468a114f09cb09a9330453ed07cc962331692b2c88",
-    "unpackedSize": 71461,
+    "url": "apps/com.sobabear.devtools/1.0.4/package.zip",
+    "size": 34181,
+    "sha256": "efb6964ad5d377974c4f183511d67e2887376d2ecb94b393faf6dee8b7347dd9",
+    "unpackedSize": 71788,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.devtools/1.0.3/web/index.html"
+  "webUrl": "apps/com.sobabear.devtools/1.0.4/web/index.html"
 }

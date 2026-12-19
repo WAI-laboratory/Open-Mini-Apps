@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.chemistry",
   "slug": "chemistry",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Periodic Table & Chemistry",
     "ko": "주기율표·화학"
@@ -15,8 +15,8 @@
     "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Try examples for dilution and the ideal gas law. The calculators now highlight the solved value and help you fix invalid entries.",
+    "ko": "희석과 이상 기체 법칙을 예제로 시작할 수 있어요. 계산한 값을 강조하고 잘못된 입력의 수정 방법을 안내해요."
   },
   "category": "education",
   "tags": [
@@ -35,11 +35,11 @@
   "icon": {
     "symbol": "atom",
     "tint": "#0E7490",
-    "url": "apps/com.sobabear.chemistry/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.chemistry/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.chemistry/1.0.2/screenshots/1-light.webp",
-    "apps/com.sobabear.chemistry/1.0.2/screenshots/2-dark.webp"
+    "apps/com.sobabear.chemistry/1.0.3/screenshots/1-light.webp",
+    "apps/com.sobabear.chemistry/1.0.3/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -57,13 +57,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-19T10:53:43.489Z",
   "package": {
-    "url": "apps/com.sobabear.chemistry/1.0.2/package.zip",
-    "size": 44752,
-    "sha256": "b4e1d2745b25ea638f7878c3920689c9a5c2ef7d4fdb0e6f822010b8a6201815",
-    "unpackedSize": 113799,
+    "url": "apps/com.sobabear.chemistry/1.0.3/package.zip",
+    "size": 45742,
+    "sha256": "7b11eafab86a6cd892f150ea54bf5ab6388e3001cf155381326b7925dc013832",
+    "unpackedSize": 116199,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.chemistry/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.chemistry/1.0.3/web/index.html"
 }

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 32,
-    "contentSha256": "2d875c5c8a0eb0a6f47b71d4e8672c1051bcb3e835275495cdf169d436fb1e42"
+    "sequence": 33,
+    "contentSha256": "47d88436bbfa37708f2f0843182042a4fb32c3b14d9abf10f7975fd206ede1cb"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -541,6 +541,49 @@
             "tools.js": "fa57438d300e2753a4dfa417e5b5fd4fadc64ed239b9c38707b68df390c394c0"
           },
           "icon": "apps/com.sobabear.devtools/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.0.4",
+          "publishedAt": "2026-12-19T10:53:43.489Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.devtools",
+            "version": "1.0.4",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Keep your input, options, and results when switching tools during the same session.",
+            "ko": "앱을 열어 둔 동안에는 다른 도구로 전환해도 입력, 옵션, 결과가 유지돼요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.devtools/1.0.4/screenshots/1-json.webp",
+            "apps/com.sobabear.devtools/1.0.4/screenshots/2-jwt.webp"
+          ],
+          "package": {
+            "size": 34181,
+            "sha256": "efb6964ad5d377974c4f183511d67e2887376d2ecb94b393faf6dee8b7347dd9",
+            "unpackedSize": 71788,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "bb3682d6e546a3f3377a5c1ea6a56bcfb392b4c795f9c4c4e2b5cd7440de0af5",
+            "app.js": "097357a321ce3c161ecf8d63816543a11ff410107c774d7dd28411372da10be6",
+            "icon.svg": "7bc423301f6aa9843e987b37e3526f4b1cea0b393b8eed592ccf84dfe0f56965",
+            "index.html": "c342b1970743a6df4eaf04d6cf6b18a114e6c726556c7e409b68e4ce1cbab44e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2afad4261dae5a9151eb56f5b1ca6004425539aed00cec6d8b50777564a98d6b",
+            "strings.js": "5ff0648aa246c215ee89909f92c9b042b60b642f0f162adcffdd1cf43eaa6b27",
+            "tools.js": "fa57438d300e2753a4dfa417e5b5fd4fadc64ed239b9c38707b68df390c394c0"
+          },
+          "icon": "apps/com.sobabear.devtools/1.0.4/web/icon.svg"
         }
       ]
     },
@@ -1273,6 +1316,50 @@
             "strings.js": "58738733a9fba5b35b1f3403982d17f5723a5aa872dfe753ad5ab93f9d3655ab"
           },
           "icon": "apps/com.sobabear.chemistry/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T10:53:43.489Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chemistry",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Try examples for dilution and the ideal gas law. The calculators now highlight the solved value and help you fix invalid entries.",
+            "ko": "희석과 이상 기체 법칙을 예제로 시작할 수 있어요. 계산한 값을 강조하고 잘못된 입력의 수정 방법을 안내해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chemistry/1.0.3/screenshots/1-light.webp",
+            "apps/com.sobabear.chemistry/1.0.3/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 45742,
+            "sha256": "7b11eafab86a6cd892f150ea54bf5ab6388e3001cf155381326b7925dc013832",
+            "unpackedSize": 116199,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "9cdc51bf2b4eca8b38e997d200bcce87a84277c016eab9992e757dee8eb05c82",
+            "app.js": "1ee71353b2f62963e7b0ddb621ebb225c5298f0d711c57297ffca0928d433271",
+            "chemistry.js": "e5c60aa61574e4971e9b90c7fcd43480b52b5799a263386594b93326177ba8ae",
+            "elements.js": "dae39b054acf4c214bc0de911c4b798b0a36cb0f5c54f0b1767bb073d9e9fde9",
+            "icon.svg": "68fa56de0f07504dff517315ef03b04f013d346acfc6a87e629459bdff9aa5a3",
+            "index.html": "fee4ba949ae5dcbb473b43ac2b61cff1ed689dca6f2c81c56eddf2add0d5c744",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "b039c963bb7a2f3bfd8be36ad58cdb6f0456c2b3b542244a9ab17da07ab0f96b",
+            "strings.js": "f9efc9eacfbbaa72b5c65d5e551780ec213186aae96167962daa9271580e3efc"
+          },
+          "icon": "apps/com.sobabear.chemistry/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -1407,6 +1494,49 @@
             "strings.js": "127c705c8d8c88cabd502cbd7eb3b706e12bc6dd6d9d89ee825ca368abdab6c3"
           },
           "icon": "apps/com.sobabear.color/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T10:53:43.489Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.color",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Preview text in your chosen colors and check transparent backgrounds over white.",
+            "ko": "선택한 색으로 글자를 미리 보고, 투명한 배경은 흰색 위에 올려 대비를 확인할 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.color/1.0.3/screenshots/1-light.webp",
+            "apps/com.sobabear.color/1.0.3/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 45183,
+            "sha256": "5c8c483b12b94bc5724585437a6abbac75aa31d901149ace9c0b35910353e96b",
+            "unpackedSize": 86440,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "165b1138604d17f053dc24ac90604dff308e8dd2eda1bf8c7ab2ca97c1acf5d5",
+            "app.js": "c34d90a548939608481df47a8dc7b53f0766af3ff8866b03072e8ce543dad4ff",
+            "color.js": "d9dee8d24f5248418975ed705dd9f7d87861f5e6f4bd20b99b7bcea670a0e0f8",
+            "icon.svg": "88ba4bcc069f3130d3525034b74b0f22a6fe676e5105abd54da36e262721c904",
+            "index.html": "4b6450e420656eb7f3e6e2f79f5578ae103a6a085b7c9e31538f5f6ff7193c23",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "6b7a3e6f50a41431dc59f923d785b1bad49c9e121948b7be0e17c5f3a87178c1",
+            "strings.js": "26507a4f179b08dedff36f99a9f305631ed585f0e538b7df389e1a238d51aba3"
+          },
+          "icon": "apps/com.sobabear.color/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -1541,6 +1671,49 @@
             "strings.js": "33039af0512c069144d8d530c57f7877272b23146a46034f33061eb749e3cbd0"
           },
           "icon": "apps/com.sobabear.diff/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T10:53:43.489Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.diff",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Copy the current unified diff after comparing. Editing the text clears the previous result.",
+            "ko": "비교한 결과를 통합 diff로 복사할 수 있어요. 텍스트를 편집하면 이전 결과를 지워요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.diff/1.0.3/screenshots/1-light.webp",
+            "apps/com.sobabear.diff/1.0.3/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 37526,
+            "sha256": "3a729e35fe47dc9a3295420a3dcae4072f3033a4a4f90f4b3a880b2ee9e0df57",
+            "unpackedSize": 72745,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "af94f83992aa5a9c1f601c136b44dcb54d42d86c7df60ab363da2260e72ccfb1",
+            "app.js": "aef49af3cb3e011719b961a7460fc8aabe89e68206cf02cac86843fa876860f1",
+            "diff.js": "0a3279ad73f252fc4ef3def05f1b7c7dc6e23305e5bccde462d43dc0ee9cdbd9",
+            "icon.svg": "f267dc1d08b085dc2bcfc56f1c3bef3caca2f71784deae0df9b16eeaaac77d04",
+            "index.html": "30bf02a9f93d424042549b773467d67b19b0174f82d74dcc807aaafbe59317aa",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "25a1a0ef38d133f3d7882477be592b176ea1636ed68881f460c0742e23130aec",
+            "strings.js": "df6e1bd97899f1beb6f2be156ec4f43c1e64f3ecc89cd48479baa376d291e788"
+          },
+          "icon": "apps/com.sobabear.diff/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -2630,6 +2803,49 @@
             "strings.js": "00d0337f9a8eec195eeb76402537a562382f0e679fc7749c42468e56ace18ea3"
           },
           "icon": "apps/com.sobabear.seabattle/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-19T10:53:43.489Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seabattle",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Resume placement with the next unplaced ship selected and see how many ships you have placed.",
+            "ko": "배치를 이어갈 때 다음 배가 선택되고, 지금까지 놓은 배의 수를 확인할 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seabattle/1.0.2/screenshots/1-place.webp",
+            "apps/com.sobabear.seabattle/1.0.2/screenshots/2-battle.webp"
+          ],
+          "package": {
+            "size": 49210,
+            "sha256": "dc187c2b6d68c9640092433533c54b927302de40b396df2b9d47acdc0a2a5f17",
+            "unpackedSize": 97979,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "e9e5feb66082ca2bbf4369ed6b6c0b683909397dd9f23ce97a1c31a2be36d2ea",
+            "app.js": "391c7addc75e14096eb0039b1e486a73d53448310306f16b4f39135efd2e0488",
+            "battle.js": "f87bed9c1d9450c2c0ef92ad39e820577a370d9a74b8c5f4af6e2f1d257bc523",
+            "icon.svg": "6dbcdece6ac85bdea62a381b1d5f7af179eafc07e543168190bb3f6fef6e8a88",
+            "index.html": "877b6f5a8b75203315f91eea60a58d981a312dfc51f91c3ff8a6333f3c7b552c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "d04dd70c215dee5a91f57f0cdb650a277e98fe73ef4c38178f31250a1517e446",
+            "strings.js": "52d3e9cc3c77bb10b50cb9787a1502b997b69fc41bdd15ab0f64c06fb17ec4d0"
+          },
+          "icon": "apps/com.sobabear.seabattle/1.0.2/web/icon.svg"
         }
       ]
     },

@@ -1,0 +1,31 @@
+:root {
+  --accent: #2563eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #6ea8ff;
+    --on-accent: #001a40;
+  }
+}
+.tool {
+  margin-top: 4px;
+}
+.options {
+  margin: 10px 0;
+  padding: 2px 16px;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+.kv .mk-row-title {
+  font-weight: 500;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+.pair .mk-field {
+  min-width: 0;
+}
