@@ -498,6 +498,15 @@ function borderAgainst(state, attackerId, defenderId, focus) {
   return found.slice(0, COMMAND.borderSeedLimit).map((entry) => entry.tile);
 }
 
+// Pick an actual neutral border tile so the tutorial uses normal attack rules.
+export function expansionTarget(state) {
+  const human = state.players[state.humanId];
+  if (!human?.alive || state.phase !== 'playing') return -1;
+  // Prefer an upper border so the callout leaves the capital visible.
+  const focus = Math.max(0, human.capital - 7 * state.world.width);
+  return borderAgainst(state, human.id, -1, focus)[0] ?? -1;
+}
+
 function addFrontier(state, attack, tile) {
   if (tile < 0 || state.owner[tile] !== attack.defender) return;
   if (!tileFree(state.world, tile)) return;

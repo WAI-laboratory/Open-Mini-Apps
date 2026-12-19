@@ -18,11 +18,13 @@ async function fireAt(page, cells) {
 
 module.exports = {
   shots: [
+    { name: '0-practice', scheme: 'light', locale: 'en-US' },
     {
       name: '1-place',
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
+        if (await page.$('.manual')) await page.click('.manual');
         await page.click('[aria-label="A1, water"]');
         await page.waitForSelector('[aria-label="A1, your ship"]');
         await page.$eval('#app > .mk-section', (section) => {
@@ -35,6 +37,7 @@ module.exports = {
       scheme: 'dark',
       locale: 'en-US',
       before: async (page) => {
+        if (await page.$('.manual')) await page.click('.manual');
         await placeFleet(page);
         await page.click('.mk-actions.three .start');
         await wait(100);

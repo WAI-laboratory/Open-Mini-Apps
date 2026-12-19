@@ -1206,3 +1206,20 @@ html[data-host='snapnote'] .drop-app {
   transition: none !important;
   animation: none !important;
 }
+
+.start-tip p {
+  width: min(78%, 235px);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  word-break: keep-all;
+  text-wrap: balance;
+  text-align: center;
+  color: inherit;
+}
+.control-hint {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: normal;
+}

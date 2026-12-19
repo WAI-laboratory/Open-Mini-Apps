@@ -109,6 +109,7 @@ async function move(dir) {
   drawScore();
   drawBoardLabel();
   const after = highestTile(state.game);
+  if (result.merges.length || before !== after) drawLesson();
   const reached = MILESTONES.filter((m) => m > before && m <= after).pop();
   if (reached) toast(t('milestone', { n: fmt(reached) }));
   setTimeout(() => {
@@ -161,10 +162,20 @@ window.addEventListener('keydown', (event) => {
 
 // MARK: - Views
 
+let lessonNode = null;
 let scoreNode = null;
 let bestNode = null;
 let controlsNode = null;
 let boardNode = null;
+
+function drawLesson() {
+  const tile = highestTile(state.game);
+  const learning = state.game.score === 0;
+  const value = learning ? 2 : tile;
+  const example = h('span', { class: 'example', 'aria-hidden': 'true' },
+    h('b', null, value), '+', h('b', null, value), '→', h('b', { class: 'v2' }, value * 2));
+  lessonNode.replaceChildren(example, learning ? t('swipe') : t('nextTile', { n: fmt(value * 2) }));
+}
 
 function drawScore() {
   if (scoreNode) scoreNode.textContent = fmt(state.game.score);
@@ -267,6 +278,8 @@ function recordsView() {
 }
 
 function draw() {
+  lessonNode = h('div', { class: 'lesson' });
+  drawLesson();
   scoreNode = h('span', { class: 'value' }, fmt(state.game.score));
   bestNode = h('span', { class: 'value' }, fmt(state.records[state.game.size].score));
   controlsNode = h('div', { class: 'controls' }, controls());
@@ -287,13 +300,15 @@ function draw() {
       h('div', { class: 'score', 'aria-live': 'polite' }, h('span', { class: 'label' }, t('score')), scoreNode),
       h('div', { class: 'score' }, h('span', { class: 'label' }, t('best')), bestNode),
     ),
+    !state.game.over && lessonNode,
     boardView(),
-    controlsNode,
     h(
       'div',
-      { class: 'mk-visually-hidden', role: 'group', 'aria-label': t('moveButtons') },
-      ['up', 'left', 'right', 'down'].map((dir) => h('button', { type: 'button', onclick: () => move(dir) }, t(dir))),
+      { class: 'directions', role: 'group', 'aria-label': t('moveButtons') },
+      Object.entries({ left: '←', up: '↑', down: '↓', right: '→' }).map(([dir, arrow]) =>
+        h('button', { type: 'button', disabled: state.game.over, 'aria-label': t(dir), onclick: () => move(dir) }, arrow)),
     ),
+    controlsNode,
     h('p', { class: 'mk-note' }, t('help')),
     recordsView(),
   );

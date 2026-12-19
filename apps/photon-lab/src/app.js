@@ -38,6 +38,7 @@ const state = {
   result: null,
   click: undefined,
   running: false,
+  hintsOpen: false,
 };
 
 const root = document.getElementById('app');
@@ -73,6 +74,7 @@ function openLevel(id) {
   if (!LEVELS.some((l) => l.id === id)) return;
   save();
   state.levelId = id;
+  state.hintsOpen = false;
   state.placed = progress.boards[id] || [];
   state.selected = null;
   state.info = null;
@@ -127,7 +129,7 @@ function buildBoard(wrap) {
   const lvl = level();
   const crop = cropFor(lvl);
   const width = wrap.clientWidth || 358;
-  const height = Math.max(260, window.innerHeight * 0.56);
+  const height = Math.max(250, Math.min(window.innerHeight * 0.56, window.innerHeight - 340));
   const view = viewFor(crop, shouldTurn(crop, width, height));
   const cell = Math.floor(Math.min(width / view.columns, height / view.rows, 72));
   const grid = h('div', {
@@ -149,7 +151,7 @@ function buildBoard(wrap) {
         'button',
         {
           type: 'button',
-          class: `cell${tile ? (tile.frozen ? ' fixed' : ' mine') : ''}${caught ? ' caught' : ''}${state.selected && !tile ? ' target' : ''}`,
+          class: `cell${tile?.name === 'Source' ? ' emitter' : tile?.name.startsWith('Detector') ? ' receiver' : ''}${tile ? (tile.frozen ? ' fixed' : ' mine') : ''}${caught ? ' caught' : ''}${state.selected && !tile ? ' target' : ''}`,
           'data-i': i,
           'data-j': j,
           'aria-label': hit ? `${cellLabel(tile, view.turned)}, ${percent(hit.probability)}%` : cellLabel(tile, view.turned),
@@ -390,9 +392,11 @@ function goalCard(lvl) {
   return h(
     'section',
     { class: 'goal' },
-    goalLines(lvl).map((line) => h('p', null, line)),
+    lvl.id === 1 ? h('p', null, t('route')) : goalLines(lvl).map((line) => h('p', null, line)),
     list.length
-      ? h('details', { class: 'hints', open: lvl.id <= 2 }, h('summary', null, t('hints')), h('ul', null, list.map((hint) => h('li', null, hint))))
+      ? h('details', { class: 'hints', open: state.hintsOpen, ontoggle: (event) => {
+          if (event.target.isConnected) state.hintsOpen = event.target.open;
+        } }, h('summary', null, t('hints')), h('ul', null, list.map((hint) => h('li', null, hint))))
       : null,
   );
 }
@@ -450,6 +454,7 @@ function trayView(lvl) {
                 },
               },
               tileIcon(name, 0),
+              h('span', null, t(`tile.${name}`)),
               h('span', { class: 'count' }, `×${left[name]}`),
             );
             chip.style.touchAction = 'none';

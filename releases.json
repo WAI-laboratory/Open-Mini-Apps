@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 33,
-    "contentSha256": "47d88436bbfa37708f2f0843182042a4fb32c3b14d9abf10f7975fd206ede1cb"
+    "sequence": 34,
+    "contentSha256": "59700ba75eb0a79aa3388996d4f1d13a6db2e4547d5390f0f2574b6fa8bedf93"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -2520,6 +2520,51 @@
             "strings.js": "63471c4533d7d9dc0763b7d26fcb96a4e9c7122ee0ff590033b396dc73ca3196"
           },
           "icon": "apps/com.sobabear.collider/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.collider",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Track data toward your first discovery and see when research is ready.",
+            "ko": "첫 연구에 필요한 데이터와 연구를 시작할 시점을 알려 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.collider/1.0.2/screenshots/1-research.webp",
+            "apps/com.sobabear.collider/1.0.2/screenshots/2-article.webp",
+            "apps/com.sobabear.collider/1.0.2/screenshots/3-hire.webp"
+          ],
+          "package": {
+            "size": 74056,
+            "sha256": "e0b84584664fb65719e94ab181b8928a1a12c3c1b0915c60d332ea3eb0824172",
+            "unpackedSize": 167696,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "3104de8c79170d7e1aa3f205f1abfa5881cc9bbc46dee0626d48fedffba32247",
+            "app.js": "5d38242b9e2eac52ff5636341cbbdca6e3e9763d8f702a3563af30fc77c376b7",
+            "collider.js": "db1121742154762f60fb75efe1b43603839b16e8fa5ecab3343376173a9a5b2c",
+            "detector.js": "ce603f09ff5d390c9b9971493f25efbae208737c68d33d6f4be7a8b9d07d4b97",
+            "icon.svg": "5fa0adc921370ca3ac77666df30043571a317aec8a9c40abe568b223a21ccc9b",
+            "index.html": "19886e18edaddaa8838ae8ec0d05f7ea97e77244eaabe951e0b7eada3ff92627",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f215c835d83c5aa1738cf38a78da069ee911dc9f6461f6e8cbe6507a56c80b5d",
+            "strings.js": "4469f3288ef35796d177ebb6a9ba06983b5d3e595c183c9462f0aaf289e7f404"
+          },
+          "icon": "apps/com.sobabear.collider/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -2613,6 +2658,53 @@
             "strings.js": "f1cbb3928871a4a39849bf27bff411121865de0b606d2befa44891333cebae37"
           },
           "icon": "apps/com.sobabear.knightlife/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.knightlife",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Meet your adventurer in an illustrated valley. Train and change jobs from the new path to knighthood.",
+            "ko": "직업에 따라 주인공의 모습이 바뀌어요. 기사로 성장하는 데 필요한 훈련과 전직을 바로 선택하세요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.knightlife/1.0.3/screenshots/0-adventure.webp",
+            "apps/com.sobabear.knightlife/1.0.3/screenshots/1-jobs.webp",
+            "apps/com.sobabear.knightlife/1.0.3/screenshots/2-shop.webp"
+          ],
+          "package": {
+            "size": 72846,
+            "sha256": "6e03649a24f3621986b19e20db25922841a72f33d4669598fd4717a733db4d7c",
+            "unpackedSize": 162743,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "6a5bd4418827dd44c2c62b9c5c842af2ab351e209a6285920f95660900c5bf8d",
+            "app.js": "44d42aa9173bdc9ce0ab247349ea770f6dcccf6c54d2c8ac8754d029c9089086",
+            "content.js": "3e62a62da1e4b8a0a43cac0648adc9fac439c2094f4687cfb550f3f5adba82c5",
+            "engine.js": "d2b7688ce4d243fe481e07f29737eebe13e714550de7d7e016e3b70dc4f65199",
+            "hero.svg": "0b66e239b9830cbc7410ab286a5928ff10e3bbf5d59a9d78117ded7a667a5d75",
+            "icon.svg": "901ef2a650bedfed734962aa18d9502a5c96137f2b3bdb2afcf45730748a8763",
+            "index.html": "5aaa21dcf793969d331cb5c837cfc2ef9332af7b55a16273b327173eef8ef9e5",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f4f44ddf79e9ecbeb0171168aebbbdc3af63577984d27b613dc093839ec7b80d",
+            "strings.js": "df380d35e567dd373233d294d58b7a0f037129ca0df8773a54940bc7209184b4",
+            "valley.svg": "b727e7bccaf86a801f1fee0da41e5e610f9ad077957e22219e1926f4a105e297"
+          },
+          "icon": "apps/com.sobabear.knightlife/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -2712,6 +2804,53 @@
             "tiles.js": "ef9d98e22cecc95f61b5cd6c7c472346f6608adeb9094d11861a582fc8e39aed"
           },
           "icon": "apps/com.sobabear.photonlab/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.photonlab",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Colored outlines mark the source and detector. Pieces have names and hints fold away.",
+            "ko": "광원과 검출기를 강조하고 조각 이름을 표시해요. 힌트는 필요할 때 펼칠 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.photonlab/1.0.2/screenshots/1-interference.webp",
+            "apps/com.sobabear.photonlab/1.0.2/screenshots/2-interferometer.webp",
+            "apps/com.sobabear.photonlab/1.0.2/screenshots/3-levels.webp"
+          ],
+          "package": {
+            "size": 51481,
+            "sha256": "1d1064c08ab47b6ca8343e1b0830ac2d404afb1f7785fff91a79db6322722a95",
+            "unpackedSize": 133376,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "a21505d842d0f4b06e393b1a74d80221e60ff9871e19b2f67cdf3549d4be3eae",
+            "app.js": "44df52b16a74d4c47cfe410f03b7ea182c2443f7962074f2f6e2ddc9d1548def",
+            "icon.svg": "a3c0cdaa8765254cf5f95c0966cf2ad95b6dbc3fa0447dd64ab2dc2df0af12e8",
+            "index.html": "4603cf86903306ada305a4445e13f56155f1832afdd1ab480cd9ed2259782a9a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "levels.js": "6d481dd9a5742d77767bfd59729a684a73e0afa9f7f68bb4e4b4eeda20ea7bb1",
+            "miniapp.json": "eb7347fa9d7003592cd53ec5634d789462b4efc33fbdff36b8bfc149553cafbb",
+            "optics.js": "7aa02a56920251a402c35d535f2993b1cdbe3888e24797db058e0ecba25b51cf",
+            "puzzle.js": "ab696e8344688a82e63c2389756ec6530dce2fb6a88513610280d6b42e838561",
+            "strings.js": "887587f2d20103ff7921c3ff9dcd6788be4d1fa04c97bbe3e999f30eae981264",
+            "tiles.js": "ef9d98e22cecc95f61b5cd6c7c472346f6608adeb9094d11861a582fc8e39aed"
+          },
+          "icon": "apps/com.sobabear.photonlab/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -2846,6 +2985,51 @@
             "strings.js": "52d3e9cc3c77bb10b50cb9787a1502b997b69fc41bdd15ab0f64c06fb17ec4d0"
           },
           "icon": "apps/com.sobabear.seabattle/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seabattle",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Practice finding a hidden boat, start with an automatic fleet and follow rings around hits.",
+            "ko": "연습 사격으로 배 찾는 법을 익히고 자동 배치로 바로 시작하세요. 명중한 칸 주변에 다음 조준 후보를 표시해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seabattle/1.0.3/screenshots/0-practice.webp",
+            "apps/com.sobabear.seabattle/1.0.3/screenshots/1-place.webp",
+            "apps/com.sobabear.seabattle/1.0.3/screenshots/2-battle.webp"
+          ],
+          "package": {
+            "size": 53098,
+            "sha256": "7377ee0c73a8ce9b2008c5c4ebd6f2bc81239ba0cf51374a879c9d5f7fa29368",
+            "unpackedSize": 108622,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "6d1b9dedfa44a00bdc9e33cac5f16c30b3a9f2089b8837e09d3b20c80384b76d",
+            "app.js": "b64d8f3feb394920c2c602985f8b0fab35f4c6ee8bf6169777fa75770094c428",
+            "battle.js": "f87bed9c1d9450c2c0ef92ad39e820577a370d9a74b8c5f4af6e2f1d257bc523",
+            "fleet.svg": "c6a40f12ee71ba087af62e8f558b2126d375efb4e878b0b25198be7d7f75acbe",
+            "icon.svg": "6dbcdece6ac85bdea62a381b1d5f7af179eafc07e543168190bb3f6fef6e8a88",
+            "index.html": "877b6f5a8b75203315f91eea60a58d981a312dfc51f91c3ff8a6333f3c7b552c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "7d4443454499e35ba99259e951dc1b6f58f2d128cde5c3504bae1c686c80e3c1",
+            "strings.js": "42d822c1cdcfba7ddae81d3b75320e8974a4197789f87806cf495b89f1e6a89a"
+          },
+          "icon": "apps/com.sobabear.seabattle/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -3031,6 +3215,51 @@
             "strings.js": "9e0aea26574bb5117377f627e4194d69d7f99ffb7a35fa0dea79792cd8cc9b2b"
           },
           "icon": "apps/com.sobabear.chess/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.0.4",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chess",
+            "version": "1.0.4",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Select a piece to see how to move, capture or pick another piece.",
+            "ko": "기물을 선택하면 이동과 잡는 방법, 움직일 수 있는지 알려 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chess/1.0.4/screenshots/1-play.webp",
+            "apps/com.sobabear.chess/1.0.4/screenshots/2-checkmate.webp"
+          ],
+          "package": {
+            "size": 73130,
+            "sha256": "261c50ccdaf1cc24e4f76dabd1d513601fb3d0a6b97f7b94694e7b851d7dc67d",
+            "unpackedSize": 144188,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "43c55ad39d59149aa5f890359ced1ab5cd9b7b8362e1277371782e77b83bd14b",
+            "app.js": "c3333f4d4953132e302703db063a84f4367e081dbfd241e9ffd7f5d566f64bf6",
+            "chess.js": "91f03518eae22a9d2a4781d64d122f52e9c6625910212b6ddadeb4d22cfa8621",
+            "game.js": "d11be3a56fd843ed78b111bfa4854b3fc76ef3d35d06a239717c787492105e8e",
+            "icon.svg": "83175c784483f4b78e94a9f46f64137519d1ff31dfe515f91562f40ac00f4f53",
+            "index.html": "81a4982435142a5531c4f7ac99d95b9d3be8f172b41effa4d484b43a086ad1f2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "41a3f09923ec3fbbdaebbc7af6f08bf6c8d8a62087be8fa2cf5deac2773ff213",
+            "pieces.js": "d80ecdf86bae9cac9eeea946d8bce6525c055d803989660e2ccf4c5c20f5e2b5",
+            "strings.js": "76d36ef483fe999bee9b77f95f134bc0548274fb1076049a28ed6d91f77624be"
+          },
+          "icon": "apps/com.sobabear.chess/1.0.4/web/icon.svg"
         }
       ]
     },
@@ -3165,6 +3394,49 @@
             "strings.js": "01e6c88226f7c8bcad9a4406c38894f16000941a5667d8ecba19aaf08144146c"
           },
           "icon": "apps/com.sobabear.numbermerge/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.numbermerge",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "See how tiles merge and tap arrows to move without swiping.",
+            "ko": "타일 합치기 예시와 방향 버튼을 추가하고 숫자를 더 선명하게 표시해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.numbermerge/1.0.3/screenshots/1-play.webp",
+            "apps/com.sobabear.numbermerge/1.0.3/screenshots/2-big-board.webp"
+          ],
+          "package": {
+            "size": 52933,
+            "sha256": "5f4e63734e16fae9883733233da19ea28b92c4a689352e50202056a0b8522501",
+            "unpackedSize": 96188,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "a3b48d5579af84ed187c78d38359c0db4b4a8435e114ab4b368df14ca8a9d821",
+            "app.js": "661ed7393b0b419fe8fad554d40b7949a0d8284fb03696b9f6074274549ac868",
+            "icon.svg": "b2eb7598f0ff9e99f5ed8a98ae1c3f804172c9ad9733d3559f928fa1e36bc1ca",
+            "index.html": "adef72640998f1debf411df92091c6c4b7dfb7cc91a88f274bf30dc5165c4a58",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "merge.js": "649d05b22d6eead73a4dd14504c7be501a6c478fa272c6e16fcf14a84f143e4f",
+            "miniapp.json": "d0cc3d4a1778ea2a472741b487ce747c5b0eb099372abcd634a4ac4099cb8b51",
+            "strings.js": "bfd3131c5eadbc9fc09b05e2d5136bd5c28bcfa79ab0cf9f2d85e4193b0a0f46"
+          },
+          "icon": "apps/com.sobabear.numbermerge/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -3288,6 +3560,65 @@
             "ui.js": "42c63f40bc57096acb76266456b6adda95bbdf19b652e5b4f972e3bba6412eeb"
           },
           "icon": "apps/com.sobabear.pocketsandbox/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketsandbox",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "See your current drawing tool and try a sand and water experiment.",
+            "ko": "선택한 도구 이름을 표시하고 모래와 물로 첫 실험을 안내해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/1-volcano.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/2-forest.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/3-temperature.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/4-experiments.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/5-challenges.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/6-worlds.webp",
+            "apps/com.sobabear.pocketsandbox/1.0.2/screenshots/7-circuit-landscape.webp"
+          ],
+          "package": {
+            "size": 102268,
+            "sha256": "381da09440d71e00206214a801017143951891f47618214b2aed194a78bb7a5f",
+            "unpackedSize": 343263,
+            "files": 21
+          },
+          "fileHashes": {
+            "app.css": "14b8928201d4c3b1efd4d2c4cc200ac3af473678322c41c4a16ef1b575cd3a93",
+            "app.js": "46bbb168d5e791cd62957ca1bdaaecd5b477e86cb3ae277669d99ffbecc8fc5b",
+            "icon.svg": "a7f1d7692415f5a321394dc67f650644c8fef6dd6dd961188029da886ac99cec",
+            "index.html": "f3003fb2ed731ce08ada1a6288f0c30eb445e334e0f963e393236ae4d5d57cc9",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "51c43367782266e32fd3bd7c025bad988867ebc6b620236e5c2bb36fb6682b52",
+            "sim/behaviors.js": "66e26a46c46909eea50f58bd31eb81e861c1bead2a8cd93ea58d3f90ad638112",
+            "sim/challenges.js": "01df05393780096bd83ca03c35afe21bb5a36e1d793f5f818ea42313cb7b6238",
+            "sim/experiments.js": "a4cb62625daa3eec7aa1b667d445a208d78f3813ad725df26ca74616baefa1b3",
+            "sim/layout.js": "81ffa2828814e3a6d193326c5ace96e96c0834915e8a3d3ef694fd2fb467d956",
+            "sim/materials.js": "8b7ff4f12ca5419663dc65f7ad06b37d2c19c98b7d95e48dfb4db7d47699dc33",
+            "sim/reactions.js": "4919c68ef9419934b3429ade9b71e110629a25c7ee40aaefb5524f6ae0149285",
+            "sim/render.js": "756efe121342a42cccb8c5ab67a06d7707de18be4c97b04172ee1dd4698b8321",
+            "sim/rng.js": "90ba2ad1dfbac0cf93f7d1f718455acd64f5e0e4c5115f42e2ba5d6ca55035fe",
+            "sim/serialize.js": "5e22a2024e7d85643f1937a5a617cf0352067268356a1329ab6cd3655598d399",
+            "sim/tools.js": "5907ac0d6f7c6b7b4e96d301caed025cd3a62b250d260922a59e2ab4f860ffed",
+            "sim/world.js": "e452e36b397afd1c3d32f27d960ad6767ecaf3ee99a22f6d25c5af256386c2f3",
+            "strings.js": "5c7bc0b736a7491bf98888fbdbfc6995de4d5372e92e184718370a906c0f3d11",
+            "ui.js": "42c63f40bc57096acb76266456b6adda95bbdf19b652e5b4f972e3bba6412eeb"
+          },
+          "icon": "apps/com.sobabear.pocketsandbox/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -3415,6 +3746,58 @@
             "world.js": "10d56197e289d9c8a3aa1e8add8040054ba6461d0bf319d2c94df79ae3935202"
           },
           "icon": "apps/com.sobabear.borderfall/1.1.5/web/icon.svg"
+        },
+        {
+          "version": "1.1.7",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.borderfall",
+            "version": "1.1.7",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Castles, terrain symbols and a flag on a real border show where to send your first troops.",
+            "ko": "성채와 지형을 그림으로 표시하고, 처음 점령할 수 있는 땅을 깃발로 알려 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/1-home.webp",
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/2-setup.webp",
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/3-spawn.webp",
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/4-match.webp",
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/5-army.webp",
+            "apps/com.sobabear.borderfall/1.1.7/screenshots/6-build.webp"
+          ],
+          "package": {
+            "size": 111919,
+            "sha256": "551307dcf8256d8bd0f138b71b46ce8b809c27dff4a5e9f399ba66f82cbfdb04",
+            "unpackedSize": 372613,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "41ff182e73ef691bf4d8ecd118ee2fce185650c63d164bf289e45921e7a12439",
+            "app.js": "52ab4f423ed92f0c6f6ff503fe28f2b2516e56af29d481db2836e3c731286491",
+            "engine.js": "f886e20cd64ae084b736103afe401b95be2beac525bb3a877648f88fac070ad0",
+            "icon.svg": "c0423519380fc208a819c96ba169eb871a6d4bd6c87c0cb16715757df318e1c9",
+            "index.html": "61dff69949749d45d3ae48adb568a5615c30443213ba6c83b2965ab0c262e0c1",
+            "kingdoms.svg": "59c9822f924cd7f49a7f2d487eae9e3ba33b7fe93d16e344b39c829d14640435",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "af4aa07bfe2a315683a8947dc25759aac18e699915f664efcb803e1a6a9c56c1",
+            "notice.txt": "cb35951aff85a21494248f4e969605cce0f9db26f467075d3905d8b4ec7129a2",
+            "render.js": "a533719692c2ad7cf6dc5cb49cd2d1bc6178ab6727e56a653d48270697ed3b98",
+            "strings.js": "14f2a807268fdb0a2182a264b45c6de1d0392c40f656a546fc11bb8810a0b4b4",
+            "ui.js": "fff4e698aa39b13e89ce624fe0a788308eb81d6ec52f4b89ed4e1dbf398256b5",
+            "world.js": "10d56197e289d9c8a3aa1e8add8040054ba6461d0bf319d2c94df79ae3935202"
+          },
+          "icon": "apps/com.sobabear.borderfall/1.1.7/web/icon.svg"
         }
       ]
     },
@@ -3772,6 +4155,57 @@
             "themes.js": "cb9fc86c89899789f93723931fa4db1eb3eb5b65ee5f8bb6ad5c76206394f99b"
           },
           "icon": "apps/com.sobabear.mergedrop/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.mergedrop",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "The opening example now matches your first ball and explains the overflow line.",
+            "ko": "첫 공에 맞춰 합치는 예시를 보여 주고 넘침 선의 의미를 알려 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.mergedrop/1.0.1/screenshots/1-play.webp",
+            "apps/com.sobabear.mergedrop/1.0.1/screenshots/2-chain.webp",
+            "apps/com.sobabear.mergedrop/1.0.1/screenshots/3-over.webp",
+            "apps/com.sobabear.mergedrop/1.0.1/screenshots/4-pause.webp",
+            "apps/com.sobabear.mergedrop/1.0.1/screenshots/5-collection.webp"
+          ],
+          "package": {
+            "size": 49357,
+            "sha256": "37892bdb65751dc1cf1d9f38dda72113da61480df51cd9cc182bbefa0ff5d8ae",
+            "unpackedSize": 164660,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "b166ff6bec22433d0ce0deb3f1547ced6ac3e90cffc09a3653e4db614beb1333",
+            "app.js": "57f1610dc38832f261f650fc66060c9e490b76c946cf8f9eea564610175c4ba0",
+            "audio.js": "b17bc202353d59c840b0adcd26e25a6250293429171c49c8ae9ef0ddffe8a014",
+            "engine.js": "8a606d034815ea01a55e83ad708c187d679c2c9cfe835a53d5014c0f4f039ad6",
+            "icon.svg": "e530bf69ab3af3cdab51405a644b3d71dc9bcdfbcd72bd6bedaaaadfc253e3e8",
+            "index.html": "f751fe15c0f7f5916a209d8312b9a8c498726dd7f5933c0708891634f49559c6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "13487d5b1cca4fe907e87280537db421a4da7f29ae12916e23b4e1a8ea3be068",
+            "physics.js": "cce9544224f13a13b7e20c4e9acb09c69fa1030c64529cdd3a8f66004df14563",
+            "renderer.js": "a4b68a08b9189189a68c148c46d1daf9189c4685297b268ea7abc9d0392657a4",
+            "rules.js": "8e15565510ee94b4e9b9466e3732b356bfea42f00dfe1db4e4f652a8f45f7689",
+            "strings.js": "0e519f4a934face5cb77b0dcc9d51c5b1f19d72fa40be64103511562b247e619",
+            "themes.js": "cb9fc86c89899789f93723931fa4db1eb3eb5b65ee5f8bb6ad5c76206394f99b"
+          },
+          "icon": "apps/com.sobabear.mergedrop/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -3908,6 +4342,76 @@
             "strings.js": "a89d02937b4158855ca8f482d379fbfe7b695abdb5649dcd412333e94994ed43"
           },
           "icon": "apps/com.sobabear.pocketcivilization/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketcivilization",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Start in a village with pixel-art homes and residents. Tap their portraits to see food, population and daily activities.",
+            "ko": "첫 실행은 주민과 집이 보이는 마을에서 시작해요. 픽셀 그림을 눌러 식량, 인구, 주민의 하루를 살펴보세요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/0-village.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/1-living-world.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/2-god-powers.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/3-chronicle.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/4-kingdom.webp"
+          ],
+          "package": {
+            "size": 155839,
+            "sha256": "fd350cd1fdc6736451ca160760529cee6cc5a05baed65ff744bf7656b4a9a47e",
+            "unpackedSize": 588041,
+            "files": 34
+          },
+          "fileHashes": {
+            "app.css": "651b66f8bb07a3f5a31b10c4b0dda31633dead597d45fcf1c461200bce99091b",
+            "app.js": "8507cf01593d2704ff9ac47853277e92843686cc296dce27b95a7c948a456521",
+            "engine/agents.js": "9dd3c31c46edb6ca13eadcd69a7881bf4cd5381cb652eeed6d62860f62570a7e",
+            "engine/buildings.js": "fba3b593e753fe20d35b93b0b20a2d0ae2ed0d6960cc0555c308d421e4104c40",
+            "engine/challenges.js": "bc617cd3cce7113d6ec917b18d368647fc151a5a7908344f7c25a5fc81ad40f7",
+            "engine/diplomacy.js": "7ef25e6f1ae5588411fdd960e55c06d1bfec920df53636d350e144f6981a41dd",
+            "engine/disasters.js": "e955cea6022e3b479861a7d4400b8c908e5197e13c4a4f688c4e0111ac024512",
+            "engine/economy.js": "f1d8f6a9e29f1f2bde53ce73496da1b085e119213e9184073fc670b307eea8f1",
+            "engine/ecosystem.js": "8368b5b322c23a2166353f06b7835701fbc2f8551478ec2c5eeadf27912e8a39",
+            "engine/entities.js": "2d046f206c3df999f35d1e5592b322c1f5ef556053c2bdcd0aa38c05a9935ad4",
+            "engine/history.js": "59351540b4ea8362bcb874d93db658400fd90a4083e670dc1270c3ee399e0031",
+            "engine/input.js": "d52c768dcf04711ed31696dbbfc721519f9a9781ab6b275c5fbd8927798430e5",
+            "engine/kingdoms.js": "d2d82b753c397547055effeb95307ef169dfaf17543469224fc3b5a5633a53a0",
+            "engine/names.js": "6f40cd2cbc6dc44bf7f688b4bdaa4e28f0d60b2fa406382215d2ac8d373c9f3a",
+            "engine/pathfinding.js": "c6301000354a0b6591b42833fb04ff80ff3aa71f696010e60eb2aaa25eafb1ba",
+            "engine/powers.js": "d39c67d32eaf123dc5c2b21e8462971fe20da16a675c1c1e90cdade0ba867a5f",
+            "engine/renderer.js": "e3502db431d252348523e3f3997bb0e738c6394c10ff0d254d1af53278bb50c4",
+            "engine/rng.js": "37b00030656350840300677d2899ee2baac99c97e32308dd6b32ad797a0aebe5",
+            "engine/scenarios.js": "1660d717b20d145f101a7a3e1878294c09e0c34f2083b3db2a983b2e520d4fcc",
+            "engine/serialize.js": "fc52c3b9b59ed66b3d5255bf93d9cbae2b847372471b198d603e036bbe6a115c",
+            "engine/settlements.js": "eeff97aa1fa43304490faf80c46d21606c5dc923ceec1ee8841c9ea160a8c929",
+            "engine/sim.js": "85b64807ad510cf467823c76f378a20c421cb236917106f90b6e27075736d811",
+            "engine/spatial.js": "4cd54e3547b9d78ca5281ce595740593bcc39829a9ee59116b260e697b0a9584",
+            "engine/sprites.js": "8defa6239878f271b1b0d07074ae01699503606a3173bcaa8998692252f93245",
+            "engine/technology.js": "f49266c8018907c473b0fd2d9afbcdecb285df29847c2983d74958094f57e19f",
+            "engine/terrain.js": "ef22e35db181021ca61834af33c3acefdc6f5e7d88599869c1b5d4b676bafbd3",
+            "engine/worldgen.js": "b7f50b77d97f260a6bb6f247375866e496ab518758cb78adef7cfe9347d9c50c",
+            "icon.svg": "9bff38ccbb65fa27c9194865dce8cb3e2769f5dd1f3d1a61ca95bc46e0051ec9",
+            "index.html": "18b481c9c525994d5bbfadffddd73868ee74ac4e8a48ed56c5971a7364a0a396",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "fef35c59f451332a5c81c7a11f3ada9071d38aa13bfe29acb197a46e9f7d29c2",
+            "strings.js": "a1d88991899f79037b18796406d689cd126733eaa0a4d003fec05fe32f1438e9"
+          },
+          "icon": "apps/com.sobabear.pocketcivilization/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -3974,6 +4478,67 @@
             "strings.js": "a43ec83c189b06b166617be30d85ada2a1726c0ddd3f903ebb3b99886a49d0fe"
           },
           "icon": "apps/com.sobabear.pocketevolution/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketevolution",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Compare starting habitats with larger labels and a check mark on your selection.",
+            "ko": "서식지별 특징을 더 큰 글씨로 읽고 선택한 환경을 체크 표시로 확인해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/01-onboarding.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/02-living-world.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/03-specimen.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/04-analytics.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/05-traits.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/06-species-creator.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/07-world-tools.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/08-lineage-tree.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/09-challenges.webp",
+            "apps/com.sobabear.pocketevolution/1.0.1/screenshots/10-light.webp"
+          ],
+          "package": {
+            "size": 117067,
+            "sha256": "9408682730ce1e9e504b5fe3ee7893482a618b02ce45cc37fae369bb1c7ed45c",
+            "unpackedSize": 441188,
+            "files": 20
+          },
+          "fileHashes": {
+            "app.css": "3a44860096611d90d839476f6135a15486c6552992133c181906b3451636e4d7",
+            "app.js": "7be43b792bd85eef12fd088cf2660e5be5b068a42fd88a3841539e7670c42f98",
+            "icon.svg": "2979a767234c52e48534591bc60d8803d2e56f8fe59853b21fba80e04568fdc3",
+            "icons.js": "ab10f30e7b78742243793be0dd0b6758826b20abf84d7c366b74631ab287601b",
+            "index.html": "1cdf7b39a7df2408a60da607e9fc1a8fc599ccdd6712f9089627265320279141",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "d53f5024266d6ed2324cf2be9e5040f1ce76b65d0d2775ca794dd1fd68c52265",
+            "sim/analytics.js": "1d2dd4115309a0b23f2d85a68ab75c8b58a579a03d4420d84b9edbdfa5a9ed1b",
+            "sim/challenges.js": "b09dd9920c630ad9dd0e3bc37172de45c15feacd5a7ab2cf200efa40b1f1d909",
+            "sim/events.js": "1a1b2eea3212ab93aa554267ca291fa6f59ed9ccd22525475c2f3098d4a39a01",
+            "sim/genome.js": "22ebf8313cd8faa641d2a865cea1fb9091fd1bd363fafab20dfbd3c009092920",
+            "sim/render.js": "0dfec6aaec86bf5a9a7396230ed18106d8f6e495efd973a5f21f43ec16fee8a9",
+            "sim/rng.js": "823dff9f5f383a82c6c5ecbd93a9e2eb63d40a454dbcd484b3292c336388ae63",
+            "sim/serialize.js": "f903b93b487e0a2e8e62820c99f13ffd50c9b18e52546b4f46b46ea5ddce34f9",
+            "sim/species.js": "8d9a5f0c18ea77c7f3619e5ab5d9716b1720094f8d03a84289ea4be649ab625a",
+            "sim/terrain.js": "1d43374df0fc4b9bffba7046c3827f99548eed9ab98f3722c99982eae7714734",
+            "sim/world.js": "f7e782fe0cce03393c74d3b726bcb3ab5495830c097cf7833a818e9aeaa0f043",
+            "strings.js": "56cc45a75336bc2f7f92ebe1ca9ed6172b7b3b8da5c92eb1c00aebe444090386"
+          },
+          "icon": "apps/com.sobabear.pocketevolution/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -4040,6 +4605,67 @@
             "tables.js": "c4c2feb76a03105136dc54b5fc89723ce340412450e9559a8f344c355e62feb9"
           },
           "icon": "apps/com.sobabear.pocketpinball/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketpinball",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Larger launch instructions and a flipper tip as the ball enters play.",
+            "ko": "발사 안내를 키우고 공이 출발할 때 화면 양쪽을 눌러 튕기는 방법을 알려 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/01-home.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/02-neon-arcade.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/03-multiball.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/04-deep-space.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/05-cyber-city.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/06-ancient-temple.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/07-pause.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/08-result.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/09-records.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/10-how-to-play.webp",
+            "apps/com.sobabear.pocketpinball/1.0.1/screenshots/11-home-all-tables.webp"
+          ],
+          "package": {
+            "size": 104669,
+            "sha256": "7ca13f00b030bef672830f7cfdbd841ed31708e8a05eb1817e33a51d889dc2be",
+            "unpackedSize": 413232,
+            "files": 19
+          },
+          "fileHashes": {
+            "app.css": "00d4fa8d0c2d31b3ca0b540818b03d2329971f6f7a0f30ae91f58b5aa15d940d",
+            "app.js": "0cedfea74dcdc75cee5cf1beb374d39efbf35580809050d4975a26acca7aa168",
+            "art.js": "08c81f6d443a13877790858a47745ca25c1995be6f98770963efbfb607db6b7b",
+            "audio.js": "1431eddea05904f84c316244acbcabd5435476d1bb3c4823bfdae44f684a3d5e",
+            "game.js": "891062f8fec98f2c33377c85a9e3bf800d155632fe19065c0ab3b65022370113",
+            "icon.svg": "e0651330bf644c7b9c19f46c53419ad912e5b7e2e3a9340408f501b56495a250",
+            "index.html": "35d22cd30b7705176ddca74223cd600d44a3efdc503af020eea66c48ecd83bd6",
+            "input.js": "53ae0d63700080584adb45b0dee6b2ca04ef3295b762333f0757a34cff4f8a24",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f8afa247bc4e4b7b8d244c80e1b8cc8c2a5cbad56c4174e114a3462c1cc128a7",
+            "physics.js": "c2b6b6e01e713b1eb4271d587d79cebcc25d631d2b1083099ecd925790236935",
+            "profile.js": "3493dbdeee3387ca7a6e407ee614bf35c6db6f689f0d3a0ca6e5ca5a1d86d549",
+            "render.js": "3db58b8cbf8742b85f9aa88b79c24e21f1b8d3ae2e66e9ce0962dea426bac9fc",
+            "shots.js": "d50e2254a64244b06f9961af07adfbdc3823e9b69356df0dd3e84088fa200677",
+            "strings.js": "ba023d6e8f9f209b9a8ffe8434b8b8c264479921f3801e3ef77124e291520391",
+            "table.js": "9880251b032034d6c6ff66e11991a6160c239a0f2e4a3a3ddefb8276f4199ab7",
+            "tables.js": "c4c2feb76a03105136dc54b5fc89723ce340412450e9559a8f344c355e62feb9"
+          },
+          "icon": "apps/com.sobabear.pocketpinball/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -4140,6 +4766,49 @@
             "sudoku.js": "20536567a5e71b23ef773b546e3439e6b920fc2cc60ee29f40a8badab2c77cc1"
           },
           "icon": "apps/com.sobabear.sudoku/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-19T11:37:17.687Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.sudoku",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "See the 1–9 rule above the board and follow progress as you fill squares.",
+            "ko": "판 위에 숫자 규칙을 표시하고 채운 칸의 비율을 보여 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.sudoku/1.0.1/screenshots/1-light.webp",
+            "apps/com.sobabear.sudoku/1.0.1/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 19011,
+            "sha256": "e423b4804a1a27d0cbb31a4a921b6237b22d53d0f02490368e62cb387825ed7f",
+            "unpackedSize": 51313,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "82198b47dca4b0508b300e22c5f3d0b5430275061dabbb3bb622b6ed306144a6",
+            "app.js": "6b62d30c9977fca86dea75897a3dee0bfc7b0a245df31f93a6f90412e9313b11",
+            "icon.svg": "db0b215f44ae3fee8762e4c0aac09f7c633bab7f39578717b446b5fd778cf245",
+            "index.html": "7aedbb0e3883862b7aefbc9006364c7112dbd0c1416588a2eda3bdf0a11e92d2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "006c0bb8e47744f88d1f5bebe9051b3554cf98f248dcfdd2732d2d5036893177",
+            "strings.js": "9c88c687611af40a237665d8b7a47936048b66e5578c4a6bc4ec90f62a0ef585",
+            "sudoku.js": "20536567a5e71b23ef773b546e3439e6b920fc2cc60ee29f40a8badab2c77cc1"
+          },
+          "icon": "apps/com.sobabear.sudoku/1.0.1/web/icon.svg"
         }
       ]
     },

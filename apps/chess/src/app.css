@@ -38,7 +38,12 @@
 }
 .status .detail {
   margin-top: 2px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-break: keep-all;
 }
+/* Keep the board still as a player selects pieces or drags across it. */
+.status:not(.over) .detail { min-height: 2.8em; }
 .status .meta {
   margin-top: 6px;
   color: var(--muted);
@@ -337,4 +342,19 @@
 }
 .new-game h3:first-child {
   margin-top: 0;
+}
+
+.square.selected::before {
+  box-shadow: inset 0 0 0 3px #124578;
+}
+.square.target::after, .square.capture::after {
+  --dot: #124578;
+  box-shadow: 0 0 0 2px #fff;
+}
+.square.capture::after {
+  inset: 7%;
+  box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff;
+}
+.square .piece {
+  filter: drop-shadow(0 2px 1px rgb(13 27 45 / 24%));
 }

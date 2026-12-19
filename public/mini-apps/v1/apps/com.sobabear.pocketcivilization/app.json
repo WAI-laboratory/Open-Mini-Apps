@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.pocketcivilization",
   "slug": "pocket-civilization",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "name": {
     "en": "Pocket Civilization",
     "ko": "포켓 문명"
@@ -15,8 +15,8 @@
     "ko": "씨앗 하나로 세계를 만들고, 손대지 않아도 스스로 살아가는 모습을 지켜보세요. 사람들은 먹을거리를 모으고, 야영지를 짓고, 농사와 교역을 하며 가족을 이루고 왕을 세웁니다. 동물은 풀을 뜯고 사냥하며, 숲은 퍼지고 강은 땅을 가릅니다. 산을 세우고, 비를 부르고, 마을을 축복하거나 반란을 일으켜 보세요. 최대 속도로 돌려 세계가 어떻게 흘러가는지 지켜봐도 좋아요. 실제 사건이 기록되는 연대기, 여러 저장 슬롯, 공유할 수 있는 지도가 있습니다. 시나리오 6종, 도전 과제 6종, 씨앗 기반 생성, 완전한 오프라인 플레이. 계정도 광고도 네트워크도 없습니다."
   },
   "releaseNotes": {
-    "en": "First release: seeded worlds, autonomous people and kingdoms, ecosystems, god powers, scenarios, challenges, history, overlays, saves and map export.",
-    "ko": "첫 출시: 씨앗 기반 세계, 자율적인 사람과 왕국, 생태계, 신의 권능, 시나리오, 도전 과제, 역사, 겹쳐보기, 저장과 지도 내보내기."
+    "en": "Start in a village with pixel-art homes and residents. Tap their portraits to see food, population and daily activities.",
+    "ko": "첫 실행은 주민과 집이 보이는 마을에서 시작해요. 픽셀 그림을 눌러 식량, 인구, 주민의 하루를 살펴보세요."
   },
   "category": "games",
   "tags": [
@@ -53,13 +53,14 @@
   "icon": {
     "symbol": "globe.americas.fill",
     "tint": "#2E8F7C",
-    "url": "apps/com.sobabear.pocketcivilization/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.pocketcivilization/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/1-living-world.webp",
-    "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/2-god-powers.webp",
-    "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/3-chronicle.webp",
-    "apps/com.sobabear.pocketcivilization/1.0.0/screenshots/4-kingdom.webp"
+    "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/0-village.webp",
+    "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/1-living-world.webp",
+    "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/2-god-powers.webp",
+    "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/3-chronicle.webp",
+    "apps/com.sobabear.pocketcivilization/1.0.2/screenshots/4-kingdom.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -77,13 +78,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-13T15:38:16.836Z",
+  "publishedAt": "2026-12-19T11:37:17.687Z",
   "package": {
-    "url": "apps/com.sobabear.pocketcivilization/1.0.0/package.zip",
-    "size": 152994,
-    "sha256": "5fe706b84b4b6b8f98577d856b4eff97183e3c7fb30e2f0362c29e7dbf6e852c",
-    "unpackedSize": 579019,
-    "files": 33
+    "url": "apps/com.sobabear.pocketcivilization/1.0.2/package.zip",
+    "size": 155839,
+    "sha256": "fd350cd1fdc6736451ca160760529cee6cc5a05baed65ff744bf7656b4a9a47e",
+    "unpackedSize": 588041,
+    "files": 34
   },
-  "webUrl": "apps/com.sobabear.pocketcivilization/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketcivilization/1.0.2/web/index.html"
 }

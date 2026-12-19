@@ -18,6 +18,7 @@ import {
   itemExpense,
   items,
   jobCategories,
+  knightGoal,
   jobs,
   lifespan,
   meetsRequirement,
@@ -87,7 +88,7 @@ function step(now = performance.now()) {
 }
 
 function announceUnlocks(before, after) {
-  if (before === after) return;
+  if (before === after || !Object.keys(before).length) return;
   const fresh = Object.keys(after).filter((id) => !before[id] && (jobs[id] || skills[id]));
   if (fresh.length) toast(t('newUnlock', { name: fresh.map(name).join(', ') }));
 }
@@ -151,13 +152,42 @@ function requirementText(id) {
     'li',
     { class: 'locked' },
     h('span', { class: 'lock', 'aria-hidden': 'true' }, '🔒'),
-    h('span', null, h('strong', null, `${t('requires')}: `), parts.join(' · ')),
+    h('span', null,
+      h('strong', { class: 'unlock-name' }, name(id)),
+      parts.join(' · ')),
   );
 }
 
 const statLabel = (id) => t(`stat.${(skills[id] || items[id]).stat}`);
 
 // MARK: - Status
+
+function adventure() {
+  const { job, skill } = state.game.life;
+  const category = jobs[job].category;
+  const outfit = category === 'Military' ? 'guard' : category === 'The Arcane Association' ? 'mage'
+    : job === 'Beggar' ? 'road' : 'work';
+  const quest = !state.game.settings.paused && !state.automation.autoLearn && knightGoal(state.game);
+  return h('section', { class: 'adventure' },
+    h('div', { class: 'valley' },
+      h('img', { class: 'adventurer', src: `hero.svg#${outfit}`, alt: '' }),
+      h('div', { class: 'identity' }, h('strong', null, name(job)),
+        live('span', null, () => t('level', { n: trainingFor(state.game, job).level })))),
+    quest ? questView(quest, skill) : null);
+}
+
+function questView({ job, task, level }, skill) {
+  const training = task && (isJob(task) || skill === task);
+  const action = !task ? 'join' : isJob(task) ? 'onDuty' : training ? 'training' : 'train';
+  return h('div', { class: 'quest' },
+    h('div', null,
+      h('strong', null, t('path')),
+      h('p', null, task ? t('firstQuest', { job: name(job) }) : t('earned')),
+      task && live('small', null, () => `${name(task)} · ${trainingFor(state.game, task).level} / ${level}`)),
+    h('button', { type: 'button', disabled: training, onclick: () =>
+      act((s) => task ? selectSkill(s, task) : selectJob(s, job)) },
+      t(action, { job: name(job), skill: task ? name(task) : '' })));
+}
 
 function statusView() {
   const g = () => state.game;
@@ -202,6 +232,7 @@ function statusView() {
         paused ? `▶ ${t('play')}` : `❚❚ ${t('pause')}`,
       ),
     ),
+    !ended && adventure(),
     ended
       ? h(
           'div',
@@ -269,6 +300,8 @@ function currentTask(kind) {
       h('span', { 'aria-hidden': 'true' }, (jobs[id] || skills[id]).icon),
       h('strong', null, name(id)),
       live('span', { class: 'mk-row-detail' }, () => t('level', { n: trainingFor(state.game, id).level })),
+      live('span', { class: 'xp' }, () =>
+        `${Math.floor(100 * trainingFor(state.game, id).xp / xpRequired(state.game, id))}%`),
     ),
     bar(() => trainingFor(state.game, id).xp / xpRequired(state.game, id), color),
   );
@@ -587,6 +620,7 @@ function structure() {
     state.revision,
     unlockedNow,
     s.life.job,
+    knightGoal(s)?.task,
     s.life.skill,
     s.life.property,
     s.life.items.join(','),
@@ -608,6 +642,8 @@ function frame(force = false) {
       root,
       header(t('title'), t('subtitle')),
       statusView(),
+      !state.game.unlocked.Farmer && !state.game.settings.paused
+        ? h('p', { class: 'lesson' }, t('working')) : null,
       segments(list, state.tab, switchTab, t('sections')),
       h('div', { class: 'tab' }, tabView()),
     );

@@ -312,3 +312,29 @@
   flex: 1 1 auto;
   padding: 6px 4px;
 }
+
+.first-goal {
+  width: 100%;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  word-break: keep-all;
+}
+.first-goal progress {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  height: 10px;
+  accent-color: var(--data);
+}
+.first-goal progress[hidden] { display: none; }
+.detector {
+  width: min(65vw, 33vh, 280px);
+  background: radial-gradient(circle, var(--surface) 67%, var(--surface-2) 68%);
+  box-shadow: 0 0 0 1px var(--line), 0 4px 12px #24368119;
+}
+
+@media (max-width: 355px) {
+  .mk-segments button { font-size: 0.78rem; padding-inline: 3px; }
+}

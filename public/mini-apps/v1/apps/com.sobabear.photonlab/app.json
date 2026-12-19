@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.photonlab",
   "slug": "photon-lab",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Mirror Circuit",
     "ko": "빛의 미로"
@@ -15,8 +15,8 @@
     "ko": "광학 테이블에 거울, 빔 분할기, 유리, 설탕물, 편광판을 놓아 광자 하나를 검출기까지 보내세요. 물리는 진짜예요. 광자는 빔 분할기에서 두 길로 동시에 가고, 두 길은 간섭하며, 게임은 모든 결과의 정확한 확률을 보여 줘요. 첫걸음부터 마흐-첸더, 사냑 간섭계, 편광, 한쪽으로만 빛을 보내는 광 다이오드까지 34단계가 있어요. 학생, 선생님, 양자역학이 궁금한 누구에게나 좋아요. 수식은 필요 없어요. 광고 없이 오프라인으로 동작해요. Piotr Migdał와 Patryk Hes의 Quantum Game(MIT 라이선스)을 바탕으로 했어요."
   },
   "releaseNotes": {
-    "en": "New title and a new illustrated web icon.",
-    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
+    "en": "Colored outlines mark the source and detector. Pieces have names and hints fold away.",
+    "ko": "광원과 검출기를 강조하고 조각 이름을 표시해요. 힌트는 필요할 때 펼칠 수 있어요."
   },
   "category": "games",
   "tags": [
@@ -55,12 +55,12 @@
   "icon": {
     "symbol": "rays",
     "tint": "#C2410C",
-    "url": "apps/com.sobabear.photonlab/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.photonlab/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.photonlab/1.0.1/screenshots/1-interference.webp",
-    "apps/com.sobabear.photonlab/1.0.1/screenshots/2-interferometer.webp",
-    "apps/com.sobabear.photonlab/1.0.1/screenshots/3-levels.webp"
+    "apps/com.sobabear.photonlab/1.0.2/screenshots/1-interference.webp",
+    "apps/com.sobabear.photonlab/1.0.2/screenshots/2-interferometer.webp",
+    "apps/com.sobabear.photonlab/1.0.2/screenshots/3-levels.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -78,13 +78,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-19T11:37:17.687Z",
   "package": {
-    "url": "apps/com.sobabear.photonlab/1.0.1/package.zip",
-    "size": 51144,
-    "sha256": "d7db918afe4f9010192f737713b607442dee390570118e9b4c409e28060ec50c",
-    "unpackedSize": 132289,
+    "url": "apps/com.sobabear.photonlab/1.0.2/package.zip",
+    "size": 51481,
+    "sha256": "1d1064c08ab47b6ca8343e1b0830ac2d404afb1f7785fff91a79db6322722a95",
+    "unpackedSize": 133376,
     "files": 13
   },
-  "webUrl": "apps/com.sobabear.photonlab/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.photonlab/1.0.2/web/index.html"
 }

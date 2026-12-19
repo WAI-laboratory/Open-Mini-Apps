@@ -205,7 +205,14 @@ function statusText() {
   }
   if (state.busy) return { headline: t('thinking'), detail: state.note };
   const turn = vsComputer() ? t('yourMove') : t(view.pos.turn === 'w' ? 'whiteToMove' : 'blackToMove');
-  return { headline: status.check ? `${t('check')} ${turn}` : turn, detail: state.note };
+  let detail = state.note;
+  if (state.selected >= 0) {
+    const piece = t(PIECE_NAMES[typeOf(view.pos.board[state.selected])]);
+    detail = t(legalMoves(view.pos).some((m) => m.from === state.selected) ? 'moveTo' : 'blocked', { piece });
+  } else if (!detail && !g.moves.length) {
+    detail = t('choose');
+  }
+  return { headline: status.check ? `${t('check')} ${turn}` : turn, detail };
 }
 
 /** Names for PGN headers and shared results. */
@@ -240,7 +247,7 @@ function statusView() {
     'section',
     { class: `mk-card status${over() ? ' over' : ''}${state.busy ? ' busy' : ''}`, role: 'status', 'aria-live': 'polite' },
     h('p', { class: 'headline' }, headline),
-    detail ? h('p', { class: 'detail' }, detail) : null,
+    h('p', { class: 'detail' }, detail),
     h(
       'p',
       { class: 'meta' },
@@ -280,7 +287,7 @@ function boardView() {
   const targets = new Set(state.selected >= 0 ? legalMoves(pos).filter((m) => m.from === state.selected).map((m) => m.to) : []);
   const last = view.moves[view.moves.length - 1];
   const checkSq = status.check ? pos.board.indexOf(pos.turn === 'w' ? 'K' : 'k') : -1;
-  const grid = h('div', { class: 'board', role: 'grid', 'aria-label': t('board') });
+  const grid = h('div', { class: 'board', role: 'group', 'aria-label': t('board') });
   for (let i = 0; i < 64; i += 1) {
     const sq = flip ? 63 - i : i;
     const row = sq >> 3;
@@ -299,7 +306,6 @@ function boardView() {
         'button',
         {
           type: 'button',
-          role: 'gridcell',
           class: classes.join(' '),
           'data-sq': sq,
           'aria-label': squareLabel(sq, piece, targets),
@@ -435,6 +441,7 @@ function shareView() {
 }
 
 function draw() {
+  const focusSquare = document.activeElement?.dataset.sq;
   const top = bottom() === 'w' ? 'b' : 'w';
   render(
     root,
@@ -447,6 +454,7 @@ function draw() {
     statsView(),
     h('p', { class: 'mk-note' }, t('rules')),
   );
+  if (focusSquare) root.querySelector(`[data-sq="${focusSquare}"]`)?.focus({ preventScroll: true });
   animateLast();
 }
 

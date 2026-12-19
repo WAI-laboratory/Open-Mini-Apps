@@ -3834,10 +3834,15 @@ function showOnboarding() {
         class: `pe-onboard-card ${kind === id ? 'active' : ''}`,
         onclick: () => {
           kind = id;
-          cardNodes.forEach((node) => node.classList.toggle('active', node.dataset.kind === id));
+          cardNodes.forEach((node) => {
+            const active = node.dataset.kind === id;
+            node.classList.toggle('active', active);
+            node.setAttribute('aria-pressed', String(active));
+          });
           updateStartButton();
         },
         'data-kind': id,
+        'aria-pressed': String(kind === id),
       },
       h('span', { class: 'pe-onboard-icon' }, icon(iconName, 20)),
       h('strong', null, t(titleKey)),

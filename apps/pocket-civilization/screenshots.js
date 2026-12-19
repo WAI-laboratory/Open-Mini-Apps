@@ -36,6 +36,7 @@ async function prepare(page, years) {
 
 module.exports = {
   shots: [
+    { name: '0-village', scheme: 'light', locale: 'en-US' },
     {
       name: '1-living-world',
       scheme: 'light',

@@ -33,6 +33,7 @@ const time = stat(t('time'));
 const best = stat(t('best'));
 const difficulty = stat(t('difficulty'));
 const saveError = h('p', { class: 'save-error', role: 'status', hidden: true }, t('saveError'));
+const progress = h('progress', { max: 81, 'aria-hidden': 'true' });
 const status = h('p', { class: 'status', role: 'status' });
 const filled = h('span', { class: 'filled caption' });
 const notesButton = button(t('notes'), () => {
@@ -69,8 +70,9 @@ render(document.getElementById('app'),
   header(t('title')),
   h('div', { class: 'puzzle' },
     h('div', { class: 'toolbar' }, difficulty, time, best, button(t('newPuzzle'), choosePuzzle, 'new-puzzle')),
+    h('p', { class: 'rule' }, h('span', { 'aria-hidden': 'true' }), t('rule')),
     board,
-    h('div', { class: 'feedback' }, status, filled),
+    h('div', { class: 'feedback' }, status, h('div', { class: 'completion' }, filled, progress)),
     h('div', { class: 'keypad', role: 'group', 'aria-label': t('keypad') }, numberKeys, eraseButton),
     h('div', { class: 'actions', role: 'group', 'aria-label': t('tools') }, notesButton, undoButton, hintButton),
     saveError,
@@ -258,7 +260,8 @@ function paint() {
   const bestTime = bestTimes[game.difficulty];
   best.lastElementChild.textContent = bestTime === null ? t('noBest') : formatTime(bestTime);
   paintTime();
-  filled.textContent = t('filled', { n: game.values.filter(Boolean).length });
+  progress.value = game.values.filter(Boolean).length;
+  filled.textContent = t('filled', { n: progress.value });
   status.textContent = solved ? t('solved')
     : notice || (clashes.size ? t('conflict') : editable ? t(noteMode ? 'noteMode' : 'enter') : t('select'));
   status.classList.toggle('solved', solved);

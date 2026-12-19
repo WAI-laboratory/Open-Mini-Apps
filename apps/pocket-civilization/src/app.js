@@ -18,6 +18,7 @@ import { TECH_KEYS, TECH_INFO, totalTech, militaryStrength, eraCounts } from './
 import { warsFor, allianceCount, peaceYears, relationSummary } from './engine/diplomacy.js';
 import { challengeStatus, CHALLENGE_IDS } from './engine/challenges.js';
 import { generateWorld, worldTypeLabel, findStartSpots } from './engine/worldgen.js';
+import { drawHomestead, drawVillager } from './engine/sprites.js';
 import { createScenario, createObservationWorld, SCENARIOS, SCENARIO_KEYS } from './engine/scenarios.js';
 import { applyPower, beginStroke, endStroke, undoTerrain, canUndo, TERRAIN_POWERS } from './engine/powers.js';
 import { stepWorld, runTicks, warmObservationWorld } from './engine/sim.js';
@@ -218,10 +219,10 @@ try {
   console.warn('Pocket Civilization: autosave could not be loaded', error);
 }
 if (!world) {
-  const seed = rollSeed();
-  world = generateWorld({ seed, size: 128, type: 'continents', withLife: true, mode: 'free' });
-  runTicks(world, 360);
-  world.name = defaultWorldName(seed, 'continents');
+  // Start in a built village. Existing worlds and custom generators keep their own geography.
+  world = createScenario('first-civilization');
+  world.name = t('scenario.first-civilization.name');
+  runTicks(world, 32);
   recordHistory(world, true);
 }
 if (world) world.historyInterval = [15, 30, 90, 360].includes(settings.historyInterval) ? settings.historyInterval : 30;
@@ -356,8 +357,9 @@ function buildShell() {
     }, ic(category === 'civ' ? 'civ' : CATEGORY_ICONS[category], 20), h('span', {}, t(category === 'civ' ? 'civilization' : category)))),
   );
 
-  const bottom = h('div', { class: 'pc-bottom' }, legend, tray, ticker, simbar, dock);
-  const hint = h('div', { class: 'pc-hint', 'aria-hidden': 'true' });
+  ui.village = villagePanel();
+  const bottom = h('div', { class: 'pc-bottom' }, ui.village, legend, tray, ticker, simbar, dock);
+  const hint = h('div', { class: 'pc-hint', role: 'status' });
   stage = h('div', { class: 'pc-stage' }, canvas, h('div', { class: 'pc-vignette' }), top, sceneBadge, bottom, hint);
   render(root, stage);
 
@@ -421,6 +423,8 @@ function buildShell() {
     persistSettings();
   });
 }
+
+let hintTimer;
 
 function statChip(kind, onclick) {
   const iconName = kind === 'people' ? 'humans' : kind === 'settlements' ? 'settlement' : 'civ';
@@ -509,21 +513,86 @@ function installWorld(nextWorld, options = {}) {
   if (!options.silent) saveAutosave(true);
 }
 
+function villagePanel() {
+  const buttons = ['settlement', 'human'].map((type) => {
+    const portrait = h('canvas', { width: 40, height: 40, 'aria-hidden': 'true' });
+    const name = h('strong');
+    const details = h('small');
+    const button = h('button', {
+      type: 'button',
+      onclick: () => {
+        const entity = world.maps[type === 'settlement' ? 'settlements' : 'humans'].get(Number(button.dataset.id));
+        if (!entity?.alive) return;
+        flyTo(entity.x, entity.y + 3, 26);
+        openSelection({ type, id: entity.id });
+      },
+    }, portrait, h('span', {}, name, details));
+    ui[type + 'Link'] = (entity, note) => {
+      button.hidden = !entity;
+      if (!entity) return;
+      if (button.dataset.id !== String(entity.id)) {
+        button.dataset.id = entity.id;
+        const ctx = portrait.getContext('2d');
+        ctx.clearRect(0, 0, 40, 40);
+        if (type === 'human') drawVillager(ctx, entity, 20, 20, 38);
+        else drawHomestead(ctx, 'house', 20, 20, 39);
+      }
+      if (name.textContent === entity.name && details.textContent === note) return;
+      name.textContent = entity.name;
+      details.textContent = note;
+      button.setAttribute('aria-label', `${t(type === 'human' ? 'meet' : 'visit')} · ${entity.name} · ${note}`);
+    };
+    return button;
+  });
+  ui.villageNote = h('p', {}, t('villageLife'));
+  return h('section', { class: 'pc-village', hidden: true }, ui.villageNote, ...buttons);
+}
+
+function updateVillage() {
+  const village = ui.village;
+  if (state.trayOpen || state.tool || state.overlay !== 'natural') {
+    village.hidden = true;
+    return;
+  }
+  const camera = renderer.camera;
+  let nearest = Infinity;
+  let town;
+  for (const candidate of world.settlements) {
+    if (!candidate.alive) continue;
+    const distance = Math.hypot(candidate.x - camera.x, candidate.y - camera.y);
+    if (distance < nearest) {
+      nearest = distance;
+      town = candidate;
+    }
+  }
+  if (!town) {
+    const settler = world.humans.find((human) => human.alive);
+    village.hidden = !settler;
+    if (settler) {
+      ui.villageNote.textContent = t('nomads');
+      ui.settlementLink(null);
+      ui.humanLink(settler, t(`activity.${activityKey(settler)}`));
+    }
+    return;
+  }
+  village.hidden = false;
+  if (ui.villageNote.textContent !== t('villageLife')) ui.villageNote.textContent = t('villageLife');
+  const person = world.humans.find((human) => human.alive && human.homeId === town.id && human.occupation !== 'leader')
+    || world.maps.humans.get(town.leaderId);
+  ui.settlementLink(town, t('supplies', { people: town.population, food: Math.floor(town.resources.food) }));
+  ui.humanLink(person?.alive ? person : null, person ? t(`activity.${activityKey(person)}`) : '');
+}
+
 function focusInitial() {
   const settlement = world.settlements.find((candidate) => candidate.alive && candidate.capital)
     || world.settlements.find((candidate) => candidate.alive);
-  const base = world.size <= 128 ? 8 : world.size <= 192 ? 7 : 6;
-  const zoom = Math.max(base, Math.ceil(renderer.width / world.size), Math.ceil((renderer.height * 0.7) / world.size));
   if (settlement) {
-    renderer.centerOn(settlement.x, settlement.y, zoom);
+    renderer.centerOn(settlement.x, settlement.y + 3, 26);
     return;
   }
   const humans = livingHumans(world);
   if (humans.length) {
-    const sample = humans.slice(0, 10);
-    const x = sample.reduce((sum, human) => sum + human.x, 0) / sample.length;
-    const y = sample.reduce((sum, human) => sum + human.y, 0) / sample.length;
-    renderer.centerOn(x, y, zoom);
+    renderer.centerOn(humans[0].x, humans[0].y + 3, 22);
     return;
   }
   renderer.centerOn(world.size / 2, world.size / 2, Math.max(renderer.minZoom() * 1.15, 4));
@@ -710,11 +779,16 @@ function paintChrome(force = false) {
   if (force || trayState !== lastTraySignature) paintTray();
   paintTicker();
   paintLegend();
-  const hint = state.tool ? t(`power.${state.tool}`) : t('tapToInspect');
+  updateVillage();
+  ui.hint.hidden = !ui.village.hidden;
+  const hint = state.tool ? t(`power.${state.tool}`) : t(people ? 'tapToInspect' : 'emptyMap');
   const hintText = state.tool ? `${hint} · ${DRAG_POWERS.has(state.tool) ? t('brushHint') : t('tapPowerHint')}` : hint;
-  if (ui.hint.textContent !== hintText) ui.hint.textContent = hintText;
-  if (force) ui.hint.hidden = false;
-  void force;
+  if (ui.hint.textContent !== hintText) {
+    ui.hint.textContent = hintText;
+    ui.hint.classList.remove('fading');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => ui.hint.classList.add('fading'), 9000);
+  }
 }
 
 function paintTicker() {
@@ -922,7 +996,7 @@ function handleMapTap(x, y) {
 
 function pickAt(x, y) {
   const hud = Math.floor(y) * world.size + Math.floor(x);
-  const human = humanAt(world, x, y, 1.6);
+  const human = humanAt(world, x, y, Math.min(1.6, 15 / renderer.camera.zoom));
   if (human) return { type: 'human', id: human.id };
   const tx = Math.max(0, Math.min(world.size - 1, Math.floor(x)));
   const ty = Math.max(0, Math.min(world.size - 1, Math.floor(y)));
@@ -1186,7 +1260,7 @@ function openHumanSheet(id) {
 
 function activityKey(human) {
   const map = {
-    forager: 'forage', wood: 'wood', stone: 'stone', iron: 'iron', fish: 'fish', hunt: 'hunt',
+    work: 'work', forage: 'forage', forager: 'forage', wood: 'wood', stone: 'stone', iron: 'iron', fish: 'fish', hunt: 'hunt',
     farm: 'farm', mine: 'mine', trade: 'trade', study: 'study', build: 'build', buildDone: 'build',
     deposit: 'deposit', rest: 'rest', family: 'family', child: 'child', explore: 'explore',
     migrate: 'migrate', patrol: 'patrol', lead: 'lead', return: 'return', idle: 'idle', wander: 'wander',
@@ -2232,8 +2306,6 @@ if (!introShown) {
   saveSettingsSoon();
 }
 setTimeout(() => saveAutosave(true), 1400);
-setTimeout(() => { ui.hint.classList.add('fading'); }, 9000);
-setTimeout(() => { ui.hint.hidden = true; }, 12000);
 
 // Debug surface for store screenshots and the project's browser tests. It is
 // never used by the game itself and exposes only local, in-memory controls.

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.knightlife",
   "slug": "knight-life",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "name": {
     "en": "A Knight from Nothing",
     "ko": "맨손에서 기사로"
@@ -15,8 +15,8 @@
     "ko": "한 생애, 그리고 또 다음 생애를 사는 느긋한 방치형 게임이에요. 14살 거지로 시작해 코인을 벌 직업과 훈련할 기술을 고르고, 농부에서 기사로, 학생에서 마법사로 올라가세요. 시간은 저절로 흐르고, 무엇을 고르느냐에 따라 성장 속도가 달라져요. 나이가 들면 신비한 부적으로 지난 삶의 보너스를 안고 다시 시작할 수 있어요. 광고와 결제 없이 오프라인으로 동작해요. ihtasham42의 Progress Knight(퍼블릭 도메인)를 바탕으로 만들었어요."
   },
   "releaseNotes": {
-    "en": "New title and a new illustrated web icon.",
-    "ko": "게임 이름을 바꾸고 웹 아이콘을 새로 만들었어요."
+    "en": "Meet your adventurer in an illustrated valley. Train and change jobs from the new path to knighthood.",
+    "ko": "직업에 따라 주인공의 모습이 바뀌어요. 기사로 성장하는 데 필요한 훈련과 전직을 바로 선택하세요."
   },
   "category": "games",
   "tags": [
@@ -44,11 +44,12 @@
   "icon": {
     "symbol": "shield.lefthalf.filled",
     "tint": "#B7791F",
-    "url": "apps/com.sobabear.knightlife/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.knightlife/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.knightlife/1.0.1/screenshots/1-jobs.webp",
-    "apps/com.sobabear.knightlife/1.0.1/screenshots/2-shop.webp"
+    "apps/com.sobabear.knightlife/1.0.3/screenshots/0-adventure.webp",
+    "apps/com.sobabear.knightlife/1.0.3/screenshots/1-jobs.webp",
+    "apps/com.sobabear.knightlife/1.0.3/screenshots/2-shop.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -66,13 +67,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-19T11:37:17.687Z",
   "package": {
-    "url": "apps/com.sobabear.knightlife/1.0.1/package.zip",
-    "size": 68711,
-    "sha256": "533abfa677b177988b2ae6f57e52048c4b4495dbd51d4c5a8a84dbd9c2634922",
-    "unpackedSize": 151687,
-    "files": 11
+    "url": "apps/com.sobabear.knightlife/1.0.3/package.zip",
+    "size": 72846,
+    "sha256": "6e03649a24f3621986b19e20db25922841a72f33d4669598fd4717a733db4d7c",
+    "unpackedSize": 162743,
+    "files": 13
   },
-  "webUrl": "apps/com.sobabear.knightlife/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.knightlife/1.0.3/web/index.html"
 }

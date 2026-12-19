@@ -50,7 +50,7 @@ html[data-theme='light'] {
   --pe-line: rgba(18, 58, 45, 0.13);
   --pe-line-soft: rgba(18, 58, 45, 0.075);
   --pe-line-strong: rgba(18, 58, 45, 0.24);
-  --pe-accent: #0b8d6c;
+  --pe-accent: #087659;
   --pe-accent-strong: #0a765b;
   --pe-accent-ink: #f7fffb;
   --pe-warm: #ae6d20;
@@ -2809,3 +2809,22 @@ html[data-theme='light'] .pe-brush-cursor {
     transition-duration: 0.01ms !important;
   }
 }
+
+.pe-onboard-card {
+  position: relative;
+  word-break: keep-all;
+}
+.pe-onboard-card.active::after {
+  content: '✓';
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  font-weight: 800;
+}
+.pe-onboard-card strong { font-size: 14px; }
+.pe-onboard-card span:last-child, .pe-onboarding-tip {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--pe-ink);
+}
+.pe-onboarding-body { word-break: keep-all; }

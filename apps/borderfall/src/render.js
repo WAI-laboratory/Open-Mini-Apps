@@ -10,12 +10,12 @@
 
 const PALETTES = {
   light: {
-    deep: [154, 180, 199],
-    ocean: [183, 204, 220],
-    shallow: [208, 226, 237],
-    foam: [232, 241, 246],
-    neutral: [226, 222, 207],
-    neutralHigh: [214, 205, 178],
+    deep: [78, 145, 168],
+    ocean: [102, 172, 191],
+    shallow: [143, 206, 205],
+    foam: [212, 239, 218],
+    neutral: [221, 213, 160],
+    neutralHigh: [195, 185, 132],
     mountain: [166, 164, 155],
     mountainHigh: [191, 188, 178],
     border: 'rgba(24, 38, 52, 0.4)',
@@ -362,6 +362,59 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     ctx.restore();
   }
 
+  // Sparse, tile-anchored relief marks distinguish impassable mountains and water.
+  function drawRelief() {
+    const z = camera.zoom;
+    if (z < 4) return;
+    const left = Math.max(0, Math.floor((camera.x - width / (2 * z)) / 5) * 5);
+    const top = Math.max(0, Math.floor((camera.y - height / (2 * z)) / 5) * 5);
+    const right = Math.min(world.width, camera.x + width / (2 * z) + 2);
+    const bottom = Math.min(world.height, camera.y + height / (2 * z) + 2);
+    ctx.save();
+    ctx.translate(width / 2 - camera.x * z, height / 2 - camera.y * z);
+    ctx.scale(z, z);
+    ctx.lineWidth = 0.19;
+    for (let row = top; row < bottom; row += 5) {
+      for (let col = left; col < right; col += 5) {
+        const x = col + (row + col * 3) % 4;
+        const y = row + (row * 3 + col) % 4;
+        if (x >= world.width || y >= world.height) continue;
+        const tile = y * world.width + x;
+        const kind = world.terrain[tile];
+        if (state.owner[tile] >= 0) continue;
+        if (kind === 0) {
+          ctx.strokeStyle = '#dbffff69';
+          ctx.beginPath();
+          ctx.moveTo(x - 1, y);
+          ctx.quadraticCurveTo(x - 0.5, y - 0.35, x, y);
+          ctx.quadraticCurveTo(x + 0.5, y + 0.35, x + 1, y);
+          ctx.stroke();
+        } else if (kind === 3) {
+          ctx.fillStyle = '#514e50';
+          ctx.beginPath();
+          ctx.moveTo(x - 1.2, y + 1);
+          ctx.lineTo(x, y - 1);
+          ctx.lineTo(x + 1.2, y + 1);
+          ctx.fill();
+          ctx.fillStyle = '#fff9d3';
+          ctx.beginPath();
+          ctx.moveTo(x - 0.55, y - 0.1);
+          ctx.lineTo(x, y - 1);
+          ctx.lineTo(x + 0.55, y - 0.1);
+          ctx.fill();
+        } else if (kind === 2) {
+          ctx.fillStyle = theme === 'dark' ? '#a4b78388' : '#5d713987';
+          ctx.beginPath();
+          ctx.moveTo(x - 0.7, y + 0.6);
+          ctx.lineTo(x, y - 0.65);
+          ctx.lineTo(x + 0.7, y + 0.6);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
   function drawGrid() {
     // A very faint tile grid appears only when zoomed in, for a measured feel.
     if (camera.zoom < 4.2) return;
@@ -403,9 +456,37 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
       ctx.strokeStyle = colors.labelHalo;
       ctx.fillStyle = colors.label;
       const text = label.player.name.toUpperCase();
-      ctx.strokeText(text, point.x, point.y);
-      ctx.fillText(text, point.x, point.y);
+      const capital = worldToScreen(label.player.capital);
+      const y = Math.abs(point.x - capital.x) < 50 && Math.abs(point.y - capital.y) < 28
+        ? capital.y + 17 : point.y;
+      ctx.strokeText(text, point.x, y);
+      ctx.fillText(text, point.x, y);
     }
+    ctx.restore();
+  }
+
+  function drawFort(size, color) {
+    ctx.save();
+    ctx.scale(size / 12, size / 12);
+    ctx.strokeStyle = '#16243a';
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, -4);
+    ctx.lineTo(0, -22);
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.fillRect(0, -22, 12, 7);
+    ctx.strokeRect(0, -22, 12, 7);
+    ctx.fillStyle = '#fff4d1';
+    ctx.beginPath();
+    ctx.moveTo(-11, 5);
+    for (const [x, y] of [[-11,-10],[-6,-10],[-6,-5],[-3,-5],[-3,-12],[3,-12],[3,-5],[6,-5],[6,-10],[11,-10],[11,5]]) ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#233147';
+    ctx.fillRect(-3, -2, 6, 7);
     ctx.restore();
   }
 
@@ -413,28 +494,10 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     const point = worldToScreen(player.capital);
     if (point.x < -20 || point.x > width + 20 || point.y < -20 || point.y > height + 20) return;
     const human = state && player.id === state.humanId;
-    const size = clamp(camera.zoom * 1.6, 5, 10);
+    const size = human ? 14 : clamp(camera.zoom * 2, 5, 12);
     ctx.save();
     ctx.translate(point.x, point.y);
-    ctx.fillStyle = palette().iconFill;
-    ctx.strokeStyle = player.color;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(0, -size);
-    ctx.lineTo(size * 0.82, 0);
-    ctx.lineTo(0, size);
-    ctx.lineTo(-size * 0.82, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    if (human) {
-      const pulse = 1 + Math.sin((lastFrame || 0) / 420) * 0.12;
-      ctx.strokeStyle = withAlpha(player.color, 0.55);
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 2.1 * pulse, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    drawFort(size, player.color);
     ctx.restore();
   }
 
@@ -766,6 +829,7 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
       drawBorders();
       ctx.restore();
     }
+    if (state) drawRelief();
     drawGrid();
     drawRanges();
     if (state) {
@@ -799,12 +863,7 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     ctx.arc(0, 0, 9 * pulse, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, -15);
-    ctx.lineTo(0, 15);
-    ctx.moveTo(-15, 0);
-    ctx.lineTo(15, 0);
-    ctx.stroke();
+    drawFort(16, markerColor || palette().accent);
     ctx.restore();
   }
 
@@ -1098,6 +1157,7 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     },
     resize,
     screenToTile,
+    worldToScreen,
     getCamera() {
       return { ...camera };
     },

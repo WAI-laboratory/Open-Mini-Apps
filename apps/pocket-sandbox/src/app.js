@@ -366,7 +366,7 @@ function buildShell() {
     h('span', { class: 'ps-info-chevron' }, icon('chevronRight', 16)),
   );
 
-  const materialRail = h('div', { class: 'ps-material-rail', role: 'list', 'aria-label': t('materialListLabel') });
+  const materialRail = h('div', { class: 'ps-material-rail', role: 'group', 'aria-label': t('materialListLabel') });
 
   const challengeChip = h(
     'button',
@@ -1406,8 +1406,11 @@ function updateSelectedInfo() {
   if (!material) return;
   refs.infoSwatch.style.setProperty('--c1', `rgb(${material.base.join(',')})`);
   refs.infoSwatch.style.setProperty('--c2', `rgb(${material.shine.join(',')})`);
-  refs.infoName.textContent = t(`mat.${material.key}.name`);
   const toolMeta = TOOL_META[activeTool];
+  const materialName = t(`mat.${material.key}.name`);
+  const toolName = t(toolMeta.labelKey);
+  refs.infoName.textContent = activeTool === 'eraser' || activeTool === 'dropper'
+    ? toolName : `${materialName} · ${toolName}`;
   const description =
     activeTool === 'eraser'
       ? t('toolEraserHint')
@@ -1438,7 +1441,6 @@ function renderMaterialRail() {
       {
         type: 'button',
         class: 'ps-swatch',
-        role: 'listitem',
         'data-material-key': material.key,
         'data-material-id': String(id),
         'aria-label': `${name}. ${t(`mat.${material.key}.desc`)}`,

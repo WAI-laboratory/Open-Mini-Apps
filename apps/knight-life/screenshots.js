@@ -49,6 +49,7 @@ async function seed(page) {
 
 module.exports = {
   shots: [
+    { name: '0-adventure', scheme: 'light', locale: 'en-US' },
     {
       name: '1-jobs',
       scheme: 'light',

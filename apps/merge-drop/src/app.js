@@ -481,7 +481,7 @@ function build() {
         'div',
         { class: 'next-block' },
         h('span', { class: 'hud-label' }, t('next')),
-        h('span', { class: 'next-ball-slot', 'aria-label': `${t('nextBall')} ${game.next}` }, nextBall),
+        h('span', { class: 'next-ball-slot', role: 'img', 'aria-label': `${t('nextBall')} ${game.next}` }, nextBall),
       ),
       pauseButton,
     ),
@@ -677,11 +677,12 @@ function styleString(values) {
 }
 
 function startTip() {
+  const current = game.current;
   const tipBall = (value) => h('span', { class: 'start-ball', style: styleString(ballCss(ballFor(value))) }, String(value));
   return h(
     'div',
     { class: 'start-tip', 'aria-hidden': 'true', hidden: introDismissed },
-    h('div', { class: 'start-tip-balls' }, tipBall(2), h('span', { class: 'start-op' }, '+'), tipBall(2), h('span', { class: 'start-op' }, '='), tipBall(4)),
+    h('div', { class: 'start-tip-balls' }, tipBall(current), h('span', { class: 'start-op' }, '+'), tipBall(current), h('span', { class: 'start-op' }, '='), tipBall(current * 2)),
     h('p', null, t('matchHint')),
   );
 }
@@ -821,6 +822,11 @@ function startNewGame({ record = true, seed = null, mode = 'classic', date = nul
   activeMode = nextMode;
   activeDailyDate = nextDate;
   game = nextMode === 'daily' ? newGame(dailySeed(nextDate)) : seed === null ? newGame() : newGame(seed);
+  if (!introDismissed) {
+    const tip = startTip();
+    refs.startTip.replaceWith(tip);
+    refs.startTip = tip;
+  }
   clearTimeout(recordTimer);
   recordTimer = 0;
   aimX = CONTAINER.width / 2;

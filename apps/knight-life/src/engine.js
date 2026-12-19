@@ -345,6 +345,19 @@ export function missing(state, id) {
   }
 }
 
+// Show a reachable step, including the prerequisite for a locked skill.
+export function knightGoal(state) {
+  const path = ['Beggar', 'Squire', 'Footman', 'Veteran footman', 'Knight'];
+  const at = path.indexOf(state.life.job);
+  if (at < 0 || at === path.length - 1) return null;
+  const job = path[at + 1];
+  if (meetsRequirement(state, job)) return { job };
+  const needs = missing(state, job);
+  const next = needs.find((part) => isSkill(part.task)) || needs[0];
+  const step = meetsRequirement(state, next.task) ? next : missing(state, next.task)[0];
+  return { job, task: step.task, level: step.value };
+}
+
 // MARK: - Saving
 
 const number = (value, fallback = 0) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : fallback);

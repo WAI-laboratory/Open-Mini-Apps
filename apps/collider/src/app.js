@@ -154,11 +154,22 @@ function resources() {
 function detectorCard() {
   const canvas = h('canvas', { class: 'detector-canvas', 'aria-hidden': 'true' });
   const floats = h('div', { class: 'floats', 'aria-hidden': 'true' });
-  const hint = h('p', { class: 'mk-note center' }, t('tapDetector'));
+  const meter = h('progress', { 'aria-hidden': 'true' });
+  const hint = h('div', { class: 'first-goal' },
+    live('span', { role: 'status' }, () => {
+      const { cost, level } = state.game.research[RESEARCH[0].id];
+      const data = Math.floor(state.game.lab.data);
+      meter.max = cost;
+      meter.value = data;
+      meter.hidden = level > 0;
+      if (level) return t('hireHelp');
+      return data >= cost ? t('ready') : t('firstGoal', { data, cost });
+    }),
+    meter,
+  );
   updaters.push(() => {
-    hint.hidden = state.game.lab.clicks > 0;
+    hint.hidden = staff(state.game) > 0;
   });
-  hint.hidden = state.game.lab.clicks > 0;
   const button = h(
     'button',
     {
@@ -239,7 +250,7 @@ function researchRow(spec) {
         'div',
         { class: 'row-actions' },
         actionButton(
-          live('span', null, () => t('costData', { value: n(r().cost) })),
+          live('span', null, () => `${t('research')} · ${t('costData', { value: n(r().cost) })}`),
           () => state.game.lab.data >= r().cost,
           () => {
             const before = state.game.research[id].level;

@@ -11,9 +11,14 @@ import {
   SUNK,
   VERTICAL,
   accuracy,
+  canPlace,
   computerFire,
+  emptyBoard,
+  fire,
   fleetReady,
   index,
+  lengthOf,
+  shipCells,
   newGame,
   placeRemaining,
   placeShip,
@@ -41,6 +46,8 @@ const state = {
   level: (await store.get('level')) || 'hard',
   stats: (await store.get('stats')) || null,
   game: await store.get('game'),
+  briefing: true,
+  practice: practiceBoard(),
   selected: null,
   direction: HORIZONTAL,
   busy: false,
@@ -48,7 +55,6 @@ const state = {
   playerNote: '',
 };
 if (!state.game || !state.game.player) state.game = newGame(Date.now(), state.level);
-if (state.game.phase === 'placing') state.selected = nextUnplaced(state.game.player);
 
 const root = document.getElementById('app');
 const save = () => store.set('game', state.game);
@@ -56,6 +62,11 @@ const save = () => store.set('game', state.game);
 function nextUnplaced(board) {
   const left = SHIPS.find(({ type }) => !board.ships.some((s) => s.type === type));
   return left ? left.type : null;
+}
+
+if (state.game.phase === 'placing') {
+  state.selected = nextUnplaced(state.game.player);
+  state.briefing = !state.game.player.ships.length;
 }
 
 // MARK: - Messages
@@ -90,7 +101,7 @@ function cellLabel(value, row, col, own) {
  * `reveal` shows ships; `onTap(row, col)` makes cells tappable.
  */
 function boardView(board, { reveal, onTap, small, label, lastShot }) {
-  const grid = h('div', { class: `board${small ? ' small' : ''}`, role: 'grid', 'aria-label': label });
+  const grid = h('div', { class: `board${small ? ' small' : ''}`, role: 'group', 'aria-label': label });
   grid.append(h('span', { class: 'corner', 'aria-hidden': 'true' }));
   for (let col = 0; col < board.size; col += 1) grid.append(h('span', { class: 'axis', 'aria-hidden': 'true' }, LETTERS[col]));
   for (let row = 0; row < board.size; row += 1) {
@@ -99,14 +110,25 @@ function boardView(board, { reveal, onTap, small, label, lastShot }) {
       const value = board.cells[index(row, col, board.size)];
       const shown = value === SHIP && !reveal ? EMPTY : value;
       const classes = ['cell', ['water', 'ship', 'miss', 'hit', 'sunk'][shown]];
+      if (shown === SHIP) {
+        const ship = shipAt(board, row, col);
+        const vertical = ship.direction === VERTICAL;
+        const part = vertical ? row - ship.row : col - ship.col;
+        classes.push(vertical ? 'vertical' : 'horizontal');
+        if (part === 0) classes.push('bow');
+        if (part === ship.length - 1) classes.push('stern');
+      }
       if (lastShot && lastShot.row === row && lastShot.col === col) classes.push('last');
+      if (!reveal && (value === EMPTY || value === SHIP) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dr, dc]) => {
+        const x = col + dc;
+        return x >= 0 && x < board.size && board.cells[index(row + dr, x, board.size)] === HIT;
+      })) classes.push('near');
       const fired = value === MISS || value === HIT || value === SUNK;
       grid.append(
         h(
           'button',
           {
             type: 'button',
-            role: 'gridcell',
             class: classes.join(' '),
             'aria-label': cellLabel(shown, row, col, reveal),
             disabled: !onTap || fired,
@@ -122,11 +144,104 @@ function boardView(board, { reveal, onTap, small, label, lastShot }) {
 
 // MARK: - Placing
 
+function begin(player) {
+  state.game = startBattle({ ...state.game, player, level: state.level });
+  state.message = t('yourTurn');
+  save();
+  draw();
+  window.scrollTo(0, 0);
+}
+
+function legend() {
+  return h('div', { class: 'legend' }, ['miss', 'hit', 'sunk'].map((kind) =>
+    h('span', null, h('i', { class: `cell ${kind}`, 'aria-hidden': 'true' },
+      kind === 'miss' ? h('i', { class: 'dot' }) : null), t(`${kind}Key`))));
+}
+
+// A separate practice board uses the same hit and sink rules as a match.
+function practiceBoard() {
+  const boat = placeShip(emptyBoard(4), 'patrol', 1, 1, HORIZONTAL);
+  return fire(boat, 1, 1).board;
+}
+
+function briefingView() {
+  const exercise = h('div', { class: 'exercise' });
+  const note = h('p', { role: 'status' }, t(shipsLeft(state.practice) ? 'tryShot' : 'success'));
+  function paint() {
+    const sunk = !shipsLeft(state.practice);
+    const grid = boardView(state.practice, {
+      reveal: false, label: t('drill'),
+      onTap: sunk ? null : (r, c) => {
+        const shot = fire(state.practice, r, c);
+        state.practice = shot.board;
+        note.textContent = t(shot.result === 'sunk' ? 'success' : 'splash');
+        paint();
+      },
+    });
+    exercise.replaceChildren(grid);
+  }
+  paint();
+  return [
+    h('section', { class: 'brief' },
+      h('img', { src: 'fleet.svg', alt: '' }),
+      h('h2', null, t('mission')), h('p', null, t('brief')),
+      h('div', { class: 'drill' }, exercise, h('div', null, h('strong', null, t('drill')), note)),
+      legend()),
+    difficulty(),
+    h('button', { type: 'button', class: 'mk-button block quick', onclick: () =>
+      begin(placeRemaining(state.game.player)) }, t('quick')),
+    h('button', { type: 'button', class: 'mk-button secondary block manual', onclick: () => {
+      state.briefing = false;
+      draw();
+    } }, t('manual')),
+  ];
+}
+
+function difficulty() {
+  return h(
+    'div',
+    { class: 'controls' },
+    h('span', { class: 'control-label' }, t('level')),
+    segments(
+      [
+        { id: 'easy', label: t('easy') },
+        { id: 'hard', label: t('hard') },
+      ],
+      state.level,
+      (id) => {
+        state.level = id;
+        state.game = { ...state.game, level: id };
+        store.set('level', id);
+        save();
+        draw();
+      },
+      t('level'),
+    ),
+  );
+}
+
 function placingView() {
   const game = state.game;
   const board = game.player;
   const ready = fleetReady(board);
-  const selectedShip = SHIPS.find(({ type }) => type === state.selected);
+  const length = lengthOf(state.selected);
+  const grid = boardView(board, { reveal: true, onTap, label: t('yourWaters') });
+  const cells = grid.querySelectorAll('.cell');
+  function preview(start) {
+    grid.querySelectorAll('.preview').forEach((cell) => cell.classList.remove('preview'));
+    if (start < 0 || !length) return;
+    const row = Math.floor(start / board.size);
+    const col = start % board.size;
+    if (!canPlace(board, length, row, col, state.direction)) return;
+    for (const [r, c] of shipCells(row, col, length, state.direction, board.size)) {
+      cells[index(r, c, board.size)].classList.add('preview');
+    }
+  }
+  cells.forEach((cell, i) => {
+    cell.onpointerenter = cell.onfocus = () => preview(i);
+  });
+  grid.onpointerleave = grid.onfocusout = () => preview(-1);
+
   const roster = h(
     'div',
     { class: 'roster', role: 'group', 'aria-label': t('placeTitle') },
@@ -155,7 +270,7 @@ function placingView() {
     }),
   );
 
-  const onTap = (row, col) => {
+  function onTap(row, col) {
     const existing = shipAt(board, row, col);
     if (existing) {
       state.game = { ...game, player: removeShip(board, existing.type) };
@@ -175,12 +290,16 @@ function placingView() {
     state.selected = nextUnplaced(player);
     save();
     draw();
-  };
+  }
 
   return [
+    !board.ships.length && h('button', { class: 'back', type: 'button', onclick: () => {
+      state.briefing = true;
+      draw();
+    } }, `← ${t('back')}`),
     h('section', { class: 'mk-section' }, h('h2', null, t('placeTitle')), h('p', { class: 'mk-note' }, t('placeHelp'))),
     roster,
-    h(
+    ready ? null : h(
       'div',
       { class: 'controls' },
       segments(
@@ -196,37 +315,14 @@ function placingView() {
         t('direction'),
       ),
     ),
-    h(
-      'div',
-      { class: 'mk-card board-card' },
-      h(
-        'div',
-        { class: 'placement-summary' },
-        h('strong', null, selectedShip ? t('shipLength', { name: t(selectedShip.type), n: selectedShip.length }) : t('fleetReady')),
-        h('span', null, t('placementProgress', { placed: fmt(board.ships.length), total: fmt(SHIPS.length) })),
-      ),
-      boardView(board, { reveal: true, onTap, label: t('yourWaters') }),
-    ),
-    h(
-      'div',
-      { class: 'controls' },
-      h('span', { class: 'control-label' }, t('level')),
-      segments(
-        [
-          { id: 'easy', label: t('easy') },
-          { id: 'hard', label: t('hard') },
-        ],
-        state.level,
-        (id) => {
-          state.level = id;
-          state.game = { ...state.game, level: id };
-          store.set('level', id);
-          save();
-          draw();
-        },
-        t('level'),
-      ),
-    ),
+    h('div', { class: 'mk-card board-card' },
+      h('div', { class: 'placement-summary', role: 'status' },
+        h('strong', null, ready ? t('fleetReady') : t('placeNext', {
+          ship: t(state.selected), n: length, arrow: state.direction === HORIZONTAL ? '→' : '↓',
+        })),
+        h('span', null, t('placementProgress', { placed: fmt(board.ships.length), total: fmt(SHIPS.length) }))),
+      grid),
+    difficulty(),
     h(
       'div',
       { class: 'mk-actions three' },
@@ -234,7 +330,7 @@ function placingView() {
         'button',
         {
           type: 'button',
-          class: 'mk-button secondary',
+          class: 'mk-button',
           disabled: ready,
           onclick: () => {
             const player = placeRemaining(board, createRandom(Date.now()));
@@ -267,12 +363,7 @@ function placingView() {
           type: 'button',
           class: 'mk-button start',
           disabled: !ready,
-          onclick: () => {
-            state.game = startBattle({ ...game, level: state.level });
-            state.message = t('yourTurn');
-            save();
-            draw();
-          },
+          onclick: () => begin(board),
         },
         t('start'),
       ),
@@ -338,12 +429,14 @@ function battleView() {
       'section',
       { class: 'mk-card board-card' },
       h('div', { class: 'board-head' }, h('h2', null, t('enemyWaters')), h('span', { class: 'mk-row-detail' }, t('shipsLeft', { n: shipsLeft(game.enemy) }))),
+      !over && h('p', { class: 'aim' }, t(game.enemy.cells.includes(HIT) ? 'follow' : 'aim')),
       boardView(game.enemy, {
         reveal: over,
         onTap: over || state.busy ? null : onFire,
         label: t('enemyWaters'),
         lastShot: enemyLast,
       }),
+      legend(),
     ),
     h(
       'section',
@@ -394,6 +487,8 @@ function resultCard() {
 
 function restart() {
   state.game = newGame(Date.now(), state.level);
+  state.briefing = true;
+  state.practice = practiceBoard();
   state.selected = 'carrier';
   state.direction = HORIZONTAL;
   state.busy = false;
@@ -428,7 +523,7 @@ function draw() {
   render(
     root,
     header(t('title'), t('subtitle')),
-    placing ? placingView() : battleView(),
+    placing ? (state.briefing ? briefingView() : placingView()) : battleView(),
     statsView(),
     h(
       'p',

@@ -36,6 +36,7 @@ import {
   proposePlayerAlliance,
   retreatPlayerAttack,
   startPlayerAttack,
+  expansionTarget,
   step,
   upgradeBuilding,
   upgradeCostFor,
@@ -123,7 +124,6 @@ const app = {
   previewWorld: null,
   previewKey: '',
   campaignThumbs: new Map(),
-  homeWorld: null,
   mode: 'view',
   buildType: null,
   nukeType: 'atom',
@@ -384,7 +384,6 @@ function showHome() {
   stopGame();
   const saved = app.save;
   const savedGame = saved && saved.version === SAVE_VERSION && validateSave(saved.game).ok && saved.game.humanId >= 0 ? saved.game : null;
-  if (!app.homeWorld) app.homeWorld = generateWorld({ seed: 8123, type: 'world', size: 'small' });
   const record = app.profile.wins || app.profile.losses
     ? t('recordLine', { wins: app.profile.wins, losses: app.profile.losses })
     : t('openSource');
@@ -446,21 +445,18 @@ function showHome() {
   const node = h(
     'div',
     { class: 'bf-home' },
-    h('div', { class: 'bf-home-atmosphere' },
-      app.homeWorld ? mapThumbnail(app.homeWorld, app.theme, 1100, 'bf-home-canvas') : null,
-    ),
-    h('div', { class: 'bf-home-veil' }),
     h(
       'div',
       { class: 'bf-home-content' },
       h(
         'header',
         { class: 'bf-home-header' },
-        h('img', { class: 'bf-mark', src: 'icon.svg', alt: '', width: 44, height: 44 }),
-        h('p', { class: 'bf-eyebrow' }, t('subtitle')),
         h('h1', { class: 'bf-wordmark', 'aria-label': t('title') },
           t('wordmark'), h('span', null, t('wordmarkAccent')),
-          h('small', { class: 'bf-wordmark-edition' }, t('edition')),
+        ),
+        h('div', { class: 'bf-front' },
+          h('img', { src: 'kingdoms.svg', alt: '' }),
+          h('span', null, t('ours')), h('span', null, t('theirs')),
         ),
         h('p', { class: 'bf-tagline' }, t('tagline')),
       ),
@@ -1209,6 +1205,13 @@ function showGameScreen({ resumed = false } = {}) {
     speedButton,
   );
 
+  const guide = h('button', {
+    type: 'button', class: 'bf-expand', hidden: true,
+    onclick: () => {
+      const tile = app.hud.guideTile;
+      if (tile >= 0 && game.owner[tile] === -1 && canPlayerAttack(game, tile).mode === 'land') onMapTap(tile);
+    },
+  }, icon('flag', 16), t('expandHere'));
   const rushCount = h('strong', null, '7s');
   const rush = h(
     'div',
@@ -1328,6 +1331,7 @@ function showGameScreen({ resumed = false } = {}) {
     { class: 'bf-game' },
     canvas,
     hud,
+    guide,
     rush,
     alert,
     news,
@@ -1342,6 +1346,8 @@ function showGameScreen({ resumed = false } = {}) {
   app.gameNode = node;
   app.hud = {
     root: node,
+    guide,
+    guideTile: -1,
     land: landValue,
     landSub,
     troops: troopsValue,
@@ -1384,7 +1390,7 @@ function showGameScreen({ resumed = false } = {}) {
   renderer.resize();
   const human = game.players[game.humanId];
   const fit = Math.min(window.innerWidth / game.world.width, window.innerHeight / game.world.height);
-  renderer.centerOn(human.capital, Math.max(3.2, Math.min(6, fit * 2.8)));
+  renderer.centerOn(human.capital, resumed ? Math.max(3.2, Math.min(6, fit * 2.8)) : 9);
   renderer.setState(game);
   if (app.minimapHandler) app.minimapHandler.canvas.removeEventListener('click', app.minimapHandler.handler);
   const minimapHandler = (event) => {
@@ -1412,6 +1418,21 @@ function showGameScreen({ resumed = false } = {}) {
 function humanSwatch(game, size = 8) {
   const human = game.players[game.humanId];
   return h('i', { class: 'bf-swatch', style: `--swatch:${human ? human.color : '#3D9BE9'};width:${size}px;height:${size}px` });
+}
+
+function positionGuide() {
+  if (!app.hud) return;
+  const { guide, guideTile } = app.hud;
+  if (guideTile < 0) return;
+  const point = app.renderer.worldToScreen(guideTile);
+  guide.hidden = app.mode !== 'view' || app.paused || app.dockOpen || point.y < 145 ||
+    point.y > innerHeight - 145 || point.x < 82 || point.x > innerWidth - 82;
+  if (!guide.hidden) {
+    const x = `${Math.round(point.x)}px`;
+    const y = `${Math.round(point.y)}px`;
+    if (guide.style.left !== x) guide.style.left = x;
+    if (guide.style.top !== y) guide.style.top = y;
+  }
 }
 
 function startGameLoop() {
@@ -1447,6 +1468,7 @@ function startGameLoop() {
       if (ticks >= 28) accumulator = 0;
     }
     app.renderer.draw(now);
+    positionGuide();
     if (now - lastHud > 100) {
       updateHud();
       updateNews();
@@ -1489,6 +1511,8 @@ function handleGameEvents(events) {
         showAlert(t('troopsIncoming', { name: nameOf(game, event.attacker), n: count(event.attack.troops) }), 'danger', 3800);
         showHaptic('warning');
       } else if (event.attacker === humanId) {
+        app.hud.guideTile = -1;
+        app.hud.guide.hidden = true;
         showHaptic('heavy');
       }
     } else if (event.type === 'landing') {
@@ -1616,7 +1640,8 @@ function updateHud(force = false) {
   if (!game || !hud) return;
   const human = game.players[game.humanId];
   if (!human) return;
-  const land = Math.round(landShare(game, human.id));
+  const share = landShare(game, human.id);
+  const land = share > 0 && share < 1 ? (share < 0.01 ? '<0.01' : share.toFixed(2)) : Math.round(share);
   const threshold = Math.round(winThreshold(game));
   const signature = `${land}:${Math.floor(human.troops)}:${Math.floor(human.gold)}:${game.tick}:${threshold}:${app.speed}:${game.phase}:${game.players[game.humanId]?.alive}`;
   if (!force && signature === app.hudSignature) {
@@ -1630,7 +1655,6 @@ function updateHud(force = false) {
   hud.gold.textContent = count(human.gold);
   hud.time.textContent = clock(game.tick);
   hud.speed.textContent = `${app.speed}×`;
-  const share = landShare(game, human.id);
   const max = maxTroopsFor(game, human);
   hud.landMeter.style.transform = `scaleX(${Math.min(1, share / Math.max(1, threshold)).toFixed(3)})`;
   hud.troopsMeter.style.transform = `scaleX(${Math.min(1, max > 0 ? human.troops / max : 0).toFixed(3)})`;
@@ -1648,6 +1672,15 @@ function updateHud(force = false) {
   hud.buildButton.disabled = game.phase !== 'playing';
   hud.diplomacyButton.disabled = game.phase === 'ended';
   const rushSeconds = Math.max(0, Math.ceil((game.landrushUntil - game.tick) / 10));
+  if (!hud.rush.hidden && game.phase === 'playing' && app.mode === 'view') {
+    hud.guideTile = expansionTarget(game);
+    showAlert(t(hud.guideTile >= 0 ? 'firstClaim' : 'targetHint'), 'neutral', 5500);
+  }
+  if (hud.guideTile >= 0 && (game.phase !== 'playing' || game.owner[hud.guideTile] !== -1 ||
+      canPlayerAttack(game, hud.guideTile).mode !== 'land')) {
+    hud.guide.hidden = true;
+    hud.guideTile = -1;
+  }
   hud.rush.hidden = game.phase !== 'landrush' || rushSeconds <= 0;
   hud.rushCount.textContent = `${rushSeconds}s`;
   renderAttackList();

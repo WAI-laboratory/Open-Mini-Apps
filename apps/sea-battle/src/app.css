@@ -78,11 +78,15 @@
   gap: 8px;
 }
 .mk-actions.three .mk-button {
-  padding-inline: 8px;
+  padding-inline: 4px;
+  font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
 .placement-summary {
+  font-size: 0.9rem;
+  word-break: keep-all;
+  color: var(--accent);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -154,10 +158,19 @@
 .cell:not(:disabled):active {
   filter: brightness(0.92);
 }
-.cell.ship {
+/* Join the hull across the two-pixel gutters. Keep the water square tappable. */
+.cell.ship::before {
+  content: '';
+  position: absolute;
+  inset: 12% -2px;
   background: var(--ship);
-  border-color: transparent;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / 18%), inset 0 -3px 0 rgb(0 0 0 / 15%);
 }
+.ship.horizontal.bow::before { left: 0; border-radius: 80% 0 0 80%; }
+.ship.horizontal.stern::before { right: 0; border-radius: 0 4px 4px 0; }
+.ship.vertical::before { inset: -2px 12%; }
+.ship.vertical.bow::before { top: 0; border-radius: 80% 80% 0 0; }
+.ship.vertical.stern::before { bottom: 0; border-radius: 0 0 4px 4px; }
 .cell.hit {
   background: var(--hit);
   border-color: transparent;
@@ -253,4 +266,95 @@
 }
 .credit a {
   color: var(--accent);
+}
+
+.cell.preview {
+  background: color-mix(in srgb, var(--accent) 28%, var(--water));
+  border: 2px dashed var(--accent);
+}
+.cell.ship::after {
+  content: '';
+  position: relative;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  border: 2px solid var(--water);
+}
+
+@media (max-height: 700px) {
+  .roster { gap: 4px; }
+  .ship-chip { padding: 5px 7px; font-size: 0.78rem; }
+  .controls, .board-card { margin-block: 7px; }
+}
+
+/* Leave room for the battle controls below the fleet. */
+.mk-section:has(+ .roster) {
+  margin: 6px 0 12px;
+}
+.roster .ship-chip {
+  padding-inline: 9px;
+  gap: 4px;
+}
+.roster + .controls, .board-card:has(.placement-summary) {
+  margin-block: 8px;
+}
+
+.brief {
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 18px;
+  padding-bottom: 14px;
+  word-break: keep-all;
+}
+.brief img { width: 100%; display: block; }
+.brief h2 { font-size: 1.12rem; margin: 14px 14px 6px; }
+.brief p, .aim { margin: 0 14px; font-size: 0.9rem; line-height: 1.46; }
+.drill {
+  margin: 14px 12px 0;
+  display: grid;
+  grid-template-columns: min(41%, 156px) 1fr;
+  gap: 14px;
+  align-items: center;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.drill strong, .aim, .back { color: var(--accent); }
+.drill p { margin: 5px 0 0; font-size: 0.85rem; }
+.drill .board { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.drill .axis, .drill .corner { display: none; }
+.cell.near {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--water));
+}
+.cell.near::before {
+  content: '';
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+.cell.sunk::after { content: '✹'; }
+.legend, .legend span { display: flex; align-items: center; }
+.legend { margin-top: 12px; justify-content: space-evenly; font-size: 0.8rem; }
+.legend span { gap: 6px; }
+.legend .cell { width: 20px; font-style: normal; cursor: default; }
+.quick, .manual { min-height: 48px; margin: 8px 0; }
+.back { border: none; background: none; padding: 10px 0; font-weight: 650; }
+.aim { margin: 0 0 8px 20px; font-weight: 600; }
+.board-card:has(.aim) { border: 2px solid var(--accent); }
+@media (prefers-color-scheme: dark) {
+  .cell.hit::after { color: #371010; }
+}
+@media (max-height: 700px) {
+  .brief img { height: 82px; object-fit: cover; }
+  .brief h2 { margin-top: 8px; }
+  .drill { margin-top: 8px; padding-block: 8px; }
+}
+
+.status { min-height: 4.4em; }
+.drill .near { cursor: crosshair; }
+.drill .cell:focus-visible, .board-card .cell:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 2;
 }

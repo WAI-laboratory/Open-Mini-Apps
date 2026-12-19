@@ -535,7 +535,7 @@ function renderHome() {
     'div',
     { class: 'pp-play-meta' },
     unlocked
-      ? h('span', null, best ? `${t('modeBest')} ${fmt(best)}` : t('noRecords'))
+      ? h('span', null, best ? `${t('modeBest')} ${fmt(best)}` : t('flipperHint'))
       : h('span', null, t('unlockHint')),
     unlocked ? h('span', { class: 'pp-mode-desc' }, modeDescription(app.mode)) : null,
   );
@@ -560,7 +560,7 @@ function renderHome() {
         icon('help', 15),
         t('howToPlay'),
       ),
-      h('span', { class: 'pp-version' }, `v1.0.0 · ${t('offline')}`),
+      h('span', { class: 'pp-version' }, `v1.0.1 · ${t('offline')}`),
       h(
         'button',
         { type: 'button', class: 'pp-text-button', onclick: () => {
@@ -943,8 +943,10 @@ function syncHud(dt, force = false) {
 
   const launching = game.phase === 'launch';
   const charging = launching && app.charge > 0.01;
-  hud.launchHint.hidden = !launching;
-  hud.hintTitle.textContent = charging ? t('releaseToLaunch') : t('readyToLaunch');
+  const teachFlip = game.phase === 'playing' && Boolean(game.skillShot);
+  hud.launchHint.hidden = !launching && !teachFlip;
+  hud.hintTitle.textContent = teachFlip ? t('flipperHint') : charging ? t('releaseToLaunch') : t('readyToLaunch');
+  hud.hintSub.hidden = Boolean(teachFlip);
   hud.hintSub.textContent = charging ? t('releaseHint') : settings.tapLaunch ? t('launchHintTap') : t('launchHint');
   hud.chargeMeter.hidden = !charging;
   if (!hud.chargeMeter.hidden) {

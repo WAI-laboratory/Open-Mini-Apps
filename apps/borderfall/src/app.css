@@ -12,7 +12,7 @@
   --bf-surface: #fffdf8;
   --bf-surface-2: #f4f1e9;
   --bf-ink: #15202a;
-  --bf-muted: #65717c;
+  --bf-muted: #505e69;
   --bf-line: rgba(20, 33, 44, 0.13);
   --bf-line-strong: rgba(20, 33, 44, 0.24);
   --bf-accent: #267a86;
@@ -126,12 +126,6 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Brand mark ---------- */
-
-.bf-mark {
-  display: block;
-}
-
 /* ---------- Home ---------- */
 
 .bf-home {
@@ -141,35 +135,6 @@ a {
   isolation: isolate;
   overflow: hidden;
   background: var(--bf-bg);
-}
-.bf-home-atmosphere {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-}
-.bf-home-canvas {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0.72;
-  filter: saturate(0.72) contrast(1.02);
-  transform: scale(1.03);
-}
-.bf-home-veil {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgba(9, 15, 20, 0.18) 0%, rgba(9, 15, 20, 0.42) 34%, var(--bf-bg) 78%),
-    radial-gradient(circle at 50% 22%, transparent 0, rgba(9, 15, 20, 0.12) 70%);
-}
-:root[data-bf-theme='light'] .bf-home-veil {
-  background:
-    linear-gradient(to bottom, rgba(243, 241, 234, 0.06) 0%, rgba(243, 241, 234, 0.5) 32%, var(--bf-bg) 74%),
-    radial-gradient(circle at 50% 22%, transparent 0, rgba(243, 241, 234, 0.1) 70%);
 }
 .bf-home-content {
   width: min(520px, 100%);
@@ -183,11 +148,11 @@ a {
     calc(20px + env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 18px;
+  justify-content: center;
+  gap: 14px;
 }
 .bf-home-header {
-  padding-top: 10vh;
+  padding-top: 0;
   color: #f7fbfc;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
@@ -195,17 +160,9 @@ a {
   color: #15202a;
   text-shadow: 0 1px 12px rgba(255, 255, 255, 0.55);
 }
-.bf-eyebrow {
-  margin: 14px 0 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.86;
-  max-width: 34ch;
-}
 .bf-wordmark {
   margin: 2px 0 0;
-  font-size: clamp(2.6rem, 11vw, 4.1rem);
+  font-size: clamp(1.8rem, 10.5vw, 4.1rem);
   line-height: 0.92;
   font-weight: 850;
   letter-spacing: 0.06em;
@@ -215,13 +172,6 @@ a {
 }
 :root[data-bf-theme='light'] .bf-wordmark span {
   color: #267a86;
-}
-.bf-wordmark-edition {
-  display: block;
-  margin-top: 8px;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  letter-spacing: normal;
 }
 .bf-tagline {
   margin: 8px 0 0;
@@ -319,7 +269,7 @@ a {
 .bf-menu-copy {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 4px;
   min-width: 0;
 }
 .bf-menu-copy strong {
@@ -329,11 +279,12 @@ a {
 }
 .bf-menu-copy small {
   color: var(--bf-muted);
-  font-size: 0.76rem;
-  line-height: 1.25;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  word-break: keep-all;
 }
 .bf-menu-item.is-primary .bf-menu-copy small {
-  color: rgba(255, 255, 255, 0.78);
+  color: white;
 }
 :root[data-bf-theme='dark'] .bf-menu-item.is-primary .bf-menu-copy small {
   color: rgba(6, 34, 31, 0.72);
@@ -383,7 +334,6 @@ a {
   font-size: 0.64rem;
   line-height: 1.35;
   text-align: center;
-  opacity: 0.8;
 }
 
 /* ---------- Pages (setup, campaigns) ---------- */
@@ -2283,4 +2233,58 @@ dialog.bf-sheet::backdrop {
   .bf-progress-track em {
     transition: none;
   }
+}
+
+.bf-front {
+  position: relative;
+  margin: 14px 0 10px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--bf-line);
+}
+.bf-front img { display: block; width: 100%; }
+.bf-front span {
+  position: absolute;
+  top: 69%;
+  left: 20%;
+  transform: translateX(-50%);
+  background: #0d2947;
+  padding: 3px 9px;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.bf-front span:last-child { top: 61%; left: 80%; background: #6e2935; }
+.bf-tagline { word-break: keep-all; }
+.bf-expand {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  transform: translate(-50%, calc(-100% - 32px));
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ffdb76;
+  color: #182438;
+  font-size: 13px;
+  font-weight: 750;
+  border: 2px solid #182438;
+  box-shadow: 0 3px 6px #10213544;
+  white-space: nowrap;
+}
+.bf-expand[hidden] { display: none; }
+.bf-expand::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 20px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: #ffdb76;
+  clip-path: polygon(37% 0,63% 0,63% 60%,100% 60%,50% 100%,0 60%,37% 60%);
 }

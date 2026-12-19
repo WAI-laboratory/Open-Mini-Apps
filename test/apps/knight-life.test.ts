@@ -9,6 +9,7 @@ import {
   itemExpense,
   items,
   jobIds,
+  knightGoal,
   lifespan,
   meetsRequirement,
   missing,
@@ -47,6 +48,19 @@ const withTraining = (state: any, training: Record<string, number>) => ({
 });
 
 describe("Knight's Life", () => {
+  test('the illustrated career follows the real requirements for each promotion', () => {
+    expect(knightGoal(newGame())).toEqual({ job: 'Squire', task: 'Strength', level: 5 });
+    const trained = withTraining(newGame(), { Strength: 5 });
+    expect(knightGoal(trained)).toEqual({ job: 'Squire' });
+    const squire = selectJob(trained, 'Squire');
+    expect(knightGoal(squire)).toEqual({ job: 'Footman', task: 'Strength', level: 20 });
+    const strong = withTraining(squire, { Strength: 20 });
+    expect(knightGoal(strong)).toEqual({ job: 'Footman', task: 'Squire', level: 10 });
+    const soldier = selectJob(withTraining(strong, { Squire: 10 }), 'Footman');
+    expect(knightGoal(soldier)).toEqual({ job: 'Veteran footman', task: 'Concentration', level: 20 });
+    expect(knightGoal(withTraining(soldier, { Concentration: 20 }))?.task).toBe('Battle tactics');
+  });
+
   test('a new life starts as a 14-year-old beggar', () => {
     const state = newGame();
     expect(ageInYears(state.life.days)).toBe(14);

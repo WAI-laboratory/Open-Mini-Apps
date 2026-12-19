@@ -12,6 +12,7 @@ import {
   costFor,
   createGame,
   effectiveLevel,
+  expansionTarget,
   isComplete,
   landShare,
   launchPlayerNuke,
@@ -174,6 +175,18 @@ describe('Borderfall world', () => {
 });
 
 describe('Borderfall simulation', () => {
+  test('the first expansion points to neutral land reachable on foot', () => {
+    const world = generateWorld({ seed: 11, type: 'world', size: 'duel' });
+    const state = createGame({ world, humanSpawn: -1, opponents: 1, seed: 11 });
+    expect(expansionTarget(state)).toBe(-1);
+    passLandRush(state);
+    const tile = expansionTarget(state);
+    expect(state.owner[tile]).toBe(-1);
+    expect(canPlayerAttack(state, tile)).toMatchObject({ ok: true, mode: 'land' });
+    state.owner.fill(state.humanId);
+    expect(expansionTarget(state)).toBe(-1);
+  });
+
   test('land rush claims land, then growth is bounded by the troop cap', () => {
     const world = generateWorld({ seed: 5, type: 'world', size: 'duel' });
     const state: any = createGame({ world, humanSpawn: -1, opponents: 3, difficulty: 'normal', seed: 5 });

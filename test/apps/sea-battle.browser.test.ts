@@ -71,6 +71,8 @@ run('Fleet Hunt placement in a browser', () => {
     await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
     await page.evaluateOnNewDocument(() => Object.defineProperty(navigator, 'language', { value: 'en-US' }));
     await page.goto(url);
+    await page.waitForSelector('.manual');
+    await page.click('.manual');
     await page.waitForSelector(progress);
   });
 
@@ -108,7 +110,7 @@ run('Fleet Hunt placement in a browser', () => {
     expect(await isDisabled(page, start)).toBe(false);
 
     await page.click(start);
-    await page.waitForSelector('[role="grid"][aria-label="Enemy waters"]', { visible: true });
+    await page.waitForSelector('[role="group"][aria-label="Enemy waters"]', { visible: true });
   });
 
   test('selects a picked-up ship and holds that selection after an invalid position', async () => {

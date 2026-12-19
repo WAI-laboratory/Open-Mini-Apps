@@ -478,7 +478,7 @@ button:disabled {
   line-height: 1.35;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
 }
 
@@ -2480,3 +2480,9 @@ button:disabled {
     opacity: 0;
   }
 }
+
+.ps-info-name, .ps-hint-copy strong { font-size: 14px; }
+.ps-info-desc, .ps-swatch-name, .ps-hint-copy span { font-size: 12px; }
+.ps-hint-copy span { word-break: keep-all; }
+.ps-hint-close { min-height: 40px; font-size: 12px; }
+.ps-swatch.is-selected .ps-swatch-name { font-weight: 700; color: var(--ps-accent); }

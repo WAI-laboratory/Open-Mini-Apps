@@ -1,7 +1,7 @@
 :root {
   --accent: #2b6fb8;
-  --board: #c9d6e3;
-  --cell: #e3ebf3;
+  --board: #426485;
+  --cell: #6385a4;
   --gap: 10px;
   --ink-tile: #17324d;
 }
@@ -145,12 +145,12 @@
 }
 
 /* Cool water to violet: a step of hue for every doubling. */
-.tile.v1 { background: #eef6f4; color: var(--ink-tile); }
-.tile.v2 { background: #d4efe8; color: var(--ink-tile); }
-.tile.v3 { background: #9fe0cf; color: var(--ink-tile); }
-.tile.v4 { background: #5ccbb2; color: #ffffff; }
-.tile.v5 { background: #27b1a3; color: #ffffff; }
-.tile.v6 { background: #1795a8; color: #ffffff; }
+.tile.v1 { background: #f5fbff; color: var(--ink-tile); }
+.tile.v2 { background: #98f2d9; color: var(--ink-tile); }
+.tile.v3 { background: #50d9c0; color: var(--ink-tile); }
+.tile.v4 { background: #007568; color: #ffffff; }
+.tile.v5 { background: #006b79; color: #ffffff; }
+.tile.v6 { background: #086997; color: #ffffff; }
 .tile.v7 { background: #2479bd; color: #ffffff; }
 .tile.v8 { background: #355fcc; color: #ffffff; }
 .tile.v9 { background: #4f47cc; color: #ffffff; }
@@ -222,4 +222,47 @@
 }
 .records tbody tr + tr td {
   border-top: 1px solid var(--line);
+}
+
+.lesson, .example, .directions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.lesson {
+  margin: 0 auto 12px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  word-break: keep-all;
+}
+.example { gap: 4px; }
+.example b {
+  color: var(--ink-tile);
+  background: #f5fbff;
+  border: 1px solid #779bb4;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+.example .v2 { background: #98f2d9; }
+.cell { box-shadow: inset 0 2px 3px #122d4930; }
+.tile { box-shadow: inset 0 -4px 0 #10284528, 0 2px 3px #10284544; }
+.directions {
+  max-width: 480px;
+  margin: 10px auto;
+}
+.directions button {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--surface);
+  font: 700 1.35rem system-ui;
+  cursor: pointer;
+}
+.directions button:active { background: var(--surface-2); }
+@media (max-width: 380px) {
+  .lesson { flex-wrap: wrap; row-gap: 4px; }
+  .example b { padding-inline: 5px; }
 }

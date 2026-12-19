@@ -513,3 +513,30 @@
 .credit a {
   color: var(--accent);
 }
+
+.cell.emitter, .cell.receiver {
+  --signal: #ce3546;
+  background: color-mix(in srgb, var(--signal) 16%, var(--table));
+  box-shadow: inset 0 0 0 2px var(--signal);
+}
+.cell.receiver { --signal: #2384d9; }
+.cell.mine { box-shadow: inset 0 0 0 2px var(--accent); }
+.cell.target::after {
+  content: '';
+  display: block;
+  margin: auto;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.goal p, .tray .mk-note { word-break: keep-all; }
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.tray h2, .tray .mk-note { margin: 0; }
+.hints summary { padding-block: 4px; }

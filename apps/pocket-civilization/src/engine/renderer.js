@@ -7,6 +7,7 @@ import {
   TERRAIN, WORLD_TYPES, isLandCode, isWaterCode, isForestCode,
   seasonOf, DAYS_PER_YEAR,
 } from './terrain.js';
+import { drawHomestead, drawVillager } from './sprites.js';
 import { ANIMAL_INFO, distance } from './entities.js';
 import { BUILDING_INFO } from './buildings.js';
 import { ERA_NAMES } from './terrain.js';
@@ -846,6 +847,10 @@ export class WorldRenderer {
     const x = Math.round(sx - size / 2);
     const y = Math.round(sy - size / 2);
     const base = BUILDING_COLORS[building.type] || '#b08a52';
+    if (zoom >= 13 && building.complete && (building.type === 'house' || building.type === 'farm')) {
+      drawHomestead(ctx, building.type, sx, sy, Math.round(zoom));
+      return;
+    }
     if (building.ruined && !building.complete) {
       ctx.fillStyle = '#5f5b52';
       ctx.fillRect(x, y + size * 0.3, size, Math.max(2, size * 0.5));
@@ -1007,6 +1012,19 @@ export class WorldRenderer {
   }
 
   drawHuman(ctx, human, sx, sy, zoom, now) {
+    if (zoom >= 13) {
+      const size = Math.round(zoom * (human.occupation === 'child' ? 0.7 : 0.94));
+      const stride = !this.reducedMotion && human.path?.length ? Math.sign(Math.sin(now / 135 + human.id)) : 0;
+      ctx.fillStyle = 'rgba(15,24,30,.4)';
+      ctx.fillRect(sx - size * 0.32, sy + size * 0.35, size * 0.64, size * 0.13);
+      drawVillager(ctx, human, sx, sy, size, stride, this.world.maps.kingdoms.get(human.kingdomId)?.color);
+      if (this.selection?.type === 'human' && this.selection.id === human.id) {
+        ctx.strokeStyle = '#ffed83';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx - size * 0.45, sy - size * 0.5, size * 0.9, size);
+      }
+      return;
+    }
     const size = clamp(zoom * 0.52, 3.5, 10);
     const x = Math.round(sx - size / 2);
     const y = Math.round(sy - size / 2);

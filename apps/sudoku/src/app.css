@@ -252,3 +252,33 @@
     background: var(--matches);
   }
 }
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  word-break: keep-all;
+}
+.rule span {
+  flex: 0 0 24px;
+  height: 24px;
+  outline: 1px solid;
+  background: linear-gradient(currentColor 1px, transparent 1px) 0 -1px / 8px 8px,
+    linear-gradient(90deg, currentColor 1px, transparent 1px) -1px 0 / 8px 8px, var(--matches);
+}
+.completion progress {
+  display: block;
+  width: 100%;
+  min-width: 4rem;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.key:not(:disabled) {
+  color: var(--accent);
+  font-weight: 700;
+  border-color: var(--accent);
+}
