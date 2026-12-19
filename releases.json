@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 34,
-    "contentSha256": "59700ba75eb0a79aa3388996d4f1d13a6db2e4547d5390f0f2574b6fa8bedf93"
+    "sequence": 35,
+    "contentSha256": "b925822c154c8e696c5662129e61962436937aa6b56ebf914df1e56c6fb680d9"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4864,6 +4864,79 @@
             "strings.js": "ac82a64a89e5810ac94aab516a0dd007a3121b29fdaa26cd402eca926ad7a03b"
           },
           "icon": "apps/com.sobabear.coin-board/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.renewals": {
+      "slug": "renewals",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-19T16:28:21.636Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.renewals",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "First release: track subscriptions and free trials offline, with monthly and yearly totals, a 12-month calendar, price history and local backups.",
+            "ko": "첫 출시: 구독과 무료체험을 오프라인으로 기록하고 월·연 환산, 12개월 캘린더, 가격 이력, 로컬 백업을 사용할 수 있어요.",
+            "ja": "初回リリース：サブスクと無料トライアルをオフラインで記録。月額・年額換算、12か月カレンダー、価格履歴、ローカルバックアップに対応。",
+            "zh-Hans": "首个版本：离线记录订阅与免费试用，支持每月和每年合计、12 个月日历、价格记录与本地备份。",
+            "zh-Hant": "首個版本：離線記錄訂閱與免費試用，支援每月與每年合計、12 個月行事曆、價格紀錄與本機備份。",
+            "fr": "Première version : suivez abonnements et essais gratuits hors ligne, avec totaux mensuels et annuels, calendrier sur 12 mois, historique des prix et sauvegardes locales.",
+            "es": "Primera versión: sigue suscripciones y pruebas gratis sin conexión, con totales mensuales y anuales, calendario de 12 meses, historial de precios y copias locales.",
+            "pt-BR": "Primeira versão: acompanhe assinaturas e testes grátis offline, com totais mensais e anuais, calendário de 12 meses, histórico de preços e backups locais.",
+            "ru": "Первый выпуск: учёт подписок и пробных периодов офлайн — суммы за месяц и год, календарь на 12 месяцев, история цен и локальные резервные копии.",
+            "nl": "Eerste versie: volg abonnementen en proefperiodes offline, met maand- en jaartotalen, een kalender voor 12 maanden, prijsgeschiedenis en lokale back-ups.",
+            "ar": "الإصدار الأول: تابع الاشتراكات والفترات التجريبية دون اتصال، مع الإجماليات الشهرية والسنوية وتقويم 12 شهرًا وسجل الأسعار والنسخ الاحتياطي المحلي."
+          },
+          "screenshots": [
+            "apps/com.sobabear.renewals/1.0.0/screenshots/1-overview.webp",
+            "apps/com.sobabear.renewals/1.0.0/screenshots/2-subscriptions.webp",
+            "apps/com.sobabear.renewals/1.0.0/screenshots/3-calendar.webp",
+            "apps/com.sobabear.renewals/1.0.0/screenshots/4-detail.webp",
+            "apps/com.sobabear.renewals/1.0.0/screenshots/5-add.webp"
+          ],
+          "package": {
+            "size": 58555,
+            "sha256": "1910c8fa0f134834ae6afaf77cc1ebfba4444e5c4a39243c578b597dd8470d34",
+            "unpackedSize": 195495,
+            "files": 19
+          },
+          "fileHashes": {
+            "app.css": "f5d52a97c175d99eb5af664e2db465a7a241607c420138568c9ca9601b43934f",
+            "app.js": "ab7bc7128622edc33a64de948063db965162e543991a8245e734605cd6062ee4",
+            "backup.js": "f5c2d1aeddbbfd8cceb3a1c0770812f14394dd3ecbaa8220564f7f6ce62db89e",
+            "dates.js": "17272f8fe9a74d8e1c639a9747cc90be177b92b066a64441c10627df35c9656b",
+            "icon.svg": "2fc46c0a64e83fcd933fec44458250f2a0aea81e4bafbc6216a64b91f9e55439",
+            "ics.js": "c5351be28c4cb538a7ff894ad26c97c580cc2db76a2f6865004724d6eb182705",
+            "index.html": "29e51444bc1524860aae36485d0b8b0f1cdbc515f71c57691b7073b2f176652b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "locale.js": "4d5fbf1ba1d2555ae1b65280affa2df2e135eeb70501f9ba7078851211cd9ded",
+            "miniapp.json": "bc3e2000d34249674f162597e5a212ac25d8ae549996daaf06dfb62fe9e53a9b",
+            "money.js": "8d97c70af6b331e1483c43edea43313bda6f2aff30ea90e1f26b944ed89f2dd9",
+            "renewals.js": "906e686683861d25bfa1a2a549a7dc2cbdedf9ba9ec799590c2de78b7bb2b273",
+            "schedule.js": "01ed3e49c8df2724cb8a722232dcfec87e9f1a4f42e556e9729cefcf6a6057ce",
+            "strings.js": "1b4b038014e0f8f8f9152dd6f9e0436a8616c7d598abea9659fcb8e2231ff81b",
+            "widget.css": "794547089f7af6b940f895795b0413eba05d83f5574395f0db1f041a132d8c83",
+            "widget.html": "7d40f8b4a68e47ef3eb53451288f2eb7395da15c4c1b7c4b8ff26c1778bd0196",
+            "widget.js": "5b8972f672504101a85159b22bb0401238c3dda30937af4b664ce216fed13e19"
+          },
+          "icon": "apps/com.sobabear.renewals/1.0.0/web/icon.svg"
         }
       ]
     }
