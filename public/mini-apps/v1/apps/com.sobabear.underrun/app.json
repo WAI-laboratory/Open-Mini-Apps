@@ -1,0 +1,86 @@
+{
+  "id": "com.sobabear.underrun",
+  "slug": "underrun",
+  "version": "1.0.0",
+  "name": {
+    "en": "Underrun",
+    "ko": "언더런"
+  },
+  "subtitle": {
+    "en": "Twin-stick rescue shooter in three sectors",
+    "ko": "세 구역을 누비는 트윈스틱 구조 슈터"
+  },
+  "description": {
+    "en": "Reboot every offline system core across three sectors in this touch-ready port of Dominic Szablewski's MIT-licensed js13k classic. Move with the left thumb and aim and fire with the right, or use WASD/arrows and a mouse; dodge swarm units, destroy sentries, collect hull patches, and beat your best time and score. Everything runs offline on the device with no accounts or ads. The original game and music by Andreas Lösch are credited in the app.",
+    "ko": "Dominic Szablewski의 MIT 라이선스 js13k 고전을 터치 조작에 맞게 다시 만든 게임이에요. 세 구역에 걸친 오프라인 시스템 코어를 모두 재부팅하세요. 왼쪽 엄지로 이동하고 오른쪽 엄지로 조준·발사하거나 WASD/방향키와 마우스를 쓸 수 있어요. 군체를 피하고 센트리를 파괴하며 선체 수리 부품을 모아 최고 시간과 점수에 도전하세요. 계정이나 광고 없이 기기에서 오프라인으로 동작하며, 원작과 Andreas Lösch의 음악은 앱 안에 출처를 밝혀 두었어요."
+  },
+  "releaseNotes": {
+    "en": "First release: three-sector campaign with touch sticks, keyboard and mouse controls, local records, checkpoints and synthesized sound.",
+    "ko": "첫 출시: 터치 스틱과 키보드·마우스 조작, 기기 내 기록과 체크포인트, 합성 사운드를 갖춘 3구역 캠페인이에요."
+  },
+  "category": "games",
+  "tags": [
+    "Underrun",
+    "언더런",
+    "game",
+    "games",
+    "arcade",
+    "shooter",
+    "twin-stick shooter",
+    "twin stick",
+    "action",
+    "sci-fi",
+    "rescue",
+    "js13k",
+    "offline game",
+    "touch controls",
+    "high score",
+    "게임",
+    "아케이드",
+    "슈터",
+    "슈팅",
+    "트윈스틱",
+    "액션",
+    "SF",
+    "구조",
+    "오프라인 게임",
+    "터치 게임",
+    "최고 기록"
+  ],
+  "icon": {
+    "symbol": "scope",
+    "tint": "#F08A24",
+    "url": "apps/com.sobabear.underrun/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.underrun/1.0.0/screenshots/01-title.webp",
+    "apps/com.sobabear.underrun/1.0.0/screenshots/02-sector-3.webp",
+    "apps/com.sobabear.underrun/1.0.0/screenshots/03-sector-clear.webp",
+    "apps/com.sobabear.underrun/1.0.0/screenshots/04-outro.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/underrun",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Best score and time, checkpoint and sound preference are stored only on this device. The game makes no network requests and has no accounts, ads or tracking.",
+      "ko": "최고 점수와 시간, 체크포인트, 소리 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고, 추적도 없어요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-22T02:53:12.293Z",
+  "package": {
+    "url": "apps/com.sobabear.underrun/1.0.0/package.zip",
+    "size": 53133,
+    "sha256": "39ee300f53bd765695d28915617b4bebe1713e645b4109e229fd6f6535062b01",
+    "unpackedSize": 166001,
+    "files": 25
+  },
+  "webUrl": "apps/com.sobabear.underrun/1.0.0/web/index.html"
+}

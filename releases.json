@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 35,
-    "contentSha256": "b925822c154c8e696c5662129e61962436937aa6b56ebf914df1e56c6fb680d9"
+    "sequence": 36,
+    "contentSha256": "0af761f1ed2c69eab72f8d2f23e703ffbc8abd1bde0d9441284591916e8b664a"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4937,6 +4937,71 @@
             "widget.js": "5b8972f672504101a85159b22bb0401238c3dda30937af4b664ce216fed13e19"
           },
           "icon": "apps/com.sobabear.renewals/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.underrun": {
+      "slug": "underrun",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-22T02:53:12.293Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.underrun",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: three-sector campaign with touch sticks, keyboard and mouse controls, local records, checkpoints and synthesized sound.",
+            "ko": "첫 출시: 터치 스틱과 키보드·마우스 조작, 기기 내 기록과 체크포인트, 합성 사운드를 갖춘 3구역 캠페인이에요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.underrun/1.0.0/screenshots/01-title.webp",
+            "apps/com.sobabear.underrun/1.0.0/screenshots/02-sector-3.webp",
+            "apps/com.sobabear.underrun/1.0.0/screenshots/03-sector-clear.webp",
+            "apps/com.sobabear.underrun/1.0.0/screenshots/04-outro.webp"
+          ],
+          "package": {
+            "size": 53133,
+            "sha256": "39ee300f53bd765695d28915617b4bebe1713e645b4109e229fd6f6535062b01",
+            "unpackedSize": 166001,
+            "files": 25
+          },
+          "fileHashes": {
+            "THIRD_PARTY_NOTICES.txt": "2d3d86e2fd8f504e0a767618ff7cc4a9e30cf3d1c062fc4ce7586f1aa6fcde65",
+            "app.css": "26d6a07758007cb98078eb3e000a3decce41b00b59c22045ac805e748ff5f2fc",
+            "app.js": "a0bdd07a8b180da63e65f0c77c1ea7346fb2fee040440e2c829e349a3dce7816",
+            "assets/l1.png": "8aa31d9586c6d39da26b30b67b14ef7f3287640d44adaa8491e629677bf7e71f",
+            "assets/l2.png": "9f0aa92d53f557ae611d2d58ced07b667eefdf8b6c5b47602da0bfcbfdd74245",
+            "assets/l3.png": "ce5b32df022ab2b5b43fd3a44d5476c23ccb0566565818effc9ba846118d3d85",
+            "assets/q2.png": "e63f949abc2e67ff1dd301ca0241723491e6d42c2f6f2ad1f6054abf355928cc",
+            "audio.js": "8a440c51b3373c8be4f81a6c23d13d625846254b9d728e6f0f84d6479be3c534",
+            "controls.js": "222debac0fe3a69bbcab9947518a0831557665dadfe91cbef0186a656f3f726e",
+            "icon.svg": "8de44e0c383265c33879d46830f94e428b770e051fdd80d2e579a705367d3ff2",
+            "index.html": "6350b257dde910e7fb2a5a32f61a5e2257c521b47d78a51674d2567d360c2f36",
+            "input.js": "f06a00af5a7cb06c2d96a8ae4bc042e31bd442bfa47e2bbf4d65a927f3fe7af5",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "levels.js": "fb27655a0454fb10e7d73e1b443a49cb34c036866b9d0f01d398b831a78e6f79",
+            "miniapp.json": "b53388b62e8ad923913dd0ea36c4496f94831507d089bc43b5886167de4b344d",
+            "music.js": "2f060d63fd094d10fd79a166217ca5adc1e11d2942ad9be571d43c7109aa6391",
+            "profile.js": "63aa43760d31789a4f2e2b13e132dd5973b8558a6f1e049591a57330876a68fb",
+            "random.js": "1307ce95e2dfb1c797695a6f99aa63189a1bb047375e9f1440b6613b747d75a3",
+            "renderer.js": "ddd19f0270da1b5b0d4325586e912aecd26e556e1ec8c5247ba48f46be545942",
+            "simulation.js": "c6896f87b64f08c2fa0f360acb62be7c771e8160075e6ee6bde9f73c51d4d38a",
+            "sound-effects.js": "74b247369664933e1cf06811e8c85aea461f23a01b27f84d1cd81e13c9bf65e9",
+            "strings.js": "06b9dee54470aed57399c116867bcae8ba6bcdfcca9ea595255f4ac5ac496475",
+            "synth.js": "6a79188b4c6dd9510b9533fa0d2286e5f1bdf6b5238285449f14bc8bddc9506c"
+          },
+          "icon": "apps/com.sobabear.underrun/1.0.0/web/icon.svg"
         }
       ]
     }
