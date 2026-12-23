@@ -283,7 +283,7 @@ browser fallbacks.
 ```bash
 npx jest                                 # add a describe block for your logic in test/apps.test.ts
 npm run test:browser                     # add a browser flow in test/browser.test.ts
-npm run miniapps -- build <slug>         # sizes; keep packages under 1 MB
+npm run miniapps -- build <slug>         # ZIP budget of 3 MiB for games, 1 MiB for other categories
 ```
 
 Check it in a real host on your phone, simulator or emulator, without publishing:

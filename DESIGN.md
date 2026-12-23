@@ -8,7 +8,8 @@ original implementation whose mechanics are inspired by [OpenFront.io](https://o
 
 Open-Mini-Apps packages plain ES modules into a signed catalog. A package is mounted on its own
 origin under a strict CSP (`script-src 'self'`, no remote assets), runs in Snapnote, OpenMiniApp or a
-plain browser, and should stay under 1 MB. Apps have no build step, use `kit/store.js` (IndexedDB)
+plain browser. The recommended ZIP budget is 3 MiB for games and 1 MiB for other apps.
+Apps have no build step, use `kit/store.js` (IndexedDB)
 for durable data, `kit/kit.js` for host context and localisation, and keep pure logic in testable
 modules.
 
@@ -24,8 +25,8 @@ upstream engine.
 
 Why not vendor the engine:
 
-- **Package budget.** Engine plus client source is ~8.5 MB before a map. This repository warns above
-  1 MB and refuses packages above 5 MB; the smallest upstream maps are several MB.
+- **Package budget.** Engine plus client source is ~8.5 MB before a map. The build warns above
+  3 MiB for games and refuses ZIPs above 5 MiB. The smallest upstream maps are several MB.
 - **No bundler.** The engine is TypeScript with workspace imports and zod. Mini-apps ship readable
   ES modules with no build step. Committing a generated bundle would break the repository's
   readability rule and make upstream updates unmaintainable.
@@ -170,7 +171,7 @@ Executed in this environment:
   quick start, quick claim, enemy slider, building, save/reload/resume, touch pinch plus landscape,
   custom setup, sandbox, dock/diplomacy, alliance offer, victory, campaign completion, defeat/home.
 - `npm run miniapps -- build borderfall`: 84,848-byte package, 327,333 bytes unpacked, 14 files,
-  under the 1 MB guidance; static checks pass.
+  within the game budget. Static checks pass.
 - `npm run miniapps -- verify`: `verify: ok`.
 - A local publish of 1.1.3 was used to validate the catalog/package and a quick-start of the published
   web build, but `releases.json` and `public/` are omitted from this contributor PR because the

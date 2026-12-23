@@ -184,6 +184,7 @@ function buildApp(source, paths = pathsFor()) {
   if (zip.length > PACKAGE_LIMITS.maxPackageBytes) throw new ContractError(`${source.slug} package is ${zip.length} bytes; the limit is ${PACKAGE_LIMITS.maxPackageBytes}`);
   // Round-trip through the strict reader so build never emits what a client would refuse.
   readPackage(zip);
+  const warningBytes = manifest.category === 'games' ? PACKAGE_LIMITS.warnGamePackageBytes : PACKAGE_LIMITS.warnPackageBytes;
   return {
     manifest,
     packageManifest,
@@ -193,7 +194,9 @@ function buildApp(source, paths = pathsFor()) {
     sha256: sha256Hex(zip),
     size: zip.length,
     unpackedSize,
-    warnings: zip.length > PACKAGE_LIMITS.warnPackageBytes ? [`${source.slug} package is ${zip.length} bytes; keep packages under 1 MB`] : [],
+    warnings: zip.length > warningBytes
+      ? [`${source.slug} package is ${zip.length} bytes. Recommended maximum is ${warningBytes / (1024 * 1024)} MiB.`]
+      : [],
   };
 }
 

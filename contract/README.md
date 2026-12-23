@@ -71,7 +71,8 @@ and both readers reject everything else before any file is written:
   unique ignoring case;
 - allowed types: `html css js mjs json webmanifest txt svg png jpg jpeg webp gif ico woff2 woff mp3 m4a`.
   No WebAssembly in runtime 1. No file may start with a Mach-O, fat Mach-O or ELF header;
-- limits: package ≤ 5 MiB (build warns above 1 MiB), unpacked ≤ 20 MiB, ≤ 400 files; an entry
+- limits: package ≤ 5 MiB (build warns above 3 MiB for `games` and 1 MiB for other categories),
+  unpacked ≤ 20 MiB, ≤ 400 files; an entry
   over 1 MiB with a compression ratio above 200:1 is rejected; inflation is capped at the
   declared size and the CRC-32 must match;
 - `miniapp.json` at the root is the **package manifest**: `schemaVersion`, `id`, `version`,

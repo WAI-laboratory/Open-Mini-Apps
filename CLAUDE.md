@@ -50,8 +50,8 @@ npm run miniapps -- verify                    # catalog, signatures, packages, s
   `ko`. Use US spelling and US examples in English.
 - Keep durable data in `openStore()` (IndexedDB) and list every stored key. Never store important
   data only in `localStorage`.
-- Keep every package under 1 MB, and no third-party code that is minified, obfuscated or under an
-  incompatible license.
+- Keep ZIPs at or below 3 MiB for `games` and 1 MiB for other categories.
+  No minified, obfuscated or incompatibly licensed third-party code.
 
 ## Never
 

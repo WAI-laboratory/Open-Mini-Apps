@@ -178,8 +178,9 @@ const PACKAGE_LIMITS = {
   maxPathDepth: 8,
   /** Per-entry inflate ratio above which an entry is treated as a decompression bomb. */
   maxCompressionRatio: 200,
-  /** Size above which `build` warns that a package is getting heavy. */
+  /** Compressed ZIP warning thresholds. The installation limits above apply to all categories. */
   warnPackageBytes: 1024 * 1024,
+  warnGamePackageBytes: 3 * 1024 * 1024,
 };
 
 /** Lower-case extensions a package may contain, with the MIME type the host serves. */

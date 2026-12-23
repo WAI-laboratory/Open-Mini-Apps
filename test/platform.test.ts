@@ -201,6 +201,31 @@ describe('publish pipeline', () => {
     expect(() => platform.buildApp(platform.loadSource('units', p4), p4)).toThrow(/root-absolute/);
   });
 
+  test.each([['utilities', 1], ['games', 3]] as const)('build warns above the %s ZIP budget of %i MiB', (category, mib) => {
+    const { root, paths } = sandbox(['units']);
+    try {
+      const source = platform.loadSource('units', paths);
+      source.manifest.category = category;
+      const file = path.join(source.dir, 'src', 'sample.webp');
+      fs.writeFileSync(file, Buffer.alloc(0));
+      const overhead = platform.buildApp(source, paths).size;
+      // An incompressible asset is stored verbatim, so the ZIP can hit the boundary exactly.
+      const budget = mib * 1024 * 1024;
+      const data = require('node:crypto').randomBytes(budget - overhead + 1);
+      data.write('RIFF');
+      fs.writeFileSync(file, data.subarray(0, -1));
+      const exact = platform.buildApp(source, paths);
+      expect(exact.size).toBe(budget);
+      expect(exact.warnings).toEqual([]);
+      fs.writeFileSync(file, data);
+      const larger = platform.buildApp(source, paths);
+      expect(larger.size).toBe(budget + 1);
+      expect(larger.warnings).toEqual([expect.stringContaining(`${mib} MiB`)]);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test('the package carries a manifest with the runtime fields', () => {
     const { paths } = sandbox(['countdowns']);
     const build = platform.buildApp(platform.loadSource('countdowns', paths), paths);

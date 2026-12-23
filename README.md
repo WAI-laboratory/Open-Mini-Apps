@@ -27,8 +27,8 @@ A mini-app is a small web app that lives inside another app. Instead of installi
 the store, you install a mini-app from the host's store. It appears next to your other tools,
 remembers its own data, and updates without updating the host app.
 
-- **Small.** A package is a handful of files, under 1 MB in practice. No framework, bundler or build
-  step — what you write is what ships.
+- **Small.** We recommend ZIPs up to 3 MiB for games and 1 MiB for other apps.
+  No framework, bundler or build step — what you write is what ships.
 - **Sandboxed.** Each mini-app runs in its own WebView with its own storage. It cannot read the
   host's notes, files or accounts.
 - **Signed.** Hosts download a signed catalog and verify the Ed25519 signature and each package's

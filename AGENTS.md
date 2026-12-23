@@ -75,6 +75,6 @@ Bump `version`, then publish. `verify` fails if files changed under a published 
 
 ## Done when
 
-`npm run miniapps -- verify` prints `verify: ok`, Jest and the browser tests pass, the package is under
-1 MB, the screenshots look right in light and dark, and the listing says who the app is for and why
-it exists.
+`npm run miniapps -- verify` prints `verify: ok`, Jest and the browser tests pass, and the ZIP
+stays within the recommended budget of 3 MiB for `games` or 1 MiB for other categories.
+The screenshots look right in light and dark, and the listing says who the app is for and why it exists.

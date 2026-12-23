@@ -22,7 +22,8 @@ Read [`AGENTS.md`](../AGENTS.md) first; it is the canonical workflow. The develo
 - Call `host.ready()` after the first render. Put strings in `strings.js` with `en` and `ko`.
 - Keep durable data in `openStore()` (IndexedDB), list every key, and never store important data
   only in `localStorage`.
-- Keep packages under 1 MB. No minified, obfuscated or incompatibly licensed third-party code.
+- Keep ZIPs at or below 3 MiB for `games` and 1 MiB for other categories.
+  No minified, obfuscated or incompatibly licensed third-party code.
 - Leave `status` as `"draft"`. Never publish or edit generated files.
 
 ## Verification

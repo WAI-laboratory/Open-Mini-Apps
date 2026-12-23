@@ -29,7 +29,8 @@ Read [`AGENTS.md`](../../AGENTS.md) first. The developer guide is
   and `docs/native-host-ui-bridge.md` before Runtime 3. Keep a web fallback for native calls.
 - Call `host.ready()` after the first render. Put strings in `strings.js` with `en` and `ko`.
 - Keep durable data in `openStore()` (IndexedDB) and list every stored key.
-- Keep packages under 1 MB. No minified, obfuscated or incompatibly licensed third-party code.
+- Keep ZIPs at or below 3 MiB for `games` and 1 MiB for other categories.
+  No minified, obfuscated or incompatibly licensed third-party code.
 
 ## Verify
 
