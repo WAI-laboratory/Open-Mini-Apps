@@ -12,7 +12,7 @@
  */
 import { createRng } from './random.js';
 import { decodeLevel, levelSeed, LEVEL_WIDTH, LEVEL_HEIGHT } from './levels.js';
-import { aimAngleFromMouse, playerSpriteForAngle, clampMove, CANVAS_WIDTH, CANVAS_HEIGHT } from './controls.js';
+import { aimAngleFromViewMouse, playerSpriteForAngle, clampMove, CANVAS_WIDTH, CANVAS_HEIGHT } from './controls.js';
 
 const NOOP_AUDIO = { play() {} };
 const NOOP_EVENT = () => {};
@@ -138,7 +138,17 @@ class PlayerEntity extends Entity {
     if (input.aimAngle !== null) {
       this.aimAngle = input.aimAngle;
     } else if (input.mouse) {
-      this.aimAngle = aimAngleFromMouse(input.mouse.x, input.mouse.y, this.x, this.world.camera.x);
+      this.aimAngle = aimAngleFromViewMouse(
+        input.mouse.x,
+        input.mouse.y,
+        this.x,
+        this.y,
+        this.z,
+        this.world.camera.x,
+        this.world.camera.y,
+        this.world.camera.z,
+        this.world.viewport,
+      );
     }
     this.sprite = playerSpriteForAngle(this.aimAngle);
 
@@ -455,8 +465,13 @@ export class Simulation {
     this.cpusRebooted = 0;
     this.phase = 'idle';
     this.camera = { x: 0, y: 0, z: 0, shake: 0 };
+    this.viewport = null;
     this.removeQueue = new Set();
     this.lastInput = normalizeInput(null);
+  }
+
+  setViewport(viewport) {
+    this.viewport = viewport || null;
   }
 
   loadLevel(levelId, pixels, { intro = true } = {}) {

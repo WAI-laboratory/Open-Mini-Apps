@@ -1,4 +1,5 @@
 export {};
+import { viewportFor } from '../../apps/underrun/src/controls.js';
 /**
  * Browser flows for Underrun. Opt-in:
  * `MINIAPPS_BROWSER=1 npx jest test/apps/underrun.browser.test.ts`.
@@ -317,6 +318,134 @@ run('Underrun in a browser', () => {
       expect(errors).toEqual([]);
     } finally {
       await close();
+    }
+  });
+
+  test('portrait uses the computed viewport and rotation keeps score and time', async () => {
+    const { page, errors, close } = await open({ width: 375, height: 667 });
+    try {
+      expect(await page.$eval('.ur-shell', (node: any) => node.dataset.touch)).toBe('true');
+      await page.click('[data-action="deploy"]');
+      await page.waitForFunction(() => (window as any).__underrun?.screen === 'playing');
+      await wait(150);
+
+      const portrait = await page.evaluate(() => {
+        const stage = document.querySelector('.ur-stage') as HTMLElement;
+        const canvas = document.querySelector('.ur-canvas') as HTMLCanvasElement;
+        return {
+          cssWidth: stage.clientWidth,
+          cssHeight: stage.clientHeight,
+          width: canvas.width,
+          height: canvas.height,
+        };
+      });
+      const expected = viewportFor(portrait.cssWidth, portrait.cssHeight);
+      expect({ width: portrait.width, height: portrait.height }).toEqual({
+        width: expected.width,
+        height: expected.height,
+      });
+      expect(portrait.width).toBe(240);
+      expect(portrait.height).toBeGreaterThan(180);
+
+      await page.evaluate(() => {
+        const app = (window as any).__underrun;
+        app.freeze();
+        app.step(2.0, { move: { x: 0, z: 0 }, aimAngle: 0, shoot: false });
+      });
+      const before = await page.evaluate(() => {
+        const app = (window as any).__underrun;
+        const meters = Array.from(document.querySelectorAll('.ur-hud-bottom .ur-meter b'));
+        return {
+          screen: app.screen,
+          sector: app.sector,
+          elapsedMs: app.run.elapsedMs,
+          kills: app.run.kills,
+          score: meters[0]?.textContent ?? '',
+          time: meters[1]?.textContent ?? '',
+        };
+      });
+      expect(before.elapsedMs).toBeGreaterThan(1500);
+
+      await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('.ur-canvas') as HTMLCanvasElement | null;
+        return Boolean(canvas && canvas.width === 320 && canvas.height === 180);
+      }, { timeout: 6000 });
+      await wait(120);
+
+      const after = await page.evaluate(() => {
+        const app = (window as any).__underrun;
+        const canvas = document.querySelector('.ur-canvas') as HTMLCanvasElement;
+        const meters = Array.from(document.querySelectorAll('.ur-hud-bottom .ur-meter b'));
+        return {
+          screen: app.screen,
+          sector: app.sector,
+          elapsedMs: app.run.elapsedMs,
+          kills: app.run.kills,
+          score: meters[0]?.textContent ?? '',
+          time: meters[1]?.textContent ?? '',
+          canvasWidth: canvas.width,
+          canvasHeight: canvas.height,
+        };
+      });
+      expect(after.canvasWidth).toBe(320);
+      expect(after.canvasHeight).toBe(180);
+      expect(after.screen).toBe('playing');
+      expect(after.sector).toBe(before.sector);
+      expect(after.elapsedMs).toBe(before.elapsedMs);
+      expect(after.kills).toBe(before.kills);
+      expect(after.score).toBe(before.score);
+      expect(after.time).toBe(before.time);
+      expect(errors).toEqual([]);
+    } finally {
+      await close();
+    }
+  });
+
+  test('narrow desktop and tall phone boxes keep canvas distortion under 1%', async () => {
+    const desktop = await open({ width: 600, height: 640, mobile: false });
+    try {
+      expect(await desktop.page.$eval('.ur-shell', (node: any) => node.dataset.touch)).toBe('false');
+      await desktop.page.click('[data-action="deploy"]');
+      await desktop.page.waitForFunction(() => (window as any).__underrun?.screen === 'playing');
+      const box = await desktop.page.evaluate(() => {
+        const app = (window as any).__underrun;
+        const canvas = document.querySelector('.ur-canvas') as HTMLCanvasElement;
+        const rect = canvas.getBoundingClientRect();
+        return {
+          buffer: [canvas.width, canvas.height],
+          rect: [rect.width, rect.height],
+          viewport: app.viewport,
+        };
+      });
+      expect(Math.abs((box.rect[0] / box.rect[1]) / (box.buffer[0] / box.buffer[1]) - 1)).toBeLessThan(0.01);
+      expect(desktop.errors).toEqual([]);
+    } finally {
+      await desktop.close();
+    }
+
+    const phone = await open({ width: 344, height: 882 });
+    try {
+      expect(await phone.page.$eval('.ur-shell', (node: any) => node.dataset.touch)).toBe('true');
+      await phone.page.click('[data-action="deploy"]');
+      await phone.page.waitForFunction(() => (window as any).__underrun?.screen === 'playing');
+      const box = await phone.page.evaluate(() => {
+        const app = (window as any).__underrun;
+        const canvas = document.querySelector('.ur-canvas') as HTMLCanvasElement;
+        const rect = canvas.getBoundingClientRect();
+        return {
+          buffer: [canvas.width, canvas.height],
+          rect: [rect.width, rect.height],
+          viewport: app.viewport,
+        };
+      });
+      expect(box.buffer[0]).toBe(240);
+      expect(box.buffer[1]).toBeLessThanOrEqual(512);
+      expect(Math.abs((box.rect[0] / box.rect[1]) / (box.buffer[0] / box.buffer[1]) - 1)).toBeLessThan(0.01);
+      expect(box.viewport.shiftY).toBeGreaterThan(0);
+      expect(phone.errors).toEqual([]);
+    } finally {
+      await phone.close();
     }
   });
 

@@ -12,7 +12,7 @@ import { UnderrunRenderer } from './renderer.js';
 import { Simulation } from './simulation.js';
 import { InputController } from './input.js';
 import { AudioEngine } from './audio.js';
-import { formatScore, formatTime } from './controls.js';
+import { canvasCssSize, formatScore, formatTime, viewportFor } from './controls.js';
 import {
   PROFILE_KEY,
   TOTAL_SECTORS,
@@ -187,29 +187,18 @@ const stage = h(
 );
 const stageWrap = h('div', { class: 'ur-stage-wrap' }, stage);
 
-const feedLine = h('p', { class: 'ur-feed-line', role: 'status', 'aria-live': 'polite' });
-const feedKills = h('span');
-const feedBest = h('span');
-const legend = h(
-  'div',
-  { class: 'ur-legend' },
-  h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-cpu', 'aria-hidden': 'true' }), t('legendCpu')),
-  h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-foe', 'aria-hidden': 'true' }), t('legendFoe')),
-  h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-heal', 'aria-hidden': 'true' }), t('legendHeal')),
-);
-const feed = h(
-  'section',
-  { class: 'ur-feed', 'aria-label': t('feedTitle') },
-  h(
+function legendRow() {
+  return h(
     'div',
-    { class: 'ur-feed-head' },
-    h('span', null, t('feedTitle')),
-    h('span', { class: 'ur-live' }, h('i', { 'aria-hidden': 'true' }), t('feedLive')),
-  ),
-  feedLine,
-  legend,
-  h('div', { class: 'ur-feed-meta' }, feedKills, feedBest),
-);
+    { class: 'ur-legend' },
+    h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-cpu', 'aria-hidden': 'true' }), t('legendCpu')),
+    h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-foe', 'aria-hidden': 'true' }), t('legendFoe')),
+    h('span', { class: 'ur-legend-item' }, h('i', { class: 'ur-dot ur-dot-heal', 'aria-hidden': 'true' }), t('legendHeal')),
+  );
+}
+
+const feedLine = h('p', { class: 'ur-feed-line', role: 'status', 'aria-live': 'polite' });
+const feed = h('div', { class: 'ur-feed' }, feedLine);
 
 function makePad(kind, label, ariaLabel) {
   return h(
@@ -238,6 +227,7 @@ let input = null;
 let mapPixels = null;
 let sim = null;
 let screen = 'loading';
+let viewport = viewportFor(320, 180);
 let sector = profile.checkpoint;
 let run = createRun();
 let feedText = t('feedReady');
@@ -250,6 +240,7 @@ let dyingTimer = 0;
 let hitTimer = 0;
 let audioPrimeStarted = false;
 let raf = 0;
+let stageObserver = null;
 
 function createRun(seed = null) {
   const totals = sanitizeRun(seed);
@@ -333,15 +324,17 @@ function updateHud() {
   healthPips.setAttribute('aria-label', t('healthLabel', { n: health }));
   feedLine.textContent = feedText;
   feedLine.dataset.tone = feedTone;
-  feedKills.textContent = t('feedKills', { n: run.kills });
+  updateSoundButtons();
+}
+
+function bestRecordLabel() {
   const hasRecord = profile.bestScore > 0 || profile.bestTimeMs > 0;
-  feedBest.textContent = hasRecord
-    ? t('feedBest', {
+  return hasRecord
+    ? t('bestRecord', {
       time: profile.bestTimeMs > 0 ? formatTime(profile.bestTimeMs) : '—',
-      score: formatScore(profile.bestScore),
+      score: profile.bestScore > 0 ? formatScore(profile.bestScore) : '—',
     })
     : t('feedNoBest');
-  updateSoundButtons();
 }
 
 function syncClock() {
@@ -453,6 +446,7 @@ function buildTitleOverlay() {
       h('span', { class: 'ur-brief-mark', 'aria-hidden': 'true' }, '▸'),
       h('span', null, t('titleObjective')),
     ),
+    legendRow(),
     h('p', { class: 'ur-controls-hint' }, touchDevice ? t('controlsTouch') : t('controlsDesktop')),
     h('div', { class: 'ur-overlay-actions' }, actions),
     hasRecord ? h('p', { class: 'ur-record' }, t('bestRecord', { time: bestTime, score: bestScore })) : null,
@@ -538,6 +532,8 @@ function buildPausedOverlay() {
       [t('statKills'), String(run.kills)],
       [t('statRetries'), String(run.deaths)],
     ]),
+    legendRow(),
+    h('p', { class: 'ur-record' }, bestRecordLabel()),
     h(
       'div',
       { class: 'ur-overlay-actions' },
@@ -694,6 +690,7 @@ function setScreen(next) {
 function loadSectorScene(levelId, intro) {
   sector = levelId;
   sim = new Simulation({ renderer, audio, onEvent: handleSimEvent });
+  sim.setViewport(viewport);
   sim.loadLevel(levelId, mapPixels[levelId], { intro });
   if (!intro) sim.snapCamera();
 }
@@ -935,6 +932,56 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// MARK: - Viewport
+
+function stageBoxSize() {
+  const rect = stage.getBoundingClientRect();
+  const style = getComputedStyle(stage);
+  const borderX = (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.borderRightWidth) || 0);
+  const borderY = (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+  return {
+    width: Math.max(0, rect.width - borderX),
+    height: Math.max(0, rect.height - borderY),
+  };
+}
+
+function syncViewport() {
+  if (!stage) return false;
+  const box = stageBoxSize();
+  if (!(box.width > 0) || !(box.height > 0)) return false;
+  const base = viewportFor(box.width, box.height);
+  const css = canvasCssSize(box.width, box.height, base);
+  const cssWidth = `${css.width}px`;
+  const cssHeight = `${css.height}px`;
+  if (canvas.style.width !== cssWidth) canvas.style.width = cssWidth;
+  if (canvas.style.height !== cssHeight) canvas.style.height = cssHeight;
+  const canvasRect = canvas.getBoundingClientRect();
+  const hudRect = hud.getBoundingClientRect();
+  const overlap = Math.min(canvasRect.height, Math.max(0, hudRect.bottom - canvasRect.top));
+  const next = viewportFor(box.width, box.height, overlap, canvasRect.height);
+  if (
+    next.width === viewport.width
+    && next.height === viewport.height
+    && next.scaleX === viewport.scaleX
+    && next.scaleY === viewport.scaleY
+    && next.shiftY === viewport.shiftY
+  ) {
+    return false;
+  }
+  viewport = next;
+  if (renderer) renderer.setViewport(next);
+  else {
+    canvas.width = next.width;
+    canvas.height = next.height;
+  }
+  input?.setViewport(next);
+  sim?.setViewport(next);
+  if (sim && renderer && screen !== 'title' && screen !== 'loading' && screen !== 'error') {
+    sim.render(0);
+  }
+  return true;
+}
+
 // MARK: - Boot
 
 function loadImage(src) {
@@ -957,8 +1004,11 @@ function imagePixels(image) {
 
 async function boot() {
   renderOverlay();
+  syncViewport();
   try {
     renderer = new UnderrunRenderer(canvas);
+    renderer.setViewport(viewport);
+    syncViewport();
     const [sprites, level1, level2, level3] = await Promise.all([
       loadImage('./assets/q2.png'),
       loadImage('./assets/l1.png'),
@@ -990,7 +1040,15 @@ async function boot() {
     onPause: pauseGame,
     touch: touchDevice,
   });
+  input.setViewport(viewport);
   input.setEnabled(false);
+  syncViewport();
+  window.addEventListener('resize', syncViewport);
+  window.addEventListener('orientationchange', syncViewport);
+  if (typeof ResizeObserver === 'function') {
+    stageObserver = new ResizeObserver(() => syncViewport());
+    stageObserver.observe(stage);
+  }
   enterTitle();
   host.ready();
   lastTime = performance.now();
@@ -1024,6 +1082,9 @@ globalThis.__underrun = {
   },
   get profile() {
     return profile;
+  },
+  get viewport() {
+    return viewport;
   },
   startSector: debugStartSector,
   freeze() {

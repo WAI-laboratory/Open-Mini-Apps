@@ -1,9 +1,11 @@
 /*
  * Underrun — retro rescue terminal.
  *
- * A dark, amber/cyan CRT interface around the original 320x180 WebGL view.
- * Layout: HUD + 16:9 viewport + terminal dock in portrait; in landscape the
- * viewport fills the screen and the touch sticks float at the bottom corners.
+ * A dark, amber/cyan CRT interface around the WebGL rescue view.
+ * Layout: HUD + viewport + one-line status + thumb sticks in portrait (the
+ * viewport fills the remaining height and uses a taller framebuffer); in
+ * landscape the 320x180 viewport fills the screen and the touch sticks float
+ * at the bottom corners.
  */
 
 :root {
@@ -135,7 +137,7 @@ button {
 
 .ur-kicker {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   color: var(--ur-amber);
@@ -232,7 +234,7 @@ button {
 
 .ur-sound-label {
   font-family: var(--ur-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -278,8 +280,8 @@ button {
   align-items: baseline;
   gap: 5px;
   flex: none;
-  font-size: 0.63rem;
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   color: var(--ur-muted);
   white-space: nowrap;
   text-transform: uppercase;
@@ -306,6 +308,9 @@ button {
 
 .ur-stage {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   max-width: 720px;
   aspect-ratio: 16 / 9;
@@ -321,6 +326,7 @@ button {
 
 .ur-canvas {
   display: block;
+  flex: none;
   width: 100%;
   height: 100%;
   background: #000;
@@ -358,9 +364,10 @@ button {
   border: 1px solid rgba(255, 179, 92, 0.36);
   background: rgba(5, 5, 10, 0.84);
   color: var(--ur-amber);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
   text-align: center;
   text-shadow: 0 0 8px rgba(255, 138, 42, 0.4);
   white-space: nowrap;
@@ -402,8 +409,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   color: var(--ur-muted);
   text-transform: uppercase;
 }
@@ -457,7 +464,7 @@ button {
   padding-top: 7px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   font-family: var(--ur-sans);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   line-height: 1.35;
   color: var(--ur-muted);
 }
@@ -497,7 +504,7 @@ button {
   justify-content: space-between;
   gap: 10px;
   color: var(--ur-faint);
-  font-size: 0.61rem;
+  font-size: 0.72rem;
   letter-spacing: 0.09em;
   font-variant-numeric: tabular-nums;
   text-transform: uppercase;
@@ -588,9 +595,9 @@ button {
   bottom: -13px;
   transform: translateX(-50%);
   color: var(--ur-muted);
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
   text-transform: uppercase;
   pointer-events: none;
@@ -676,9 +683,9 @@ button {
 .ur-boot-line {
   margin: 0;
   color: var(--ur-cyan);
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -730,7 +737,7 @@ button {
 
 .ur-term-dim {
   color: var(--ur-muted);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.07em;
 }
 
@@ -762,7 +769,7 @@ button {
 .ur-controls-hint {
   margin: 0;
   color: var(--ur-muted);
-  font-size: 0.69rem;
+  font-size: 0.72rem;
   line-height: 1.45;
   letter-spacing: 0.02em;
 }
@@ -812,7 +819,7 @@ button {
 .ur-record {
   margin: 0;
   color: var(--ur-cyan);
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-align: center;
@@ -830,7 +837,7 @@ button {
 .ur-credit {
   margin: 0;
   font-family: var(--ur-sans);
-  font-size: 0.63rem;
+  font-size: 0.72rem;
   line-height: 1.4;
   color: var(--ur-faint);
   text-align: center;
@@ -886,7 +893,7 @@ button {
 
 .ur-stat-label {
   color: var(--ur-muted);
-  font-size: 0.59rem;
+  font-size: 0.72rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -918,9 +925,9 @@ button {
 .ur-restoring {
   margin: 0;
   color: var(--ur-danger);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -934,7 +941,7 @@ button {
 .ur-loading-text {
   margin: 0;
   color: var(--ur-muted);
-  font-size: 0.71rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
 }
 
@@ -976,6 +983,109 @@ button {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- Portrait phones ---------- */
+
+@media (orientation: portrait) {
+  .ur-hud {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 6;
+    gap: 5px;
+    padding: calc(6px + var(--ur-safe-top)) calc(12px + var(--ur-safe-right)) 30px calc(12px + var(--ur-safe-left));
+    background: linear-gradient(180deg, rgba(5, 5, 10, 0.96) 0%, rgba(5, 5, 10, 0.76) 68%, rgba(5, 5, 10, 0) 100%);
+    pointer-events: none;
+  }
+
+  .ur-hud button {
+    pointer-events: auto;
+  }
+
+  .ur-hud-top {
+    gap: 8px;
+  }
+
+  .ur-stage-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--ur-safe-top) 12px 0;
+  }
+
+  .ur-stage {
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .ur-toast {
+    top: calc(106px + var(--ur-safe-top));
+  }
+
+  .ur-dock {
+    flex: none;
+    gap: 2px;
+    padding: 2px calc(16px + var(--ur-safe-right)) calc(6px + var(--ur-safe-bottom)) calc(16px + var(--ur-safe-left));
+  }
+
+  .ur-feed {
+    display: block;
+    margin: 0;
+    padding: 0 4px 0 8px;
+    border: 0;
+    border-left: 2px solid rgba(90, 216, 255, 0.38);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .ur-feed-line {
+    min-height: 0;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ur-pads {
+    align-items: flex-end;
+    margin-top: 0;
+    padding: 4px 2px 20px;
+  }
+
+  .ur-pad {
+    width: min(31vw, 124px);
+  }
+
+  .ur-pad-label {
+    bottom: -18px;
+  }
+
+  .ur-desktop-hint {
+    margin: 0;
+    padding: 4px 0 0;
+    font-size: 0.72rem;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .ur-overlay {
+    padding: calc(10px + var(--ur-safe-top)) calc(12px + var(--ur-safe-right)) calc(10px + var(--ur-safe-bottom)) calc(12px + var(--ur-safe-left));
+  }
+
+  .ur-title-panel {
+    gap: 7px;
+    padding: 15px 16px 14px;
+  }
+
+  .ur-title-panel .ur-logo {
+    font-size: clamp(2.5rem, 14vw, 3.6rem);
   }
 }
 
@@ -1083,7 +1193,7 @@ button {
     border: 1px solid rgba(255, 179, 92, 0.16);
     background: rgba(5, 5, 10, 0.66);
     color: var(--ur-muted);
-    font-size: 0.64rem;
+    font-size: 0.72rem;
     white-space: nowrap;
     transform: translateX(-50%);
   }
@@ -1148,7 +1258,7 @@ button {
 
   .ur-title-panel > .ur-terminal {
     grid-area: terminal;
-    font-size: 0.67rem;
+    font-size: 0.72rem;
     align-self: start;
   }
 
@@ -1160,7 +1270,7 @@ button {
 
   .ur-title-panel > .ur-controls-hint {
     grid-area: controls;
-    font-size: 0.65rem;
+    font-size: 0.72rem;
   }
 
   .ur-title-panel > .ur-overlay-actions {

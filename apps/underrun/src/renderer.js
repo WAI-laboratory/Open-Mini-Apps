@@ -5,11 +5,17 @@
  * Original source: https://github.com/phoboslab/underrun
  * Copyright (c) 2018 Dominic Szablewski.
  *
- * Keeps the original 320x180 framebuffer, shader maths, texture tile layout
- * and lighting model. The only structural changes are a class wrapper, readable
- * names, a single static/dynamic vertex split (the original re-uploaded the
- * whole 64k-vertex buffer every frame) and graceful shader error reporting.
+ * Renders the original game world into a WebGL framebuffer. Widescreen boxes
+ * keep the original 320x180 framebuffer, shader maths, texture tile layout,
+ * fog and lighting model. Taller boxes use viewportFor() in controls.js for the
+ * framebuffer size, an x/y projection-scale uniform and a vertical lens-shift
+ * uniform (applied to clip-space y) while shader lighting, fog and texture
+ * maths stay unchanged. The other structural changes are a class wrapper,
+ * readable names, a single static/dynamic vertex split (the original
+ * re-uploaded the whole 64k-vertex buffer every frame) and graceful shader
+ * error reporting.
  */
+import { viewportFor } from './controls.js';
 
 const TEXTURE_SIZE = 1024;
 const TILE_SIZE = 16;
@@ -23,11 +29,13 @@ attribute vec3 p;
 attribute vec2 uv;
 attribute vec3 n;
 uniform vec3 cam;
+uniform vec2 viewScale;
+uniform float viewShiftY;
 uniform float l[${7 * MAX_LIGHTS}];
 varying vec3 vl;
 varying vec2 vuv;
 const mat4 v = mat4(1,0,0,0, 0,.707,.707,0, 0,-.707,.707,0, 0,-22.627,-22.627,1);
-const mat4 r = mat4(.977,0,0,0, 0,1.303,0,0, 0,0,-1,-1, 0,0,-2,0);
+const mat4 r = mat4(1,0,0,0, 0,1,0,0, 0,0,-1,-1, 0,0,-2,0);
 void main(void) {
   vl = vec3(0.3, 0.3, 0.6);
   for (int i = 0; i < ${MAX_LIGHTS}; i++) {
@@ -38,6 +46,9 @@ void main(void) {
   }
   vuv = uv;
   gl_Position = r * v * vec4(p + cam, 1.0);
+  gl_Position.x *= viewScale.x;
+  gl_Position.y *= viewScale.y;
+  gl_Position.y += viewShiftY * gl_Position.w;
 }
 `;
 
@@ -73,7 +84,10 @@ export class UnderrunRenderer {
     this.vertexBuffer = null;
     this.program = null;
     this.cameraUniform = null;
+    this.scaleUniform = null;
+    this.shiftUniform = null;
     this.lightUniform = null;
+    this.viewport = viewportFor(320, 180);
     this.bufferData = new Float32Array(MAX_VERTICES * 8);
     this.lightData = new Float32Array(MAX_LIGHTS * 7);
     this.numVertices = 0;
@@ -100,6 +114,8 @@ export class UnderrunRenderer {
     gl.useProgram(this.program);
 
     this.cameraUniform = gl.getUniformLocation(this.program, 'cam');
+    this.scaleUniform = gl.getUniformLocation(this.program, 'viewScale');
+    this.shiftUniform = gl.getUniformLocation(this.program, 'viewShiftY');
     this.lightUniform = gl.getUniformLocation(this.program, 'l');
 
     gl.enable(gl.DEPTH_TEST);
@@ -142,6 +158,14 @@ export class UnderrunRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
+  setViewport(viewport) {
+    if (!viewport) return;
+    this.viewport = viewport;
+    if (this.canvas.width !== viewport.width) this.canvas.width = viewport.width;
+    if (this.canvas.height !== viewport.height) this.canvas.height = viewport.height;
+    this.gl.viewport(0, 0, viewport.width, viewport.height);
+  }
+
   beginGeometry() {
     this.numVertices = 0;
     this.numLights = 0;
@@ -177,6 +201,8 @@ export class UnderrunRenderer {
     this.cameraZ = cameraZ;
 
     gl.uniform3f(this.cameraUniform, cameraX, cameraY, cameraZ);
+    gl.uniform2f(this.scaleUniform, this.viewport.scaleX, this.viewport.scaleY);
+    gl.uniform1f(this.shiftUniform, this.viewport.shiftY || 0);
     gl.uniform1fv(this.lightUniform, this.lightData);
 
     gl.clearColor(0, 0, 0, 1);

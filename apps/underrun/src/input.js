@@ -28,6 +28,7 @@ export class InputController {
     this.onPause = onPause || (() => {});
     this.touch = Boolean(touch);
     this.pointerMode = this.touch ? 'touch' : 'mouse';
+    this.viewport = null;
     this.enabled = false;
 
     this.keys = new Set();
@@ -81,6 +82,10 @@ export class InputController {
   setEnabled(enabled) {
     this.enabled = Boolean(enabled);
     if (!this.enabled) this.clear();
+  }
+
+  setViewport(viewport) {
+    this.viewport = viewport || null;
   }
 
   clear() {
@@ -141,7 +146,7 @@ export class InputController {
   onCanvasPointerMove(event) {
     if (event.pointerType === 'touch') return;
     this.pointerMode = 'mouse';
-    const point = pointerToCanvas(event.clientX, event.clientY, this.canvas.getBoundingClientRect());
+    const point = pointerToCanvas(event.clientX, event.clientY, this.canvas.getBoundingClientRect(), this.viewport);
     this.mouse.x = point.x;
     this.mouse.y = point.y;
   }
@@ -151,7 +156,7 @@ export class InputController {
     if (event.button !== 0 && event.pointerType === 'mouse') return;
     if (!this.enabled) return;
     this.pointerMode = 'mouse';
-    const point = pointerToCanvas(event.clientX, event.clientY, this.canvas.getBoundingClientRect());
+    const point = pointerToCanvas(event.clientX, event.clientY, this.canvas.getBoundingClientRect(), this.viewport);
     this.mouse.x = point.x;
     this.mouse.y = point.y;
     this.mouseDown = true;

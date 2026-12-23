@@ -13,13 +13,19 @@ import {
 import {
   aimAngleFromMouse,
   aimAngleFromStick,
+  aimAngleFromViewMouse,
+  canvasCssSize,
   clampMove,
   formatScore,
   formatTime,
   keyboardMove,
+  playerAimAnchor,
   playerSpriteForAngle,
   pointerToCanvas,
+  projectToCanvas,
+  shiftYFor,
   stickVector,
+  viewportFor,
 } from '../../apps/underrun/src/controls.js';
 import {
   PROFILE_KEY,
@@ -178,6 +184,112 @@ describe('Underrun controls and formatting', () => {
     expect(clampMove(1, 0)).toEqual({ x: 1, z: 0 });
     const clamped = clampMove(2, 2);
     expect(Math.hypot(clamped.x, clamped.z)).toBeCloseTo(1, 5);
+  });
+
+  test('keeps 16:9 return values, follows box aspect and caps very tall portrait buffers', () => {
+    const landscape = { width: 320, height: 180, scaleX: 0.977, scaleY: 1.303, shiftY: 0 };
+    expect(viewportFor(1280, 720)).toEqual(landscape);
+    expect(viewportFor(844, 390)).toEqual(landscape);
+    expect(viewportFor(667, 375)).toEqual(landscape);
+
+    const square = viewportFor(400, 400);
+    expect(square).toMatchObject({ width: 320, height: 320, scaleX: 0.977 });
+    expect(square.scaleY).toBeCloseTo((1.303 * 180) / 320, 10);
+    expect(square.shiftY).toBeCloseTo(1 - square.scaleY, 10);
+
+    const cases = [
+      [574, 512, 320, 285],
+      [318, 645, 240, 487],
+      [375, 400, 240, 256],
+      [390, 580, 240, 357],
+      [320, 420, 240, 315],
+      [375, 800, 240, 512],
+    ];
+    for (const [cssWidth, cssHeight, expectedWidth, expectedHeight] of cases) {
+      const view = viewportFor(cssWidth, cssHeight);
+      expect(view.width).toBe(expectedWidth);
+      expect(view.height).toBe(expectedHeight);
+      expect(view.scaleX).toBeCloseTo((0.977 * 320) / expectedWidth, 10);
+      expect(view.scaleY).toBeCloseTo((1.303 * 180) / expectedHeight, 10);
+      expect(view.shiftY).toBeGreaterThanOrEqual(0);
+    }
+
+    const letterbox = viewportFor(300, 700);
+    expect(letterbox).toMatchObject({ width: 240, height: 512 });
+    const fitted = canvasCssSize(300, 700, letterbox);
+    expect(fitted.width).toBe(300);
+    expect(fitted.height).toBeCloseTo((300 * 512) / 240, 8);
+    expect(fitted.height).toBeLessThan(700);
+    expect((fitted.width / fitted.height) / (letterbox.width / letterbox.height)).toBeCloseTo(1, 8);
+
+    const wideFit = canvasCssSize(667, 375, landscape);
+    expect(wideFit.height).toBe(375);
+    expect(wideFit.width).toBeCloseTo((375 * 16) / 9, 8);
+    expect(wideFit.width).toBeLessThanOrEqual(667);
+  });
+
+  test('computes lens shift only when the horizon would show below the HUD', () => {
+    expect(viewportFor(1280, 720, 90, 720).shiftY).toBe(0);
+    expect(shiftYFor(1.303, 120, 500)).toBe(0);
+    expect(shiftYFor(0.6, 0, 400)).toBeCloseTo(0.4, 10);
+    expect(shiftYFor(0.6, 100, 1000)).toBeCloseTo(0.2, 10);
+    expect(shiftYFor(0.6, 300, 1000)).toBe(0);
+
+    const tall = viewportFor(390, 844, 80, 832);
+    expect(tall.shiftY).toBeGreaterThan(0);
+    expect(tall.shiftY).toBeCloseTo(1 - tall.scaleY - (2 * 80) / 832, 10);
+    const roomy = viewportFor(1280, 720, 80, 720);
+    expect(roomy.shiftY).toBe(0);
+  });
+
+  test('converts pointers into the current portrait viewport and aims from the projected player position', () => {
+    const portrait = viewportFor(364, 593, 90, 591);
+    expect(portrait.shiftY).toBeGreaterThan(0);
+    const rect = { left: 10, top: 20, width: 364, height: 593 };
+    expect(pointerToCanvas(10 + 182, 20 + 296.5, rect, portrait)).toEqual({
+      x: portrait.width / 2,
+      y: portrait.height / 2,
+    });
+    expect(pointerToCanvas(-500, 9999, rect, portrait)).toEqual({ x: 0, y: portrait.height });
+    expect(pointerToCanvas(10 + 364, 20, rect, portrait)).toEqual({ x: portrait.width, y: 0 });
+
+    const playerX = 16;
+    const playerZ = 16;
+    const cameraX = -playerX;
+    const cameraZ = -playerZ;
+    const anchor = playerAimAnchor(playerX, 0, playerZ, cameraX, 0, cameraZ, portrait);
+    const projected = projectToCanvas(playerX + 2, 0, playerZ, cameraX, 0, cameraZ, portrait);
+    expect(anchor.x).toBeCloseTo(projected.x, 8);
+    expect(anchor.y).toBeCloseTo(projected.y, 8);
+    const unshifted = projectToCanvas(playerX + 2, 0, playerZ, cameraX, 0, cameraZ, { ...portrait, shiftY: 0 });
+    expect(unshifted.y - anchor.y).toBeCloseTo((portrait.shiftY * portrait.height) / 2, 8);
+    expect(anchor.y / portrait.height).toBeGreaterThan(0.45);
+    expect(anchor.y / portrait.height).toBeLessThan(0.65);
+
+    for (const angle of [-Math.PI / 2, -Math.PI / 4, 0, Math.PI / 3, Math.PI]) {
+      const mouseX = anchor.x + Math.cos(angle) * 70;
+      const mouseY = anchor.y + Math.sin(angle) * 70;
+      const aimed = aimAngleFromViewMouse(mouseX, mouseY, playerX, 0, playerZ, cameraX, 0, cameraZ, portrait);
+      const errorDegrees = Math.abs(((aimed - angle) * 180) / Math.PI) % 360;
+      expect(Math.min(errorDegrees, 360 - errorDegrees)).toBeLessThan(1);
+    }
+
+    const landscape = viewportFor(1280, 720);
+    for (const [mouseX, mouseY] of [[210, 70], [250, 160], [30, 40]]) {
+      expect(aimAngleFromViewMouse(mouseX, mouseY, playerX, 0, playerZ, cameraX, 0, cameraZ, landscape))
+        .toBeCloseTo(aimAngleFromMouse(mouseX, mouseY, playerX, cameraX), 12);
+    }
+  });
+
+  test('matches the original 320x180 aim anchor within half a pixel in landscape', () => {
+    const playerX = 16;
+    const playerZ = 16;
+    const landscape = viewportFor(1280, 720);
+    const projected = projectToCanvas(playerX + 2, 0, playerZ, -playerX, 0, -playerZ, landscape);
+    const original = { x: playerX + 6 + -playerX + 160, y: -34 + 180 * 0.8 };
+    expect(Math.abs(projected.x - original.x)).toBeLessThan(0.5);
+    expect(Math.abs(projected.y - original.y)).toBeLessThan(0.5);
+    expect(Math.hypot(projected.x - original.x, projected.y - original.y)).toBeLessThan(0.5);
   });
 
   test('aims with the original screen anchor and right stick vectors', () => {

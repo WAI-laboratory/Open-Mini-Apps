@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 37,
-    "contentSha256": "4f6001c360e578e0d1e3701959b393c035374770987080655ae6b5d3896d91c7"
+    "sequence": 38,
+    "contentSha256": "aedf473df04e28265f842511384df8fed25fe570c665079aa669f7d251669c7f"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -5086,6 +5086,66 @@
             "synth.js": "6a79188b4c6dd9510b9533fa0d2286e5f1bdf6b5238285449f14bc8bddc9506c"
           },
           "icon": "apps/com.sobabear.underrun/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-23T12:17:27.550Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.underrun",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Portrait play now fills much more of the screen, with bigger, easier-to-read text and thumb sticks that sit below the action instead of covering it. Aim lines up with your touch, the field terminal is a single status line, the legend moved to the title and pause screens, and rotating your phone keeps your sector, score and time.",
+            "ko": "세로 화면에서 게임 영역이 훨씬 넓어지고 글씨가 더 크고 읽기 쉬워졌어요. 스틱은 플레이 화면을 가리지 않고 아래에 놓였고, 조준이 손가락 방향과 정확히 맞아요. 현장 터미널은 한 줄 상태 표시로 줄이고 범례는 타이틀과 일시정지 화면으로 옮겼으며, 화면을 회전해도 구역과 점수, 시간이 유지돼요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.underrun/1.0.1/screenshots/01-title.webp",
+            "apps/com.sobabear.underrun/1.0.1/screenshots/02-sector-3.webp",
+            "apps/com.sobabear.underrun/1.0.1/screenshots/03-sector-clear.webp",
+            "apps/com.sobabear.underrun/1.0.1/screenshots/04-outro.webp"
+          ],
+          "package": {
+            "size": 55867,
+            "sha256": "afc09b3fffacd6ed580c4913c2dfaa36bb858b8d8cdda412e7377c3ed61f2181",
+            "unpackedSize": 176990,
+            "files": 25
+          },
+          "fileHashes": {
+            "THIRD_PARTY_NOTICES.txt": "2d3d86e2fd8f504e0a767618ff7cc4a9e30cf3d1c062fc4ce7586f1aa6fcde65",
+            "app.css": "da4773ba53309606c6d6cb81154e66dd4948c3f23c1118d7f69317e348bb970a",
+            "app.js": "8946765bc63dc1f1acf73911847504e36476a1ccc6dad3d368879474ff46845d",
+            "assets/l1.png": "8aa31d9586c6d39da26b30b67b14ef7f3287640d44adaa8491e629677bf7e71f",
+            "assets/l2.png": "9f0aa92d53f557ae611d2d58ced07b667eefdf8b6c5b47602da0bfcbfdd74245",
+            "assets/l3.png": "ce5b32df022ab2b5b43fd3a44d5476c23ccb0566565818effc9ba846118d3d85",
+            "assets/q2.png": "e63f949abc2e67ff1dd301ca0241723491e6d42c2f6f2ad1f6054abf355928cc",
+            "audio.js": "8a440c51b3373c8be4f81a6c23d13d625846254b9d728e6f0f84d6479be3c534",
+            "controls.js": "5b449e77292c84c487fb1b156799f991a51b6b39898db898b1fb0b9cc26194c9",
+            "icon.svg": "8de44e0c383265c33879d46830f94e428b770e051fdd80d2e579a705367d3ff2",
+            "index.html": "6350b257dde910e7fb2a5a32f61a5e2257c521b47d78a51674d2567d360c2f36",
+            "input.js": "8631d2a7c191dc403f3788bae05378ffa103adc7b92b8aff5f58730cad8a9634",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "levels.js": "fb27655a0454fb10e7d73e1b443a49cb34c036866b9d0f01d398b831a78e6f79",
+            "miniapp.json": "aa2a059dc2a61ee922f941cfdff552f62c450ba2042682ecda0d311cbf88737a",
+            "music.js": "2f060d63fd094d10fd79a166217ca5adc1e11d2942ad9be571d43c7109aa6391",
+            "profile.js": "63aa43760d31789a4f2e2b13e132dd5973b8558a6f1e049591a57330876a68fb",
+            "random.js": "1307ce95e2dfb1c797695a6f99aa63189a1bb047375e9f1440b6613b747d75a3",
+            "renderer.js": "03bb488adc81e21fe7dabfdd13c506383ce23cced3102811b34b884782c912a3",
+            "simulation.js": "614ea9a2f097dadcb3df5d7311e7386762d425f4e29107e83eb5ab118e11d7c3",
+            "sound-effects.js": "74b247369664933e1cf06811e8c85aea461f23a01b27f84d1cd81e13c9bf65e9",
+            "strings.js": "ab156497df335c5b83ddc79dae995f1481d4bd8e317e6f34cbe053ab4b31b053",
+            "synth.js": "6a79188b4c6dd9510b9533fa0d2286e5f1bdf6b5238285449f14bc8bddc9506c"
+          },
+          "icon": "apps/com.sobabear.underrun/1.0.1/web/icon.svg"
         }
       ]
     }

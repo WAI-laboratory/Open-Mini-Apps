@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.underrun",
   "slug": "underrun",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Underrun",
     "ko": "언더런"
@@ -16,8 +16,8 @@
     "ko": "Dominic Szablewski의 MIT 라이선스 js13k 고전을 터치 조작에 맞게 다시 만든 게임이에요. 세 구역에 걸친 오프라인 시스템 코어를 모두 재부팅하세요. 왼쪽 엄지로 이동하고 오른쪽 엄지로 조준·발사하거나 WASD/방향키와 마우스를 쓸 수 있어요. 군체를 피하고 센트리를 파괴하며 선체 수리 부품을 모아 최고 시간과 점수에 도전하세요. 계정이나 광고 없이 기기에서 오프라인으로 동작하며, 원작과 Andreas Lösch의 음악은 앱 안에 출처를 밝혀 두었어요."
   },
   "releaseNotes": {
-    "en": "First release: three-sector campaign with touch sticks, keyboard and mouse controls, local records, checkpoints and synthesized sound.",
-    "ko": "첫 출시: 터치 스틱과 키보드·마우스 조작, 기기 내 기록과 체크포인트, 합성 사운드를 갖춘 3구역 캠페인이에요."
+    "en": "Portrait play now fills much more of the screen, with bigger, easier-to-read text and thumb sticks that sit below the action instead of covering it. Aim lines up with your touch, the field terminal is a single status line, the legend moved to the title and pause screens, and rotating your phone keeps your sector, score and time.",
+    "ko": "세로 화면에서 게임 영역이 훨씬 넓어지고 글씨가 더 크고 읽기 쉬워졌어요. 스틱은 플레이 화면을 가리지 않고 아래에 놓였고, 조준이 손가락 방향과 정확히 맞아요. 현장 터미널은 한 줄 상태 표시로 줄이고 범례는 타이틀과 일시정지 화면으로 옮겼으며, 화면을 회전해도 구역과 점수, 시간이 유지돼요."
   },
   "category": "games",
   "tags": [
