@@ -31,6 +31,12 @@
   --pp-c-soft: rgba(255, 216, 74, 0.2);
   --pp-a-line: rgba(0, 234, 255, 0.45);
   --pp-b-line: rgba(255, 43, 214, 0.45);
+  /* Type steps: small UI text stays at 11px or larger on phones. */
+  --pp-fs-xs: 11px;
+  --pp-fs-sm: 12px;
+  --pp-fs-md: 13px;
+  --pp-fs-lg: 15px;
+  --pp-fs-xl: 18px;
 }
 
 * {
@@ -91,7 +97,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: calc(8px + var(--pp-safe-top)) max(14px, var(--pp-safe-right)) calc(8px + var(--pp-safe-bottom))
+  padding: calc(6px + var(--pp-safe-top)) max(14px, var(--pp-safe-right)) calc(6px + var(--pp-safe-bottom))
     max(14px, var(--pp-safe-left));
   overflow-x: hidden;
   overflow-y: auto;
@@ -164,7 +170,7 @@ button:focus-visible {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 2px 0 6px;
+  padding: 0 0 4px;
 }
 
 .pp-brand {
@@ -175,7 +181,7 @@ button:focus-visible {
 }
 
 .pp-kicker {
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.32em;
   color: var(--pp-a);
@@ -217,7 +223,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.18em;
   color: var(--pp-faint);
@@ -234,15 +240,15 @@ button:focus-visible {
 
 .pp-top-actions {
   display: flex;
-  gap: 7px;
+  gap: 6px;
   padding-top: 2px;
 }
 
 .pp-icon-button {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   color: var(--pp-muted);
   background: rgba(255, 255, 255, 0.035);
@@ -263,9 +269,9 @@ button:focus-visible {
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 4.4vw, 26px);
+  gap: clamp(10px, 4.4vw, 26px);
   min-height: 0;
-  padding: 2px 0 8px;
+  padding: 0 0 4px;
 }
 
 .pp-preview-shell {
@@ -330,7 +336,7 @@ button:focus-visible {
   padding: 3px 5px;
   border-radius: 4px;
   font-family: var(--pp-mono);
-  font-size: 6px;
+  font-size: var(--pp-fs-xs);
   letter-spacing: 0.18em;
   color: var(--pp-a);
   background: rgba(2, 4, 8, 0.48);
@@ -342,11 +348,14 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1px 6px;
   width: 100%;
   padding: 0 4px;
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
   color: var(--pp-faint);
   text-transform: uppercase;
 }
@@ -379,7 +388,7 @@ button:focus-visible {
   border: 1px solid var(--pp-c-soft);
   border-radius: 999px;
   color: var(--pp-c);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -388,7 +397,7 @@ button:focus-visible {
 .pp-preview-lock p {
   margin: 0;
   max-width: 170px;
-  font-size: 9.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.45;
   color: var(--pp-ink);
 }
@@ -400,7 +409,7 @@ button:focus-visible {
   gap: 4px;
   width: 100%;
   font-family: var(--pp-mono);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-muted);
 }
 
@@ -432,7 +441,7 @@ button:focus-visible {
 }
 
 .pp-table-kicker {
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--pp-a);
@@ -449,7 +458,7 @@ button:focus-visible {
 
 .pp-tagline {
   margin: 2px 0 0;
-  font-size: 9.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.45;
   color: var(--pp-muted);
 }
@@ -464,7 +473,7 @@ button:focus-visible {
 }
 
 .pp-hero-best span {
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   letter-spacing: 0.16em;
   color: var(--pp-faint);
   text-transform: uppercase;
@@ -479,7 +488,7 @@ button:focus-visible {
 
 .pp-hero-skill {
   margin: 6px 0 0;
-  font-size: 8px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.45;
   color: var(--pp-faint);
 }
@@ -487,7 +496,7 @@ button:focus-visible {
 .pp-rotate-hint {
   display: none;
   margin: 3px 0 0;
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   line-height: 1.35;
   color: var(--pp-c);
   opacity: 0.85;
@@ -496,8 +505,8 @@ button:focus-visible {
 .pp-selectors {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-top: 2px;
+  gap: 4px;
+  padding-top: 0;
 }
 
 .pp-table-tabs {
@@ -515,10 +524,12 @@ button:focus-visible {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 7px 8px 8px;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 4px 6px;
   border-radius: 12px;
   text-align: left;
   color: var(--pp-muted);
@@ -558,14 +569,15 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 10px;
+  min-height: 12px;
   color: var(--pp-faint);
 }
 
 .pp-tab-index {
   font-family: var(--pp-mono);
-  font-size: 6px;
-  letter-spacing: 0.12em;
+  font-size: var(--pp-fs-xs);
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
 .pp-tab-dot {
@@ -582,13 +594,13 @@ button:focus-visible {
 }
 
 .pp-tab-name {
-  overflow: hidden;
-  font-size: 9px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .pp-mode-tabs {
@@ -606,12 +618,13 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 31px;
-  padding: 0 4px;
+  gap: 3px;
+  height: 44px;
+  padding: 0 3px;
   border-radius: 8px;
-  font-size: 8px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--pp-muted);
   white-space: nowrap;
   transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
@@ -641,8 +654,8 @@ button:focus-visible {
 .pp-cta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: 7px;
+  gap: 3px;
+  padding-top: 4px;
 }
 
 .pp-play-button {
@@ -685,7 +698,7 @@ button:focus-visible {
 .pp-play-mode {
   margin-left: auto;
   font-family: var(--pp-mono);
-  font-size: 8px;
+  font-size: var(--pp-fs-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   opacity: 0.72;
@@ -717,8 +730,9 @@ button:focus-visible {
   justify-content: space-between;
   gap: 1px 8px;
   padding: 0 4px;
-  font-size: 7.5px;
-  letter-spacing: 0.025em;
+  font-size: var(--pp-fs-sm);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
   color: var(--pp-faint);
 }
 
@@ -734,20 +748,24 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-top: 7px;
+  gap: 6px;
+  padding-top: 2px;
 }
 
 .pp-text-button {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 0;
-  font-size: 7px;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
   color: var(--pp-muted);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .pp-text-button:active {
@@ -756,7 +774,7 @@ button:focus-visible {
 
 .pp-version {
   font-family: var(--pp-mono);
-  font-size: 6px;
+  font-size: var(--pp-fs-xs);
   letter-spacing: 0.1em;
   color: rgba(225, 238, 255, 0.22);
   white-space: nowrap;
@@ -802,15 +820,15 @@ button:focus-visible {
 }
 
 .pp-hud-chrome {
-  padding: calc(7px + var(--pp-safe-top)) max(12px, var(--pp-safe-right)) 0 max(12px, var(--pp-safe-left));
+  padding: calc(5px + var(--pp-safe-top)) max(10px, var(--pp-safe-right)) 0 max(10px, var(--pp-safe-left));
   background: linear-gradient(to bottom, rgba(2, 3, 8, 0.94) 0%, rgba(2, 3, 8, 0.58) 58%, transparent 100%);
 }
 
 .pp-hud-top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .pp-score-block {
@@ -820,10 +838,20 @@ button:focus-visible {
   min-width: 0;
 }
 
+.pp-score-top {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
 .pp-label {
-  font-size: 6.5px;
+  flex: 0 0 auto;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.24em;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
   color: var(--pp-a);
   text-transform: uppercase;
 }
@@ -843,45 +871,34 @@ button:focus-visible {
 .pp-hi-row {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  min-width: 0;
   font-family: var(--pp-mono);
-  font-size: 7.5px;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.1;
   color: var(--pp-faint);
 }
 
 .pp-hi-row span {
   font-family: var(--pp-font);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: var(--pp-muted);
-}
-
-.pp-table-tag {
-  max-width: 190px;
-  overflow: hidden;
-  padding-top: 1px;
-  font-size: 6.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  color: rgba(225, 238, 255, 0.28);
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .pp-hud-side {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: flex-end;
   gap: 5px;
   flex: 0 0 auto;
 }
 
 .pp-pause-button {
   pointer-events: auto;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   color: var(--pp-ink);
   background: rgba(255, 255, 255, 0.055);
 }
@@ -889,7 +906,7 @@ button:focus-visible {
 .pp-side-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .pp-mult-badge {
@@ -897,27 +914,29 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 39px;
-  height: 28px;
-  padding: 0 5px;
-  border-radius: 8px;
+  gap: 1px;
+  min-width: 46px;
+  height: 36px;
+  padding: 2px 5px;
+  border-radius: 9px;
   background: rgba(0, 0, 0, 0.52);
   border: 1px solid var(--pp-a-line);
 }
 
 .pp-mult-label {
-  font-size: 5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
   color: var(--pp-faint);
   text-transform: uppercase;
 }
 
 .pp-mult-value {
   font-family: var(--pp-mono);
-  font-size: 11px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.05;
   color: var(--pp-a);
   text-shadow: 0 0 10px var(--pp-a-soft);
 }
@@ -930,14 +949,15 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 5px;
-  height: 28px;
+  height: 36px;
   padding: 0 7px;
-  border-radius: 8px;
+  border-radius: 9px;
   background: rgba(0, 0, 0, 0.32);
   border: 1px solid var(--pp-line);
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  line-height: 1;
+  letter-spacing: 0.04em;
   color: var(--pp-muted);
   white-space: nowrap;
 }
@@ -961,13 +981,13 @@ button:focus-visible {
 
 .pp-ball-extra {
   font-family: var(--pp-mono);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-c);
 }
 
 .pp-runstat {
   font-family: var(--pp-mono);
-  font-size: 11px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
   color: var(--pp-c);
   font-variant-numeric: tabular-nums;
@@ -985,8 +1005,8 @@ button:focus-visible {
 .pp-mission-strip {
   position: relative;
   display: block;
-  margin-top: 5px;
-  padding: 5px 9px 7px;
+  margin-top: 4px;
+  padding: 4px 8px 6px;
   overflow: hidden;
   border-radius: 10px;
   background: rgba(3, 6, 12, 0.74);
@@ -996,14 +1016,15 @@ button:focus-visible {
 .pp-mission-main {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .pp-mission-hint-text {
   margin-top: 1px;
   overflow: hidden;
-  font-size: 7px;
-  line-height: 1.35;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.25;
   color: var(--pp-faint);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1011,18 +1032,21 @@ button:focus-visible {
 
 .pp-mission-label {
   flex: 0 0 auto;
-  font-size: 5.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
   color: var(--pp-a);
   text-transform: uppercase;
 }
 
 .pp-mission-name {
   flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
-  font-size: 8.5px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
+  line-height: 1.15;
   color: var(--pp-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1031,14 +1055,16 @@ button:focus-visible {
 .pp-mission-time {
   flex: 0 0 auto;
   font-family: var(--pp-mono);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.15;
   color: var(--pp-c);
 }
 
 .pp-mission-value {
   flex: 0 0 auto;
   font-family: var(--pp-mono);
-  font-size: 7.5px;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.15;
   color: var(--pp-muted);
 }
 
@@ -1061,8 +1087,8 @@ button:focus-visible {
 
 .pp-badge-stack {
   position: absolute;
-  top: calc(138px + var(--pp-safe-top));
-  left: max(10px, var(--pp-safe-left));
+  top: calc(96px + var(--pp-safe-top));
+  left: max(8px, var(--pp-safe-left));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1073,13 +1099,14 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 8px;
+  padding: 3px 7px;
   border-radius: 999px;
   background: rgba(3, 6, 12, 0.74);
   border: 1px solid var(--pp-line);
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.07em;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
   color: var(--pp-ink);
   text-transform: uppercase;
 }
@@ -1112,14 +1139,14 @@ button:focus-visible {
 
 .pp-combo {
   position: absolute;
-  right: max(10px, var(--pp-safe-right));
-  top: calc(142px + var(--pp-safe-top));
+  right: max(8px, var(--pp-safe-right));
+  top: calc(96px + var(--pp-safe-top));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
-  min-width: 72px;
-  padding: 6px 8px;
+  gap: 1px;
+  min-width: 64px;
+  padding: 4px 7px;
   border-radius: 10px;
   background: rgba(3, 6, 12, 0.74);
   border: 1px solid var(--pp-b-line);
@@ -1127,16 +1154,17 @@ button:focus-visible {
 }
 
 .pp-combo-label {
-  font-size: 5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
   color: var(--pp-faint);
   text-transform: uppercase;
 }
 
 .pp-combo > span:nth-child(2) {
   font-family: var(--pp-mono);
-  font-size: 15px;
+  font-size: var(--pp-fs-lg);
   font-weight: 800;
   line-height: 1;
   color: var(--pp-b);
@@ -1188,8 +1216,9 @@ button:focus-visible {
 .pp-callout-sub {
   margin-top: 7px;
   font-family: var(--pp-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--pp-fs-sm);
+  line-height: 1.3;
+  letter-spacing: 0.1em;
   color: var(--pp-ink);
   text-transform: uppercase;
   opacity: 0.9;
@@ -1228,16 +1257,18 @@ button:focus-visible {
 }
 
 .pp-launch-hint strong {
-  font-size: 8px;
+  font-size: var(--pp-fs-sm);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   color: var(--pp-a);
   text-transform: uppercase;
 }
 
 .pp-launch-hint span {
-  font-size: 7px;
-  letter-spacing: 0.02em;
+  font-size: var(--pp-fs-sm);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
   color: var(--pp-muted);
 }
 
@@ -1256,9 +1287,10 @@ button:focus-visible {
 }
 
 .pp-charge-label {
-  font-size: 5.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.15em;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
   color: var(--pp-faint);
 }
 
@@ -1283,7 +1315,7 @@ button:focus-visible {
 .pp-charge span:last-child {
   min-width: 25px;
   font-family: var(--pp-mono);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-c);
   text-align: right;
 }
@@ -1295,7 +1327,7 @@ button:focus-visible {
   inset: 0;
   z-index: 20;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: calc(18px + var(--pp-safe-top)) max(14px, var(--pp-safe-right)) calc(18px + var(--pp-safe-bottom))
     max(14px, var(--pp-safe-left));
@@ -1311,7 +1343,8 @@ button:focus-visible {
 .pp-sheet {
   position: relative;
   width: min(360px, 100%);
-  padding: 20px;
+  margin: auto;
+  padding: 16px;
   overflow: hidden;
   border-radius: 22px;
   background: linear-gradient(168deg, rgba(17, 22, 35, 0.97), rgba(5, 7, 13, 0.99));
@@ -1333,7 +1366,7 @@ button:focus-visible {
 
 .pp-sheet-kicker {
   display: block;
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--pp-a);
@@ -1361,7 +1394,7 @@ button:focus-visible {
 }
 
 .pp-pause-score span {
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--pp-faint);
@@ -1377,7 +1410,7 @@ button:focus-visible {
 
 .pp-pause-score small {
   margin-left: auto;
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-muted);
 }
 
@@ -1393,10 +1426,13 @@ button:focus-visible {
 }
 
 .pp-toggle-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 43px;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 0;
+  cursor: pointer;
   border-bottom: 1px solid rgba(255, 255, 255, 0.045);
 }
 
@@ -1425,17 +1461,28 @@ button:focus-visible {
 }
 
 .pp-toggle-copy strong {
-  font-size: 9.5px;
+  font-size: var(--pp-fs-md);
   font-weight: 700;
 }
 
 .pp-toggle-copy small {
-  overflow: hidden;
-  font-size: 7px;
-  line-height: 1.3;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.35;
   color: var(--pp-faint);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.pp-switch-input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .pp-switch {
@@ -1447,7 +1494,13 @@ button:focus-visible {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
   transition: background 160ms ease, border-color 160ms ease;
+}
+
+.pp-switch-input:focus-visible ~ .pp-switch {
+  outline: 2px solid var(--pp-a);
+  outline-offset: 3px;
 }
 
 .pp-switch-knob {
@@ -1488,7 +1541,7 @@ button:focus-visible {
   height: 45px;
   border-radius: 11px;
   border: 1px solid transparent;
-  font-size: 10px;
+  font-size: var(--pp-fs-md);
   font-weight: 800;
   letter-spacing: 0.04em;
   transition: transform 110ms ease, filter 140ms ease;
@@ -1516,11 +1569,11 @@ button:focus-visible {
 }
 
 .pp-control-hint {
-  margin: 9px 0 0;
+  margin: 7px 0 0;
   font-family: var(--pp-mono);
-  font-size: 6.5px;
-  line-height: 1.55;
-  letter-spacing: 0.02em;
+  font-size: var(--pp-fs-xs);
+  line-height: 1.4;
+  letter-spacing: 0;
   color: var(--pp-faint);
   text-align: center;
 }
@@ -1553,7 +1606,7 @@ button:focus-visible {
   border-radius: 999px;
   color: #08060f;
   background: linear-gradient(90deg, var(--pp-c), var(--pp-b));
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 900;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1569,7 +1622,7 @@ button:focus-visible {
 }
 
 .pp-final-score span {
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--pp-faint);
@@ -1593,13 +1646,13 @@ button:focus-visible {
   gap: 6px;
   margin-top: 5px;
   font-family: var(--pp-mono);
-  font-size: 7.5px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-muted);
 }
 
 .pp-result-high span {
   font-family: var(--pp-font);
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.13em;
   color: var(--pp-faint);
@@ -1624,19 +1677,17 @@ button:focus-visible {
 }
 
 .pp-result-stat span {
-  overflow: hidden;
-  font-size: 5.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   color: var(--pp-faint);
-  text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .pp-result-stat strong {
   font-family: var(--pp-mono);
-  font-size: 11px;
+  font-size: var(--pp-fs-sm);
   color: var(--pp-ink);
 }
 
@@ -1660,7 +1711,7 @@ button:focus-visible {
 }
 
 .pp-unlock-label {
-  font-size: 5.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--pp-a);
@@ -1668,7 +1719,7 @@ button:focus-visible {
 }
 
 .pp-unlock-table {
-  font-size: 12px;
+  font-size: var(--pp-fs-sm);
   color: var(--pp-c);
 }
 
@@ -1676,7 +1727,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8.5px;
+  font-size: var(--pp-fs-sm);
   color: var(--pp-ink);
 }
 
@@ -1699,17 +1750,20 @@ button:focus-visible {
 .pp-result-actions .pp-btn {
   flex: 1;
   padding: 0 8px;
-  font-size: 9px;
+  font-size: var(--pp-fs-md);
 }
 
 .pp-link-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  margin-top: 11px;
-  font-size: 7px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 8px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--pp-muted);
   text-transform: uppercase;
 }
@@ -1767,9 +1821,9 @@ button:focus-visible {
 
 .pp-dialog-close {
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   color: var(--pp-muted);
 }
 
@@ -1805,7 +1859,7 @@ button:focus-visible {
 
 .pp-records-section h3 {
   margin: 0 0 7px;
-  font-size: 7px;
+  font-size: var(--pp-fs-sm);
   font-weight: 800;
   letter-spacing: 0.17em;
   color: var(--pp-a);
@@ -1832,7 +1886,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
 }
 
@@ -1842,7 +1896,7 @@ button:focus-visible {
 
 .pp-score-card-head strong {
   font-family: var(--pp-mono);
-  font-size: 11px;
+  font-size: var(--pp-fs-sm);
   color: var(--pp-c);
 }
 
@@ -1857,13 +1911,13 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-faint);
 }
 
 .pp-score-mode b {
   font-family: var(--pp-mono);
-  font-size: 7.5px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-muted);
 }
 
@@ -1884,20 +1938,18 @@ button:focus-visible {
 }
 
 .pp-stat-cell span {
-  overflow: hidden;
-  font-size: 5.5px;
+  font-size: var(--pp-fs-xs);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   color: var(--pp-faint);
-  text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .pp-stat-cell strong {
   overflow: hidden;
   font-family: var(--pp-mono);
-  font-size: 9px;
+  font-size: var(--pp-fs-sm);
   color: var(--pp-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1943,12 +1995,12 @@ button:focus-visible {
 }
 
 .pp-achievement-copy strong {
-  font-size: 8.5px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
 }
 
 .pp-achievement-copy > span {
-  font-size: 6.8px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.35;
   color: var(--pp-faint);
 }
@@ -1964,9 +2016,9 @@ button:focus-visible {
 
 .pp-achievement-progress {
   flex: 0 0 auto;
-  max-width: 54px;
+  max-width: 68px;
   font-family: var(--pp-mono);
-  font-size: 6px;
+  font-size: var(--pp-fs-xs);
   line-height: 1.3;
   color: var(--pp-faint);
   text-align: right;
@@ -1997,9 +2049,10 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-height: 42px;
+  min-height: 48px;
+  padding: 4px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.045);
-  font-size: 9px;
+  font-size: var(--pp-fs-md);
   font-weight: 700;
   color: var(--pp-ink);
   text-align: left;
@@ -2028,7 +2081,7 @@ button:focus-visible {
 .pp-settings-note {
   margin: 12px 0 0;
   font-family: var(--pp-mono);
-  font-size: 6px;
+  font-size: var(--pp-fs-xs);
   letter-spacing: 0.04em;
   color: var(--pp-faint);
   text-align: center;
@@ -2038,7 +2091,7 @@ button:focus-visible {
 
 .pp-howto-lead {
   margin: 2px 0 10px;
-  font-size: 10px;
+  font-size: var(--pp-fs-md);
   line-height: 1.45;
   color: var(--pp-muted);
 }
@@ -2063,13 +2116,13 @@ button:focus-visible {
 .pp-howto-number {
   display: grid;
   place-items: center;
-  width: 17px;
-  height: 17px;
+  width: 22px;
+  height: 22px;
   flex: 0 0 auto;
   margin-top: 1px;
   border-radius: 50%;
   font-family: var(--pp-mono);
-  font-size: 6.5px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-a);
   border: 1px solid var(--pp-a-line);
 }
@@ -2087,12 +2140,12 @@ button:focus-visible {
 }
 
 .pp-howto-row strong {
-  font-size: 9px;
+  font-size: var(--pp-fs-md);
 }
 
 .pp-howto-row p {
   margin: 2px 0 0;
-  font-size: 7.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.45;
   color: var(--pp-muted);
 }
@@ -2108,7 +2161,7 @@ button:focus-visible {
 
 .pp-howto-keyboard strong,
 .pp-howto-tips strong {
-  font-size: 7px;
+  font-size: var(--pp-fs-sm);
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--pp-a);
@@ -2118,7 +2171,7 @@ button:focus-visible {
 .pp-howto-keyboard p,
 .pp-howto-tips p {
   margin: 4px 0 0;
-  font-size: 7.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.45;
   color: var(--pp-muted);
 }
@@ -2134,12 +2187,12 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 19px;
-  padding: 0 5px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
   border-radius: 4px;
   font-family: var(--pp-mono);
-  font-size: 7px;
+  font-size: var(--pp-fs-xs);
   color: var(--pp-ink);
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2172,20 +2225,20 @@ button:focus-visible {
 
 .pp-lock-hero p {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--pp-fs-sm);
   font-weight: 700;
 }
 
 .pp-lock-desc {
   margin: 0;
-  font-size: 8.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.5;
   color: var(--pp-muted);
   text-align: center;
 }
 
 .pp-lock-large {
-  font-size: 8px;
+  font-size: var(--pp-fs-xs);
 }
 
 .pp-lock-large .pp-lock-track {
@@ -2194,7 +2247,7 @@ button:focus-visible {
 
 .pp-confirm p {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.5;
   color: var(--pp-muted);
 }
@@ -2221,7 +2274,7 @@ button:focus-visible {
   transform: translate(-50%, 14px);
   opacity: 0;
   pointer-events: none;
-  font-size: 8.5px;
+  font-size: var(--pp-fs-sm);
   line-height: 1.4;
   color: var(--pp-ink);
   background: rgba(8, 11, 18, 0.94);
@@ -2317,12 +2370,24 @@ button:focus-visible {
 
 /* ------------------------------------------------------------------ responsive */
 
+@media (max-width: 480px) {
+  .pp-version {
+    display: none;
+  }
+  .pp-mode-tab svg {
+    display: none;
+  }
+}
+
 @media (max-width: 360px) {
   .pp-home {
     padding-inline: 11px;
   }
-  .pp-preview-frame {
-    height: clamp(238px, 42vh, 330px);
+  .pp-table-tabs {
+    gap: 3px;
+  }
+  .pp-table-tab {
+    padding-inline: 2px;
   }
   .pp-hero-copy {
     width: min(136px, 38vw);
@@ -2332,16 +2397,16 @@ button:focus-visible {
     font-size: 19px;
   }
   .pp-tagline {
-    font-size: 8.5px;
+    font-size: var(--pp-fs-sm);
   }
   .pp-hero-skill {
     display: none;
   }
   .pp-tab-name {
-    font-size: 8px;
+    font-size: var(--pp-fs-sm);
   }
   .pp-mode-tab {
-    font-size: 7px;
+    font-size: var(--pp-fs-xs);
     gap: 2px;
     padding-inline: 2px;
   }
@@ -2350,7 +2415,7 @@ button:focus-visible {
     height: 12px;
   }
   .pp-play-meta {
-    font-size: 7px;
+    font-size: var(--pp-fs-sm);
   }
   .pp-version {
     display: none;
@@ -2427,7 +2492,7 @@ button:focus-visible {
     height: clamp(112px, 38vh, 160px);
   }
   .pp-preview-caption {
-    font-size: 5.5px;
+    font-size: var(--pp-fs-xs);
   }
   .pp-hero-copy {
     width: min(230px, 34vw);
@@ -2437,14 +2502,14 @@ button:focus-visible {
     font-size: 18px;
   }
   .pp-tagline {
-    font-size: 8px;
+    font-size: var(--pp-fs-sm);
     line-height: 1.35;
   }
   .pp-hero-best {
     margin-top: 2px;
   }
   .pp-hero-best strong {
-    font-size: 13px;
+    font-size: var(--pp-fs-md);
   }
   .pp-hero-skill {
     display: none;
@@ -2461,11 +2526,11 @@ button:focus-visible {
     gap: 3px;
   }
   .pp-tab-name {
-    font-size: 8px;
+    font-size: var(--pp-fs-xs);
   }
   .pp-mode-tab {
     height: 27px;
-    font-size: 7.5px;
+    font-size: var(--pp-fs-xs);
   }
   .pp-cta {
     padding-top: 3px;
@@ -2475,24 +2540,21 @@ button:focus-visible {
     height: 42px;
   }
   .pp-play-text {
-    font-size: 14px;
+    font-size: var(--pp-fs-lg);
   }
   .pp-play-meta {
-    font-size: 6.5px;
+    font-size: var(--pp-fs-sm);
   }
   .pp-home-footer {
     padding-top: 2px;
   }
   .pp-text-button {
-    font-size: 6.5px;
+    font-size: var(--pp-fs-xs);
   }
   .pp-version {
     display: none;
   }
   .pp-mission-strip {
-    display: none;
-  }
-  .pp-table-tag {
     display: none;
   }
   .pp-badge-stack,
@@ -2534,10 +2596,10 @@ button:focus-visible {
   word-break: keep-all;
 }
 .pp-launch-hint strong {
-  font-size: 13px;
+  font-size: var(--pp-fs-md);
   letter-spacing: normal;
   text-transform: none;
 }
-.pp-launch-hint span { font-size: 12px; color: #e2eaf8; }
-.pp-play-meta, .pp-hero-skill { font-size: 12px; line-height: 1.4; color: #cbd8ea; }
+.pp-launch-hint span { font-size: var(--pp-fs-sm); color: #e2eaf8; }
+.pp-play-meta, .pp-hero-skill { font-size: var(--pp-fs-sm); line-height: 1.4; color: #cbd8ea; }
 .pp-play-meta .pp-mode-desc { opacity: 1; }

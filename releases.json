@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 38,
-    "contentSha256": "aedf473df04e28265f842511384df8fed25fe570c665079aa669f7d251669c7f"
+    "sequence": 39,
+    "contentSha256": "a205a1c1d0651870f7274870056232d21dcfc0d2cb8fff9ee30a70a6e13f5c2d"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4750,6 +4750,67 @@
             "tables.js": "c4c2feb76a03105136dc54b5fc89723ce340412450e9559a8f344c355e62feb9"
           },
           "icon": "apps/com.sobabear.pocketpinball/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-23T14:23:21.107Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketpinball",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Bigger, easier-to-read text across the menus and play screen, plus roomier touch targets on every button, tab and switch.",
+            "ko": "메뉴와 플레이 화면의 글씨를 더 크고 읽기 쉽게 키웠고, 모든 버튼과 탭, 스위치를 누르기 편하게 넓혔어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/01-home.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/02-neon-arcade.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/03-multiball.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/04-deep-space.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/05-cyber-city.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/06-ancient-temple.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/07-pause.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/08-result.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/09-records.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/10-how-to-play.webp",
+            "apps/com.sobabear.pocketpinball/1.0.2/screenshots/11-home-all-tables.webp"
+          ],
+          "package": {
+            "size": 104902,
+            "sha256": "2597f5fb40e1394f09bbcbf15e870674ca545ad899f89efcf088774b890fd2fa",
+            "unpackedSize": 415408,
+            "files": 19
+          },
+          "fileHashes": {
+            "app.css": "4c6854ca86664f49124a78b36408ebddf0eb128e695faaf9af3151de5faddbe0",
+            "app.js": "abfc7e540f6ca3f38a73bfd9e13def67562a427be1d44428e1b4a96b591744f9",
+            "art.js": "08c81f6d443a13877790858a47745ca25c1995be6f98770963efbfb607db6b7b",
+            "audio.js": "1431eddea05904f84c316244acbcabd5435476d1bb3c4823bfdae44f684a3d5e",
+            "game.js": "891062f8fec98f2c33377c85a9e3bf800d155632fe19065c0ab3b65022370113",
+            "icon.svg": "e0651330bf644c7b9c19f46c53419ad912e5b7e2e3a9340408f501b56495a250",
+            "index.html": "35d22cd30b7705176ddca74223cd600d44a3efdc503af020eea66c48ecd83bd6",
+            "input.js": "53ae0d63700080584adb45b0dee6b2ca04ef3295b762333f0757a34cff4f8a24",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "7babd5f098b8914823d5719ebc09b78112ba4cbd07f97d01b5a85a3566a3c5a3",
+            "physics.js": "c2b6b6e01e713b1eb4271d587d79cebcc25d631d2b1083099ecd925790236935",
+            "profile.js": "3493dbdeee3387ca7a6e407ee614bf35c6db6f689f0d3a0ca6e5ca5a1d86d549",
+            "render.js": "3db58b8cbf8742b85f9aa88b79c24e21f1b8d3ae2e66e9ce0962dea426bac9fc",
+            "shots.js": "d50e2254a64244b06f9961af07adfbdc3823e9b69356df0dd3e84088fa200677",
+            "strings.js": "7e66a70368bef718b14e87da455620d8a8a6cfe8230859309148604e132d9101",
+            "table.js": "9880251b032034d6c6ff66e11991a6160c239a0f2e4a3a3ddefb8276f4199ab7",
+            "tables.js": "c4c2feb76a03105136dc54b5fc89723ce340412450e9559a8f344c355e62feb9"
+          },
+          "icon": "apps/com.sobabear.pocketpinball/1.0.2/web/icon.svg"
         }
       ]
     },

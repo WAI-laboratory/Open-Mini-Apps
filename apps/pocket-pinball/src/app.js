@@ -560,7 +560,7 @@ function renderHome() {
         icon('help', 15),
         t('howToPlay'),
       ),
-      h('span', { class: 'pp-version' }, `v1.0.1 · ${t('offline')}`),
+      h('span', { class: 'pp-version' }, `v1.0.2 · ${t('offline')}`),
       h(
         'button',
         { type: 'button', class: 'pp-text-button', onclick: () => {
@@ -615,8 +615,8 @@ function startGame(tableId, mode, force = false) {
   app.screen = 'game';
   renderGameShell();
   requestAnimationFrame(() => {
-    resizeGameplay();
     syncHud(0, true);
+    resizeGameplay();
   });
   handleGameEvents(app.game.drainEvents(), { initial: true });
   audio.setTheme(app.game.table.audio);
@@ -647,7 +647,6 @@ function renderGameShell() {
     tap();
     pauseGame();
   }, 'pp-pause-button');
-  const tableTag = h('span', { class: 'pp-table-tag' }, `${tableName(table)} · ${modeLabel(app.mode)}`);
   const ballLabel = h('span', { class: 'pp-ball-label' }, t('ballUpper'));
   const dots = [0, 1, 2].map(() => h('i'));
   const extra = h('span', { class: 'pp-ball-extra' });
@@ -688,21 +687,24 @@ function renderGameShell() {
       h(
         'div',
         { class: 'pp-score-block' },
-        h('span', { class: 'pp-label' }, t('score')),
+        h(
+          'div',
+          { class: 'pp-score-top' },
+          h('span', { class: 'pp-label' }, t('score')),
+          h('div', { class: 'pp-hi-row' }, h('span', null, t('hi')), hiValue),
+        ),
         scoreValue,
-        h('div', { class: 'pp-hi-row' }, h('span', null, t('hi')), hiValue),
-        tableTag,
       ),
       h(
         'div',
         { class: 'pp-hud-side' },
-        pauseButton,
         h(
           'div',
           { class: 'pp-side-meta' },
           h('div', { class: 'pp-mult-badge' }, h('span', { class: 'pp-mult-label' }, t('multiplier')), multValue),
           ballRow,
         ),
+        pauseButton,
       ),
     ),
     h(
@@ -1331,25 +1333,28 @@ function buildPauseOverlay() {
 }
 
 function toggleRow(iconName, label, hint, checked, onChange) {
-  const button = h('button', {
-    type: 'button',
-    class: `pp-switch${checked ? ' is-on' : ''}`,
+  const switchVisual = h('span', { class: `pp-switch${checked ? ' is-on' : ''}`, 'aria-hidden': 'true' }, h('span', { class: 'pp-switch-knob' }));
+  const input = h('input', {
+    type: 'checkbox',
+    class: 'pp-switch-input',
     role: 'switch',
     'aria-checked': checked ? 'true' : 'false',
     'aria-label': label,
-  }, h('span', { class: 'pp-switch-knob' }));
-  button.addEventListener('click', () => {
-    const next = button.getAttribute('aria-checked') !== 'true';
-    button.setAttribute('aria-checked', next ? 'true' : 'false');
-    button.classList.toggle('is-on', next);
+    checked,
+  });
+  input.addEventListener('change', () => {
+    const next = input.checked;
+    input.setAttribute('aria-checked', next ? 'true' : 'false');
+    switchVisual.classList.toggle('is-on', next);
     onChange(next);
   });
   return h(
-    'div',
+    'label',
     { class: 'pp-toggle-row' },
+    input,
     h('span', { class: 'pp-toggle-icon' }, icon(iconName, 17)),
     h('span', { class: 'pp-toggle-copy' }, h('strong', null, label), h('small', null, hint)),
-    button,
+    switchVisual,
   );
 }
 
@@ -1795,9 +1800,9 @@ function howToDiagram() {
     make('path', { d: 'M264 116h8', stroke: 'rgba(255,255,255,0.7)', 'stroke-width': 3, 'stroke-linecap': 'round' }),
     make('path', { d: 'M42 72c18-14 28-4 18 8s-26 0-18-8Z', fill: 'none', stroke: 'var(--pp-b)', 'stroke-opacity': 0.55 }),
     make('path', { d: 'M278 44c-16-12-26-3-16 8s25 0 16-8Z', fill: 'none', stroke: 'var(--pp-a)', 'stroke-opacity': 0.55 }),
-    make('text', { x: 72, y: 78, fill: 'rgba(255,255,255,0.45)', 'font-size': 8, 'font-family': 'system-ui' }, 'FLIP'),
-    make('text', { x: 222, y: 78, fill: 'rgba(255,255,255,0.45)', 'font-size': 8, 'font-family': 'system-ui' }, 'FLIP'),
-    make('text', { x: 266, y: 138, fill: 'rgba(255,255,255,0.45)', 'font-size': 8, 'font-family': 'system-ui' }, 'LAUNCH'),
+    make('text', { x: 72, y: 78, fill: 'rgba(255,255,255,0.45)', 'font-size': 11, 'font-family': 'system-ui' }, 'FLIP'),
+    make('text', { x: 222, y: 78, fill: 'rgba(255,255,255,0.45)', 'font-size': 11, 'font-family': 'system-ui' }, 'FLIP'),
+    make('text', { x: 304, y: 138, fill: 'rgba(255,255,255,0.45)', 'font-size': 11, 'font-family': 'system-ui', 'text-anchor': 'end' }, 'LAUNCH'),
   );
   return svg;
 }

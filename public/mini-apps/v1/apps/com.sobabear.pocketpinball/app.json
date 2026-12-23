@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.pocketpinball",
   "slug": "pocket-pinball",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Pocket Pinball",
     "ko": "포켓 핀볼"
@@ -15,8 +15,8 @@
     "ko": "두 엄지로 즐기는 진짜 핀볼 물리. 네온 아케이드의 신스웨이브 레인, 딥 스페이스의 블랙홀, 사이버 시티의 데이터 고속도로, 고대 신전의 보물 함정까지 네 개의 오리지널 테이블에서 공을 튕기고, 받아 내고, 노려 치세요. 레인을 점등하고 드롭 타깃을 모두 쓰러뜨리고 스피너를 돌려 배수를 쌓고 멀티볼을 터뜨리세요. 미션, 스킬 샷, 잭팟, 로컬 최고 점수가 있어요. 클래식, 타임 어택, 서바이벌, 젠 모드를 지원해요. 모든 테이블과 사운드, 조명은 기기에서 생성되며 다운로드, 계정, 광고 없이 오프라인으로 즐길 수 있어요."
   },
   "releaseNotes": {
-    "en": "Larger launch instructions and a flipper tip as the ball enters play.",
-    "ko": "발사 안내를 키우고 공이 출발할 때 화면 양쪽을 눌러 튕기는 방법을 알려 줘요."
+    "en": "Bigger, easier-to-read text across the menus and play screen, plus roomier touch targets on every button, tab and switch.",
+    "ko": "메뉴와 플레이 화면의 글씨를 더 크고 읽기 쉽게 키웠고, 모든 버튼과 탭, 스위치를 누르기 편하게 넓혔어요."
   },
   "category": "games",
   "tags": [
@@ -47,20 +47,20 @@
   "icon": {
     "symbol": "gamecontroller.fill",
     "tint": "#00E5FF",
-    "url": "apps/com.sobabear.pocketpinball/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.pocketpinball/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/01-home.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/02-neon-arcade.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/03-multiball.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/04-deep-space.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/05-cyber-city.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/06-ancient-temple.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/07-pause.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/08-result.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/09-records.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/10-how-to-play.webp",
-    "apps/com.sobabear.pocketpinball/1.0.1/screenshots/11-home-all-tables.webp"
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/01-home.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/02-neon-arcade.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/03-multiball.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/04-deep-space.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/05-cyber-city.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/06-ancient-temple.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/07-pause.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/08-result.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/09-records.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/10-how-to-play.webp",
+    "apps/com.sobabear.pocketpinball/1.0.2/screenshots/11-home-all-tables.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -78,13 +78,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-23T14:23:21.107Z",
   "package": {
-    "url": "apps/com.sobabear.pocketpinball/1.0.1/package.zip",
-    "size": 104669,
-    "sha256": "7ca13f00b030bef672830f7cfdbd841ed31708e8a05eb1817e33a51d889dc2be",
-    "unpackedSize": 413232,
+    "url": "apps/com.sobabear.pocketpinball/1.0.2/package.zip",
+    "size": 104902,
+    "sha256": "2597f5fb40e1394f09bbcbf15e870674ca545ad899f89efcf088774b890fd2fa",
+    "unpackedSize": 415408,
     "files": 19
   },
-  "webUrl": "apps/com.sobabear.pocketpinball/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketpinball/1.0.2/web/index.html"
 }
