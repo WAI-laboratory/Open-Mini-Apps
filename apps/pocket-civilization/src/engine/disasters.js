@@ -12,6 +12,31 @@ export const DISASTER_KINDS = Object.freeze([
   'rain', 'snow', 'drought', 'lightning', 'wildfire', 'flood', 'earthquake', 'meteor', 'volcano',
 ]);
 
+/**
+ * Visual-only padding added to a disaster effect's radius. Damage radii keep
+ * the base radius; renderers that draw inside the damaged area must subtract
+ * this padding with disasterDamageRadius() instead of guessing the margin.
+ */
+export const DISASTER_EFFECT_PADDING = Object.freeze({
+  wildfire: 2,
+  flood: 1,
+  earthquake: 2,
+  meteor: 4,
+  volcano: 3,
+});
+
+/** Effect radius stored on the visual effect entry (damage radius + padding). */
+export function disasterEffectRadius(type, damageRadius) {
+  return damageRadius + (DISASTER_EFFECT_PADDING[type] || 0);
+}
+
+/** Base radius that actually receives human/animal/building damage. */
+export function disasterDamageRadius(type, effectRadius) {
+  const radius = Number(effectRadius);
+  const base = Number.isFinite(radius) && radius > 0 ? radius : 0;
+  return Math.max(0, base - (DISASTER_EFFECT_PADDING[type] || 0));
+}
+
 function addEffect(world, type, x, y, radius, duration, intensity = 1) {
   world.effects.push({
     id: world.nextId++,
@@ -240,7 +265,7 @@ export function applyDisaster(world, type, x, y, options = {}) {
   }
   if (type === 'wildfire') {
     const started = ignite(world, x, y, radius);
-    addEffect(world, 'wildfire', x, y, radius + 2, 70);
+    addEffect(world, 'wildfire', x, y, disasterEffectRadius('wildfire', radius), 70);
     markDisaster(world, x, y, radius + 2, 'wildfire');
     settleEvent(world, 'wildfire', x, y, 0, 0, source);
     world.stats.disasters += 1;
@@ -267,7 +292,7 @@ export function applyDisaster(world, type, x, y, options = {}) {
     deaths = hurtHumans(world, x, y, radius, 5, 22);
     hurtAnimals(world, x, y, radius, 10, 35);
     buildings = damageBuildings(world, x, y, radius, 40);
-    addEffect(world, 'flood', x, y, radius + 1, 90);
+    addEffect(world, 'flood', x, y, disasterEffectRadius('flood', radius), 90);
     markDisaster(world, x, y, radius + 1, 'flood');
     settleEvent(world, 'flood', x, y, deaths, buildings, source);
     world.stats.disasters += 1;
@@ -287,7 +312,7 @@ export function applyDisaster(world, type, x, y, options = {}) {
         world.vegetation[index] = Math.round(world.vegetation[index] * 0.4);
       }
     }
-    addEffect(world, 'earthquake', x, y, radius + 2, 45);
+    addEffect(world, 'earthquake', x, y, disasterEffectRadius('earthquake', radius), 45);
     markDisaster(world, x, y, radius + 1, 'earthquake');
     settleEvent(world, 'earthquake', x, y, deaths, buildings, source);
     world.stats.disasters += 1;
@@ -300,7 +325,7 @@ export function applyDisaster(world, type, x, y, options = {}) {
     buildings = damageBuildings(world, x, y, radius + 1, 150);
     crater(world, x, y, Math.max(2, Math.floor(radius * 0.7)));
     ignite(world, x, y, radius);
-    addEffect(world, 'meteor', x, y, radius + 4, 60);
+    addEffect(world, 'meteor', x, y, disasterEffectRadius('meteor', radius), 60);
     markDisaster(world, x, y, radius + 2, 'meteor');
     settleEvent(world, 'meteor', x, y, deaths, buildings, source);
     world.stats.disasters += 1;
@@ -330,7 +355,7 @@ export function applyDisaster(world, type, x, y, options = {}) {
     }
     refreshWaterDistance(world);
     ignite(world, x, y, radius + 1);
-    addEffect(world, 'volcano', x, y, radius + 3, 120);
+    addEffect(world, 'volcano', x, y, disasterEffectRadius('volcano', radius), 120);
     markDisaster(world, x, y, radius + 2, 'volcano');
     settleEvent(world, 'volcano', x, y, deaths, buildings, source);
     world.stats.disasters += 1;

@@ -6,7 +6,7 @@ import {
   seasonOf, yearOf, forageValue, woodValue, stoneValue, ironValue, fishValue,
 } from './engine/terrain.js';
 import {
-  ANIMAL_INFO, activeKingdoms, ageOf, humanAt, animalAt, buildingAt,
+  ANIMAL_INFO, activeKingdoms, ageOf,
   settlementAt, distance, livingHumans,
 } from './engine/entities.js';
 import {
@@ -18,9 +18,12 @@ import { TECH_KEYS, TECH_INFO, totalTech, militaryStrength, eraCounts } from './
 import { warsFor, allianceCount, peaceYears, relationSummary } from './engine/diplomacy.js';
 import { challengeStatus, CHALLENGE_IDS } from './engine/challenges.js';
 import { generateWorld, worldTypeLabel, findStartSpots } from './engine/worldgen.js';
-import { drawHomestead, drawVillager } from './engine/sprites.js';
+import { drawHomestead, drawVillagerPortrait, loadArt, artVersion, artReady } from './engine/sprites.js';
+import { villagerPortraitKey } from './engine/villager-art.js';
 import { createScenario, createObservationWorld, SCENARIOS, SCENARIO_KEYS } from './engine/scenarios.js';
-import { applyPower, beginStroke, endStroke, undoTerrain, canUndo, TERRAIN_POWERS } from './engine/powers.js';
+import {
+  applyPower, beginStroke, brushTiles, combineErasePreviews, endStroke, erasePreview, undoTerrain, canUndo, TERRAIN_POWERS,
+} from './engine/powers.js';
 import { stepWorld, runTicks, warmObservationWorld } from './engine/sim.js';
 import { birthsInLastYear, recordHistory, eventsFor, takeSnapshot } from './engine/history.js';
 import { animalCounts } from './engine/ecosystem.js';
@@ -29,11 +32,16 @@ import {
   validateWorldGraph,
 } from './engine/serialize.js';
 import { WorldRenderer, OVERLAY_IDS, overlayStops, worldEraName, formatPopulation } from './engine/renderer.js';
+import { TRADE_PALETTE } from './engine/trade-layout.js';
 import { MapController } from './engine/input.js';
 
 const t = createI18n(STRINGS);
 document.documentElement.lang = t.locale;
 document.title = t('title');
+// One color source for canvas and CSS legend (both themes use the map palette).
+const routeStyle = document.documentElement.style;
+routeStyle.setProperty('--pc-route-halo', TRADE_PALETTE.trade.base.halo);
+routeStyle.setProperty('--pc-route-core', TRADE_PALETTE.trade.base.core);
 const fmt = new Intl.NumberFormat(t.locale);
 const number = (value) => fmt.format(Math.round(Number.isFinite(value) ? value : 0));
 const decimal = (value, places = 1) => (Number.isFinite(value) ? value.toFixed(places) : '0');
@@ -252,6 +260,7 @@ let seenCompleted = new Set(Object.keys(world.challenges?.completed || {}));
 let lastTickerText = '';
 let lastLegendSignature = '';
 let lastTraySignature = '';
+let villageGuideOpen = false;
 let settingsSaveTimer = 0;
 let introShown = settings.seenIntro;
 let mounted = false;
@@ -360,13 +369,15 @@ function buildShell() {
   ui.village = villagePanel();
   const bottom = h('div', { class: 'pc-bottom' }, ui.village, legend, tray, ticker, simbar, dock);
   const hint = h('div', { class: 'pc-hint', role: 'status' });
-  stage = h('div', { class: 'pc-stage' }, canvas, h('div', { class: 'pc-vignette' }), top, sceneBadge, bottom, hint);
+  const eraseStatus = h('div', { class: 'pc-sr-only pc-erase-status', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
+  stage = h('div', { class: 'pc-stage' }, canvas, h('div', { class: 'pc-vignette' }), top, sceneBadge, bottom, hint, eraseStatus);
   render(root, stage);
 
   ui.menuButton = menuButton;
   ui.worldName = worldName;
   ui.overlayButton = overlayButton;
   ui.top = top;
+  ui.bottom = bottom;
   ui.stats = stats;
   ui.clock = top.querySelector('.pc-clock');
   ui.season = top.querySelector('.pc-season');
@@ -382,6 +393,7 @@ function buildShell() {
   ui.pause = simbar.querySelector('.pc-pause');
   ui.dock = dock;
   ui.hint = hint;
+  ui.eraseStatus = eraseStatus;
   ui.statPeople = stats.querySelector('[data-stat="people"] strong');
   ui.statSettlements = stats.querySelector('[data-stat="settlements"] strong');
   ui.statKingdoms = stats.querySelector('[data-stat="kingdoms"] strong');
@@ -403,12 +415,18 @@ function buildShell() {
     const height = stage.clientHeight;
     const camera = renderer.getCamera();
     renderer.resize(width, height);
+    syncViewInsets();
     renderer.setCamera(camera);
     if (canvas.width && canvas.height) paintChrome();
   };
   if (typeof ResizeObserver !== 'undefined') {
     const observer = new ResizeObserver(() => resize());
     observer.observe(stage);
+    // Panel height changes only re-measure insets; they must never re-clamp or
+    // re-target the camera, otherwise opening the tray could make the map jump.
+    const panelObserver = new ResizeObserver(() => syncViewInsets());
+    if (ui.bottom) panelObserver.observe(ui.bottom);
+    if (ui.top) panelObserver.observe(ui.top);
   }
   window.addEventListener('resize', resize);
   window.addEventListener('keydown', onKeyDown);
@@ -449,7 +467,7 @@ function makeController() {
     onTap: (x, y) => handleMapTap(x, y),
     onPaintStart: (x, y) => beginPaint(x, y),
     onPaintMove: (x, y) => continuePaint(x, y),
-    onPaintEnd: () => endPaint(),
+    onPaintEnd: (reason) => endPaint(reason),
     onCameraChange: (camera) => {
       settings.camera = camera;
       saveSettingsSoon();
@@ -487,12 +505,28 @@ function installWorld(nextWorld, options = {}) {
   settings.brush = state.brush;
   state.speed = SPEEDS.some((entry) => entry.value === settings.speed) ? settings.speed : 1;
   state.paused = false;
+  painting = false;
+  paintingPower = null;
+  eraseGesture = null;
+  eraseStatusText = '';
+  renderer.eraseOverlay = null;
+  if (ui.eraseStatus) ui.eraseStatus.textContent = '';
+  if (ui.hint) ui.hint.removeAttribute('aria-live');
+  if (ui.trayStatusText) ui.trayStatusText.textContent = trayStatusMessage();
   renderer.setWorld(world);
   renderer.showLabels = settings.showLabels !== false;
   renderer.reducedMotion = Boolean(settings.reduceMotion);
   renderer.setOverlay(state.overlay);
   controller.setTool(null);
+  renderer.setTool(null);
   controller.setBrush(state.brush);
+  closeSheet(false);
+  lastTickerText = '';
+  lastLegendSignature = '';
+  lastTraySignature = '';
+  ui.worldName.replaceChildren(h('span', { class: 'pc-kicker' }, t('title')), h('strong', {}, world.name));
+  // Refresh the HUD panels first so camera limits use the real post-install insets.
+  paintChrome(true);
   const camera = options.freshView ? null : validateCamera(options.camera !== undefined ? options.camera : settings.camera);
   if (camera) {
     renderer.setCamera(camera);
@@ -502,12 +536,7 @@ function installWorld(nextWorld, options = {}) {
     focusInitial();
   }
   settings.camera = renderer.getCamera();
-  closeSheet(false);
-  lastTickerText = '';
-  lastLegendSignature = '';
-  lastTraySignature = '';
-  ui.worldName.replaceChildren(h('span', { class: 'pc-kicker' }, t('title')), h('strong', {}, world.name));
-  paintChrome(true);
+  paintChrome();
   renderer.render(performance.now());
   saveSettingsSoon();
   if (!options.silent) saveAutosave(true);
@@ -530,12 +559,22 @@ function villagePanel() {
     ui[type + 'Link'] = (entity, note) => {
       button.hidden = !entity;
       if (!entity) return;
-      if (button.dataset.id !== String(entity.id)) {
+      const art = artVersion();
+      const uniform = type === 'human' ? (world.maps.kingdoms.get(entity.kingdomId)?.color || null) : null;
+      const portraitKey = type === 'human' ? villagerPortraitKey(entity, uniform, art) : null;
+      const artChanged = button.dataset.art !== String(art);
+      const lookChanged = type === 'human' && button.dataset.portrait !== portraitKey;
+      if (button.dataset.id !== String(entity.id) || artChanged || lookChanged) {
         button.dataset.id = entity.id;
+        button.dataset.art = String(art);
+        if (type === 'human') button.dataset.portrait = portraitKey;
         const ctx = portrait.getContext('2d');
         ctx.clearRect(0, 0, 40, 40);
-        if (type === 'human') drawVillager(ctx, entity, 20, 20, 38);
-        else drawHomestead(ctx, 'house', 20, 20, 39);
+        if (type === 'human') {
+          drawVillagerPortrait(ctx, entity, 20, 36, 34, uniform);
+        } else {
+          drawHomestead(ctx, 'house', 21, 21, 37);
+        }
       }
       if (name.textContent === entity.name && details.textContent === note) return;
       name.textContent = entity.name;
@@ -544,8 +583,28 @@ function villagePanel() {
     };
     return button;
   });
-  ui.villageNote = h('p', {}, t('villageLife'));
-  return h('section', { class: 'pc-village', hidden: true }, ui.villageNote, ...buttons);
+  const note = h('p', { class: 'pc-village-note', hidden: true }, t('villageLife'));
+  const guideButton = h('button', {
+    type: 'button',
+    class: 'pc-village-guide-btn',
+    'aria-expanded': 'false',
+    'aria-label': t('villageGuideShow'),
+    title: t('villageGuideShow'),
+    onclick: () => {
+      villageGuideOpen = !villageGuideOpen;
+      note.hidden = !villageGuideOpen;
+      guideButton.setAttribute('aria-expanded', String(villageGuideOpen));
+      const label = t(villageGuideOpen ? 'villageGuideHide' : 'villageGuideShow');
+      guideButton.setAttribute('aria-label', label);
+      guideButton.title = label;
+      guideButton.replaceChildren(ic(villageGuideOpen ? 'close' : 'help', 15));
+      syncViewInsets();
+    },
+  }, ic('help', 15));
+  ui.villageNote = note;
+  ui.villageGuideButton = guideButton;
+  const cards = h('div', { class: 'pc-village-cards' }, ...buttons);
+  return h('section', { class: 'pc-village', hidden: true }, note, h('div', { class: 'pc-village-row' }, cards, guideButton));
 }
 
 function updateVillage() {
@@ -587,15 +646,29 @@ function focusInitial() {
   const settlement = world.settlements.find((candidate) => candidate.alive && candidate.capital)
     || world.settlements.find((candidate) => candidate.alive);
   if (settlement) {
-    renderer.centerOn(settlement.x, settlement.y + 3, 26);
+    renderer.centerOn(settlement.x, settlement.y + 1.2, 26);
     return;
   }
   const humans = livingHumans(world);
   if (humans.length) {
-    renderer.centerOn(humans[0].x, humans[0].y + 3, 22);
+    renderer.centerOn(humans[0].x, humans[0].y + 1.2, 22);
     return;
   }
   renderer.centerOn(world.size / 2, world.size / 2, Math.max(renderer.minZoom() * 1.15, 4));
+}
+
+/** Measures the real top/bottom HUD panels so the camera uses the visible map area. */
+function syncViewInsets() {
+  if (!stage || !renderer) return;
+  const stageRect = stage.getBoundingClientRect();
+  if (!stageRect.height) return;
+  const topRect = ui.top?.getBoundingClientRect();
+  const bottomRect = ui.bottom?.getBoundingClientRect();
+  const badgeRect = ui.scenarioBadge && !ui.scenarioBadge.hidden ? ui.scenarioBadge.getBoundingClientRect() : null;
+  let top = topRect ? Math.max(0, Math.round(topRect.bottom - stageRect.top)) : 0;
+  if (badgeRect) top = Math.max(top, Math.round(badgeRect.bottom - stageRect.top));
+  const bottom = bottomRect ? Math.max(0, Math.round(stageRect.bottom - bottomRect.top)) : 0;
+  renderer.setViewInsets({ top, bottom });
 }
 
 function setSpeed(value) {
@@ -631,7 +704,9 @@ function frame(now) {
   if (!mounted) return;
   const delta = Math.min(220, now - lastFrame);
   lastFrame = now;
-  if (!state.paused && world) {
+  // Holding the eraser freezes simulation time without touching pause/speed;
+  // the held interval is dropped, never replayed as a catch-up burst.
+  if (!state.paused && world && !eraseGesture) {
     accumulator += (delta / 1000) * (SPEED_TPS[state.speed] || 4);
     const steps = Math.min(6, Math.floor(accumulator));
     if (steps > 0) {
@@ -769,7 +844,8 @@ function paintChrome(force = false) {
   inspectButton.classList.toggle('active', !state.tool);
   inspectButton.setAttribute('aria-pressed', !state.tool ? 'true' : 'false');
   const scenarioName = world.scenarioId ? scenarioNameFor(world.scenarioId) : '';
-  if (scenarioName) {
+  const showScenarioBadge = Boolean(scenarioName) && world.name !== scenarioName;
+  if (showScenarioBadge) {
     ui.scenarioBadge.hidden = false;
     ui.scenarioBadge.querySelector('.pc-scenario-name').textContent = scenarioName;
   } else {
@@ -780,15 +856,24 @@ function paintChrome(force = false) {
   paintTicker();
   paintLegend();
   updateVillage();
-  ui.hint.hidden = !ui.village.hidden;
+  // Hint stays for tools/empty maps; analytical overlays use the legend instead
+  // of floating a second panel over the map.
+  ui.hint.hidden = !state.tool && (state.overlay !== 'natural' || !ui.village.hidden);
   const hint = state.tool ? t(`power.${state.tool}`) : t(people ? 'tapToInspect' : 'emptyMap');
-  const hintText = state.tool ? `${hint} · ${DRAG_POWERS.has(state.tool) ? t('brushHint') : t('tapPowerHint')}` : hint;
+  const eraseText = eraseGesture ? eraseAnnouncementText() : '';
+  const hintText = state.tool
+    ? (eraseText || `${hint} · ${DRAG_POWERS.has(state.tool) ? t('brushHint') : t('tapPowerHint')}`)
+    : hint;
+  syncEraseStatus(eraseText);
   if (ui.hint.textContent !== hintText) {
     ui.hint.textContent = hintText;
     ui.hint.classList.remove('fading');
     clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => ui.hint.classList.add('fading'), 9000);
+    if (!eraseGesture) hintTimer = setTimeout(() => ui.hint.classList.add('fading'), 9000);
   }
+  if (eraseGesture) ui.hint.setAttribute('aria-live', 'off');
+  else if (ui.hint.getAttribute('aria-live') === 'off') ui.hint.removeAttribute('aria-live');
+  syncViewInsets();
 }
 
 function paintTicker() {
@@ -861,6 +946,7 @@ function chooseCategory(category) {
   state.trayOpen = true;
   if (state.tool && !POWER_GROUPS[category].includes(state.tool)) state.tool = null;
   controller.setTool(state.tool);
+  renderer.setTool(state.tool);
   paintChrome();
 }
 
@@ -870,6 +956,7 @@ function setTool(tool) {
   state.tool = next;
   controller.setTool(next);
   controller.setBrush(state.brush);
+  renderer.setTool(next);
   renderer.setBrush(next ? state.brush : 0);
   if (next && !POWER_GROUPS[state.category].includes(next)) {
     const found = CATEGORY_ORDER.find((category) => POWER_GROUPS[category].includes(next));
@@ -885,6 +972,13 @@ function traySignature() {
   return `${state.trayOpen}|${state.category}|${state.tool}|${state.brush}|${state.animalKind}|${canUndo(world)}|${world.undoStack.length}`;
 }
 
+function trayStatusMessage() {
+  if (eraseGesture) return eraseAnnouncementText();
+  return state.tool
+    ? `${t(`power.${state.tool}`)} · ${DRAG_POWERS.has(state.tool) ? t('brushHint') : t('tapPowerHint')}`
+    : t('tapToInspect');
+}
+
 function paintTray() {
   const tray = ui.tray;
   if (!tray) return;
@@ -892,6 +986,7 @@ function paintTray() {
   tray.hidden = !state.trayOpen;
   stage.classList.toggle('pc-tray-open', state.trayOpen);
   if (!state.trayOpen) {
+    ui.trayStatusText = null;
     tray.replaceChildren();
     return;
   }
@@ -966,11 +1061,19 @@ function paintTray() {
     );
     tray.append(brushRow);
   }
+  const statusText = h('span', {}, trayStatusMessage());
+  ui.trayStatusText = statusText;
   const status = h('div', { class: 'pc-tray-status' },
     h('span', { class: 'pc-status-dot' }),
-    h('span', {}, state.tool ? `${t(`power.${state.tool}`)} · ${DRAG_POWERS.has(state.tool) ? t('brushHint') : t('tapPowerHint')}` : t('tapToInspect')),
+    statusText,
   );
   tray.append(status);
+}
+
+function undoTerrainWithPriority() {
+  const stroke = world.undoStack[world.undoStack.length - 1];
+  if (stroke?.tiles) renderer.markChunksForTiles([...stroke.tiles.keys()]);
+  return undoTerrain(world);
 }
 
 function doUndo() {
@@ -978,7 +1081,7 @@ function doUndo() {
     toast(t('nothingToUndo'));
     return;
   }
-  undoTerrain(world);
+  undoTerrainWithPriority();
   renderer.invalidateAll();
   toast(t('undo'));
   paintChrome();
@@ -986,69 +1089,222 @@ function doUndo() {
 
 // MARK: - Map gestures and god powers
 
+function insideWorld(x, y) {
+  return Number.isFinite(x) && Number.isFinite(y)
+    && x >= 0 && y >= 0 && x < world.size && y < world.size;
+}
+
 function handleMapTap(x, y) {
   state.lastInteractionAt = performance.now();
   cameraFlight = null;
+  if (!insideWorld(x, y)) return;
   const selection = pickAt(x, y);
   if (!selection) return;
   openSelection(selection);
 }
 
 function pickAt(x, y) {
-  const hud = Math.floor(y) * world.size + Math.floor(x);
-  const human = humanAt(world, x, y, Math.min(1.6, 15 / renderer.camera.zoom));
-  if (human) return { type: 'human', id: human.id };
+  if (!insideWorld(x, y)) return null;
+  // Reverse draw order: topmost visible object wins (roof, resident, animal).
+  const object = renderer.pickObject(x, y);
+  if (object) return object;
   const tx = Math.max(0, Math.min(world.size - 1, Math.floor(x)));
   const ty = Math.max(0, Math.min(world.size - 1, Math.floor(y)));
-  const building = buildingAt(world, tx, ty);
-  if (building) return { type: 'building', id: building.id };
   const settlement = settlementAt(world, x, y, 3.1);
   if (settlement) return { type: 'settlement', id: settlement.id };
-  const animal = animalAt(world, x, y, 1.4);
-  if (animal) return { type: 'animal', id: animal.id };
-  if (hud >= 0 && hud < world.size * world.size) return { type: 'tile', x: tx, y: ty, index: hud };
-  return null;
+  const index = ty * world.size + tx;
+  return { type: 'tile', x: tx, y: ty, index };
 }
 
 let painting = false;
 let paintingPower = null;
+let eraseGesture = null;
+let eraseStatusText = '';
 let lastPaintAt = 0;
 
+function eraseAnnouncementText() {
+  if (!eraseGesture?.preview) return '';
+  const preview = eraseGesture.preview;
+  return t('eraseRelease', {
+    buildings: preview.buildings.length,
+    people: preview.humans.length,
+    animals: preview.animals.length,
+  });
+}
+
+function syncEraseStatus(text = eraseAnnouncementText()) {
+  if (text !== eraseStatusText) {
+    eraseStatusText = text;
+    if (ui.eraseStatus && ui.eraseStatus.textContent !== text) ui.eraseStatus.textContent = text;
+    if (ui.hint && eraseGesture && ui.hint.textContent !== text) {
+      ui.hint.textContent = text;
+      ui.hint.classList.remove('fading');
+      clearTimeout(hintTimer);
+    }
+  }
+  // The tray status is visible while the default tool panel is open. It is
+  // plain text (no extra role/aria-live), so the single sr-only status region
+  // remains the only live announcement containing the target counts.
+  if (ui.trayStatusText) {
+    const label = eraseGesture ? text : trayStatusMessage();
+    if (ui.trayStatusText.textContent !== label) ui.trayStatusText.textContent = label;
+  }
+}
+
+function setEraseOverlay() {
+  if (!eraseGesture) {
+    renderer.eraseOverlay = null;
+    syncEraseStatus('');
+    return;
+  }
+  // Keep one overlay object per gesture so renderer.drawBrush can record the
+  // last actually-painted point count and frozen brush without losing it when
+  // a queued move updates the overlay before the next render.
+  const overlay = eraseGesture.overlay;
+  overlay.points = eraseGesture.points;
+  overlay.preview = eraseGesture.preview;
+  renderer.eraseOverlay = overlay;
+  syncEraseStatus();
+}
+
+function pushErasePoint(x, y) {
+  if (!eraseGesture) return;
+  const last = eraseGesture.points[eraseGesture.points.length - 1];
+  if (last && Math.hypot(last.x - x, last.y - y) < 0.02) return;
+  eraseGesture.points.push({ x, y });
+  // The press-time brush stays frozen for the whole gesture.
+  eraseGesture.preview = combineErasePreviews(
+    eraseGesture.preview,
+    erasePreview(world, x, y, eraseGesture.brush),
+  );
+  setEraseOverlay();
+}
+
+function toastPowerResult(result) {
+  if (!result) return;
+  const message = result.ok === false ? `feedback.${result.message}` : `feedback.${result.message || 'powerApplied'}`;
+  const translated = t(message, result.params || {});
+  toast(translated === message ? t('feedback.powerApplied') : translated);
+}
+
 function beginPaint(x, y) {
-  if (!state.tool) return;
+  if (!state.tool) return false;
   if (painting && world.activeStroke) endStroke(world);
+  painting = false;
+  paintingPower = null;
+  if (eraseGesture) {
+    eraseGesture = null;
+    renderer.eraseOverlay = null;
+    syncEraseStatus('');
+  }
+  // A stroke or power must start inside the world; touches on the surrounding
+  // sea/letterbox never alter the nearest edge column or create undo history.
+  if (!insideWorld(x, y)) return false;
   painting = true;
   paintingPower = state.tool;
+  if (paintingPower === 'erase') {
+    // Erase predicts its targets while pressed and commits only the displayed
+    // path on release; the brush size and world state are frozen for the hold.
+    lastPaintAt = performance.now();
+    eraseGesture = {
+      brush: state.brush,
+      points: [{ x, y }],
+      preview: erasePreview(world, x, y, state.brush),
+      overlay: {
+        points: [],
+        preview: null,
+        drawnPoints: null,
+        drawnBrush: null,
+      },
+    };
+    setEraseOverlay();
+    paintChrome();
+    return true;
+  }
   if (TERRAIN_POWERS.has(paintingPower)) beginStroke(world, paintingPower);
   applyPowerAt(x, y, true);
+  return true;
 }
 
 function continuePaint(x, y) {
   if (!painting || !paintingPower) return;
   if (!DRAG_POWERS.has(paintingPower)) return;
+  if (!insideWorld(x, y)) return;
+  if (paintingPower === 'erase') {
+    pushErasePoint(x, y);
+    return;
+  }
   const now = performance.now();
   if (now - lastPaintAt < 45) return;
   lastPaintAt = now;
   applyPowerAt(x, y, false);
 }
 
-function endPaint() {
+function endPaint(reason = 'up') {
   if (!painting) return;
-  if (world.activeStroke) endStroke(world);
+  const wasErase = paintingPower === 'erase';
+  if (!wasErase && world.activeStroke) endStroke(world);
   painting = false;
   paintingPower = null;
+  if (wasErase) {
+    const gesture = eraseGesture;
+    const cancelled = reason === 'cancel';
+    let drawnPoints = gesture?.overlay?.drawnPoints ?? null;
+    let drawnBrush = gesture?.overlay?.drawnBrush ?? null;
+    if (!cancelled && gesture && drawnPoints == null) {
+      // A very fast tap can release before any animation frame painted its
+      // preview. Try to draw that first preview on the live game canvas so
+      // the shown targets and applied targets still match.
+      try {
+        renderer.render(performance.now());
+      } catch {
+        // No draw record after a render failure: leave the world untouched.
+      }
+      drawnPoints = gesture.overlay?.drawnPoints ?? null;
+      drawnBrush = gesture.overlay?.drawnBrush ?? null;
+    }
+    eraseGesture = null;
+    renderer.eraseOverlay = null;
+    let applied = 0;
+    if (!cancelled && gesture && Number.isFinite(drawnPoints) && drawnPoints > 0) {
+      // Apply only the points and frozen brush that were actually painted for
+      // this gesture. A gesture that never drew a preview (for example it left
+      // the map before the first frame, or the forced render failed/returned
+      // early) must not erase anything.
+      const count = Math.min(gesture.points.length, drawnPoints);
+      const brush = drawnBrush == null ? gesture.brush : drawnBrush;
+      let people = 0;
+      let animals = 0;
+      let lastResult = null;
+      for (let i = 0; i < count; i += 1) {
+        const point = gesture.points[i];
+        const result = applyPower(world, 'erase', point.x, point.y, { brush, kind: state.animalKind });
+        renderer.markEditedArea(point.x, point.y, brush, 'erase');
+        lastResult = result;
+        applied += 1;
+        people += result?.params?.people || 0;
+        animals += result?.params?.animals || 0;
+      }
+      if (applied > 0) {
+        toastPowerResult({ ...(lastResult || { ok: true, message: 'erased' }), params: { animals, people } });
+        recordHistory(world, false);
+      }
+    }
+    syncEraseStatus('');
+    if (applied > 0) renderer.invalidateAll();
+    paintChrome();
+    return;
+  }
   renderer.invalidateAll();
   paintChrome();
 }
 
 function applyPowerAt(x, y, first) {
-  if (!paintingPower) return;
+  if (!paintingPower) return null;
+  if (!insideWorld(x, y)) return null;
   const result = applyPower(world, paintingPower, x, y, { brush: state.brush, kind: state.animalKind });
-  if (first) {
-    const message = result.ok === false ? `feedback.${result.message}` : `feedback.${result.message || 'powerApplied'}`;
-    const translated = t(message, result.params || {});
-    toast(translated === message ? t('feedback.powerApplied') : translated);
-  }
+  if (DRAG_POWERS.has(paintingPower)) renderer.markEditedArea(x, y, state.brush, paintingPower);
+  if (first) toastPowerResult(result);
   recordHistory(world, false);
   if (first) paintChrome();
 }
@@ -2285,6 +2541,9 @@ makeController();
 renderer.setOverlay(state.overlay);
 renderer.showLabels = settings.showLabels !== false;
 renderer.reducedMotion = Boolean(settings.reduceMotion);
+ui.worldName.replaceChildren(h('span', { class: 'pc-kicker' }, t('title')), h('strong', {}, world.name));
+// Render the chrome once so inset measurement includes the village cards.
+paintChrome(true);
 const initialCamera = validateCamera(settings.camera);
 if (initialCamera) renderer.setCamera(initialCamera);
 else focusInitial();
@@ -2294,13 +2553,15 @@ if (world.mode === 'observe') {
   if (settlement) renderer.centerOn(settlement.x, settlement.y, Math.max(renderer.minZoom() * 2.3, 7));
 }
 controller.setBrush(state.brush);
+renderer.setTool(null);
 renderer.setBrush(0);
-ui.worldName.replaceChildren(h('span', { class: 'pc-kicker' }, t('title')), h('strong', {}, world.name));
-paintChrome(true);
+paintChrome();
 renderer.render(performance.now());
 mounted = true;
 requestAnimationFrame(frame);
 host.ready();
+// Local sprite atlases load after the first frame; the fallback art draws meanwhile.
+loadArt();
 if (!introShown) {
   settings.seenIntro = true;
   saveSettingsSoon();
@@ -2312,6 +2573,7 @@ setTimeout(() => saveAutosave(true), 1400);
 window.__pocketCivilization = {
   getWorld: () => world,
   getRenderer: () => renderer,
+  artReady: () => artReady('trees') && artReady('terrain') && artReady('village'),
   install: (next) => installWorld(next, { fit: false }),
   scenario: (id) => {
     const next = createScenario(id);
@@ -2320,8 +2582,9 @@ window.__pocketCivilization = {
     installWorld(next, { freshView: true });
     return next;
   },
-  observe: (seed) => {
-    const next = createObservationWorld({ seed });
+  observe: (seed, options = {}) => {
+    const opts = typeof options === 'number' ? { size: options } : (options || {});
+    const next = createObservationWorld({ seed, ...opts });
     warmObservationWorld(next, 2);
     next.name = defaultWorldName(seed || next.seedText, 'continents');
     installWorld(next, { freshView: true });
@@ -2337,6 +2600,16 @@ window.__pocketCivilization = {
   setPaused: (value) => { state.paused = Boolean(value); paintChrome(); },
   select: (selection) => { renderer.setSelection(selection); openSelection(selection); },
   save: () => saveCopy(),
+  serialize: () => serializeWorld(world, { name: world.name }),
+  parse: (payload) => deserializeWorld(payload).world,
+  brushTiles: (target, x, y, brush) => brushTiles(target, x, y, brush),
+  erasePreview: (x, y, brush) => erasePreview(world, x, y, brush == null ? state.brush : brush),
+  applyPower: (id, x, y, options = {}) => {
+    const result = applyPower(world, id, x, y, options);
+    if (DRAG_POWERS.has(id)) renderer.markEditedArea(x, y, options.brush || 1, id);
+    return result;
+  },
+  undoTerrain: () => undoTerrainWithPriority(),
   openOverlays,
   openChronicle,
   openKingdom: (id) => openKingdomSheet(id),

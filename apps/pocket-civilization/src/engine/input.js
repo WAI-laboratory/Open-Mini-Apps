@@ -22,11 +22,25 @@ export class MapController {
   }
 
   setTool(tool) {
+    // Finishing through stopPaint commits any in-progress terrain stroke to
+    // undo history before the new tool/category takes over.
+    this.stopPaint();
     this.tool = tool;
     this.painting = false;
     this.panning = false;
     this.pointers.clear();
     this.pinch = null;
+    this.clearHover();
+  }
+
+  clearHover() {
+    if (this.renderer.hover != null) this.renderer.hover = null;
+    this.callbacks.onHover?.(null);
+  }
+
+  insideMap(world) {
+    const size = this.renderer.world?.size || 0;
+    return world.x >= 0 && world.y >= 0 && world.x < size && world.y < size;
   }
 
   setBrush(brush) {
@@ -40,10 +54,7 @@ export class MapController {
     this.onPointerCancel = (event) => this.pointerUp(event, true);
     this.onWheel = (event) => this.wheel(event);
     this.onContext = (event) => event.preventDefault();
-    this.onLeave = () => {
-      this.renderer.hover = null;
-      this.callbacks.onHover?.(null);
-    };
+    this.onLeave = () => this.clearHover();
     this.canvas.addEventListener('pointerdown', this.onPointerDown);
     this.canvas.addEventListener('pointermove', this.onPointerMove);
     this.canvas.addEventListener('pointerup', this.onPointerUp);
@@ -71,6 +82,7 @@ export class MapController {
     this.touched();
     if (this.pointers.size === 2) {
       this.stopPaint();
+      this.clearHover();
       this.panning = false;
       const values = [...this.pointers.values()];
       const mid = { x: (values[0].x + values[1].x) / 2, y: (values[0].y + values[1].y) / 2 };
@@ -88,9 +100,17 @@ export class MapController {
     this.lastPaint = point;
     this.lastPaintAt = performance.now();
     if (this.tool) {
+      if (!this.insideMap(world)) {
+        this.painting = false;
+        this.clearHover();
+        return;
+      }
       this.painting = true;
+      this.renderer.hover = world;
+      this.callbacks.onHover?.(world);
       this.callbacks.onPaintStart?.(world.x, world.y, event);
     } else {
+      this.clearHover();
       this.panning = true;
     }
   }
@@ -106,6 +126,7 @@ export class MapController {
     }
     if (this.pointers.size >= 2 && this.pinch) {
       event.preventDefault();
+      this.clearHover();
       const values = [...this.pointers.values()];
       const mid = { x: (values[0].x + values[1].x) / 2, y: (values[0].y + values[1].y) / 2 };
       const dist = Math.max(1, Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y));
@@ -113,19 +134,29 @@ export class MapController {
       const zoom = this.pinch.zoom * (dist / this.pinch.distance);
       camera.zoom = Math.max(this.renderer.minZoom() * 0.85, Math.min(this.renderer.maxZoom(), zoom));
       camera.x = this.pinch.worldAtMid.x - (mid.x - this.renderer.width / 2) / camera.zoom;
-      camera.y = this.pinch.worldAtMid.y - (mid.y - this.renderer.height / 2) / camera.zoom;
+      camera.y = this.pinch.worldAtMid.y - (mid.y - this.renderer.height / 2 - (this.renderer.viewOffsetY || 0)) / camera.zoom;
       this.renderer.setCamera(camera);
       this.callbacks.onCameraChange?.(this.renderer.getCamera());
       return;
     }
     if (this.painting) {
       event.preventDefault();
+      const world = this.renderer.screenToWorld(point.x, point.y);
+      const inside = this.insideMap(world);
+      // Touch painting follows the finger with the exact tile footprint ring.
+      if (inside) {
+        this.renderer.hover = world;
+        this.callbacks.onHover?.(world);
+      } else {
+        this.clearHover();
+      }
       const now = performance.now();
       const distance = this.lastPaint
         ? Math.hypot(point.x - this.lastPaint.x, point.y - this.lastPaint.y)
         : 10;
-      if (distance >= Math.max(4, this.renderer.camera.zoom * 0.35) || now - this.lastPaintAt > 80) {
-        const world = this.renderer.screenToWorld(point.x, point.y);
+      // The eraser reflects every small movement so the shown path cannot
+      // diverge from the release-time application; drawing tools keep latching.
+      if (inside && (this.tool === 'erase' || distance >= Math.max(4, this.renderer.camera.zoom * 0.35) || now - this.lastPaintAt > 80)) {
         this.lastPaint = point;
         this.lastPaintAt = now;
         this.callbacks.onPaintMove?.(world.x, world.y, event);
@@ -150,11 +181,12 @@ export class MapController {
       stored.lastY = point.y;
       return;
     }
-    // Desktop hover for the brush ring.
+    // Desktop hover for the brush ring (only inside the world).
     if (event.pointerType === 'mouse') {
       const world = this.renderer.screenToWorld(point.x, point.y);
-      this.renderer.hover = this.tool ? world : null;
-      this.callbacks.onHover?.(this.tool ? world : null);
+      const hover = this.tool && this.insideMap(world) ? world : null;
+      this.renderer.hover = hover;
+      this.callbacks.onHover?.(hover);
     }
   }
 
@@ -164,9 +196,10 @@ export class MapController {
     this.pointers.delete(event.pointerId);
     if (this.pointers.size < 2) this.pinch = null;
     if (this.painting && stored) {
-      if (!cancelled) this.callbacks.onPaintEnd?.(point.x, point.y);
+      this.callbacks.onPaintEnd?.(cancelled ? 'cancel' : 'up');
       this.painting = false;
       this.panning = false;
+      this.clearHover();
     } else if (this.panning && stored) {
       this.panning = false;
       if (!cancelled && this.moved < 9) {
@@ -174,14 +207,13 @@ export class MapController {
         this.callbacks.onTap?.(world.x, world.y, event);
       }
     }
-    if (!this.tool && this.pointers.size === 0) {
-      this.renderer.hover = null;
-    }
+    if (this.pointers.size === 0) this.clearHover();
   }
 
   stopPaint() {
-    if (this.painting) this.callbacks.onPaintEnd?.(null, null);
+    if (this.painting) this.callbacks.onPaintEnd?.('cancel');
     this.painting = false;
+    this.clearHover();
   }
 
   wheel(event) {
@@ -194,7 +226,7 @@ export class MapController {
     const factor = Math.exp(-event.deltaY * 0.0016);
     camera.zoom = Math.max(this.renderer.minZoom() * 0.85, Math.min(this.renderer.maxZoom(), camera.zoom * factor));
     camera.x = before.x - (point.x - this.renderer.width / 2) / camera.zoom;
-    camera.y = before.y - (point.y - this.renderer.height / 2) / camera.zoom;
+    camera.y = before.y - (point.y - this.renderer.height / 2 - (this.renderer.viewOffsetY || 0)) / camera.zoom;
     this.renderer.setCamera(camera);
     this.callbacks.onCameraChange?.(this.renderer.getCamera());
   }

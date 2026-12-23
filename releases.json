@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 36,
-    "contentSha256": "0af761f1ed2c69eab72f8d2f23e703ffbc8abd1bde0d9441284591916e8b664a"
+    "sequence": 37,
+    "contentSha256": "4f6001c360e578e0d1e3701959b393c035374770987080655ae6b5d3896d91c7"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4412,6 +4412,90 @@
             "strings.js": "a1d88991899f79037b18796406d689cd126733eaa0a4d003fec05fe32f1438e9"
           },
           "icon": "apps/com.sobabear.pocketcivilization/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-23T06:12:42.651Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketcivilization",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "A 2.5D illustrated upgrade: sunlit forests with clearings, ridged snow peaks, roofed hamlets and walled towns with crests. Villagers walk, carry loads and work at their trades; rivers, harbors with moored boats, collision-aware city labels and a compact mobile layout keep every screen readable. Reduced motion now freezes decorative waves, bunting and smoke while keeping fires, weather and powers visible.",
+            "ko": "2.5D 일러스트 그래픽으로 새 단장했어요. 햇빛 드는 숲과 빈터, 능선과 눈 덮인 산, 지붕 있는 마을과 문장이 걸린 성벽 도시가 펼쳐집니다. 주민은 걷고 짐을 나르며 직업별 작업 자세를 갖췄고, 강과 항구의 배, 겹치지 않는 도시 이름표, 더 가벼워진 모바일 화면을 담았어요. 동작 줄이기를 켜면 물결·깃발·연기 장식은 멈추고 불길·날씨·권능 효과는 그대로 보입니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketcivilization/1.0.3/screenshots/0-village.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.3/screenshots/1-living-world.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.3/screenshots/2-god-powers.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.3/screenshots/3-chronicle.webp",
+            "apps/com.sobabear.pocketcivilization/1.0.3/screenshots/4-kingdom.webp"
+          ],
+          "package": {
+            "size": 738757,
+            "sha256": "96d2f0ff16f90e447f6a08dae09c18f94c26ea4939d9f7ccfde7e47990bfc224",
+            "unpackedSize": 1835733,
+            "files": 48
+          },
+          "fileHashes": {
+            "app.css": "aae5bd80f5730a73a0baf6641b18f3228f849ade33280d38776de5fccf2662be",
+            "app.js": "10a849c192938047f35569295b3153a0f6c99547a3f0619370ce2d09fca6545c",
+            "art/terrain.webp": "ea17a6fe0048b0e77c487e5af17c43e1009765a04dc96c2ec31c5ed8de262d36",
+            "art/trees.webp": "0d277246dd6659ed6e9d6940df4c3f95599fe14f75b85fe867f70bd2704dc9f1",
+            "art/village.webp": "afb8c2dd8c3998509b2c4458731cefa6c43e5604e9997e17e70d91129c4e7e24",
+            "engine/agents.js": "9dd3c31c46edb6ca13eadcd69a7881bf4cd5381cb652eeed6d62860f62570a7e",
+            "engine/alpha-mask.js": "010f72b36614fcda4c6048e28d42d1d8b8e78448ffbf610479da7dcaf77254e4",
+            "engine/art-atlas.js": "8f3d694ec76c7e2e819e03b01150756dab76e3c0d19f4b933cf1daeccba88161",
+            "engine/building-art.js": "281b92b4c56ad928fc7cdbb5ae375c02c39a1f9c175fdaa89761242f378bd1be",
+            "engine/buildings.js": "fba3b593e753fe20d35b93b0b20a2d0ae2ed0d6960cc0555c308d421e4104c40",
+            "engine/challenges.js": "bc617cd3cce7113d6ec917b18d368647fc151a5a7908344f7c25a5fc81ad40f7",
+            "engine/diplomacy.js": "7ef25e6f1ae5588411fdd960e55c06d1bfec920df53636d350e144f6981a41dd",
+            "engine/disasters.js": "1062827245b592a6946fc43ee096cd261474f0a424e4fdb338133eba3fa61457",
+            "engine/economy.js": "f1d8f6a9e29f1f2bde53ce73496da1b085e119213e9184073fc670b307eea8f1",
+            "engine/ecosystem.js": "8368b5b322c23a2166353f06b7835701fbc2f8551478ec2c5eeadf27912e8a39",
+            "engine/entities.js": "3ecf54df7379da85daf39a5654ed3cdfd6aa3dd2388d7cc5809b3ceb20c7bcd3",
+            "engine/history.js": "59351540b4ea8362bcb874d93db658400fd90a4083e670dc1270c3ee399e0031",
+            "engine/input.js": "ed620d99aba6659de59cc9848a6c0a7ef33ee78e281c6e83af5342be8bdebdcb",
+            "engine/kingdoms.js": "d2d82b753c397547055effeb95307ef169dfaf17543469224fc3b5a5633a53a0",
+            "engine/map-labels.js": "04075d68b46d040e242b55e1d5a4024433352b26e15be8c1f3a88c995e315f2a",
+            "engine/motion-art.js": "8e0554241759669b11cec26609b7b3fa17c66ad381bfd48889749e21b09fceb5",
+            "engine/names.js": "6f40cd2cbc6dc44bf7f688b4bdaa4e28f0d60b2fa406382215d2ac8d373c9f3a",
+            "engine/pathfinding.js": "c6301000354a0b6591b42833fb04ff80ff3aa71f696010e60eb2aaa25eafb1ba",
+            "engine/powers.js": "dbbdc37ce263764098193829bea724e236694fe0f969236c64e10eac0ae79e77",
+            "engine/renderer.js": "790bf09998ec7e70f1dfca15416934a2355ed6544c8ea0f867cd400e63f12241",
+            "engine/rng.js": "37b00030656350840300677d2899ee2baac99c97e32308dd6b32ad797a0aebe5",
+            "engine/scenarios.js": "1660d717b20d145f101a7a3e1878294c09e0c34f2083b3db2a983b2e520d4fcc",
+            "engine/serialize.js": "fc52c3b9b59ed66b3d5255bf93d9cbae2b847372471b198d603e036bbe6a115c",
+            "engine/settlement-art.js": "e1405adbeb182a6aa5d1f8b5b2fee80549e9f2eea3861b3eabceaf69deb673e9",
+            "engine/settlements.js": "eeff97aa1fa43304490faf80c46d21606c5dc923ceec1ee8841c9ea160a8c929",
+            "engine/sim.js": "85b64807ad510cf467823c76f378a20c421cb236917106f90b6e27075736d811",
+            "engine/spatial.js": "4cd54e3547b9d78ca5281ce595740593bcc39829a9ee59116b260e697b0a9584",
+            "engine/sprites.js": "12709920a899748b48339431770d1c4fe254e1f5b08253d4d690136f59b0e551",
+            "engine/technology.js": "f49266c8018907c473b0fd2d9afbcdecb285df29847c2983d74958094f57e19f",
+            "engine/terrain-art.js": "1a2d551c3ff575b798d67c2b95a912e52b83a2ed2064ac53e252642edaa73df4",
+            "engine/terrain.js": "ef22e35db181021ca61834af33c3acefdc6f5e7d88599869c1b5d4b676bafbd3",
+            "engine/trade-layout.js": "e814f76ebe88bf6b122393eee94e956327219e0a8f74ae8eaf44e231674fca84",
+            "engine/vegetation-art.js": "b0721fd1f6a0534e7c6433f9404a6df8df875aa4b5eb8fdb225136e6551faf1c",
+            "engine/villager-art.js": "9537c714417beda15d7d41099277f7ab2b3734d021f408433a3f2a5f9032f890",
+            "engine/weather-art.js": "16aca226c20c2a22554a7bc13536eb09977d99dcd33ed7771bfa6db06fed4d95",
+            "engine/worldgen.js": "b7f50b77d97f260a6bb6f247375866e496ab518758cb78adef7cfe9347d9c50c",
+            "icon.svg": "9bff38ccbb65fa27c9194865dce8cb3e2769f5dd1f3d1a61ca95bc46e0051ec9",
+            "index.html": "18b481c9c525994d5bbfadffddd73868ee74ac4e8a48ed56c5971a7364a0a396",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "ffb882bd42af306608da6310be6f605029b0669d38d127c0911551bf4ade7eed",
+            "strings.js": "0382d468b29f06a51ebec1fc73d7cbdb5043c75a6e48d46ff2e23f085a741f45"
+          },
+          "icon": "apps/com.sobabear.pocketcivilization/1.0.3/web/icon.svg"
         }
       ]
     },

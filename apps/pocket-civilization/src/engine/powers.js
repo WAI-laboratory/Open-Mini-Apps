@@ -141,7 +141,7 @@ function classifyEditedTile(world, index) {
   }
 }
 
-function brushTiles(world, x, y, brush) {
+export function brushTiles(world, x, y, brush) {
   const cx = Math.floor(x);
   const cy = Math.floor(y);
   const radius = Math.max(0, Math.floor(brush / 2));
@@ -158,45 +158,113 @@ function brushTiles(world, x, y, brush) {
   return out;
 }
 
-function eraseStructures(world, x, y, brush, { humans = true } = {}) {
+/**
+ * Exact tile footprint a tool edits at the starting point. Apply and brush
+ * preview both call this so size-1 planting/fertility (minimum brush 2) and
+ * the river's narrower cross-section match what the player sees.
+ */
+export function powerFootprintTiles(world, id, x, y, brush = 1) {
+  const size = world?.size || 0;
+  if (!size) return [];
   const cx = Math.floor(x);
   const cy = Math.floor(y);
-  const radius = Math.max(1, Math.ceil(brush / 2) + 0.5);
-  const tiles = new Set(brushTiles(world, x, y, brush));
-  for (const building of [...world.buildings]) {
-    if (Math.hypot(building.x + 0.5 - x, building.y + 0.5 - y) > radius) continue;
-    removeBuilding(world, building);
+  if (id === 'river') {
+    const width = Math.max(0, Math.floor(brush / 2));
+    const out = [];
+    for (let dy = -width; dy <= width; dy += 1) {
+      for (let dx = -width; dx <= width; dx += 1) {
+        if (dx * dx + dy * dy > width * width + 0.5) continue;
+        const nx = cx + dx;
+        const ny = cy + dy;
+        if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+        out.push(ny * size + nx);
+      }
+    }
+    return out;
   }
-  for (const index of tiles) {
+  const effective = id === 'trees' || id === 'vegetation' || id === 'fertility'
+    ? Math.max(2, brush)
+    : brush;
+  return brushTiles(world, x, y, effective);
+}
+
+function eraseBrushSize(brush) {
+  return clamp(Math.round(Number(brush) || 1), 1, 7);
+}
+
+/** Entity deletion radius in tiles; differs from the tile footprint (1 tile at size 1). */
+export function eraseEntityRadius(brush = 1) {
+  return Math.max(1, Math.ceil(eraseBrushSize(brush) / 2) + 0.5);
+}
+
+function eraseTargets(world, x, y, brush, { humans = true } = {}) {
+  const size = eraseBrushSize(brush);
+  const radius = eraseEntityRadius(size);
+  const tiles = powerFootprintTiles(world, 'erase', x, y, size);
+  const buildings = [];
+  for (const building of world.buildings) {
+    if (Math.hypot(building.x + 0.5 - x, building.y + 0.5 - y) <= radius) buildings.push(building);
+  }
+  const animals = [];
+  for (const animal of world.animals) {
+    if (animal.alive && Math.hypot(animal.x - x, animal.y - y) <= radius) animals.push(animal);
+  }
+  const people = [];
+  if (humans) {
+    for (const human of world.humans) {
+      if (human.alive && Math.hypot(human.x - x, human.y - y) <= radius) people.push(human);
+    }
+  }
+  return { size, radius, tiles, buildings, animals, humans: people };
+}
+
+/**
+ * Serializable prediction of one eraser tap: tile footprint (cleared ground)
+ * plus the 1.5+ tile entity radius used for buildings, people and animals.
+ */
+export function erasePreview(world, x, y, brush = 1, options = {}) {
+  const targets = eraseTargets(world, x, y, brush, options);
+  return {
+    brush: targets.size,
+    radius: targets.radius,
+    tiles: targets.tiles.slice(),
+    buildings: targets.buildings.map((b) => b.id),
+    humans: targets.humans.map((h) => h.id),
+    animals: targets.animals.map((a) => a.id),
+  };
+}
+
+/** Union of two erasePreview results (used while accumulating a drag path). */
+export function combineErasePreviews(a, b) {
+  if (!a) return { ...b, tiles: b.tiles.slice(), buildings: b.buildings.slice(), humans: b.humans.slice(), animals: b.animals.slice() };
+  const union = (left, right) => [...new Set([...left, ...right])];
+  return {
+    brush: b.brush,
+    radius: b.radius,
+    tiles: union(a.tiles, b.tiles),
+    buildings: union(a.buildings, b.buildings),
+    humans: union(a.humans, b.humans),
+    animals: union(a.animals, b.animals),
+  };
+}
+
+function eraseStructures(world, x, y, brush, { humans = true } = {}) {
+  const targets = eraseTargets(world, x, y, brush, { humans });
+  for (const building of targets.buildings) removeBuilding(world, building);
+  for (const index of targets.tiles) {
     world.roads[index] = 0;
     world.vegetation[index] = 0;
     world.claim[index] = 0;
     world.owner[index] = 0;
   }
-  let animals = 0;
-  for (const animal of world.animals) {
-    if (!animal.alive) continue;
-    if (Math.hypot(animal.x - x, animal.y - y) <= radius) {
-      removeAnimal(world, animal);
-      animals += 1;
-    }
-  }
-  let people = 0;
-  if (humans) {
-    for (const human of world.humans) {
-      if (!human.alive) continue;
-      if (Math.hypot(human.x - x, human.y - y) <= radius) {
-        removeHuman(world, human);
-        people += 1;
-      }
-    }
-  }
+  for (const animal of targets.animals) removeAnimal(world, animal);
+  for (const human of targets.humans) removeHuman(world, human);
+  const animals = targets.animals.length;
+  const people = targets.humans.length;
   world.stats.deaths += people;
   world.revision.structures += 1;
   world.revision.vegetation += 1;
   world.revision.borders += 1;
-  void cx;
-  void cy;
   return { animals, people };
 }
 
@@ -204,7 +272,6 @@ function carveRiver(world, x, y, brush) {
   const rng = world.rng;
   let cx = Math.floor(x);
   let cy = Math.floor(y);
-  const width = Math.max(0, Math.floor(brush / 2));
   const visited = new Set();
   const maxSteps = world.size;
   for (let step = 0; step < maxSteps; step += 1) {
@@ -212,20 +279,13 @@ function carveRiver(world, x, y, brush) {
     const index = cy * world.size + cx;
     if (visited.has(index)) break;
     visited.add(index);
-    for (let dy = -width; dy <= width; dy += 1) {
-      for (let dx = -width; dx <= width; dx += 1) {
-        if (dx * dx + dy * dy > width * width + 0.5) continue;
-        const nx = cx + dx;
-        const ny = cy + dy;
-        if (nx < 0 || ny < 0 || nx >= world.size || ny >= world.size) continue;
-        const neighbor = ny * world.size + nx;
-        if (isLandCode(world.terrain[neighbor]) || world.terrain[neighbor] === TERRAIN.BEACH) {
-          snapshotTile(world, neighbor);
-          world.terrain[neighbor] = TERRAIN.RIVER;
-          world.vegetation[neighbor] = Math.max(18, world.vegetation[neighbor]);
-          world.fertility[neighbor] = Math.min(100, world.fertility[neighbor] + 20);
-          world.elevation[neighbor] = Math.max(102, Math.min(world.elevation[neighbor], 140));
-        }
+    for (const neighbor of powerFootprintTiles(world, 'river', cx + 0.5, cy + 0.5, brush)) {
+      if (isLandCode(world.terrain[neighbor]) || world.terrain[neighbor] === TERRAIN.BEACH) {
+        snapshotTile(world, neighbor);
+        world.terrain[neighbor] = TERRAIN.RIVER;
+        world.vegetation[neighbor] = Math.max(18, world.vegetation[neighbor]);
+        world.fertility[neighbor] = Math.min(100, world.fertility[neighbor] + 20);
+        world.elevation[neighbor] = Math.max(102, Math.min(world.elevation[neighbor], 140));
       }
     }
     if (isWaterCode(world.terrain[index])) break;
@@ -257,10 +317,13 @@ function carveRiver(world, x, y, brush) {
 }
 
 function terrainPower(world, id, x, y, brush) {
-  const tiles = brushTiles(world, x, y, brush);
-  for (const index of tiles) {
-    snapshotTile(world, index);
-    if (id === 'raise') {
+  if (id === 'river') {
+    carveRiver(world, x, y, brush);
+  } else {
+    const tiles = powerFootprintTiles(world, id, x, y, brush);
+    for (const index of tiles) {
+      snapshotTile(world, index);
+      if (id === 'raise') {
       world.elevation[index] = clamp(world.elevation[index] + 16, 0, 255);
       if (world.terrain[index] === TERRAIN.MOUNTAIN || world.elevation[index] > 216) world.terrain[index] = TERRAIN.MOUNTAIN;
       else classifyEditedTile(world, index);
@@ -310,8 +373,6 @@ function terrainPower(world, id, x, y, brush) {
       }
     }
   }
-  if (id === 'river') {
-    carveRiver(world, x, y, brush);
   }
   // Anything new water covers is cleared, and people are moved ashore.
   const water = (index) => isWaterCode(world.terrain[index]);
@@ -492,7 +553,7 @@ export function applyPower(world, id, x, y, options = {}) {
     const count = spawnAnimalsAt(world, x, y, kind, 4 + brush);
     result = { ok: count > 0, message: 'animalsArrived', params: { n: count, kind } };
   } else if (id === 'trees' || id === 'vegetation') {
-    const tiles = brushTiles(world, x, y, Math.max(2, brush));
+    const tiles = powerFootprintTiles(world, id, x, y, brush);
     for (const index of tiles) {
       if (!isLandCode(world.terrain[index])) continue;
       if (id === 'trees') {
@@ -527,7 +588,7 @@ export function applyPower(world, id, x, y, options = {}) {
       result = { ok: true, message: 'blessed', params: { settlement: settlement.name } };
     }
   } else if (id === 'fertility') {
-    const tiles = brushTiles(world, x, y, Math.max(2, brush));
+    const tiles = powerFootprintTiles(world, id, x, y, brush);
     let touched = 0;
     for (const index of tiles) {
       if (!isLandCode(world.terrain[index])) continue;

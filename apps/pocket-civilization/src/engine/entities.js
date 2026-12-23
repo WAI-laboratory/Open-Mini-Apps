@@ -29,6 +29,12 @@ export function clamp(value, min, max) {
   return value < min ? min : value > max ? max : value;
 }
 
+/** Real saves store sex as 'f'/'m'; legacy/art fixtures may spell 'female'/'male'. */
+export function isFemale(human) {
+  const sex = human?.sex;
+  return sex === 'f' || sex === 'female';
+}
+
 export function distance(ax, ay, bx, by) {
   const dx = ax - bx;
   const dy = ay - by;

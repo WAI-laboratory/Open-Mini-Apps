@@ -53,6 +53,8 @@ export const STRINGS = {
     nomads: 'Meet a settler. Watch the group gather food and build a home.',
     emptyMap: 'Choose Life to add people or animals.',
     villageLife: 'Villagers build on their own. Tap a home or meet a resident.',
+    villageGuideShow: 'Show village tip',
+    villageGuideHide: 'Fold village tip',
     supplies: '{people} people · {food} food',
     visit: 'Visit village',
     meet: 'Meet a resident',
@@ -72,6 +74,7 @@ export const STRINGS = {
       rebellion: 'Rebellion', migration: 'Migration', technology: 'Knowledge', erase: 'Erase', inspect: 'Inspect',
     },
     brushHint: 'Drag across the map to shape the world.',
+    eraseRelease: 'Release to erase {buildings} buildings, {people} residents, {animals} animals.',
     tapPowerHint: 'Tap the map to use this power.',
     feedback: {
       powerApplied: 'The world shifts.',
@@ -408,6 +411,8 @@ export const STRINGS = {
     nomads: '주민을 눌러 보세요. 먹을거리를 모으고 집을 짓는 모습을 지켜볼 수 있어요.',
     emptyMap: '생명 메뉴에서 사람이나 동물을 추가하세요.',
     villageLife: '주민들이 스스로 마을을 키워요. 집이나 주민을 눌러 보세요.',
+    villageGuideShow: '마을 안내 보기',
+    villageGuideHide: '마을 안내 접기',
     supplies: '주민 {people}명 · 식량 {food}',
     visit: '마을 살펴보기',
     meet: '주민 만나기',
@@ -427,6 +432,7 @@ export const STRINGS = {
       rebellion: '반란', migration: '이주', technology: '지식', erase: '지우기', inspect: '살펴보기',
     },
     brushHint: '지도를 끌어 세계를 바꿔 보세요.',
+    eraseRelease: '손을 떼면 건물 {buildings}채, 주민 {people}명, 동물 {animals}마리를 지웁니다.',
     tapPowerHint: '지도를 눌러 이 권능을 사용하세요.',
     feedback: {
       powerApplied: '세계가 움직입니다.',
