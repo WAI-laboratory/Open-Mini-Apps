@@ -22,9 +22,18 @@ import {
   averageBiomass,
   generateTerrain,
   isDeepWater,
+  isWater,
   passable,
   tileTemperature,
 } from '../../apps/pocket-evolution/src/sim/terrain.js';
+import {
+  PALETTES,
+  dirtyPixelRect,
+  paintTerrainImage,
+  sampleField,
+  terrainColorAt,
+  terrainGridScale,
+} from '../../apps/pocket-evolution/src/sim/terrain-art.js';
 import {
   TICK_SECONDS,
   addSpecies,
@@ -932,5 +941,174 @@ describe('Pocket Evolution environmental events', () => {
     advance(world, 40);
     expect(world.modifiers.active.length).toBeGreaterThan(0);
     expect(Number.isFinite(world.climate)).toBe(true);
+  });
+});
+
+
+describe('Pocket Evolution terrain art', () => {
+  test('sub-cell resolution is 4x4 by default, falls back to 3x3 for large worlds and stays under 1M pixels', () => {
+    expect(terrainGridScale(112, 208)).toBe(4);
+    expect(112 * 208 * 16).toBeLessThanOrEqual(600000);
+    expect(terrainGridScale(220, 254)).toBe(3);
+    expect(220 * 254 * 16).toBeGreaterThan(600000);
+    for (const [width, height] of [[112, 208], [220, 254], [200, 280], [36, 48]] as const) {
+      const k = terrainGridScale(width, height);
+      expect(width * height * k * k).toBeLessThanOrEqual(1000000);
+      expect(k === 4 || k === 3).toBe(true);
+    }
+    // The largest legal world (56,000 cells) is still within the pixel budget.
+    expect(terrainGridScale(200, 280)).toBe(3);
+    expect(200 * 280 * 9).toBeLessThanOrEqual(1000000);
+  });
+
+  test('sub-cell centre samples classify water and land exactly like isWater across seeds and topologies', () => {
+    const topologies = ['balanced', 'islands', 'desert', 'tundra', 'flooded'];
+    const palette = PALETTES.dark;
+    const out = { r: 0, g: 0, b: 0, water: false };
+    let total = 0;
+    for (const seed of [3, 41, 907]) {
+      for (const topology of topologies) {
+        const world = generateTerrain(48, 64, seed, { topology });
+        for (let y = 0; y < world.height; y += 1) {
+          for (let x = 0; x < world.width; x += 1) {
+            const index = y * world.width + x;
+            terrainColorAt(world, x + 0.5, y + 0.5, palette, out);
+            expect(out.water).toBe(isWater(world, index));
+            total += 1;
+          }
+        }
+      }
+    }
+    expect(total).toBe(3 * 5 * 48 * 64);
+  });
+
+  test('bilinear field sampling returns the exact cell value at cell centres and equal inputs give equal pixels', () => {
+    const a = generateTerrain(48, 64, 1234, { topology: 'islands' });
+    const b = generateTerrain(48, 64, 1234, { topology: 'islands' });
+    for (let y = 0; y < a.height; y += 1) {
+      for (let x = 0; x < a.width; x += 1) {
+        const index = y * a.width + x;
+        expect(sampleField(a.elevation, a.width, a.height, x + 0.5, y + 0.5)).toBe(a.elevation[index]);
+        expect(sampleField(a.moisture, a.width, a.height, x + 0.5, y + 0.5)).toBe(a.moisture[index]);
+        expect(sampleField(a.biomass, a.width, a.height, x + 0.5, y + 0.5)).toBe(a.biomass[index]);
+      }
+    }
+    for (let i = 0; i < 400; i += 1) {
+      const fx = ((i * 37) % 1900) / 40 + 0.013;
+      const fy = ((i * 53) % 2500) / 40 + 0.017;
+      for (const palette of [PALETTES.dark, PALETTES.light]) {
+        const first = terrainColorAt(a, fx, fy, palette);
+        const second = terrainColorAt(b, fx, fy, palette);
+        expect(second).toEqual(first);
+        expect(first.r).toBeGreaterThanOrEqual(0);
+        expect(first.r).toBeLessThanOrEqual(255);
+        expect(first.g).toBeGreaterThanOrEqual(0);
+        expect(first.g).toBeLessThanOrEqual(255);
+        expect(first.b).toBeGreaterThanOrEqual(0);
+        expect(first.b).toBeLessThanOrEqual(255);
+      }
+    }
+  });
+});
+
+describe('Pocket Evolution terrain paint consistency', () => {
+  test('painted sub-cell pixels match terrainColorAt for both themes', () => {
+    for (const topology of ['balanced', 'islands', 'flooded']) {
+      const world = generateTerrain(48, 64, 77, { topology });
+      const k = terrainGridScale(world.width, world.height);
+      const width = world.width * k;
+      const height = world.height * k;
+      for (const palette of [PALETTES.dark, PALETTES.light]) {
+        const data = new Uint8ClampedArray(width * height * 4);
+        const info = paintTerrainImage(world, palette, data);
+        expect(info.width).toBe(width);
+        expect(info.height).toBe(height);
+        for (let i = 0; i < 300; i += 1) {
+          const sx = (i * 29) % width;
+          const sy = (i * 47) % height;
+          const expected = terrainColorAt(world, (sx + 0.5) / k, (sy + 0.5) / k, palette);
+          const offset = (sy * width + sx) * 4;
+          expect([data[offset], data[offset + 1], data[offset + 2], data[offset + 3]]).toEqual([expected.r, expected.g, expected.b, 255]);
+        }
+      }
+    }
+  });
+});
+
+
+describe('Pocket Evolution terrain region painting', () => {
+  test('painting in horizontal strips produces the same pixels as one full paint', () => {
+    const world = generateTerrain(48, 64, 77, { topology: 'islands' });
+    const k = terrainGridScale(world.width, world.height);
+    const width = world.width * k;
+    const height = world.height * k;
+    for (const palette of [PALETTES.dark, PALETTES.light]) {
+      const full = new Uint8ClampedArray(width * height * 4);
+      const strips = new Uint8ClampedArray(width * height * 4);
+      paintTerrainImage(world, palette, full);
+      const bandCount = 8;
+      const rowsPerBand = Math.ceil(height / bandCount);
+      for (let y = 0; y < height; y += rowsPerBand) {
+        const h = Math.min(rowsPerBand, height - y);
+        const info = paintTerrainImage(world, palette, strips, { x: 0, y, width, height: h });
+        expect(info.paintWidth).toBe(width);
+        expect(info.paintHeight).toBe(h);
+      }
+      expect(Buffer.compare(Buffer.from(strips), Buffer.from(full))).toBe(0);
+    }
+  });
+
+  test('painting a sub-rectangle matches the full paint inside and leaves outside pixels untouched', () => {
+    const world = generateTerrain(48, 64, 19, { topology: 'balanced' });
+    const k = terrainGridScale(world.width, world.height);
+    const width = world.width * k;
+    const height = world.height * k;
+    const palette = PALETTES.dark;
+    const full = new Uint8ClampedArray(width * height * 4);
+    paintTerrainImage(world, palette, full);
+    const rect = { x: 37, y: 51, width: 123, height: 77 };
+    const partial = new Uint8ClampedArray(width * height * 4).fill(127);
+    const info = paintTerrainImage(world, palette, partial, rect);
+    expect(info).toMatchObject({ x: rect.x, y: rect.y, paintWidth: rect.width, paintHeight: rect.height });
+    for (let sy = 0; sy < height; sy += 1) {
+      for (let sx = 0; sx < width; sx += 1) {
+        const offset = (sy * width + sx) * 4;
+        const inside = sx >= rect.x && sx < rect.x + rect.width && sy >= rect.y && sy < rect.y + rect.height;
+        if (inside) {
+          expect(partial[offset]).toBe(full[offset]);
+          expect(partial[offset + 1]).toBe(full[offset + 1]);
+          expect(partial[offset + 2]).toBe(full[offset + 2]);
+          expect(partial[offset + 3]).toBe(255);
+        } else {
+          expect(partial[offset]).toBe(127);
+          expect(partial[offset + 1]).toBe(127);
+          expect(partial[offset + 2]).toBe(127);
+          expect(partial[offset + 3]).toBe(127);
+        }
+      }
+    }
+  });
+
+  test('repainting only the brush dirty rect after painting equals a full repaint', () => {
+    const beforeWorld = generateTerrain(48, 64, 13, { topology: 'balanced' });
+    const paintedWorld = generateTerrain(48, 64, 13, { topology: 'balanced' });
+    const k = terrainGridScale(paintedWorld.width, paintedWorld.height);
+    const width = paintedWorld.width * k;
+    const height = paintedWorld.height * k;
+    const palette = PALETTES.dark;
+    const partial = new Uint8ClampedArray(width * height * 4);
+    paintTerrainImage(beforeWorld, palette, partial);
+    expect(paintedWorld.terrainDirtyRect).toBeFalsy();
+    paintWorld(paintedWorld, 'forest', 20, 25, 4, { resample: false });
+    expect(paintedWorld.terrainDirty).toBe(true);
+    expect(paintedWorld.terrainDirtyRect).not.toBeNull();
+    const cellRect = paintedWorld.terrainDirtyRect;
+    expect(cellRect.maxX - cellRect.minX + 1).toBeLessThan(paintedWorld.width / 2);
+    expect(cellRect.maxY - cellRect.minY + 1).toBeLessThan(paintedWorld.height / 2);
+    const pixelRect = dirtyPixelRect(paintedWorld, cellRect, 1);
+    paintTerrainImage(paintedWorld, palette, partial, pixelRect);
+    const full = new Uint8ClampedArray(width * height * 4);
+    paintTerrainImage(paintedWorld, palette, full);
+    expect(Buffer.compare(Buffer.from(partial), Buffer.from(full))).toBe(0);
   });
 });

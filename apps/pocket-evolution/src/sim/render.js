@@ -1,71 +1,21 @@
 /**
  * Pocket Evolution — the microscope.
  *
- * Canvas 2D is enough here: terrain paints at world resolution and is scaled
- * with smoothing, while organisms are small vector creatures in screen space.
+ * Canvas 2D is enough here: terrain paints at k×k sub-cells per tile from
+ * bilinearly sampled climate fields and is scaled with smoothing, while
+ * organisms are small vector creatures in screen space with a 1px outline
+ * and a soft cast shadow.
  * There is no DOM node per organism, no per-frame gradient allocation in the
  * hot path and no simulation work in the renderer. Interpolated positions use
  * the fixed-step accumulator so movement stays smooth at 60 fps.
  */
 
 import { phenotype } from './genome.js';
-import {
-  biomeAt,
-  isDeepWater,
-  isMountain,
-  isWater,
-  terrainCapacity,
-} from './terrain.js';
+import { PALETTES, dirtyPixelRect, paintTerrainImage, terrainGridScale } from './terrain-art.js';
 
-const PALETTES = {
-  dark: {
-    backdrop: '#04070b',
-    backdropTop: '#06131a',
-    deep: [4, 23, 37],
-    water: [12, 63, 82],
-    algae: [28, 103, 87],
-    shore: [123, 111, 72],
-    meadow: [24, 58, 44],
-    forest: [13, 57, 41],
-    scrub: [78, 75, 47],
-    desert: [88, 70, 43],
-    rock: [51, 61, 66],
-    tundra: [48, 73, 78],
-    plant: [88, 232, 160],
-    plantBright: [201, 255, 134],
-    heat: [255, 118, 82],
-    cold: [116, 200, 255],
-    foam: [167, 248, 229],
-    ink: 'rgba(2, 8, 10, 0.55)',
-    label: 'rgba(6, 16, 18, 0.82)',
-    labelInk: '#eafff7',
-    vignette: 'rgba(1, 4, 6, 0.62)',
-    mote: 'rgba(147, 240, 214, 0.5)',
-  },
-  light: {
-    backdrop: '#e7f0eb',
-    backdropTop: '#f4faf6',
-    deep: [72, 137, 163],
-    water: [121, 184, 199],
-    algae: [108, 178, 149],
-    shore: [228, 214, 173],
-    meadow: [191, 219, 177],
-    forest: [133, 188, 154],
-    scrub: [210, 217, 176],
-    desert: [238, 218, 166],
-    rock: [174, 188, 181],
-    tundra: [194, 218, 215],
-    plant: [47, 150, 96],
-    plantBright: [177, 208, 81],
-    heat: [238, 132, 94],
-    cold: [129, 189, 232],
-    foam: [246, 253, 248],
-    ink: 'rgba(10, 38, 31, 0.5)',
-    label: 'rgba(249, 253, 250, 0.9)',
-    labelInk: '#102820',
-    vignette: 'rgba(78, 104, 95, 0.18)',
-    mote: 'rgba(57, 128, 107, 0.32)',
-  },
+const SHADOW_CSS = {
+  dark: 'rgba(0, 0, 0, 0.9)',
+  light: 'rgba(18, 52, 42, 0.9)',
 };
 
 const SHAPE_PATHS = ['teardrop', 'oval', 'dart', 'blob', 'segmented', 'star', 'speck'];
@@ -93,10 +43,16 @@ function rgbString(rgb, alpha = 1) {
     : `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${alpha})`;
 }
 
+const RGB_CACHE = new Map();
+
 function hexToRgb(hex) {
-  const value = parseInt(String(hex).replace('#', ''), 16);
-  if (!Number.isFinite(value)) return [141, 247, 192];
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+  const key = String(hex);
+  const cached = RGB_CACHE.get(key);
+  if (cached) return cached;
+  const value = parseInt(key.replace('#', ''), 16);
+  const rgb = Number.isFinite(value) ? [(value >> 16) & 255, (value >> 8) & 255, value & 255] : [141, 247, 192];
+  RGB_CACHE.set(key, rgb);
+  return rgb;
 }
 
 function lighten(rgb, amount) {
@@ -287,7 +243,7 @@ export function drawSpeciesPreview(canvas, creature, clock = 0) {
   ctx.restore();
 
   // A quiet scientific caption: phenotype facts, not a marketing label.
-  ctx.font = '500 10px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
   ctx.fillStyle = dark ? 'rgba(191, 244, 225, 0.66)' : 'rgba(30, 74, 60, 0.64)';
   const diet = ph.diet;
   ctx.fillText(`${diet.toUpperCase()}  ·  ${ph.mass.toFixed(1)} mass  ·  ${ph.speed.toFixed(0)} mm/s`, 14, cssHeight - 14);
@@ -311,6 +267,11 @@ export function createRenderer(canvas) {
   let lastFrame = 0;
   let terrainAt = 0;
   let lastWorld = null;
+  let terrainNeedsFull = true;
+  let refreshRow = 0;
+  let lastRenderWorldTime = null;
+  const REFRESH_STRIPS = 16;
+  const REFRESH_INTERVAL = 0.26;
   let vignette = null;
   let motes = [];
   let moteSeed = 1;
@@ -400,14 +361,18 @@ export function createRenderer(canvas) {
 
   function setWorld(world) {
     lastWorld = world;
-    terrainCanvas.width = world.width;
-    terrainCanvas.height = world.height;
-    terrainImage = terrainCtx.createImageData(world.width, world.height);
+    const k = terrainGridScale(world.width, world.height);
+    terrainCanvas.width = world.width * k;
+    terrainCanvas.height = world.height * k;
+    terrainImage = terrainCtx.createImageData(world.width * k, world.height * k);
     camera.x = world.width / 2;
     camera.y = world.height / 2;
     camera.zoom = 1;
     clampCamera(world);
     terrainAt = 0;
+    terrainNeedsFull = true;
+    refreshRow = 0;
+    lastRenderWorldTime = null;
     particles = [];
     speciesCache.map = null;
     speciesCache.length = -1;
@@ -477,6 +442,9 @@ export function createRenderer(canvas) {
     theme = value;
     buildVignette();
     terrainAt = 0;
+    terrainNeedsFull = true;
+    refreshRow = 0;
+    lastRenderWorldTime = null;
   }
 
   function setQuality(level) {
@@ -496,91 +464,42 @@ export function createRenderer(canvas) {
   // Terrain paint
   // -------------------------------------------------------------------------
 
+  function ensureTerrainSurface(world) {
+    const k = terrainGridScale(world.width, world.height);
+    const outWidth = world.width * k;
+    const outHeight = world.height * k;
+    let resized = false;
+    if (!terrainImage || terrainImage.width !== outWidth || terrainImage.height !== outHeight || terrainCanvas.width !== outWidth || terrainCanvas.height !== outHeight) {
+      terrainCanvas.width = outWidth;
+      terrainCanvas.height = outHeight;
+      terrainImage = terrainCtx.createImageData(outWidth, outHeight);
+      resized = true;
+    }
+    return { k, outWidth, outHeight, resized };
+  }
+
+  function paintTerrainPatch(world, rect = null) {
+    const surface = ensureTerrainSurface(world);
+    const useRect = surface.resized ? null : rect;
+    const info = paintTerrainImage(world, palette(), terrainImage.data, useRect);
+    if (useRect && info.paintWidth > 0 && info.paintHeight > 0) {
+      terrainCtx.putImageData(terrainImage, 0, 0, info.x, info.y, info.paintWidth, info.paintHeight);
+    } else {
+      terrainCtx.putImageData(terrainImage, 0, 0);
+    }
+    return surface;
+  }
+
+  /** Full terrain repaint (used by tooling and full-dirty transitions). */
   function paintTerrain(world) {
-    if (!terrainImage || terrainImage.width !== world.width || terrainImage.height !== world.height) {
-      terrainCanvas.width = world.width;
-      terrainCanvas.height = world.height;
-      terrainImage = terrainCtx.createImageData(world.width, world.height);
-    }
-    const data = terrainImage.data;
-    const pal = palette();
-    const colors = {
-      deep: pal.deep,
-      water: pal.water,
-      algae: pal.algae,
-      shore: pal.shore,
-      meadow: pal.meadow,
-      forest: pal.forest,
-      scrub: pal.scrub,
-      desert: pal.desert,
-      rock: pal.rock,
-      tundra: pal.tundra,
-      plant: pal.plant,
-      plantBright: pal.plantBright,
-    };
-    const width = world.width;
-    const height = world.height;
-    const seed = world.seed;
-    for (let y = 0; y < height; y += 1) {
-      for (let x = 0; x < width; x += 1) {
-        const index = y * width + x;
-        const elevation = world.elevation[index];
-        const moisture = world.moisture[index];
-        const fertility = world.fertility[index];
-        const heat = world.heat[index];
-        const biomass = world.biomass[index];
-        const capacity = terrainCapacity(world, index);
-        const biome = biomeAt(world, index);
-        let base = colors[biome] || colors.meadow;
-        const water = isWater(world, index);
-        const elevationRatio = elevation / 255;
-        if (water) {
-          const depth = clamp((world.waterLevel - elevationRatio) / 0.28, 0, 1);
-          base = mix(colors.water, colors.deep, depth);
-          if (elevationRatio > world.waterLevel - 0.038) base = mix(base, colors.foam, 0.18);
-          if (capacity > 0 && biomass > 0) {
-            const algae = clamp(biomass / Math.max(1, capacity), 0, 1);
-            base = mix(base, colors.algae, algae * 0.62);
-          }
-        } else {
-          const dry = clamp(1 - moisture / 152, 0, 1);
-          base = mix(base, colors.scrub, dry * 0.32);
-          if (fertility > 142 && moisture > 126) base = mix(base, colors.forest, 0.34);
-          const shore = clamp(1 - Math.abs(elevationRatio - world.waterLevel) / 0.06, 0, 1);
-          if (shore > 0) base = mix(base, colors.shore, shore * 0.56);
-          if (elevationRatio > 0.69) base = mix(base, colors.rock, clamp((elevationRatio - 0.69) * 2.4, 0, 0.46));
-          if (capacity > 0 && biomass > 0) {
-            const plant = clamp(biomass / Math.max(1, capacity), 0, 1.2);
-            base = mix(base, colors.plant, plant * 0.3);
-            if (plant > 0.82) base = mix(base, colors.plantBright, (plant - 0.82) * 0.5);
-          }
-          const speck = hashNoise(x, y, seed + 9);
-          if (speck > 0.86) base = mix(base, colors.plantBright, 0.12);
-          else if (speck < 0.12) base = mix(base, colors.deep, 0.055);
-          const contour = Math.abs(((elevation + 11) % 23) / 23 - 0.5);
-          if (contour < 0.055) base = mix(base, colors.rock, 0.12);
-        }
-        const left = x > 0 ? world.elevation[index - 1] : elevation;
-        const right = x < width - 1 ? world.elevation[index + 1] : elevation;
-        const up = y > 0 ? world.elevation[index - width] : elevation;
-        const down = y < height - 1 ? world.elevation[index + width] : elevation;
-        const slope = (left - right) * 0.0024 + (up - down) * 0.0024;
-        let shade = 0.82 + elevationRatio * 0.25 + slope;
-        if (water) shade = 0.94 + elevationRatio * 0.1;
-        shade = clamp(shade, 0.72, 1.2);
-        if (heat > 0) base = mix(base, pal.heat, (heat / 24) * 0.1);
-        else if (heat < 0) base = mix(base, pal.cold, (-heat / 24) * 0.1);
-        const grain = (hashNoise(x, y, seed) - 0.5) * 12;
-        const offset = index * 4;
-        data[offset] = clamp(base[0] * shade + grain, 0, 255);
-        data[offset + 1] = clamp(base[1] * shade + grain, 0, 255);
-        data[offset + 2] = clamp(base[2] * shade + grain, 0, 255);
-        data[offset + 3] = 255;
-      }
-    }
-    terrainCtx.putImageData(terrainImage, 0, 0);
+    paintTerrainPatch(world, null);
     terrainAt = visualTime;
-    world.terrainDirty = false;
+    terrainNeedsFull = false;
+    refreshRow = 0;
+    if (world) {
+      world.terrainDirty = false;
+      world.terrainDirtyRect = null;
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -779,8 +698,8 @@ export function createRenderer(canvas) {
       ctx.fillStyle = rgbString(lighten(second, 0.12), 0.34);
       ctx.fill();
     }
-    ctx.lineWidth = Math.max(0.4, radius * 0.07);
-    ctx.strokeStyle = theme === 'dark' ? 'rgba(3, 12, 12, 0.38)' : 'rgba(13, 43, 34, 0.28)';
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = pal.organismOutline;
     setBodyPath(ctx, shape, radius * pulse, radius * 0.78 * pulse, wobble, phase);
     ctx.stroke();
     if (org.genome.defense > 0.62 && quality >= 1) {
@@ -846,15 +765,15 @@ export function createRenderer(canvas) {
     ctx.stroke();
     ctx.setLineDash([]);
     const tag = org.tag || `#${org.id}`;
-    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    ctx.font = '600 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
     const textWidth = ctx.measureText(tag).width;
     const x = point.x - textWidth / 2 - 6;
-    const y = point.y - radius - 27;
-    roundedRect(ctx, x, y, textWidth + 12, 17, 8);
+    const y = point.y - radius - 29;
+    roundedRect(ctx, x, y, textWidth + 12, 19, 9);
     ctx.fillStyle = palette().label;
     ctx.fill();
     ctx.fillStyle = palette().labelInk;
-    ctx.fillText(tag, x + 6, y + 12);
+    ctx.fillText(tag, x + 6, y + 13);
     ctx.restore();
   }
 
@@ -875,7 +794,7 @@ export function createRenderer(canvas) {
     ctx.moveTo(x + length, y - 3);
     ctx.lineTo(x + length, y + 3);
     ctx.stroke();
-    ctx.font = '500 9px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    ctx.font = '500 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
     ctx.fillStyle = theme === 'dark' ? '#d9fff2' : '#265847';
     ctx.fillText('1 mm', x, y - 7);
     ctx.restore();
@@ -897,6 +816,31 @@ export function createRenderer(canvas) {
     ctx.restore();
   }
 
+  function drawOrganismShadows(world, alpha) {
+    if (!visibleBuffer.length) return;
+    const pal = palette();
+    ctx.save();
+    ctx.fillStyle = SHADOW_CSS[theme] || SHADOW_CSS.dark;
+    ctx.globalAlpha = pal.organismShadowAlpha || 0.34;
+    ctx.beginPath();
+    for (const org of visibleBuffer) {
+      const t = clamp(alpha, 0, 1);
+      const wx = org.prevX + (org.x - org.prevX) * t;
+      const wy = org.prevY + (org.y - org.prevY) * t;
+      const point = worldToScreen(wx, wy, world);
+      const radius = Math.max(1.6, org.radius * point.scale);
+      if (point.x < -radius * 5 || point.x > view.width + radius * 5 || point.y < -radius * 5 || point.y > view.height + radius * 5) continue;
+      const cx = point.x + radius * 0.18;
+      const cy = point.y + radius * 0.32;
+      const rx = radius * 1.18;
+      const ry = radius * 0.9;
+      ctx.moveTo(cx + rx, cy);
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
   /**
    * Draws one frame.
    * @param {any} world
@@ -914,9 +858,35 @@ export function createRenderer(canvas) {
     const alpha = options.alpha == null ? 1 : clamp(options.alpha, 0, 1);
     const speciesMap = speciesMapFor(world, speciesCache);
 
-    if (!terrainImage || world.terrainDirty || visualTime - terrainAt > 0.26) {
-      paintTerrain(world);
+    const timeAdvanced = lastRenderWorldTime !== null && world.time !== lastRenderWorldTime;
+    if (terrainNeedsFull || !terrainImage) {
+      paintTerrainPatch(world, null);
+      terrainAt = visualTime;
+      terrainNeedsFull = false;
+      refreshRow = 0;
+      world.terrainDirty = false;
+      world.terrainDirtyRect = null;
+    } else if (world.terrainDirty) {
+      const rect = world.terrainDirtyRect ? dirtyPixelRect(world, world.terrainDirtyRect, 1) : null;
+      paintTerrainPatch(world, rect);
+      terrainAt = visualTime;
+      refreshRow = 0;
+      world.terrainDirty = false;
+      world.terrainDirtyRect = null;
+    } else if (timeAdvanced && visualTime - terrainAt > REFRESH_INTERVAL) {
+      const k = terrainGridScale(world.width, world.height);
+      const outWidth = world.width * k;
+      const outHeight = world.height * k;
+      const strips = Math.min(REFRESH_STRIPS, outHeight);
+      const rowsPerStrip = Math.ceil(outHeight / strips);
+      const y = refreshRow * rowsPerStrip;
+      if (y < outHeight) {
+        paintTerrainPatch(world, { x: 0, y, width: outWidth, height: Math.min(rowsPerStrip, outHeight - y) });
+      }
+      refreshRow = (refreshRow + 1) % strips;
+      terrainAt = visualTime;
     }
+    lastRenderWorldTime = world.time;
 
     ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     const pal = palette();
@@ -959,6 +929,7 @@ export function createRenderer(canvas) {
       visibleBuffer.push(org);
     }
     visibleBuffer.sort((a, b) => a.radius - b.radius || a.id - b.id);
+    drawOrganismShadows(world, alpha);
     for (const org of visibleBuffer) drawOrganism(org, world, speciesMap.get(org.speciesId), alpha);
 
     spawnFromWorld(world, speciesMap);
@@ -1048,6 +1019,7 @@ export function createRenderer(canvas) {
     setQuality,
     setSelected,
     render,
+    paintTerrain,
     worldToScreen,
     screenToWorld,
     centerOn,

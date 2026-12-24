@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 40,
-    "contentSha256": "f9a0f44f8daacd8645b8c860dbab513802210d2ca61142f84d3becea5ed019d6"
+    "sequence": 41,
+    "contentSha256": "ac938ea78a79b44b3bf82bb0b0a9ade4178f4baa3ac1abc1a2b12ded3e7c5fb6"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4714,6 +4714,68 @@
             "strings.js": "56cc45a75336bc2f7f92ebe1ca9ed6172b7b3b8da5c92eb1c00aebe444090386"
           },
           "icon": "apps/com.sobabear.pocketevolution/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-24T14:53:38.957Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketevolution",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Explore richer terrain with crisp shorelines and clearer creatures, and read larger labels with easier-to-tap controls.",
+            "ko": "해안선과 생물이 또렷해진 지형을 살펴보고, 더 큰 글씨와 누르기 쉬운 버튼으로 편하게 둘러보세요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/01-onboarding.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/02-living-world.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/03-specimen.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/04-analytics.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/05-traits.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/06-species-creator.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/07-world-tools.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/08-lineage-tree.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/09-challenges.webp",
+            "apps/com.sobabear.pocketevolution/1.0.2/screenshots/10-light.webp"
+          ],
+          "package": {
+            "size": 124189,
+            "sha256": "0c8531e81c10373a61db005ade22c7004d69801f02008ce74fa0b14399993183",
+            "unpackedSize": 470061,
+            "files": 21
+          },
+          "fileHashes": {
+            "app.css": "7665362e149cf8403aba77380b8110e74aeb9ed37fa6bfc0e41c838e74715db6",
+            "app.js": "2758e26f5091f42be387de937040d49c4b48c8b1732e391b392199d39b1b5be2",
+            "icon.svg": "2979a767234c52e48534591bc60d8803d2e56f8fe59853b21fba80e04568fdc3",
+            "icons.js": "ab10f30e7b78742243793be0dd0b6758826b20abf84d7c366b74631ab287601b",
+            "index.html": "1cdf7b39a7df2408a60da607e9fc1a8fc599ccdd6712f9089627265320279141",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "e666cffbfa7b6f2e699944d59909d4aa2b7a4b22b6ac25cfa8647cea308a9582",
+            "sim/analytics.js": "1d2dd4115309a0b23f2d85a68ab75c8b58a579a03d4420d84b9edbdfa5a9ed1b",
+            "sim/challenges.js": "b09dd9920c630ad9dd0e3bc37172de45c15feacd5a7ab2cf200efa40b1f1d909",
+            "sim/events.js": "032d17e66946d9ea8da2869c8a846b4703a4f69da90bdc2961692afd202e77c2",
+            "sim/genome.js": "22ebf8313cd8faa641d2a865cea1fb9091fd1bd363fafab20dfbd3c009092920",
+            "sim/render.js": "bd5abb17524fbd967462f9d8f4f242227956d76da3677237d97fdaa910bee9ef",
+            "sim/rng.js": "823dff9f5f383a82c6c5ecbd93a9e2eb63d40a454dbcd484b3292c336388ae63",
+            "sim/serialize.js": "569b6409b5cbf861b1828a3af2ff5caf42d145f49f712d895992d1117741ea1c",
+            "sim/species.js": "8d9a5f0c18ea77c7f3619e5ab5d9716b1720094f8d03a84289ea4be649ab625a",
+            "sim/terrain-art.js": "0da150f93f772e9368e32ec779a5f6ace354512ea06c29d5d45176c47fc5bfab",
+            "sim/terrain.js": "b35ea86b4bddf863de05801c851d9fdca65c6f276989d4e63763ae95879d120b",
+            "sim/world.js": "0a832bf8e3aad2e69970480111a6115b9000791de298e2d8aa0c1e6b29a87ab2",
+            "strings.js": "56cc45a75336bc2f7f92ebe1ca9ed6172b7b3b8da5c92eb1c00aebe444090386"
+          },
+          "icon": "apps/com.sobabear.pocketevolution/1.0.2/web/icon.svg"
         }
       ]
     },

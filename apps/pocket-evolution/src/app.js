@@ -79,7 +79,7 @@ const t = createI18n(STRINGS);
 document.documentElement.lang = t.locale;
 document.title = t('title');
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.2';
 const STORE_SCHEMA = 1;
 const STORE_KEYS = ['worlds', 'activeWorld', 'settings', 'challengeRecords'];
 const AUTOSAVE_MS = 6500;
@@ -2726,7 +2726,17 @@ function openSpeciesCreator(initialPreset = 'generalist') {
       ),
     );
     render(body, content);
-    requestAnimationFrame(() => refreshPreview());
+    requestAnimationFrame(() => {
+      const strip = body.querySelector('.pe-preset-strip');
+      const active = strip && strip.querySelector('.pe-preset-chip.active');
+      if (strip && active) {
+        const stripBox = strip.getBoundingClientRect();
+        const activeBox = active.getBoundingClientRect();
+        if (activeBox.right > stripBox.right - 16) strip.scrollLeft += activeBox.right - stripBox.right + 16;
+        else if (activeBox.left < stripBox.left + 16) strip.scrollLeft -= stripBox.left - activeBox.left + 16;
+      }
+      refreshPreview();
+    });
   };
 
   build();
@@ -2755,7 +2765,7 @@ function chartColors() {
   return CHART_COLORS[app.theme] || CHART_COLORS.dark;
 }
 
-function prepareCanvas(canvas, cssHeight = 108) {
+function prepareCanvas(canvas, cssHeight = 120) {
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const cssWidth = Math.max(120, canvas.clientWidth || 280);
   canvas.width = Math.round(cssWidth * dpr);
@@ -2766,7 +2776,7 @@ function prepareCanvas(canvas, cssHeight = 108) {
 }
 
 function drawLineChart(canvas, series, options = {}) {
-  const { ctx, width, height } = prepareCanvas(canvas, options.height || 108);
+  const { ctx, width, height } = prepareCanvas(canvas, options.height || 120);
   const colors = chartColors();
   const all = series.flatMap((entry) => entry.points || []);
   if (!all.length) {
@@ -2783,7 +2793,7 @@ function drawLineChart(canvas, series, options = {}) {
   const maxX = Math.max(xRange.max, minX + 0.001);
   const minY = options.fixed ? options.min : yRange.min;
   const maxY = options.fixed ? options.max : yRange.max;
-  const pad = { left: 8, right: 8, top: 10, bottom: 16 };
+  const pad = { left: 8, right: 8, top: 16, bottom: 20 };
   const graphW = width - pad.left - pad.right;
   const graphH = height - pad.top - pad.bottom;
   ctx.clearRect(0, 0, width, height);
@@ -2842,15 +2852,15 @@ function drawLineChart(canvas, series, options = {}) {
     ctx.fill();
   });
   ctx.fillStyle = colors.muted;
-  ctx.font = '500 9px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
-  ctx.fillText(options.xStart || formatElapsed(minX), pad.left, height - 4);
+  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+  ctx.fillText(options.xStart || formatElapsed(minX), pad.left, height - 5);
   const endLabel = options.xEnd || formatElapsed(maxX);
   ctx.textAlign = 'right';
-  ctx.fillText(endLabel, width - pad.right, height - 4);
+  ctx.fillText(endLabel, width - pad.right, height - 5);
   ctx.textAlign = 'left';
   if (options.yLabels) {
     ctx.fillStyle = colors.muted;
-    ctx.fillText(options.yLabels(maxY), pad.left, pad.top - 1);
+    ctx.fillText(options.yLabels(maxY), pad.left, pad.top - 4);
   }
 }
 
@@ -3086,52 +3096,103 @@ function familyTreePanel() {
   return panel;
 }
 
+function fitTreeLabel(ctx, name, suffix, maxWidth) {
+  const full = `${name}${suffix}`;
+  if (ctx.measureText(full).width <= maxWidth) return full;
+  const suffixWidth = ctx.measureText(suffix).width;
+  const tail = '…';
+  const tailWidth = ctx.measureText(tail).width;
+  const available = maxWidth - suffixWidth - tailWidth;
+  if (available < 6) return suffix.trim() || tail;
+  let cut = String(name);
+  while (cut.length > 0 && ctx.measureText(cut).width > available) cut = cut.slice(0, -1);
+  return `${cut || ''}${tail}${suffix}`;
+}
+
 function drawFamilyTree(panel) {
   const canvas = panel._treeCanvas || panel.querySelector?.('.pe-tree-canvas');
   if (!canvas) return;
   const tree = buildSpeciesTree(app.world, { maxNodes: 22 });
   const cssWidth = Math.max(120, canvas.clientWidth || 280);
-  const treeHeight = Math.max(112, Math.min(250, tree.height * (cssWidth / tree.width)));
-  const { ctx, width, height } = prepareCanvas(canvas, treeHeight);
+  const topPad = 26;
+  const rowStep = 42;
+  const byDepth = new Map();
+  for (const node of tree.nodes) {
+    if (!byDepth.has(node.depth)) byDepth.set(node.depth, []);
+    byDepth.get(node.depth).push(node);
+  }
+  const depths = [...byDepth.keys()].sort((a, b) => a - b);
+  const perRow = Math.max(2, Math.floor(cssWidth / 52));
+  const positions = new Map();
+  const rows = [];
+  let rowCursor = 0;
+  for (const depth of depths) {
+    const list = byDepth.get(depth);
+    for (let offset = 0; offset < list.length; offset += perRow) {
+      const chunk = list.slice(offset, offset + perRow);
+      const y = topPad + rowCursor * rowStep;
+      chunk.forEach((node, index) => {
+        const x = ((index + 1) / (chunk.length + 1)) * cssWidth;
+        positions.set(node.id, {
+          x,
+          y,
+          rowIndex: index,
+          spacing: cssWidth / (chunk.length + 1),
+        });
+      });
+      rows.push(chunk);
+      rowCursor += 1;
+    }
+  }
+  const totalRows = Math.max(1, rows.length);
+  const treeHeight = Math.max(156, topPad + (totalRows - 1) * rowStep + 46);
+  const { ctx, width } = prepareCanvas(canvas, treeHeight);
   canvas.style.height = `${treeHeight}px`;
-  ctx.clearRect(0, 0, width, height);
-  const scale = width / tree.width;
+  ctx.clearRect(0, 0, width, treeHeight);
   const colors = chartColors();
+
   ctx.save();
-  ctx.scale(scale, scale);
   for (const edge of tree.edges) {
-    ctx.strokeStyle = hexAlpha(edge.color || colors.accent, 0.34);
-    ctx.lineWidth = 1.2 / scale;
+    const from = positions.get(edge.from);
+    const to = positions.get(edge.to);
+    if (!from || !to) continue;
+    ctx.strokeStyle = hexAlpha(edge.color || colors.accent, 0.4);
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.moveTo(edge.x1, edge.y1);
-    ctx.bezierCurveTo(edge.x1, (edge.y1 + edge.y2) / 2, edge.x2, (edge.y1 + edge.y2) / 2, edge.x2, edge.y2);
+    ctx.moveTo(from.x, from.y);
+    ctx.bezierCurveTo(from.x, (from.y + to.y) / 2, to.x, (from.y + to.y) / 2, to.x, to.y);
     ctx.stroke();
   }
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
   for (const node of tree.nodes) {
+    const pos = positions.get(node.id);
+    if (!pos) continue;
     ctx.beginPath();
-    ctx.arc(node.x, node.y, node.liveCount > 0 ? 6 : 4.2, 0, Math.PI * 2);
+    ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
     ctx.fillStyle = node.extinct ? 'transparent' : node.color;
-    ctx.globalAlpha = node.extinct ? 0.58 : 1;
-    ctx.fill();
+    ctx.globalAlpha = node.extinct ? 0.62 : 1;
+    if (!node.extinct) ctx.fill();
     if (node.extinct) {
       ctx.strokeStyle = node.color;
-      ctx.lineWidth = 1.2 / scale;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-    if (node.liveCount > 0) {
-      ctx.fillStyle = colors.ink;
-      ctx.font = `600 ${8 / scale}px -apple-system, BlinkMacSystemFont, system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText(String(node.liveCount), node.x, node.y + 2.6 / scale);
-    }
+
     if (node.liveCount > 0 || node.depth < 3) {
-      ctx.fillStyle = colors.muted;
-      ctx.font = `500 ${7.2 / scale}px -apple-system, BlinkMacSystemFont, system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      const name = node.name.length > 12 ? `${node.name.slice(0, 11)}…` : node.name;
-      const offset = 15 + (node.rowIndex % 2) * 9;
-      ctx.fillText(name, node.x, node.y + offset / scale);
+      const suffix = node.liveCount > 0 ? ` · ${node.liveCount}` : '';
+      const maxWidth = Math.max(30, Math.min(width - 12, pos.spacing * 2 - 8));
+      const label = fitTreeLabel(ctx, node.name.length > 22 ? `${node.name.slice(0, 21)}…` : node.name, suffix, maxWidth);
+      const labelWidth = ctx.measureText(label).width;
+      let tx = pos.x;
+      if (tx - labelWidth / 2 < 4) tx = 4 + labelWidth / 2;
+      if (tx + labelWidth / 2 > width - 4) tx = width - 4 - labelWidth / 2;
+      const offset = 17 + (pos.rowIndex % 2) * 13;
+      ctx.fillStyle = node.liveCount > 0 ? colors.ink : colors.muted;
+      ctx.fillText(label, tx, pos.y + offset);
     }
   }
   ctx.restore();

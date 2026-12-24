@@ -8,7 +8,7 @@
  */
 
 import { clamp } from './genome.js';
-import { terrainCapacity } from './terrain.js';
+import { markTerrainDirtyRect, terrainCapacity } from './terrain.js';
 
 export const EVENT_TYPES = Object.freeze([
   'drought',
@@ -141,7 +141,7 @@ function strikeMeteor(world, center, radius, rng) {
       }
     }
   }
-  world.terrainDirty = true;
+  markTerrainDirtyRect(world, minX, minY, maxX, maxY);
 }
 
 /** Removes expired events and reports whether the modifier cache changed. */

@@ -46,6 +46,7 @@ import {
   isWater,
   nearestLand,
   paintBrush,
+  markTerrainDirtyRect,
   passable,
   randomPassableNear,
   terrainCapacity,
@@ -204,6 +205,7 @@ export function createWorld(options = {}) {
     maxGeneration: 0,
     food: 0,
     terrainDirty: true,
+    terrainDirtyRect: null,
     plantCursor: 0,
     grid: createGrid(width, height, options.populationLimit || DEFAULT_POPULATION_LIMIT),
     queryOut: new Int32Array(QUERY_LIMIT),
@@ -1341,7 +1343,7 @@ export function paintWorld(world, tool, x, y, radius, options = {}) {
   }
   const changed = paintBrush(world, tool, x, y, radius);
   if (changed > 0) {
-    world.terrainDirty = true;
+    markTerrainDirtyRect(world, x - radius, y - radius, x + radius, y + radius);
     if (options.resample) recordSample(world);
   }
   return changed;

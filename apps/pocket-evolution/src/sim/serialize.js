@@ -399,6 +399,7 @@ export function deserializeWorld(data) {
   recomputeEventModifiers(world);
   hydrateWorld(world);
   world.terrainDirty = true;
+  world.terrainDirtyRect = null;
   world.food = averageBiomass(world).ratio;
   world.lastSample = world.history.samples[world.history.samples.length - 1] || recordSample(world);
   return world;

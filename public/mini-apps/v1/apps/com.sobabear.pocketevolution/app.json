@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.pocketevolution",
   "slug": "pocket-evolution",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Pocket Evolution",
     "ko": "포켓 에볼루션"
@@ -15,8 +15,8 @@
     "ko": "진화와 생태계, 또는 작은 세계가 스스로 균형을 찾는 모습이 궁금한 사람을 위한 미시적 인공 생명 샌드박스입니다. 페트리 디시에 생명을 뿌리고 물과 사막, 산을 칠한 뒤 유전 가능한 유전체를 가진 생명체가 먹고, 사냥하고, 구애하고, 번식하고, 늙고, 죽는 모습을 지켜보세요. 모든 생명체는 열세 개의 유전자를 지니며 각각 실제 비용이 따릅니다. 속도는 에너지를 태우고, 크기는 먹이를 더 필요로 하며, 위장은 시야를 줄이고, 높은 번식력은 비축량을 줄입니다. 돌연변이와 유전자 교차, 생식 격리는 한 계보를 새로운 종으로 갈라놓고, 기후와 먹이, 포식자가 누가 살아남을지 고릅니다. 개체를 관찰하고 가족을 따라가며, 진화 챌린지와 개체 수·형질 차트를 즐기고, 여러 세계를 보관하거나 JSON으로 내보내고, 한 장면을 캡처해 공유하세요. 계정, 광고, 추적, 네트워크 접속 없이 이 기기에서 완전히 오프라인으로 동작합니다."
   },
   "releaseNotes": {
-    "en": "Compare starting habitats with larger labels and a check mark on your selection.",
-    "ko": "서식지별 특징을 더 큰 글씨로 읽고 선택한 환경을 체크 표시로 확인해요."
+    "en": "Explore richer terrain with crisp shorelines and clearer creatures, and read larger labels with easier-to-tap controls.",
+    "ko": "해안선과 생물이 또렷해진 지형을 살펴보고, 더 큰 글씨와 누르기 쉬운 버튼으로 편하게 둘러보세요."
   },
   "category": "games",
   "tags": [
@@ -56,19 +56,19 @@
   "icon": {
     "symbol": "ant.fill",
     "tint": "#7DF3C5",
-    "url": "apps/com.sobabear.pocketevolution/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.pocketevolution/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/01-onboarding.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/02-living-world.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/03-specimen.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/04-analytics.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/05-traits.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/06-species-creator.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/07-world-tools.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/08-lineage-tree.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/09-challenges.webp",
-    "apps/com.sobabear.pocketevolution/1.0.1/screenshots/10-light.webp"
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/01-onboarding.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/02-living-world.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/03-specimen.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/04-analytics.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/05-traits.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/06-species-creator.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/07-world-tools.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/08-lineage-tree.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/09-challenges.webp",
+    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/10-light.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -86,13 +86,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-24T14:53:38.957Z",
   "package": {
-    "url": "apps/com.sobabear.pocketevolution/1.0.1/package.zip",
-    "size": 117067,
-    "sha256": "9408682730ce1e9e504b5fe3ee7893482a618b02ce45cc37fae369bb1c7ed45c",
-    "unpackedSize": 441188,
-    "files": 20
+    "url": "apps/com.sobabear.pocketevolution/1.0.2/package.zip",
+    "size": 124189,
+    "sha256": "0c8531e81c10373a61db005ade22c7004d69801f02008ce74fa0b14399993183",
+    "unpackedSize": 470061,
+    "files": 21
   },
-  "webUrl": "apps/com.sobabear.pocketevolution/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketevolution/1.0.2/web/index.html"
 }

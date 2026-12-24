@@ -77,10 +77,15 @@ mutates it.
 
 ### Mobile and rendering
 
-Canvas 2D. Terrain is painted at world resolution into an offscreen canvas and scaled
-with smoothing; organisms are screen-space vector drawings with interpolated positions,
-procedural body shapes, appendages, species colors, trails and a small particle pool.
-The camera supports pinch, pan and wheel zoom. The chrome is HTML, never per-organism.
+Canvas 2D. Terrain is painted at 4×4 sub-cells per tile (3×3 for the largest worlds)
+into an offscreen canvas from bilinearly sampled elevation, moisture, fertility, biomass
+and heat, with curved shorelines, foam, north-west hillshade and sub-cell vegetation
+dots; periodic biomass/climate refresh is painted in sixteen horizontal strips across frames
+(one strip every 0.26 s, skipped while the world is paused), and brush or meteor edits repaint
+only the affected rectangle plus a one-cell interpolation margin. Organisms are screen-space
+vector drawings with interpolated positions, procedural body shapes, appendages, species colors,
+trails, a 1px outline, a soft shadow and a small particle pool. The camera supports pinch, pan
+and wheel zoom. The chrome is HTML, never per-organism.
 
 Quality levels drop particles/trails and support an automatic mode that reacts to
 frame time. The app suspends simulation and saves when hidden or when the native host
@@ -92,7 +97,7 @@ state-transfer and save complexity without a measured win.
 
 ## Tests
 
-`test/apps/pocket-evolution.test.ts` (40 tests) covers deterministic RNG, gene
+`test/apps/pocket-evolution.test.ts` (47 tests) covers deterministic RNG, gene
 ranges/costs, mutation/crossover, terrain generation, resource regrowth, drought,
 flood, meteor, disease, energy and starvation, asexual/sexual reproduction, predation,
 population limits, thermal selection, food-driven growth, exact replay, invalid-number

@@ -345,6 +345,25 @@ export function paintBrush(world, tool, cx, cy, radius) {
   return changed;
 }
 
+/** Records a cell-space dirty rectangle (inclusive bounds) for terrain repaint. */
+export function markTerrainDirtyRect(world, minX, minY, maxX, maxY) {
+  if (world.terrainDirty && !world.terrainDirtyRect) return;
+  const x0 = Math.max(0, Math.min(world.width - 1, Math.floor(Math.min(minX, maxX))));
+  const x1 = Math.max(0, Math.min(world.width - 1, Math.ceil(Math.max(minX, maxX))));
+  const y0 = Math.max(0, Math.min(world.height - 1, Math.floor(Math.min(minY, maxY))));
+  const y1 = Math.max(0, Math.min(world.height - 1, Math.ceil(Math.max(minY, maxY))));
+  const rect = world.terrainDirtyRect;
+  if (!rect) {
+    world.terrainDirtyRect = { minX: x0, minY: y0, maxX: x1, maxY: y1 };
+  } else {
+    rect.minX = Math.min(rect.minX, x0);
+    rect.minY = Math.min(rect.minY, y0);
+    rect.maxX = Math.max(rect.maxX, x1);
+    rect.maxY = Math.max(rect.maxY, y1);
+  }
+  world.terrainDirty = true;
+}
+
 /** Searches for a passable tile near a point. Falls back to the center. */
 export function findSpawnPoint(world, rng, options = {}) {
   const preferWater = Boolean(options.preferWater);
