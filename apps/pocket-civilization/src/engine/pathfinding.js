@@ -22,6 +22,11 @@ COST[TERRAIN.SWAMP] = 1.65;
 COST[TERRAIN.RIVER] = 1.7;
 COST[TERRAIN.VOLCANIC] = 2.6;
 
+/** Terrain movement cost used by unit paths and by findPath. */
+export function tileCost(code) {
+  return COST[code] ?? 2;
+}
+
 function heapPush(heap, node) {
   heap.push(node);
   let index = heap.length - 1;

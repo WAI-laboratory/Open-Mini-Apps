@@ -20,6 +20,7 @@ import {
 import { humanIndex as getHumanIndex, animalIndex } from './spatial.js';
 import { recordEvent } from './history.js';
 import { siteScore } from './worldgen.js';
+import { isPlayer } from './campaign-state.js';
 
 const HUNGER_RATE = 1.15;
 const FOOD_RESTORE = 48;
@@ -340,7 +341,7 @@ function nearestOpenSettlement(world, human, radius = 24) {
 function nearestBandMember(world, human, radius = 8) {
   const list = [];
   for (const other of world.humans) {
-    if (!other.alive || other.id === human.id || other.homeId) continue;
+    if (!other.alive || other.id === human.id || other.homeId || other.unitId) continue;
     if (ageOf(world, other) < 14) continue;
     if (Math.hypot(other.x - human.x, other.y - human.y) <= radius) list.push(other);
   }
@@ -463,6 +464,16 @@ function buildAtSite(world, human, settlement) {
     human.objective = 'idle';
     return false;
   }
+  if (isPlayer(world, settlement.kingdomId)) {
+    // Player construction advances through city production, not workers.
+    if (Math.hypot(building.x + 0.5 - human.x, building.y + 0.5 - human.y) < 2.2) {
+      human.objective = 'build';
+      human.state = 'building';
+    } else if (setGoal(world, human, building.x + 0.5, building.y + 0.5, 'build')) {
+      human.objective = 'build';
+    }
+    return true;
+  }
   if (Math.hypot(building.x + 0.5 - human.x, building.y + 0.5 - human.y) < 2.2) {
     const total = building.work || BUILDING_INFO[building.type]?.work || 30;
     building.progress = Math.min(total, building.progress + 2.2 + human.traits.industry * 0.01);
@@ -546,11 +557,11 @@ function pairUp(world, human) {
   const age = ageOf(world, human);
   if (age < 16 || age > 60) return false;
   let near = getHumanIndex(world).query(human.x, human.y, 12);
-  if (!near.some((other) => other.alive && other.id !== human.id && other.sex !== human.sex && !other.partnerId && other.homeId === human.homeId)) {
-    near = world.humans.filter((other) => other.alive && other.id !== human.id);
+  if (!near.some((other) => other.alive && other.id !== human.id && other.sex !== human.sex && !other.partnerId && other.homeId === human.homeId && !other.unitId)) {
+    near = world.humans.filter((other) => other.alive && other.id !== human.id && !other.unitId);
   }
   for (const other of near) {
-    if (!other.alive || other.id === human.id || other.partnerId) continue;
+    if (!other.alive || other.id === human.id || other.partnerId || other.unitId) continue;
     if (other.sex === human.sex) continue;
     if (ageOf(world, other) < 16) continue;
     if (other.homeId !== human.homeId) continue;
@@ -564,7 +575,7 @@ function pairUp(world, human) {
   // One of them actually walks to the other settlement.
   let routeChecks = 0;
   for (const other of world.humans) {
-    if (!other.alive || other.id === human.id || other.partnerId) continue;
+    if (!other.alive || other.id === human.id || other.partnerId || other.unitId) continue;
     if (other.sex === human.sex) continue;
     const otherAge = ageOf(world, other);
     if (otherAge < 16 || otherAge > 52) continue;
@@ -849,7 +860,7 @@ export function updateHuman(world, human) {
 
 export function humanTick(world) {
   for (const human of world.humans) {
-    if (human.alive) updateHuman(world, human);
+    if (human.alive && !human.unitId) updateHuman(world, human);
   }
 }
 
@@ -860,6 +871,7 @@ export function pioneerTick(world) {
   if (aliveSettlements >= (world.size <= 128 ? 10 : world.size <= 192 ? 14 : 18)) return;
   for (const settlement of world.settlements) {
     if (!settlement.alive) continue;
+    if (isPlayer(world, settlement.kingdomId)) continue;
     if (world.tick - (settlement.lastPioneerTick || 0) < DAYS_PER_YEAR * 4) continue;
     if (settlement.population < 28 || settlement.stability < 45) continue;
     if (settlement.resources.food < settlement.population * 2.5 || settlement.resources.wood < 14) continue;

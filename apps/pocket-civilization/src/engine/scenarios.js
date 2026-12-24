@@ -15,6 +15,10 @@ import { ensureRelation } from './diplomacy.js';
 import { applyDisaster } from './disasters.js';
 import { updateTradeRoutes } from './economy.js';
 import { recordEvent } from './history.js';
+import { isLandCode, TERRAIN } from './terrain.js';
+import { createCampaignState, campaignTempers } from './campaign-state.js';
+import { createUnit, unitSpawnTile, countReachableCitySites } from './units.js';
+import { initFog } from './fog.js';
 
 export const SCENARIOS = Object.freeze([
   { id: 'first-civilization', type: 'continents', seed: 'first-dawn', minDistance: 8 },
@@ -320,6 +324,126 @@ export function createScenario(id, options = {}) {
     });
   }
   return world;
+}
+
+function findCampaignSpots(world, count) {
+  const chosen = [];
+  const farEnough = (x, y) => chosen.every((spot) => distance(spot.x, spot.y, x, y) >= 24);
+  for (let attempt = 0; attempt < 5 && chosen.length < count; attempt += 1) {
+    const spots = findStartSpots(world, count, { minDistance: 24 });
+    for (const spot of spots) {
+      if (chosen.length >= count) break;
+      if (farEnough(spot.x, spot.y)) chosen.push(spot);
+    }
+  }
+  // Deterministic fallback: best legal land tile at least 24 tiles away.
+  while (chosen.length < count) {
+    let best = null;
+    let bestScore = -Infinity;
+    for (let index = 0; index < world.terrain.length; index += 1) {
+      if (!isLandCode(world.terrain[index])) continue;
+      const code = world.terrain[index];
+      if (code === TERRAIN.MOUNTAIN || code === TERRAIN.SNOW || code === TERRAIN.VOLCANIC) continue;
+      const x = (index % world.size) + 0.5;
+      const y = Math.floor(index / world.size) + 0.5;
+      if (!farEnough(x, y)) continue;
+      const score = siteScore(world, index);
+      if (score > bestScore) {
+        bestScore = score;
+        best = { index, x, y, score };
+      }
+    }
+    if (!best) break;
+    chosen.push(best);
+  }
+  return chosen;
+}
+
+function makeCampaignCapital(world, spot, kingdomName) {
+  const settlement = makeSettlement(world, spot, {
+    population: 12,
+    stage: 1,
+    starter: ['house', 'house', 'farm', 'lumberCamp', 'storage'],
+    resources: { food: 30, wood: 24, stone: 12, iron: 2, gold: 30 },
+    stability: 65,
+    happiness: 65,
+  });
+  if (!settlement) return null;
+  const kingdom = formKingdom(world, settlement, { name: kingdomName });
+  if (!kingdom) return null;
+  kingdom.tech = { ...tech() };
+  kingdom.era = 0;
+  kingdom.treasury = 30;
+  return { settlement, kingdom };
+}
+
+/** Turn-based campaign: one player kingdom and one to three rivals. */
+function buildCampaignWorld({ seed, size = 128, type = 'continents', rivals = 2, name } = {}, candidateSeed = seed) {
+  const world = generateWorld({
+    seed: candidateSeed,
+    size,
+    type,
+    withLife: false,
+    name,
+  });
+  world.mode = 'lead';
+  spawnWildlife(world);
+  const wantedRivals = Math.max(1, Math.min(3, Number.isFinite(Number(rivals)) ? Math.floor(Number(rivals)) : 2));
+  const spots = findCampaignSpots(world, wantedRivals + 1);
+  const playerEntry = makeCampaignCapital(world, spots[0], name);
+  const kingdoms = [];
+  if (playerEntry) kingdoms.push(playerEntry.kingdom);
+  for (let i = 1; i < spots.length; i += 1) {
+    const entry = makeCampaignCapital(world, spots[i]);
+    if (entry) kingdoms.push(entry.kingdom);
+  }
+  for (let i = 0; i < kingdoms.length; i += 1) {
+    for (let j = i + 1; j < kingdoms.length; j += 1) {
+      ensureRelation(world, kingdoms[i], kingdoms[j]);
+      kingdoms[i].relations[kingdoms[j].id].score = 0;
+      kingdoms[j].relations[kingdoms[i].id].score = 0;
+    }
+  }
+  const player = playerEntry?.kingdom || null;
+  if (player) {
+    world.campaign = createCampaignState(player.id);
+    world.campaign.turnStartTick = world.tick;
+    world.campaign.lastEventId = world.nextEventId - 1;
+    world.campaign.rivalCapitals = kingdoms
+      .filter((kingdom) => kingdom.id !== player.id)
+      .map((kingdom) => ({ kingdomId: kingdom.id, settlementId: kingdom.capitalId }));
+    world.campaign.tempers = campaignTempers(world, player.id);
+    for (const type of ['scout', 'warriors']) {
+      const tile = unitSpawnTile(world, playerEntry.settlement);
+      if (tile) createUnit(world, type, player.id, tile.x, tile.y);
+    }
+    initFog(world);
+  }
+  world.mode = player ? 'lead' : 'free';
+  world.lastHistoryTick = world.tick;
+  return world;
+}
+
+/** Turn-based campaign: one player kingdom and one to three rivals. */
+export function createCampaignWorld(options = {}) {
+  const baseSeed = options?.seed;
+  let fallback = null;
+  for (let attempt = 0; attempt < 64; attempt += 1) {
+    // The first attempt always uses the requested seed unchanged. Retries use
+    // a deterministic suffix so a seed always maps to the same usable world.
+    const candidateSeed = attempt === 0 || baseSeed == null ? baseSeed : `${baseSeed}~${attempt}`;
+    const world = buildCampaignWorld(options, candidateSeed);
+    fallback = world;
+    const player = world.campaign
+      ? (world.kingdoms || []).find((kingdom) => kingdom && kingdom.id === world.campaign.kingdomId)
+      : null;
+    const capital = player
+      ? (world.maps?.settlements?.get?.(player.capitalId)
+        || (world.settlements || []).find((settlement) => settlement.id === player.capitalId))
+      : null;
+    if (!capital || countReachableCitySites(world, capital.x, capital.y, 2) >= 2) return world;
+  }
+  return fallback;
 }
 
 /** Observation mode: a populated random map that can run on its own. */

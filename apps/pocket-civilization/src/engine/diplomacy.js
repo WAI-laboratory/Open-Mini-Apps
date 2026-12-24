@@ -10,6 +10,8 @@ import { recordEvent } from './history.js';
 import { militaryStrength } from './technology.js';
 import { setSettlementKingdom } from './settlements.js';
 import { collapseKingdom } from './kingdoms.js';
+import { isLead, isPlayer, playerKingdom } from './campaign-state.js';
+import { markMet, hasMet } from './fog.js';
 
 function nearestSettlement(world, kingdom) {
   let best = null;
@@ -34,6 +36,43 @@ export function ensureRelation(world, a, b) {
   return a.relations[b.id];
 }
 
+function offerCooldown(world, other, kind) {
+  const player = playerKingdom(world);
+  if (!player) return null;
+  const value = player.relations?.[other.id]?.offerCooldown?.[kind]
+    ?? other.relations?.[player.id]?.offerCooldown?.[kind];
+  return typeof value === 'number' ? value : null;
+}
+
+/** Queues a rival offer for the player (campaign mode only). */
+export function queueOffer(world, other, kind) {
+  if (!isLead(world) || !other?.active) return null;
+  const campaign = world.campaign;
+  const player = playerKingdom(world);
+  if (!player || other.id === player.id || isPlayer(world, other.id)) return null;
+  if (!hasMet(world, other.id)) return null;
+  if (!['trade', 'alliance', 'peace'].includes(kind)) return null;
+  if (campaign.offers.some((offer) => offer.kingdomId === other.id && offer.kind === kind)) return null;
+  const declined = offerCooldown(world, other, kind);
+  if (declined != null && campaign.turn - declined < 8) return null;
+  let id = campaign.turn * 10 + campaign.offers.length + 1;
+  while (campaign.offers.some((offer) => offer.id === id)) id += 1;
+  const offer = { id, kingdomId: other.id, kind, turn: campaign.turn };
+  campaign.offers.push(offer);
+  const capital = world.maps?.settlements?.get(player.capitalId);
+  recordEvent(world, {
+    key: 'offer',
+    category: 'diplomacy',
+    params: { kingdom: other.name, kind },
+    severity: 2,
+    kingdomId: player.id,
+    settlementId: player.capitalId,
+    x: capital?.x,
+    y: capital?.y,
+  });
+  return offer;
+}
+
 function setRelation(world, a, b, state, score) {
   ensureRelation(world, a, b);
   for (const [from, to] of [[a, b], [b, a]]) {
@@ -42,6 +81,10 @@ function setRelation(world, a, b, state, score) {
     if (score != null) relation.score = score;
     relation.since = world.tick;
     relation.trade = state !== 'war' && relation.trade;
+    if (state !== 'war') {
+      if (relation.warningTurn != null) delete relation.warningTurn;
+      if (relation.warningTick != null) delete relation.warningTick;
+    }
   }
   a.atWar = Object.values(a.relations).some((relation) => relation.state === 'war');
   b.atWar = Object.values(b.relations).some((relation) => relation.state === 'war');
@@ -51,12 +94,58 @@ export function declareWar(world, attacker, defender, reason = 'rivalry') {
   if (attacker.id === defender.id) return;
   const existing = attacker.relations?.[defender.id];
   if (existing?.state === 'war') return;
+  if (isLead(world)) {
+    const player = playerKingdom(world);
+    if (player && defender.id === player.id && attacker.id !== player.id) {
+      ensureRelation(world, attacker, defender);
+      const relation = attacker.relations[defender.id];
+      const counterpart = defender.relations[attacker.id];
+      const warned = Number.isFinite(relation.warningTurn)
+        ? relation.warningTurn
+        : Number.isFinite(counterpart.warningTurn) ? counterpart.warningTurn : null;
+      const warnedTick = Number.isFinite(relation.warningTick)
+        ? relation.warningTick
+        : Number.isFinite(counterpart.warningTick) ? counterpart.warningTick : null;
+      if (warned == null) {
+        relation.warningTurn = world.campaign.turn;
+        counterpart.warningTurn = world.campaign.turn;
+        relation.warningTick = world.tick;
+        counterpart.warningTick = world.tick;
+        const capital = world.maps?.settlements?.get(attacker.capitalId);
+        markMet(world, attacker.id, capital?.x, capital?.y);
+        recordEvent(world, {
+          key: 'warning',
+          category: 'diplomacy',
+          params: { kingdom: attacker.name },
+          severity: 2,
+          kingdomId: attacker.id,
+          settlementId: attacker.capitalId || 0,
+          x: capital?.x,
+          y: capital?.y,
+        });
+        return false;
+      }
+      if (world.campaign.turn - warned < 3) return false;
+      if (warnedTick == null || world.tick - warnedTick < 3 * 90) return false;
+      delete relation.warningTurn;
+      delete counterpart.warningTurn;
+      delete relation.warningTick;
+      delete counterpart.warningTick;
+    }
+  }
   setRelation(world, attacker, defender, 'war', -70);
   attacker.relations[defender.id].warStart = world.tick;
   defender.relations[attacker.id].warStart = world.tick;
   attacker.relations[defender.id].lastBattle = world.tick;
   defender.relations[attacker.id].lastBattle = world.tick;
   world.stats.wars += 1;
+  if (isLead(world)) {
+    const player = playerKingdom(world);
+    if (player && attacker.id !== player.id && defender.id === player.id) {
+      const capital = world.maps.settlements.get(attacker.capitalId);
+      markMet(world, attacker.id, capital?.x, capital?.y);
+    }
+  }
   const capital = world.maps.settlements.get(attacker.capitalId);
   recordEvent(world, {
     key: 'war',
@@ -71,12 +160,17 @@ export function declareWar(world, attacker, defender, reason = 'rivalry') {
   // Defensive alliances may join the war.
   for (const ally of world.kingdoms) {
     if (!ally.active || ally.id === attacker.id || ally.id === defender.id) continue;
+    if (isPlayer(world, ally.id)) continue;
     const bond = defender.relations[ally.id];
     if (bond?.state === 'alliance' && world.rng.chance(0.55)) {
       setRelation(world, ally, attacker, 'war', -60);
       ally.relations[attacker.id].warStart = world.tick;
       attacker.relations[ally.id].warStart = world.tick;
       if (!attacker.relations[ally.id].lastBattle) attacker.relations[ally.id].lastBattle = world.tick;
+      if (isLead(world) && isPlayer(world, attacker.id) && !isPlayer(world, ally.id)) {
+        const allyCapital = world.maps.settlements.get(ally.capitalId);
+        markMet(world, ally.id, allyCapital?.x, allyCapital?.y);
+      }
       recordEvent(world, {
         key: 'allianceJoined',
         category: 'war',
@@ -201,6 +295,15 @@ export function diplomacyTick(world) {
       if (relation.state === 'war') {
         relation.score = clamp(relation.score + 1.5, -100, -20);
         counterpart.score = relation.score;
+        if (isLead(world)) {
+          const player = playerKingdom(world);
+          const rival = a.id === player?.id ? b : b.id === player?.id ? a : null;
+          if (rival && rival.active && player?.active) {
+            const rivalPower = militaryStrength(world, rival);
+            const playerPower = militaryStrength(world, player);
+            if (playerPower > 1 && rivalPower < playerPower) queueOffer(world, rival, 'peace');
+          }
+        }
         continue;
       }
       let drift = (d < 10 ? -2.4 : d < 18 ? -1.1 : d < 34 ? 0.15 : 1.1);
@@ -220,18 +323,24 @@ export function diplomacyTick(world) {
         const marketA = activeSettlements(world).some((settlement) => settlement.kingdomId === a.id && countBuildings(world, settlement, 'market') + countBuildings(world, settlement, 'harbor') > 0);
         const marketB = activeSettlements(world).some((settlement) => settlement.kingdomId === b.id && countBuildings(world, settlement, 'market') + countBuildings(world, settlement, 'harbor') > 0);
         if (marketA && marketB) {
-          relation.trade = true;
-          counterpart.trade = true;
-          recordEvent(world, {
-            key: 'tradeAgreement',
-            category: 'trade',
-            params: { a: a.name, b: b.name },
-            severity: 2,
-            kingdomId: a.id,
-            settlementId: a.capitalId,
-            x: world.maps.settlements.get(a.capitalId)?.x,
-            y: world.maps.settlements.get(a.capitalId)?.y,
-          });
+          const playerA = isPlayer(world, a.id);
+          const playerB = isPlayer(world, b.id);
+          if (playerA || playerB) {
+            queueOffer(world, playerA ? b : a, 'trade');
+          } else {
+            relation.trade = true;
+            counterpart.trade = true;
+            recordEvent(world, {
+              key: 'tradeAgreement',
+              category: 'trade',
+              params: { a: a.name, b: b.name },
+              severity: 2,
+              kingdomId: a.id,
+              settlementId: a.capitalId,
+              x: world.maps.settlements.get(a.capitalId)?.x,
+              y: world.maps.settlements.get(a.capitalId)?.y,
+            });
+          }
         }
       }
       if (relation.state === 'alliance') {
@@ -239,12 +348,17 @@ export function diplomacyTick(world) {
         continue;
       }
       if (relation.score > 55 && d < 70 && world.rng.chance(0.32)) {
-        formAlliance(world, a, b);
+        const playerA = isPlayer(world, a.id);
+        const playerB = isPlayer(world, b.id);
+        if (playerA || playerB) queueOffer(world, playerA ? b : a, 'alliance');
+        else formAlliance(world, a, b);
       } else if (relation.score < -52 && d < 48 && world.rng.chance(0.28)) {
         const strengthA = militaryStrength(world, a);
         const strengthB = militaryStrength(world, b);
         if (strengthA > 1 && strengthB > 1) {
-          declareWar(world, strengthA >= strengthB ? a : b, strengthA >= strengthB ? b : a, 'border-tension');
+          const attacker = strengthA >= strengthB ? a : b;
+          const defender = strengthA >= strengthB ? b : a;
+          if (!isPlayer(world, attacker.id)) declareWar(world, attacker, defender, 'border-tension');
         }
       }
       if (d < 9 && relation.score < 0 && world.rng.chance(0.16)) {
@@ -338,6 +452,7 @@ export function warTick(world) {
   const active = world.kingdoms.filter((kingdom) => kingdom.active);
   for (let i = 0; i < active.length; i += 1) {
     for (let j = i + 1; j < active.length; j += 1) {
+      if (isPlayer(world, active[i].id) || isPlayer(world, active[j].id)) continue;
       const relation = active[i].relations?.[active[j].id];
       if (relation?.state === 'war') pairs.push([active[i], active[j], relation]);
     }

@@ -200,6 +200,7 @@ export function createSettlement(world, options) {
     lastEconomyTick: world.tick,
     alive: true,
     capital: false,
+    siege: 0,
     siegeBy: 0,
     knownSettlementIds: [],
     tradeRouteIds: [],
@@ -372,12 +373,14 @@ export function rebuildMaps(world) {
     settlements: new Map(),
     kingdoms: new Map(),
     buildings: new Map(),
+    units: new Map(),
   };
   for (const human of world.humans) if (human.alive) world.maps.humans.set(human.id, human);
   for (const animal of world.animals) if (animal.alive) world.maps.animals.set(animal.id, animal);
   for (const settlement of world.settlements) world.maps.settlements.set(settlement.id, settlement);
   for (const kingdom of world.kingdoms) world.maps.kingdoms.set(kingdom.id, kingdom);
   for (const building of world.buildings) world.maps.buildings.set(building.id, building);
+  for (const unit of world.units || []) if (unit) world.maps.units.set(unit.id, unit);
 }
 
 export function pruneDead(world) {

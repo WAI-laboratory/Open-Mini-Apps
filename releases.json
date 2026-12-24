@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 39,
-    "contentSha256": "a205a1c1d0651870f7274870056232d21dcfc0d2cb8fff9ee30a70a6e13f5c2d"
+    "sequence": 40,
+    "contentSha256": "f9a0f44f8daacd8645b8c860dbab513802210d2ca61142f84d3becea5ed019d6"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4496,6 +4496,97 @@
             "strings.js": "0382d468b29f06a51ebec1fc73d7cbdb5043c75a6e48d46ff2e23f085a741f45"
           },
           "icon": "apps/com.sobabear.pocketcivilization/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-24T11:44:00.960Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketcivilization",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Turn-based campaign mode: lead one civilization turn by turn with research, city production, diplomacy, victory races and a next-action button. Scout, settlers and warriors move across a three-state fog of war; found cities, fight battles and capture towns. Rivals react, warn before war, and can be met through exploration or diplomacy. The original sandbox, scenarios and observation mode remain, now reachable from the menu.",
+            "ko": "턴제 캠페인 모드가 추가되었습니다. 한 문명을 이끌며 턴마다 연구·도시 생산·외교를 고르고 승리 경쟁을 펼치세요. 정찰병·정착민·전사가 세 단계 안개 너머를 탐험하고, 새 도시를 세우며 전투와 점령을 치릅니다. 라이벌은 성격에 따라 관계를 바꾸고 전쟁 전에 경고하며, 탐험이나 외교로 만나게 됩니다. 기존 샌드박스와 시나리오, 관찰 모드도 메뉴에서 그대로 즐길 수 있습니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/0-first-turn.webp",
+            "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/1-units-and-fog.webp",
+            "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/2-research.webp",
+            "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/3-midgame-cities.webp",
+            "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/4-victory.webp"
+          ],
+          "package": {
+            "size": 811951,
+            "sha256": "5f1f0df292ed18ed18d6d76623c1e290003fcb50450663f535ec9c840b82959e",
+            "unpackedSize": 2169729,
+            "files": 55
+          },
+          "fileHashes": {
+            "app.css": "b8f21266fb14ee1e97d4291f57b6d9ab31da54249d2c3562dc0755eb2aa2803e",
+            "app.js": "4a108d13aa5618797f5a53563e1047e81b39d1595da37910de54a91043889618",
+            "art/terrain.webp": "ea17a6fe0048b0e77c487e5af17c43e1009765a04dc96c2ec31c5ed8de262d36",
+            "art/trees.webp": "0d277246dd6659ed6e9d6940df4c3f95599fe14f75b85fe867f70bd2704dc9f1",
+            "art/village.webp": "afb8c2dd8c3998509b2c4458731cefa6c43e5604e9997e17e70d91129c4e7e24",
+            "campaign-text.js": "693e165e05eb822d5acdb20bd9f309b6b2c0a70ed49e78ed1f6cff075064ccee",
+            "campaign-ui.js": "6a3636be796a3995ea07382811e708dfb011c6fbf3c9d04c9a0d6c7cb9ebc0ad",
+            "engine/agents.js": "df68b922ee698501cae3eb3ffae14088b9922ecc438e09c1b9aa6b74acbe92e9",
+            "engine/alpha-mask.js": "010f72b36614fcda4c6048e28d42d1d8b8e78448ffbf610479da7dcaf77254e4",
+            "engine/art-atlas.js": "8f3d694ec76c7e2e819e03b01150756dab76e3c0d19f4b933cf1daeccba88161",
+            "engine/building-art.js": "281b92b4c56ad928fc7cdbb5ae375c02c39a1f9c175fdaa89761242f378bd1be",
+            "engine/buildings.js": "fba3b593e753fe20d35b93b0b20a2d0ae2ed0d6960cc0555c308d421e4104c40",
+            "engine/campaign-state.js": "3f488a970c68738cf53f65835c4cda4447e1f6664ca58938505421b878f0311d",
+            "engine/campaign.js": "7d74c5d34f8a2583bc9f19a4d8bab3af0dec3c693c247b5b76e95b09b7cd6cb6",
+            "engine/challenges.js": "bc617cd3cce7113d6ec917b18d368647fc151a5a7908344f7c25a5fc81ad40f7",
+            "engine/diplomacy.js": "f749eb0c94a8661906929401786675905e0e8593e25dd42955618046fcfaace0",
+            "engine/disasters.js": "1062827245b592a6946fc43ee096cd261474f0a424e4fdb338133eba3fa61457",
+            "engine/economy.js": "5af578b9c8ccc510fb820458ffa25b5e8b09080302ad5dd19296ebb389420ed9",
+            "engine/ecosystem.js": "8368b5b322c23a2166353f06b7835701fbc2f8551478ec2c5eeadf27912e8a39",
+            "engine/entities.js": "1544144306b90d3c1f36eff12ecc1a30f67ba9ee3bfdada238c580708f8a59e1",
+            "engine/fog.js": "d3bda2ca07d18bdcb732dfde0bbc619c264f350aaf206212283b7760a72ab354",
+            "engine/history.js": "59351540b4ea8362bcb874d93db658400fd90a4083e670dc1270c3ee399e0031",
+            "engine/input.js": "ed620d99aba6659de59cc9848a6c0a7ef33ee78e281c6e83af5342be8bdebdcb",
+            "engine/kingdoms.js": "b06090da0848538db75fefd743b911aad16edb28bdf9ae112c37f118b555a4e1",
+            "engine/map-labels.js": "04075d68b46d040e242b55e1d5a4024433352b26e15be8c1f3a88c995e315f2a",
+            "engine/motion-art.js": "8e0554241759669b11cec26609b7b3fa17c66ad381bfd48889749e21b09fceb5",
+            "engine/names.js": "6f40cd2cbc6dc44bf7f688b4bdaa4e28f0d60b2fa406382215d2ac8d373c9f3a",
+            "engine/pathfinding.js": "6eab96f65377037323b56fd7ef9cb0e50ae79582d3ed08ec13777cab87b7cd9d",
+            "engine/powers.js": "dbbdc37ce263764098193829bea724e236694fe0f969236c64e10eac0ae79e77",
+            "engine/renderer.js": "530f6ad8c1eecf49499e6654ca77dc93d2add1184f25bcc195474d67e41c939d",
+            "engine/rng.js": "37b00030656350840300677d2899ee2baac99c97e32308dd6b32ad797a0aebe5",
+            "engine/scenarios.js": "67a7020b62a355421ed357a21ca0858120c3e640f0aa0b2bbf6541275bd7b873",
+            "engine/serialize.js": "47078e3b3676c54be4e4ea40caa49c82c6f11c24652465d87a9e73b1a7a644ef",
+            "engine/settlement-art.js": "e1405adbeb182a6aa5d1f8b5b2fee80549e9f2eea3861b3eabceaf69deb673e9",
+            "engine/settlements.js": "c29aad1b45cd9008d67ab6b3475cc516d90858c943ca20d78f80d9e53887de79",
+            "engine/sim.js": "85b64807ad510cf467823c76f378a20c421cb236917106f90b6e27075736d811",
+            "engine/spatial.js": "4cd54e3547b9d78ca5281ce595740593bcc39829a9ee59116b260e697b0a9584",
+            "engine/sprites.js": "12709920a899748b48339431770d1c4fe254e1f5b08253d4d690136f59b0e551",
+            "engine/technology.js": "ccd53a3cc68369abf5d5f2a59867b8cc84fa9c0c99db56cce7cb6cc9df8fb3c5",
+            "engine/terrain-art.js": "1a2d551c3ff575b798d67c2b95a912e52b83a2ed2064ac53e252642edaa73df4",
+            "engine/terrain.js": "ef22e35db181021ca61834af33c3acefdc6f5e7d88599869c1b5d4b676bafbd3",
+            "engine/trade-layout.js": "e814f76ebe88bf6b122393eee94e956327219e0a8f74ae8eaf44e231674fca84",
+            "engine/unit-art.js": "5d4e6c29b306e590a7b1e1781b726c9234edcf7df16826b16a5b02a221ec523e",
+            "engine/units.js": "b08f1a1fdaac75725a25503eabf849f6cf6aabe17c6b3063b9f94d5397a506b4",
+            "engine/vegetation-art.js": "b0721fd1f6a0534e7c6433f9404a6df8df875aa4b5eb8fdb225136e6551faf1c",
+            "engine/villager-art.js": "9537c714417beda15d7d41099277f7ab2b3734d021f408433a3f2a5f9032f890",
+            "engine/weather-art.js": "16aca226c20c2a22554a7bc13536eb09977d99dcd33ed7771bfa6db06fed4d95",
+            "engine/worldgen.js": "f02ae5c6deeaabffc4402f7a1dd20596d2b06b6d64a4d2a0e3b58a5eabc0b227",
+            "icon.svg": "9bff38ccbb65fa27c9194865dce8cb3e2769f5dd1f3d1a61ca95bc46e0051ec9",
+            "index.html": "18b481c9c525994d5bbfadffddd73868ee74ac4e8a48ed56c5971a7364a0a396",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "17a99921bacc58f92f9b81c6e48faf6ab97a697daa61d8bdf53ee68193413725",
+            "strings.js": "ae1a55f9bd81063405f5b5087c1066f32036761ca64d93f5f3bb35fe369182e3"
+          },
+          "icon": "apps/com.sobabear.pocketcivilization/1.1.0/web/icon.svg"
         }
       ]
     },

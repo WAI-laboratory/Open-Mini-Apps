@@ -8,6 +8,7 @@ import { recordEvent } from './history.js';
 import { bannerFor, kingdomName } from './names.js';
 import { findSettlementSite, foundSettlement, setSettlementKingdom } from './settlements.js';
 import { militaryStrength, totalTech } from './technology.js';
+import { isLead, isPlayer } from './campaign-state.js';
 
 export const KINGDOM_COLORS = Object.freeze([
   '#d95f4b', '#4f8fca', '#a06ac9', '#d6a33e', '#4aa879', '#d2679b',
@@ -158,6 +159,20 @@ export function triggerRebellion(world, kingdom) {
       x: settlement.x,
       y: settlement.y,
     });
+    if (isLead(world) && isPlayer(world, kingdom.id)) {
+      if (!Array.isArray(world.campaign.met)) world.campaign.met = [];
+      if (!world.campaign.met.includes(newKingdom.id)) world.campaign.met.push(newKingdom.id);
+      recordEvent(world, {
+        key: 'underAttack',
+        category: 'war',
+        params: { settlement: settlement.name, kingdom: newKingdom.name },
+        severity: 3,
+        settlementId: settlement.id,
+        kingdomId: kingdom.id,
+        x: settlement.x,
+        y: settlement.y,
+      });
+    }
   }
   return newKingdom;
 }
@@ -260,7 +275,7 @@ export function kingdomTick(world) {
     militaryStrength(world, kingdom);
     if (world.tick % 360 === 0) {
       kingdom.atWar = activeWarsFor(world, kingdom) > 0;
-      if (!kingdom.atWar && world.tick > 0) colonize(world, kingdom, settlements);
+      if (!kingdom.atWar && world.tick > 0 && !isPlayer(world, kingdom.id)) colonize(world, kingdom, settlements);
       // Long-running unrest can break a province away.
       for (const settlement of settlements) {
         if (settlement.id === kingdom.capitalId) continue;

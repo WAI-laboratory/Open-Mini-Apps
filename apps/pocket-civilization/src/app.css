@@ -2323,3 +2323,1809 @@ html[data-host='snapnote'] .mk-header {
 }
 
 .pc-village button[hidden] + button { grid-column: 1 / -1; }
+
+/* ---------------------------------------------------------------------------
+   Turn-based campaign screen (body.pc-lead-mode, stage.pc-lead)
+   --------------------------------------------------------------------------- */
+
+.pc-stage.pc-lead .pc-worldname,
+.pc-stage.pc-lead .pc-top-info,
+.pc-stage.pc-lead .pc-village,
+.pc-stage.pc-lead .pc-legend,
+.pc-stage.pc-lead .pc-tray,
+.pc-stage.pc-lead .pc-ticker,
+.pc-stage.pc-lead .pc-simbar,
+.pc-stage.pc-lead .pc-dock,
+.pc-stage.pc-lead .pc-hint,
+.pc-stage.pc-lead .pc-scenario-badge {
+  display: none !important;
+}
+
+.pc-camp-identity,
+.pc-camp-status,
+.pc-camp-bottom {
+  display: none;
+}
+
+.pc-stage.pc-lead .pc-camp-identity {
+  display: flex;
+}
+
+.pc-stage.pc-lead .pc-camp-status {
+  display: flex;
+}
+
+.pc-stage.pc-lead .pc-camp-bottom {
+  display: flex;
+}
+
+.pc-camp-identity {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  color: #f4ecd8;
+}
+
+.pc-camp-crest {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+.pc-camp-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f4ecd8;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82), 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.pc-camp-status {
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.pc-camp-turn {
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 27px;
+  padding: 5px 9px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-ink);
+  font: 600 11px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-camp-resources {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pc-camp-chip {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 4px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-ink);
+  font: 600 11px/1.1 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pc-camp-chip:active {
+  transform: translateY(1px);
+}
+
+.pc-camp-chip-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--pc-gold);
+}
+
+.pc-camp-chip-label {
+  min-width: 0;
+  color: var(--pc-muted);
+  font-weight: 600;
+}
+
+.pc-camp-chip-value {
+  font: 700 12px/1 var(--pc-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-ink);
+}
+
+.pc-camp-chip-net {
+  font: 600 11px/1 var(--pc-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-teal);
+}
+
+.pc-camp-chip-net.negative {
+  color: var(--pc-danger);
+}
+
+.pc-camp-bottom {
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.pc-camp-hint {
+  padding: 6px 10px;
+  border: 1px solid var(--pc-line);
+  border-left: 2px solid var(--pc-gold-deep);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--pc-ink);
+  font: 600 12px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+
+.pc-camp-progress-btn {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-ink);
+  font: 600 11px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  text-align: left;
+  overflow: hidden;
+}
+
+.pc-camp-progress-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--pc-teal);
+}
+
+.pc-camp-progress-text {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.pc-camp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--pc-shadow);
+}
+
+.pc-camp-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--pc-muted);
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-tab.active {
+  border-color: var(--pc-line-strong);
+  background: var(--pc-panel-2);
+  box-shadow: inset 0 -2px 0 var(--pc-gold);
+  color: var(--pc-gold);
+  font-weight: 700;
+}
+
+.pc-camp-action {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 2px solid var(--pc-gold);
+  border-radius: 4px;
+  background: var(--pc-panel-solid);
+  color: var(--pc-gold);
+  box-shadow: var(--pc-shadow);
+  font: 700 15px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.01em;
+  text-align: center;
+  word-break: keep-all;
+  cursor: pointer;
+}
+
+.pc-camp-action-label {
+  min-width: 0;
+}
+
+.pc-camp-action[data-mode='next'] {
+  background: var(--pc-gold);
+  border-color: var(--pc-gold);
+  color: #1d241a;
+}
+
+.pc-camp-action[data-mode='running'] {
+  border-color: var(--pc-line-strong);
+  background: var(--pc-panel-2);
+  color: var(--pc-muted);
+  cursor: wait;
+  opacity: 0.86;
+}
+
+.pc-camp-action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pc-camp-action:disabled {
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .pc-camp-action[data-mode='next'] {
+    color: #fff8e8;
+  }
+}
+
+/* Turn report notices float above the bottom controls so the map keeps its height. */
+.pc-camp-notices {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 8;
+  pointer-events: auto;
+}
+
+.pc-camp-notice-card {
+  position: relative;
+  border: 1px solid var(--pc-line-strong);
+  border-top: 2px solid var(--pc-gold);
+  border-radius: 4px;
+  background: var(--pc-panel-solid);
+  box-shadow: var(--pc-shadow);
+  overflow: hidden;
+}
+
+.pc-camp-notice {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--pc-ink);
+  text-align: left;
+  font: 500 12px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-notice:first-child {
+  padding-right: 52px;
+}
+
+.pc-camp-notice + .pc-camp-notice {
+  border-top: 1px solid var(--pc-line);
+}
+
+.pc-camp-notice:active {
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-notice-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--pc-gold);
+}
+
+.pc-camp-notice-dot.war,
+.pc-camp-notice-dot.rebellion,
+.pc-camp-notice-dot.disaster {
+  background: var(--pc-danger);
+}
+
+.pc-camp-notice-dot.technology {
+  background: #b89cf0;
+}
+
+.pc-camp-notice-dot.trade,
+.pc-camp-notice-dot.diplomacy {
+  background: var(--pc-teal);
+}
+
+.pc-camp-notice-dot.ecology {
+  background: var(--pc-success);
+}
+
+.pc-camp-notice-text {
+  min-width: 0;
+}
+
+.pc-camp-notice-more {
+  min-height: 22px;
+  padding: 3px 10px;
+  border-top: 1px solid var(--pc-line);
+  background: var(--pc-panel-2);
+  color: var(--pc-gold);
+  font: 700 11px/1.4 var(--pc-mono);
+}
+
+.pc-camp-notice-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--pc-line);
+  border-bottom: 1px solid var(--pc-line);
+  border-radius: 0;
+  background: var(--pc-panel-2);
+  color: var(--pc-ink);
+  z-index: 2;
+}
+
+/* Campaign sheets share the sandbox sheet frame, with readable minimum sizes. */
+.pc-lead-mode .pc-sheet-subtitle {
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet-head {
+  padding: 12px 12px 9px;
+}
+
+.pc-lead-mode .pc-sheet-body {
+  padding: 10px 13px calc(18px + env(safe-area-inset-bottom));
+}
+
+.pc-lead-mode .pc-sheet .pc-button {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet-footer .pc-button {
+  min-height: 48px;
+  flex: 1 1 0;
+}
+
+.pc-lead-mode .pc-sheet .pc-chip {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet .pc-input {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.pc-lead-mode .pc-sheet .pc-link {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet .pc-note,
+.pc-lead-mode .pc-sheet .pc-muted {
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet .pc-section > h3 {
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet .pc-section p {
+  font-size: 12px;
+}
+
+.pc-lead-mode .pc-sheet .pc-type strong {
+  font-size: 12px;
+}
+
+.pc-lead-mode .pc-sheet .pc-type small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.pc-lead-mode .pc-sheet .pc-segment button {
+  min-height: 44px;
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-sheet .pc-note {
+  line-height: 1.45;
+}
+
+.pc-lead-mode .pc-menu-row {
+  min-height: 54px;
+}
+
+.pc-lead-mode .pc-menu-row.primary {
+  margin-bottom: 2px;
+  border: 1px solid var(--pc-gold-deep);
+  border-radius: 3px;
+  background: rgba(228, 196, 111, 0.12);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.pc-lead-mode .pc-menu-group {
+  margin: 8px 4px 1px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pc-line);
+  color: var(--pc-gold);
+  font: 700 11px/1.2 var(--pc-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pc-lead-mode .pc-menu-text strong {
+  font-size: 13px;
+}
+
+.pc-lead-mode .pc-menu-text small {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.pc-lead-mode .pc-overlay-row {
+  min-height: 54px;
+}
+
+.pc-lead-mode .pc-overlay-text strong {
+  font-size: 12px;
+}
+
+.pc-lead-mode .pc-overlay-text small {
+  font-size: 11px;
+}
+
+.pc-lead-mode .pc-help p {
+  font-size: 12px;
+}
+
+.pc-lead-mode .pc-sheet .pc-toggle-row {
+  min-height: 54px;
+}
+
+.pc-lead-mode .pc-sheet .pc-toggle-row strong {
+  font-size: 12px;
+}
+
+.pc-lead-mode .pc-sheet .pc-toggle-row small {
+  font-size: 11px;
+}
+
+/* Campaign sheet content */
+
+.pc-camp-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pc-camp-sheet-lead {
+  margin: 0;
+  color: var(--pc-muted);
+  font: 600 12px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-sheet-h {
+  margin: 2px 0 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pc-line);
+  color: var(--pc-gold);
+  font: 700 11px/1.2 var(--pc-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pc-camp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pc-camp-row {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+  color: var(--pc-ink);
+  text-align: left;
+  font: 500 12px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-row:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.pc-camp-row.current {
+  border-color: var(--pc-gold-deep);
+}
+
+.pc-camp-row.blocked {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+.pc-camp-row-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--pc-line);
+  border-left-width: 3px;
+  border-radius: 2px;
+  background: var(--pc-panel-3);
+  color: var(--pc-gold);
+}
+
+.pc-camp-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pc-camp-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  min-width: 0;
+}
+
+.pc-camp-row-title {
+  font: 700 13px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.pc-camp-row-effect {
+  color: var(--pc-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pc-camp-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font: 600 11px/1.4 var(--pc-mono);
+  color: var(--pc-ink);
+}
+
+.pc-camp-cost {
+  color: var(--pc-muted);
+}
+
+.pc-camp-turns {
+  color: var(--pc-gold);
+  font-weight: 700;
+}
+
+.pc-camp-missing {
+  color: var(--pc-warn);
+  font-weight: 700;
+}
+
+.pc-camp-blocked {
+  color: var(--pc-danger);
+  font-weight: 700;
+}
+
+.pc-camp-unlocks {
+  color: var(--pc-teal);
+  font-weight: 600;
+}
+
+.pc-camp-change {
+  color: var(--pc-gold);
+}
+
+.pc-camp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 2px;
+  color: var(--pc-ink);
+  font: 700 11px/1.2 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+}
+
+.pc-camp-badge.rec {
+  border-color: var(--pc-gold-deep);
+  background: rgba(228, 196, 111, 0.14);
+  color: var(--pc-gold);
+}
+
+.pc-camp-badge.cur {
+  border-color: var(--pc-teal);
+  color: var(--pc-teal);
+}
+
+.pc-camp-city-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  padding: 6px 8px;
+  border: 1px dashed var(--pc-line);
+  border-radius: 2px;
+  background: var(--pc-panel-2);
+  color: var(--pc-muted);
+  font: 500 11px/1.4 var(--pc-mono);
+}
+
+.pc-camp-current {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--pc-gold-deep);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-current-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.pc-camp-current-head strong {
+  font-size: 13px;
+}
+
+.pc-camp-bar {
+  height: 9px;
+  border: 1px solid var(--pc-line);
+  border-radius: 1px;
+  background: var(--pc-panel);
+  overflow: hidden;
+}
+
+.pc-camp-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--pc-teal);
+}
+
+.pc-camp-buy {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--pc-gold);
+  border-radius: 2px;
+  background: var(--pc-gold);
+  color: #1d241a;
+  font: 700 12px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-buy:disabled {
+  border-color: var(--pc-line-strong);
+  background: transparent;
+  color: var(--pc-muted);
+}
+
+.pc-camp-buy-note {
+  color: var(--pc-danger);
+  font: 600 11px/1.3 system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  .pc-camp-buy {
+    color: #fff8e8;
+  }
+}
+
+.pc-camp-rival {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-rival-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pc-camp-rival-banner {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+}
+
+.pc-camp-rival-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pc-camp-rival-text strong {
+  font-size: 13px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-camp-rival-text small {
+  color: var(--pc-muted);
+  font: 600 11px/1.3 var(--pc-mono);
+}
+
+.pc-camp-tag {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 2px;
+  color: var(--pc-ink);
+  font: 700 11px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.pc-camp-tag.relation.war {
+  border-color: var(--pc-danger);
+  color: var(--pc-danger);
+}
+
+.pc-camp-tag.relation.alliance {
+  border-color: var(--pc-teal);
+  color: var(--pc-teal);
+}
+
+.pc-camp-dip-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.pc-camp-dip-btn {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 2px;
+  background: var(--pc-panel);
+  color: var(--pc-ink);
+  text-align: left;
+  font: 600 12px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-dip-btn strong {
+  font: inherit;
+}
+
+.pc-camp-dip-btn small {
+  color: var(--pc-muted);
+  font: 500 11px/1.3 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.pc-camp-dip-btn.danger.enabled:not(:disabled) {
+  border-color: var(--pc-danger);
+  color: var(--pc-danger);
+}
+
+.pc-camp-dip-btn:disabled {
+  opacity: 0.68;
+  border-style: dashed;
+}
+
+.pc-camp-dip-confirm {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--pc-danger);
+  border-radius: 2px;
+  background: var(--pc-panel);
+}
+
+.pc-camp-dip-confirm p,
+.pc-camp-offer p,
+.pc-camp-offer-text {
+  margin: 0;
+  color: var(--pc-ink);
+  font: 600 12px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-confirm-row {
+  display: flex;
+  gap: 4px;
+}
+
+.pc-camp-small-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 8px;
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 2px;
+  background: var(--pc-panel);
+  color: var(--pc-ink);
+  font: 700 12px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-small-btn.primary {
+  border-color: var(--pc-gold);
+  background: var(--pc-gold);
+  color: #1d241a;
+}
+
+.pc-camp-small-btn.danger {
+  border-color: var(--pc-danger);
+  background: transparent;
+  color: var(--pc-danger);
+}
+
+@media (prefers-color-scheme: light) {
+  .pc-camp-small-btn.primary {
+    color: #fff8e8;
+  }
+}
+
+.pc-camp-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-camp-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--pc-gold-deep);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-offer-sheet {
+  gap: 10px;
+}
+
+.pc-camp-offer-text {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+.pc-camp-victory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-camp-vbar {
+  padding: 7px 8px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-vbar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pc-camp-vbar-head strong {
+  font-size: 12px;
+}
+
+.pc-camp-vbar-head span {
+  color: var(--pc-muted);
+  font: 600 11px/1.3 var(--pc-mono);
+  text-align: right;
+}
+
+.pc-camp-vbar-track {
+  height: 9px;
+  margin-top: 5px;
+  border: 1px solid var(--pc-line);
+  border-radius: 1px;
+  background: var(--pc-panel);
+  overflow: hidden;
+}
+
+.pc-camp-vbar-fill {
+  display: block;
+  height: 100%;
+  background: var(--pc-gold);
+}
+
+.pc-camp-vbar.domination .pc-camp-vbar-fill {
+  background: var(--pc-danger);
+}
+
+.pc-camp-vbar.science .pc-camp-vbar-fill {
+  background: var(--pc-teal);
+}
+
+.pc-camp-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pc-camp-rank {
+  display: grid;
+  grid-template-columns: 20px 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border: 1px solid var(--pc-line);
+  border-radius: 2px;
+  background: var(--pc-panel-2);
+}
+
+.pc-camp-rank.you {
+  border-color: var(--pc-gold-deep);
+  background: rgba(228, 196, 111, 0.1);
+}
+
+.pc-camp-rank-num {
+  color: var(--pc-gold);
+  font: 700 12px/1 var(--pc-mono);
+  text-align: center;
+}
+
+.pc-camp-rank-banner {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+
+.pc-camp-rank-banner.placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--pc-line);
+  color: var(--pc-muted);
+  font: 700 12px/1 var(--pc-mono);
+}
+
+.pc-camp-rank-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pc-camp-rank-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pc-camp-rank-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.pc-camp-rank-main small {
+  color: var(--pc-muted);
+  font: 500 11px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.pc-camp-rank-score {
+  font: 700 14px/1 var(--pc-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-camp-outcome {
+  align-items: center;
+  text-align: center;
+  gap: 9px;
+}
+
+.pc-camp-outcome-crest {
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+}
+
+.pc-camp-outcome-message {
+  margin: 0;
+  color: var(--pc-ink);
+  font: 600 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-outcome-turn {
+  margin: 0;
+  color: var(--pc-gold);
+  font: 700 11px/1.3 var(--pc-mono);
+}
+
+.pc-camp-outcome .pc-camp-ranking {
+  width: 100%;
+  text-align: left;
+}
+
+.pc-campaign-form .pc-type-grid {
+  gap: 4px;
+}
+
+.pc-campaign-form .pc-type {
+  min-height: 58px;
+}
+
+@media (max-width: 360px) {
+  .pc-camp-chip {
+    gap: 2px;
+    padding: 3px 3px;
+    font-size: 11px;
+  }
+  .pc-camp-chip-icon {
+    display: none;
+  }
+  .pc-camp-turn {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .pc-camp-tab {
+    font-size: 11px;
+  }
+  .pc-camp-tab-top {
+    gap: 2px;
+  }
+  .pc-camp-tab-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .pc-camp-tab-name {
+    letter-spacing: -0.02em;
+  }
+  .pc-camp-action {
+    font-size: 14px;
+    padding: 9px 10px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .pc-stage.pc-lead .pc-camp-status {
+    flex-direction: row;
+    align-items: center;
+  }
+  .pc-camp-turn {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .pc-camp-resources {
+    flex: 1;
+  }
+  .pc-camp-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pc-camp-action {
+    min-height: 48px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Package B review: compact campaign chrome, contrast and future unit slot
+   --------------------------------------------------------------------------- */
+
+.pc-stage.pc-lead .pc-campaign-intro {
+  display: none !important;
+}
+
+.pc-camp-identity-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.pc-camp-name {
+  display: block;
+  line-height: 1.15;
+}
+
+.pc-camp-turn {
+  display: block;
+  align-self: auto;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: #e4c46f;
+  font: 600 11px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.pc-camp-status {
+  gap: 0;
+}
+
+.pc-stage.pc-lead .pc-top {
+  padding-bottom: 6px;
+}
+
+.pc-camp-resources {
+  gap: 4px;
+}
+
+.pc-camp-chip {
+  position: relative;
+  height: 32px;
+  min-height: 32px;
+  padding: 2px 6px;
+  gap: 4px;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.pc-camp-chip-label,
+.pc-camp-chip-value,
+.pc-camp-chip-net {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-camp-chip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -7px;
+  bottom: -7px;
+}
+
+.pc-camp-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 7;
+}
+
+.pc-camp-chip:active {
+  transform: none;
+}
+
+.pc-camp-chip-value {
+  font-size: 12px;
+}
+
+.pc-camp-chip-net {
+  font-size: 11px;
+}
+
+.pc-camp-tabs {
+  gap: 3px;
+  padding: 3px;
+}
+
+.pc-camp-tab {
+  min-height: 48px;
+  padding: 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--pc-ink);
+  font: 700 12px/1.15 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-tab-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--pc-ink);
+}
+
+.pc-camp-tab-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--pc-gold);
+}
+
+.pc-camp-tab-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pc-camp-tab-status {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pc-muted);
+  font: 600 11px/1.2 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-tab-status.pending {
+  color: var(--pc-gold);
+  font-weight: 700;
+}
+
+.pc-camp-tab.active {
+  border-color: var(--pc-line-strong);
+  background: var(--pc-panel-2);
+  box-shadow: inset 0 -2px 0 var(--pc-gold);
+  color: var(--pc-gold);
+}
+
+.pc-camp-tab.active .pc-camp-tab-top {
+  color: var(--pc-gold);
+}
+
+.pc-camp-units {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pc-camp-units[hidden] {
+  display: none !important;
+}
+
+.pc-camp-action,
+.pc-camp-action[data-mode='next'],
+.pc-camp-action[data-mode='offer'],
+.pc-camp-action[data-mode='research'],
+.pc-camp-action[data-mode='production'],
+.pc-camp-action[data-mode='running'] {
+  background: var(--pc-gold);
+  border-color: var(--pc-gold);
+  color: #1d241a;
+}
+
+.pc-camp-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: inherit;
+}
+
+.pc-camp-action-icon:empty {
+  display: none;
+}
+
+.pc-camp-action[data-mode='running'] {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+@media (prefers-color-scheme: light) {
+  .pc-camp-action,
+  .pc-camp-action[data-mode='next'],
+  .pc-camp-action[data-mode='offer'],
+  .pc-camp-action[data-mode='research'],
+  .pc-camp-action[data-mode='production'],
+  .pc-camp-action[data-mode='running'] {
+    color: #fff8e8;
+  }
+}
+
+.pc-camp-notice-more {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-top: 1px solid var(--pc-line);
+  border-radius: 0;
+  background: var(--pc-panel-2);
+  color: var(--pc-gold);
+  font: 700 12px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pc-camp-dip-btn[data-dip-action='war'] {
+  grid-column: 1 / -1;
+}
+
+.pc-campaign-warning {
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--pc-gold-deep);
+  border-left: 3px solid var(--pc-gold-deep);
+  border-radius: 2px;
+  background: rgba(228, 196, 111, 0.13);
+  color: var(--pc-ink);
+  font: 600 12px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-campaign-intro {
+  position: absolute;
+  left: 50%;
+  bottom: calc(214px + env(safe-area-inset-bottom));
+  z-index: 7;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 10px;
+  background: var(--pc-panel);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-ink);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.pc-campaign-intro[hidden] {
+  display: none !important;
+}
+
+.pc-campaign-intro-main {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--pc-ink);
+  text-align: left;
+  font: 600 13px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-campaign-intro-main::after {
+  content: '›';
+  color: var(--pc-gold);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pc-campaign-intro-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--pc-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--pc-muted);
+  flex: 0 0 auto;
+}
+
+/* Global primary-button contrast fix (applies to sandbox sheets too). */
+@media (prefers-color-scheme: light) {
+  .pc-button.primary {
+    color: #fff8e8;
+  }
+  .pc-chip.active {
+    color: #fff8e8;
+  }
+  .pc-segment button.active {
+    color: #fff8e8;
+  }
+  .pc-speed.active {
+    color: #fff8e8;
+  }
+  .pc-camp-tab-status {
+    color: #4d5a54;
+  }
+  .pc-camp-tab-status.pending {
+    color: var(--pc-gold);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Package D: campaign unit panel and overlays
+   --------------------------------------------------------------------------- */
+
+.pc-camp-units {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.pc-camp-units[hidden] {
+  display: none !important;
+}
+
+.pc-camp-unit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--pc-line-strong);
+  border-top: 2px solid var(--pc-gold);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-solid);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-ink);
+  min-width: 0;
+}
+
+.pc-camp-unit-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pc-camp-unit-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--pc-line);
+  border-radius: 2px;
+  background: var(--pc-panel-2);
+  color: var(--pc-gold);
+}
+
+.pc-camp-unit-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.pc-camp-unit-name {
+  font: 700 13px/1.2 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-camp-unit-stats {
+  color: var(--pc-muted);
+  font: 600 11px/1.25 var(--pc-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-camp-unit-close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  margin: -6px -6px -6px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pc-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-camp-unit-path {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 44px;
+  max-height: 44px;
+  overflow: hidden;
+  font: 600 11px/1.3 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  color: var(--pc-gold);
+}
+
+.pc-camp-unit-path.reserve {
+  visibility: hidden;
+}
+
+.pc-camp-unit-path strong {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pc-camp-unit-path span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pc-muted);
+  font-weight: 600;
+}
+
+.pc-camp-unit-path .pc-camp-unit-depart {
+  flex: 0 0 auto;
+  min-width: 56px;
+  padding: 5px 10px;
+}
+
+.pc-camp-unit-attack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.pc-camp-unit-preview {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--pc-danger);
+  font: 700 12px/1.3 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-unit-capture {
+  margin: 0;
+  flex: 1 1 100%;
+  color: var(--pc-warn);
+  font: 600 11px/1.3 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-unit-result {
+  color: var(--pc-ink);
+  font: 600 11px/1.35 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-unit-reason {
+  margin: 0;
+  color: var(--pc-danger);
+  font: 600 11px/1.3 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-unit-reason.guidance {
+  color: var(--pc-teal);
+}
+
+.pc-camp-unit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pc-camp-unit-btn {
+  min-height: 44px;
+  flex: 1 1 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--pc-line-strong);
+  border-radius: 2px;
+  background: var(--pc-panel-2);
+  color: var(--pc-ink);
+  font: 700 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+  cursor: pointer;
+}
+
+.pc-camp-unit-btn.primary {
+  border-color: var(--pc-gold);
+  background: var(--pc-gold);
+  color: #1d241a;
+}
+
+.pc-camp-unit-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (prefers-color-scheme: light) {
+  .pc-camp-unit-btn.primary {
+    color: #fff8e8;
+  }
+}
+
+.pc-turn-order {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 500 12px/1.45 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+.pc-camp-group-h {
+  margin: 6px 0 2px;
+}
+
+@media (max-width: 360px) {
+  .pc-camp-tab {
+    padding: 3px 1px;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .pc-camp-tab-top {
+    gap: 1px;
+  }
+  .pc-camp-tab-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+  .pc-camp-tab-name {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* While a unit panel is open its buttons own the slot above the action row;
+   turn notices stay queued and return when the panel closes. */
+.pc-camp-bottom.pc-unit-open .pc-camp-notices {
+  display: none !important;
+}
+
+/* D review: compact campaign bars keep icons + numbers and short turn-only tab lines. */
+@media (max-width: 430px) {
+  .pc-camp-chip {
+    gap: 2px;
+    padding: 2px 4px;
+  }
+  .pc-camp-chip-icon {
+    display: inline-flex;
+  }
+  .pc-camp-chip-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  .pc-camp-chip-label {
+    display: none;
+  }
+  .pc-camp-tab {
+    padding: 3px 1px;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .pc-camp-tab-top {
+    gap: 1px;
+  }
+  .pc-camp-tab-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+  .pc-camp-tab-name {
+    letter-spacing: -0.03em;
+  }
+}
+
+.pc-meter-fill.danger {
+  background: var(--pc-danger);
+}
+
+/* E review: a list row can carry its own direct gold purchase button. */
+.pc-camp-prod {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pc-camp-row-buy {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--pc-gold-deep);
+  border-radius: var(--pc-radius);
+  background: var(--pc-panel-2);
+  color: var(--pc-gold);
+  font: 700 12px/1.25 system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.pc-camp-row-buy:active {
+  transform: translateY(1px);
+}
