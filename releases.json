@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 42,
-    "contentSha256": "8becf5d714fd50752139e99c2578a8d85c214d872ab259fda558592cbf90208e"
+    "sequence": 43,
+    "contentSha256": "04cb189ed2a909c14700151dae7ee33f86986f575b53022e5ea2a907cdfee87d"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3260,6 +3260,52 @@
             "strings.js": "76d36ef483fe999bee9b77f95f134bc0548274fb1076049a28ed6d91f77624be"
           },
           "icon": "apps/com.sobabear.chess/1.0.4/web/icon.svg"
+        },
+        {
+          "version": "1.0.5",
+          "publishedAt": "2026-12-24T14:54:10.254Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.chess",
+            "version": "1.0.5",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Pieces slide smoothly into place, captured pieces fade away, and a king in check flashes briefly. You can keep tapping right away while pieces move.",
+            "ko": "기물이 부드럽게 미끄러져 이동하고, 잡힌 기물은 사라지며, 체크된 킹은 잠깐 강조돼요. 기물이 움직이는 동안에도 바로 다음 수를 둘 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.chess/1.0.5/screenshots/1-play.webp",
+            "apps/com.sobabear.chess/1.0.5/screenshots/2-checkmate.webp"
+          ],
+          "package": {
+            "size": 75061,
+            "sha256": "06c6ac36075392d63bf983a4cf77494ed0329bce90f471b19f46e972e689cd0f",
+            "unpackedSize": 150050,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "cd09ccd1bd9d1d169c42e9f3c7b18af081f3695dbd92c7b1595a2210f98f53ee",
+            "app.js": "c8c2bb5946b11ae1dcf0f14410113a766e3881e204fff0c512c6908acb21dac3",
+            "chess.js": "91f03518eae22a9d2a4781d64d122f52e9c6625910212b6ddadeb4d22cfa8621",
+            "game.js": "d11be3a56fd843ed78b111bfa4854b3fc76ef3d35d06a239717c787492105e8e",
+            "icon.svg": "83175c784483f4b78e94a9f46f64137519d1ff31dfe515f91562f40ac00f4f53",
+            "index.html": "81a4982435142a5531c4f7ac99d95b9d3be8f172b41effa4d484b43a086ad1f2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "19a90bf16304d3cbaae8109475f3690dde19afd82d1b51fae9f27686f92253e6",
+            "motion.js": "7d85fe6be2c8111af59c3b400a770bd80d5b38b45bdef6a99d7c67e28e5ca2f6",
+            "pieces.js": "d80ecdf86bae9cac9eeea946d8bce6525c055d803989660e2ccf4c5c20f5e2b5",
+            "strings.js": "76d36ef483fe999bee9b77f95f134bc0548274fb1076049a28ed6d91f77624be"
+          },
+          "icon": "apps/com.sobabear.chess/1.0.5/web/icon.svg"
         }
       ]
     },

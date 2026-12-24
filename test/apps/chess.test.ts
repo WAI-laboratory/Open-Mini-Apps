@@ -31,6 +31,7 @@ import {
   takeBack,
   toPgn,
 } from '../../apps/chess/src/game.js';
+import { movePlan } from '../../apps/chess/src/motion.js';
 
 const sanList = (fen: string, moves: string[]) => replay(fen, moves).sans;
 const play = (fen: string, ucis: string[]) => replay(fen, ucis).pos;
@@ -245,5 +246,64 @@ describe('Chess games', () => {
     expect(pgn).toContain('1. e4 e5 2. Nf3 1-0');
     // An unfinished game is still a valid PGN with a "*" result.
     expect(toPgn({ ...game, result: null }, [], { date: new Date(2026, 0, 2) })).toContain('[Result "*"]');
+  });
+});
+
+describe('Chess move plans', () => {
+  const planFor = (fen: string, moves: string[], uci: string) => {
+    const pos = play(fen, moves);
+    return movePlan(fromUci(pos, uci)!);
+  };
+
+  test('a normal move slides from its start square to its destination', () => {
+    const plan = planFor(START_FEN, [], 'e2e4');
+    expect(plan).toMatchObject({
+      from: squareIndex('e2'),
+      to: squareIndex('e4'),
+      piece: 'P',
+      promo: '',
+      companions: [],
+      disappearing: [],
+    });
+  });
+
+  test('a capture fades the captured piece on the destination square', () => {
+    const plan = planFor(START_FEN, ['e2e4', 'd7d5'], 'e4d5');
+    expect(plan.companions).toEqual([]);
+    expect(plan.disappearing).toEqual([{ square: squareIndex('d5'), piece: 'p' }]);
+  });
+
+  test('castling moves the rook alongside the king', () => {
+    const kingSide = planFor('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', [], 'e1g1');
+    expect(kingSide.companions).toEqual([
+      { from: squareIndex('h1'), to: squareIndex('f1'), piece: 'R' },
+    ]);
+    const queenSide = planFor('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1', [], 'e1c1');
+    expect(queenSide.companions).toEqual([
+      { from: squareIndex('a1'), to: squareIndex('d1'), piece: 'R' },
+    ]);
+    const blackSide = planFor('r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1', [], 'e8g8');
+    expect(blackSide.companions).toEqual([
+      { from: squareIndex('h8'), to: squareIndex('f8'), piece: 'r' },
+    ]);
+  });
+
+  test('en passant fades the pawn on the square it actually leaves', () => {
+    const white = planFor(START_FEN, ['e2e4', 'a7a6', 'e4e5', 'd7d5'], 'e5d6');
+    expect(white.disappearing).toEqual([{ square: squareIndex('d5'), piece: 'p' }]);
+    const black = planFor(START_FEN, ['a2a3', 'e7e5', 'd2d4', 'e5d4', 'c2c4'], 'd4c3');
+    expect(black.disappearing).toEqual([{ square: squareIndex('c4'), piece: 'P' }]);
+  });
+
+  test('promotion carries the pawn and promotion piece for the arrival swap', () => {
+    const plan = planFor('8/P6k/8/8/8/8/8/K7 w - - 0 1', [], 'a7a8q');
+    expect(plan).toMatchObject({
+      from: squareIndex('a7'),
+      to: squareIndex('a8'),
+      piece: 'P',
+      promo: 'q',
+      companions: [],
+      disappearing: [],
+    });
   });
 });

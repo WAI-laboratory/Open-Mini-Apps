@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "com.sobabear.chess",
   "slug": "chess",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": { "en": "Chess", "ko": "체스" },
   "subtitle": { "en": "Offline chess against the computer or a friend", "ko": "컴퓨터나 친구와 두는 오프라인 체스" },
   "description": {
     "en": "A clean chessboard for one or two players. Play the computer at three levels, from Easy for beginners and kids to Hard for club players, or pass the phone to a friend. Tap or drag to move, take back a mistake, and follow the game in standard notation. Every rule is in, including castling, en passant, promotion, and draws by stalemate, repetition, the 50-move rule and lack of material. It saves your game, keeps your record against the computer, and works offline with no ads or accounts.",
     "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
   },
-  "releaseNotes": { "en": "Select a piece to see how to move, capture or pick another piece.", "ko": "기물을 선택하면 이동과 잡는 방법, 움직일 수 있는지 알려 줘요." },
+  "releaseNotes": { "en": "Pieces slide smoothly into place, captured pieces fade away, and a king in check flashes briefly. You can keep tapping right away while pieces move.", "ko": "기물이 부드럽게 미끄러져 이동하고, 잡힌 기물은 사라지며, 체크된 킹은 잠깐 강조돼요. 기물이 움직이는 동안에도 바로 다음 수를 둘 수 있어요." },
   "category": "games",
   "tags": [
     "game", "games", "chess", "board game", "strategy", "chess computer", "two player", "checkmate", "offline game",

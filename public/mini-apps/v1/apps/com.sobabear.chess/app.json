@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.chess",
   "slug": "chess",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": {
     "en": "Chess",
     "ko": "체스"
@@ -15,8 +15,8 @@
     "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "Select a piece to see how to move, capture or pick another piece.",
-    "ko": "기물을 선택하면 이동과 잡는 방법, 움직일 수 있는지 알려 줘요."
+    "en": "Pieces slide smoothly into place, captured pieces fade away, and a king in check flashes briefly. You can keep tapping right away while pieces move.",
+    "ko": "기물이 부드럽게 미끄러져 이동하고, 잡힌 기물은 사라지며, 체크된 킹은 잠깐 강조돼요. 기물이 움직이는 동안에도 바로 다음 수를 둘 수 있어요."
   },
   "category": "games",
   "tags": [
@@ -40,11 +40,11 @@
   "icon": {
     "symbol": "checkerboard.rectangle",
     "tint": "#3B5B8C",
-    "url": "apps/com.sobabear.chess/1.0.4/web/icon.svg"
+    "url": "apps/com.sobabear.chess/1.0.5/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.chess/1.0.4/screenshots/1-play.webp",
-    "apps/com.sobabear.chess/1.0.4/screenshots/2-checkmate.webp"
+    "apps/com.sobabear.chess/1.0.5/screenshots/1-play.webp",
+    "apps/com.sobabear.chess/1.0.5/screenshots/2-checkmate.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -62,13 +62,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-24T14:54:10.254Z",
   "package": {
-    "url": "apps/com.sobabear.chess/1.0.4/package.zip",
-    "size": 73130,
-    "sha256": "261c50ccdaf1cc24e4f76dabd1d513601fb3d0a6b97f7b94694e7b851d7dc67d",
-    "unpackedSize": 144188,
-    "files": 12
+    "url": "apps/com.sobabear.chess/1.0.5/package.zip",
+    "size": 75061,
+    "sha256": "06c6ac36075392d63bf983a4cf77494ed0329bce90f471b19f46e972e689cd0f",
+    "unpackedSize": 150050,
+    "files": 13
   },
-  "webUrl": "apps/com.sobabear.chess/1.0.4/web/index.html"
+  "webUrl": "apps/com.sobabear.chess/1.0.5/web/index.html"
 }

@@ -3,6 +3,7 @@ import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import { LEVELS, capturedPieces, chooseMove, colorOf, gameStatus, legalMoves, materialBalance, replay, squareName, toUci, typeOf } from './chess.js';
 import { cleanGame, cleanSettings, cleanStats, canTakeBack, movePairs, newGame, outcomeFor, recordGame, takeBack, toPgn } from './game.js';
+import { movePlan } from './motion.js';
 import { pieceSvg } from './pieces.js';
 
 const t = createI18n(STRINGS);
@@ -22,6 +23,7 @@ const state = {
   flipped: false,
   promotion: null,
   animate: null,
+  checkPulse: null,
   note: '',
 };
 if (!state.game) state.game = newGame(state.settings);
@@ -62,20 +64,27 @@ async function play(move, { byComputer = false } = {}) {
   state.game = { ...state.game, moves: [...state.game.moves, toUci(move)] };
   state.selected = -1;
   state.promotion = null;
-  state.animate = { from: move.from, to: move.to, castle: move.flag === 'castle' };
+  state.animate = movePlan(move);
   refresh();
   state.note = byComputer ? t('computerPlayed', { san: view.sans[view.sans.length - 1] }) : '';
   if (status.over) await finish(status.result, status.reason);
+  // If the computer moves next, show its thinking state in this same draw: a second
+  // draw right after would wipe the slide and capture feedback that just started.
+  const computerNext = !over() && vsComputer() && view.pos.turn !== state.game.human;
+  if (computerNext) state.busy = true;
   await save();
   draw();
-  computerTurn();
+  computerTurn({ afterMoveDrawn: computerNext });
 }
 
-function computerTurn() {
-  if (!vsComputer() || over() || view.pos.turn === state.game.human || state.busy) return;
-  state.busy = true;
+function computerTurn({ afterMoveDrawn = false } = {}) {
+  if (!vsComputer() || over() || view.pos.turn === state.game.human) return;
   const game = state.game;
-  draw();
+  if (!afterMoveDrawn) {
+    if (state.busy) return;
+    state.busy = true;
+    draw();
+  }
   // Let the board paint before the search blocks the thread.
   requestAnimationFrame(() =>
     setTimeout(async () => {
@@ -440,8 +449,24 @@ function shareView() {
   );
 }
 
+const MOTION_MS = 180;
+const CHECK_PULSE_MS = 720;
+const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reducedMotion = () => Boolean(motionQuery && motionQuery.matches);
+let motionTimers = [];
+function later(fn, ms) {
+  const id = setTimeout(fn, ms);
+  motionTimers.push(id);
+  return id;
+}
+function clearMotionTimers() {
+  for (const id of motionTimers) clearTimeout(id);
+  motionTimers = [];
+}
+
 function draw() {
   const focusSquare = document.activeElement?.dataset.sq;
+  clearMotionTimers();
   const top = bottom() === 'w' ? 'b' : 'w';
   render(
     root,
@@ -458,24 +483,90 @@ function draw() {
   animateLast();
 }
 
+function applyCheckPulse(pulse) {
+  const cell = root.querySelector(`[data-sq="${pulse.square}"]`);
+  const elapsed = Math.max(0, performance.now() - pulse.startedAt);
+  const remaining = CHECK_PULSE_MS - elapsed;
+  if (!cell || remaining <= 0) {
+    if (state.checkPulse === pulse) state.checkPulse = null;
+    return;
+  }
+  // A redraw while the pulse is still running continues it from the same point.
+  cell.style.animationDelay = `${-elapsed}ms`;
+  cell.classList.add('check-pulse');
+  later(() => {
+    if (cell.isConnected) {
+      cell.classList.remove('check-pulse');
+      cell.style.animationDelay = '';
+    }
+    if (state.checkPulse === pulse) state.checkPulse = null;
+  }, remaining + 40);
+}
+
 function animateLast() {
   const a = state.animate;
   state.animate = null;
-  if (!a || typeof Element.prototype.animate !== 'function') return;
-  const flip = bottom() === 'b' ? -1 : 1;
-  const slide = (from, to) => {
-    const node = root.querySelector(`[data-sq="${to}"] .piece`);
-    if (!node) return;
-    const size = node.parentElement.getBoundingClientRect().width;
-    const dx = ((from & 7) - (to & 7)) * size * flip;
-    const dy = ((from >> 3) - (to >> 3)) * size * flip;
-    node.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }], { duration: 180, easing: 'ease-out' });
-  };
-  slide(a.from, a.to);
-  if (a.castle) {
-    const kingSide = a.to > a.from;
-    slide(kingSide ? a.from + 3 : a.from - 4, kingSide ? a.from + 1 : a.from - 1);
+  // Visual only: the position is already final before any animation starts.
+  if (reducedMotion()) {
+    state.checkPulse = null;
+    return;
   }
+  if (a) {
+    const flip = bottom() === 'b' ? -1 : 1;
+    const slide = (from, to, pawn = null) => {
+      const cell = root.querySelector(`[data-sq="${to}"]`);
+      if (!cell) return;
+      let node = cell.querySelector('.piece');
+      if (!node) return;
+      let finalPiece = null;
+      if (pawn) {
+        finalPiece = node;
+        const moving = pieceSvg(pawn);
+        finalPiece.replaceWith(moving);
+        node = moving;
+      }
+      const size = cell.getBoundingClientRect().width;
+      const dx = ((from & 7) - (to & 7)) * size * flip;
+      const dy = ((from >> 3) - (to >> 3)) * size * flip;
+      node.style.setProperty('--dx', `${dx}px`);
+      node.style.setProperty('--dy', `${dy}px`);
+      node.classList.add('sliding');
+      let settled = false;
+      const settle = () => {
+        if (settled) return;
+        settled = true;
+        if (!node.isConnected) return;
+        node.classList.remove('sliding');
+        node.style.removeProperty('--dx');
+        node.style.removeProperty('--dy');
+        if (finalPiece && node.parentElement === cell) node.replaceWith(finalPiece);
+      };
+      node.addEventListener('animationend', settle, { once: true });
+      later(settle, MOTION_MS + 200);
+    };
+    slide(a.from, a.to, a.promo ? a.piece : null);
+    for (const step of a.companions) slide(step.from, step.to);
+    for (const gone of a.disappearing) {
+      const cell = root.querySelector(`[data-sq="${gone.square}"]`);
+      if (!cell) continue;
+      const ghost = pieceSvg(gone.piece);
+      ghost.classList.add('ghost-capture');
+      cell.append(ghost);
+      let removed = false;
+      const remove = () => {
+        if (removed) return;
+        removed = true;
+        ghost.remove();
+      };
+      ghost.addEventListener('animationend', remove, { once: true });
+      later(remove, MOTION_MS + 200);
+    }
+    if (status.check) {
+      const kingSq = view.pos.board.indexOf(view.pos.turn === 'w' ? 'K' : 'k');
+      state.checkPulse = { square: kingSq, startedAt: performance.now() };
+    }
+  }
+  if (state.checkPulse) applyCheckPulse(state.checkPulse);
 }
 
 // MARK: - Commands
@@ -486,6 +577,8 @@ async function undo() {
   state.game = next;
   state.selected = -1;
   state.promotion = null;
+  state.animate = null;
+  state.checkPulse = null;
   state.note = '';
   refresh();
   await save();
@@ -497,6 +590,8 @@ async function resign() {
   const loser = vsComputer() ? state.game.human : view.pos.turn;
   await finish(loser === 'w' ? '0-1' : '1-0', 'resign');
   state.selected = -1;
+  state.animate = null;
+  state.checkPulse = null;
   await save();
   draw();
 }
@@ -553,6 +648,8 @@ function askNewGame() {
     state.game = newGame(state.settings);
     state.selected = -1;
     state.promotion = null;
+    state.animate = null;
+    state.checkPulse = null;
     state.busy = false;
     state.note = '';
     state.flipped = false;
