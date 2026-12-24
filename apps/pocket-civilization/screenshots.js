@@ -2,95 +2,196 @@
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function ready(page) {
-  await page.waitForFunction(() => Boolean(window.__pocketCivilization?.getWorld?.()));
+  await page.waitForFunction(() => Boolean(window.__pocketCivilization?.getWorld?.()), { timeout: 60000 });
+  await wait(350);
 }
 
-async function prepare(page, years) {
-  await page.evaluate((count) => {
-    const pc = window.__pocketCivilization;
-    pc.scenario('age-of-trade');
-    pc.setPaused(true);
-    pc.step(360 * count);
-    const world = pc.getWorld();
-    const alive = world.settlements.filter((settlement) => settlement.alive).sort((a, b) => b.population - a.population);
-    const focus = alive.slice(0, 4);
-    if (focus.length) {
-      const minX = Math.min(...focus.map((settlement) => settlement.x));
-      const maxX = Math.max(...focus.map((settlement) => settlement.x));
-      const minY = Math.min(...focus.map((settlement) => settlement.y));
-      const maxY = Math.max(...focus.map((settlement) => settlement.y));
-      const zoom = Math.max(3.3, Math.min(6.2, 390 / Math.max(24, maxX - minX + 18), 844 / Math.max(34, maxY - minY + 18)));
-      pc.setCamera((minX + maxX) / 2, (minY + maxY) / 2 - 2, zoom);
-    }
-    pc.setPaused(false);
-    document.querySelector('.pc-hint')?.remove();
-    document.querySelector('.mk-toast')?.remove();
-  }, years);
-  await wait(900);
+async function startCampaign(page, seed, name = 'Aurelia') {
+  await page.evaluate(({ seed: value, name: kingdomName }) => {
+    window.__pocketCivilization.campaign({
+      seed: value, size: 128, type: 'continents', rivals: 2, name: kingdomName,
+    });
+  }, { seed, name });
+  await wait(550);
+}
+
+async function cleanFloaters(page) {
   await page.evaluate(() => {
-    document.querySelector('.pc-hint')?.remove();
     document.querySelector('.mk-toast')?.remove();
+    const close = document.querySelector('.pc-camp-notice-close');
+    if (close) close.click();
     document.activeElement?.blur?.();
   });
+  await wait(120);
+}
+
+async function advanceCampaign(page, turns) {
+  await page.evaluate(async (count) => {
+    const pc = window.__pocketCivilization;
+    const w = pc.getWorld();
+    const C = await import('./engine/campaign.js');
+    const CS = await import('./engine/campaign-state.js');
+    const U = await import('./engine/units.js');
+    const sim = await import('./engine/sim.js');
+    const player = CS.playerKingdom(w);
+    for (let t = 0; t < count; t += 1) {
+      if (w.campaign.research === null) {
+        const pick = C.researchOptions(w).find((option) => option.recommended);
+        if (pick) C.setResearch(w, pick.key);
+      }
+      for (const settlement of w.settlements) {
+        if (!settlement.alive || settlement.kingdomId !== player.id) continue;
+        if (w.campaign.production[settlement.id]?.item) {
+          const status = C.productionStatus(w, settlement.id);
+          if (status && status.turns != null) continue;
+          const current = w.campaign.production[settlement.id].item;
+          const better = C.productionOptions(w, settlement.id).find((option) => option.recommended && !option.blocked);
+          if (better && better.item !== current) C.setProduction(w, settlement.id, better.item);
+          continue;
+        }
+        const options = C.productionOptions(w, settlement.id);
+        const pick = options.find((option) => option.recommended && !option.blocked)
+          || options.find((option) => !option.blocked && option.turns != null)
+          || options.find((option) => !option.blocked);
+        if (pick) C.setProduction(w, settlement.id, pick.item);
+      }
+      for (const unit of [...(w.units || [])]) {
+        if (!unit || unit.kingdomId !== player.id) continue;
+        if (unit.type === 'scout') {
+          if (unit.stance !== 'exploring') U.setStance(w, unit.id, 'exploring');
+          continue;
+        }
+        if (unit.type === 'settlers') {
+          if (U.citySite(w, unit.x, unit.y).ok) {
+            U.foundCity(w, unit.id);
+            continue;
+          }
+          if (unit.goal === null) {
+            const sites = U.suggestedSites(w, unit.id, 3);
+            if (sites.length) U.moveUnit(w, unit.id, sites[0].y * w.size + sites[0].x);
+          }
+          continue;
+        }
+        if (unit.stance === 'ready' && unit.moves > 0 && unit.goal === null) U.setStance(w, unit.id, 'fortified');
+      }
+      for (const offer of [...w.campaign.offers]) C.resolveOffer(w, offer.id, true);
+      for (let i = 0; i < 90; i += 1) sim.stepWorld(w);
+      const result = C.completeTurn(w);
+      if (!result) break;
+    }
+    pc.getRenderer().invalidateAll();
+  }, turns);
+  await wait(500);
+}
+
+async function meetAllRivals(page) {
+  await page.evaluate(`(async () => {
+    const w = window.__pocketCivilization.getWorld();
+    const fog = await import('./engine/fog.js');
+    const state = await import('./engine/campaign-state.js');
+    const player = state.playerKingdom(w);
+    for (const kingdom of w.kingdoms) {
+      if (!kingdom || !kingdom.active || kingdom.id === player.id) continue;
+      const capital = w.maps.settlements.get(kingdom.capitalId);
+      if (capital) fog.revealAround(w, capital.x, capital.y, 3);
+    }
+    fog.refreshVision(w);
+  })()`);
+  await wait(180);
 }
 
 module.exports = {
   shots: [
-    { name: '0-village', scheme: 'light', locale: 'en-US' },
     {
-      name: '1-living-world',
+      name: '0-first-turn',
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await prepare(page, 30);
-        await page.evaluate(() => window.__pocketCivilization.setOverlay('kingdoms'));
-        await wait(700);
-      },
-    },
-    {
-      name: '2-god-powers',
-      scheme: 'dark',
-      locale: 'en-US',
-      before: async (page) => {
-        await ready(page);
-        await prepare(page, 24);
-        await page.evaluate(() => window.__pocketCivilization.setOverlay('natural'));
-        await page.click('.pc-cat[data-category="nature"]');
+        await startCampaign(page, 'STORE-FIRST-TURN', 'Aurelia');
+        await cleanFloaters(page);
         await wait(250);
-        await page.click('.pc-power[data-power="rain"]');
-        await page.mouse.click(250, 300);
-        await wait(700);
-        await page.evaluate(() => { document.querySelector('.mk-toast')?.remove(); document.activeElement?.blur?.(); });
       },
     },
     {
-      name: '3-chronicle',
-      scheme: 'light',
-      locale: 'en-US',
-      before: async (page) => {
-        await ready(page);
-        await prepare(page, 36);
-        await page.evaluate(() => window.__pocketCivilization.openChronicle());
-        await wait(600);
-        await page.evaluate(() => { document.querySelector('.mk-toast')?.remove(); document.activeElement?.blur?.(); });
-      },
-    },
-    {
-      name: '4-kingdom',
+      name: '1-units-and-fog',
       scheme: 'dark',
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await prepare(page, 36);
-        const id = await page.evaluate(() => {
+        await startCampaign(page, 'STORE-C', 'Aurelia');
+        await advanceCampaign(page, 4);
+        await cleanFloaters(page);
+        await page.evaluate(async () => {
           const pc = window.__pocketCivilization;
-          const world = pc.getWorld();
-          return world.kingdoms.filter((kingdom) => kingdom.active).sort((a, b) => b.military - a.military)[0]?.id;
+          const w = pc.getWorld();
+          const U = await import('./engine/units.js');
+          const scout = w.units.find((unit) => unit.kingdomId === w.campaign.kingdomId && unit.type === 'scout');
+          if (!scout) return;
+          U.setStance(w, scout.id, 'ready');
+          scout.moves = U.UNIT_INFO.scout.moves;
+          pc.getRenderer().invalidateAll();
+          pc.setCamera(scout.x + 0.5, scout.y + 0.5, 11);
+          pc.selectUnit(scout.id);
         });
-        if (id) await page.evaluate((kingdomId) => window.__pocketCivilization.openKingdom(kingdomId), id);
-        await wait(600);
-        await page.evaluate(() => { document.querySelector('.mk-toast')?.remove(); document.activeElement?.blur?.(); });
+        await wait(700);
+        await cleanFloaters(page);
+      },
+    },
+    {
+      name: '2-research',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await ready(page);
+        await startCampaign(page, 'STORE-RESEARCH', 'Aurelia');
+        await cleanFloaters(page);
+        await page.click('[data-tab="research"]');
+        await page.waitForSelector('.pc-camp-research-row');
+        await wait(350);
+      },
+    },
+    {
+      name: '3-midgame-cities',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await ready(page);
+        await startCampaign(page, 'STORE-MID', 'Aurelia');
+        await advanceCampaign(page, 34);
+        await cleanFloaters(page);
+        await page.evaluate(() => {
+          const pc = window.__pocketCivilization;
+          const w = pc.getWorld();
+          const player = w.kingdoms.find((kingdom) => kingdom.id === w.campaign.kingdomId);
+          const cities = w.settlements.filter((settlement) => settlement.alive && settlement.kingdomId === player.id);
+          if (!cities.length) return;
+          const minX = Math.min(...cities.map((city) => city.x));
+          const maxX = Math.max(...cities.map((city) => city.x));
+          const minY = Math.min(...cities.map((city) => city.y));
+          const maxY = Math.max(...cities.map((city) => city.y));
+          const spanX = maxX - minX + 22;
+          const spanY = maxY - minY + 24;
+          const zoom = Math.max(4.8, Math.min(9, 350 / spanX, 520 / spanY));
+          pc.setCamera((minX + maxX) / 2 + 0.5, (minY + maxY) / 2 + 1, zoom);
+        });
+        await wait(650);
+        await cleanFloaters(page);
+      },
+    },
+    {
+      name: '4-victory',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await ready(page);
+        await startCampaign(page, 'STORE-VICTORY', 'Aurelia');
+        await advanceCampaign(page, 54);
+        await meetAllRivals(page);
+        await cleanFloaters(page);
+        await page.click('[data-tab="victory"]');
+        await page.waitForSelector('.pc-camp-victory-sheet');
+        await wait(400);
       },
     },
   ],

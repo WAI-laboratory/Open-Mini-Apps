@@ -4,6 +4,7 @@ import { ERA_NAMES, eraFor, yearOf } from './terrain.js';
 import { activeSettlements, ageOf } from './entities.js';
 import { countBuildings } from './buildings.js';
 import { recordEvent } from './history.js';
+import { isLead, isPlayer } from './campaign-state.js';
 
 export const TECH_KEYS = Object.freeze([
   'agriculture', 'construction', 'mining', 'transport', 'trade', 'medicine', 'military', 'governance',
@@ -22,6 +23,12 @@ export const TECH_INFO = Object.freeze({
 
 export function totalTech(kingdom) {
   return TECH_KEYS.reduce((sum, key) => sum + (kingdom.tech[key] || 0), 0);
+}
+
+/** Population counted for science; large cities give diminishing returns. */
+export function sciencePopulation(population) {
+  const people = Math.max(0, Number(population) || 0);
+  return Math.min(people, 40) + 0.3 * Math.max(0, people - 40);
 }
 
 export function militaryStrength(world, kingdom) {
@@ -46,7 +53,7 @@ export function militaryStrength(world, kingdom) {
   return kingdom.military;
 }
 
-function techNeedWeights(world, kingdom, settlementList) {
+export function techNeedWeights(world, kingdom, settlementList) {
   const population = settlementList.reduce((sum, settlement) => sum + settlement.population, 0);
   let food = 0;
   let wood = 0;
@@ -125,8 +132,9 @@ export function technologyTick(world) {
     let scholars = 0;
     let workshops = 0;
     let stability = 0;
+    const campaignScience = isLead(world);
     for (const settlement of settlements) {
-      population += settlement.population;
+      population += campaignScience ? sciencePopulation(settlement.population) : settlement.population;
       scholars += Math.min(settlement.jobCounts?.scholar || 0, 3);
       workshops += countBuildings(world, settlement, 'workshop');
       stability += settlement.stability;
@@ -137,6 +145,48 @@ export function technologyTick(world) {
     const eraBoost = 1 + kingdom.era * 0.04;
     // technologyTick runs every 15 days; convert the daily rate to one call.
     const gain = (population * 0.0016 + scholars * 0.008 + workshops * 0.0035) * (0.55 + stability / 160) * foodFactor * eraBoost * 15;
+    if (isPlayer(world, kingdom.id)) {
+      const campaign = world.campaign;
+      kingdom.techPoints += gain;
+      const threshold = 11 + totalTech(kingdom) * 2.3;
+      const key = campaign.research;
+      if (key && TECH_KEYS.includes(key) && (kingdom.tech[key] || 0) < 9 && kingdom.techPoints >= threshold) {
+        kingdom.tech[key] = (kingdom.tech[key] || 0) + 1;
+        const total = totalTech(kingdom);
+        const era = eraFor(total);
+        const previousEra = kingdom.era;
+        kingdom.era = era;
+        kingdom.techPoints = Math.max(0, kingdom.techPoints - (11 + total * 2.3));
+        world.stats.discoveries += 1;
+        recordEvent(world, {
+          key: 'discovery',
+          category: 'technology',
+          params: { kingdom: kingdom.name, tech: key, level: kingdom.tech[key] },
+          severity: 1,
+          kingdomId: kingdom.id,
+          settlementId: kingdom.capitalId,
+          x: settlements[0].x,
+          y: settlements[0].y,
+        });
+        if (era > previousEra) {
+          recordEvent(world, {
+            key: 'era',
+            category: 'technology',
+            params: { kingdom: kingdom.name, era },
+            severity: 3,
+            kingdomId: kingdom.id,
+            settlementId: kingdom.capitalId,
+            x: settlements[0].x,
+            y: settlements[0].y,
+          });
+        }
+        campaign.research = null;
+      } else if (kingdom.techPoints > threshold) {
+        kingdom.techPoints = threshold;
+      }
+      militaryStrength(world, kingdom);
+      continue;
+    }
     kingdom.techPoints += gain;
     const threshold = 11 + totalTech(kingdom) * 2.3;
     if (kingdom.techPoints >= threshold) discoverTechnology(world, kingdom);

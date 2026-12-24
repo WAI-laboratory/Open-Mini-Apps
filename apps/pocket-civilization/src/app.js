@@ -6,7 +6,7 @@ import {
   seasonOf, yearOf, forageValue, woodValue, stoneValue, ironValue, fishValue,
 } from './engine/terrain.js';
 import {
-  ANIMAL_INFO, activeKingdoms, ageOf,
+  ANIMAL_INFO, activeKingdoms, activeSettlements, ageOf,
   settlementAt, distance, livingHumans,
 } from './engine/entities.js';
 import {
@@ -20,7 +20,25 @@ import { challengeStatus, CHALLENGE_IDS } from './engine/challenges.js';
 import { generateWorld, worldTypeLabel, findStartSpots } from './engine/worldgen.js';
 import { drawHomestead, drawVillagerPortrait, loadArt, artVersion, artReady } from './engine/sprites.js';
 import { villagerPortraitKey } from './engine/villager-art.js';
-import { createScenario, createObservationWorld, SCENARIOS, SCENARIO_KEYS } from './engine/scenarios.js';
+import {
+  createScenario, createCampaignWorld, createObservationWorld, SCENARIOS, SCENARIO_KEYS,
+} from './engine/scenarios.js';
+import {
+  TURN_TICKS, isLead, playerKingdom,
+} from './engine/campaign-state.js';
+import {
+  UNIT_INFO, reachableTiles, pathPreview, moveUnit, setStance,
+  citySite, suggestedSites, foundCity, attackPreview, attackTargets, attack, canExplore,
+} from './engine/units.js';
+import { isExplored, isVisible } from './engine/fog.js';
+import {
+  sciencePerTurn, goldPerTurn, researchOptions, setResearch,
+  productionOptions, setProduction, productionStatus, buyProduction, cityProduction,
+  pendingDecisions, completeTurn, diplomacyOptions, performDiplomacy,
+  resolveOffer, victoryStatus,
+} from './engine/campaign.js';
+import { createCampaignUI } from './campaign-ui.js';
+import { resolveKoreanParticles } from './campaign-text.js';
 import {
   applyPower, beginStroke, brushTiles, combineErasePreviews, endStroke, erasePreview, undoTerrain, canUndo, TERRAIN_POWERS,
 } from './engine/powers.js';
@@ -36,6 +54,14 @@ import { TRADE_PALETTE } from './engine/trade-layout.js';
 import { MapController } from './engine/input.js';
 
 const t = createI18n(STRINGS);
+const tCampaign = (key, vars) => {
+  const text = t(key, vars);
+  return t.locale === 'ko' && typeof key === 'string' && key.startsWith('campaign.')
+    ? resolveKoreanParticles(text)
+    : text;
+};
+tCampaign.locale = t.locale;
+tCampaign.dir = t.dir;
 document.documentElement.lang = t.locale;
 document.title = t('title');
 // One color source for canvas and CSS legend (both themes use the map palette).
@@ -76,6 +102,8 @@ const DEFAULT_SETTINGS = {
   showLabels: true,
   reduceMotion: typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   seenIntro: false,
+  seenCampaignIntro: false,
+  lastMode: 'sandbox',
   animalKind: 'deer',
   historyInterval: 30,
   camera: null,
@@ -140,6 +168,12 @@ const ICONS = {
   technology: ['M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'],
   erase: ['M4 20h16M8 16l8-8-4-4-8 8 4 4ZM12 8l4 4'],
   undo: ['M4 10h9a5 5 0 0 1 0 10H8M4 10l4-4M4 10l4 4'],
+  medicine: ['M12 5v14M5 12h14'],
+  military: ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z'],
+  governance: ['M3 8l9-4 9 4H3ZM5 20h14M6 10v10M10 10v10M14 10v10M18 10v10'],
+  scout: ['M12 4a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 0 0 0-4.8ZM8 21c0-4 2-7 4-7s4 3 4 7M17 3v18M17 4l4 2-4 2'],
+  warriors: ['M12 4a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 0 0 0-4.8ZM7 21c0-4 2-7 5-7s5 3 5 7M19 3v18M19 3l2 3-2 2M5 11l5 5M10 11l-5 5'],
+  settlers: ['M3 15h13v-3l-3-3H6L3 12v3ZM7 18a2 2 0 1 0 0-4a2 2 0 0 0 0 4ZM14 18a2 2 0 1 0 0-4a2 2 0 0 0 0 4ZM6 9c1-3 6-3 7 0M18 6a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 0 0 0-4.4ZM16 21c0-3 1-5 2-5s2 2 2 5'],
 };
 
 function icon(name, size = 18) {
@@ -192,7 +226,20 @@ function defaultWorldName(seed, type) {
   return `${WORLD_PREFIX[hash % WORLD_PREFIX.length]} ${WORLD_SUFFIX[(hash >>> 5) % WORLD_SUFFIX.length]}`;
 }
 
-const store = await openStore({ schema: 2, keys: ['settings', 'worlds', 'autosave'] });
+function createCampaign(options = {}) {
+  const next = createCampaignWorld({
+    seed: options.seed == null || options.seed === '' ? rollSeed() : options.seed,
+    size: [64, 96, 128, 192, 256].includes(Number(options.size)) ? Number(options.size) : 128,
+    type: options.type || 'continents',
+    rivals: Number.isFinite(Number(options.rivals)) ? Number(options.rivals) : 2,
+    name: options.name || undefined,
+  });
+  const kingdom = playerKingdom(next);
+  if (kingdom?.name) next.name = kingdom.name;
+  return next;
+}
+
+const store = await openStore({ schema: 2, keys: ['settings', 'worlds', 'autosave', 'campaignAutosave'] });
 let settings = { ...DEFAULT_SETTINGS, ...(await store.get('settings') || {}) };
 settings.speed = SPEEDS.some((entry) => entry.value === settings.speed) ? settings.speed : 1;
 settings.overlay = OVERLAY_IDS.includes(settings.overlay) ? settings.overlay : 'natural';
@@ -201,38 +248,65 @@ settings.category = CATEGORY_ORDER.includes(settings.category) ? settings.catego
 settings.historyInterval = [15, 30, 90, 360].includes(settings.historyInterval) ? settings.historyInterval : 30;
 settings.paused = false;
 settings.camera = validateCamera(settings.camera);
+settings.lastMode = settings.lastMode === 'lead' ? 'lead' : 'sandbox';
+settings.seenCampaignIntro = Boolean(settings.seenCampaignIntro);
 let savedWorlds = await store.get('worlds');
 if (!Array.isArray(savedWorlds)) savedWorlds = [];
 savedWorlds = savedWorlds.filter((entry) => entry && entry.payload && entry.payload.format).slice(0, MAX_SAVED_WORLDS);
 let world = null;
 let loadedAutosave = null;
-try {
-  const autosave = await store.get('autosave');
-  if (autosave && autosave.format) {
-    const loaded = deserializeWorld(autosave);
-    world = loaded.world;
-    loadedAutosave = loaded;
-    if (autosave.meta?.settings) {
-      const restored = { ...DEFAULT_SETTINGS, ...autosave.meta.settings };
-      restored.speed = SPEEDS.some((entry) => entry.value === restored.speed) ? restored.speed : 1;
-      restored.overlay = OVERLAY_IDS.includes(restored.overlay) ? restored.overlay : 'natural';
-      restored.brush = [1, 3, 5, 7].includes(restored.brush) ? restored.brush : 3;
-      restored.category = CATEGORY_ORDER.includes(restored.category) ? restored.category : 'terrain';
-      restored.historyInterval = [15, 30, 90, 360].includes(restored.historyInterval) ? restored.historyInterval : 30;
-      restored.camera = validateCamera(restored.camera);
-      settings = { ...settings, ...restored, paused: false, seenIntro: settings.seenIntro };
-    }
+let campaignSaveTurn = 0;
+let sandboxSaveAvailable = false;
+let sandboxSaveMeta = null;
+let campaignIntroEligible = false;
+
+const storedCampaign = await store.get('campaignAutosave');
+let storedSandbox = await store.get('autosave');
+let campaignLoaded = null;
+let sandboxLoaded = null;
+if (storedCampaign && storedCampaign.format) {
+  try {
+    const loaded = deserializeWorld(storedCampaign);
+    if (isLead(loaded.world)) campaignLoaded = { loaded, payload: storedCampaign };
+  } catch (error) {
+    console.warn('Pocket Civilization: campaign autosave could not be loaded', error);
   }
-} catch (error) {
-  console.warn('Pocket Civilization: autosave could not be loaded', error);
+}
+if (storedSandbox && storedSandbox.format) {
+  try {
+    const loaded = deserializeWorld(storedSandbox);
+    if (isLead(loaded.world)) {
+      // Development builds stored campaigns in the sandbox autosave slot; move it once (safe to rerun).
+      if (!campaignLoaded) {
+        await store.set('campaignAutosave', storedSandbox);
+        campaignLoaded = { loaded, payload: storedSandbox, migrated: true };
+      }
+      await store.delete('autosave');
+      storedSandbox = null;
+    } else {
+      sandboxLoaded = { loaded, payload: storedSandbox };
+    }
+  } catch (error) {
+    console.warn('Pocket Civilization: autosave could not be loaded', error);
+  }
+}
+const preferLead = settings.lastMode === 'lead';
+const chosen = preferLead ? (campaignLoaded || sandboxLoaded) : (sandboxLoaded || campaignLoaded);
+campaignSaveTurn = campaignLoaded?.loaded?.world?.campaign?.turn || 0;
+sandboxSaveAvailable = Boolean(sandboxLoaded);
+sandboxSaveMeta = sandboxLoaded?.loaded?.meta || null;
+if (chosen) {
+  world = chosen.loaded.world;
+  loadedAutosave = chosen.loaded;
+  if (chosen.payload.meta?.settings) applySavedSettings(chosen.payload.meta.settings);
+  settings.lastMode = isLead(world) ? 'lead' : 'sandbox';
 }
 if (!world) {
-  // Start in a built village. Existing worlds and custom generators keep their own geography.
-  world = createScenario('first-civilization');
-  world.name = t('scenario.first-civilization.name');
-  runTicks(world, 32);
-  recordHistory(world, true);
+  // A fresh install opens straight into the turn-based campaign.
+  world = createCampaign({ seed: rollSeed(), size: 128, type: 'continents', rivals: 2 });
+  settings.lastMode = 'lead';
 }
+campaignIntroEligible = Boolean(loadedAutosave && !isLead(world) && !settings.seenCampaignIntro);
 if (world) world.historyInterval = [15, 30, 90, 360].includes(settings.historyInterval) ? settings.historyInterval : 30;
 let state = {
   tool: null,
@@ -274,6 +348,28 @@ function validateCamera(value) {
   return { x, y, zoom };
 }
 
+function applySavedSettings(raw) {
+  if (!raw || typeof raw !== 'object') return;
+  const restored = { ...DEFAULT_SETTINGS, ...raw };
+  restored.speed = SPEEDS.some((entry) => entry.value === restored.speed) ? restored.speed : 1;
+  restored.overlay = OVERLAY_IDS.includes(restored.overlay) ? restored.overlay : 'natural';
+  restored.brush = [1, 3, 5, 7].includes(restored.brush) ? restored.brush : 3;
+  restored.category = CATEGORY_ORDER.includes(restored.category) ? restored.category : 'terrain';
+  restored.historyInterval = [15, 30, 90, 360].includes(restored.historyInterval) ? restored.historyInterval : 30;
+  restored.camera = validateCamera(restored.camera);
+  const seenIntro = settings.seenIntro;
+  const seenCampaignIntro = settings.seenCampaignIntro || Boolean(raw.seenCampaignIntro);
+  const lastMode = settings.lastMode;
+  settings = {
+    ...settings,
+    ...restored,
+    paused: false,
+    seenIntro,
+    seenCampaignIntro,
+    lastMode,
+  };
+}
+
 const BANNER_SYMBOLS = ['✦', '▲', '●', '◆', '☀', '☾', '✚', '⌂'];
 
 function bannerStyle(banner, color) {
@@ -305,6 +401,7 @@ let renderer;
 let controller;
 const ui = {};
 let fileInput;
+let campaignUi = null;
 
 function buildShell() {
   canvas = h('canvas', {
@@ -369,8 +466,21 @@ function buildShell() {
   ui.village = villagePanel();
   const bottom = h('div', { class: 'pc-bottom' }, ui.village, legend, tray, ticker, simbar, dock);
   const hint = h('div', { class: 'pc-hint', role: 'status' });
+  const campaignIntro = h('div', {
+    class: 'pc-campaign-intro', hidden: true, role: 'region', 'aria-label': t('campaign.hintIntro'),
+  },
+    h('button', {
+      type: 'button', class: 'pc-campaign-intro-main',
+      onclick: () => dismissCampaignIntro(true),
+    }, h('span', { class: 'pc-campaign-intro-text' }, t('campaign.hintIntro'))),
+    h('button', {
+      type: 'button', class: 'pc-campaign-intro-close',
+      'aria-label': t('close'), title: t('close'),
+      onclick: () => dismissCampaignIntro(false),
+    }, ic('close', 16)),
+  );
   const eraseStatus = h('div', { class: 'pc-sr-only pc-erase-status', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
-  stage = h('div', { class: 'pc-stage' }, canvas, h('div', { class: 'pc-vignette' }), top, sceneBadge, bottom, hint, eraseStatus);
+  stage = h('div', { class: 'pc-stage' }, canvas, h('div', { class: 'pc-vignette' }), top, sceneBadge, bottom, hint, campaignIntro, eraseStatus);
   render(root, stage);
 
   ui.menuButton = menuButton;
@@ -393,6 +503,7 @@ function buildShell() {
   ui.pause = simbar.querySelector('.pc-pause');
   ui.dock = dock;
   ui.hint = hint;
+  ui.campaignIntro = campaignIntro;
   ui.eraseStatus = eraseStatus;
   ui.statPeople = stats.querySelector('[data-stat="people"] strong');
   ui.statSettlements = stats.querySelector('[data-stat="settlements"] strong');
@@ -430,19 +541,47 @@ function buildShell() {
   }
   window.addEventListener('resize', resize);
   window.addEventListener('keydown', onKeyDown);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-      saveAutosave(true);
-      persistSettings();
+  const hideForSave = () => {
+    if (world?.mode === 'lead') {
+      try {
+        campaignUi?.finishImmediately();
+      } catch (error) {
+        console.warn('Pocket Civilization: could not finish the turn on hide', error);
+      }
     }
-  });
-  window.addEventListener('pagehide', () => {
     saveAutosave(true);
     persistSettings();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') hideForSave();
   });
+  window.addEventListener('pagehide', hideForSave);
+}
+
+function campaignEventText(event) {
+  const text = eventText(event);
+  return t.locale === 'ko' ? resolveKoreanParticles(text) : text;
 }
 
 let hintTimer;
+
+function syncCampaignIntro() {
+  if (!ui.campaignIntro) return;
+  const show = campaignIntroEligible && !isLead(world) && !settings.seenCampaignIntro;
+  ui.campaignIntro.hidden = !show;
+  if (show && ui.hint) ui.hint.hidden = true;
+}
+
+function dismissCampaignIntro(openSheetAfter = false) {
+  settings.seenCampaignIntro = true;
+  campaignIntroEligible = false;
+  persistSettings();
+  syncCampaignIntro();
+  if (openSheetAfter) {
+    closeSheet();
+    openNewCampaignSheet();
+  }
+}
 
 function statChip(kind, onclick) {
   const iconName = kind === 'people' ? 'humans' : kind === 'settlements' ? 'settlement' : 'civ';
@@ -483,6 +622,7 @@ function makeController() {
 
 function installWorld(nextWorld, options = {}) {
   if (!nextWorld) return;
+  campaignIntroEligible = Boolean(options.campaignIntro && !isLead(nextWorld) && !settings.seenCampaignIntro);
   world = nextWorld;
   if (!world.name) world.name = defaultWorldName(world.seedText || world.seed, world.type);
   if (!world.maps) world.maps = null;
@@ -521,6 +661,7 @@ function installWorld(nextWorld, options = {}) {
   renderer.setTool(null);
   controller.setBrush(state.brush);
   closeSheet(false);
+  campaignUi?.attach(world);
   lastTickerText = '';
   lastLegendSignature = '';
   lastTraySignature = '';
@@ -618,6 +759,7 @@ function updateVillage() {
   let town;
   for (const candidate of world.settlements) {
     if (!candidate.alive) continue;
+    if (isLead(world) && (!isKingdomKnown(candidate.kingdomId) || !isExplored(world, candidate.x, candidate.y))) continue;
     const distance = Math.hypot(candidate.x - camera.x, candidate.y - camera.y);
     if (distance < nearest) {
       nearest = distance;
@@ -665,9 +807,12 @@ function syncViewInsets() {
   const topRect = ui.top?.getBoundingClientRect();
   const bottomRect = ui.bottom?.getBoundingClientRect();
   const badgeRect = ui.scenarioBadge && !ui.scenarioBadge.hidden ? ui.scenarioBadge.getBoundingClientRect() : null;
+  const unitRect = document.querySelector('.pc-camp-units:not([hidden])')?.getBoundingClientRect();
   let top = topRect ? Math.max(0, Math.round(topRect.bottom - stageRect.top)) : 0;
   if (badgeRect) top = Math.max(top, Math.round(badgeRect.bottom - stageRect.top));
-  const bottom = bottomRect ? Math.max(0, Math.round(stageRect.bottom - bottomRect.top)) : 0;
+  let bottomPage = bottomRect ? bottomRect.top : null;
+  if (unitRect && unitRect.height > 0) bottomPage = bottomPage == null ? unitRect.top : Math.min(bottomPage, unitRect.top);
+  const bottom = bottomPage == null ? 0 : Math.max(0, Math.round(stageRect.bottom - bottomPage));
   renderer.setViewInsets({ top, bottom });
 }
 
@@ -706,7 +851,7 @@ function frame(now) {
   lastFrame = now;
   // Holding the eraser freezes simulation time without touching pause/speed;
   // the held interval is dropped, never replayed as a catch-up burst.
-  if (!state.paused && world && !eraseGesture) {
+  if (!state.paused && world && world.mode !== 'lead' && !eraseGesture) {
     accumulator += (delta / 1000) * (SPEED_TPS[state.speed] || 4);
     const steps = Math.min(6, Math.floor(accumulator));
     if (steps > 0) {
@@ -771,6 +916,10 @@ function updateCameraFlight(now) {
   }
 }
 
+function stopCameraFlight() {
+  cameraFlight = null;
+}
+
 function flyTo(x, y, zoom = null) {
   const targetZoom = zoom || Math.max(renderer.camera.zoom, renderer.minZoom() * 2.4);
   const to = {
@@ -815,12 +964,20 @@ function paintChrome(force = false) {
   const people = livingHumans(world).length;
   const settlements = world.settlements.filter((settlement) => settlement.alive).length;
   const kingdoms = activeKingdoms(world).length;
-  ui.season.textContent = t(`season.${['spring', 'summer', 'autumn', 'winter'][season]}`);
-  ui.year.textContent = t('worldYear', { year });
-  if (world.mode === 'observe') {
-    ui.era.textContent = t('observe');
+  if (isLead(world)) {
+    // The campaign HUD shows the turn line under the civilization name; the
+    // sandbox clock stays out of the DOM so hidden chrome text cannot leak.
+    ui.season.textContent = '';
+    ui.year.textContent = '';
+    ui.era.textContent = '';
   } else {
-    ui.era.textContent = t(`eraShort.${worldEraName(world)}`);
+    ui.season.textContent = t(`season.${['spring', 'summer', 'autumn', 'winter'][season]}`);
+    ui.year.textContent = t('worldYear', { year });
+    if (world.mode === 'observe') {
+      ui.era.textContent = t('observe');
+    } else {
+      ui.era.textContent = t(`eraShort.${worldEraName(world)}`);
+    }
   }
   if (ui.statPeople) ui.statPeople.textContent = formatPopulation(people);
   if (ui.statSettlements) ui.statSettlements.textContent = number(settlements);
@@ -859,6 +1016,8 @@ function paintChrome(force = false) {
   // Hint stays for tools/empty maps; analytical overlays use the legend instead
   // of floating a second panel over the map.
   ui.hint.hidden = !state.tool && (state.overlay !== 'natural' || !ui.village.hidden);
+  syncCampaignIntro();
+  if (!ui.campaignIntro.hidden) ui.hint.hidden = true;
   const hint = state.tool ? t(`power.${state.tool}`) : t(people ? 'tapToInspect' : 'emptyMap');
   const eraseText = eraseGesture ? eraseAnnouncementText() : '';
   const hintText = state.tool
@@ -873,11 +1032,12 @@ function paintChrome(force = false) {
   }
   if (eraseGesture) ui.hint.setAttribute('aria-live', 'off');
   else if (ui.hint.getAttribute('aria-live') === 'off') ui.hint.removeAttribute('aria-live');
+  if (isLead(world)) campaignUi?.update();
   syncViewInsets();
 }
 
 function paintTicker() {
-  const event = world.events[world.events.length - 1];
+  const event = [...world.events].reverse().find((candidate) => eventVisibleToPlayer(candidate));
   const text = event ? eventText(event) : t('noEvents');
   if (text !== lastTickerText) {
     lastTickerText = text;
@@ -888,7 +1048,7 @@ function paintTicker() {
 }
 
 function paintLegend() {
-  const active = activeKingdoms(world);
+  const active = knownKingdoms();
   const signature = `${state.overlay}:${active.map((kingdom) => `${kingdom.id}:${kingdom.color}`).join(',')}:${world.size}`;
   if (signature === lastLegendSignature) return;
   lastLegendSignature = signature;
@@ -1094,10 +1254,25 @@ function insideWorld(x, y) {
     && x >= 0 && y >= 0 && x < world.size && y < world.size;
 }
 
+function isKingdomKnown(kingdomId) {
+  if (!isLead(world)) return true;
+  const player = playerKingdom(world);
+  if (!player) return true;
+  if (Number(kingdomId) === player.id) return true;
+  return Array.isArray(world.campaign?.met) && world.campaign.met.includes(Number(kingdomId));
+}
+
+function knownKingdoms() {
+  return activeKingdoms(world).filter((kingdom) => isKingdomKnown(kingdom.id));
+}
+
 function handleMapTap(x, y) {
   state.lastInteractionAt = performance.now();
   cameraFlight = null;
   if (!insideWorld(x, y)) return;
+  if (isLead(world)) {
+    if (campaignUi?.handleMapTap(x, y)) return;
+  }
   const selection = pickAt(x, y);
   if (!selection) return;
   openSelection(selection);
@@ -1105,13 +1280,16 @@ function handleMapTap(x, y) {
 
 function pickAt(x, y) {
   if (!insideWorld(x, y)) return null;
+  if (isLead(world) && !isExplored(world, Math.floor(x), Math.floor(y))) return null;
   // Reverse draw order: topmost visible object wins (roof, resident, animal).
   const object = renderer.pickObject(x, y);
   if (object) return object;
   const tx = Math.max(0, Math.min(world.size - 1, Math.floor(x)));
   const ty = Math.max(0, Math.min(world.size - 1, Math.floor(y)));
   const settlement = settlementAt(world, x, y, 3.1);
-  if (settlement) return { type: 'settlement', id: settlement.id };
+  if (settlement && (!isLead(world) || (isKingdomKnown(settlement.kingdomId) && isExplored(world, settlement.x, settlement.y)))) {
+    return { type: 'settlement', id: settlement.id };
+  }
   const index = ty * world.size + tx;
   return { type: 'tile', x: tx, y: ty, index };
 }
@@ -1373,7 +1551,70 @@ function showSheet({ title, subtitle = '', body, actions = [], tall = false, ref
   return { dialog, bodyNode, paintBody };
 }
 
+function menuRow(iconName, label, detail, action, extraClass = '') {
+  return h('button', {
+    type: 'button', class: `pc-menu-row${extraClass ? ` ${extraClass}` : ''}`, onclick: () => { closeSheet(); action(); },
+  }, h('span', { class: 'pc-menu-icon' }, ic(iconName, 20)), h('span', { class: 'pc-menu-text' }, h('strong', {}, label), h('small', {}, detail)), h('span', { class: 'pc-menu-arrow' }, '›'));
+}
+
+function openCampaignMenu() {
+  const kingdom = playerKingdom(world);
+  const titleName = kingdom?.name || world.name;
+  const sandboxRows = [
+    menuRow('world', t('newWorld'), t('menu.newWorldHint'), () => openNewWorldSheet()),
+    menuRow('scenario', t('scenarios'), t('scenario.first-civilization.subtitle'), openScenarios),
+    menuRow('eye', t('observe'), t('menu.observeHint'), () => openNewWorldSheet({ mode: 'observe' })),
+  ];
+  const recordRows = [
+    menuRow('history', t('chronicle'), t('chronicle.tapToVisit'), () => openChronicle()),
+    menuRow('stats', t('statistics'), t('stats.populationOverTime'), openStats),
+    menuRow('save', t('saves'), t('menu.savesHint'), openSaves),
+    menuRow('overlay', t('overlay'), t('overlayHint.natural'), openOverlays),
+    menuRow('settings', t('settings'), t('settings.resetHint'), openSettings),
+    menuRow('help', t('help'), t('menu.helpHint'), openHelp),
+  ];
+  const body = h('div', { class: 'pc-menu' },
+    h('button', {
+      type: 'button', class: 'pc-menu-row primary', onclick: () => { closeSheet(); openNewCampaignSheet(); },
+    },
+      h('span', { class: 'pc-menu-icon' }, ic('civ', 20)),
+      h('span', { class: 'pc-menu-text' }, h('strong', {}, t('campaign.new')), h('small', {}, t('menu.newCampaignHint'))),
+      h('span', { class: 'pc-menu-arrow' }, '›'),
+    ),
+    sandboxSaveAvailable ? menuRow(
+      'world', t('menu.continueSandbox'), t('menu.continueSandboxHint'),
+      () => continueStoredAutosave('autosave'),
+    ) : null,
+    h('div', { class: 'pc-menu-group' }, t('menu.sandbox')),
+    ...sandboxRows,
+    h('div', { class: 'pc-menu-group' }, t('menu.records')),
+    ...recordRows,
+  );
+  showSheet({
+    title: t('menu'),
+    subtitle: `${titleName} · ${t('worldYear', { year: yearOf(world.tick) })}`,
+    body,
+    iconName: 'menu',
+    tall: true,
+  });
+}
+
 function openMenu() {
+  if (isLead(world)) {
+    openCampaignMenu();
+    return;
+  }
+  const campaignRows = [];
+  if (campaignSaveTurn > 0) {
+    campaignRows.push(
+      menuRow('civ', t('menu.continueCampaign', { turn: campaignSaveTurn }), t('menu.continueCampaignHint'),
+        () => continueStoredAutosave('campaignAutosave'), 'primary'),
+      menuRow('civ', t('menu.newCampaign'), t('menu.newCampaignHint'), () => openNewCampaignSheet()),
+    );
+  } else {
+    campaignRows.push(menuRow('civ', t('menu.leadCivilization'), t('menu.leadCivilizationHint'),
+      () => openNewCampaignSheet(), 'primary'));
+  }
   const rows = [
     ['world', t('newWorld'), t('menu.newWorldHint'), () => openNewWorldSheet()],
     ['scenario', t('scenarios'), t('scenario.first-civilization.subtitle'), openScenarios],
@@ -1387,30 +1628,44 @@ function openMenu() {
     ['help', t('help'), t('menu.helpHint'), openHelp],
   ];
   const body = h('div', { class: 'pc-menu' },
-    ...rows.map(([iconName, label, detail, action]) => h('button', {
-      type: 'button', class: 'pc-menu-row', onclick: () => { closeSheet(); action(); },
-    }, h('span', { class: 'pc-menu-icon' }, ic(iconName, 20)), h('span', { class: 'pc-menu-text' }, h('strong', {}, label), h('small', {}, detail)), h('span', { class: 'pc-menu-arrow' }, '›'))),
+    ...campaignRows,
+    h('div', { class: 'pc-menu-group' }, t('menu.sandbox')),
+    ...rows.map((row) => menuRow(...row)),
   );
   showSheet({
     title: t('menu'),
     subtitle: `${world.name} · ${t('worldYear', { year: yearOf(world.tick) })}`,
     body,
     iconName: 'menu',
+    tall: true,
   });
 }
 
 function openHelp() {
-  const body = h('div', { class: 'pc-help' },
-    h('p', { class: 'pc-lead' }, t('help.intro')),
-    section(t('help.gestureTitle'), h('p', {}, t('help.gestures'))),
-    section(t('help.powerTitle'), h('p', {}, t('help.powers'))),
-    section(t('help.observeTitle'), h('p', {}, t('help.observe'))),
-    section(t('help.saveTitle'), h('p', {}, t('help.save'))),
-    h('p', { class: 'pc-note' }, t('help.offline')),
-  );
+  const lead = isLead(world);
+  const body = lead
+    ? h('div', { class: 'pc-help' },
+      h('p', { class: 'pc-lead' }, t('help.campaign.intro')),
+      section(t('help.campaign.turnOrderTitle'), h('ol', { class: 'pc-turn-order' },
+        ...[1, 2, 3, 4].map((n) => h('li', {}, t(`help.campaign.turnOrder${n}`))),
+      )),
+      section(t('help.campaign.turnTitle'), h('p', {}, t('help.campaign.turn'))),
+      section(t('help.campaign.actionTitle'), h('p', {}, t('help.campaign.action'))),
+      section(t('help.campaign.diplomacyTitle'), h('p', {}, t('help.campaign.diplomacy'))),
+      section(t('help.campaign.saveTitle'), h('p', {}, t('help.campaign.save'))),
+      h('p', { class: 'pc-note' }, t('help.offline')),
+    )
+    : h('div', { class: 'pc-help' },
+      h('p', { class: 'pc-lead' }, t('help.intro')),
+      section(t('help.gestureTitle'), h('p', {}, t('help.gestures'))),
+      section(t('help.powerTitle'), h('p', {}, t('help.powers'))),
+      section(t('help.observeTitle'), h('p', {}, t('help.observe'))),
+      section(t('help.saveTitle'), h('p', {}, t('help.save'))),
+      h('p', { class: 'pc-note' }, t('help.offline')),
+    );
   showSheet({
     title: t('help.title'),
-    subtitle: t('subtitle'),
+    subtitle: lead ? (playerKingdom(world)?.name || t('subtitle')) : t('subtitle'),
     body,
     iconName: 'help',
     actions: [h('button', { type: 'button', class: 'pc-button primary', onclick: () => closeSheet() }, t('help.close'))],
@@ -1525,6 +1780,9 @@ function activityKey(human) {
 }
 
 function openSettlementSheet(id) {
+  const guardSettlement = world.maps?.settlements?.get(id);
+  if (isLead(world) && guardSettlement
+    && (!isKingdomKnown(guardSettlement.kingdomId) || !isExplored(world, guardSettlement.x, guardSettlement.y))) return;
   const render = () => {
     const settlement = world.maps.settlements.get(id);
     if (!settlement?.alive) return h('p', { class: 'pc-empty' }, t('noEvents'));
@@ -1554,6 +1812,10 @@ function openSettlementSheet(id) {
         metricBox(t('inspector.stability'), `${Math.round(settlement.stability)}%`, settlement.stability < 35 ? 'danger' : 'good'),
         metricBox(t('inspector.housing'), `${number(settlement.population)} / ${number(settlement.housingCap || housingCapacity(world, settlement))}`),
       ),
+      (settlement.siege || 0) > 0 ? h('div', { class: 'pc-siege-meter', 'data-siege': String(Math.round(settlement.siege)) },
+        h('div', { class: 'pc-meter-head' }, h('span', {}, t('campaign.siegeLabel', { pct: Math.round(settlement.siege) }))),
+        h('div', { class: 'pc-meter-track' }, h('div', { class: 'pc-meter-fill danger', style: `width:${Math.max(0, Math.min(100, settlement.siege))}%` })),
+      ) : null,
       section(t('inspector.resources'), resourceLine(resources)),
       section(t('inspector.production'), h('div', { class: 'pc-kv-list' },
         ...['food', 'wood', 'stone', 'iron', 'gold'].map((key) => statRow(t(`resource.${key}`), `${decimal(production[key] || 0, 2)} / ${t('inspector.perDay')}`)),
@@ -1594,6 +1856,7 @@ function metricBox(label, value, tone = '') {
 }
 
 function openKingdomSheet(id) {
+  if (isLead(world) && !isKingdomKnown(id)) return;
   const render = () => {
     const kingdom = world.maps.kingdoms.get(id);
     if (!kingdom) return h('p', { class: 'pc-empty' }, t('noEvents'));
@@ -1749,7 +2012,8 @@ function openTileSheet(x, y) {
 }
 
 function recentEvents(kind, id) {
-  const list = eventsFor(world, { [kind === 'settlement' ? 'settlementId' : 'kingdomId']: id, limit: 5 });
+  const list = eventsFor(world, { [kind === 'settlement' ? 'settlementId' : 'kingdomId']: id, limit: 5 })
+    .filter((event) => eventVisibleToPlayer(event));
   return section(t('inspector.recentEvents'), list.length ? h('div', { class: 'pc-mini-log' },
     ...list.map((event) => h('button', {
       type: 'button', class: 'pc-mini-event',
@@ -1797,12 +2061,40 @@ function eventText(event) {
     case 'wildlifeReturn': return t('event.wildlifeReturn', p);
     case 'blessed': return t('event.blessed', p);
     case 'gift': return t('event.gift', p);
+    case 'offer': return t('event.offer', { kingdom: p.kingdom, kind: t(`offerKind.${p.kind}`) });
+    case 'noSite': return t('event.noSite', { settlement: p.settlement, building: t(`building.${p.building}`) });
+    case 'giftSent': return t('event.giftSent', p);
+    case 'unitBuilt': return t('event.unitBuilt', { settlement: p.settlement, unit: t(`event.unitTrained.${p.unit}`) });
+    case 'met': return t('event.met', p);
+    case 'warning': return t('event.warning', p);
+    case 'exploreDone': return t('event.exploreDone', { unit: t(`unit.${p.unit}`) });
+    case 'underAttack': return t('event.underAttack', { settlement: p.settlement, kingdom: p.kingdom });
+    case 'cityFailing': return t('event.cityFailing', { settlement: p.settlement, turns: p.turns });
     case 'divinePeace': return t('event.divinePeace', p);
     case 'divineAlliance': return t('event.divineAlliance', p);
     case 'challenge': return t('event.challenge', { challenge: t(`challenge.${p.challenge}.title`) });
     case 'scenarioStart': return t('event.scenarioStart', p);
     default: return t('event.unknown');
   }
+}
+
+function eventVisibleToPlayer(event) {
+  if (!event) return false;
+  if (!isLead(world)) return true;
+  const campaign = world.campaign;
+  const player = playerKingdom(world);
+  if (!campaign || !player) return true;
+  if (event.key === 'met' || event.key === 'warning' || event.key === 'exploreDone' || event.key === 'unitBuilt') return true;
+  const metSet = new Set(Array.isArray(campaign.met) ? campaign.met : []);
+  if (event.kingdomId && event.kingdomId !== player.id && !metSet.has(event.kingdomId)) return false;
+  const params = event.params || {};
+  const nameToId = new Map();
+  for (const kingdom of world.kingdoms || []) if (kingdom?.name) nameToId.set(kingdom.name, kingdom.id);
+  for (const key of ['a', 'b', 'winner', 'loser', 'enemy', 'ally', 'kingdom']) {
+    const id = nameToId.get(params[key]);
+    if (id && id !== player.id && !metSet.has(id)) return false;
+  }
+  return true;
 }
 
 function openChronicle(filter = {}) {
@@ -1816,6 +2108,7 @@ function openChronicle(filter = {}) {
   };
   const drawLocal = (extraFilter, category) => {
     const list = [...world.events].reverse().filter((event) => {
+      if (!eventVisibleToPlayer(event)) return false;
       if (extraFilter.settlementId && event.settlementId !== extraFilter.settlementId) return false;
       if (extraFilter.kingdomId && event.kingdomId !== extraFilter.kingdomId) return false;
       if (category !== 'all' && event.category !== category) return false;
@@ -1851,9 +2144,10 @@ function openChronicle(filter = {}) {
     );
   };
   container.append(drawLocal(filter, activeFilter));
+  const visibleCount = world.events.filter((event) => eventVisibleToPlayer(event)).length;
   showSheet({
     title: t('chronicle'),
-    subtitle: `${world.events.length} ${t('chronicle.entries')}`,
+    subtitle: `${visibleCount} ${t('chronicle.entries')}`,
     body: container,
     iconName: 'history',
     tall: true,
@@ -1912,23 +2206,35 @@ function openStats() {
     const births = birthsInLastYear(world);
     const animals = animalCounts(world);
     const populations = world.history.map((point) => point.population);
-    const active = activeKingdoms(world);
-    const trades = world.tradeRoutes.filter((route) => route.active).length;
+    const active = knownKingdoms();
+    const knownIds = new Set(active.map((kingdom) => kingdom.id));
+    const trades = world.tradeRoutes.filter((route) => {
+      if (!route.active) return false;
+      if (!isLead(world)) return true;
+      const a = world.maps.settlements.get(route.a);
+      const b = world.maps.settlements.get(route.b);
+      return a && b && knownIds.has(a.kingdomId) && knownIds.has(b.kingdomId);
+    }).length;
     let totalTerritory = 0;
-    for (const owner of world.owner) if (owner) totalTerritory += 1;
+    for (const owner of world.owner) if (owner && (!isLead(world) || knownIds.has(owner))) totalTerritory += 1;
     const kingdoms = active.slice().sort((a, b) => (b.military || 0) - (a.military || 0)).slice(0, 12);
+    const knownWars = active.reduce((sum, kingdom) => sum + warsFor(world, kingdom)
+      .filter((other) => !isLead(world) || isKingdomKnown(other.id)).length, 0) / 2;
+    const visiblePopulation = isLead(world)
+      ? world.humans.reduce((sum, human) => (human.alive && isKingdomKnown(human.kingdomId) ? sum + 1 : sum), 0)
+      : snapshot.population;
     return h('div', { class: 'pc-stats-sheet' },
-      h('div', { class: 'pc-chart-head' }, h('span', {}, t('stats.populationOverTime')), h('strong', {}, `${number(snapshot.population)} ${t('people')}`)),
+      h('div', { class: 'pc-chart-head' }, h('span', {}, t('stats.populationOverTime')), h('strong', {}, `${number(isLead(world) ? visiblePopulation : snapshot.population)} ${t('people')}`)),
       sparkline(populations),
       h('div', { class: 'pc-chart-axis' }, h('span', {}, t('worldYear', { year: world.history[0]?.year || 0 })), h('span', {}, t('worldYear', { year: yearOf(world.tick) }))),
       h('div', { class: 'pc-metric-grid four' },
-        metricBox(t('stats.totalPopulation'), number(snapshot.population)),
+        metricBox(t('stats.totalPopulation'), number(isLead(world) ? visiblePopulation : snapshot.population)),
         metricBox(t('stats.totalSettlements'), number(snapshot.settlements)),
-        metricBox(t('stats.totalKingdoms'), number(snapshot.kingdoms)),
+        metricBox(t('stats.totalKingdoms'), number(active.length)),
         metricBox(t('stats.animalLife'), number(snapshot.animals)),
         metricBox(t('stats.births'), number(births.births), 'good'),
         metricBox(t('stats.deaths'), number(births.deaths), 'danger'),
-        metricBox(t('stats.activeWars'), number(active.reduce((sum, kingdom) => sum + warsFor(world, kingdom).length, 0) / 2)),
+        metricBox(t('stats.activeWars'), number(knownWars)),
         metricBox(t('stats.trade'), number(trades)),
         metricBox(t('stats.territorialChanges'), t('stats.territory', { n: number(totalTerritory) })),
         metricBox(t('stats.tradeGold'), number(world.stats.tradeGold || 0)),
@@ -1957,7 +2263,7 @@ function openStats() {
       )),
       section(t('stats.eraDistribution'), h('div', { class: 'pc-era-list' },
         ...ERA_NAMES.map((era, index) => {
-          const count = world.kingdoms.filter((kingdom) => kingdom.active && kingdom.era === index).length;
+          const count = active.filter((kingdom) => kingdom.era === index).length;
           const max = Math.max(1, active.length);
           return count ? h('div', { class: 'pc-era-row' }, h('span', {}, t(`era.${era}`)), h('span', { class: 'pc-kingdom-bar' }, h('i', { style: `width:${(count / max) * 100}%;background:#d4ad5f` })), h('strong', {}, count)) : null;
         }),
@@ -2093,6 +2399,105 @@ function openNewWorldSheet({ mode = 'free' } = {}) {
   });
 }
 
+function openNewCampaignSheet() {
+  const replacing = isLead(world) && world.campaign?.turn >= 2 && !world.campaign?.outcome;
+  const form = {
+    type: 'continents',
+    size: 128,
+    rivals: 2,
+    seed: rollSeed(),
+    name: '',
+  };
+  const container = h('div', { class: 'pc-form pc-campaign-form' });
+  const paint = () => {
+    container.replaceChildren();
+    if (replacing) {
+      container.append(h('p', { class: 'pc-campaign-warning' }, t('campaign.replaceWarning')));
+    }
+    const types = ['continents', 'islands', 'archipelago', 'pangaea', 'desert', 'frozen'];
+    const typeGrid = h('div', { class: 'pc-type-grid' },
+      ...types.map((type) => h('button', {
+        type: 'button', class: `pc-type${form.type === type ? ' active' : ''}`,
+        'aria-pressed': form.type === type ? 'true' : 'false',
+        onclick: () => { form.type = type; paint(); },
+      }, h('strong', {}, t(`worldType.${type}`)), h('small', {}, t(`worldTypeHint.${type}`)))),
+    );
+    const sizeRow = h('div', { class: 'pc-chip-row' },
+      ...[[64, 'tiny'], [96, 'small'], [128, 'classic'], [192, 'large'], [256, 'huge']].map(([size, key]) => h('button', {
+        type: 'button', class: `pc-chip${form.size === size ? ' active' : ''}`,
+        'aria-pressed': form.size === size ? 'true' : 'false',
+        onclick: () => { form.size = size; paint(); },
+      }, `${t(`sizeOption.${key}`)} · ${size}`)),
+    );
+    const rivalRow = h('div', { class: 'pc-chip-row' },
+      ...[1, 2, 3].map((count) => h('button', {
+        type: 'button', class: `pc-chip${form.rivals === count ? ' active' : ''}`,
+        'aria-pressed': form.rivals === count ? 'true' : 'false',
+        onclick: () => { form.rivals = count; paint(); },
+      }, count === 1 ? t('campaign.rivalOne') : t('campaign.rivals', { n: count }))),
+    );
+    container.append(
+      section(t('worldType'), typeGrid),
+      section(t('worldSize'), sizeRow),
+      section(t('campaign.fields.rivals'), rivalRow),
+      section(t('seed'), h('div', { class: 'pc-inline-field' },
+        h('input', {
+          class: 'pc-input', type: 'text', value: form.seed, maxlength: '40', placeholder: t('seedPlaceholder'),
+          oninput: (event) => { form.seed = event.target.value; },
+        }),
+        h('button', {
+          type: 'button', class: 'pc-button secondary compact',
+          onclick: () => { form.seed = rollSeed(); paint(); },
+        }, ic('world', 16), t('randomSeed')),
+      )),
+      section(t('campaign.fields.civName'), h('input', {
+        class: 'pc-input', type: 'text', value: form.name, maxlength: '40', placeholder: t('campaign.fields.civNamePlaceholder'),
+        oninput: (event) => { form.name = event.target.value; },
+      })),
+      h('p', { class: 'pc-note' }, t('regenerateHint')),
+    );
+  };
+  paint();
+  showSheet({
+    title: t('campaign.new'),
+    subtitle: t('campaign.newHint'),
+    body: container,
+    iconName: 'civ',
+    tall: true,
+    actions: [
+      h('button', { type: 'button', class: 'pc-button secondary', onclick: () => closeSheet() }, t('cancel')),
+      h('button', {
+        type: 'button', class: 'pc-button primary',
+        onclick: async (event) => {
+          const seed = form.seed.trim() || rollSeed();
+          const button = event.currentTarget;
+          button.disabled = true;
+          button.textContent = t('campaign.founding');
+          toast(t('campaign.founding'));
+          await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+          try {
+            await saveAutosave(true);
+            const next = createCampaign({
+              seed,
+              size: form.size,
+              type: form.type,
+              rivals: form.rivals,
+              name: form.name.trim() || undefined,
+            });
+            installWorld(next, { freshView: true });
+            toast(t('campaign.started', { name: next.name }));
+          } catch (error) {
+            console.warn('Pocket Civilization: campaign creation failed', error);
+            button.disabled = false;
+            button.textContent = t('campaign.start');
+            toast(t('campaign.cannotDo'));
+          }
+        },
+      }, t('campaign.start')),
+    ],
+  });
+}
+
 function openScenarios() {
   const start = async (id) => {
     closeSheet();
@@ -2214,15 +2619,62 @@ function saveAutosave(force = false) {
     console.warn('Pocket Civilization: autosave snapshot failed', error);
     return Promise.resolve();
   }
+  const lead = isLead(world);
+  const slot = lead ? 'campaignAutosave' : 'autosave';
+  const slotMode = lead ? 'lead' : 'sandbox';
+  settings.lastMode = slotMode;
+  if (lead) campaignSaveTurn = world.campaign?.turn || 1;
+  else {
+    sandboxSaveAvailable = true;
+    sandboxSaveMeta = payload.meta || null;
+  }
   autosaveQueue = autosaveQueue
     .then(async () => {
-      await store.set('autosave', payload);
+      await store.set(slot, payload);
+      await store.set('settings', { ...settings, lastMode: slotMode });
       lastAutoSavedAt = payload.meta.savedAt;
     })
     .catch((error) => {
       console.warn('Pocket Civilization: autosave failed', error);
     });
   return autosaveQueue;
+}
+
+async function continueStoredAutosave(slot) {
+  closeSheet();
+  try {
+    const payload = await store.get(slot);
+    if (!payload || !payload.format) {
+      toast(t('worlds.loadFailed'));
+      return;
+    }
+    const loaded = deserializeWorld(payload);
+    const wantLead = slot === 'campaignAutosave';
+    if (isLead(loaded.world) !== wantLead) {
+      toast(t('worlds.loadFailed'));
+      return;
+    }
+    await saveAutosave(true);
+    const savedSettings = payload.meta?.settings;
+    if (savedSettings) {
+      applySavedSettings(savedSettings);
+      state.overlay = OVERLAY_IDS.includes(settings.overlay) ? settings.overlay : 'natural';
+      state.brush = [1, 3, 5, 7].includes(settings.brush) ? settings.brush : 3;
+      renderer.showLabels = settings.showLabels !== false;
+      renderer.setOverlay(state.overlay);
+    }
+    installWorld(loaded.world, {
+      camera: savedSettings?.camera,
+      freshView: true,
+      silent: true,
+      campaignIntro: !wantLead,
+    });
+    await saveAutosave(true);
+    toast(t('worlds.loaded'));
+  } catch (error) {
+    console.warn('Pocket Civilization: stored world could not be opened', error);
+    toast(t('worlds.loadFailed'));
+  }
 }
 
 function persistSettings() {
@@ -2356,7 +2808,7 @@ async function loadSaved(entry) {
     if (problems.length) console.warn('Pocket Civilization: repaired imported world', problems.slice(0, 8));
     const savedSettings = entry.payload.meta?.settings;
     if (savedSettings) {
-      settings = { ...settings, ...savedSettings, paused: false };
+      applySavedSettings(savedSettings);
       state.overlay = OVERLAY_IDS.includes(settings.overlay) ? settings.overlay : 'natural';
       state.brush = [1, 3, 5, 7].includes(settings.brush) ? settings.brush : 3;
       renderer.showLabels = settings.showLabels !== false;
@@ -2448,7 +2900,16 @@ async function importFile(file) {
 async function resetWorld() {
   if (!window.confirm(t('worlds.resetConfirm'))) return;
   closeSheet();
-  await saveAutosave(true);
+  await autosaveQueue.catch(() => {});
+  try {
+    await store.delete('campaignAutosave');
+    await store.delete('autosave');
+  } catch (error) {
+    console.warn('Pocket Civilization: autosave slots could not be cleared', error);
+  }
+  campaignSaveTurn = 0;
+  sandboxSaveAvailable = false;
+  sandboxSaveMeta = null;
   const seed = rollSeed();
   const next = generateWorld({ seed, size: 128, type: 'continents', withLife: true, mode: 'free' });
   runTicks(next, 360);
@@ -2511,6 +2972,26 @@ function toggleRow(label, checked, onchange, hint = '') {
 // MARK: - Keyboard
 
 function onKeyDown(event) {
+  if (isLead(world)) {
+    if (activeDialog) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeSheet();
+      }
+      return;
+    }
+    const active = document.activeElement;
+    const onCanvas = active === canvas;
+    const onDocument = !active || active === document.body || active === document.documentElement;
+    if (!onCanvas && !onDocument) return;
+    const target = event.target;
+    if (target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+    if (event.key === 'Enter' || event.key === ' ' || event.code === 'Space') {
+      event.preventDefault();
+      if (!event.repeat) campaignUi?.triggerAction();
+    }
+    return;
+  }
   if (activeDialog && event.key !== 'Escape') return;
   const target = event.target;
   if (target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
@@ -2538,11 +3019,76 @@ renderer = new WorldRenderer(canvas, world);
 renderer.stageNames = STAGE_KEYS.map((key) => t(`stage.${key}`));
 renderer.resize(stage.clientWidth, stage.clientHeight);
 makeController();
+campaignUi = createCampaignUI({
+  t: tCampaign, h, ic, number, bannerStyle, bannerGlyph,
+  getWorld: () => world,
+  getRenderer: () => renderer,
+  flyTo,
+  stopCameraFlight,
+  showSheet,
+  closeSheet,
+  toast,
+  saveNow: () => saveAutosave(true),
+  isReducedMotion: () => Boolean(settings.reduceMotion),
+  openNewCampaignSheet,
+  eventText: campaignEventText,
+  syncViewInsets,
+  isLead,
+  playerKingdom,
+  activeSettlements,
+  activeKingdoms,
+  ERA_NAMES,
+  STAGE_KEYS,
+  BUILDING_INFO,
+  totalTech,
+  seasonOf,
+  yearOf,
+  sciencePerTurn,
+  goldPerTurn,
+  researchOptions,
+  setResearch,
+  productionOptions,
+  setProduction,
+  productionStatus,
+  buyProduction,
+  cityProduction,
+  pendingDecisions,
+  completeTurn,
+  diplomacyOptions,
+  performDiplomacy,
+  resolveOffer,
+  victoryStatus,
+  stepWorld,
+  TURN_TICKS,
+  UNIT_INFO,
+  reachableTiles,
+  pathPreview,
+  moveUnit,
+  setStance,
+  citySite,
+  suggestedSites,
+  foundCity,
+  attackPreview,
+  attackTargets,
+  attack,
+  canExplore,
+  isExplored,
+  isVisible,
+});
+campaignUi.mount({
+  topRow: ui.top.querySelector('.pc-top-row'),
+  top: ui.top,
+  bottom: ui.bottom,
+  stage,
+});
+renderer.labelDetail = (settlement) => campaignUi?.labelDetail(settlement) || null;
+campaignUi.attach(world);
+syncCampaignIntro();
 renderer.setOverlay(state.overlay);
 renderer.showLabels = settings.showLabels !== false;
 renderer.reducedMotion = Boolean(settings.reduceMotion);
 ui.worldName.replaceChildren(h('span', { class: 'pc-kicker' }, t('title')), h('strong', {}, world.name));
-// Render the chrome once so inset measurement includes the village cards.
+// Render the chrome once so inset measurement includes the campaign or village cards.
 paintChrome(true);
 const initialCamera = validateCamera(settings.camera);
 if (initialCamera) renderer.setCamera(initialCamera);
@@ -2582,6 +3128,14 @@ window.__pocketCivilization = {
     installWorld(next, { freshView: true });
     return next;
   },
+  campaign: (options = {}) => {
+    const next = createCampaign(options);
+    installWorld(next, { freshView: true });
+    return next;
+  },
+  endTurn: () => (campaignUi ? campaignUi.endTurn() : Promise.resolve(null)),
+  decisions: () => pendingDecisions(world),
+  selectUnit: (id) => campaignUi?.selectUnit(id),
   observe: (seed, options = {}) => {
     const opts = typeof options === 'number' ? { size: options } : (options || {});
     const next = createObservationWorld({ seed, ...opts });
@@ -2600,6 +3154,8 @@ window.__pocketCivilization = {
   setPaused: (value) => { state.paused = Boolean(value); paintChrome(); },
   select: (selection) => { renderer.setSelection(selection); openSelection(selection); },
   save: () => saveCopy(),
+  continueCampaign: () => continueStoredAutosave('campaignAutosave'),
+  continueSandbox: () => continueStoredAutosave('autosave'),
   serialize: () => serializeWorld(world, { name: world.name }),
   parse: (payload) => deserializeWorld(payload).world,
   brushTiles: (target, x, y, brush) => brushTiles(target, x, y, brush),

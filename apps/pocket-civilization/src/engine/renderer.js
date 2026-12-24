@@ -51,6 +51,9 @@ import {
   weatherZoneRange, zoneSampleGate, weatherZoneSample, WEATHER_ZONE_TILES, RAIN_LAYER_CONFIG,
   rainStreaks, snowFlakes, droughtMotes, waterRipple, visualHash, effectAngles,
 } from './weather-art.js';
+import {
+  drawUnit, drawUnitOverlay, drawFogLayer, fogActive, fogStateAt, paintFogImage,
+} from './unit-art.js';
 
 export const OVERLAY_IDS = Object.freeze([
   'natural', 'kingdoms', 'population', 'resources', 'trade', 'fertility', 'temperature', 'military', 'growth',
@@ -213,6 +216,11 @@ export class WorldRenderer {
     // Alpha occupancy masks for visual picking/selection, built once per cached frame on demand.
     this.buildingArtMasks = new WeakMap();
     this.buildingArtStats = { hits: 0, misses: 0, generated: 0, evictions: 0, drawCalls: 0, masks: 0 };
+    this.unitOverlay = null;
+    this.unitAnimations = new Map();
+    this.fogCanvas = null;
+    this.fogKey = '';
+    this.noFogExport = false;
 
     this.resize(canvas.clientWidth || 390, canvas.clientHeight || 844);
   }
@@ -220,6 +228,11 @@ export class WorldRenderer {
   setWorld(world) {
     this.world = world;
     this.selection = null;
+    this.unitOverlay = null;
+    this.unitAnimations.clear();
+    this.fogCanvas = null;
+    this.fogKey = '';
+    this.noFogExport = false;
     this.farCanvas = null;
     this.farKey = '';
     this.farSeason = null;
@@ -404,6 +417,76 @@ export class WorldRenderer {
 
   setSelection(selection) {
     this.selection = selection;
+  }
+
+  setUnitOverlay(overlay) {
+    this.unitOverlay = overlay || null;
+  }
+
+  animateUnit(unitId, fromX, fromY, toX, toY, duration = 320) {
+    if (!unitId) return;
+    if (!(duration > 0) || (fromX === toX && fromY === toY)) {
+      this.unitAnimations.delete(unitId);
+      return;
+    }
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    this.unitAnimations.set(unitId, {
+      fromX: fromX + 0.5,
+      fromY: fromY + 0.5,
+      toX: toX + 0.5,
+      toY: toY + 0.5,
+      start: now,
+      duration: Math.min(400, duration),
+    });
+  }
+
+  unitPosition(unit, scene) {
+    const current = { x: unit.x + 0.5, y: unit.y + 0.5 };
+    const anim = this.unitAnimations.get(unit.id);
+    if (!anim || !scene.live) return current;
+    const now = scene.now || 0;
+    const progress = Math.min(1, Math.max(0, (now - anim.start) / anim.duration));
+    if (progress >= 1) {
+      this.unitAnimations.delete(unit.id);
+      return current;
+    }
+    const eased = progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2;
+    return {
+      x: anim.fromX + (anim.toX - anim.fromX) * eased,
+      y: anim.fromY + (anim.toY - anim.fromY) * eased,
+    };
+  }
+
+  fogVisible() {
+    return !this.noFogExport && fogActive(this.world);
+  }
+
+  settlementKnown(settlement, fogOn = this.fogVisible()) {
+    if (!settlement || !settlement.alive) return false;
+    if (!fogOn) return true;
+    const world = this.world;
+    if (fogStateAt(world, settlement.x, settlement.y) < 1) return false;
+    const playerId = world.campaign?.kingdomId;
+    if (!playerId || settlement.kingdomId === playerId) return true;
+    const met = Array.isArray(world.campaign?.met) ? world.campaign.met : [];
+    return met.includes(settlement.kingdomId);
+  }
+
+  ensureFogCanvas() {
+    const world = this.world;
+    const key = `${world.size}|${world.fogRevision || 0}|${world.mode}|${world.explored?.length || 0}`;
+    if (this.fogCanvas && this.fogKey === key) return this.fogCanvas;
+    if (typeof document === 'undefined') return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = world.size;
+    canvas.height = world.size;
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(world.size, world.size);
+    paintFogImage(image, world);
+    ctx.putImageData(image, 0, 0);
+    this.fogCanvas = canvas;
+    this.fogKey = key;
+    return canvas;
   }
 
   setBrush(brush) {
@@ -1443,6 +1526,7 @@ export class WorldRenderer {
     const season = options.season != null ? options.season : (this.groundSeason != null ? this.groundSeason : seasonOf(world.tick));
     // One distance/effect decision per rendered frame, shared by every layer.
     const frameLod = animationLod(zoom);
+    const fogOn = options.fog === false ? false : this.fogVisible();
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
@@ -1553,6 +1637,8 @@ export class WorldRenderer {
     const scene = {
       width, height, camera, zoom, now, ox, oy, overlay, season, options, lod: frameLod,
       live: options.live !== false,
+      fog: fogOn,
+      unitOverlay: this.unitOverlay,
     };
     // Farm plots only appear once their farm is built (partially tilled while building).
     this.drawConstructionGround(ctx, scene);
@@ -1601,7 +1687,16 @@ export class WorldRenderer {
     this.drawFires(ctx, width, height, camera, now, ox, oy, zoom);
     this.drawEffects(ctx, width, height, camera, now, ox, oy, zoom);
     this.drawWeather(ctx, width, height, now);
-    // Labels and HUD chrome stay above weather streaks/dust.
+    if (fogOn) {
+      drawFogLayer(ctx, this.ensureFogCanvas(), world, { ox, oy, zoom, width, height });
+    }
+    // Movement range and fog sit below labels; path and target overlays also stay
+    // under settlement art and names so text is never crossed by range strokes.
+    if (this.unitOverlay) {
+      drawUnitOverlay(ctx, world, this.unitOverlay, {
+        ox, oy, zoom, now, reducedMotion: this.reducedMotion,
+      });
+    }
     this.drawSettlements(ctx, width, height, camera, now, options, ox, oy, zoom);
     this.drawSelection(ctx, width, height, camera, options, ox, oy, zoom);
     this.drawBrush(ctx, width, height, camera, options, ox, oy, zoom);
@@ -3447,11 +3542,16 @@ export class WorldRenderer {
       maxY: (height - oy) / zoom + margin,
     };
     const objects = [];
+    const fogOn = Boolean(scene.fog);
+    const tileState = (x, y) => (fogOn ? fogStateAt(world, x, y) : 2);
+    const exploredAt = (x, y) => !fogOn || tileState(x, y) >= 1;
+    const visibleAt = (x, y) => !fogOn || tileState(x, y) === 2;
 
     // Mountains / relief.
     const lod = mountainLod(zoom);
     for (const f of this.mountainList) {
       if (f.rank > lod) continue;
+      if (fogOn && !exploredAt(f.x, f.y)) continue;
       if (f.x < rect.minX - 1.5 || f.x > rect.maxX + 1.5 || f.y < rect.minY || f.y > rect.maxY + 2.6) continue;
       objects.push({ kind: 'mountain', order: 0, id: f.id, sortY: f.y, f });
     }
@@ -3466,6 +3566,7 @@ export class WorldRenderer {
       const ty1 = clamp(Math.floor(rect.maxY), 0, world.size - 1);
       for (let ty = ty0; ty <= ty1; ty += 1) {
         for (let tx = tx0; tx <= tx1; tx += 1) {
+          if (fogOn && !exploredAt(tx + 0.5, ty + 0.5)) continue;
           const list = this.treeCandidates(tx, ty, season);
           for (let i = 0; i < list.length; i += 1) {
             const c = list[i];
@@ -3481,6 +3582,7 @@ export class WorldRenderer {
     // Buildings.
     if (zoom >= 2.2) {
       for (const building of world.buildings) {
+        if (fogOn && !exploredAt(building.x, building.y)) continue;
         const anchor = buildingAnchor(building);
         if (anchor.x < rect.minX - 3 || anchor.x > rect.maxX + 3 || anchor.y < rect.minY - 0.5 || anchor.y > rect.maxY + 3.5) continue;
         objects.push({
@@ -3492,6 +3594,7 @@ export class WorldRenderer {
     // Settlement standards (crests) sort with buildings by foot position.
     if (zoom >= 5) {
       for (const frame of settlementFrames) {
+        if (fogOn && !this.settlementKnown(frame.settlement, true)) continue;
         for (let i = 0; i < frame.layout.banners.length; i += 1) {
           const banner = frame.layout.banners[i];
           objects.push({
@@ -3505,6 +3608,7 @@ export class WorldRenderer {
     if (zoom >= 5) {
       for (const human of world.humans) {
         if (!human.alive) continue;
+        if (fogOn && !visibleAt(human.x, human.y)) continue;
         if (human.x < rect.minX - 0.6 || human.x > rect.maxX + 0.6 || human.y < rect.minY - 0.4 || human.y > rect.maxY + 0.8) continue;
         objects.push({ kind: 'human', order: 3, id: `h${human.id}`, sortY: human.y, h: human });
       }
@@ -3512,9 +3616,17 @@ export class WorldRenderer {
     if (zoom >= 4.2) {
       for (const animal of world.animals) {
         if (!animal.alive) continue;
+        if (fogOn && !visibleAt(animal.x, animal.y)) continue;
         if (animal.x < rect.minX - 0.8 || animal.x > rect.maxX + 0.8 || animal.y < rect.minY - 0.4 || animal.y > rect.maxY + 0.8) continue;
         objects.push({ kind: 'animal', order: 4, id: `a${animal.id}`, sortY: animal.y, a: animal });
       }
+    }
+    // Campaign units (visible only: rivals appear in current sight, player units always light their tile).
+    for (const unit of world.units || []) {
+      if (!unit) continue;
+      if (fogOn && !visibleAt(unit.x + 0.5, unit.y + 0.5)) continue;
+      if (unit.x + 0.5 < rect.minX - 1 || unit.x + 0.5 > rect.maxX + 1 || unit.y + 0.5 < rect.minY - 1 || unit.y + 0.5 > rect.maxY + 1.6) continue;
+      objects.push({ kind: 'unit', order: 5, id: `u${unit.id}`, sortY: unit.y + 0.5, u: unit });
     }
 
     objects.sort((a, b) => {
@@ -3646,6 +3758,21 @@ export class WorldRenderer {
         const sx = ox + o.a.x * zoom;
         const sy = oy + o.a.y * zoom;
         this.drawAnimal(ctx, o.a, sx, sy, zoom, now, scene.lod);
+      } else if (o.kind === 'unit') {
+        const unit = o.u;
+        const pos = this.unitPosition(unit, scene);
+        const sx = ox + pos.x * zoom;
+        const sy = oy + pos.y * zoom;
+        const kingdom = this.world.maps?.kingdoms?.get(unit.kingdomId);
+        const selected = scene.unitOverlay?.selectedUnitId === unit.id
+          || (scene.options?.selection?.type === 'unit' && scene.options.selection.id === unit.id);
+        drawUnit(ctx, unit, {
+          sx, sy, zoom,
+          color: kingdom?.color || '#c9a55a',
+          selected,
+          now,
+          reducedMotion: this.reducedMotion || Boolean(scene.options?.staticWater),
+        });
       }
     }
   }
@@ -4199,6 +4326,16 @@ export class WorldRenderer {
     const layout = layoutTradeRoutes(world, tradeMode ? selection : null, {
       width, height, ox, oy, zoom,
     });
+    if (this.fogVisible()) {
+      const kept = layout.routes.filter((entry) => this.settlementKnown(entry.a, true) && this.settlementKnown(entry.b, true));
+      if (kept.length !== layout.routes.length) {
+        layout.routes = kept;
+        layout.hasIncident = kept.some((entry) => entry.incident);
+        const connected = new Set();
+        for (const entry of kept) { connected.add(entry.a.id); connected.add(entry.b.id); }
+        layout.nodes = layout.nodes.filter((node) => connected.has(node.settlement.id));
+      }
+    }
     if (!layout.routes.length) return;
     const styles = tradeMode ? tradeRouteStyles(zoom) : null;
     const weakStyle = tradeMode ? null : weakRouteStyle(zoom);
@@ -4456,15 +4593,22 @@ export class WorldRenderer {
     ctx.save();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
+    const fogOn = this.fogVisible();
     for (const settlement of world.settlements) {
       if (!settlement.alive) continue;
+      if (fogOn && !this.settlementKnown(settlement, true)) continue;
       const sx = ox + settlement.x * zoom;
       const sy = oy + settlement.y * zoom;
       if (sx < -130 || sy < -130 || sx > width + 130 || sy > height + 130) continue;
       const titleW = Math.ceil(measure(titleFont, settlement.name)) + crestW + padX * 2;
       const stage = this.stageNames?.[settlement.stage] || STAGE_KEYS[settlement.stage] || 'camp';
       const stageLabel = String(stage).toUpperCase();
-      const subW = showSub ? Math.ceil(measure(subFont, stageLabel)) + 12 : 0;
+      let subLabel = stageLabel;
+      if (typeof this.labelDetail === 'function') {
+        const detail = this.labelDetail(settlement);
+        if (typeof detail === 'string' && detail.length) subLabel = detail;
+      }
+      const subW = showSub ? Math.ceil(measure(subFont, subLabel)) + 12 : 0;
       const isSelected = settlement.id === selectedId;
       const rank = isSelected ? 0 : (settlement.capital ? 1 : 2);
       candidates.push({
@@ -4483,6 +4627,7 @@ export class WorldRenderer {
         gapDown: Math.max(8, zoom * 0.55),
         gapSide: Math.max(15, zoom * 1.05),
         stageLabel,
+        subLabel,
       });
     }
     const insets = options.labelInsets || this.viewInsets || { top: 0, bottom: 0 };
@@ -4580,7 +4725,17 @@ export class WorldRenderer {
         ctx.font = subFont;
         ctx.fillStyle = 'rgba(244, 234, 208, 0.88)';
         ctx.textAlign = 'center';
-        ctx.fillText(cand.stageLabel, sx0 + p.subW / 2, sy0 + p.subH / 2 + 0.6);
+        if ((settlement.siege || 0) > 0 && p.subW > 0) {
+          const frac = Math.max(0, Math.min(1, settlement.siege / 100));
+          ctx.save();
+          roundRectPath(ctx, sx0, sy0, p.subW, p.subH, p.subH / 2);
+          ctx.clip();
+          ctx.fillStyle = 'rgba(255, 112, 86, 0.34)';
+          ctx.fillRect(sx0, sy0, p.subW * frac, p.subH);
+          ctx.restore();
+          ctx.fillStyle = 'rgba(255, 226, 214, 0.96)';
+        }
+        ctx.fillText(cand.subLabel, sx0 + p.subW / 2, sy0 + p.subH / 2 + 0.6);
         ctx.textAlign = 'left';
       }
       ctx.restore();
@@ -5512,9 +5667,11 @@ export class WorldRenderer {
     const { zoom, ox, oy, width, height, options } = scene;
     if (zoom >= 2.2 || options?.markers === false) return [];
     const world = this.world;
+    const fogOn = this.fogVisible();
     const markers = [];
     for (const settlement of world.settlements) {
       if (!settlement.alive) continue;
+      if (fogOn && !this.settlementKnown(settlement, true)) continue;
       const capital = Boolean(settlement.capital);
       const major = (settlement.stage || 0) >= 3;
       if (!capital && !major) continue;
@@ -5958,7 +6115,32 @@ export class WorldRenderer {
         if (Math.abs(animal.x - wx) <= r && Math.abs(animal.y - wy) <= r * 0.8) {
           return { type: 'animal', id: animal.id };
         }
+      } else if (o.kind === 'unit') {
+        const unit = o.u;
+        const zoom = this.camera?.zoom || 8;
+        const r = Math.max(0.62, 17 / zoom);
+        const dx = wx - (unit.x + 0.5);
+        const dy = wy - (unit.y + 0.5);
+        if (Math.abs(dx) <= r && dy <= r * 0.72 && dy >= -r * 1.15) {
+          return { type: 'unit', id: unit.id };
+        }
       }
+    }
+    return null;
+  }
+
+  /** Picks the topmost visible unit at a world point (campaign tap targeting). */
+  pickUnitAt(wx, wy) {
+    const objects = this.lastFrameObjects || [];
+    for (let i = objects.length - 1; i >= 0; i -= 1) {
+      const o = objects[i];
+      if (o.kind !== 'unit') continue;
+      const unit = o.u;
+      const zoom = this.camera?.zoom || 8;
+      const r = Math.max(0.62, 17 / zoom);
+      const dx = wx - (unit.x + 0.5);
+      const dy = wy - (unit.y + 0.5);
+      if (Math.abs(dx) <= r && dy <= r * 0.72 && dy >= -r * 1.15) return unit;
     }
     return null;
   }
@@ -5991,9 +6173,13 @@ export class WorldRenderer {
     const now = typeof performance !== 'undefined' ? performance.now() : 0;
     const previousOverlay = this.overlay;
     const previousReduced = this.reducedMotion;
+    const previousNoFog = this.noFogExport;
+    const previousUnitOverlay = this.unitOverlay;
     const exportOverlay = OVERLAY_IDS.includes(overlay) ? overlay : 'natural';
     this.overlay = exportOverlay;
     this.reducedMotion = true;
+    this.noFogExport = true;
+    this.unitOverlay = null;
     try {
       const world = this.world;
       const exportSeason = seasonOf(world.tick);
@@ -6017,6 +6203,7 @@ export class WorldRenderer {
         staticWater: true,
         staticSea: true,
         labelInsets: { top: 0, bottom: 0 },
+        fog: false,
         live: false,
       });
       ctx.fillStyle = '#0d2028';
@@ -6037,6 +6224,8 @@ export class WorldRenderer {
     } finally {
       this.overlay = previousOverlay;
       this.reducedMotion = previousReduced;
+      this.noFogExport = previousNoFog;
+      this.unitOverlay = previousUnitOverlay;
     }
   }
 
@@ -6069,6 +6258,7 @@ export class WorldRenderer {
         staticWater: true,
         staticSea: true,
         labelInsets: { top: 0, bottom: 0 },
+        fog: this.fogVisible(),
         live: false,
       });
       return canvas.toDataURL('image/jpeg', 0.64);

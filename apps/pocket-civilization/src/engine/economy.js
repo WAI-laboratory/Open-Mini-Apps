@@ -9,6 +9,7 @@ import {
 import { clamp, distance } from './entities.js';
 import { countBuildings, storageCapacity } from './buildings.js';
 import { recordEvent } from './history.js';
+import { isPlayer } from './campaign-state.js';
 
 const RESOURCE_KEYS = ['food', 'wood', 'stone', 'iron'];
 
@@ -264,4 +265,39 @@ export function transferResource(from, to, key, amount) {
   from.resources[key] = Math.max(0, (from.resources[key] || 0) - safe);
   to.resources[key] = Math.max(0, (to.resources[key] || 0) + safe);
   return safe;
+}
+
+/** Stock available to a player city: its own plus what other own cities can spare above ten. */
+export function pooledResource(world, settlement, key) {
+  let available = Math.max(0, settlement.resources?.[key] || 0);
+  if (!isPlayer(world, settlement.kingdomId)) return available;
+  for (const other of world.settlements || []) {
+    if (!other || !other.alive || other.id === settlement.id || other.kingdomId !== settlement.kingdomId) continue;
+    available += Math.max(0, (other.resources?.[key] || 0) - 10);
+  }
+  return available;
+}
+
+/** Moves missing materials from the richest player cities, leaving ten in each donor. */
+export function pullPlayerResources(world, settlement, cost) {
+  if (!isPlayer(world, settlement.kingdomId)) return 0;
+  let moved = 0;
+  for (const [key, value] of Object.entries(cost || {})) {
+    const need = Math.max(0, value - (settlement.resources?.[key] || 0));
+    if (need <= 1e-6) continue;
+    let deficit = need;
+    const donors = (world.settlements || [])
+      .filter((other) => other && other.alive && other.id !== settlement.id && other.kingdomId === settlement.kingdomId
+        && (other.resources?.[key] || 0) > 10 + 1e-6)
+      .sort((a, b) => (b.resources[key] || 0) - (a.resources[key] || 0) || a.id - b.id);
+    for (const donor of donors) {
+      if (deficit <= 1e-6) break;
+      const spare = Math.max(0, (donor.resources[key] || 0) - 10);
+      if (spare <= 1e-6) continue;
+      const amount = Math.min(deficit, spare);
+      moved += transferResource(donor, settlement, key, amount);
+      deficit -= amount;
+    }
+  }
+  return moved;
 }

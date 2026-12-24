@@ -6,16 +6,19 @@
 import { TERRAIN, DAYS_PER_YEAR, isLandCode, isWaterCode } from './terrain.js';
 import { siteScore } from './worldgen.js';
 import {
-  createSettlement, createBuilding, settlementPopulation,
+  createSettlement, createBuilding, removeBuilding, settlementPopulation,
   distance, clamp, ageOf,
 } from './entities.js';
 import {
   BUILDING_INFO, BUILDING_TYPES, countBuildings, housingCapacity, storageCapacity,
   chooseBuilding, beginConstruction, completeConstruction, expandClaim, releaseClaims,
-  carveRoad, claimTile,
+  carveRoad, claimTile, canAfford, payCost, siteSuitability, techAllows,
 } from './buildings.js';
 import { recordEvent } from './history.js';
 import { settlementName } from './names.js';
+import { isLead, isPlayer, TURN_TICKS } from './campaign-state.js';
+import { pullPlayerResources } from './economy.js';
+import { UNIT_INFO, createUnit, unitSpawnTile } from './units.js';
 
 export const STAGE_KEYS = Object.freeze(['camp', 'hamlet', 'village', 'town', 'city', 'capital']);
 const STAGE_POP = [0, 8, 20, 45, 90, 130];
@@ -341,11 +344,21 @@ export function assignJobs(world, settlement) {
     soldier: barracks ? Math.min(barracks * 3, Math.floor(population * (atWar ? 0.22 : 0.08))) : 0,
     hunter: population > 14 ? Math.min(1, Math.round(population * 0.03)) : 0,
   };
+  const playerCity = isLead(world) && isPlayer(world, settlement.kingdomId);
   // A starving settlement puts more hands into food work.
   if (settlement.resources.food < population * 1.5) {
     quotas.farmer += Math.min(4, Math.floor(population * 0.08));
     quotas.hunter += 2;
     quotas.scholar = 0;
+  } else if (playerCity && farms > 0 && settlement.resources.food < population * 2) {
+    quotas.farmer = Math.min(farms, quotas.farmer + Math.max(1, Math.floor(population * 0.08)));
+    quotas.hunter += 1;
+    quotas.scholar = 0;
+  }
+  // Campaign player cities keep their farmers working while a builder is busy.
+  if (playerCity && farms > 0 && adults.length > 1) {
+    const afterLeader = Math.max(0, adults.length - 1);
+    quotas.builder = Math.min(quotas.builder, Math.max(0, afterLeader - Math.min(quotas.farmer, afterLeader)));
   }
   for (const human of adults) {
     let chosen = 'forager';
@@ -452,6 +465,310 @@ function ensureLeader(world, settlement) {
   return best;
 }
 
+/** Work a player city adds to its chosen construction per turn (90 ticks). */
+export function cityProduction(world, settlement) {
+  const kingdom = world.maps?.kingdoms?.get(settlement.kingdomId);
+  const tech = kingdom?.tech || settlement.tech || {};
+  return Math.round(
+    6
+    + Math.sqrt(settlement.adults || 0) * 2
+    + countBuildings(world, settlement, 'workshop') * 3
+    + (tech.construction || 0) * 0.6,
+  );
+}
+
+/** Work needed for a player building, growing with already completed copies. */
+export function playerBuildingWork(world, settlement, type) {
+  const info = BUILDING_INFO[type];
+  if (!info) return 0;
+  const completed = countBuildings(world, settlement, type);
+  return Math.ceil(info.work * Math.min(3, 1 + 0.15 * completed));
+}
+
+/** Clears one finished/abandoned item, keeping progress saved for other items. */
+export function clearPlayerProductionItem(world, settlementId, item) {
+  const campaign = world.campaign;
+  if (!campaign) return;
+  const entry = campaign.production[settlementId];
+  if (!entry) return;
+  if (entry.saved && typeof entry.saved === 'object') {
+    delete entry.saved[item];
+    if (Object.keys(entry.saved).length === 0) delete entry.saved;
+  }
+  if (!entry.saved || Object.keys(entry.saved).length === 0) {
+    delete campaign.production[settlementId];
+  } else {
+    entry.item = null;
+    entry.stalled = 0;
+  }
+}
+
+/** Deterministic site choice for player construction (never consumes the RNG). */
+export function playerBuildingSite(world, settlement, type) {
+  const radius = Math.max(3, (settlement.claimRadius || 2) + 1);
+  const cx = Math.floor(settlement.x);
+  const cy = Math.floor(settlement.y);
+  let best = null;
+  let bestScore = -Infinity;
+  for (let dy = -radius; dy <= radius; dy += 1) {
+    for (let dx = -radius; dx <= radius; dx += 1) {
+      if (dx * dx + dy * dy > radius * radius) continue;
+      const x = cx + dx;
+      const y = cy + dy;
+      if (x < 0 || y < 0 || x >= world.size || y >= world.size) continue;
+      const index = y * world.size + x;
+      if (world.owner[index] && world.owner[index] !== settlement.kingdomId) continue;
+      const score = siteSuitability(world, settlement, type, x, y);
+      if (score > bestScore) {
+        bestScore = score;
+        best = { x, y };
+      }
+    }
+  }
+  return best;
+}
+
+export function startPlayerConstruction(world, settlement, type, { progress = 0 } = {}) {
+  const info = BUILDING_INFO[type];
+  if (!info) return { ok: false, reason: 'item' };
+  const kingdom = world.maps?.kingdoms?.get(settlement.kingdomId);
+  if (!techAllows(kingdom?.tech || settlement.tech || {}, info.tech)) {
+    return { ok: false, reason: 'tech' };
+  }
+  if (settlement.pendingBuild) {
+    const existing = world.maps.buildings.get(settlement.pendingBuild);
+    if (existing && !existing.complete) return { ok: false, reason: 'pending' };
+    settlement.pendingBuild = null;
+  }
+  pullPlayerResources(world, settlement, info.cost);
+  if (!canAfford(settlement, info.cost)) return { ok: false, reason: 'resources' };
+  const site = playerBuildingSite(world, settlement, type);
+  if (!site) return { ok: false, reason: 'site' };
+  payCost(settlement, info.cost);
+  const building = createBuilding(world, {
+    type,
+    x: site.x,
+    y: site.y,
+    settlementId: settlement.id,
+    complete: false,
+  });
+  building.work = playerBuildingWork(world, settlement, type);
+  building.progress = Math.max(0, Math.min(building.work, progress || 0));
+  settlement.pendingBuild = building.id;
+  claimTile(world, settlement, site.x, site.y);
+  world.revision.structures += 1;
+  return { ok: true, building };
+}
+
+/** Pays a unit's up-front materials once its selection is ready to start. */
+export function ensureUnitProductionStarted(world, settlement, entry) {
+  const info = UNIT_INFO[entry?.item];
+  if (!info) return false;
+  if (entry.started) return true;
+  pullPlayerResources(world, settlement, info.cost);
+  if (!canAfford(settlement, info.cost)) return false;
+  payCost(settlement, info.cost);
+  entry.started = true;
+  return true;
+}
+
+/** Completes one unit production entry, spawning the unit beside the city. */
+export function completePlayerUnit(world, settlement, entry) {
+  const type = entry?.item;
+  const info = UNIT_INFO[type];
+  if (!info) return { ok: false, reason: 'item' };
+  const tile = unitSpawnTile(world, settlement);
+  if (!tile) return { ok: false, reason: 'site' };
+  const unit = createUnit(world, type, settlement.kingdomId, tile.x, tile.y);
+  if (!unit) return { ok: false, reason: 'unit' };
+  if (type === 'settlers') {
+    const needed = info.people || 3;
+    const age = (human) => ageOf(world, human);
+    const youngPriority = (human) => {
+      const value = age(human);
+      return value >= 18 && value <= 32 ? 0 : 1;
+    };
+    const candidates = world.humans
+      .filter((human) => human.alive && human.homeId === settlement.id && age(human) >= 14)
+      .sort((a, b) => youngPriority(a) - youngPriority(b) || age(a) - age(b) || a.id - b.id);
+    const chosen = [];
+    const pick = (pool) => {
+      const found = pool.find((human) => !chosen.includes(human));
+      if (found && chosen.length < needed) chosen.push(found);
+    };
+    pick(candidates.filter((human) => human.sex === 'f'));
+    pick(candidates.filter((human) => human.sex === 'm'));
+    for (const human of candidates) {
+      if (chosen.length >= needed) break;
+      if (!chosen.includes(human)) chosen.push(human);
+    }
+    for (const human of world.humans) {
+      if (chosen.length >= needed) break;
+      if (human.alive && human.homeId === settlement.id && !chosen.includes(human)) chosen.push(human);
+    }
+    const people = [];
+    chosen.forEach((human, index) => {
+      if (human.partnerId) {
+        const oldPartner = world.maps?.humans?.get(human.partnerId)
+          || world.humans.find((candidate) => candidate && candidate.id === human.partnerId);
+        if (oldPartner && oldPartner.partnerId === human.id) oldPartner.partnerId = 0;
+        human.partnerId = 0;
+      }
+      human.homeId = 0;
+      human.kingdomId = 0;
+      human.unitId = unit.id;
+      human.occupation = 'forager';
+      human.objective = 'travel';
+      human.activity = 'idle';
+      human.state = 'idle';
+      human.path = null;
+      human.pathIndex = 0;
+      human.goalIndex = -1;
+      human.goalKind = '';
+      human.targetX = null;
+      human.targetY = null;
+      human.soldier = false;
+      human.workBuildingId = 0;
+      human.pendingGather = null;
+      human.resting = false;
+      human.x = unit.x + 0.5 + ((index % 3) - 1) * 0.2;
+      human.y = unit.y + 0.5 + (index % 2) * 0.16;
+      people.push(human.id);
+    });
+    unit.people = people;
+    updatePopulation(world, settlement);
+    assignJobs(world, settlement);
+  }
+  recordEvent(world, {
+    key: 'unitBuilt',
+    category: 'settlement',
+    params: { settlement: settlement.name, unit: type },
+    severity: 1,
+    settlementId: settlement.id,
+    kingdomId: settlement.kingdomId,
+    x: tile.x + 0.5,
+    y: tile.y + 0.5,
+  });
+  clearPlayerProductionItem(world, settlement.id, type);
+  return { ok: true, unit };
+}
+
+function progressPlayerUnit(world, settlement, entry) {
+  const type = entry.item;
+  const info = UNIT_INFO[type];
+  if (!info) return;
+  if (!ensureUnitProductionStarted(world, settlement, entry)) return;
+  if (!entry.saved || typeof entry.saved !== 'object') entry.saved = {};
+  const work = info.work;
+  const progress = Math.min(work, Math.max(0, Number(entry.saved[type]) || 0));
+  // settlementTick runs 18 times per 90-tick turn.
+  let next = Math.min(work, progress + cityProduction(world, settlement) / 18);
+  if (type === 'settlers' && settlement.population < (info.minPopulation || 0)) {
+    if (next >= work) next = Math.max(progress, work - 0.001);
+    if (next >= work) next = work - 0.001;
+    entry.saved[type] = Math.max(0, next);
+    return;
+  }
+  entry.saved[type] = next;
+  if (next >= work - 1e-9) {
+    entry.saved[type] = work;
+    const result = completePlayerUnit(world, settlement, entry);
+    if (!result.ok && result.reason === 'site') {
+      entry.stalled = Math.max(1, (entry.stalled || 0) + 1);
+    }
+  }
+}
+
+function progressPlayerConstruction(world, settlement) {
+  if (!isPlayer(world, settlement.kingdomId)) return;
+  const entry = world.campaign.production[settlement.id];
+  if (!entry || !entry.item) return;
+  if (UNIT_INFO[entry.item]) {
+    progressPlayerUnit(world, settlement, entry);
+    return;
+  }
+  const info = BUILDING_INFO[entry.item];
+  if (!info) return;
+  let building = settlement.pendingBuild ? world.maps.buildings.get(settlement.pendingBuild) : null;
+  if (building && building.complete) {
+    settlement.pendingBuild = null;
+    building = null;
+  }
+  if (building && building.type !== entry.item) {
+    settlement.pendingBuild = null;
+    removeBuilding(world, building);
+    world.revision.structures += 1;
+    building = null;
+  }
+  if (!building) {
+    if (entry.stalled > 0) return;
+    const savedProgress = Math.max(0, Number(entry.saved?.[entry.item]) || 0);
+    const result = startPlayerConstruction(world, settlement, entry.item, { progress: savedProgress });
+    if (!result.ok) {
+      if (result.reason === 'site') entry.stalled = (entry.stalled || 0) + 1;
+      return;
+    }
+    building = result.building;
+  }
+  const total = building.work || playerBuildingWork(world, settlement, entry.item);
+  // settlementTick runs every 5 ticks: 18 calls per 90-tick turn.
+  building.progress = Math.min(total, (building.progress || 0) + cityProduction(world, settlement) / 18);
+  if (building.progress >= total - 1e-9) {
+    building.progress = total;
+    completeConstruction(world, building);
+    recordEvent(world, {
+      key: 'built',
+      category: 'settlement',
+      params: { settlement: settlement.name, building: building.type },
+      severity: 1,
+      settlementId: settlement.id,
+      kingdomId: settlement.kingdomId,
+      x: building.x,
+      y: building.y,
+    });
+    clearPlayerProductionItem(world, settlement.id, building.type);
+    assignJobs(world, settlement);
+    updatePopulation(world, settlement);
+  }
+}
+
+function rescueFailingSettlement(world, settlement) {
+  if (!isLead(world)) return false;
+  const donors = (world.settlements || [])
+    .filter((candidate) => candidate && candidate.alive && candidate.id !== settlement.id
+      && candidate.kingdomId === settlement.kingdomId && settlementPopulation(world, candidate) >= 8)
+    .sort((a, b) => settlementPopulation(world, b) - settlementPopulation(world, a) || a.id - b.id);
+  for (const donor of donors) {
+    const residents = (world.humans || []).filter((human) => human && human.alive
+      && human.homeId === donor.id && human.kingdomId === settlement.kingdomId);
+    const fertileWomen = residents
+      .filter((human) => human.sex === 'f' && ageOf(world, human) >= 16 && ageOf(world, human) <= 42)
+      .sort((a, b) => ageOf(world, a) - ageOf(world, b) || a.id - b.id);
+    const young = residents
+      .filter((human) => ageOf(world, human) >= 16 && ageOf(world, human) <= 32)
+      .sort((a, b) => ageOf(world, a) - ageOf(world, b) || a.id - b.id);
+    const chosen = [];
+    if (fertileWomen.length) chosen.push(fertileWomen[0]);
+    for (const human of young) {
+      if (chosen.length >= 2) break;
+      if (!chosen.includes(human)) chosen.push(human);
+    }
+    for (const human of residents) {
+      if (chosen.length >= 2) break;
+      if (ageOf(world, human) >= 18 && !chosen.includes(human)) chosen.push(human);
+    }
+    if (chosen.length < 2) continue;
+    if (!chosen.some((human) => human.sex === 'f' && ageOf(world, human) >= 16 && ageOf(world, human) <= 42)) continue;
+    for (const human of chosen.slice(0, 2)) joinSettlement(world, human, settlement);
+    updatePopulation(world, donor);
+    updatePopulation(world, settlement);
+    assignJobs(world, donor);
+    assignJobs(world, settlement);
+    return true;
+  }
+  return false;
+}
+
 export function settlementTick(world, settlement) {
   if (!settlement.alive) return;
   updatePopulation(world, settlement);
@@ -471,20 +788,41 @@ export function settlementTick(world, settlement) {
     }
   }
   if (settlement.population <= 3 && !fertileWomen && world.tick - settlement.foundedTick > DAYS_PER_YEAR * 3) {
-    settlement.collapseSince = settlement.collapseSince || world.tick;
-    if (world.tick - settlement.collapseSince > DAYS_PER_YEAR * 2) {
-      for (const human of world.humans) {
-        if (human.alive && human.homeId === settlement.id) {
-          human.homeId = 0;
-          human.kingdomId = 0;
-          human.objective = 'migrate';
-        }
+    const playerCity = isLead(world) && isPlayer(world, settlement.kingdomId);
+    if (rescueFailingSettlement(world, settlement)) {
+      settlement.collapseSince = 0;
+      settlement.cityFailingNotified = false;
+    } else {
+      settlement.collapseSince = settlement.collapseSince || world.tick;
+      if (playerCity && !settlement.cityFailingNotified) {
+        settlement.cityFailingNotified = true;
+        const remaining = settlement.collapseSince + DAYS_PER_YEAR * 2 - world.tick;
+        recordEvent(world, {
+          key: 'cityFailing',
+          category: 'settlement',
+          params: { settlement: settlement.name, turns: Math.max(1, Math.ceil(remaining / TURN_TICKS)) },
+          severity: 3,
+          settlementId: settlement.id,
+          kingdomId: settlement.kingdomId,
+          x: settlement.x,
+          y: settlement.y,
+        });
       }
-      abandonSettlement(world, settlement, 'empty');
-      return;
+      if (world.tick - settlement.collapseSince > DAYS_PER_YEAR * 2) {
+        for (const human of world.humans) {
+          if (human.alive && human.homeId === settlement.id) {
+            human.homeId = 0;
+            human.kingdomId = 0;
+            human.objective = 'migrate';
+          }
+        }
+        abandonSettlement(world, settlement, 'empty');
+        return;
+      }
     }
   } else {
     settlement.collapseSince = 0;
+    settlement.cityFailingNotified = false;
   }
   if (world.tick - settlement.lastGrowthTick >= 360) {
     settlement.growth = settlement.population - settlement.lastPopulation;
@@ -493,9 +831,10 @@ export function settlementTick(world, settlement) {
   }
   updateStage(world, settlement);
   updateStability(world, settlement);
+  progressPlayerConstruction(world, settlement);
   if (world.tick % 20 === 0) expandClaim(world, settlement);
   if (world.tick % 30 === 0) assignJobs(world, settlement);
-  if (world.tick % 12 === 0) {
+  if (world.tick % 12 === 0 && !isPlayer(world, settlement.kingdomId)) {
     const kingdom = world.maps.kingdoms.get(settlement.kingdomId);
     const tech = kingdom?.tech || settlement.tech || {};
     if (!settlement.pendingBuild) {

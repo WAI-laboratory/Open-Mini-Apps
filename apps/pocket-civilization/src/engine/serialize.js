@@ -9,8 +9,11 @@ import { SAVE_VERSION, TERRAIN_COUNT } from './terrain.js';
 import { ANIMAL_KINDS, OCCUPATIONS, rebuildMaps, RESOURCE_KEYS } from './entities.js';
 import { BUILDING_TYPES } from './buildings.js';
 import { TECH_KEYS } from './technology.js';
-import { clearPathCache } from './pathfinding.js';
+import { clearPathCache, tileCost } from './pathfinding.js';
 import { refreshWaterDistance } from './worldgen.js';
+import { cleanCampaign } from './campaign-state.js';
+import { UNIT_INFO, UNIT_STANCES } from './units.js';
+import { refreshVision, revealTerritory } from './fog.js';
 
 export const SAVE_FORMAT = 'pocket-civilization-save';
 export const SAVE_FORMAT_VERSION = 1;
@@ -118,12 +121,14 @@ export function serializeWorld(world, options = {}) {
     rngState: world.rng.state,
     mode: world.mode,
     scenarioId: world.scenarioId || null,
+    campaign: world.campaign ? clone(world.campaign) : null,
     arrays: {},
     humans: clone(world.humans),
     animals: clone(world.animals),
     settlements: clone(world.settlements),
     kingdoms: clone(world.kingdoms),
     buildings: clone(world.buildings),
+    units: clone(world.units || []),
     tradeRoutes: clone(world.tradeRoutes),
     events: clone(world.events),
     effects: clone(world.effects),
@@ -143,6 +148,9 @@ export function serializeWorld(world, options = {}) {
     ecosystemCursor: world.ecosystemCursor,
   };
   for (const field of ARRAY_FIELDS) state.arrays[field] = encodeArray(world[field]);
+  if (world.explored && typeof world.explored.length === 'number' && world.explored.length === world.size * world.size) {
+    state.arrays.explored = encodeArray(world.explored);
+  }
   return { format: SAVE_FORMAT, version: SAVE_FORMAT_VERSION, meta, world: state };
 }
 
@@ -201,13 +209,17 @@ export function deserializeWorld(payload) {
     nextRouteId: Math.max(1, Math.floor(finite(state.nextRouteId, 1))),
     rng: new Rng(finite(state.rngState, 1) >>> 0),
     rngState: finite(state.rngState, 1) >>> 0,
-    mode: state.mode === 'observe' ? 'observe' : 'free',
+    mode: state.mode === 'observe' ? 'observe' : state.mode === 'lead' ? 'lead' : 'free',
     scenarioId: typeof state.scenarioId === 'string' ? state.scenarioId : null,
+    campaign: null,
     humans: [],
     animals: [],
     settlements: [],
     kingdoms: [],
     buildings: [],
+    units: [],
+    explored: null,
+    visible: null,
     tradeRoutes: [],
     events: [],
     effects: [],
@@ -282,6 +294,11 @@ export function deserializeWorld(payload) {
     world.waterDist = new Uint8Array(count);
     refreshWaterDistance(world);
   }
+  if (typeof state.arrays.explored === 'string') {
+    world.explored = decodeArray(state.arrays.explored, Uint8Array, count);
+  } else {
+    world.explored = null;
+  }
   for (let i = 0; i < world.terrain.length; i += 1) {
     if (world.terrain[i] >= TERRAIN_COUNT) world.terrain[i] = 0;
   }
@@ -340,6 +357,7 @@ export function deserializeWorld(payload) {
     human.pendingGather = human.pendingGather && typeof human.pendingGather === 'object'
       ? { kind: String(human.pendingGather.kind || 'food').slice(0, 20), index: Math.max(0, Math.min(count - 1, Math.floor(finite(human.pendingGather.index, 0)))) }
       : null;
+    if (human.unitId != null) human.unitId = Math.max(0, Math.floor(finite(human.unitId, 0)));
     world.humans.push(human);
   }
 
@@ -370,6 +388,7 @@ export function deserializeWorld(payload) {
     settlement.resources = cleanResource(settlement.resources);
     settlement.population = Math.max(0, Math.floor(finite(settlement.population, 0)));
     settlement.kingdomId = Math.max(0, Math.floor(finite(settlement.kingdomId, 0)));
+    settlement.siege = Math.max(0, Math.min(100, finite(settlement.siege, 0)));
     settlement.stage = Math.max(0, Math.min(5, Math.floor(finite(settlement.stage, 0))));
     settlement.stability = Math.max(0, Math.min(100, finite(settlement.stability, 50)));
     settlement.happiness = Math.max(0, Math.min(100, finite(settlement.happiness, settlement.stability)));
@@ -533,17 +552,129 @@ export function deserializeWorld(payload) {
   for (const human of world.humans) {
     if (human.homeId && !liveSettlements.get(human.homeId)) human.homeId = 0;
   }
+  const rawUnits = Array.isArray(state.units) ? state.units.slice(0, 200) : [];
+  const claimedPeople = new Set();
+  const unitOwners = new Map();
+  for (const rawUnit of rawUnits) {
+    const rawId = Math.floor(finite(rawUnit?.id, 0));
+    const rawOwner = Math.floor(finite(rawUnit?.kingdomId, 0));
+    if (rawId > 0 && rawOwner > 0 && liveKingdoms.has(rawOwner)) unitOwners.set(rawId, rawOwner);
+  }
+  for (const rawUnit of rawUnits) {
+    if (!rawUnit || typeof rawUnit !== 'object') continue;
+    const id = Math.floor(finite(rawUnit.id, 0));
+    if (id <= 0 || ids.has(id)) continue;
+    const info = UNIT_INFO[rawUnit.type];
+    if (!info) continue;
+    const kingdomId = Math.floor(finite(rawUnit.kingdomId, 0));
+    const kingdom = kingdomId ? liveKingdoms.get(kingdomId) : null;
+    if (!kingdom || !kingdom.active) continue;
+    const rawX = Number(rawUnit.x);
+    const rawY = Number(rawUnit.y);
+    if (!Number.isFinite(rawX) || !Number.isFinite(rawY)) continue;
+    const x = Math.floor(rawX);
+    const y = Math.floor(rawY);
+    if (x < 0 || y < 0 || x >= size || y >= size) continue;
+    const index = y * size + x;
+    if (!Number.isFinite(tileCost(world.terrain[index]))) continue;
+    const hp = Math.max(0, Math.min(info.hp, finite(rawUnit.hp, info.hp)));
+    if (hp <= 0) continue;
+    const moves = Math.max(0, Math.min(info.moves, finite(rawUnit.moves, info.moves)));
+    let goal = null;
+    if (Number.isInteger(rawUnit.goal) && rawUnit.goal >= 0 && rawUnit.goal < count) {
+      const gx = rawUnit.goal % size;
+      const gy = Math.floor(rawUnit.goal / size);
+      if (Number.isFinite(tileCost(world.terrain[gy * size + gx]))) goal = rawUnit.goal;
+    }
+    const stance = UNIT_STANCES.includes(rawUnit.stance) ? rawUnit.stance : 'ready';
+    const people = [];
+    if (Array.isArray(rawUnit.people)) {
+      for (const candidate of rawUnit.people) {
+        const personId = Math.floor(finite(candidate, 0));
+        if (personId > 0 && humanIds.has(personId) && !people.includes(personId) && !claimedPeople.has(personId)) people.push(personId);
+        if (people.length >= 10) break;
+      }
+    }
+    if (rawUnit.type === 'settlers' && people.length === 0) continue;
+    ids.add(id);
+    for (const personId of people) claimedPeople.add(personId);
+    world.units.push({
+      id,
+      type: rawUnit.type,
+      kingdomId,
+      x,
+      y,
+      hp,
+      moves,
+      goal,
+      stance,
+      people,
+    });
+  }
+  const fallbackKingdomId = liveKingdoms.has(Number(state.campaign?.kingdomId)) ? Number(state.campaign.kingdomId) : 0;
+  for (const human of world.humans) {
+    if (human.unitId > 0 && !claimedPeople.has(human.id)) {
+      const oldUnitId = human.unitId;
+      human.unitId = 0;
+      if (!human.homeId) {
+        let kingdomId = liveKingdoms.has(human.kingdomId) ? human.kingdomId : (unitOwners.get(oldUnitId) || 0);
+        if (!kingdomId && liveKingdoms.has(fallbackKingdomId)) kingdomId = fallbackKingdomId;
+        const kingdom = kingdomId ? liveKingdoms.get(kingdomId) : null;
+        const capital = kingdom && kingdom.capitalId ? liveSettlements.get(kingdom.capitalId) : null;
+        const home = capital && capital.kingdomId === kingdom.id
+          ? capital
+          : world.settlements.find((settlement) => settlement.alive && settlement.kingdomId === kingdomId) || null;
+        if (home) {
+          human.homeId = home.id;
+          human.kingdomId = home.kingdomId;
+        }
+      }
+    } else if (human.unitId > 0) {
+      human.kingdomId = 0;
+    }
+  }
   const maxHuman = world.humans.reduce((max, entity) => Math.max(max, entity.id), 0);
   const maxAnimal = world.animals.reduce((max, entity) => Math.max(max, entity.id), 0);
   const maxSettlement = world.settlements.reduce((max, entity) => Math.max(max, entity.id), 0);
   const maxKingdom = world.kingdoms.reduce((max, entity) => Math.max(max, entity.id), 0);
   const maxBuilding = world.buildings.reduce((max, entity) => Math.max(max, entity.id), 0);
-  world.nextId = Math.max(world.nextId, maxHuman, maxAnimal, maxSettlement, maxKingdom, maxBuilding) + 1;
-  world.nextEventId = Math.max(world.nextEventId, ...world.events.map((event) => event.id || 0)) + 1;
-  world.nextRouteId = Math.max(world.nextRouteId, ...world.tradeRoutes.map((route) => route.id || 0)) + 1;
+  const maxUnit = world.units.reduce((max, entity) => Math.max(max, entity.id), 0);
+  world.nextId = Math.max(
+    world.nextId,
+    maxHuman + 1,
+    maxAnimal + 1,
+    maxSettlement + 1,
+    maxKingdom + 1,
+    maxBuilding + 1,
+    maxUnit + 1,
+  );
+  world.nextEventId = Math.max(world.nextEventId, ...world.events.map((event) => (event.id || 0) + 1));
+  world.nextRouteId = Math.max(world.nextRouteId, ...world.tradeRoutes.map((route) => (route.id || 0) + 1));
   world.rng = new Rng(finite(state.rngState, 1) >>> 0);
   world.rngState = world.rng.state;
   rebuildMaps(world);
+  if (world.mode === 'lead') {
+    const campaign = cleanCampaign(state.campaign, world);
+    if (campaign) {
+      world.mode = 'lead';
+      world.campaign = campaign;
+      if (!world.explored) {
+        world.explored = new Uint8Array(count);
+        revealTerritory(world);
+      }
+      world.visible = new Uint8Array(count);
+      refreshVision(world);
+    } else {
+      world.mode = 'free';
+      world.campaign = null;
+      world.explored = null;
+      world.visible = null;
+    }
+  } else {
+    world.campaign = null;
+    world.explored = null;
+    world.visible = null;
+  }
   clearPathCache(world);
   world.pathCache = { revision: -1, map: new Map() };
   return { world, meta: { ...meta, name: world.name, size, tick: world.tick } };
