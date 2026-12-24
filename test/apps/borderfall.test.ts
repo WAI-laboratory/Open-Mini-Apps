@@ -39,6 +39,14 @@ import {
   suggestSpawn,
   waterLineClear,
 } from '../../apps/borderfall/src/world.js';
+import {
+  MAX_TERRAIN_PIXELS,
+  createTerrainFields,
+  isLandAt,
+  paintTerrainPixels,
+  terrainScaleFor,
+} from '../../apps/borderfall/src/terrain.js';
+import { paletteFor } from '../../apps/borderfall/src/render.js';
 import { CAMPAIGNS, STRINGS } from '../../apps/borderfall/src/strings.js';
 
 jest.setTimeout(45000);
@@ -516,6 +524,47 @@ describe('Borderfall simulation', () => {
     const ok: any = startPlayerBoat(state, target, 1);
     expect(ok.ok).toBe(true);
     expect(human.troops).toBeGreaterThanOrEqual(500);
+  });
+});
+
+describe('Borderfall terrain layer', () => {
+  test('tile-centre water and land samples match terrain for every map size and seed', () => {
+    for (const size of Object.keys(MAP_SIZES)) {
+      for (const seed of [7, 42, 314]) {
+        const world = generateWorld({ seed, type: 'world', size });
+        const fields = createTerrainFields(world);
+        let mismatches = 0;
+        for (let tile = 0; tile < world.terrain.length; tile += 1) {
+          const x = (tile % world.width) + 0.5;
+          const y = Math.floor(tile / world.width) + 0.5;
+          const expected = world.terrain[tile] !== 0;
+          if (isLandAt(world, x, y, fields) !== expected) mismatches += 1;
+        }
+        expect(mismatches).toBe(0);
+      }
+    }
+  });
+
+  test('terrain scale is 4x4 up to 64,000 tiles, 3x3 above, and stays under the pixel cap', () => {
+    expect(terrainScaleFor(MAP_SIZES.duel)).toBe(4);
+    expect(terrainScaleFor(MAP_SIZES.small)).toBe(4);
+    expect(terrainScaleFor(MAP_SIZES.medium)).toBe(4);
+    expect(terrainScaleFor(MAP_SIZES.large)).toBe(3);
+    const large = generateWorld({ seed: 11, type: 'world', size: 'large' });
+    expect(large.width * large.height * terrainScaleFor(large) ** 2).toBeLessThanOrEqual(MAX_TERRAIN_PIXELS);
+    expect(terrainScaleFor({ width: 500, height: 500 })).toBe(2);
+  });
+
+  test('repainting the same world and palette gives the same pixels', () => {
+    const world = generateWorld({ seed: 314, type: 'world', size: 'duel' });
+    const palette = paletteFor('dark');
+    const first = paintTerrainPixels(world, palette, terrainScaleFor(world));
+    const second = paintTerrainPixels(world, palette, terrainScaleFor(world));
+    expect(first.width).toBe(second.width);
+    expect(first.height).toBe(second.height);
+    expect(first.pixels).toEqual(second.pixels);
+    const light = paintTerrainPixels(world, paletteFor('light'), terrainScaleFor(world));
+    expect(light.pixels).not.toEqual(first.pixels);
   });
 });
 

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 41,
-    "contentSha256": "ac938ea78a79b44b3bf82bb0b0a9ade4178f4baa3ac1abc1a2b12ded3e7c5fb6"
+    "sequence": 42,
+    "contentSha256": "8becf5d714fd50752139e99c2578a8d85c214d872ab259fda558592cbf90208e"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3798,6 +3798,59 @@
             "world.js": "10d56197e289d9c8a3aa1e8add8040054ba6461d0bf319d2c94df79ae3935202"
           },
           "icon": "apps/com.sobabear.borderfall/1.1.7/web/icon.svg"
+        },
+        {
+          "version": "1.1.8",
+          "publishedAt": "2026-12-24T14:53:59.299Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.borderfall",
+            "version": "1.1.8",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Smoother coastlines, shaded hills and clearer territory colors make the map easier to read, while the HUD labels are bigger and the pause, speed, minimap and menu controls are easier to tap.",
+            "ko": "해안선과 언덕 음영, 영토 색이 또렷해져 지도를 읽기 쉬워졌어요. 상단 글씨를 키우고 일시정지·속도·미니맵·메뉴 버튼을 누르기 편하게 넓혔어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/1-home.webp",
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/2-setup.webp",
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/3-spawn.webp",
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/4-match.webp",
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/5-army.webp",
+            "apps/com.sobabear.borderfall/1.1.8/screenshots/6-build.webp"
+          ],
+          "package": {
+            "size": 116463,
+            "sha256": "62a92e217b9ead183976fd1e2ef170f6a21079b2835be8ce547043727243b658",
+            "unpackedSize": 390030,
+            "files": 16
+          },
+          "fileHashes": {
+            "app.css": "f0dd2febda4c21a8fafac6dd54eedbce72933a20975b7add3fc6e0d9605a3d27",
+            "app.js": "52ab4f423ed92f0c6f6ff503fe28f2b2516e56af29d481db2836e3c731286491",
+            "engine.js": "f886e20cd64ae084b736103afe401b95be2beac525bb3a877648f88fac070ad0",
+            "icon.svg": "c0423519380fc208a819c96ba169eb871a6d4bd6c87c0cb16715757df318e1c9",
+            "index.html": "61dff69949749d45d3ae48adb568a5615c30443213ba6c83b2965ab0c262e0c1",
+            "kingdoms.svg": "59c9822f924cd7f49a7f2d487eae9e3ba33b7fe93d16e344b39c829d14640435",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "0c92284e01fb221cbe8cea85d4961dee7829fb25bb9e9591123283e50db65a48",
+            "notice.txt": "cb35951aff85a21494248f4e969605cce0f9db26f467075d3905d8b4ec7129a2",
+            "render.js": "866f812eb3b63bd61cd46407ef2ae92ae57dad352c6804c3aff4595ba6b808e4",
+            "strings.js": "14f2a807268fdb0a2182a264b45c6de1d0392c40f656a546fc11bb8810a0b4b4",
+            "terrain.js": "1bf4d0401b54762ef8544e2078452ac676d939af93942b96c3f7a088ba856384",
+            "ui.js": "fff4e698aa39b13e89ce624fe0a788308eb81d6ec52f4b89ed4e1dbf398256b5",
+            "world.js": "10d56197e289d9c8a3aa1e8add8040054ba6461d0bf319d2c94df79ae3935202"
+          },
+          "icon": "apps/com.sobabear.borderfall/1.1.8/web/icon.svg"
         }
       ]
     },

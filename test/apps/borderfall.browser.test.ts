@@ -448,6 +448,28 @@ run('Borderfall in a browser', () => {
     await page.close();
   });
 
+  test('terrain repaints on theme changes but not when territory changes', async () => {
+    const { page, errors } = await open();
+    await startQuick(page);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const before = await page.evaluate(() => window.__borderfall.renderer.getStats());
+    expect(before.terrainPaints).toBeGreaterThanOrEqual(1);
+    expect(before.terrainScale).toBeGreaterThanOrEqual(2);
+    await page.evaluate(() => {
+      window.__borderfall.game.mapDirty = true;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const afterTerritory = await page.evaluate(() => window.__borderfall.renderer.getStats());
+    expect(afterTerritory.terrainPaints).toBe(before.terrainPaints);
+    expect(afterTerritory.ownerPaints).toBeGreaterThan(before.ownerPaints);
+    await page.evaluate(() => window.__borderfall.renderer.setTheme('light'));
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const afterTheme = await page.evaluate(() => window.__borderfall.renderer.getStats());
+    expect(afterTheme.terrainPaints).toBe(before.terrainPaints + 1);
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+
   test('shows the match report and returns home', async () => {
     const { page, errors } = await open();
     await startQuick(page);

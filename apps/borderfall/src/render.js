@@ -1,19 +1,27 @@
 /**
  * Canvas map renderer for Borderfall.
  *
- * The territory bitmap is painted at one pixel per tile on an offscreen
- * canvas, at most ten times a second while land changes hands. The visible map
- * is that bitmap scaled with nearest-neighbour sampling, plus screen-space
- * paths for borders and crisp labels, buildings, attacks, boats, missiles and
- * short-lived particles. One canvas, one RAF loop, no DOM in the hot path.
+ * The static terrain is painted once per world and theme into an offscreen
+ * canvas at k x k subpixels per tile (smooth coastline, shallow water and
+ * relief shading). Ownership is a separate crisp 1 px per tile semi-transparent
+ * layer, so territory changes repaint only that small tile bitmap and never
+ * the relief. Borders, labels, buildings, attacks, boats, missiles and
+ * particles are drawn on top as before. One canvas, one RAF loop, no DOM in
+ * the hot path.
  */
+
+import {
+  createTerrainFields,
+  paintTerrainPixels,
+  terrainScaleFor,
+} from './terrain.js';
 
 const PALETTES = {
   light: {
     deep: [78, 145, 168],
     ocean: [102, 172, 191],
     shallow: [143, 206, 205],
-    foam: [212, 239, 218],
+    foam: [238, 248, 232],
     neutral: [221, 213, 160],
     neutralHigh: [195, 185, 132],
     mountain: [166, 164, 155],
@@ -32,7 +40,7 @@ const PALETTES = {
     deep: [6, 18, 29],
     ocean: [11, 32, 48],
     shallow: [20, 55, 76],
-    foam: [35, 84, 108],
+    foam: [58, 116, 140],
     neutral: [60, 61, 47],
     neutralHigh: [79, 74, 53],
     mountain: [101, 98, 89],
@@ -86,10 +94,20 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
   const palette = () => paletteFor(theme);
   const dpr = Math.min(2, typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1);
   let state = null;
-  let mapCanvas = document.createElement('canvas');
-  let mapCtx = mapCanvas.getContext('2d', { alpha: false });
-  let imageData = null;
-  let image32 = null;
+  let terrainCanvas = document.createElement('canvas');
+  let terrainCtx = null;
+  let terrainFields = null;
+  let terrainScale = 1;
+  let terrainDirty = true;
+  let terrainPaints = 0;
+  let lastTerrainPaintMs = 0;
+  let ownerCanvas = document.createElement('canvas');
+  let ownerCtx = null;
+  let ownerImage = null;
+  let owner32 = null;
+  let ownerDirty = true;
+  let ownerPaints = 0;
+  let lastOwnerPaintMs = 0;
   let borderPath = null;
   let selfPath = null;
   let lastPaint = -1;
@@ -117,11 +135,18 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
   const attackSeeds = new Map();
 
   function configure() {
-    mapCanvas.width = world.width;
-    mapCanvas.height = world.height;
-    mapCtx = mapCanvas.getContext('2d', { alpha: false });
-    imageData = mapCtx.createImageData(world.width, world.height);
-    image32 = new Uint32Array(imageData.data.buffer);
+    terrainFields = createTerrainFields(world);
+    terrainScale = terrainScaleFor(world);
+    terrainCanvas = document.createElement('canvas');
+    terrainCtx = terrainCanvas.getContext('2d', { alpha: false });
+    terrainDirty = true;
+    ownerCanvas = document.createElement('canvas');
+    ownerCanvas.width = world.width;
+    ownerCanvas.height = world.height;
+    ownerCtx = ownerCanvas.getContext('2d');
+    ownerImage = ownerCtx.createImageData(world.width, world.height);
+    owner32 = new Uint32Array(ownerImage.data.buffer);
+    ownerDirty = true;
     borderPath = null;
     selfPath = null;
   }
@@ -199,117 +224,113 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     return state ? state.owner : null;
   }
 
-  function paint(now) {
-    if (!state && !preview) return;
-    if (!state && lastPaint > 0) return;
-    if (state && !state.mapDirty && lastPaint > 0) return;
-    if (now - lastPaint < 90) return;
-    lastPaint = now;
-    const terrain = world.terrain;
-    const elevation = world.elevation;
-    const owner = owners();
-    const humanId = state ? state.humanId : -1;
-    const tick = state ? state.tick : 0;
-    const fallout = state ? state.fallout : null;
-    const colors = palette();
-    const playerColors = state ? state.players.map((player) => hexRgb(player.color)) : [];
-    const playerDark = playerColors.map((rgb) => shade(rgb, 0.72));
-    const playerLight = playerColors.map((rgb) => shade(rgb, 1.12));
-    const dark = theme === 'dark';
-    const nextBorder = typeof Path2D === 'function' ? new Path2D() : null;
-    const nextSelf = typeof Path2D === 'function' ? new Path2D() : null;
-    const data = image32;
+  function paintTerrainLayer() {
+    if (!terrainDirty && terrainCanvas.width > 1) return;
+    const start = performance.now();
+    const layer = paintTerrainPixels(world, palette(), terrainScale, terrainFields);
+    if (terrainCanvas.width !== layer.width || terrainCanvas.height !== layer.height) {
+      terrainCanvas.width = layer.width;
+      terrainCanvas.height = layer.height;
+    }
+    terrainCtx = terrainCanvas.getContext('2d', { alpha: false });
+    terrainCtx.putImageData(new ImageData(layer.data, layer.width, layer.height), 0, 0);
+    terrainDirty = false;
+    terrainPaints += 1;
+    lastTerrainPaintMs = performance.now() - start;
+    minimapCache = null;
+  }
 
+  function paintOwner(now) {
+    if (!state) return;
+    const wanted = ownerDirty || state.mapDirty || lastPaint < 0;
+    if (!wanted) return;
+    if (now - lastPaint < 90 && lastPaint >= 0) return;
+    const start = performance.now();
+    const terrain = world.terrain;
+    const owner = state.owner;
+    const humanId = state.humanId;
+    const tick = state.tick;
+    const fallout = state.fallout;
+    const playerRgb = state.players.map((player) => hexRgb(player.color));
+    const border = typeof Path2D === 'function' ? new Path2D() : null;
+    const self = typeof Path2D === 'function' ? new Path2D() : null;
+    const data = owner32;
+    const OWNER_ALPHA = 205;
+    const width = world.width;
+    const height = world.height;
     for (let tile = 0; tile < terrain.length; tile += 1) {
       const kind = terrain[tile];
-      const heightValue = elevation[tile] / 255;
-      let rgb;
-      if (kind === 0) {
-        let coast = false;
-        const x = tile % world.width;
-        const y = (tile / world.width) | 0;
-        if (x > 0 && terrain[tile - 1] !== 0) coast = true;
-        else if (x + 1 < world.width && terrain[tile + 1] !== 0) coast = true;
-        else if (y > 0 && terrain[tile - world.width] !== 0) coast = true;
-        else if (y + 1 < world.height && terrain[tile + world.width] !== 0) coast = true;
-        if (coast) rgb = colors.foam;
-        else if (heightValue < 0.36) rgb = colors.deep;
-        else if (heightValue < 0.47) rgb = colors.ocean;
-        else rgb = colors.shallow;
-      } else if (kind === 3) {
-        rgb = heightValue > 0.58 ? colors.mountainHigh : colors.mountain;
+      let mine = owner[tile];
+      if (kind === 0) mine = -1;
+      const fallen = fallout && fallout[tile] > tick;
+      if (mine >= 0 && playerRgb[mine]) {
+        let rgb = playerRgb[mine];
+        if (fallen) rgb = mix(rgb, [128, 116, 94], 0.55);
+        else if (mine === humanId) rgb = mix(rgb, shade(rgb, 1.12), 0.08);
+        data[tile] = (OWNER_ALPHA << 24) | (Math.round(rgb[2]) << 16) | (Math.round(rgb[1]) << 8) | Math.round(rgb[0]);
+      } else if (mine < 0 && fallen) {
+        const rgb = [140, 124, 98];
+        data[tile] = (108 << 24) | (rgb[2] << 16) | (rgb[1] << 8) | rgb[0];
       } else {
-        const owned = owner ? owner[tile] : -1;
-        if (owned >= 0 && playerColors[owned]) {
-          const base = playerColors[owned];
-          const factor = 0.8 + heightValue * 0.33 + (kind === 2 ? 0.06 : 0);
-          rgb = shade(base, factor);
-          if (owned === humanId) rgb = mix(rgb, playerLight[owned] || base, 0.08);
-          if (fallout && fallout[tile] > tick) rgb = mix(rgb, [128, 116, 94], 0.55);
-        } else {
-          rgb = kind === 2 ? colors.neutralHigh : colors.neutral;
-          rgb = shade(rgb, 0.88 + heightValue * 0.16);
-          if (fallout && fallout[tile] > tick) rgb = mix(rgb, [140, 124, 98], 0.42);
+        data[tile] = 0;
+      }
+
+      if (!border || mine < 0 || (kind !== 1 && kind !== 2)) continue;
+      const x = tile % width;
+      const y = (tile / width) | 0;
+      if (x + 1 < width) {
+        const other = owner[tile + 1];
+        if (other !== mine && terrain[tile + 1] !== 0) {
+          border.moveTo(x + 1, y);
+          border.lineTo(x + 1, y + 1);
+          if (mine === humanId) {
+            self.moveTo(x + 1, y);
+            self.lineTo(x + 1, y + 1);
+          }
         }
       }
-      data[tile] = (255 << 24) | (rgb[2] << 16) | (rgb[1] << 8) | rgb[0];
-
-      if (!owner || !nextBorder) continue;
-      const x = tile % world.width;
-      const y = (tile / world.width) | 0;
-      const mine = owner[tile];
-      if (owner[tile] >= 0 && (terrain[tile] === 1 || terrain[tile] === 2)) {
-        if (x + 1 < world.width) {
-          const other = owner[tile + 1];
-          if (other !== mine && terrain[tile + 1] !== 0) {
-            nextBorder.moveTo(x + 1, y);
-            nextBorder.lineTo(x + 1, y + 1);
-            if (mine === humanId) {
-              nextSelf.moveTo(x + 1, y);
-              nextSelf.lineTo(x + 1, y + 1);
-            }
+      if (y + 1 < height) {
+        const other = owner[tile + width];
+        if (other !== mine && terrain[tile + width] !== 0) {
+          border.moveTo(x, y + 1);
+          border.lineTo(x + 1, y + 1);
+          if (mine === humanId) {
+            self.moveTo(x, y + 1);
+            self.lineTo(x + 1, y + 1);
           }
         }
-        if (y + 1 < world.height) {
-          const other = owner[tile + world.width];
-          if (other !== mine && terrain[tile + world.width] !== 0) {
-            nextBorder.moveTo(x, y + 1);
-            nextBorder.lineTo(x + 1, y + 1);
-            if (mine === humanId) {
-              nextSelf.moveTo(x, y + 1);
-              nextSelf.lineTo(x + 1, y + 1);
-            }
+      }
+      if (x > 0) {
+        const other = owner[tile - 1];
+        if (other !== mine && terrain[tile - 1] !== 0 && other === -1) {
+          border.moveTo(x, y);
+          border.lineTo(x, y + 1);
+          if (mine === humanId) {
+            self.moveTo(x, y);
+            self.lineTo(x, y + 1);
           }
         }
-        if (x > 0) {
-          const other = owner[tile - 1];
-          if (other !== mine && terrain[tile - 1] !== 0 && other === -1) {
-            // Left edge against neutral; the right/bottom pass covers all other pairs.
-            nextBorder.moveTo(x, y);
-            nextBorder.lineTo(x, y + 1);
-            if (mine === humanId) {
-              nextSelf.moveTo(x, y);
-              nextSelf.lineTo(x, y + 1);
-            }
-          }
-        }
-        if (y > 0) {
-          const other = owner[tile - world.width];
-          if (other !== mine && terrain[tile - world.width] !== 0 && other === -1) {
-            nextBorder.moveTo(x, y);
-            nextBorder.lineTo(x + 1, y);
-            if (mine === humanId) {
-              nextSelf.moveTo(x, y);
-              nextSelf.lineTo(x + 1, y);
-            }
+      }
+      if (y > 0) {
+        const other = owner[tile - width];
+        if (other !== mine && terrain[tile - width] !== 0 && other === -1) {
+          border.moveTo(x, y);
+          border.lineTo(x + 1, y);
+          if (mine === humanId) {
+            self.moveTo(x, y);
+            self.lineTo(x + 1, y);
           }
         }
       }
     }
-    mapCtx.putImageData(imageData, 0, 0);
-    borderPath = nextBorder;
-    selfPath = nextSelf;
-    if (state) state.mapDirty = false;
+    ownerCtx.putImageData(ownerImage, 0, 0);
+    borderPath = border;
+    selfPath = self;
+    state.mapDirty = false;
+    ownerDirty = false;
+    lastPaint = now;
+    ownerPaints += 1;
+    lastOwnerPaintMs = performance.now() - start;
     if (now - lastLabelPaint > 900) {
       lastLabelPaint = now;
       labels = computeLabels();
@@ -797,7 +818,8 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
   function draw(now) {
     if (destroyed) return;
     resizeIfNeeded();
-    if (state || preview) paint(now);
+    if (terrainDirty) paintTerrainLayer();
+    if (state) paintOwner(now);
     const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
     lastFrame = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -810,13 +832,18 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     ctx.translate(width / 2 + jitterX, height / 2 + jitterY);
     ctx.scale(camera.zoom, camera.zoom);
     ctx.translate(-camera.x, -camera.y);
-    ctx.imageSmoothingEnabled = smooth;
-    if (mapCanvas.width) {
+    if (terrainCanvas.width > 1) {
       if (smooth) {
         ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
         ctx.shadowBlur = 26;
       }
-      ctx.drawImage(mapCanvas, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(terrainCanvas, 0, 0, world.width, world.height);
+      if (state && ownerCanvas.width) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(ownerCanvas, 0, 0, world.width, world.height);
+      }
+      ctx.imageSmoothingEnabled = false;
       ctx.shadowBlur = 0;
       ctx.shadowColor = 'transparent';
     }
@@ -922,6 +949,7 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
         pulseCount += 1;
         if (pulseCount % 6 === 0) addParticles(event.tile, player.color, 1, 0.65);
       } else if (event.type === 'nukeImpact') {
+        ownerDirty = true;
         const attacker = state.players[event.owner];
         flashes.push({ tile: event.tile, color: attacker ? attacker.color : '#ffbb66', radius: event.outer, start: now, life: 1200 });
         shake = Math.min(18, 8 + event.outer * 0.16);
@@ -958,7 +986,8 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     const context = target.getContext('2d');
     context.imageSmoothingEnabled = true;
     context.clearRect(0, 0, target.width, target.height);
-    if (mapCanvas.width) context.drawImage(mapCanvas, 0, 0, target.width, target.height);
+    if (terrainCanvas.width > 1) context.drawImage(terrainCanvas, 0, 0, target.width, target.height);
+    if (ownerCanvas.width) context.drawImage(ownerCanvas, 0, 0, target.width, target.height);
     const visibleLeft = camera.x - width / (2 * camera.zoom);
     const visibleTop = camera.y - height / (2 * camera.zoom);
     const visibleWidth = width / camera.zoom;
@@ -1109,10 +1138,12 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
 
   return {
     setState(next) {
-      const changedWorld = state && next && state.world !== next.world;
+      const changedWorld = state ? state.world !== next.world : Boolean(next && next.world && next.world !== world);
+      if (next && next.world) world = next.world;
       state = next;
       if (changedWorld) configure();
       lastPaint = -1;
+      ownerDirty = true;
       if (state) state.mapDirty = true;
     },
     getState() {
@@ -1121,8 +1152,22 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
     setTheme(next) {
       if (next === theme) return;
       theme = next === 'dark' ? 'dark' : 'light';
+      terrainDirty = true;
       lastPaint = -1;
+      ownerDirty = true;
       if (state) state.mapDirty = true;
+    },
+    getStats() {
+      return {
+        terrainScale,
+        terrainPixels: terrainCanvas.width * terrainCanvas.height,
+        terrainPaints,
+        lastTerrainPaintMs,
+        ownerPaints,
+        lastOwnerPaintMs,
+        terrainDirty,
+        ownerDirty,
+      };
     },
     setMarker(tile, color = null) {
       marker = tile;
@@ -1192,31 +1237,14 @@ export function createMapRenderer(canvas, { world, theme = 'light', onTap = null
   };
 }
 
-/** A neutral terrain-only preview canvas, used by the menu background. */
+/** A neutral terrain-only preview canvas, used by menu and setup thumbnails. */
 export function createPreviewBitmap(world, theme, targetWidth = 340) {
-  const canvas = document.createElement('canvas');
   const scale = Math.min(1, targetWidth / world.width);
-  canvas.width = Math.max(1, Math.round(world.width * scale));
-  canvas.height = Math.max(1, Math.round(world.height * scale));
+  const layer = paintTerrainPixels(world, paletteFor(theme), scale);
+  const canvas = document.createElement('canvas');
+  canvas.width = layer.width;
+  canvas.height = layer.height;
   const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(canvas.width, canvas.height);
-  const palette = paletteFor(theme);
-  for (let y = 0; y < canvas.height; y += 1) {
-    for (let x = 0; x < canvas.width; x += 1) {
-      const tile = Math.floor(y / scale) * world.width + Math.floor(x / scale);
-      const kind = world.terrain[tile];
-      const h = world.elevation[tile] / 255;
-      let rgb;
-      if (kind === 0) rgb = h < 0.4 ? palette.deep : h < 0.5 ? palette.ocean : palette.shallow;
-      else if (kind === 3) rgb = h > 0.58 ? palette.mountainHigh : palette.mountain;
-      else rgb = kind === 2 ? palette.neutralHigh : palette.neutral;
-      const index = (y * canvas.width + x) * 4;
-      image.data[index] = rgb[0];
-      image.data[index + 1] = rgb[1];
-      image.data[index + 2] = rgb[2];
-      image.data[index + 3] = 255;
-    }
-  }
-  ctx.putImageData(image, 0, 0);
+  ctx.putImageData(new ImageData(layer.data, layer.width, layer.height), 0, 0);
   return canvas;
 }
