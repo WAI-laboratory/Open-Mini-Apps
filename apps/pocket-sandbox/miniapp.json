@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.pocketsandbox",
   "slug": "pocket-sandbox",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": { "en": "Sand & Sparks", "ko": "모래와 불꽃" },
   "subtitle": { "en": "A falling-sand sandbox with 29 materials", "ko": "29가지 물질로 노는 낙하 샌드박스" },
   "description": {
@@ -10,8 +10,8 @@
     "ko": "세계를 콕 찔러 보고 어떤 일이 벌어지는지 지켜보는 걸 좋아하는 사람을 위한 주머니 속 낙하 샌드 장난감이에요. 29가지 물질을 픽셀 캔버스에 부으면 떨어지고, 흐르고, 타고, 얼고, 자라고, 반응해요. 용암은 물을 증기와 돌로 바꾸고, 모래는 유리가 되고, 전기는 금속과 물을 따라 흐르고, 씨앗은 숲으로 자라요. 여덟 가지 실험 중 하나를 열거나 짧은 도전을 해 보거나 빈 세계에서 시작하세요. 모든 것이 이 기기에서 오프라인으로 동작하고, 세계와 썸네일, 도전 진행이 로컬에 저장돼요. 계정, 광고, 추적, 네트워크 접속이 없습니다."
   },
   "releaseNotes": {
-    "en": "See your current drawing tool and try a sand and water experiment.",
-    "ko": "선택한 도구 이름을 표시하고 모래와 물로 첫 실험을 안내해요."
+    "en": "Larger text and easier-to-tap tabs, tools and buttons across the dock and dialogs.",
+    "ko": "하단 도구와 창 전체의 글씨를 키우고 탭, 도구, 버튼을 누르기 쉽게 만들었어요."
   },
   "category": "games",
   "tags": [

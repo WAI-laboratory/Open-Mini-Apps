@@ -460,11 +460,20 @@ function buildShell() {
         h(
           'div',
           { class: 'ps-tools-row' },
-          h('div', { class: 'ps-tools', role: 'toolbar', 'aria-label': t('tools') }, toolButtons),
-          h('span', { class: 'ps-tools-spacer' }),
-          iconButton('sliders', t('openLab'), () => toggleLab(), { class: 'ps-lab-toggle' }),
+          h(
+            'div',
+            { class: 'ps-tools', role: 'toolbar', 'aria-label': t('tools') },
+            toolButtons,
+            iconButton('sliders', t('openLab'), () => toggleLab(), { class: 'ps-lab-toggle' }),
+          ),
         ),
-        h('div', { class: 'ps-cats', role: 'tablist', 'aria-label': t('materialCategoryLabel') }, categoryButtons),
+        h(
+          'div',
+          { class: 'ps-cats-wrap' },
+          h('div', { class: 'ps-cats', role: 'tablist', 'aria-label': t('materialCategoryLabel') }, categoryButtons),
+          h('span', { class: 'ps-cats-fade ps-cats-fade-left', 'aria-hidden': 'true' }, '‹'),
+          h('span', { class: 'ps-cats-fade ps-cats-fade-right', 'aria-hidden': 'true' }, '›'),
+        ),
         materialRail,
         h(
           'div',
@@ -514,6 +523,8 @@ function buildShell() {
     infoName: selectedInfo.querySelector('.ps-info-name'),
     infoDesc: selectedInfo.querySelector('.ps-info-desc'),
     categoryButtons,
+    catsWrap: shell.querySelector('.ps-cats-wrap'),
+    cats: shell.querySelector('.ps-cats'),
     toolButtons,
     modeButtons,
     speedButtons,
@@ -554,9 +565,11 @@ function buildShell() {
   });
   document.body.append(importInput);
   refs.importInput = importInput;
+  requestAnimationFrame(() => showSelectedCategory());
 }
 
 function attachStaticListeners() {
+  refs.cats?.addEventListener('scroll', updateCategoryOverflow, { passive: true });
   refs.canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
   refs.canvas.addEventListener('pointermove', onPointerMove, { passive: false });
   refs.canvas.addEventListener('pointerup', onPointerUp, { passive: false });
@@ -930,6 +943,7 @@ function syncViewport(force = false) {
     scheduleSave(1200);
   }
   drawOnce();
+  updateCategoryOverflow();
 }
 
 function pointerCell(event) {
@@ -1366,6 +1380,29 @@ function updateCategoryButtons() {
     button.setAttribute('aria-selected', String(button.dataset.category === activeCategory));
     button.classList.toggle('is-selected', button.dataset.category === activeCategory);
   }
+  showSelectedCategory();
+}
+
+/** Keeps the selected tab in view and shows edge hints when the row scrolls. */
+function updateCategoryOverflow() {
+  if (!refs.cats || !refs.catsWrap) return;
+  const max = refs.cats.scrollWidth - refs.cats.clientWidth;
+  const left = refs.cats.scrollLeft > 1;
+  const right = max - refs.cats.scrollLeft > 1;
+  refs.catsWrap.classList.toggle('can-left', left);
+  refs.catsWrap.classList.toggle('can-right', right);
+}
+
+function showSelectedCategory() {
+  const button = refs.categoryButtons?.find((entry) => entry.dataset.category === activeCategory);
+  if (button) {
+    try {
+      button.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    } catch {
+      button.scrollIntoView();
+    }
+  }
+  updateCategoryOverflow();
 }
 
 function updateModeButtons() {
@@ -1918,7 +1955,7 @@ function openNameDialog(initial, isCurrent) {
     });
     const sheet = openDialog({
       label: t('worldName'),
-      content: h('div', { class: 'ps-form' }, h('label', { class: 'ps-field-label' }, t('saveNameLabel')), input, h('p', { class: 'ps-dialog-copy' }, isCurrent ? t('autosaveNote') : '')),
+      content: h('div', { class: 'ps-form' }, h('span', { class: 'ps-field-label' }, t('saveNameLabel')), input, h('p', { class: 'ps-dialog-copy' }, isCurrent ? t('autosaveNote') : '')),
       footer: h(
         'div',
         { class: 'ps-dialog-actions' },
