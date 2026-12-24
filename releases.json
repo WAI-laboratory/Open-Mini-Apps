@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 44,
-    "contentSha256": "264960cc609ccb91a01cb0bad0f240cc166ad5d040ec9be6e46d09a0c48b41b5"
+    "sequence": 45,
+    "contentSha256": "650912031b6c71e89735336034ae8b0aa824bbe7b0981ea6df755faa2993e20a"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -2851,6 +2851,53 @@
             "tiles.js": "ef9d98e22cecc95f61b5cd6c7c472346f6608adeb9094d11861a582fc8e39aed"
           },
           "icon": "apps/com.sobabear.photonlab/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-24T14:54:41.004Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.photonlab",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Bigger squares, bolder piece outlines and readable chance numbers. Hints and the Source link are easier to tap.",
+            "ko": "칸과 조각 그림을 더 크고 또렷하게 바꾸고 확률 숫자를 읽기 쉽게 키웠어요. 힌트와 출처 링크도 누르기 쉬워졌어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.photonlab/1.0.3/screenshots/1-interference.webp",
+            "apps/com.sobabear.photonlab/1.0.3/screenshots/2-interferometer.webp",
+            "apps/com.sobabear.photonlab/1.0.3/screenshots/3-levels.webp"
+          ],
+          "package": {
+            "size": 52159,
+            "sha256": "7db18694eb74ecd2bc6390f2fd37032eaddbb434a1ce67d5d44f0f81711216b3",
+            "unpackedSize": 135640,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "459ee47a1363f800b1802afa5d9c3c57273c54f02e686a89261b4f866cfd99df",
+            "app.js": "67b5ba965778670917bedd63429d7ce48f07efac0cef87b2d3d4d499d136e8a8",
+            "icon.svg": "a3c0cdaa8765254cf5f95c0966cf2ad95b6dbc3fa0447dd64ab2dc2df0af12e8",
+            "index.html": "4603cf86903306ada305a4445e13f56155f1832afdd1ab480cd9ed2259782a9a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "levels.js": "6d481dd9a5742d77767bfd59729a684a73e0afa9f7f68bb4e4b4eeda20ea7bb1",
+            "miniapp.json": "cb71c1e630052b8cd70a4cb71a82ff0c06b308547dfb07704347f3c0710dddd2",
+            "optics.js": "7aa02a56920251a402c35d535f2993b1cdbe3888e24797db058e0ecba25b51cf",
+            "puzzle.js": "ab696e8344688a82e63c2389756ec6530dce2fb6a88513610280d6b42e838561",
+            "strings.js": "887587f2d20103ff7921c3ff9dcd6788be4d1fa04c97bbe3e999f30eae981264",
+            "tiles.js": "cd2be186731f038533e3744d59ee5d7710da165a43b5433a55f53e71177eeceb"
+          },
+          "icon": "apps/com.sobabear.photonlab/1.0.3/web/icon.svg"
         }
       ]
     },

@@ -16,7 +16,6 @@ import {
   removeAt,
   restoreProgress,
   rotate,
-  shouldTurn,
   solvedCount,
   tileAt,
   viewFor,
@@ -129,9 +128,47 @@ function buildBoard(wrap) {
   const lvl = level();
   const crop = cropFor(lvl);
   const width = wrap.clientWidth || 358;
-  const height = Math.max(250, Math.min(window.innerHeight * 0.56, window.innerHeight - 340));
-  const view = viewFor(crop, shouldTurn(crop, width, height));
-  const cell = Math.floor(Math.min(width / view.columns, height / view.rows, 72));
+  // Fit the board, the piece tray and the Fire button inside the viewport on one
+  // screen. The tray and buttons below the board are already laid out: with an
+  // empty board wrap their distance below the wrap top is the fixed overhead.
+  const fire = root.querySelector('.fire');
+  const trayNode = root.querySelector('.tray');
+  const currentTrayHeight = trayNode ? trayNode.getBoundingClientRect().height : 0;
+  let fullTrayHeight = currentTrayHeight;
+  const savedPlaced = state.placed;
+  const savedSelected = state.selected;
+  try {
+    state.placed = [];
+    state.selected = null;
+    const probe = trayView(lvl);
+    const holder = document.createElement('div');
+    holder.style.cssText = `position:absolute;left:-9999px;top:0;width:${width}px;visibility:hidden;pointer-events:none`;
+    holder.setAttribute('aria-hidden', 'true');
+    holder.append(probe);
+    document.body.append(holder);
+    fullTrayHeight = probe.getBoundingClientRect().height;
+    holder.remove();
+  } finally {
+    state.placed = savedPlaced;
+    state.selected = savedSelected;
+  }
+  const baseOverhead = fire ? Math.max(0, fire.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top) : 162;
+  // Reserve the height of the full tray so placing pieces never resizes the board.
+  const overhead = baseOverhead + Math.max(0, fullTrayHeight - currentTrayHeight);
+  const height = Math.max(120, Math.min(window.innerHeight - overhead - 1, 560));
+  const flat = viewFor(crop, false);
+  const flatCell = Math.floor(Math.min(width / flat.columns, height / flat.rows, 72));
+  let turned = false;
+  let cell = flatCell;
+  if (flatCell < 30) {
+    const rotated = viewFor(crop, true);
+    const turnedCell = Math.floor(Math.min(width / rotated.columns, height / rotated.rows, 72));
+    if (turnedCell > flatCell) {
+      turned = true;
+      cell = turnedCell;
+    }
+  }
+  const view = viewFor(crop, turned);
   const grid = h('div', {
     class: 'board',
     role: 'group',

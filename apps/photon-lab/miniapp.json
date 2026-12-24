@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "com.sobabear.photonlab",
   "slug": "photon-lab",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": { "en": "Mirror Circuit", "ko": "빛의 미로" },
   "subtitle": { "en": "Guide light to the detector in 34 optical puzzles", "ko": "빛을 검출기로 보내는 34단계 광학 퍼즐" },
   "description": {
     "en": "Place mirrors, beam splitters, glass, sugar and polarizers on an optical table to guide a single photon to the detectors. The physics is real: a photon takes both paths of a beam splitter at once, the paths interfere, and the game shows the exact probability of every outcome. 34 levels go from first steps to Mach–Zehnder and Sagnac interferometers, polarization and one-way optical diodes. Good for students, teachers and anyone curious about quantum mechanics, with no math needed. No ads, works offline. Based on Quantum Game by Piotr Migdał and Patryk Hes (MIT License).",
     "ko": "광학 테이블에 거울, 빔 분할기, 유리, 설탕물, 편광판을 놓아 광자 하나를 검출기까지 보내세요. 물리는 진짜예요. 광자는 빔 분할기에서 두 길로 동시에 가고, 두 길은 간섭하며, 게임은 모든 결과의 정확한 확률을 보여 줘요. 첫걸음부터 마흐-첸더, 사냑 간섭계, 편광, 한쪽으로만 빛을 보내는 광 다이오드까지 34단계가 있어요. 학생, 선생님, 양자역학이 궁금한 누구에게나 좋아요. 수식은 필요 없어요. 광고 없이 오프라인으로 동작해요. Piotr Migdał와 Patryk Hes의 Quantum Game(MIT 라이선스)을 바탕으로 했어요."
   },
-  "releaseNotes": { "en": "Colored outlines mark the source and detector. Pieces have names and hints fold away.", "ko": "광원과 검출기를 강조하고 조각 이름을 표시해요. 힌트는 필요할 때 펼칠 수 있어요." },
+  "releaseNotes": {"en": "Bigger squares, bolder piece outlines and readable chance numbers. Hints and the Source link are easier to tap.", "ko": "칸과 조각 그림을 더 크고 또렷하게 바꾸고 확률 숫자를 읽기 쉽게 키웠어요. 힌트와 출처 링크도 누르기 쉬워졌어요."},
   "category": "games",
   "tags": [
     "Photon Lab", "광자 실험실",

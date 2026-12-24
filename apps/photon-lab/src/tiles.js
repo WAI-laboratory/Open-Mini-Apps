@@ -21,7 +21,7 @@ const line = (x1, y1, x2, y2, cls) => s('line', { x1, y1, x2, y2, class: cls });
 /** Vertical stripes inside a circle of radius r: a polarizer's filter. */
 function stripes(r) {
   const out = [];
-  for (let x = -r + 4; x < r; x += 6) {
+  for (let x = -12; x <= 12; x += 12) {
     const half = Math.sqrt(r * r - x * x);
     out.push(line(x, -half, x, half, 'stripe'));
   }
@@ -52,7 +52,7 @@ const DRAW = {
     s('rect', { class: 'window-box', x: -18, y: -18, width: 36, height: 36, rx: 7 }),
     s('circle', { class: 'lamp', cx: 0, cy: 0, r: 8 }),
   ],
-  ThinMirror: () => [s('rect', { class: 'mirror', x: -32, y: -4, width: 64, height: 8 }), line(-32, -4, 32, -4, 'gold-edge'), line(-32, 4, 32, 4, 'gold-edge')],
+  ThinMirror: () => [s('rect', { class: 'mirror gold-edge', x: -32, y: -5, width: 64, height: 10 })],
   ThinSplitter: () => [s('rect', { class: 'glass glass-edge', x: -32, y: -7, width: 64, height: 14 })],
   PolarizingSplitter: () => [s('rect', { class: 'glass glass-edge', x: -25, y: -25, width: 50, height: 50 }), line(-25, 25, 25, -25, 'glass-edge')],
   Polarizer: () => [s('circle', { class: 'filter', r: 25 }), stripes(25), s('circle', { class: 'metal-edge', fill: 'none', r: 25 })],

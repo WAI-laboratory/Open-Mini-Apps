@@ -83,9 +83,28 @@
   color: var(--muted);
 }
 .hints summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding-block: 10px;
   cursor: pointer;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--accent);
+  list-style: none;
+}
+.hints summary::-webkit-details-marker {
+  display: none;
+}
+.hints summary::before {
+  content: '▸';
+  flex: none;
+  width: 0.8em;
+  text-align: center;
+}
+.hints[open] summary::before {
+  content: '▾';
 }
 .hints ul {
   margin: 4px 0 0;
@@ -123,11 +142,15 @@
 }
 .cell svg {
   position: absolute;
-  inset: 4%;
-  width: 92%;
-  height: 92%;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
   overflow: visible;
   pointer-events: none;
+}
+.cell svg *,
+.tile-icon * {
+  vector-effect: non-scaling-stroke;
 }
 .cell.fixed {
   background: color-mix(in srgb, var(--muted) 16%, transparent);
@@ -155,11 +178,14 @@
   right: 1px;
   bottom: 1px;
   z-index: 3;
-  padding: 0 3px;
+  max-width: none;
+  padding: 0 2px;
   border-radius: 4px;
-  font-size: max(9px, calc(var(--cell) * 0.24));
+  font-size: max(11px, min(14px, calc(var(--cell) * 0.24)));
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   background: var(--surface);
   color: var(--muted);
   pointer-events: none;
@@ -202,7 +228,7 @@
 }
 .gold-edge {
   stroke: #f5a300;
-  stroke-width: 2.5;
+  stroke-width: 2px;
 }
 .glass {
   fill: var(--glass);
@@ -210,14 +236,14 @@
 }
 .glass-edge {
   stroke: var(--glass);
-  stroke-width: 2.5;
+  stroke-width: 2px;
 }
 .laser {
   fill: var(--ray);
 }
 .source-line {
   stroke: var(--ray);
-  stroke-width: 3;
+  stroke-width: 3px;
   stroke-dasharray: 4 3;
 }
 .wire,
@@ -228,13 +254,13 @@
 }
 .window {
   stroke: #f5a300;
-  stroke-width: 6;
+  stroke-width: 4px;
   stroke-linecap: round;
 }
 .window-box {
   fill: none;
   stroke: #f5a300;
-  stroke-width: 5;
+  stroke-width: 3px;
 }
 .lamp {
   fill: #ef4444;
@@ -247,7 +273,7 @@
 }
 .stripe {
   stroke: var(--stripe);
-  stroke-width: 3;
+  stroke-width: 2px;
 }
 .polarizer-side {
   fill: var(--metal-edge);
@@ -256,23 +282,24 @@
 .lemon {
   fill: #ffe600;
   stroke: #ffa900;
-  stroke-width: 3px;
+  stroke-width: 2px;
 }
 .coil {
   stroke: #b45309;
-  stroke-width: 3px;
+  stroke-width: 2px;
 }
 .coil-back {
   opacity: 0.45;
 }
 .thin {
   stroke: var(--metal-edge);
-  stroke-width: 1.5;
+  stroke-width: 2px;
 }
 .absorber {
   fill: var(--metal);
   fill-opacity: 0.45;
   stroke: var(--metal-edge);
+  stroke-width: 2px;
 }
 .silver {
   fill: #d4d4d8;
@@ -286,7 +313,7 @@
 .eye {
   fill: #fff;
   stroke: #222;
-  stroke-width: 3px;
+  stroke-width: 2px;
 }
 .iris {
   fill: #222;
@@ -294,11 +321,11 @@
 .alarm {
   fill: #ef4444;
   stroke: #991b1b;
-  stroke-width: 2;
+  stroke-width: 2px;
 }
 .alarm-ray {
   stroke: #ef4444;
-  stroke-width: 3;
+  stroke-width: 2px;
   stroke-linecap: round;
   opacity: 0.6;
 }
@@ -402,14 +429,14 @@
 .tray-items {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
 }
 .piece-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 52px;
-  padding: 6px 12px 6px 8px;
+  min-height: 44px;
+  padding: 4px 12px 4px 8px;
   border: 1px solid var(--control-line);
   border-radius: 14px;
   background: var(--surface);
@@ -511,6 +538,13 @@
   font-size: 0.78rem;
 }
 .credit a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  margin: -10px -2px;
   color: var(--accent);
 }
 
