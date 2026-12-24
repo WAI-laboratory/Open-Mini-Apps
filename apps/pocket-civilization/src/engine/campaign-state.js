@@ -1,8 +1,12 @@
 /**
- * Campaign state constants and pure validation. This module deliberately has
- * no imports from the rest of the engine so every other module can depend on
- * it without creating a cycle.
+ * Campaign state constants and pure validation. This module imports only the
+ * dependency-free rules data so every other module can depend on it without
+ * creating a cycle.
  */
+
+import {
+  DIFFICULTIES, INSPIRATIONS, NATIONS, WONDER_TYPES,
+} from './campaign-rules.js';
 
 export const TURN_TICKS = 90;
 export const LAST_TURN = 160;
@@ -20,7 +24,7 @@ const PRODUCTION_ITEMS = Object.freeze([
 ]);
 const UNIT_ITEMS = Object.freeze(['scout', 'warriors', 'settlers']);
 const WEALTH_ITEMS = Object.freeze(['wealth']);
-const ALL_PRODUCTION_ITEMS = Object.freeze([...PRODUCTION_ITEMS, ...UNIT_ITEMS, ...WEALTH_ITEMS]);
+const ALL_PRODUCTION_ITEMS = Object.freeze([...PRODUCTION_ITEMS, ...WONDER_TYPES, ...UNIT_ITEMS, ...WEALTH_ITEMS]);
 export const TEMPER_VALUES = Object.freeze(['bold', 'balanced', 'calm']);
 
 const OFFER_KINDS = Object.freeze(['trade', 'alliance', 'peace']);
@@ -64,6 +68,12 @@ export function createCampaignState(kingdomId) {
     outcome: null,
     met: [],
     tempers: {},
+    nations: {},
+    locale: 'en',
+    difficulty: 'normal',
+    wonders: {},
+    rivalWonders: {},
+    inspirations: {},
   };
 }
 
@@ -106,6 +116,41 @@ function cleanOffer(raw, world, playerId, seenIds, seenPairs) {
   seenIds.add(id);
   seenPairs.add(pairKey);
   return { id, kingdomId, kind, turn };
+}
+
+function entriesOf(raw) {
+  return raw && typeof raw === 'object' && !Array.isArray(raw) ? Object.entries(raw) : [];
+}
+
+/** Nations, difficulty, wonders and inspirations. Campaigns saved by 1.1.0 have none of these. */
+function cleanRules(raw, world, activeRivals) {
+  const nations = {};
+  for (const [id, key] of entriesOf(raw.nations)) {
+    if (Object.hasOwn(NATIONS, key) && (world.kingdoms || []).some((kingdom) => kingdom?.id === Number(id))) nations[id] = key;
+  }
+  const wonders = {};
+  const rivalWonders = {};
+  for (const [type, id] of entriesOf(raw.wonders)) {
+    // A fallen city keeps its entry: a wonder is never built twice.
+    if (WONDER_TYPES.includes(type) && positiveInt(id, 0)) wonders[type] = positiveInt(id, 0);
+  }
+  for (const [id, project] of entriesOf(raw.rivalWonders)) {
+    if (!WONDER_TYPES.includes(project?.item) || !activeRivals.some((rival) => rival.id === Number(id))) continue;
+    rivalWonders[id] = { item: project.item, progress: Number.isFinite(project.progress) ? Math.max(0, project.progress) : 0 };
+  }
+  const inspirations = {};
+  for (const [key, value] of entriesOf(raw.inspirations)) {
+    if (!Object.hasOwn(INSPIRATIONS, key) || !value) continue;
+    inspirations[key] = { done: Math.min(INSPIRATIONS[key].length, positiveInt(value.done, 0)), ready: value.ready === true };
+  }
+  return {
+    nations,
+    locale: raw.locale === 'ko' ? 'ko' : 'en',
+    difficulty: typeof raw.difficulty === 'string' && Object.hasOwn(DIFFICULTIES, raw.difficulty) ? raw.difficulty : 'normal',
+    wonders,
+    rivalWonders,
+    inspirations,
+  };
 }
 
 /**
@@ -246,5 +291,6 @@ export function cleanCampaign(raw, world) {
     outcome,
     met,
     tempers,
+    ...cleanRules(raw, world, activeRivals),
   };
 }

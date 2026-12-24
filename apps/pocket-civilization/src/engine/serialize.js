@@ -7,7 +7,7 @@
 import { Rng } from './rng.js';
 import { SAVE_VERSION, TERRAIN_COUNT } from './terrain.js';
 import { ANIMAL_KINDS, OCCUPATIONS, rebuildMaps, RESOURCE_KEYS } from './entities.js';
-import { BUILDING_TYPES } from './buildings.js';
+import { BUILDING_INFO } from './buildings.js';
 import { TECH_KEYS } from './technology.js';
 import { clearPathCache, tileCost } from './pathfinding.js';
 import { refreshWaterDistance } from './worldgen.js';
@@ -428,7 +428,7 @@ export function deserializeWorld(payload) {
   for (const building of buildings) {
     if (!building || typeof building !== 'object') throw new Error('save: invalid building');
     uniqueId(building, 'building');
-    if (!BUILDING_TYPES.includes(building.type)) building.type = 'house';
+    if (typeof building.type !== 'string' || !Object.hasOwn(BUILDING_INFO, building.type)) building.type = 'house';
     building.settlementId = Math.max(0, Math.floor(finite(building.settlementId, 0)));
     building.x = Math.floor(finite(building.x, -1));
     building.y = Math.floor(finite(building.y, -1));
@@ -579,7 +579,7 @@ export function deserializeWorld(payload) {
     if (!Number.isFinite(tileCost(world.terrain[index]))) continue;
     const hp = Math.max(0, Math.min(info.hp, finite(rawUnit.hp, info.hp)));
     if (hp <= 0) continue;
-    const moves = Math.max(0, Math.min(info.moves, finite(rawUnit.moves, info.moves)));
+    const moves = Math.max(0, Math.min(info.moves + 8, finite(rawUnit.moves, info.moves)));
     let goal = null;
     if (Number.isInteger(rawUnit.goal) && rawUnit.goal >= 0 && rawUnit.goal < count) {
       const gx = rawUnit.goal % size;

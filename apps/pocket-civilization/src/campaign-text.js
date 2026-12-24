@@ -20,6 +20,15 @@ function batchimIndex(word) {
   return 0;
 }
 
+const POINT_BONUSES = new Set(['moves', 'stability', 'relation']);
+
+/** One line for a nation trait or a wonder, written from the numbers the engine uses. */
+export function bonusText(t, bonus) {
+  return Object.entries(bonus || {})
+    .map(([key, value]) => t(`campaign.bonus.${key}`, { n: POINT_BONUSES.has(key) ? value : Math.round(value * 100) }))
+    .join(' · ');
+}
+
 export function hasBatchim(word) {
   return batchimIndex(word) !== 0;
 }

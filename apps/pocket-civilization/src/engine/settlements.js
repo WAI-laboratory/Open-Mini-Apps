@@ -17,8 +17,9 @@ import {
 import { recordEvent } from './history.js';
 import { settlementName } from './names.js';
 import { isLead, isPlayer, TURN_TICKS } from './campaign-state.js';
+import { bonus, nationCityName } from './campaign-rules.js';
 import { pullPlayerResources } from './economy.js';
-import { UNIT_INFO, createUnit, unitSpawnTile } from './units.js';
+import { UNIT_INFO, createUnit, unitSpawnTile, unitWork } from './units.js';
 
 export const STAGE_KEYS = Object.freeze(['camp', 'hamlet', 'village', 'town', 'city', 'capital']);
 const STAGE_POP = [0, 8, 20, 45, 90, 130];
@@ -211,7 +212,7 @@ export function foundSettlement(world, options = {}) {
   const founders = (options.founders || []).filter((human) => human && human.alive);
   if (!founders.length) return null;
   const leader = options.leader && options.leader.alive ? options.leader : founders[0];
-  const name = options.name || settlementName(world.rng);
+  const name = options.name || nationCityName(world, options.kingdomId) || settlementName(world.rng);
   const settlement = createSettlement(world, {
     name,
     x: options.x ?? leader.x,
@@ -422,6 +423,7 @@ export function updateStability(world, settlement) {
   target += Math.min(8, market * 4);
   target += Math.min(10, hall * 6 + castle * 5);
   target += Math.min(8, (kingdom?.tech?.governance || 0) * 1.1);
+  target += bonus(world, settlement.kingdomId, 'stability');
   if (settlement.blessedUntil > world.tick) target += 14;
   if (settlement.recoveryFrom) target -= 4;
   if (kingdom?.atWar) target -= 15;
@@ -469,18 +471,19 @@ function ensureLeader(world, settlement) {
 export function cityProduction(world, settlement) {
   const kingdom = world.maps?.kingdoms?.get(settlement.kingdomId);
   const tech = kingdom?.tech || settlement.tech || {};
-  return Math.round(
+  return Math.round((
     6
     + Math.sqrt(settlement.adults || 0) * 2
     + countBuildings(world, settlement, 'workshop') * 3
-    + (tech.construction || 0) * 0.6,
-  );
+    + (tech.construction || 0) * 0.6
+  ) * (1 + bonus(world, settlement.kingdomId, 'work')));
 }
 
 /** Work needed for a player building, growing with already completed copies. */
 export function playerBuildingWork(world, settlement, type) {
   const info = BUILDING_INFO[type];
   if (!info) return 0;
+  if (info.wonder) return Math.ceil(info.work / (1 + bonus(world, settlement.kingdomId, 'wonder')));
   const completed = countBuildings(world, settlement, type);
   return Math.ceil(info.work * Math.min(3, 1 + 0.15 * completed));
 }
@@ -558,6 +561,25 @@ export function startPlayerConstruction(world, settlement, type, { progress = 0 
   claimTile(world, settlement, site.x, site.y);
   world.revision.structures += 1;
   return { ok: true, building };
+}
+
+/** Reports a finished building; a wonder is news for every civilization that knows its owner. */
+export function recordBuilt(world, settlement, building) {
+  const wonder = Boolean(BUILDING_INFO[building.type]?.wonder);
+  recordEvent(world, {
+    key: wonder ? 'wonder' : 'built',
+    category: 'settlement',
+    params: {
+      settlement: settlement.name,
+      building: building.type,
+      ...(wonder ? { kingdom: world.maps.kingdoms.get(settlement.kingdomId)?.name || '' } : {}),
+    },
+    severity: wonder ? 3 : 1,
+    settlementId: settlement.id,
+    kingdomId: settlement.kingdomId,
+    x: building.x,
+    y: building.y,
+  });
 }
 
 /** Pays a unit's up-front materials once its selection is ready to start. */
@@ -659,7 +681,7 @@ function progressPlayerUnit(world, settlement, entry) {
   if (!info) return;
   if (!ensureUnitProductionStarted(world, settlement, entry)) return;
   if (!entry.saved || typeof entry.saved !== 'object') entry.saved = {};
-  const work = info.work;
+  const work = unitWork(world, settlement.kingdomId, type);
   const progress = Math.min(work, Math.max(0, Number(entry.saved[type]) || 0));
   // settlementTick runs 18 times per 90-tick turn.
   let next = Math.min(work, progress + cityProduction(world, settlement) / 18);
@@ -716,16 +738,7 @@ function progressPlayerConstruction(world, settlement) {
   if (building.progress >= total - 1e-9) {
     building.progress = total;
     completeConstruction(world, building);
-    recordEvent(world, {
-      key: 'built',
-      category: 'settlement',
-      params: { settlement: settlement.name, building: building.type },
-      severity: 1,
-      settlementId: settlement.id,
-      kingdomId: settlement.kingdomId,
-      x: building.x,
-      y: building.y,
-    });
+    recordBuilt(world, settlement, building);
     clearPlayerProductionItem(world, settlement.id, building.type);
     assignJobs(world, settlement);
     updatePopulation(world, settlement);

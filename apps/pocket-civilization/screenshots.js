@@ -6,12 +6,12 @@ async function ready(page) {
   await wait(350);
 }
 
-async function startCampaign(page, seed, name = 'Aurelia') {
-  await page.evaluate(({ seed: value, name: kingdomName }) => {
+async function startCampaign(page, seed, nation = 'egypt') {
+  await page.evaluate(({ seed: value, nation: chosen }) => {
     window.__pocketCivilization.campaign({
-      seed: value, size: 128, type: 'continents', rivals: 2, name: kingdomName,
+      seed: value, size: 128, type: 'continents', rivals: 2, nation: chosen,
     });
-  }, { seed, name });
+  }, { seed, nation });
   await wait(550);
 }
 
@@ -108,7 +108,7 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await startCampaign(page, 'STORE-FIRST-TURN', 'Aurelia');
+        await startCampaign(page, 'STORE-FIRST-TURN', 'rome');
         await cleanFloaters(page);
         await wait(250);
       },
@@ -119,7 +119,7 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await startCampaign(page, 'STORE-C', 'Aurelia');
+        await startCampaign(page, 'STORE-C', 'mongolia');
         await advanceCampaign(page, 4);
         await cleanFloaters(page);
         await page.evaluate(async () => {
@@ -144,7 +144,7 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await startCampaign(page, 'STORE-RESEARCH', 'Aurelia');
+        await startCampaign(page, 'STORE-RESEARCH', 'korea');
         await cleanFloaters(page);
         await page.click('[data-tab="research"]');
         await page.waitForSelector('.pc-camp-research-row');
@@ -157,7 +157,7 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await startCampaign(page, 'STORE-MID', 'Aurelia');
+        await startCampaign(page, 'STORE-MID', 'egypt');
         await advanceCampaign(page, 34);
         await cleanFloaters(page);
         await page.evaluate(() => {
@@ -185,13 +185,29 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         await ready(page);
-        await startCampaign(page, 'STORE-VICTORY', 'Aurelia');
+        await startCampaign(page, 'STORE-VICTORY', 'greece');
         await advanceCampaign(page, 54);
         await meetAllRivals(page);
         await cleanFloaters(page);
         await page.click('[data-tab="victory"]');
         await page.waitForSelector('.pc-camp-victory-sheet');
         await wait(400);
+      },
+    },
+    {
+      name: '5-choose-nation',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await ready(page);
+        await startCampaign(page, 'STORE-NATION', 'egypt');
+        await page.click('.pc-icon-btn.pc-menu');
+        await page.waitForSelector('.pc-menu-row.primary');
+        await page.click('.pc-menu-row.primary');
+        await page.waitForSelector('.pc-nation-grid');
+        await page.click('[data-nation="egypt"]');
+        await cleanFloaters(page);
+        await wait(250);
       },
     },
   ],

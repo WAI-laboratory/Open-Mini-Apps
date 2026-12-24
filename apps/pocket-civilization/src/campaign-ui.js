@@ -3,6 +3,11 @@
  * app.js owns the world and passes every helper this module needs.
  */
 
+import {
+  INSPIRATION_DISCOUNT, NATIONS, WONDERS, WONDER_TYPES,
+} from './engine/campaign-rules.js';
+import { bonusText } from './campaign-text.js';
+
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 const BUILDING_ICONS = {
   house: 'settlement',
@@ -75,7 +80,7 @@ export function createCampaignUI(deps) {
     UNIT_INFO, reachableTiles, pathPreview, moveUnit, setStance,
     citySite, suggestedSites, foundCity, attackPreview, attackTargets, attack,
     canExplore, cityProduction,
-    isExplored, isVisible,
+    isExplored, isVisible, growthStatus, militaryPower, maxMoves, wonderArt,
   } = deps;
 
   let ui = null;
@@ -492,8 +497,8 @@ export function createCampaignUI(deps) {
     const diplomacyText = wars > 0 ? t('campaign.warCount', { n: wars }) : t('campaign.peaceStatus');
     setTabStatus('diplomacy', diplomacyText, false, `${t('campaign.diplomacy')} · ${diplomacyText}`);
 
-    const knownRanking = (victoryStatus(world).ranking || []).filter((entry) => entry.kingdomId === kingdom.id || isMet(world, entry.kingdomId));
-    const rankIndex = knownRanking.findIndex((entry) => entry.kingdomId === kingdom.id);
+    // The same full ranking as the victory sheet, so the two never disagree.
+    const rankIndex = (victoryStatus(world).ranking || []).findIndex((entry) => entry.kingdomId === kingdom.id);
     const rankText = rankIndex >= 0 ? t('campaign.rank', { n: rankIndex + 1 }) : '—';
     setTabStatus('victory', rankText, false, `${t('campaign.victory')} · ${rankText}`);
   }
@@ -898,7 +903,7 @@ export function createCampaignUI(deps) {
       h('span', { class: 'pc-camp-unit-title' },
         h('strong', { class: 'pc-camp-unit-name' }, t(`unit.${unit.type}`)),
         h('small', { class: 'pc-camp-unit-stats' }, t('campaign.unitStats', {
-          hp, maxHp: info.hp, moves, maxMoves: info.moves,
+          hp, maxHp: info.hp, moves, maxMoves: maxMoves(world, unit),
         })),
       ),
       close,
@@ -1217,7 +1222,11 @@ export function createCampaignUI(deps) {
 
   function handleOutcome(world, result) {
     const outcome = world.campaign?.outcome || result?.outcome || null;
-    if (!outcome) return;
+    if (!outcome) {
+      const wonder = (result?.items || []).find((event) => event.key === 'wonder' && event.kingdomId === world.campaign.kingdomId);
+      if (wonder) openWonderSheet(wonder.params.building, wonder.params.settlement);
+      return;
+    }
     const key = outcomeKey(outcome);
     if (!key || key === outcomeShownKey) return;
     outcomeShownKey = key;
@@ -1247,6 +1256,48 @@ export function createCampaignUI(deps) {
     const scroll = sheet.bodyNode.scrollTop;
     sheet.paintBody();
     sheet.bodyNode.scrollTop = scroll;
+  }
+
+  /** After finishing with gold: back to the map, or the reward card for a wonder. */
+  function boughtItem(item, settlement) {
+    closeSheet();
+    update();
+    if (WONDERS[item]) openWonderSheet(item, settlement.name);
+  }
+
+  function openWonderSheet(type, cityName) {
+    const world = getWorld();
+    if (!world || !WONDERS[type]) return;
+    activeTab = null;
+    updateTabs();
+    showSheet({
+      title: t(`building.${type}`),
+      subtitle: playerKingdom(world)?.name || '',
+      body: h('div', { class: 'pc-camp-sheet pc-camp-wonder' },
+        wonderArt(type),
+        h('p', { class: 'pc-camp-outcome-message' }, t('campaign.wonderDone', { city: cityName })),
+        h('p', { class: 'pc-camp-wonder-bonus' }, bonusText(t, WONDERS[type])),
+      ),
+      iconName: 'bless',
+      actions: [h('button', { type: 'button', class: 'pc-button primary', onclick: () => closeSheet() }, t('campaign.outcomeContinue'))],
+    });
+  }
+
+  /** Who holds each wonder. A rival the player has not met stays unnamed. */
+  function wonderRows(world) {
+    return WONDER_TYPES.map((type) => {
+      const city = world.maps.settlements.get(world.campaign.wonders[type]);
+      const owner = findKingdom(world, city?.kingdomId);
+      const mine = owner?.id === world.campaign.kingdomId;
+      let status = t('campaign.wonderOpen');
+      if (world.campaign.wonders[type]) status = owner && (mine || isMet(world, owner.id)) ? owner.name : t('campaign.wonderFar');
+      return h('div', { class: `pc-camp-wonder-row${mine ? ' you' : ''}`, 'data-wonder': type },
+        wonderArt(type),
+        h('span', { class: 'pc-camp-row-main' },
+          h('strong', {}, t(`building.${type}`)),
+          h('small', {}, bonusText(t, WONDERS[type]))),
+        h('span', { class: `pc-camp-badge${mine ? ' cur' : ''}` }, status));
+    });
   }
 
   function openCityTab() {
@@ -1366,6 +1417,15 @@ export function createCampaignUI(deps) {
               current ? h('span', { class: 'pc-camp-badge cur' }, t('campaign.researching')) : null,
             ),
             h('span', { class: 'pc-camp-row-effect' }, t(`campaign.techHint.${option.key}`)),
+            option.inspiration ? h('span', { class: `pc-camp-inspiration${option.inspiration.ready ? ' ready' : ''}` },
+              option.inspiration.ready
+                ? t('campaign.inspirationReady', { n: Math.round(INSPIRATION_DISCOUNT * 100) })
+                : t('campaign.inspirationGoal', {
+                  goal: t(`campaign.goal.${option.inspiration.metric}`),
+                  value: number(option.inspiration.value),
+                  total: number(option.inspiration.goal),
+                  n: Math.round(INSPIRATION_DISCOUNT * 100),
+                })) : null,
             h('span', { class: 'pc-camp-row-meta' },
               unlocks.length ? h('span', { class: 'pc-camp-unlocks' },
                 t('campaign.unlocks', { list: unlocks.join(', ') })) : null,
@@ -1399,6 +1459,7 @@ export function createCampaignUI(deps) {
       const stageKey = STAGE_KEYS[option.needs] || 'hamlet';
       return t('campaign.requiresStage', { stage: t(`stage.${stageKey}`) });
     }
+    if (option.blocked === 'elsewhere') return t('campaign.builtElsewhere');
     if (option.blocked === 'coast') return t('campaign.requiresCoast');
     if (option.blocked === 'site') return t('campaign.requiresSite');
     if (option.blocked === 'population') return t('campaign.requiresPopulation', { n: option.needs || info?.minPopulation || 14 });
@@ -1425,9 +1486,13 @@ export function createCampaignUI(deps) {
       const summaryResources = ['food', 'wood', 'stone', 'iron']
         .map((key) => `${t(`resource.${key}`)} ${whole(settlement.resources?.[key] || 0)}`)
         .join(' · ');
+      const growth = growthStatus(world, settlement);
       const summary = h('div', { class: 'pc-camp-city-summary' },
         h('span', {}, `${t('inspector.populationLabel')} ${whole(settlement.population)}`),
         h('span', {}, summaryResources),
+        growth ? h('span', { class: `pc-camp-growth${growth.blocked ? ' blocked' : ''}` },
+          growth.blocked === 'homes' ? t('campaign.growthHomes')
+            : growth.blocked ? t('campaign.growthUnrest') : t('campaign.growth', { goal: whole(growth.goal) })) : null,
         goldReadyFor(world, kingdom, settlement)
           ? h('span', { class: 'pc-camp-gold-ready' }, t('campaign.goldReady'))
           : null,
@@ -1460,8 +1525,7 @@ export function createCampaignUI(deps) {
               toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
               return;
             }
-            closeSheet();
-            update();
+            boughtItem(status.item, settlement);
           },
         }, t('campaign.buyNow', { gold: number(status.buyCost) }));
         currentBox = h('div', { class: 'pc-camp-current' },
@@ -1530,7 +1594,8 @@ export function createCampaignUI(deps) {
         }
         const blockedText = blocked ? blockedReason(world, kingdom, option, info) : '';
         const label = isUnit ? t(`unit.${option.item}`) : t(`building.${option.item}`);
-        const hint = isUnit ? t(`unitHint.${option.item}`) : t(`buildingHint.${option.item}`);
+        const wonder = option.kind === 'wonder';
+        const hint = wonder ? bonusText(t, WONDERS[option.item]) : isUnit ? t(`unitHint.${option.item}`) : t(`buildingHint.${option.item}`);
         const buyOption = !blocked && option.kind !== 'wealth'
           && Object.keys(option.missing || {}).length > 0
           && option.buyCost > 0
@@ -1548,7 +1613,7 @@ export function createCampaignUI(deps) {
             update();
           },
         },
-          rowIcon(isUnit ? (UNIT_ICONS[option.item] || 'military') : (BUILDING_ICONS[option.item] || 'settlement'), info.color),
+          wonder ? wonderArt(option.item) : rowIcon(isUnit ? (UNIT_ICONS[option.item] || 'military') : (BUILDING_ICONS[option.item] || 'settlement'), info.color),
           h('span', { class: 'pc-camp-row-main' },
             h('span', { class: 'pc-camp-row-head' },
               h('strong', { class: 'pc-camp-row-title' }, label),
@@ -1579,14 +1644,14 @@ export function createCampaignUI(deps) {
                 toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
                 return;
               }
-              closeSheet();
-              update();
+              boughtItem(option.item, settlement);
             },
           }, t('campaign.buyNow', { gold: number(option.buyCost) })),
         );
       };
       const unitOptions = options.filter((option) => option.kind === 'unit').sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
-      const buildingOptions = options.filter((option) => option.kind !== 'unit').sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
+      const wonderOptions = options.filter((option) => option.kind === 'wonder');
+      const buildingOptions = options.filter((option) => option.kind !== 'unit' && option.kind !== 'wonder').sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
       const list = h('div', { class: 'pc-camp-list pc-camp-production-list' });
       if (unitOptions.length) {
         list.append(h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'units' }, t('campaign.unitsGroup')));
@@ -1595,6 +1660,13 @@ export function createCampaignUI(deps) {
       if (buildingOptions.length) {
         list.append(h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'buildings' }, t('campaign.buildingsGroup')));
         for (const option of buildingOptions) list.append(rowFor(option));
+      }
+      if (wonderOptions.length) {
+        list.append(
+          h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'wonders' }, t('campaign.wondersGroup')),
+          h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.wondersHint')),
+        );
+        for (const option of wonderOptions) list.append(rowFor(option));
       }
       return h('div', { class: 'pc-camp-sheet pc-camp-production-sheet' },
         summary,
@@ -1645,6 +1717,21 @@ export function createCampaignUI(deps) {
       if (option.reason === 'market') return t('campaign.reason.market');
       return option.reason ? t(`campaign.reason.${option.reason}`) : '';
     };
+    const traitLine = (kingdomId) => {
+      const nation = NATIONS[world.campaign.nations?.[kingdomId]];
+      return nation ? h('small', { class: 'pc-camp-trait' }, bonusText(t, nation.bonus)) : null;
+    };
+    const ownCard = () => NATIONS[world.campaign.nations?.[player.id]] && h('div', { class: 'pc-camp-own' },
+      h('div', { class: 'pc-camp-rival-head' },
+        h('span', { class: 'pc-banner pc-camp-rival-banner', style: bannerStyle(player.banner, player.color) }, bannerGlyph(player.banner)),
+        h('div', { class: 'pc-camp-rival-text' },
+          h('strong', {}, player.name),
+          h('small', {}, t(`era.${ERA_NAMES[player.era] || ERA_NAMES[0]}`)),
+          traitLine(player.id),
+        ),
+        h('span', { class: 'pc-camp-tag' }, t('campaign.yourCiv')),
+      ),
+    );
     const rivalCard = (other) => {
       const relation = player.relations?.[other.id] || { score: 0, state: 'peace', trade: false };
       const state = relation.state || 'peace';
@@ -1698,12 +1785,18 @@ export function createCampaignUI(deps) {
         ));
       }
       const style = bannerStyle(other.banner, other.color);
+      const temper = world.campaign.tempers?.[other.id];
       return h('div', { class: 'pc-camp-rival', 'data-kingdom': other.id },
         h('div', { class: 'pc-camp-rival-head' },
           h('span', { class: 'pc-banner pc-camp-rival-banner', style }, bannerGlyph(other.banner)),
           h('div', { class: 'pc-camp-rival-text' },
             h('strong', {}, other.name),
             h('small', {}, `${t(`era.${ERA_NAMES[other.era] || ERA_NAMES[0]}`)} · ${t('campaign.relationScore', { score: scoreText })}`),
+            traitLine(other.id),
+            h('small', {}, [
+              temper ? t(`campaign.temper.${temper}`) : '',
+              t('campaign.power', { mine: whole(militaryPower(world, player)), theirs: whole(militaryPower(world, other)) }),
+            ].filter(Boolean).join(' · ')),
           ),
           h('span', { class: `pc-camp-tag relation ${state}` }, relationText),
         ),
@@ -1747,6 +1840,8 @@ export function createCampaignUI(deps) {
           }),
         ));
       }
+      const own = ownCard();
+      if (own) children.push(own);
       if (!rivals.length) children.push(h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.noKnownRivals')));
       for (const other of rivals) children.push(rivalCard(other));
       return h('div', { class: 'pc-camp-sheet pc-camp-diplomacy-sheet' }, ...children);
@@ -1852,7 +1947,7 @@ export function createCampaignUI(deps) {
               cities: number(entry.cities),
               tech: number(entry.tech),
               territory: number(entry.territory),
-            })),
+            }) + (entry.wonders ? ` · ${t('campaign.wonderCount', { n: entry.wonders })}` : '')),
           ),
           h('strong', { class: 'pc-camp-rank-score' }, number(entry.score)),
         );
@@ -1897,6 +1992,10 @@ export function createCampaignUI(deps) {
         ),
         h('h3', { class: 'pc-camp-sheet-h' }, t('campaign.victoryRanking')),
         rankingList(world, status.ranking, kingdom.id),
+        NATIONS[world.campaign.nations?.[kingdom.id]] ? [
+          h('h3', { class: 'pc-camp-sheet-h' }, t('campaign.wondersGroup')),
+          ...wonderRows(world),
+        ] : null,
       );
     };
     openSheetWithTab('victory', {

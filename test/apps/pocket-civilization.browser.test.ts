@@ -304,6 +304,9 @@ run('Pocket Civilization in a browser', () => {
     await page.setViewport({ width: 1280, height: 800 });
     await gotoApp(page);
     await page.waitForFunction(() => Boolean(window.__pocketCivilization?.getWorld?.()));
+    // A first run opens the nation picker over the map.
+    await page.waitForSelector('.pc-nation-grid');
+    await page.keyboard.press('Escape');
     await page.evaluate(() => { const pc = window.__pocketCivilization; const world = pc.getWorld(); pc.setCamera(world.size / 2, world.size / 2, 8); });
     const before = await page.evaluate(() => window.__pocketCivilization.getCamera());
     await page.mouse.move(640, 420);

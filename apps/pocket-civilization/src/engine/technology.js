@@ -5,6 +5,7 @@ import { activeSettlements, ageOf } from './entities.js';
 import { countBuildings } from './buildings.js';
 import { recordEvent } from './history.js';
 import { isLead, isPlayer } from './campaign-state.js';
+import { INSPIRATION_DISCOUNT, bonus } from './campaign-rules.js';
 
 export const TECH_KEYS = Object.freeze([
   'agriculture', 'construction', 'mining', 'transport', 'trade', 'medicine', 'military', 'governance',
@@ -23,6 +24,17 @@ export const TECH_INFO = Object.freeze({
 
 export function totalTech(kingdom) {
   return TECH_KEYS.reduce((sum, key) => sum + (kingdom.tech[key] || 0), 0);
+}
+
+/** Knowledge the player needs for the next level of one technology. */
+export function techCost(world, kingdom, key) {
+  const inspired = isPlayer(world, kingdom.id) && world.campaign.inspirations?.[key]?.ready;
+  return (11 + totalTech(kingdom) * 2.3) * (inspired ? 1 - INSPIRATION_DISCOUNT : 1);
+}
+
+/** Campaign treasury income multiplier: trade technology, nation and wonders. */
+export function goldFactor(world, kingdom) {
+  return isLead(world) ? 1 + (kingdom.tech?.trade || 0) * 0.08 + bonus(world, kingdom.id, 'gold') : 1;
 }
 
 /** Population counted for science; large cities give diminishing returns. */
@@ -144,12 +156,13 @@ export function technologyTick(world) {
     const foodFactor = food < population * 1.5 ? 0.55 : 1;
     const eraBoost = 1 + kingdom.era * 0.04;
     // technologyTick runs every 15 days; convert the daily rate to one call.
-    const gain = (population * 0.0016 + scholars * 0.008 + workshops * 0.0035) * (0.55 + stability / 160) * foodFactor * eraBoost * 15;
+    const gain = (population * 0.0016 + scholars * 0.008 + workshops * 0.0035) * (0.55 + stability / 160) * foodFactor * eraBoost * 15
+      * (1 + bonus(world, kingdom.id, 'science'));
     if (isPlayer(world, kingdom.id)) {
       const campaign = world.campaign;
       kingdom.techPoints += gain;
-      const threshold = 11 + totalTech(kingdom) * 2.3;
       const key = campaign.research;
+      const threshold = techCost(world, kingdom, key);
       if (key && TECH_KEYS.includes(key) && (kingdom.tech[key] || 0) < 9 && kingdom.techPoints >= threshold) {
         kingdom.tech[key] = (kingdom.tech[key] || 0) + 1;
         const total = totalTech(kingdom);
@@ -181,6 +194,7 @@ export function technologyTick(world) {
           });
         }
         campaign.research = null;
+        if (campaign.inspirations?.[key]) campaign.inspirations[key].ready = false;
       } else if (kingdom.techPoints > threshold) {
         kingdom.techPoints = threshold;
       }

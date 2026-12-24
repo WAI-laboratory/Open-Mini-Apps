@@ -10,6 +10,7 @@ import { clamp, distance } from './entities.js';
 import { countBuildings, storageCapacity } from './buildings.js';
 import { recordEvent } from './history.js';
 import { isPlayer } from './campaign-state.js';
+import { bonus } from './campaign-rules.js';
 
 const RESOURCE_KEYS = ['food', 'wood', 'stone', 'iron'];
 
@@ -68,7 +69,8 @@ export function refreshSettlementRates(world, settlement) {
   const snow = world.weather.snowUntil > world.tick ? 0.6 : 1;
   const rain = world.weather.rainUntil > world.tick ? 1.08 : 1;
   const rates = {
-    food: (farmers * 0.18 * fertility * growth * snow + fishers * 0.13 * (season === 3 ? 0.6 : 1)) * agri * blessed * drought * rain * toolBonus,
+    food: (farmers * 0.18 * fertility * growth * snow + fishers * 0.13 * (season === 3 ? 0.6 : 1)) * agri * blessed * drought * rain * toolBonus
+      * (1 + bonus(world, settlement.kingdomId, 'food')),
     wood: lumberjacks * 0.1 * (0.35 + settlement.forestNearby) * woodBoost * blessed * toolBonus,
     stone: miners * 0.055 * (0.5 + settlement.mountainNearby * 2.2) * mining * blessed * toolBonus,
     iron: miners * 0.016 * (0.4 + settlement.mountainNearby * 2.8) * mining * blessed * toolBonus,

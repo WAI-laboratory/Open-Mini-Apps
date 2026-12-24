@@ -7,6 +7,8 @@
  * id. No DOM access in this module so pure logic stays unit-testable.
  */
 
+import { drawWonderArt } from './wonder-art.js';
+
 export const BUILDING_ART_SIZE = 256;
 /** Offscreen cache canvas edge in pixels (256-unit cell drawn at 0.75x). */
 export const BUILDING_ART_PX = 192;
@@ -5651,6 +5653,8 @@ function drawCastleConstruction(ctx, prof, t) {
 }
 
 export function drawConstructionArt(ctx, type, era, buildingId, progress) {
+  // A wonder rises in place: its own picture is revealed from the ground up.
+  if (drawWonderArt(ctx, type, (constructionBucket(progress) + 1) / (CONSTRUCTION_STEPS + 1))) return;
   const prof = buildingArtProfile(type, era, buildingId);
   const bucket = constructionBucket(progress);
   const t = bucket / (CONSTRUCTION_STEPS - 1);
@@ -6403,7 +6407,7 @@ export function drawBuildingArt(ctx, type, era, buildingId = 0) {
     case 'harbor': drawHarbor(ctx, prof); break;
     case 'townHall': drawTownHall(ctx, prof); break;
     case 'castle': drawCastle(ctx, prof); break;
-    default: drawHouse(ctx, prof); break;
+    default: if (!drawWonderArt(ctx, type)) drawHouse(ctx, prof); break;
   }
 }
 

@@ -8,6 +8,7 @@ import {
 import { countBuildings } from './buildings.js';
 import { recordEvent } from './history.js';
 import { isLead, isPlayer, playerKingdom } from './campaign-state.js';
+import { bonus } from './campaign-rules.js';
 import {
   isExplored, isVisible, revealAround, refreshVision,
 } from './fog.js';
@@ -26,6 +27,19 @@ export const UNIT_TYPES = Object.freeze(Object.keys(UNIT_INFO));
 export const UNIT_STANCES = Object.freeze(['ready', 'fortified', 'exploring', 'skipped']);
 const ATTACK_RANGE_UNIT = 1.5;
 const ATTACK_RANGE_CITY = 3;
+
+/** Moves per turn: Transportation adds one every two levels, some nations add more. */
+export function maxMoves(world, unit) {
+  const base = UNIT_INFO[unit.type]?.moves || 0;
+  if (!isLead(world)) return base;
+  return base + Math.floor((kingdomOf(world, unit.kingdomId)?.tech?.transport || 0) / 2) + bonus(world, unit.kingdomId, 'moves');
+}
+
+/** City work needed to train a unit. */
+export function unitWork(world, kingdomId, type) {
+  const work = UNIT_INFO[type].work;
+  return type === 'settlers' ? Math.ceil(work / (1 + bonus(world, kingdomId, 'settlers'))) : work;
+}
 
 /* ------------------------------------------------------------- helpers */
 
@@ -159,6 +173,7 @@ export function createUnit(world, type, kingdomId, x, y) {
     stance: 'ready',
     people: [],
   };
+  unit.moves = maxMoves(world, unit);
   world.units.push(unit);
   if (world.maps) {
     if (!world.maps.units) world.maps.units = new Map();
@@ -422,8 +437,7 @@ export function pathPreview(world, unitId, tileIndexValue) {
   if (path.length === 0) return { path: [], turns: 0 };
   const start = tileIndex(world, Math.floor(unit.x), Math.floor(unit.y));
   const cost = pathCost(world, start, path);
-  const info = UNIT_INFO[unit.type];
-  const turns = Math.max(1, Math.ceil((cost - 1e-9) / (info?.moves || 6)));
+  const turns = Math.max(1, Math.ceil((cost - 1e-9) / (maxMoves(world, unit) || 6)));
   return { path, turns };
 }
 
@@ -654,7 +668,8 @@ function unitPower(world, unit, fortified) {
   const kingdom = kingdomOf(world, unit.kingdomId);
   const military = kingdom?.tech?.military || 0;
   const hpFactor = info.hp > 0 ? clamp(unit.hp / info.hp, 0, 1) : 0;
-  let power = info.strength * (1 + 0.12 * military) * (0.5 + 0.5 * hpFactor);
+  let power = info.strength * (1 + 0.12 * military) * (0.5 + 0.5 * hpFactor)
+    * (1 + bonus(world, unit.kingdomId, 'strength'));
   if (fortified && unit.stance === 'fortified') power *= 1.25;
   return power;
 }
@@ -667,12 +682,12 @@ export function cityDefense(world, settlement) {
     if (Math.hypot(other.x + 0.5 - settlement.x, other.y + 0.5 - settlement.y) <= 3.5) garrison += 1;
   }
   garrison = Math.min(4, garrison);
-  return 12
+  return (1 + bonus(world, settlement.kingdomId, 'defense')) * (12
     + (settlement.soldiers || 0) * 2
     + garrison * 18
     + countBuildings(world, settlement, 'watchtower') * 5
     + countBuildings(world, settlement, 'barracks') * 4
-    + countBuildings(world, settlement, 'castle') * 14;
+    + countBuildings(world, settlement, 'castle') * 14);
 }
 
 function tileDistanceToSettlement(unit, settlement) {
@@ -1161,7 +1176,7 @@ export function unitsTurn(world) {
   for (const unit of units) {
     const info = UNIT_INFO[unit.type];
     if (!info) continue;
-    unit.moves = info.moves;
+    unit.moves = maxMoves(world, unit);
     if (unit.stance === 'skipped') {
       unit.stance = 'ready';
       continue;

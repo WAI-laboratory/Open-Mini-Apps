@@ -19,6 +19,8 @@ import { isLandCode, TERRAIN } from './terrain.js';
 import { createCampaignState, campaignTempers } from './campaign-state.js';
 import { createUnit, unitSpawnTile, countReachableCitySites } from './units.js';
 import { initFog } from './fog.js';
+import { DIFFICULTIES, NATIONS, NATION_KEYS, bonus } from './campaign-rules.js';
+import { hashSeed } from './rng.js';
 
 export const SCENARIOS = Object.freeze([
   { id: 'first-civilization', type: 'continents', seed: 'first-dawn', minDistance: 8 },
@@ -359,7 +361,8 @@ function findCampaignSpots(world, count) {
   return chosen;
 }
 
-function makeCampaignCapital(world, spot, kingdomName) {
+function makeCampaignCapital(world, spot, { name, nation, locale } = {}) {
+  const info = NATIONS[nation];
   const settlement = makeSettlement(world, spot, {
     population: 12,
     stage: 1,
@@ -367,9 +370,12 @@ function makeCampaignCapital(world, spot, kingdomName) {
     resources: { food: 30, wood: 24, stone: 12, iron: 2, gold: 30 },
     stability: 65,
     happiness: 65,
+    name: info?.cities[locale][0],
   });
   if (!settlement) return null;
-  const kingdom = formKingdom(world, settlement, { name: kingdomName });
+  const kingdom = formKingdom(world, settlement, {
+    name: name || info?.name[locale], color: info?.color, banner: info?.banner,
+  });
   if (!kingdom) return null;
   kingdom.tech = { ...tech() };
   kingdom.era = 0;
@@ -377,8 +383,23 @@ function makeCampaignCapital(world, spot, kingdomName) {
   return { settlement, kingdom };
 }
 
-/** Turn-based campaign: one player kingdom and one to three rivals. */
-function buildCampaignWorld({ seed, size = 128, type = 'continents', rivals = 2, name } = {}, candidateSeed = seed) {
+/** Nations for the rivals: distinct, never the player's, and the same for the same seed. */
+function rivalNations(seed, nation) {
+  return NATION_KEYS.filter((key) => key !== nation)
+    .sort((a, b) => hashSeed(`${seed}:${a}`) - hashSeed(`${seed}:${b}`));
+}
+
+/**
+ * Turn-based campaign: one player kingdom and one to three rivals. Without a
+ * `nation` every civilization is generated and has no trait, as in 1.1.0.
+ */
+function buildCampaignWorld({
+  seed, size = 128, type = 'continents', rivals = 2, name, nation, difficulty = 'normal', locale = 'en',
+} = {}, candidateSeed = seed) {
+  const language = locale === 'ko' ? 'ko' : 'en';
+  const chosen = typeof nation === 'string' && Object.hasOwn(NATIONS, nation) ? nation : null;
+  const others = chosen ? rivalNations(seed, chosen) : [];
+  const nations = {};
   const world = generateWorld({
     seed: candidateSeed,
     size,
@@ -390,12 +411,18 @@ function buildCampaignWorld({ seed, size = 128, type = 'continents', rivals = 2,
   spawnWildlife(world);
   const wantedRivals = Math.max(1, Math.min(3, Number.isFinite(Number(rivals)) ? Math.floor(Number(rivals)) : 2));
   const spots = findCampaignSpots(world, wantedRivals + 1);
-  const playerEntry = makeCampaignCapital(world, spots[0], name);
+  const playerEntry = makeCampaignCapital(world, spots[0], { name, nation: chosen, locale: language });
   const kingdoms = [];
-  if (playerEntry) kingdoms.push(playerEntry.kingdom);
+  if (playerEntry) {
+    kingdoms.push(playerEntry.kingdom);
+    if (chosen) nations[playerEntry.kingdom.id] = chosen;
+  }
   for (let i = 1; i < spots.length; i += 1) {
-    const entry = makeCampaignCapital(world, spots[i]);
-    if (entry) kingdoms.push(entry.kingdom);
+    const rival = others[i - 1];
+    const entry = makeCampaignCapital(world, spots[i], { nation: rival, locale: language });
+    if (!entry) continue;
+    kingdoms.push(entry.kingdom);
+    if (rival) nations[entry.kingdom.id] = rival;
   }
   for (let i = 0; i < kingdoms.length; i += 1) {
     for (let j = i + 1; j < kingdoms.length; j += 1) {
@@ -407,6 +434,15 @@ function buildCampaignWorld({ seed, size = 128, type = 'continents', rivals = 2,
   const player = playerEntry?.kingdom || null;
   if (player) {
     world.campaign = createCampaignState(player.id);
+    Object.assign(world.campaign, {
+      nations, locale: language, difficulty: Object.hasOwn(DIFFICULTIES, difficulty) ? difficulty : 'normal',
+    });
+    for (const kingdom of kingdoms) {
+      if (kingdom.id === player.id) continue;
+      const score = bonus(world, player.id, 'relation') + bonus(world, kingdom.id, 'relation');
+      player.relations[kingdom.id].score = score;
+      kingdom.relations[player.id].score = score;
+    }
     world.campaign.turnStartTick = world.tick;
     world.campaign.lastEventId = world.nextEventId - 1;
     world.campaign.rivalCapitals = kingdoms
