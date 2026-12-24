@@ -1,0 +1,218 @@
+:root {
+  --accent: #8a5a24;
+  --on-accent: #ffffff;
+  --board-bg: #e7c98f;
+  --board-line: #8a6433;
+  --board-edge: #b88a4e;
+  --stone-black-hi: #6f747d;
+  --stone-black: #22242a;
+  --stone-black-lo: #0b0c10;
+  --stone-white-hi: #ffffff;
+  --stone-white: #f1f1ee;
+  --stone-white-lo: #c9c8c2;
+  --stone-white-edge: #b4b2aa;
+  --last-dot: #dc2626;
+  --win-ring: #1d4ed8;
+  --preview-mark: #1d4ed8;
+  --focus: #1d4ed8;
+  --board-shadow: rgba(41, 28, 10, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #e0b072;
+    --on-accent: #2a1a05;
+    --board-bg: #7a5a33;
+    --board-line: #4a3419;
+    --board-edge: #9a7446;
+    --last-dot: #f87171;
+    --win-ring: #93c5fd;
+    --preview-mark: #bfdbfe;
+    --focus: #bfdbfe;
+    --board-shadow: rgba(0, 0, 0, 0.45);
+  }
+}
+
+.status {
+  margin-bottom: 12px;
+}
+.status p {
+  margin: 0;
+}
+.status .headline {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.status .detail {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+/* Keep the board still as the status line changes between hints. */
+.status:not(.over) .detail {
+  min-height: 2.8em;
+}
+.status .meta {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.status.busy .headline {
+  color: var(--muted);
+}
+.status.over .headline {
+  font-size: 1.2rem;
+}
+
+.board-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  border: 1px solid var(--board-edge);
+  border-radius: 8px;
+  background-color: var(--board-bg);
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--board-line) calc(50% - 0.5px),
+      var(--board-line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--board-line) calc(50% - 0.5px),
+      var(--board-line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  background-size: calc(100% / 15) 100%, 100% calc(100% / 15);
+  background-repeat: repeat-x, repeat-y;
+  box-shadow: 0 1px 3px var(--board-shadow);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cell {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  z-index: 3;
+  border-radius: 50%;
+}
+
+.stone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  height: 78%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 1px 1.5px var(--board-shadow);
+}
+.stone.black {
+  background: radial-gradient(circle at 34% 28%, var(--stone-black-hi), var(--stone-black) 58%, var(--stone-black-lo));
+}
+.stone.white {
+  background: radial-gradient(circle at 34% 28%, var(--stone-white-hi), var(--stone-white) 58%, var(--stone-white-lo));
+  border: 1px solid var(--stone-white-edge);
+}
+.stone.preview {
+  opacity: 0.45;
+  z-index: 2;
+}
+.cell.preview::before,
+.cell.preview::after {
+  content: '';
+  position: absolute;
+  background: var(--preview-mark);
+  pointer-events: none;
+  z-index: 1;
+}
+.cell.preview::before {
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+.cell.preview::after {
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+.cell.last .stone::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28%;
+  height: 28%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--last-dot);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+.cell.win .stone {
+  outline: 3px solid var(--win-ring);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px auto 0;
+  max-width: 520px;
+}
+.actions .mk-button {
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.actions .mk-button:disabled {
+  cursor: default;
+}
+
+.new-game h3 {
+  margin: 16px 0 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.new-game h3:first-child {
+  margin-top: 0;
+}
+/* Keep segmented controls at a 44px touch height. */
+.mk-segments button {
+  min-height: 44px;
+}
