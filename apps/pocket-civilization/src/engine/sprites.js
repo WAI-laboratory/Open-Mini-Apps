@@ -1,4 +1,5 @@
 import { ART } from './art-atlas.js';
+import { WONDERS } from './campaign-rules.js';
 import { villagerLook } from './villager-art.js';
 import { villagerArmPhases, villagerArmRig } from './motion-art.js';
 
@@ -132,7 +133,8 @@ export function buildingVariant(type, era, buildingId = 0) {
     barracks: 'barracks', watchtower: 'watchtower', harbor: 'harbor',
     townHall: 'townHall', castle: 'castle',
   };
-  return map[type] || 'house_thatch_a';
+  // Wonders draw their own art; the castle entry only lends its footprint.
+  return map[type] || (WONDERS[type] ? 'castle' : 'house_thatch_a');
 }
 
 /** Era material groups: early straw/timber, middle tile/stone, late slate/brick/metal. */

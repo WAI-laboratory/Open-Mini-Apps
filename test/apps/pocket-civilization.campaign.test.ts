@@ -309,6 +309,12 @@ describe('pocket civilization campaign engine', () => {
         outcome: null,
         met: [],
         tempers: {},
+        nations: {},
+        locale: 'en',
+        difficulty: 'normal',
+        wonders: {},
+        rivalWonders: {},
+        inspirations: {},
       });
       expect(cleanCampaign(null, {})).toBeNull();
       const world = createCampaignWorld({ seed: 'clean-state' });

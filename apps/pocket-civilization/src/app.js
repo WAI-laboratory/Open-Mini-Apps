@@ -28,17 +28,19 @@ import {
 } from './engine/campaign-state.js';
 import {
   UNIT_INFO, reachableTiles, pathPreview, moveUnit, setStance,
-  citySite, suggestedSites, foundCity, attackPreview, attackTargets, attack, canExplore,
+  citySite, suggestedSites, foundCity, attackPreview, attackTargets, attack, canExplore, maxMoves,
 } from './engine/units.js';
 import { isExplored, isVisible } from './engine/fog.js';
 import {
   sciencePerTurn, goldPerTurn, researchOptions, setResearch,
   productionOptions, setProduction, productionStatus, buyProduction, cityProduction,
   pendingDecisions, completeTurn, diplomacyOptions, performDiplomacy,
-  resolveOffer, victoryStatus,
+  resolveOffer, victoryStatus, growthStatus, militaryPower,
 } from './engine/campaign.js';
+import { DIFFICULTIES, INSPIRATION_DISCOUNT, NATIONS, NATION_KEYS } from './engine/campaign-rules.js';
+import { drawBuildingArt } from './engine/building-art.js';
 import { createCampaignUI } from './campaign-ui.js';
-import { resolveKoreanParticles } from './campaign-text.js';
+import { bonusText, resolveKoreanParticles } from './campaign-text.js';
 import {
   applyPower, beginStroke, brushTiles, combineErasePreviews, endStroke, erasePreview, undoTerrain, canUndo, TERRAIN_POWERS,
 } from './engine/powers.js';
@@ -233,10 +235,19 @@ function createCampaign(options = {}) {
     type: options.type || 'continents',
     rivals: Number.isFinite(Number(options.rivals)) ? Number(options.rivals) : 2,
     name: options.name || undefined,
+    nation: options.nation,
+    difficulty: options.difficulty,
+    locale: t.locale,
   });
   const kingdom = playerKingdom(next);
   if (kingdom?.name) next.name = kingdom.name;
   return next;
+}
+
+/** The last choice, or a familiar first one: Korea on Korean devices, Rome elsewhere. */
+function defaultNation() {
+  if (NATION_KEYS.includes(settings.nation)) return settings.nation;
+  return host.region === 'KR' || t.locale === 'ko' ? 'korea' : 'rome';
 }
 
 const store = await openStore({ schema: 2, keys: ['settings', 'worlds', 'autosave', 'campaignAutosave'] });
@@ -253,7 +264,9 @@ settings.seenCampaignIntro = Boolean(settings.seenCampaignIntro);
 let savedWorlds = await store.get('worlds');
 if (!Array.isArray(savedWorlds)) savedWorlds = [];
 savedWorlds = savedWorlds.filter((entry) => entry && entry.payload && entry.payload.format).slice(0, MAX_SAVED_WORLDS);
+settings.difficulty = Object.hasOwn(DIFFICULTIES, settings.difficulty || '') ? settings.difficulty : 'normal';
 let world = null;
+let firstRun = false;
 let loadedAutosave = null;
 let campaignSaveTurn = 0;
 let sandboxSaveAvailable = false;
@@ -303,7 +316,8 @@ if (chosen) {
 }
 if (!world) {
   // A fresh install opens straight into the turn-based campaign.
-  world = createCampaign({ seed: rollSeed(), size: 128, type: 'continents', rivals: 2 });
+  world = createCampaign({ seed: rollSeed(), size: 128, type: 'continents', rivals: 2, nation: defaultNation() });
+  firstRun = true;
   settings.lastMode = 'lead';
 }
 campaignIntroEligible = Boolean(loadedAutosave && !isLead(world) && !settings.seenCampaignIntro);
@@ -556,11 +570,6 @@ function buildShell() {
     if (document.visibilityState === 'hidden') hideForSave();
   });
   window.addEventListener('pagehide', hideForSave);
-}
-
-function campaignEventText(event) {
-  const text = eventText(event);
-  return t.locale === 'ko' ? resolveKoreanParticles(text) : text;
 }
 
 let hintTimer;
@@ -2027,12 +2036,21 @@ function recentEvents(kind, id) {
 // MARK: - Event history
 
 function eventText(event) {
+  const text = eventSentence(event);
+  return t.locale === 'ko' ? resolveKoreanParticles(text) : text;
+}
+
+function eventSentence(event) {
   if (!event) return '';
   const p = event.params || {};
   switch (event.key) {
     case 'founded': return t('event.founded', p);
     case 'stageUp': return t('event.stageUp', { settlement: p.settlement, stage: t(`stage.${p.stage}`) });
     case 'built': return t('event.built', { settlement: p.settlement, building: t(`building.${p.building}`) });
+    case 'wonder': return t('event.wonder', { ...p, building: t(`building.${p.building}`) });
+    case 'wonderFar': return t('event.wonderFar', { building: t(`building.${p.building}`) });
+    case 'wonderLost': return t('event.wonderLost', { ...p, building: t(`building.${p.building}`) });
+    case 'inspiration': return t('event.inspiration', { tech: t(`tech.${p.tech}`), n: Math.round(INSPIRATION_DISCOUNT * 100) });
     case 'famine': return t('event.famine', p);
     case 'abandoned': return t('event.abandoned', p);
     case 'newcomer': return t('event.newcomer', p);
@@ -2399,7 +2417,18 @@ function openNewWorldSheet({ mode = 'free' } = {}) {
   });
 }
 
-function openNewCampaignSheet() {
+/** Wonder picture for sheets, drawn by the same code as the map. */
+function wonderArt(type) {
+  const canvas = h('canvas', { class: 'pc-wonder-art', width: '256', height: '256', 'aria-hidden': 'true' });
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.translate(128, 226);
+    drawBuildingArt(ctx, type, 0, 0);
+  }
+  return canvas;
+}
+
+function openNewCampaignSheet({ welcome = false } = {}) {
   const replacing = isLead(world) && world.campaign?.turn >= 2 && !world.campaign?.outcome;
   const form = {
     type: 'continents',
@@ -2407,9 +2436,15 @@ function openNewCampaignSheet() {
     rivals: 2,
     seed: rollSeed(),
     name: '',
+    nation: defaultNation(),
+    difficulty: settings.difficulty,
+    mapOpen: false,
   };
   const container = h('div', { class: 'pc-form pc-campaign-form' });
+  const nationName = (key) => NATIONS[key].name[t.locale === 'ko' ? 'ko' : 'en'];
+  const startButton = h('button', { type: 'button', class: 'pc-button primary', onclick: () => start() });
   const paint = () => {
+    startButton.textContent = tCampaign('campaign.startAs', { name: nationName(form.nation) });
     container.replaceChildren();
     if (replacing) {
       container.append(h('p', { class: 'pc-campaign-warning' }, t('campaign.replaceWarning')));
@@ -2436,7 +2471,40 @@ function openNewCampaignSheet() {
         onclick: () => { form.rivals = count; paint(); },
       }, count === 1 ? t('campaign.rivalOne') : t('campaign.rivals', { n: count }))),
     );
+    const nationGrid = h('div', { class: 'pc-type-grid pc-nation-grid' },
+      ...NATION_KEYS.map((key) => {
+        const nation = NATIONS[key];
+        return h('button', {
+          type: 'button', class: `pc-type pc-nation${form.nation === key ? ' active' : ''}`, 'data-nation': key,
+          'aria-pressed': form.nation === key ? 'true' : 'false',
+          autofocus: form.nation === key,
+          onclick: () => { form.nation = key; paint(); container.querySelector(`[data-nation="${key}"]`)?.focus(); },
+        },
+          h('span', { class: 'pc-banner', style: bannerStyle(nation.banner, nation.color) }, bannerGlyph(nation.banner)),
+          h('span', { class: 'pc-nation-text' },
+            h('strong', {}, nationName(key)),
+            h('small', {}, bonusText(t, nation.bonus))));
+      }),
+    );
+    const rivalShare = DIFFICULTIES[form.difficulty];
+    const difficultyRow = h('div', { class: 'pc-chip-row' },
+      ...Object.keys(DIFFICULTIES).map((key) => h('button', {
+        type: 'button', class: `pc-chip${form.difficulty === key ? ' active' : ''}`, 'data-difficulty': key,
+        'aria-pressed': form.difficulty === key ? 'true' : 'false',
+        onclick: () => { form.difficulty = key; paint(); container.querySelector(`[data-difficulty="${key}"]`)?.focus(); },
+      }, t(`campaign.difficulty.${key}`))),
+    );
     container.append(
+      welcome ? nationGrid : section(t('campaign.chooseNation'), nationGrid),
+      section(t('campaign.difficultyTitle'), difficultyRow, h('p', { class: 'pc-note' }, t(`campaign.difficultyHint.${form.difficulty}`, {
+        science: Math.round(Math.abs(rivalShare.science || 0) * 100),
+        strength: Math.round(Math.abs(rivalShare.strength || 0) * 100),
+      }))),
+    );
+    const map = h('details', { class: 'pc-map-settings', ontoggle: (event) => { form.mapOpen = event.currentTarget.open; } });
+    map.open = form.mapOpen;
+    map.append(
+      h('summary', {}, t('campaign.mapSettings')),
       section(t('worldType'), typeGrid),
       section(t('worldSize'), sizeRow),
       section(t('campaign.fields.rivals'), rivalRow),
@@ -2454,47 +2522,49 @@ function openNewCampaignSheet() {
         class: 'pc-input', type: 'text', value: form.name, maxlength: '40', placeholder: t('campaign.fields.civNamePlaceholder'),
         oninput: (event) => { form.name = event.target.value; },
       })),
-      h('p', { class: 'pc-note' }, t('regenerateHint')),
     );
+    container.append(map);
+    if (!welcome) container.append(h('p', { class: 'pc-note' }, t('regenerateHint')));
+  };
+  const start = async () => {
+    const seed = form.seed.trim() || rollSeed();
+    startButton.disabled = true;
+    startButton.textContent = t('campaign.founding');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    try {
+      await saveAutosave(true);
+      const next = createCampaign({
+        seed,
+        size: form.size,
+        type: form.type,
+        rivals: form.rivals,
+        name: form.name.trim() || undefined,
+        nation: form.nation,
+        difficulty: form.difficulty,
+      });
+      settings.nation = form.nation;
+      settings.difficulty = form.difficulty;
+      persistSettings();
+      installWorld(next, { freshView: true });
+      toast(t('campaign.started', { name: next.name }));
+    } catch (error) {
+      console.warn('Pocket Civilization: campaign creation failed', error);
+      startButton.disabled = false;
+      paint();
+      toast(t('campaign.cannotDo'));
+    }
   };
   paint();
   showSheet({
-    title: t('campaign.new'),
-    subtitle: t('campaign.newHint'),
+    title: t(welcome ? 'campaign.chooseNation' : 'campaign.new'),
+    subtitle: t(welcome ? 'campaign.welcomeHint' : 'campaign.newHint'),
     body: container,
     iconName: 'civ',
     tall: true,
     actions: [
-      h('button', { type: 'button', class: 'pc-button secondary', onclick: () => closeSheet() }, t('cancel')),
-      h('button', {
-        type: 'button', class: 'pc-button primary',
-        onclick: async (event) => {
-          const seed = form.seed.trim() || rollSeed();
-          const button = event.currentTarget;
-          button.disabled = true;
-          button.textContent = t('campaign.founding');
-          toast(t('campaign.founding'));
-          await new Promise((resolve) => requestAnimationFrame(() => resolve()));
-          try {
-            await saveAutosave(true);
-            const next = createCampaign({
-              seed,
-              size: form.size,
-              type: form.type,
-              rivals: form.rivals,
-              name: form.name.trim() || undefined,
-            });
-            installWorld(next, { freshView: true });
-            toast(t('campaign.started', { name: next.name }));
-          } catch (error) {
-            console.warn('Pocket Civilization: campaign creation failed', error);
-            button.disabled = false;
-            button.textContent = t('campaign.start');
-            toast(t('campaign.cannotDo'));
-          }
-        },
-      }, t('campaign.start')),
-    ],
+      welcome ? null : h('button', { type: 'button', class: 'pc-button secondary', onclick: () => closeSheet() }, t('cancel')),
+      startButton,
+    ].filter(Boolean),
   });
 }
 
@@ -3031,7 +3101,11 @@ campaignUi = createCampaignUI({
   saveNow: () => saveAutosave(true),
   isReducedMotion: () => Boolean(settings.reduceMotion),
   openNewCampaignSheet,
-  eventText: campaignEventText,
+  eventText,
+  growthStatus,
+  militaryPower,
+  maxMoves,
+  wonderArt,
   syncViewInsets,
   isLead,
   playerKingdom,
@@ -3106,6 +3180,7 @@ renderer.render(performance.now());
 mounted = true;
 requestAnimationFrame(frame);
 host.ready();
+if (firstRun) openNewCampaignSheet({ welcome: true });
 // Local sprite atlases load after the first frame; the fallback art draws meanwhile.
 loadArt();
 if (!introShown) {

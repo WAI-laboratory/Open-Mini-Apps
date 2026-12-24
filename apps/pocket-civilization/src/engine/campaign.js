@@ -5,7 +5,7 @@ import {
   isLead, isPlayer, playerKingdom,
 } from './campaign-state.js';
 import {
-  TECH_KEYS, totalTech, techNeedWeights, sciencePopulation,
+  TECH_KEYS, totalTech, techNeedWeights, sciencePopulation, techCost, goldFactor,
 } from './technology.js';
 import {
   BUILDING_INFO, BUILDING_TYPES, countBuildings, techAllows, canAfford,
@@ -13,16 +13,20 @@ import {
 } from './buildings.js';
 import {
   cityProduction, startPlayerConstruction, playerBuildingSite, assignJobs, updatePopulation,
-  playerBuildingWork, clearPlayerProductionItem, ensureUnitProductionStarted, completePlayerUnit,
+  playerBuildingWork, clearPlayerProductionItem, ensureUnitProductionStarted, completePlayerUnit, recordBuilt,
+  addBuildingInstantly,
 } from './settlements.js';
 import {
-  UNIT_INFO, hasSuggestedSite, hasUnexploredLand, unitSpawnTile, unitsTurn,
+  UNIT_INFO, hasSuggestedSite, hasUnexploredLand, unitSpawnTile, unitsTurn, unitWork,
 } from './units.js';
+import {
+  INSPIRATIONS, WONDER_TYPES, bonus, hasNationRules,
+} from './campaign-rules.js';
 import {
   hasMet, refreshVision,
 } from './fog.js';
 import {
-  createBuilding, removeBuilding, activeSettlements, clamp, settlementPopulation,
+  createBuilding, createHuman, removeBuilding, activeSettlements, clamp, settlementPopulation,
 } from './entities.js';
 import {
   ensureRelation, declareWar, makePeace, formAlliance,
@@ -39,6 +43,12 @@ const BUILDING_PRODUCTION_ITEMS = BUILDING_TYPES.filter((type) => type !== 'tent
 const UNIT_PRODUCTION_ITEMS = Object.keys(UNIT_INFO);
 const WEALTH_ITEM = 'wealth';
 const BOLD_DRIFT_PER_TURN = 3.3;
+const WONDER_SCORE = 10;
+// Rivals put part of their capital's work into wonders once they are settled in.
+const RIVAL_WONDER_TURN = 12;
+const RIVAL_WONDER_SHARE = 0.35;
+// shortcut: growth stops at this many people in the world, raise it if phones keep up.
+const GROWTH_PEOPLE_LIMIT = 600;
 
 function effectiveAtWar(kingdom) {
   return Boolean(kingdom?.atWar) || Object.values(kingdom?.relations || {}).some((relation) => relation?.state === 'war');
@@ -78,7 +88,8 @@ export function sciencePerTurn(world, kingdom) {
   const foodFactor = food < population * 1.5 ? 0.55 : 1;
   const eraBoost = 1 + (kingdom.era || 0) * 0.04;
   const perCall = (population * 0.0016 + scholars * 0.008 + workshops * 0.0035)
-    * (0.55 + stability / 160) * foodFactor * eraBoost * 15;
+    * (0.55 + stability / 160) * foodFactor * eraBoost * 15
+    * (1 + bonus(world, kingdom.id, 'science'));
   return perCall * (TURN_TICKS / 15);
 }
 
@@ -93,20 +104,66 @@ export function goldPerTurn(world, kingdom) {
     soldiers += settlement.soldiers || 0;
     markets += countBuildings(world, settlement, 'market');
   }
-  return (population * 0.0025 + markets * 0.012 - soldiers * 0.012) * TURN_TICKS;
+  return ((population * 0.0025 + markets * 0.012) * goldFactor(world, kingdom) - soldiers * 0.012) * TURN_TICKS;
 }
 
 /* --------------------------------------------------------------- research */
 
-function buildingUnlocks(kingdom, key, level) {
+function buildingUnlocks(world, kingdom, key, level) {
   const nextTech = { ...(kingdom.tech || {}), [key]: level };
   const out = [];
   for (const [buildingKey, info] of Object.entries(BUILDING_INFO)) {
     if (!info?.tech) continue;
+    if (info.wonder && (!hasNationRules(world) || world.campaign.wonders[buildingKey])) continue;
     if (info.tech[key] !== level) continue;
     if (techAllows(nextTech, info.tech)) out.push(buildingKey);
   }
   return out;
+}
+
+/** Current value of an inspiration goal for the player. */
+function inspirationValue(world, player, metric) {
+  const cities = activeSettlements(world).filter((settlement) => settlement.kingdomId === player.id);
+  const count = (type) => cities.reduce((sum, city) => sum + countBuildings(world, city, type), 0);
+  if (metric === 'farms') return count('farm');
+  if (metric === 'mines') return count('mine');
+  if (metric === 'markets') return count('market');
+  if (metric === 'barracks') return count('barracks');
+  if (metric === 'buildings') return count();
+  if (metric === 'cities') return cities.length;
+  if (metric === 'met') return (world.campaign.met || []).length;
+  if (metric === 'population') return cities.reduce((sum, city) => sum + (city.population || 0), 0);
+  if (metric === 'warriors') return (world.units || []).filter((unit) => unit.kingdomId === player.id && unit.type === 'warriors').length;
+  if (metric === 'wonders') return wondersOf(world, player.id).length;
+  return 0;
+}
+
+/** `{ ready }` once a discount waits, otherwise the next goal, or null when none is left. */
+export function inspirationStatus(world, key) {
+  const player = playerKingdom(world);
+  if (!player || !hasNationRules(world) || !INSPIRATIONS[key]) return null;
+  const state = world.campaign.inspirations[key] || { done: 0, ready: false };
+  const step = INSPIRATIONS[key][state.ready ? state.done - 1 : state.done];
+  if (!step) return null;
+  const [metric, goal] = step;
+  return { metric, goal, value: Math.min(goal, inspirationValue(world, player, metric)), ready: state.ready };
+}
+
+function updateInspirations(world, player) {
+  if (!hasNationRules(world)) return;
+  for (const key of TECH_KEYS) {
+    if ((player.tech?.[key] || 0) >= 9) continue;
+    const status = inspirationStatus(world, key);
+    if (!status || status.ready || status.value < status.goal) continue;
+    world.campaign.inspirations[key] = { done: (world.campaign.inspirations[key]?.done || 0) + 1, ready: true };
+    recordEvent(world, {
+      key: 'inspiration',
+      category: 'technology',
+      params: { tech: key },
+      severity: 2,
+      kingdomId: player.id,
+    });
+  }
 }
 
 export function researchOptions(world) {
@@ -119,24 +176,26 @@ export function researchOptions(world) {
   let recommendedKey = null;
   let bestWeight = -Infinity;
   for (const key of available) {
-    const weight = weights[key] || 1;
+    // A need that research alone cannot fix, such as no stone nearby, must not hold the advice forever.
+    const weight = (weights[key] || 1) * (inspirationStatus(world, key)?.ready ? 1.6 : 1) / (1 + 0.3 * (kingdom.tech?.[key] || 0));
     if (weight > bestWeight) {
       bestWeight = weight;
       recommendedKey = key;
     }
   }
-  const cost = 11 + totalTech(kingdom) * 2.3;
   const rate = sciencePerTurn(world, kingdom);
-  const remaining = Math.max(0, cost - (kingdom.techPoints || 0));
-  const turns = rate > 0 ? Math.max(1, Math.ceil(remaining / rate)) : null;
   return available.map((key) => {
+    const cost = techCost(world, kingdom, key);
+    const remaining = Math.max(0, cost - (kingdom.techPoints || 0));
+    const turns = rate > 0 ? Math.max(1, Math.ceil(remaining / rate)) : null;
     const level = (kingdom.tech?.[key] || 0) + 1;
     return {
       key,
       level,
       cost,
       turns,
-      unlocks: buildingUnlocks(kingdom, key, level),
+      unlocks: buildingUnlocks(world, kingdom, key, level),
+      inspiration: inspirationStatus(world, key),
       recommended: key === recommendedKey,
     };
   });
@@ -154,6 +213,92 @@ export function setResearch(world, key) {
   if ((kingdom.tech?.[key] || 0) >= 9) return false;
   world.campaign.research = key;
   return true;
+}
+
+/* ---------------------------------------------------------------- wonders */
+
+/** Wonders whose city is still standing and belongs to the kingdom. */
+export function wondersOf(world, kingdomId) {
+  return Object.entries(world?.campaign?.wonders || {})
+    .filter(([, id]) => {
+      const city = ifMapGet(world.maps?.settlements, id);
+      return Boolean(city?.alive && city.kingdomId === kingdomId);
+    })
+    .map(([type]) => type);
+}
+
+/** Wonders nobody has finished yet. */
+export function openWonders(world) {
+  return hasNationRules(world) ? WONDER_TYPES.filter((type) => !world.campaign.wonders[type]) : [];
+}
+
+function finishRivalWonder(world, player, rival, capital, type) {
+  const campaign = world.campaign;
+  const site = addBuildingInstantly(world, capital, type);
+  campaign.wonders[type] = capital.id;
+  delete campaign.rivalWonders[rival.id];
+  const met = hasMet(world, rival.id);
+  recordEvent(world, met ? {
+    key: 'wonder',
+    category: 'settlement',
+    params: { kingdom: rival.name, settlement: capital.name, building: type },
+    severity: 3,
+    kingdomId: rival.id,
+    settlementId: capital.id,
+    x: site?.x ?? capital.x,
+    y: site?.y ?? capital.y,
+  } : { key: 'wonderFar', category: 'settlement', params: { building: type }, severity: 2 });
+  // Work the player already put in comes back as gold, so losing the race is not a total loss.
+  for (const [id, entry] of Object.entries(campaign.production)) {
+    const city = playerSettlement(world, Number(id));
+    if (!city) continue;
+    if (entry.item === type) setProduction(world, city.id, null);
+    if (entry.reask === type) delete entry.reask;
+    const saved = campaign.production[id]?.saved;
+    const amount = Math.round(saved?.[type] || 0);
+    if (saved) {
+      delete saved[type];
+      if (!campaign.production[id].item && !campaign.production[id].reask && !Object.keys(saved).length) delete campaign.production[id];
+    }
+    if (entry.item !== type && !amount) continue;
+    player.treasury = Math.min(99999, (player.treasury || 0) + amount);
+    recordEvent(world, {
+      key: 'wonderLost',
+      category: 'settlement',
+      params: { settlement: city.name, building: type, amount },
+      severity: 3,
+      kingdomId: player.id,
+      settlementId: city.id,
+      x: city.x,
+      y: city.y,
+    });
+  }
+}
+
+function advanceRivalWonders(world, player) {
+  const campaign = world.campaign;
+  if (!hasNationRules(world) || campaign.turn < RIVAL_WONDER_TURN) return;
+  for (const rival of world.kingdoms || []) {
+    if (!rival?.active || rival.id === player.id) continue;
+    const capital = ifMapGet(world.maps?.settlements, rival.capitalId);
+    if (!capital?.alive || capital.kingdomId !== rival.id) continue;
+    let project = campaign.rivalWonders[rival.id];
+    if (!project || campaign.wonders[project.item]) {
+      const choices = openWonders(world).filter((type) => {
+        const info = BUILDING_INFO[type];
+        return techAllows(rival.tech || {}, info.tech) && capital.stage >= info.stage
+          && (!info.coast || settlementHasCoast(world, capital));
+      });
+      if (!choices.length) continue;
+      // Carry the work over; ids spread rivals across different wonders.
+      project = { item: choices[rival.id % choices.length], progress: project?.progress || 0 };
+      campaign.rivalWonders[rival.id] = project;
+    }
+    project.progress += cityProduction(world, capital) * RIVAL_WONDER_SHARE;
+    if (project.progress >= playerBuildingWork(world, capital, project.item)) {
+      finishRivalWonder(world, player, rival, capital, project.item);
+    }
+  }
 }
 
 /* ------------------------------------------------------------- production */
@@ -239,6 +384,9 @@ function itemBlocked(world, settlement, kingdom, item, info) {
       .map(([, level]) => level);
     return { blocked: 'tech', needs: unmet.length ? Math.max(...unmet) : null };
   }
+  if (info.wonder && Object.entries(world.campaign.production).some(([id, entry]) => (
+    entry?.item === item && Number(id) !== settlement.id && playerSettlement(world, Number(id))
+  ))) return { blocked: 'elsewhere', needs: null };
   if (settlement.stage < info.stage) return { blocked: 'stage', needs: info.stage };
   if (info.coast && !settlementHasCoast(world, settlement)) return { blocked: 'coast', needs: null };
   if (!playerBuildingSite(world, settlement, item)) return { blocked: 'site', needs: null };
@@ -250,6 +398,11 @@ function pendingPlayerBuilding(world, settlement) {
   return ifMapGet(world.maps?.buildings, settlement.pendingBuild)
     || (world.buildings || []).find((building) => building.id === settlement.pendingBuild)
     || null;
+}
+
+/** Gold to finish at once. A wonder costs more: it should be a choice, not a reflex. */
+function buyPrice(item, remaining, missing) {
+  return Math.ceil(remaining * (BUILDING_INFO[item]?.wonder ? 3 : 1.2) + missingTotal(missing) * 3);
 }
 
 function refundCost(settlement, cost) {
@@ -321,7 +474,7 @@ export function productionOptions(world, settlementId) {
   const savedMap = campaignEntry?.saved || {};
   const pending = pendingPlayerBuilding(world, settlement);
   const options = [];
-  for (const item of BUILDING_PRODUCTION_ITEMS) {
+  for (const item of [...BUILDING_PRODUCTION_ITEMS, ...openWonders(world)]) {
     const info = BUILDING_INFO[item];
     if (!info) continue;
     const cost = { ...(info.cost || {}) };
@@ -342,10 +495,10 @@ export function productionOptions(world, settlementId) {
         turns = Math.ceil(remaining / workRate);
       }
     }
-    const buyCost = Math.ceil(remaining * 1.2 + missingTotal(missing) * 3);
+    const buyCost = buyPrice(item, remaining, missing);
     options.push({
       item,
-      kind: 'building',
+      kind: info.wonder ? 'wonder' : 'building',
       cost,
       missing,
       turns,
@@ -362,7 +515,7 @@ export function productionOptions(world, settlementId) {
     const active = Boolean(campaignEntry && campaignEntry.item === item && campaignEntry.started);
     const missing = active ? {} : shortage(world, settlement, cost);
     const { blocked, needs } = unitBlocked(settlement, item);
-    const work = info.work;
+    const work = unitWork(world, kingdom.id, item);
     const progress = Math.min(work, Math.max(0, Number(savedMap[item]) || 0));
     const remaining = Math.max(0, work - progress);
     let turns = null;
@@ -374,7 +527,7 @@ export function productionOptions(world, settlementId) {
         turns = Math.ceil(remaining / workRate);
       }
     }
-    const buyCost = Math.ceil(remaining * 1.2 + missingTotal(missing) * 3);
+    const buyCost = buyPrice(item, remaining, missing);
     options.push({
       item,
       kind: 'unit',
@@ -467,6 +620,10 @@ export function productionOptions(world, settlementId) {
     if (missingBuildings.length) recommended = missingBuildings[0];
   }
   if (!recommended) {
+    recommended = open.filter((option) => option.kind === 'wonder' && option.turns != null)
+      .sort((a, b) => a.turns - b.turns)[0] || null;
+  }
+  if (!recommended) {
     const scoutOption = options.find((option) => option.item === 'scout');
     const scouts = (world.units || []).filter((unit) => unit && unit.kingdomId === kingdom.id && unit.type === 'scout').length;
     const queuedScouts = Object.entries(world.campaign?.production || {}).filter(([id, entry]) => (
@@ -498,7 +655,7 @@ export function setProduction(world, settlementId, item) {
   const campaign = world.campaign;
   const key = settlement.id;
   const existing = campaign.production[key];
-  if (item !== null && !BUILDING_PRODUCTION_ITEMS.includes(item) && !UNIT_PRODUCTION_ITEMS.includes(item) && item !== WEALTH_ITEM) return false;
+  if (item !== null && !BUILDING_PRODUCTION_ITEMS.includes(item) && !openWonders(world).includes(item) && !UNIT_PRODUCTION_ITEMS.includes(item) && item !== WEALTH_ITEM) return false;
   if (item !== null && existing && existing.item === item) return true;
   const unitInfo = item !== null ? UNIT_INFO[item] : null;
   const isWealth = item === WEALTH_ITEM;
@@ -586,7 +743,7 @@ export function productionStatus(world, settlementId) {
   }
   const unitInfo = UNIT_INFO[entry.item];
   if (unitInfo) {
-    const work = unitInfo.work;
+    const work = unitWork(world, settlement.kingdomId, entry.item);
     const progress = Math.min(work, Math.max(0, Number(entry.saved?.[entry.item]) || 0));
     const missing = entry.started ? {} : shortage(world, settlement, unitInfo.cost);
     const rate = Math.max(1, cityProduction(world, settlement));
@@ -600,7 +757,7 @@ export function productionStatus(world, settlementId) {
     } else {
       turns = Math.ceil(remaining / rate);
     }
-    const buyCost = Math.ceil(remaining * 1.2 + missingTotal(missing) * 3);
+    const buyCost = buyPrice(entry.item, remaining, missing);
     return { item: entry.item, progress, work, turns, missing, buyCost };
   }
   const info = BUILDING_INFO[entry.item];
@@ -623,21 +780,8 @@ export function productionStatus(world, settlementId) {
   } else {
     turns = Math.ceil(remaining / rate);
   }
-  const buyCost = Math.ceil(remaining * 1.2 + missingTotal(missing) * 3);
+  const buyCost = buyPrice(entry.item, remaining, missing);
   return { item: entry.item, progress, work, turns, missing, buyCost };
-}
-
-function recordBuilt(world, settlement, building) {
-  recordEvent(world, {
-    key: 'built',
-    category: 'settlement',
-    params: { settlement: settlement.name, building: building.type },
-    severity: 1,
-    settlementId: settlement.id,
-    kingdomId: settlement.kingdomId,
-    x: building.x,
-    y: building.y,
-  });
 }
 
 export function buyProduction(world, settlementId) {
@@ -674,7 +818,7 @@ export function buyProduction(world, settlementId) {
       entry.started = true;
     }
     if (!entry.saved || typeof entry.saved !== 'object') entry.saved = {};
-    entry.saved[entry.item] = unitInfo.work;
+    entry.saved[entry.item] = unitWork(world, settlement.kingdomId, entry.item);
     kingdom.treasury = Math.max(0, (kingdom.treasury || 0) - price);
     const result = completePlayerUnit(world, settlement, entry);
     if (!result.ok) return { ok: false, reason: result.reason || 'site' };
@@ -762,7 +906,7 @@ function hasMarket(world, kingdom) {
 }
 
 // Same formula as militaryStrength, without mutating the kingdom.
-function militaryPower(world, kingdom) {
+export function militaryPower(world, kingdom) {
   let soldiers = 0;
   let weapons = 0;
   let fortification = 0;
@@ -892,7 +1036,7 @@ export function performDiplomacy(world, otherId, id) {
   if (id === 'gift') {
     player.treasury = Math.max(0, (player.treasury || 0) - 20);
     ensureRelation(world, player, other);
-    const next = clamp((player.relations[other.id].score || 0) + 12, -100, 100);
+    const next = clamp((player.relations[other.id].score || 0) + 12 * (1 + bonus(world, player.id, 'gift')), -100, 100);
     player.relations[other.id].score = next;
     other.relations[player.id].score = next;
     recordDiplomacyEvent(world, player, 'giftSent', { a: player.name, b: other.name, amount: 20 }, 1, 'diplomacy');
@@ -966,8 +1110,9 @@ export function victoryStatus(world) {
         if (world.owner[i] === kingdom.id) territory += 1;
       }
       const tech = totalTech(kingdom);
-      const score = population + cities * 8 + tech * 3 + territory / 10;
-      return { kingdomId: kingdom.id, score, population, cities, tech, territory };
+      const wonders = wondersOf(world, kingdom.id).length;
+      const score = population + cities * 8 + tech * 3 + territory / 10 + wonders * WONDER_SCORE;
+      return { kingdomId: kingdom.id, score, population, cities, tech, territory, wonders };
     })
     .sort((a, b) => b.score - a.score || b.population - a.population || a.kingdomId - b.kingdomId);
   return {
@@ -1105,7 +1250,7 @@ function eventRelevant(world, event, player, mySettlementIds, mySettlementNames,
     .some((value) => value === playerName)) relevant = true;
   if (!relevant && [params.settlement, params.to, params.from, params.parent]
     .some((value) => typeof value === 'string' && mySettlementNames.has(value))) relevant = true;
-  if (!relevant && (event.key === 'war' || event.key === 'peace' || event.key === 'collapse')) relevant = true;
+  if (!relevant && ['war', 'peace', 'collapse', 'wonder', 'wonderFar'].includes(event.key)) relevant = true;
   if (!relevant) return false;
   const involved = new Set();
   if (event.kingdomId && event.kingdomId !== player.id) involved.add(event.kingdomId);
@@ -1117,6 +1262,38 @@ function eventRelevant(world, event, player, mySettlementIds, mySettlementNames,
     if (!metSet.has(id)) return false;
   }
   return true;
+}
+
+/**
+ * How a city grows: food beyond a three-turn reserve and a free home bring in
+ * one adult per turn. Births alone take 64 turns to become a worker, so without
+ * this a city would sit on its food for most of a campaign.
+ */
+export function growthStatus(world, settlement) {
+  if (!hasNationRules(world) || !settlement?.alive) return null;
+  const population = settlement.population || 0;
+  const food = settlement.resources?.food || 0;
+  const medicine = world.maps?.kingdoms?.get(settlement.kingdomId)?.tech?.medicine || 0;
+  const cost = (10 + population ** 1.8) * (1 - 0.05 * medicine);
+  const goal = population * 3 + cost;
+  const blocked = housingCapacity(world, settlement) <= population ? 'homes'
+    : (settlement.stability || 0) < 40 || (settlement.siege || 0) > 0 ? 'unrest' : null;
+  return { blocked, food, goal, cost, ready: !blocked && food >= goal };
+}
+
+function growCities(world) {
+  for (const settlement of activeSettlements(world)) {
+    if (!settlement.kingdomId || world.humans.length >= GROWTH_PEOPLE_LIMIT) continue;
+    const growth = growthStatus(world, settlement);
+    if (!growth?.ready) continue;
+    settlement.resources.food -= growth.cost;
+    const person = createHuman(world, {
+      x: settlement.x, y: settlement.y, homeId: settlement.id, kingdomId: settlement.kingdomId,
+    });
+    person.objective = 'work';
+    updatePopulation(world, settlement);
+    assignJobs(world, settlement);
+  }
 }
 
 export function completeTurn(world) {
@@ -1184,6 +1361,7 @@ export function completeTurn(world) {
   }
 
   shareFoodAmongCities(world, playerId);
+  growCities(world);
   for (const settlement of activeSettlements(world)) {
     if (settlement.kingdomId !== playerId) continue;
     if (campaign.production[settlement.id]?.item !== WEALTH_ITEM) continue;
@@ -1216,6 +1394,8 @@ export function completeTurn(world) {
     return true;
   });
 
+  advanceRivalWonders(world, player);
+  updateInspirations(world, player);
   unitsTurn(world);
 
   campaign.turn += 1;

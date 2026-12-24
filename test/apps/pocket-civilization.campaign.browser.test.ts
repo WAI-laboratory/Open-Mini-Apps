@@ -169,6 +169,18 @@ run('Pocket Civilization campaign screen', () => {
     await wait(250);
   }
 
+  /** First run opens the nation picker; this starts with the nation given, or closes it. */
+  async function leavePicker(page: any, nation: string | null = null) {
+    await page.waitForSelector('.pc-nation-grid');
+    if (nation) {
+      await page.click(`[data-nation="${nation}"]`);
+      await page.click('.pc-sheet-footer .primary');
+    } else {
+      await page.keyboard.press('Escape');
+    }
+    await page.waitForFunction(() => !document.querySelector('.pc-sheet'), { timeout: 20000 });
+  }
+
   async function chooseResearchByTab(page: any) {
     await page.click('[data-tab="research"]');
     await page.waitForSelector('.pc-camp-research-row');
@@ -325,6 +337,7 @@ run('Pocket Civilization campaign screen', () => {
 
   test('a first run starts in lead mode; tabs choose research and production, then Next turn reaches turn 2', async () => {
     const { page, errors } = await openCampaignPage();
+    await leavePicker(page, 'egypt');
     const initial = await page.evaluate(() => {
       const world = (window as any).__pocketCivilization.getWorld();
       return {
@@ -1543,8 +1556,109 @@ run('Pocket Civilization campaign screen', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the first run offers eight nations, starts with the chosen one and remembers it', async () => {
+    const { page, errors } = await openCampaignPage();
+    await page.waitForSelector('.pc-nation-grid');
+    const cards = await page.evaluate(() => [...document.querySelectorAll('.pc-nation')].map((node: any) => ({
+      key: node.dataset.nation, pressed: node.getAttribute('aria-pressed'), trait: node.querySelector('small')?.textContent || '',
+    })));
+    expect(cards).toHaveLength(8);
+    expect(cards.filter((card: any) => card.pressed === 'true').map((card: any) => card.key)).toEqual(['rome']);
+    expect(cards.every((card: any) => /\d/.test(card.trait))).toBe(true);
+    await page.click('[data-difficulty="hard"]');
+    await page.click('[data-nation="mali"]');
+    expect(await page.$eval('.pc-sheet-footer .primary', (node: Element) => node.textContent)).toBe('Start as Mali');
+    await page.click('.pc-sheet-footer .primary');
+    await page.waitForFunction(() => !document.querySelector('.pc-sheet'), { timeout: 20000 });
+    const read = () => page.evaluate(() => {
+      const world = (window as any).__pocketCivilization.getWorld();
+      return {
+        nation: world.campaign.nations[world.campaign.kingdomId],
+        difficulty: world.campaign.difficulty,
+        shown: document.querySelector('.pc-stage')?.textContent?.includes('Mali'),
+        picker: Boolean(document.querySelector('.pc-nation-grid')),
+      };
+    });
+    const expected = { nation: 'mali', difficulty: 'hard', shown: true, picker: false };
+    expect(await read()).toEqual(expected);
+    await wait(300);
+    await reloadPage(page);
+    expect(await read()).toEqual(expected);
+    await page.click('.pc-icon-btn.pc-menu');
+    await page.waitForSelector('.pc-menu-row');
+    await page.click('.pc-menu-row.primary');
+    await page.waitForSelector('.pc-nation.active');
+    expect(await page.$eval('.pc-nation.active', (node: any) => node.dataset.nation)).toBe('mali');
+    expect(await page.$eval('.pc-chip.active[data-difficulty]', (node: any) => node.dataset.difficulty)).toBe('hard');
+    expect(errors).toEqual([]);
+  });
+
+  test('the nation picker fits small phones in both languages', async () => {
+    for (const [width, height, locale] of [[320, 568, 'en-US'], [320, 568, 'ko-KR'], [390, 844, 'ko-KR']] as const) {
+      const { page, errors } = await openCampaignPage({ width, height, locale });
+      await page.waitForSelector('.pc-nation-grid');
+      await wait(250);
+      const metrics = await collectMetrics(page);
+      expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.innerWidth);
+      expect(metrics.smallButtons).toEqual([]);
+      expect(metrics.smallFonts).toEqual([]);
+      const layout = await page.evaluate(() => ({
+        footer: document.querySelector('.pc-sheet-footer')!.getBoundingClientRect().bottom - window.innerHeight,
+        active: (document.querySelector('.pc-nation.active') as HTMLElement).dataset.nation,
+        clipped: [...document.querySelectorAll('.pc-nation')].filter((node) => node.scrollWidth > node.clientWidth + 1).length,
+      }));
+      expect(layout.footer).toBeLessThanOrEqual(0.5);
+      expect(layout.active).toBe(locale === 'ko-KR' ? 'korea' : 'rome');
+      expect(layout.clipped).toBe(0);
+      expect(errors).toEqual([]);
+    }
+  });
+
+  test('finishing a wonder shows its picture, and the victory sheet and tab agree on rank', async () => {
+    const { page, errors } = await openCampaignPage();
+    await leavePicker(page, 'egypt');
+    await page.evaluate(`(async () => {
+      const w = window.__pocketCivilization.getWorld();
+      const CS = await import('./engine/campaign-state.js');
+      const C = await import('./engine/campaign.js');
+      const player = CS.playerKingdom(w);
+      for (const key of Object.keys(player.tech)) player.tech[key] = 2;
+      player.treasury = 5000;
+      C.setProduction(w, player.capitalId, 'gardens');
+      for (const rival of w.kingdoms) if (rival.id !== player.id) for (const key of Object.keys(rival.tech)) rival.tech[key] = 6;
+    })()`);
+    await page.click('[data-tab="cities"]');
+    await page.waitForSelector('.pc-camp-current .pc-camp-buy');
+    await page.click('.pc-camp-current .pc-camp-buy');
+    await page.waitForSelector('.pc-camp-wonder .pc-wonder-art');
+    const card = await page.evaluate(() => {
+      const canvas = document.querySelector('.pc-camp-wonder .pc-wonder-art') as HTMLCanvasElement;
+      const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+      let painted = 0;
+      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) painted += 1;
+      return { title: document.querySelector('.pc-sheet-title')?.textContent, bonus: document.querySelector('.pc-camp-wonder-bonus')?.textContent, painted };
+    });
+    expect(card.title).toBe('Hanging Gardens');
+    expect(card.bonus).toBe('Food +15%');
+    expect(card.painted).toBeGreaterThan(5000);
+    await page.click('.pc-sheet-footer .primary');
+    await page.waitForFunction(() => !document.querySelector('.pc-sheet'));
+    const tab = await page.$eval('[data-tab="victory"] .pc-camp-tab-status', (node: Element) => node.textContent);
+    await page.click('[data-tab="victory"]');
+    await page.waitForSelector('.pc-camp-victory-sheet');
+    const sheet = await page.evaluate(() => ({
+      place: [...document.querySelectorAll('.pc-camp-rank')].findIndex((node) => node.classList.contains('you')) + 1,
+      owner: document.querySelector('[data-wonder="gardens"] .pc-camp-badge')?.textContent,
+    }));
+    expect(sheet.place).toBe(3);
+    expect(tab).toBe('#3');
+    expect(sheet.owner).toBe('Egypt');
+    expect(errors).toEqual([]);
+  });
+
   test('light primary buttons keep at least 4.5:1 contrast', async () => {
     const { page, errors } = await openCampaignPage({ scheme: 'light' });
+    await leavePicker(page);
     await page.click('.pc-icon-btn.pc-menu');
     await page.waitForSelector('.pc-menu-row');
     await page.click('.pc-menu-row.primary');
@@ -1839,7 +1953,8 @@ run('Pocket Civilization campaign screen', () => {
           };
         });
         expect(data.gold.replace(/,/g, '')).toContain('2330');
-        expect(data.gold).toMatch(/\+27\.6/);
+        // Trade technology 6 adds 48% to the 27.6 the cities earn.
+        expect(data.gold).toMatch(/\+40\.9/);
         expect(data.science).toContain('+12.0');
         expect(data.cities).toContain('12');
         const cityTab = data.tabs.find((tab: any) => tab.id === 'cities');

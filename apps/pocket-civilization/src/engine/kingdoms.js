@@ -7,8 +7,9 @@ import {
 import { recordEvent } from './history.js';
 import { bannerFor, kingdomName } from './names.js';
 import { findSettlementSite, foundSettlement, setSettlementKingdom } from './settlements.js';
-import { militaryStrength, totalTech } from './technology.js';
+import { goldFactor, militaryStrength, totalTech } from './technology.js';
 import { isLead, isPlayer } from './campaign-state.js';
+import { NATIONS, spareNation } from './campaign-rules.js';
 
 export const KINGDOM_COLORS = Object.freeze([
   '#d95f4b', '#4f8fca', '#a06ac9', '#d6a33e', '#4aa879', '#d2679b',
@@ -28,15 +29,20 @@ export function formKingdom(world, settlement, options = {}) {
   if (settlement.kingdomId) return world.maps.kingdoms.get(settlement.kingdomId) || null;
   const leader = options.leader || world.maps.humans.get(settlement.leaderId);
   if (!leader || !leader.alive) return null;
+  const nation = spareNation(world);
+  const look = nation
+    ? { ...NATIONS[nation], name: NATIONS[nation].name[world.campaign.locale === 'ko' ? 'ko' : 'en'] }
+    : options;
   const kingdom = createKingdom(world, {
-    name: options.name || kingdomName(world.rng),
-    color: pickColor(world),
-    banner: bannerFor(world.rng),
+    name: look.name || kingdomName(world.rng),
+    color: look.color || pickColor(world),
+    banner: look.banner ? { ...look.banner } : bannerFor(world.rng),
     leaderId: leader.id,
     capitalId: settlement.id,
     settlementIds: [settlement.id],
     treasury: 12,
   });
+  if (nation) world.campaign.nations[kingdom.id] = nation;
   kingdom.leaderSince = world.tick;
   kingdom.tech = options.tech || kingdom.tech;
   kingdom.era = options.era || 0;
@@ -265,7 +271,7 @@ export function kingdomTick(world) {
       }, 0);
       // The capital's palace is the kingdom's own store of gold.
     }
-    kingdom.treasury += (population * 0.0025 + markets * 0.012) * 30;
+    kingdom.treasury += (population * 0.0025 + markets * 0.012) * 30 * goldFactor(world, kingdom);
     kingdom.treasury -= soldiers * 0.012 * 30;
     if (kingdom.treasury < 0) {
       kingdom.treasury = 0;

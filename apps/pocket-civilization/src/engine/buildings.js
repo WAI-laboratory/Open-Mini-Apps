@@ -23,6 +23,14 @@ export const BUILDING_INFO = Object.freeze({
   harbor: { cost: { wood: 10, stone: 4 }, work: 52, color: '#58839a', stage: 1, important: true, tech: { trade: 1 }, coast: true },
   townHall: { cost: { wood: 16, stone: 12, iron: 3 }, work: 70, color: '#c8a56b', stage: 3, important: true, tech: { governance: 2 } },
   castle: { cost: { wood: 24, stone: 24, iron: 8 }, work: 100, color: '#9d8b74', stage: 4, important: true, tech: { construction: 3, governance: 2 } },
+  // Wonders: one of each per campaign world, so they are not in BUILDING_TYPES.
+  // They take only city work: a city without stone nearby could never pay for materials.
+  pyramids: { cost: {}, work: 130, color: '#d9b45c', stage: 1, important: true, wonder: true, tech: { construction: 1 } },
+  gardens: { cost: {}, work: 140, color: '#6fa353', stage: 1, important: true, wonder: true, tech: { agriculture: 2 } },
+  lighthouse: { cost: {}, work: 150, color: '#7fb2c4', stage: 1, important: true, wonder: true, tech: { trade: 1 }, coast: true },
+  library: { cost: {}, work: 160, color: '#b98d62', stage: 1, important: true, wonder: true, tech: { governance: 1 } },
+  colosseum: { cost: {}, work: 190, color: '#cfa277', stage: 2, important: true, wonder: true, tech: { construction: 3 } },
+  greatWall: { cost: {}, work: 190, color: '#9a8f7c', stage: 1, important: true, wonder: true, tech: { military: 2 } },
 });
 
 export const BUILDING_LABELS = Object.freeze({
@@ -129,7 +137,7 @@ export function siteSuitability(world, settlement, type, x, y) {
   } else if (type === 'mine') {
     if (!nearTerrain(world, x, y, [TERRAIN.MOUNTAIN, TERRAIN.VOLCANIC], 3)) return -Infinity;
     score += 10;
-  } else if (type === 'harbor') {
+  } else if (type === 'harbor' || type === 'lighthouse') {
     if (!hasCoast(world, x, y)) return -Infinity;
     score += 12;
   } else if (type === 'house' || type === 'tent') {
@@ -264,6 +272,7 @@ export function completeConstruction(world, building) {
   const settlement = world.maps.settlements.get(building.settlementId);
   if (settlement) {
     if (settlement.pendingBuild === building.id) settlement.pendingBuild = null;
+    if (BUILDING_INFO[building.type]?.wonder && world.campaign) world.campaign.wonders[building.type] = settlement.id;
     carveRoad(world, settlement.x, settlement.y, building.x, building.y);
     world.revision.structures += 1;
   }

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.pocketcivilization",
   "slug": "pocket-civilization",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": {
     "en": "Pocket Civilization",
     "ko": "포켓 문명"
@@ -11,12 +11,12 @@
     "ko": "턴마다 문명을 이끄는 포켓 전략"
   },
   "description": {
-    "en": "A turn-based civilization strategy for anyone who wants to lead one people in short sessions on a phone. Each turn you choose research, city production and diplomacy, move scouts, settlers and warriors across a fog-covered map, found new cities, and defend your borders as rivals grow and scheme. Win by conquest, science or score in a campaign that saves after every turn, or switch to the original sandbox and shape living worlds as a god with powers, scenarios, challenges and observation mode. Every world has a chronicle, save slots and a shareable map. Fully offline, with no accounts, ads or network.",
-    "ko": "짧은 시간에 한 문명을 직접 이끌고 싶은 분들을 위한 턴제 문명 전략 게임입니다. 매 턴 연구와 도시 생산, 외교를 고르고 안개에 덮인 지도에서 정찰병·정착민·전사를 움직여 새 도시를 세우고 라이벌의 성장을 견제하세요. 정복·과학·점수 승리를 노리는 캠페인은 턴마다 자동으로 저장됩니다. 원래의 샌드박스로 바꾸면 신이 되어 권능으로 살아 있는 세계를 빚고, 시나리오와 도전 과제, 관찰 모드를 즐길 수 있습니다. 연대기, 여러 저장 슬롯, 공유할 수 있는 지도도 그대로입니다. 완전한 오프라인 플레이이며 계정도 광고도 네트워크도 없습니다."
+    "en": "A turn-based civilization strategy for anyone who wants to lead one people in short sessions on a phone. Pick one of eight nations, each with its own strength, and a difficulty. Each turn you choose research, city production and diplomacy, move scouts, settlers and warriors across a fog-covered map, found new cities, race for six world wonders, and defend your borders as rivals grow and scheme. Win by conquest, science or score in a campaign that saves after every turn, or switch to the original sandbox and shape living worlds as a god with powers, scenarios, challenges and observation mode. Every world has a chronicle, save slots and a shareable map. Fully offline, with no accounts, ads or network.",
+    "ko": "짧은 시간에 한 문명을 직접 이끌고 싶은 분들을 위한 턴제 문명 전략 게임입니다. 강점이 다른 여덟 문명 가운데 하나와 난이도를 고르고 시작합니다. 매 턴 연구와 도시 생산, 외교를 고르고 안개에 덮인 지도에서 정찰병·정착민·전사를 움직여 새 도시를 세우고, 여섯 불가사의를 먼저 짓고, 라이벌의 성장을 견제하세요. 정복·과학·점수 승리를 노리는 캠페인은 턴마다 자동으로 저장됩니다. 원래의 샌드박스로 바꾸면 신이 되어 권능으로 살아 있는 세계를 빚고, 시나리오와 도전 과제, 관찰 모드를 즐길 수 있습니다. 연대기, 여러 저장 슬롯, 공유할 수 있는 지도도 그대로입니다. 완전한 오프라인 플레이이며 계정도 광고도 네트워크도 없습니다."
   },
   "releaseNotes": {
-    "en": "Turn-based campaign mode: lead one civilization turn by turn with research, city production, diplomacy, victory races and a next-action button. Scout, settlers and warriors move across a three-state fog of war; found cities, fight battles and capture towns. Rivals react, warn before war, and can be met through exploration or diplomacy. The original sandbox, scenarios and observation mode remain, now reachable from the menu.",
-    "ko": "턴제 캠페인 모드가 추가되었습니다. 한 문명을 이끌며 턴마다 연구·도시 생산·외교를 고르고 승리 경쟁을 펼치세요. 정찰병·정착민·전사가 세 단계 안개 너머를 탐험하고, 새 도시를 세우며 전투와 점령을 치릅니다. 라이벌은 성격에 따라 관계를 바꾸고 전쟁 전에 경고하며, 탐험이나 외교로 만나게 됩니다. 기존 샌드박스와 시나리오, 관찰 모드도 메뉴에서 그대로 즐길 수 있습니다."
+    "en": "Choose your civilization: Korea, Egypt, Rome, Mongolia, Mali, Inca, Greece or Scandinavia, each with its own trait, colors and city names, plus three difficulty levels. Race rivals to build six world wonders. Meet inspiration goals to make research 40% cheaper. Cities with spare food and homes now grow every turn. Diplomacy shows each rival's trait, temper and military strength. Research descriptions state exact effects, and trade technology now really raises gold income. Fixed the missing Attack label in English and the rank that differed between the Victory tab and its sheet. Existing civilizations continue without the new nations, wonders and inspirations.",
+    "ko": "문명을 직접 고릅니다. 한국, 이집트, 로마, 몽골, 말리, 잉카, 그리스, 바이킹이 저마다 다른 강점과 색, 도시 이름을 가지며 난이도도 세 단계입니다. 라이벌보다 먼저 여섯 불가사의를 지어 보세요. 영감 목표를 달성하면 연구비가 40% 줄어듭니다. 식량과 집이 남는 도시는 턴마다 인구가 늘어납니다. 외교 화면에서 라이벌의 강점과 성향, 군사력을 볼 수 있습니다. 기술 설명에 정확한 효과가 나오고, 교역 기술이 실제로 금 수입을 올립니다. 승리 탭과 승리 화면의 순위가 다르던 문제와 영어 공격 버튼의 글자를 고쳤습니다. 하던 문명은 새 문명, 불가사의, 영감 없이 그대로 이어집니다."
   },
   "category": "games",
   "tags": [
@@ -60,14 +60,15 @@
   "icon": {
     "symbol": "globe.americas.fill",
     "tint": "#2E8F7C",
-    "url": "apps/com.sobabear.pocketcivilization/1.1.0/web/icon.svg"
+    "url": "apps/com.sobabear.pocketcivilization/1.2.0/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/0-first-turn.webp",
-    "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/1-units-and-fog.webp",
-    "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/2-research.webp",
-    "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/3-midgame-cities.webp",
-    "apps/com.sobabear.pocketcivilization/1.1.0/screenshots/4-victory.webp"
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/0-first-turn.webp",
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/1-units-and-fog.webp",
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/2-research.webp",
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/3-midgame-cities.webp",
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/4-victory.webp",
+    "apps/com.sobabear.pocketcivilization/1.2.0/screenshots/5-choose-nation.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -85,13 +86,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T11:44:00.960Z",
+  "publishedAt": "2026-12-24T15:24:01.628Z",
   "package": {
-    "url": "apps/com.sobabear.pocketcivilization/1.1.0/package.zip",
-    "size": 811951,
-    "sha256": "5f1f0df292ed18ed18d6d76623c1e290003fcb50450663f535ec9c840b82959e",
-    "unpackedSize": 2169729,
-    "files": 55
+    "url": "apps/com.sobabear.pocketcivilization/1.2.0/package.zip",
+    "size": 829569,
+    "sha256": "a5ac1e4b46a9f822fde594512b54180759152d8c0aa2fe2783452814a1d9ca37",
+    "unpackedSize": 2220487,
+    "files": 57
   },
-  "webUrl": "apps/com.sobabear.pocketcivilization/1.1.0/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketcivilization/1.2.0/web/index.html"
 }
