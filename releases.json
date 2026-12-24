@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 45,
-    "contentSha256": "650912031b6c71e89735336034ae8b0aa824bbe7b0981ea6df755faa2993e20a"
+    "sequence": 46,
+    "contentSha256": "b4bab3ada7a834ce5a56beea5dc6ef54062691644decd1bf05d0d8afa15205ae"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4397,6 +4397,57 @@
             "themes.js": "cb9fc86c89899789f93723931fa4db1eb3eb5b65ee5f8bb6ad5c76206394f99b"
           },
           "icon": "apps/com.sobabear.mergedrop/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-24T14:56:22.967Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.mergedrop",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Scores, labels and the ball guide are easier to read, and the collection shows every ball in a larger grid.",
+            "ko": "점수와 라벨, 공 안내를 더 읽기 쉽게 키웠고 컬렉션은 모든 공을 더 큰 격자로 보여 줘요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.mergedrop/1.0.2/screenshots/1-play.webp",
+            "apps/com.sobabear.mergedrop/1.0.2/screenshots/2-chain.webp",
+            "apps/com.sobabear.mergedrop/1.0.2/screenshots/3-over.webp",
+            "apps/com.sobabear.mergedrop/1.0.2/screenshots/4-pause.webp",
+            "apps/com.sobabear.mergedrop/1.0.2/screenshots/5-collection.webp"
+          ],
+          "package": {
+            "size": 49347,
+            "sha256": "595f3b5b179756e76d5a5ee1975086effaa67b94cf33d91979ae03bb4ebe61b8",
+            "unpackedSize": 164806,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "95f247daf2536ac7a3afca0ac008cc47d91ff58990aae6149a7a918bca945034",
+            "app.js": "57f1610dc38832f261f650fc66060c9e490b76c946cf8f9eea564610175c4ba0",
+            "audio.js": "b17bc202353d59c840b0adcd26e25a6250293429171c49c8ae9ef0ddffe8a014",
+            "engine.js": "8a606d034815ea01a55e83ad708c187d679c2c9cfe835a53d5014c0f4f039ad6",
+            "icon.svg": "e530bf69ab3af3cdab51405a644b3d71dc9bcdfbcd72bd6bedaaaadfc253e3e8",
+            "index.html": "f751fe15c0f7f5916a209d8312b9a8c498726dd7f5933c0708891634f49559c6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "8306c23ea8f7d593412fdeae32b1a4b7be042dafa69bbee5a608b5c7fd0a01c6",
+            "physics.js": "cce9544224f13a13b7e20c4e9acb09c69fa1030c64529cdd3a8f66004df14563",
+            "renderer.js": "c5f4aa51c4c59f0aa17b10422542605987981d35e9dd5c5e1ddfa905e0df13f9",
+            "rules.js": "8e15565510ee94b4e9b9466e3732b356bfea42f00dfe1db4e4f652a8f45f7689",
+            "strings.js": "0e519f4a934face5cb77b0dcc9d51c5b1f19d72fa40be64103511562b247e619",
+            "themes.js": "cb9fc86c89899789f93723931fa4db1eb3eb5b65ee5f8bb6ad5c76206394f99b"
+          },
+          "icon": "apps/com.sobabear.mergedrop/1.0.2/web/icon.svg"
         }
       ]
     },

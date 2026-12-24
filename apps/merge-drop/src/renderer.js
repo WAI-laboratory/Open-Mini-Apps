@@ -630,7 +630,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.font = '700 8px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+    ctx.font = '700 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = danger ? `rgba(255, 170, 158, ${alpha})` : activeTheme.stage.overflowText;
@@ -649,7 +649,7 @@ export function createRenderer(canvas, { formatNumber = (n) => String(n), labels
       ctx.strokeStyle = `rgba(255, 126, 111, ${0.35 + pulse * 0.45})`;
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.font = '800 10px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+      ctx.font = '800 11px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd7d1';
       ctx.fillText(text, left + width / 2, y + 0.5);

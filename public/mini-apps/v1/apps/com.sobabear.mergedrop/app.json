@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.mergedrop",
   "slug": "merge-drop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Merge Drop",
     "ko": "머지 드롭"
@@ -15,8 +15,8 @@
     "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 매일 UTC 기준으로 모두에게 같은 공이 떨어지는 데일리 챌린지에서는 오늘의 최고 점수와 연속 기록에 도전할 수 있어요. 미드나이트, 블라썸, 라군 세 가지 테마와 공 컬렉션도 준비되어 있어요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "The opening example now matches your first ball and explains the overflow line.",
-    "ko": "첫 공에 맞춰 합치는 예시를 보여 주고 넘침 선의 의미를 알려 줘요."
+    "en": "Scores, labels and the ball guide are easier to read, and the collection shows every ball in a larger grid.",
+    "ko": "점수와 라벨, 공 안내를 더 읽기 쉽게 키웠고 컬렉션은 모든 공을 더 큰 격자로 보여 줘요."
   },
   "category": "games",
   "tags": [
@@ -66,14 +66,14 @@
   "icon": {
     "symbol": "circle.grid.2x2.fill",
     "tint": "#F4C149",
-    "url": "apps/com.sobabear.mergedrop/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.mergedrop/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.mergedrop/1.0.1/screenshots/1-play.webp",
-    "apps/com.sobabear.mergedrop/1.0.1/screenshots/2-chain.webp",
-    "apps/com.sobabear.mergedrop/1.0.1/screenshots/3-over.webp",
-    "apps/com.sobabear.mergedrop/1.0.1/screenshots/4-pause.webp",
-    "apps/com.sobabear.mergedrop/1.0.1/screenshots/5-collection.webp"
+    "apps/com.sobabear.mergedrop/1.0.2/screenshots/1-play.webp",
+    "apps/com.sobabear.mergedrop/1.0.2/screenshots/2-chain.webp",
+    "apps/com.sobabear.mergedrop/1.0.2/screenshots/3-over.webp",
+    "apps/com.sobabear.mergedrop/1.0.2/screenshots/4-pause.webp",
+    "apps/com.sobabear.mergedrop/1.0.2/screenshots/5-collection.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -91,13 +91,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-24T14:56:22.967Z",
   "package": {
-    "url": "apps/com.sobabear.mergedrop/1.0.1/package.zip",
-    "size": 49357,
-    "sha256": "37892bdb65751dc1cf1d9f38dda72113da61480df51cd9cc182bbefa0ff5d8ae",
-    "unpackedSize": 164660,
+    "url": "apps/com.sobabear.mergedrop/1.0.2/package.zip",
+    "size": 49347,
+    "sha256": "595f3b5b179756e76d5a5ee1975086effaa67b94cf33d91979ae03bb4ebe61b8",
+    "unpackedSize": 164806,
     "files": 15
   },
-  "webUrl": "apps/com.sobabear.mergedrop/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.mergedrop/1.0.2/web/index.html"
 }

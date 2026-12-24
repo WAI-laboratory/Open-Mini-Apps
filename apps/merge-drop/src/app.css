@@ -124,7 +124,7 @@ html[data-host='snapnote'] .drop-app {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 /* MARK: HUD */
@@ -147,9 +147,9 @@ html[data-host='snapnote'] .drop-app {
 }
 
 .hud-label {
-  font-size: 0.57rem;
+  font-size: max(11px, 0.57rem);
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   color: var(--ui-muted);
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -169,14 +169,14 @@ html[data-host='snapnote'] .drop-app {
 .mode-tag {
   display: inline-flex;
   align-items: center;
-  min-height: 12px;
+  min-height: 13px;
   padding: 1px 5px;
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 0.44rem;
+  font-size: max(11px, 0.44rem);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -216,9 +216,9 @@ html[data-host='snapnote'] .drop-app {
   gap: 4px;
   margin-top: 3px;
   color: var(--ui-muted);
-  font-size: 0.53rem;
+  font-size: max(11px, 0.53rem);
   font-weight: 750;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -282,9 +282,9 @@ html[data-host='snapnote'] .drop-app {
   place-items: center;
   background: radial-gradient(circle at 32% 27%, var(--ball-light) 0%, var(--ball) 53%, var(--ball-deep) 100%);
   color: var(--ball-ink);
-  font-size: 0.55rem;
+  font-size: max(11px, 0.55rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
   line-height: 1;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.38),
@@ -469,9 +469,9 @@ html[data-host='snapnote'] .drop-app {
 .start-tip p {
   margin: 0;
   color: var(--ui-muted);
-  font-size: 0.59rem;
+  font-size: max(11px, 0.59rem);
   font-weight: 750;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -481,7 +481,7 @@ html[data-host='snapnote'] .drop-app {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   padding: 2px 2px 1px;
 }
 
@@ -490,8 +490,8 @@ html[data-host='snapnote'] .drop-app {
   align-items: center;
   justify-content: space-between;
   gap: 2px;
-  min-height: 26px;
-  padding: 1px 0;
+  min-height: 30px;
+  padding: 0;
 }
 
 .guide-ball {
@@ -503,9 +503,9 @@ html[data-host='snapnote'] .drop-app {
   border-radius: 50%;
   background: radial-gradient(circle at 32% 27%, var(--ball-light) 0%, var(--ball) 55%, var(--ball-deep) 100%);
   color: var(--ball-ink);
-  font-size: clamp(0.42rem, 1.9vw, 0.56rem);
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   line-height: 1;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.34),
@@ -513,7 +513,9 @@ html[data-host='snapnote'] .drop-app {
 }
 
 .guide-ball.digits-4 {
-  font-size: clamp(0.35rem, 1.5vw, 0.45rem);
+  flex: 1.45 1 0;
+  max-width: 32px;
+  letter-spacing: -0.085em;
 }
 
 .bottom-row {
@@ -530,7 +532,7 @@ html[data-host='snapnote'] .drop-app {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.64rem;
+  font-size: max(11px, 0.64rem);
   font-weight: 550;
   letter-spacing: 0.005em;
   color: var(--ui-muted);
@@ -702,7 +704,7 @@ html[data-host='snapnote'] .drop-app {
 .daily-summary {
   margin: 0 0 9px;
   color: var(--ui-muted);
-  font-size: 0.64rem;
+  font-size: max(11px, 0.64rem);
   line-height: 1.35;
 }
 
@@ -725,7 +727,7 @@ html[data-host='snapnote'] .drop-app {
   background: rgba(255, 255, 255, 0.025);
   color: var(--ui-muted);
   font: inherit;
-  font-size: 0.58rem;
+  font-size: max(11px, 0.58rem);
   font-weight: 650;
 }
 
@@ -879,16 +881,17 @@ html[data-host='snapnote'] .drop-app {
 .collection-label {
   margin: 0 0 6px;
   color: var(--ui-muted);
-  font-size: 0.62rem;
+  font-size: max(11px, 0.62rem);
   font-weight: 650;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .collection-strip {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
-  gap: 2px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
   margin-bottom: 10px;
 }
 
@@ -899,7 +902,9 @@ html[data-host='snapnote'] .drop-app {
   border-radius: 50%;
   background: radial-gradient(circle at 32% 27%, var(--ball-light) 0%, var(--ball) 55%, var(--ball-deep) 100%);
   color: var(--ball-ink);
-  font-size: clamp(0.3rem, 1.25vw, 0.4rem);
+  width: 100%;
+  max-width: 46px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -930,9 +935,9 @@ html[data-host='snapnote'] .drop-app {
 
 .pause-stat span {
   color: var(--ui-muted);
-  font-size: 0.52rem;
+  font-size: max(11px, 0.52rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -1022,9 +1027,9 @@ html[data-host='snapnote'] .drop-app {
   display: block;
   margin-bottom: 6px;
   color: var(--accent);
-  font-size: 0.56rem;
+  font-size: max(11px, 0.56rem);
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   line-height: 1.3;
   text-transform: uppercase;
 }
@@ -1041,9 +1046,9 @@ html[data-host='snapnote'] .drop-app {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--accent);
-  font-size: 0.58rem;
+  font-size: max(11px, 0.58rem);
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1062,9 +1067,9 @@ html[data-host='snapnote'] .drop-app {
 .over-score-label {
   display: block;
   margin-top: 12px;
-  font-size: 0.57rem;
+  font-size: max(11px, 0.57rem);
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ui-muted);
 }
@@ -1095,10 +1100,10 @@ html[data-host='snapnote'] .drop-app {
 }
 
 .result-grid dt {
-  font-size: 0.52rem;
+  font-size: max(11px, 0.52rem);
   font-weight: 750;
   line-height: 1.25;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--ui-muted);
   text-transform: uppercase;
 }
@@ -1146,11 +1151,7 @@ html[data-host='snapnote'] .drop-app {
   }
 
   .guide {
-    min-height: 23px;
-  }
-
-  .guide-ball {
-    max-width: 26px;
+    min-height: 28px;
   }
 
   .bottom-row {
@@ -1189,7 +1190,7 @@ html[data-host='snapnote'] .drop-app {
   }
 
   .control-hint {
-    font-size: 0.58rem;
+    font-size: max(11px, 0.58rem);
   }
 }
 
