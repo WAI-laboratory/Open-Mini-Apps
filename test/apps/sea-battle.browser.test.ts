@@ -127,4 +127,126 @@ run('Fleet Hunt placement in a browser', () => {
     expect(await placedCount(page)).toBe('1 of 5 placed');
     await waitForSavedFleet(page, 1);
   });
+
+  test('at 375x667 the enemy board fits without scrolling and the fleet folds away with 28px cells', async () => {
+    await page.setViewport({ width: 375, height: 667, isMobile: true, hasTouch: true });
+    await page.click(autoPlace);
+    await waitForSavedFleet(page, 5);
+    await page.click(start);
+    await page.waitForSelector('[role="group"][aria-label="Enemy waters"]', { visible: true });
+
+    const closed = await page.evaluate(() => {
+      const board = document.querySelector('.board-card:not(.own) .board') as HTMLElement;
+      const cell = board.querySelector('button.cell') as HTMLElement;
+      const rect = board.getBoundingClientRect();
+      const toggle = document.querySelector('.fleet-toggle') as HTMLElement;
+      return {
+        bottom: rect.bottom,
+        top: rect.top,
+        vh: innerHeight,
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+        cellWidth: cell.getBoundingClientRect().width,
+        ownBoard: Boolean(document.querySelector('.board-card.own .board')),
+        expanded: toggle.getAttribute('aria-expanded'),
+      };
+    });
+    expect(closed.overflowX).toBe(0);
+    expect(closed.top).toBeGreaterThanOrEqual(0);
+    expect(closed.bottom).toBeLessThanOrEqual(closed.vh);
+    expect(closed.cellWidth).toBeGreaterThanOrEqual(28);
+    expect(closed.ownBoard).toBe(false);
+    expect(closed.expanded).toBe('false');
+
+    await page.click('.fleet-toggle');
+    await page.waitForSelector('.board-card.own .board');
+    const opened = await page.evaluate(() => {
+      const cell = document.querySelector('.board-card.own .board button.cell') as HTMLElement;
+      return {
+        cellWidth: cell.getBoundingClientRect().width,
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+        expanded: (document.querySelector('.fleet-toggle') as HTMLElement).getAttribute('aria-expanded'),
+      };
+    });
+    expect(opened.cellWidth).toBeGreaterThanOrEqual(28);
+    expect(opened.overflowX).toBe(0);
+    expect(opened.expanded).toBe('true');
+
+    await page.click('.fleet-toggle');
+    expect(await page.$('.board-card.own .board')).toBeNull();
+  });
+
+  test('reduced motion fires shots without effects and with zero animation time', async () => {
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.click(autoPlace);
+    await waitForSavedFleet(page, 5);
+    await page.click(start);
+    await page.waitForSelector('[role="group"][aria-label="Enemy waters"]', { visible: true });
+    await page.evaluate(() => (document.querySelector('.board-card:not(.own) button.cell:not([disabled])') as HTMLElement).click());
+    await page.waitForFunction(() => [...document.querySelectorAll('.board-card:not(.own) button.cell')].some((c) => /(miss|hit|sunk)$/.test(c.getAttribute('aria-label') || '')), { timeout: 3000 });
+    const state = await page.evaluate(() => {
+      const card = document.querySelector('.board-card:not(.own)') as HTMLElement;
+      const cs = getComputedStyle(card);
+      return {
+        fx: document.querySelectorAll('.fx').length,
+        running: document.getAnimations().length,
+        animation: cs.animationDuration,
+        transition: cs.transitionDuration,
+      };
+    });
+    expect(state.fx).toBe(0);
+    expect(state.running).toBe(0);
+    expect(state.animation).toBe('0s');
+    expect(state.transition).toBe('0s');
+  });
+
+  test('rapid taps take only one shot and the computer replies with the same effect on my fleet', async () => {
+    await page.click(autoPlace);
+    await waitForSavedFleet(page, 5);
+    await page.click(start);
+    await page.waitForSelector('[role="group"][aria-label="Enemy waters"]', { visible: true });
+    await page.click('.fleet-toggle');
+    await page.waitForSelector('.board-card.own .board');
+
+    const before = await page.$$eval('.board-card:not(.own) button.cell', (cells) =>
+      cells.filter((c) => /, (miss|hit|sunk)$/.test(c.getAttribute('aria-label') || '')).length,
+    );
+    await page.evaluate(() => {
+      const cells = [...document.querySelectorAll('.board-card:not(.own) button.cell:not([disabled])')] as HTMLElement[];
+      cells[0].click();
+      setTimeout(() => cells[1].click(), 5);
+    });
+    await page.waitForFunction(
+      () => !document.querySelector('.status.busy') && document.querySelectorAll('.board-card.own .cell.last').length === 1,
+      { polling: 'raf', timeout: 4000 },
+    );
+    const after = await page.evaluate(() => ({
+      enemyFired: [...document.querySelectorAll('.board-card:not(.own) button.cell')].filter((c) => /, (miss|hit|sunk)$/.test(c.getAttribute('aria-label') || '')).length,
+      ownLast: document.querySelectorAll('.board-card.own .cell.last').length,
+      ownFx: [...document.querySelectorAll('.board-card.own .fx')].map((n) => n.className),
+      status: document.querySelector('.status')?.textContent || '',
+    }));
+    expect(after.enemyFired - before).toBe(1);
+    expect(after.ownLast).toBe(1);
+    expect(after.ownFx.length).toBe(1);
+    expect(after.ownFx[0]).toMatch(/fx (ripple|blast)/);
+    expect(after.status).toMatch(/The computer (missed|hit|sank)/);
+    await page.waitForFunction(() => document.querySelectorAll('.fx').length === 0, { timeout: 2000 });
+  });
+
+  test('starting over while the computer is aiming discards the old shot', async () => {
+    await page.click(autoPlace);
+    await waitForSavedFleet(page, 5);
+    await page.click(start);
+    await page.waitForSelector('[role="group"][aria-label="Enemy waters"]', { visible: true });
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.evaluate(() => {
+      (document.querySelector('.board-card:not(.own) button.cell:not([disabled])') as HTMLElement).click();
+      const button = [...document.querySelectorAll('.mk-actions button')].find((b) => b.textContent?.trim() === 'New game') as HTMLElement;
+      setTimeout(() => button.click(), 50);
+    });
+    await page.waitForSelector('.quick');
+    await new Promise((resolve) => setTimeout(resolve, 750));
+    expect(await page.$('.quick')).not.toBeNull();
+    expect(await page.$('.board-card')).toBeNull();
+  });
 });

@@ -33,6 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
 }
 .ship-chip.placed {
   opacity: 0.75;
@@ -65,6 +66,9 @@
 .controls .mk-segments {
   flex: 1;
   margin: 0;
+}
+.mk-segments button {
+  min-height: 44px;
 }
 .control-label {
   color: var(--muted);
@@ -124,7 +128,7 @@
   -webkit-user-select: none;
 }
 .board.small {
-  max-width: 260px;
+  max-width: min(100%, 420px);
   margin: 0 auto;
   --axis: 14px;
 }
@@ -137,7 +141,7 @@
   font-variant-numeric: tabular-nums;
 }
 .board.small .axis {
-  font-size: 0.58rem;
+  font-size: max(11px, 0.68rem);
 }
 .cell {
   position: relative;
@@ -158,19 +162,62 @@
 .cell:not(:disabled):active {
   filter: brightness(0.92);
 }
-/* Join the hull across the two-pixel gutters. Keep the water square tappable. */
-.cell.ship::before {
+/* One hull silhouette with a pointed bow and a tapered stern, drawn across the
+   joined ship cells. Placement, your fleet and sunk enemy ships all share it. */
+.board .cell.ship::before,
+.board .cell.sunk::before,
+.board .cell.preview::before {
   content: '';
   position: absolute;
-  inset: 12% -2px;
+  z-index: 1;
+  pointer-events: none;
   background: var(--ship);
   box-shadow: inset 0 3px 0 rgb(255 255 255 / 18%), inset 0 -3px 0 rgb(0 0 0 / 15%);
 }
-.ship.horizontal.bow::before { left: 0; border-radius: 80% 0 0 80%; }
-.ship.horizontal.stern::before { right: 0; border-radius: 0 4px 4px 0; }
-.ship.vertical::before { inset: -2px 12%; }
-.ship.vertical.bow::before { top: 0; border-radius: 80% 80% 0 0; }
-.ship.vertical.stern::before { bottom: 0; border-radius: 0 0 4px 4px; }
+.board .cell.horizontal.ship::before,
+.board .cell.horizontal.sunk::before,
+.board .cell.horizontal.preview::before {
+  inset: 16% -2px;
+}
+.board .cell.vertical.ship::before,
+.board .cell.vertical.sunk::before,
+.board .cell.vertical.preview::before {
+  inset: -2px 16%;
+}
+.board .cell.horizontal.bow.ship::before,
+.board .cell.horizontal.bow.sunk::before,
+.board .cell.horizontal.bow.preview::before {
+  left: 5%;
+  clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%);
+}
+.board .cell.horizontal.stern.ship::before,
+.board .cell.horizontal.stern.sunk::before,
+.board .cell.horizontal.stern.preview::before {
+  right: 5%;
+  clip-path: polygon(0 0, 74% 0, 100% 34%, 100% 66%, 74% 100%, 0 100%);
+}
+.board .cell.vertical.bow.ship::before,
+.board .cell.vertical.bow.sunk::before,
+.board .cell.vertical.bow.preview::before {
+  top: 5%;
+  clip-path: polygon(50% 0, 100% 25%, 100% 100%, 0 100%, 0 25%);
+}
+.board .cell.vertical.stern.ship::before,
+.board .cell.vertical.stern.sunk::before,
+.board .cell.vertical.stern.preview::before {
+  bottom: 5%;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 66% 100%, 34% 100%, 0 74%);
+}
+.cell.sunk {
+  background: var(--sunk);
+  border-color: transparent;
+}
+.board .cell.sunk::before {
+  background: rgb(15 23 42 / 62%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 28%), inset 0 -2px 0 rgb(0 0 0 / 25%);
+  opacity: 1;
+  animation: sb-hull-in 420ms ease-out both;
+}
 .cell.hit {
   background: var(--hit);
   border-color: transparent;
@@ -182,10 +229,12 @@
   font-weight: 700;
   font-size: 0.85rem;
   line-height: 1;
+  position: relative;
+  z-index: 2;
 }
 .board.small .cell.hit::after,
 .board.small .cell.sunk::after {
-  font-size: 0.6rem;
+  font-size: max(11px, 0.6rem);
 }
 .cell.sunk {
   background: var(--sunk);
@@ -265,7 +314,13 @@
   font-size: 0.78rem;
 }
 .credit a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
   color: var(--accent);
+  vertical-align: middle;
 }
 
 .cell.preview {
@@ -339,7 +394,17 @@
 .legend span { gap: 6px; }
 .legend .cell { width: 20px; font-style: normal; cursor: default; }
 .quick, .manual { min-height: 48px; margin: 8px 0; }
-.back { border: none; background: none; padding: 10px 0; font-weight: 650; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: none;
+  background: none;
+  padding: 8px 6px;
+  margin-left: -6px;
+  font-weight: 650;
+}
 .aim { margin: 0 0 8px 20px; font-weight: 600; }
 .board-card:has(.aim) { border: 2px solid var(--accent); }
 @media (prefers-color-scheme: dark) {
@@ -357,4 +422,267 @@
   outline: 3px solid var(--ink);
   outline-offset: 1px;
   z-index: 2;
+}
+
+/* Preview hull, shot effects and the sunk count feedback */
+.board .cell.preview::before {
+  background: color-mix(in srgb, var(--accent) 48%, transparent);
+  box-shadow: none;
+}
+.cell .fx {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.fx.ripple::before,
+.fx.ripple::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  border: 2px solid var(--miss);
+  opacity: 0;
+  animation: sb-ripple 380ms ease-out forwards;
+}
+.fx.ripple::after {
+  animation-delay: 120ms;
+}
+.fx.blast::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64%;
+  height: 64%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #fde047 30%, #f97316 52%, rgb(220 38 38 / 0%) 72%);
+  opacity: 0;
+  animation: sb-blast 480ms cubic-bezier(0.15, 0.75, 0.3, 1) forwards;
+}
+.fx.blast::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  border: 2px solid #fde047;
+  opacity: 0;
+  animation: sb-shock 470ms ease-out 40ms forwards;
+}
+@keyframes sb-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes sb-blast {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes sb-shock {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes sb-hull-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.board-head .count {
+  display: inline-block;
+}
+.mk-row-detail.count.pop {
+  color: var(--accent);
+  font-weight: 700;
+  animation: sb-pop 560ms ease-out;
+}
+@keyframes sb-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Battle layout: enemy board first, collapsible own fleet, side-by-side in landscape */
+.battle {
+  display: grid;
+  gap: 8px;
+}
+.battle > .status {
+  margin: 6px 0 0;
+}
+.battle > .result {
+  margin-top: 6px;
+}
+.battle > .board-card {
+  margin: 0;
+  padding: 8px 10px;
+}
+.battle .board-card:not(.own) .board-head {
+  margin-bottom: 6px;
+}
+.battle .board-card:not(.own) .aim {
+  margin-bottom: 4px;
+}
+.battle .board-card:not(.own) .legend {
+  margin-top: 6px;
+}
+.battle > .mk-actions {
+  margin: 2px 0 0;
+}
+.battle .board-card:not(.own) .board {
+  max-width: 480px;
+  margin-inline: auto;
+}
+.fleet-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.fleet-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+.fleet-toggle .mk-row-detail {
+  margin: 0 0 0 auto;
+}
+.fleet-toggle::after {
+  content: '▾';
+  font-size: 0.85em;
+  line-height: 1;
+}
+.fleet-toggle[aria-expanded='true']::after {
+  content: '▴';
+}
+.board-card.own:not(.collapsed) .fleet-toggle {
+  margin-bottom: 8px;
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 900px) {
+  .battle {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    grid-template-areas:
+      'enemy status'
+      'enemy own'
+      'enemy actions';
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: start;
+  }
+  .battle > .status,
+  .battle > .result {
+    grid-area: status;
+  }
+  .battle > .board-card:not(.own) {
+    grid-area: enemy;
+  }
+  .battle > .board-card.own {
+    grid-area: own;
+  }
+  .battle > .mk-actions {
+    grid-area: actions;
+    margin: 0;
+  }
+}
+@media (min-width: 960px) and (min-height: 520px) {
+  #app:has(.battle) {
+    max-width: 980px;
+  }
+  .battle {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+}
+/* Landscape phones: keep the whole enemy board in the 390px-tall viewport. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+  body:has(.battle) .mk-header {
+    display: none;
+  }
+  body:has(.battle) .mk-app {
+    padding-top: 4px;
+    padding-bottom: 12px;
+  }
+  .battle {
+    grid-template-columns: 344px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+  .battle > .status,
+  .battle > .result {
+    margin-top: 0;
+    min-height: 0;
+    padding: 8px 10px;
+  }
+  .battle > .board-card:not(.own) {
+    padding: 6px 10px;
+  }
+  .battle .board-card:not(.own) .board-head {
+    margin-bottom: 4px;
+  }
+  .battle .board-card:not(.own) .aim,
+  .battle .board-card:not(.own) .legend {
+    display: none;
+  }
+  .battle > .mk-actions {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell .fx {
+    display: none;
+  }
+  .fx.ripple::before,
+  .fx.ripple::after,
+  .fx.blast::before,
+  .fx.blast::after,
+  .board .cell.sunk::before,
+  .mk-row-detail.count.pop {
+    animation: none !important;
+    transition: none !important;
+  }
 }

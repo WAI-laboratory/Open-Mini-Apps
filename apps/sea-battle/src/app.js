@@ -40,6 +40,8 @@ const fmt = (n) => n.toLocaleString(locale);
 const COMPUTER_DELAY = 550;
 const LETTERS = 'ABCDEFGHIJ';
 const cellName = (row, col) => `${LETTERS[col]}${row + 1}`;
+const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reducedMotion = () => Boolean(motionQuery && motionQuery.matches);
 
 const store = await openStore({ schema: 1, keys: ['game', 'stats', 'level'] });
 const state = {
@@ -53,6 +55,8 @@ const state = {
   busy: false,
   message: '',
   playerNote: '',
+  fleetOpen: window.innerWidth >= 600 && window.innerHeight >= 560,
+  pendingEffect: null,
 };
 if (!state.game || !state.game.player) state.game = newGame(Date.now(), state.level);
 
@@ -110,8 +114,8 @@ function boardView(board, { reveal, onTap, small, label, lastShot }) {
       const value = board.cells[index(row, col, board.size)];
       const shown = value === SHIP && !reveal ? EMPTY : value;
       const classes = ['cell', ['water', 'ship', 'miss', 'hit', 'sunk'][shown]];
-      if (shown === SHIP) {
-        const ship = shipAt(board, row, col);
+      const ship = shown === SHIP || shown === SUNK ? shipAt(board, row, col) : null;
+      if (ship) {
         const vertical = ship.direction === VERTICAL;
         const part = vertical ? row - ship.row : col - ship.col;
         classes.push(vertical ? 'vertical' : 'horizontal');
@@ -130,6 +134,8 @@ function boardView(board, { reveal, onTap, small, label, lastShot }) {
           {
             type: 'button',
             class: classes.join(' '),
+            'data-row': row,
+            'data-col': col,
             'aria-label': cellLabel(shown, row, col, reveal),
             disabled: !onTap || fired,
             onclick: onTap ? () => onTap(row, col) : null,
@@ -147,6 +153,8 @@ function boardView(board, { reveal, onTap, small, label, lastShot }) {
 function begin(player) {
   state.game = startBattle({ ...state.game, player, level: state.level });
   state.message = t('yourTurn');
+  state.busy = false;
+  state.pendingEffect = null;
   save();
   draw();
   window.scrollTo(0, 0);
@@ -228,14 +236,18 @@ function placingView() {
   const grid = boardView(board, { reveal: true, onTap, label: t('yourWaters') });
   const cells = grid.querySelectorAll('.cell');
   function preview(start) {
-    grid.querySelectorAll('.preview').forEach((cell) => cell.classList.remove('preview'));
+    grid.querySelectorAll('.preview').forEach((cell) => cell.classList.remove('preview', 'horizontal', 'vertical', 'bow', 'stern'));
     if (start < 0 || !length) return;
     const row = Math.floor(start / board.size);
     const col = start % board.size;
     if (!canPlace(board, length, row, col, state.direction)) return;
-    for (const [r, c] of shipCells(row, col, length, state.direction, board.size)) {
-      cells[index(r, c, board.size)].classList.add('preview');
-    }
+    const spans = shipCells(row, col, length, state.direction, board.size);
+    spans.forEach(([r, c], part) => {
+      const cell = cells[index(r, c, board.size)];
+      cell.classList.add('preview', state.direction === VERTICAL ? 'vertical' : 'horizontal');
+      if (part === 0) cell.classList.add('bow');
+      if (part === spans.length - 1) cell.classList.add('stern');
+    });
   }
   cells.forEach((cell, i) => {
     cell.onpointerenter = cell.onfocus = () => preview(i);
@@ -377,10 +389,15 @@ function computerTurn() {
   state.busy = true;
   state.message = t('thinking');
   draw();
+  const game = state.game;
   setTimeout(async () => {
-    state.game = computerFire(state.game);
+    if (state.game !== game || state.game.phase !== 'playing') return;
+    const next = computerFire(state.game);
+    if (state.game !== game) return;
+    state.game = next;
     state.busy = false;
-    state.message = describe(state.game.last);
+    state.message = describe(next.last);
+    if (next.last) state.pendingEffect = { side: 'player', row: next.last.row, col: next.last.col, kind: next.last.result };
     await finishIfOver();
     draw();
     await save();
@@ -398,16 +415,21 @@ async function onFire(row, col) {
   if (state.busy || state.game.phase !== 'playing') return;
   const next = playerFire(state.game, row, col);
   if (next === state.game) return;
+  // Lock the turn now so a second tap during the save or an effect cannot fire twice.
+  state.busy = true;
   state.game = next;
   state.playerNote = describe(next.last);
   state.message = '';
+  state.pendingEffect = { side: 'enemy', row: next.last.row, col: next.last.col, kind: next.last.result };
   if (next.phase === 'over') {
     await finishIfOver();
+    state.busy = false;
     draw();
     await save();
     return;
   }
   await save();
+  if (state.game !== next) return;
   computerTurn();
 }
 
@@ -416,7 +438,43 @@ function battleView() {
   const over = game.phase === 'over';
   const enemyLast = game.lastPlayer || null;
   const playerLast = game.last && game.last.by === 'computer' ? game.last : null;
-  return [
+  const fleetOpen = state.fleetOpen;
+  const enemySection = h(
+    'section',
+    { class: 'mk-card board-card' },
+    h('div', { class: 'board-head' }, h('h2', null, t('enemyWaters')), h('span', { class: 'mk-row-detail count', 'data-side': 'enemy' }, t('shipsLeft', { n: shipsLeft(game.enemy) }))),
+    !over && h('p', { class: 'aim' }, t(game.enemy.cells.includes(HIT) ? 'follow' : 'aim')),
+    boardView(game.enemy, {
+      reveal: over,
+      onTap: over || state.busy ? null : onFire,
+      label: t('enemyWaters'),
+      lastShot: enemyLast,
+    }),
+    legend(),
+  );
+  const ownSection = h(
+    'section',
+    { class: `mk-card board-card own${fleetOpen ? '' : ' collapsed'}` },
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'fleet-toggle',
+        'aria-expanded': fleetOpen ? 'true' : 'false',
+        onclick: () => {
+          state.fleetOpen = !state.fleetOpen;
+          draw();
+        },
+      },
+      h('span', { class: 'fleet-title' }, t('yourWaters')),
+      h('span', { class: 'mk-row-detail count', 'data-side': 'player' }, t('shipsLeft', { n: shipsLeft(game.player) })),
+      h('span', { class: 'mk-visually-hidden' }, fleetOpen ? t('hideFleet') : t('showFleet')),
+    ),
+    fleetOpen ? boardView(game.player, { reveal: true, small: true, label: t('yourWaters'), lastShot: playerLast }) : null,
+  );
+  return h(
+    'div',
+    { class: `battle${over ? ' over' : ''}` },
     over
       ? resultCard()
       : h(
@@ -425,25 +483,8 @@ function battleView() {
           state.playerNote ? h('p', { class: 'note-player' }, state.playerNote) : null,
           h('p', null, state.message || describe(game.last)),
         ),
-    h(
-      'section',
-      { class: 'mk-card board-card' },
-      h('div', { class: 'board-head' }, h('h2', null, t('enemyWaters')), h('span', { class: 'mk-row-detail' }, t('shipsLeft', { n: shipsLeft(game.enemy) }))),
-      !over && h('p', { class: 'aim' }, t(game.enemy.cells.includes(HIT) ? 'follow' : 'aim')),
-      boardView(game.enemy, {
-        reveal: over,
-        onTap: over || state.busy ? null : onFire,
-        label: t('enemyWaters'),
-        lastShot: enemyLast,
-      }),
-      legend(),
-    ),
-    h(
-      'section',
-      { class: 'mk-card board-card own' },
-      h('div', { class: 'board-head' }, h('h2', null, t('yourWaters')), h('span', { class: 'mk-row-detail' }, t('shipsLeft', { n: shipsLeft(game.player) }))),
-      boardView(game.player, { reveal: true, small: true, label: t('yourWaters'), lastShot: playerLast }),
-    ),
+    enemySection,
+    ownSection,
     over
       ? null
       : h(
@@ -464,7 +505,7 @@ function battleView() {
             t('giveUp'),
           ),
         ),
-  ];
+  );
 }
 
 function resultCard() {
@@ -494,6 +535,7 @@ function restart() {
   state.busy = false;
   state.message = '';
   state.playerNote = '';
+  state.pendingEffect = null;
   save();
   draw();
   window.scrollTo(0, 0);
@@ -518,6 +560,24 @@ function statsView() {
   );
 }
 
+function flushEffects() {
+  const effect = state.pendingEffect;
+  state.pendingEffect = null;
+  if (!effect) return;
+  const card = root.querySelector(effect.side === 'enemy' ? '.battle .board-card:not(.own)' : '.battle .board-card.own');
+  if (!card) return;
+  if (effect.kind === 'sunk') {
+    const count = card.querySelector('.mk-row-detail.count');
+    if (count) count.classList.add('pop');
+  }
+  const cell = card.querySelector(`.cell[data-row="${effect.row}"][data-col="${effect.col}"]`);
+  if (!cell || reducedMotion()) return;
+  const fx = h('span', { class: `fx ${effect.kind === 'miss' ? 'ripple' : 'blast'}`, 'aria-hidden': 'true' });
+  cell.append(fx);
+  // Remove the (now invisible) node before a quick computer reply can re-render the board.
+  setTimeout(() => fx.remove(), effect.kind === 'miss' ? 510 : 540);
+}
+
 function draw() {
   const placing = state.game.phase === 'placing';
   render(
@@ -533,6 +593,7 @@ function draw() {
       h('a', { href: 'https://github.com/billmei/battleboat' }, t('source')),
     ),
   );
+  if (!placing) flushEffects();
 }
 
 draw();

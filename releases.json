@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 43,
-    "contentSha256": "04cb189ed2a909c14700151dae7ee33f86986f575b53022e5ea2a907cdfee87d"
+    "sequence": 44,
+    "contentSha256": "264960cc609ccb91a01cb0bad0f240cc166ad5d040ec9be6e46d09a0c48b41b5"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3030,6 +3030,51 @@
             "strings.js": "42d822c1cdcfba7ddae81d3b75320e8974a4197789f87806cf495b89f1e6a89a"
           },
           "icon": "apps/com.sobabear.seabattle/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.0.4",
+          "publishedAt": "2026-12-24T14:54:25.175Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seabattle",
+            "version": "1.0.4",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Ships now have one clear hull shape, misses ripple, hits burst, and sinking a ship reveals its outline and highlights the ships left. The battle screen keeps the enemy board in view and lets you fold your own fleet away.",
+            "ko": "배가 뱃머리와 선미가 있는 한 덩어리 배 모양으로 보이고, 빗나가면 물결이 퍼지고 명중하면 폭발하며, 격침된 배는 윤곽이 드러나고 남은 배 수가 강조돼요. 전투 화면에서는 적 보드가 한눈에 들어오고 내 함대는 접었다 펼 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seabattle/1.0.4/screenshots/0-practice.webp",
+            "apps/com.sobabear.seabattle/1.0.4/screenshots/1-place.webp",
+            "apps/com.sobabear.seabattle/1.0.4/screenshots/2-battle.webp"
+          ],
+          "package": {
+            "size": 55414,
+            "sha256": "244339b8b06216ee046d658db66de4c740096afef7834c4bbbb0515922234780",
+            "unpackedSize": 118305,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "6e59cd4d4b9d02b57fe1f2d0f3af533058b18e18f9b40a363f6e74908a7edca9",
+            "app.js": "798fcda69dc32ed121f4c35c98764adfcb8436e62ea44b18ea3c169b4366aadd",
+            "battle.js": "f87bed9c1d9450c2c0ef92ad39e820577a370d9a74b8c5f4af6e2f1d257bc523",
+            "fleet.svg": "c6a40f12ee71ba087af62e8f558b2126d375efb4e878b0b25198be7d7f75acbe",
+            "icon.svg": "6dbcdece6ac85bdea62a381b1d5f7af179eafc07e543168190bb3f6fef6e8a88",
+            "index.html": "877b6f5a8b75203315f91eea60a58d981a312dfc51f91c3ff8a6333f3c7b552c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "8d18f5793f55de3a333d32bfb834ff5f495108586f2bce637424bf147b6e8d2e",
+            "strings.js": "d6a44bd1ed33836dadc06b1427de9ab461a8e875ce723e03ffdc6053e187ff1c"
+          },
+          "icon": "apps/com.sobabear.seabattle/1.0.4/web/icon.svg"
         }
       ]
     },

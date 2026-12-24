@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "com.sobabear.seabattle",
   "slug": "sea-battle",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": { "en": "Fleet Hunt", "ko": "함대 추적" },
   "subtitle": { "en": "Find and sink the hidden fleet in a grid game", "ko": "격자에서 숨은 함대를 찾아 침몰시키는 해전 게임" },
   "description": {
     "en": "The pencil-and-paper fleet game for one player. Place five ships on a 10 × 10 grid, then take turns firing at the computer's hidden fleet. On Hard, the computer works out where your ships are most likely to be from every hit and miss, so you need to play well to win. Easy is good for kids. It keeps your wins, accuracy and best game, saves a game in progress, and works offline with no ads. Computer targeting is adapted from Battleboat by Bill Mei (MIT License).",
     "ko": "혼자 하는 종이 해전 게임이에요. 10×10 격자에 배 다섯 척을 놓고, 컴퓨터의 숨은 함대와 번갈아 포를 쏘세요. 어려움 모드의 컴퓨터는 명중과 빗나감을 모두 계산해서 내 배가 있을 확률이 가장 높은 곳을 노려요. 쉬움 모드는 아이와 하기 좋아요. 승률, 명중률, 최고 기록을 남기고, 진행 중인 게임을 저장하며, 광고 없이 오프라인으로 동작해요. 컴퓨터의 조준 방식은 Bill Mei의 Battleboat(MIT 라이선스)를 바탕으로 했어요."
   },
-  "releaseNotes": { "en": "Practice finding a hidden boat, start with an automatic fleet and follow rings around hits.", "ko": "연습 사격으로 배 찾는 법을 익히고 자동 배치로 바로 시작하세요. 명중한 칸 주변에 다음 조준 후보를 표시해요." },
+  "releaseNotes": { "en": "Ships now have one clear hull shape, misses ripple, hits burst, and sinking a ship reveals its outline and highlights the ships left. The battle screen keeps the enemy board in view and lets you fold your own fleet away.", "ko": "배가 뱃머리와 선미가 있는 한 덩어리 배 모양으로 보이고, 빗나가면 물결이 퍼지고 명중하면 폭발하며, 격침된 배는 윤곽이 드러나고 남은 배 수가 강조돼요. 전투 화면에서는 적 보드가 한눈에 들어오고 내 함대는 접었다 펼 수 있어요." },
   "category": "games",
   "tags": [
     "game", "games", "sea battle", "battleships", "naval", "fleet", "grid game", "strategy", "board game", "puzzle", "offline game",
