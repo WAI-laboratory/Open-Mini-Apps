@@ -38,14 +38,30 @@ const KO_FALLBACK = {
   LY: '트리폴리',
 };
 
-/** Awkward or incorrect Korean answers found in review. Every key here is a review override. */
+/** English answers corrected in review. Every key here is a review override. */
+const EN_OVERRIDES = {
+  BJ: 'Porto-Novo',
+  CO: 'Bogotá',
+  DK: 'Copenhagen',
+  KZ: 'Astana',
+  LK: 'Sri Jayawardenepura Kotte',
+  TZ: 'Dodoma',
+};
+
+/** Korean answers corrected in review. Every key here is a review override. */
 const KO_OVERRIDES = {
   BE: '브뤼셀',
+  BJ: '포르토노보',
   CN: '베이징',
+  GT: '과테말라시티',
   KP: '평양',
-  KW: '쿠웨이트',
+  KW: '쿠웨이트시티',
+  KZ: '아스타나',
+  LK: '스리자야와르데네푸라코테',
   SY: '다마스쿠스',
   TW: '타이베이',
+  TZ: '도도마',
+  UA: '키이우',
 };
 
 function haversineKm(lat1, lon1, lat2, lon2) {
@@ -110,7 +126,8 @@ async function main() {
   const missing = [];
   const unmatchedKo = [];
   const usedFallback = [];
-  const usedOverrides = [];
+  const usedEnOverrides = [];
+  const usedKoOverrides = [];
   for (const iso of targetIsos) {
     const pool = capitalsByIso.get(iso) || [];
     let chosen;
@@ -124,14 +141,18 @@ async function main() {
       missing.push(iso);
       continue;
     }
-    const en = String(chosen.name || '').replace(/\s+/g, ' ').trim();
+    let en = String(chosen.name || '').replace(/\s+/g, ' ').trim();
+    if (Object.hasOwn(EN_OVERRIDES, iso)) {
+      en = EN_OVERRIDES[iso];
+      usedEnOverrides.push(iso);
+    }
     const lat = Number(chosen.latitude);
     const lon = Number(chosen.longitude);
 
     let ko = '';
     if (Object.hasOwn(KO_OVERRIDES, iso)) {
       ko = KO_OVERRIDES[iso];
-      usedOverrides.push(iso);
+      usedKoOverrides.push(iso);
     } else {
       let bestName = '';
       let bestKm = Infinity;
@@ -172,9 +193,14 @@ async function main() {
   fs.writeFileSync(OUT_FILE, `${JSON.stringify(ordered, null, 2)}\n`);
   console.log(`wrote ${path.relative(REPO, OUT_FILE)} (${Object.keys(ordered).length} capitals)`);
   console.log(`fallback Korean names: ${usedFallback.join(', ') || 'none'}`);
-  console.log(`overrides: ${usedOverrides.join(', ') || 'none'}`);
+  console.log(`en overrides: ${usedEnOverrides.join(', ') || 'none'}`);
+  console.log(`ko overrides: ${usedKoOverrides.join(', ') || 'none'}`);
   for (const iso of Object.keys(ordered)) {
-    const mark = usedOverrides.includes(iso) ? ' *OVERRIDE' : '';
+    const mark = usedEnOverrides.includes(iso)
+      ? ' *EN_OVERRIDE'
+      : usedKoOverrides.includes(iso)
+        ? ' *KO_OVERRIDE'
+        : '';
     console.log(`${iso}\t${ordered[iso].en}\t${ordered[iso].ko}${mark}`);
   }
 }

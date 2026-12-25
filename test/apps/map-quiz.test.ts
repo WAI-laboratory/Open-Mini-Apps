@@ -47,6 +47,22 @@ describe('Map Quiz data', () => {
     expect(countries.some((country) => country.iso === '' && /Somaliland/.test(country.name))).toBe(true);
     expect(countries.some((country) => country.iso === 'AQ')).toBe(false);
   });
+
+  test('reviewed capital fixes are in capitals.json', () => {
+    const fixes = {
+      KZ: { en: 'Astana', ko: '아스타나' },
+      TZ: { en: 'Dodoma', ko: '도도마' },
+      BJ: { en: 'Porto-Novo', ko: '포르토노보' },
+      LK: { en: 'Sri Jayawardenepura Kotte', ko: '스리자야와르데네푸라코테' },
+      DK: { en: 'Copenhagen', ko: '코펜하겐' },
+      CO: { en: 'Bogotá', ko: '보고타' },
+      UA: { en: 'Kyiv', ko: '키이우' },
+      KW: { en: 'Kuwait City', ko: '쿠웨이트시티' },
+      GT: { en: 'Guatemala City', ko: '과테말라시티' },
+    };
+    expect(Object.keys(capitals)).toHaveLength(166);
+    for (const [iso, expected] of Object.entries(fixes)) expect(capitals[iso]).toEqual(expected);
+  });
 });
 
 describe('Map Quiz geometry', () => {

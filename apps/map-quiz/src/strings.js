@@ -17,7 +17,7 @@ export const STRINGS = {
     continentNorthAmerica: 'North America',
     continentSouthAmerica: 'South America',
     continentOceania: 'Oceania',
-    capitalPrompt: 'What is the capital of?',
+    capitalPrompt: 'Which city is the capital of this country?',
     mapLabel: '{continent} map, one country highlighted.',
     choicesLabel: 'Answer choices',
     next: 'Next',

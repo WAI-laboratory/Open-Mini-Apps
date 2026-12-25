@@ -60,8 +60,8 @@
     "ko": "부줌부라"
   },
   "BJ": {
-    "en": "Cotonou",
-    "ko": "코토누"
+    "en": "Porto-Novo",
+    "ko": "포르토노보"
   },
   "BN": {
     "en": "Bandar Seri Begawan",
@@ -132,7 +132,7 @@
     "ko": "베이징"
   },
   "CO": {
-    "en": "Bogota",
+    "en": "Bogotá",
     "ko": "보고타"
   },
   "CR": {
@@ -160,7 +160,7 @@
     "ko": "지부티"
   },
   "DK": {
-    "en": "København",
+    "en": "Copenhagen",
     "ko": "코펜하겐"
   },
   "DO": {
@@ -241,7 +241,7 @@
   },
   "GT": {
     "en": "Guatemala City",
-    "ko": "과테말라 시티"
+    "ko": "과테말라시티"
   },
   "GW": {
     "en": "Bissau",
@@ -333,11 +333,11 @@
   },
   "KW": {
     "en": "Kuwait City",
-    "ko": "쿠웨이트"
+    "ko": "쿠웨이트시티"
   },
   "KZ": {
-    "en": "Nur-Sultan",
-    "ko": "누르술탄"
+    "en": "Astana",
+    "ko": "아스타나"
   },
   "LA": {
     "en": "Vientiane",
@@ -348,8 +348,8 @@
     "ko": "베이루트"
   },
   "LK": {
-    "en": "Colombo",
-    "ko": "콜롬보"
+    "en": "Sri Jayawardenepura Kotte",
+    "ko": "스리자야와르데네푸라코테"
   },
   "LR": {
     "en": "Monrovia",
@@ -612,12 +612,12 @@
     "ko": "타이베이"
   },
   "TZ": {
-    "en": "Dar es Salaam",
-    "ko": "다르에스살람"
+    "en": "Dodoma",
+    "ko": "도도마"
   },
   "UA": {
     "en": "Kyiv",
-    "ko": "키예프"
+    "ko": "키이우"
   },
   "UG": {
     "en": "Kampala",
