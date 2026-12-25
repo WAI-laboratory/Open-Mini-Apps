@@ -24,6 +24,8 @@ let howtoOpen = false;
 const clicker = createClicker();
 const root = document.getElementById('app');
 const LEVEL_KEYS = { accent: 'levelAccent', normal: 'levelNormal', mute: 'levelMute' };
+// A stepper button disables itself at its limit; focus moves to its partner instead of being lost.
+const PARTNER_KEYS = { faster: 'slower', slower: 'faster', more: 'fewer', fewer: 'more' };
 
 let bpmValueNode = null;
 let playButtonNode = null;
@@ -350,7 +352,9 @@ function draw() {
       h('p', null, t('howTo4')),
     ),
   );
-  root.querySelector(`[data-key="${focusKey}"]`)?.focus({ preventScroll: true });
+  const target = root.querySelector(`[data-key="${focusKey}"]`);
+  const focusable = target?.disabled ? root.querySelector(`[data-key="${PARTNER_KEYS[focusKey]}"]`) : target;
+  focusable?.focus({ preventScroll: true });
 }
 
 document.addEventListener('visibilitychange', () => {
