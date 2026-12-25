@@ -162,3 +162,29 @@ export function winnerAfter(moves, rule) {
   if (board.every((cell) => cell !== 0)) return 'draw';
   return null;
 }
+
+/** The winning line through the last move, or `[]` when there is no winner. */
+export function winningLine(board, moves, result) {
+  if (result !== 'b' && result !== 'w') return [];
+  const last = moves[moves.length - 1];
+  if (last === undefined || board[last] === 0) return [];
+  const stone = stoneOf(result);
+  if (board[last] !== stone) return [];
+  const row = Math.floor(last / SIZE);
+  const col = last % SIZE;
+  for (const dir of DIRS) {
+    if (runAt(board, last, result, dir) < 5) continue;
+    const cells = [last];
+    for (const sign of [1, -1]) {
+      let r = row + dir[0] * sign;
+      let c = col + dir[1] * sign;
+      while (r >= 0 && r < SIZE && c >= 0 && c < SIZE && board[r * SIZE + c] === stone) {
+        cells.push(r * SIZE + c);
+        r += dir[0] * sign;
+        c += dir[1] * sign;
+      }
+    }
+    return cells;
+  }
+  return [];
+}

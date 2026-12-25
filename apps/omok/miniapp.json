@@ -6,13 +6,13 @@
   "name": { "en": "Omok", "ko": "오목" },
   "subtitle": { "en": "Five in a row against the computer or a friend", "ko": "컴퓨터나 친구와 두는 오목" },
   "description": {
-    "en": "A classic 15 × 15 Omok board for anyone who wants a quick five-in-a-row game against the computer or a friend on one phone. Play freestyle or renju, where Black cannot make an overline, double three, or double four. Tap a point once to preview a stone and again to place it, take back a mistake, and copy the result. It saves your game and record on the device and works fully offline with no ads or accounts.",
+    "en": "A classic 15 × 15 Omok board for anyone who wants a quick five-in-a-row game against the computer or a friend on one phone. Play freestyle or renju, where Black cannot make an overline, double-three, or double-four. Tap a point once to preview a stone and again to place it, take back a mistake, and copy the result. It saves your game and record on the device and works fully offline with no ads or accounts.",
     "ko": "컴퓨터나 친구와 한 휴대폰으로 빠르게 오목 한 판을 두고 싶은 사람을 위한 15×15 오목판이에요. 자유 오목과 렌주를 지원하며, 렌주에서는 흑이 장목(6목 이상), 쌍삼(3-3), 쌍사(4-4)를 만들 수 없어요. 교차점을 한 번 탭하면 미리 보기가 뜨고 다시 탭하면 돌을 놓으며, 수를 무르고 결과를 복사할 수 있어요. 진행 중인 게임과 전적은 기기에 저장되고 광고나 계정 없이 오프라인으로 동작해요."
   },
   "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
   "category": "games",
   "tags": ["gomoku", "five in a row", "renju", "omok", "board game", "two player", "오목", "렌주", "보드게임", "2인용"],
-  "icon": { "symbol": "circle.grid.2x2", "tint": "#8A5A24" },
+  "icon": { "symbol": "circle.lefthalf.filled", "tint": "#8A5A24" },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",

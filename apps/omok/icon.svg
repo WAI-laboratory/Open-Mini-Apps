@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Omok">
-  <rect width="120" height="120" rx="27" fill="#2563eb"/>
-  <g fill="#fff"><rect x="30" y="30" width="26" height="26" rx="6"/><rect x="64" y="30" width="26" height="26" rx="6"/><rect x="30" y="64" width="26" height="26" rx="6"/><rect x="64" y="64" width="26" height="26" rx="6"/></g>
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8ad68"/>
+      <stop offset="1" stop-color="#b8813c"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="27" fill="url(#wood)"/>
+  <g fill="none" stroke="#7c5526" stroke-width="2.4" stroke-linecap="round" opacity="0.72">
+    <path d="M30 24v72M45 24v72M60 24v72M75 24v72M90 24v72"/>
+    <path d="M24 30h72M24 45h72M24 60h72M24 75h72M24 90h72"/>
+  </g>
+  <circle cx="45" cy="45" r="11" fill="#1d1e22" stroke="#0b0c0f" stroke-width="1.5"/>
+  <ellipse cx="41.5" cy="40.5" rx="3.2" ry="2.4" fill="#858a93" opacity="0.85"/>
+  <circle cx="75" cy="75" r="11" fill="#f7f5ee" stroke="#cbc7bb" stroke-width="1.5"/>
+  <ellipse cx="71.5" cy="70.5" rx="3.2" ry="2.4" fill="#ffffff"/>
 </svg>

@@ -92,7 +92,12 @@
       var(--board-line) calc(50% + 0.5px),
       transparent calc(50% + 0.5px)
     );
-  background-size: calc(100% / 15) 100%, 100% calc(100% / 15);
+  background-size:
+    calc(100% / 15) calc(100% - 100% / 15),
+    calc(100% - 100% / 15) calc(100% / 15);
+  background-position:
+    0 calc(100% / 30),
+    calc(100% / 30) 0;
   background-repeat: repeat-x, repeat-y;
   box-shadow: 0 1px 3px var(--board-shadow);
   overflow: hidden;

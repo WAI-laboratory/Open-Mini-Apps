@@ -1,7 +1,7 @@
 import { copyText, createI18n, h, header, host, openSheet, render, segments, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
-import { SIZE, boardFrom, forbiddenReason, legalMove, runAt, winnerAfter } from './omok.js';
+import { SIZE, boardFrom, forbiddenReason, legalMove, winningLine, winnerAfter } from './omok.js';
 import { chooseMove } from './ai.js';
 import { canTakeBack, cleanGame, cleanSettings, cleanStats, newGame, outcomeFor, recordGame, takeBack, turnAfter } from './game.js';
 
@@ -112,39 +112,13 @@ function tapCell(p) {
 
 // MARK: - Views
 
-function winningLine(board, moves, result) {
-  const cells = new Set();
-  if (result !== 'b' && result !== 'w') return cells;
-  const last = moves[moves.length - 1];
-  if (last === undefined || board[last] === 0) return cells;
-  const stone = result === 'b' ? 1 : 2;
-  if (board[last] !== stone) return cells;
-  const row = Math.floor(last / SIZE);
-  const col = last % SIZE;
-  for (const dir of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
-    if (runAt(board, last, result, dir) < 5) continue;
-    cells.add(last);
-    for (const sign of [1, -1]) {
-      let r = row + dir[0] * sign;
-      let c = col + dir[1] * sign;
-      while (r >= 0 && r < SIZE && c >= 0 && c < SIZE && board[r * SIZE + c] === stone) {
-        cells.add(r * SIZE + c);
-        r += dir[0] * sign;
-        c += dir[1] * sign;
-      }
-    }
-    break;
-  }
-  return cells;
-}
-
 function statusText() {
   const g = state.game;
   const moves = g.moves.length;
   if (g.result) {
     let headline;
     if (g.result === 'draw') headline = t('draw');
-    else if (vsComputer()) headline = outcomeFor(g.result, g.human) === 'won' ? `🎉 ${t('youWon')}` : t('youLost');
+    else if (vsComputer()) headline = outcomeFor(g.result, g.human) === 'won' ? t('youWon') : t('youLost');
     else headline = g.result === 'b' ? t('blackWins') : t('whiteWins');
     return { headline, detail: t('movesPlayed', { n: moves }) };
   }
@@ -190,7 +164,7 @@ function boardView() {
     if (value === 1) classes.push('black');
     else if (value === 2) classes.push('white');
     if (p === last) classes.push('last');
-    if (win.has(p)) classes.push('win');
+    if (win.includes(p)) classes.push('win');
     if (p === state.preview) classes.push('preview');
     let label = t('cellEmpty', { coord });
     if (value === 1) label = t('cellBlack', { coord });
@@ -303,26 +277,30 @@ function askNewGame() {
         },
         t('opponent'),
       ),
-      h('h3', null, t('yourSide')),
-      segments(
-        ['b', 'w', 'random'].map((id) => ({ id, label: id === 'random' ? t('random') : sideName(id) })),
-        draft.side,
-        (id) => {
-          draft = { ...draft, side: id };
-          paint();
-        },
-        t('yourSide'),
-      ),
-      h('h3', null, t('level')),
-      segments(
-        ['easy', 'medium', 'hard'].map((id) => ({ id, label: t(id) })),
-        draft.level,
-        (id) => {
-          draft = { ...draft, level: id };
-          paint();
-        },
-        t('level'),
-      ),
+      ...(draft.mode === 'computer'
+        ? [
+            h('h3', null, t('yourSide')),
+            segments(
+              ['b', 'w', 'random'].map((id) => ({ id, label: id === 'random' ? t('random') : sideName(id) })),
+              draft.side,
+              (id) => {
+                draft = { ...draft, side: id };
+                paint();
+              },
+              t('yourSide'),
+            ),
+            h('h3', null, t('level')),
+            segments(
+              ['easy', 'medium', 'hard'].map((id) => ({ id, label: t(id) })),
+              draft.level,
+              (id) => {
+                draft = { ...draft, level: id };
+                paint();
+              },
+              t('level'),
+            ),
+          ]
+        : []),
       h('h3', null, t('rule')),
       segments(
         [

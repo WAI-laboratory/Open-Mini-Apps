@@ -4,7 +4,7 @@ import { SIZE, boardFrom, idx, legalMove, makesFive } from './omok.js';
 export const LEVELS = {
   easy: { defense: 0.3, top: 5, random: true },
   medium: { defense: 0.9, top: 1, random: false },
-  hard: { defense: 0.9, top: 8, depth: 2 },
+  hard: { defense: 0.9, top: 1, threats: true },
 };
 
 const DIRS = [
@@ -84,25 +84,6 @@ function candidateScore(board, p, color, rule, defense) {
   return shapeValue(board, p, color, rule) + defense * shapeValue(board, p, other(color), rule);
 }
 
-function scoredMoves(board, color, rule, defense) {
-  const moves = [];
-  for (const p of candidateCells(board)) {
-    if (!legalMove(board, p, color, rule)) continue;
-    moves.push({ p, score: candidateScore(board, p, color, rule, defense) });
-  }
-  moves.sort((a, b) => b.score - a.score || a.p - b.p);
-  return moves;
-}
-
-/** The best score the opponent can get on `board`, for the two-ply search. */
-function bestReplyScore(board, color, rule, defense) {
-  let best = 0;
-  for (const { score } of scoredMoves(board, color, rule, defense)) {
-    if (score > best) best = score;
-  }
-  return best;
-}
-
 /**
  * Picks a move for `color` from `moves`: wins first, then blocks a win, then scores.
  * `random` lets tests fix the easy level's choice.
@@ -127,25 +108,42 @@ export function chooseMove(moves, { level = 'medium', rule = 'freestyle', color 
     .sort((a, b) => b.score - a.score || a.p - b.p);
   const top = scored.slice(0, config.top);
 
-  if (config.depth === 2) {
-    let bestMove = top[0].p;
-    let bestValue = -Infinity;
-    const stone = stoneOf(color);
-    for (const candidate of top) {
-      const next = board.slice();
-      next[candidate.p] = stone;
-      const value = candidate.score - bestReplyScore(next, opponent, rule, config.defense);
-      if (value > bestValue) {
-        bestValue = value;
-        bestMove = candidate.p;
-      }
-    }
-    return bestMove;
-  }
+  if (config.threats) return hardMove(board, scored, color, rule);
 
   if (config.random) {
     const pick = Math.min(top.length - 1, Math.floor(random() * top.length));
     return top[Math.max(0, pick)].p;
   }
   return top[0].p;
+}
+
+/** How many winning points `color` has on the lines through `p` after playing there. */
+function threatsAfter(board, p, color, rule) {
+  const next = board.slice();
+  next[p] = stoneOf(color);
+  const row = Math.floor(p / SIZE);
+  const col = p % SIZE;
+  const wins = new Set();
+  for (const [dr, dc] of DIRS) {
+    for (let k = -4; k <= 4; k += 1) {
+      const r = row + dr * k;
+      const c = col + dc * k;
+      if (k === 0 || r < 0 || r >= SIZE || c < 0 || c >= SIZE) continue;
+      const q = r * SIZE + c;
+      if (next[q] === 0 && makesFive(next, q, color, rule)) wins.add(q);
+    }
+  }
+  return wins.size;
+}
+
+/**
+ * Hard: medium's choice, except it makes a double threat (two winning points) when it can,
+ * and otherwise takes the point where the opponent could make one.
+ */
+function hardMove(board, scored, color, rule) {
+  const forcing = scored.find(({ p }) => threatsAfter(board, p, color, rule) >= 2);
+  if (forcing) return forcing.p;
+  const foe = other(color);
+  const danger = scored.find(({ p }) => legalMove(board, p, foe, rule) && threatsAfter(board, p, foe, rule) >= 2);
+  return (danger || scored[0]).p;
 }

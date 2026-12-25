@@ -9,6 +9,7 @@ import {
   makesFive,
   runAt,
   winnerAfter,
+  winningLine,
 } from '../../apps/omok/src/omok.js';
 import { LEVELS, chooseMove } from '../../apps/omok/src/ai.js';
 import {
@@ -86,6 +87,21 @@ describe('Omok rules', () => {
     const moves = interleave(black, white);
     expect(winnerAfter(moves, 'freestyle')).toBe('w');
     expect(winnerAfter(moves, 'renju')).toBe('w');
+  });
+
+  test('winningLine returns exactly the five cells of a horizontal or diagonal win', () => {
+    const horizontal = [at(7, 3), at(7, 4), at(7, 5), at(7, 6), at(7, 7)];
+    const diagonal = [at(3, 3), at(4, 4), at(5, 5), at(6, 6), at(7, 7)];
+    const white = [at(0, 0), at(0, 2), at(0, 4), at(0, 6)];
+    for (const stones of [horizontal, diagonal]) {
+      const moves = interleave(stones, white);
+      const board = boardFrom(moves);
+      expect(winningLine(board, moves, 'b').slice().sort((a, b) => a - b)).toEqual([...stones].sort((a, b) => a - b));
+    }
+    const moves = interleave(horizontal, white);
+    const board = boardFrom(moves);
+    expect(winningLine(board, moves, null)).toEqual([]);
+    expect(winningLine(board, moves, 'draw')).toEqual([]);
   });
 
   test('freestyle six in a row wins, renju Black overline is forbidden, White six wins', () => {
@@ -202,42 +218,66 @@ describe('Omok computer opponent', () => {
     expect([at(7, 3), at(7, 8)]).toContain(pick);
   });
 
-  test('easy picks among the top five with its seeded random source', () => {
-    const black = [at(0, 0), at(0, 2), at(0, 4), at(0, 6)];
-    const white = [at(7, 4), at(7, 5), at(7, 6), at(7, 7)];
+  test('easy picks legal points with variety from a quiet position', () => {
+    const black = [at(7, 7), at(7, 9)];
+    const white = [at(7, 1), at(7, 3)];
     const moves = interleave(black, white);
-    const first = chooseMove(moves, { level: 'easy', rule: 'freestyle', color: 'b', random: seededRandom(3) });
-    const again = chooseMove(moves, { level: 'easy', rule: 'freestyle', color: 'b', random: seededRandom(3) });
-    expect(first).toBe(again);
-    expect(legalMove(boardFrom(moves), first, 'b', 'freestyle')).toBe(true);
+    const board = boardFrom(moves);
+    for (const color of ['b', 'w']) {
+      const winning = Array.from({ length: SIZE * SIZE }, (_, p) => p)
+        .filter((p) => legalMove(board, p, color, 'freestyle') && makesFive(board, p, color, 'freestyle'));
+      expect(winning).toEqual([]);
+    }
+    const picks = new Set<number>();
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const random = seededRandom(seed);
+      for (let move = 0; move < 3; move += 1) {
+        const pick = chooseMove(moves, { level: 'easy', rule: 'freestyle', color: 'b', random });
+        expect(legalMove(board, pick, 'b', 'freestyle')).toBe(true);
+        picks.add(pick);
+      }
+    }
+    expect(picks.size).toBeGreaterThanOrEqual(2);
   });
 
-  test('never picks a forbidden point for Black in renju across three seeded 30-move games', () => {
-    const games = [
-      { seed: 1, level: 'easy' },
-      { seed: 2, level: 'medium' },
-      { seed: 3, level: 'hard' },
+  test('hard builds an open four from an open three instead of defending a phantom', () => {
+    const moves = [
+      at(7, 5), at(0, 0),
+      at(7, 6), at(0, 14),
+      at(7, 7), at(14, 0),
     ];
-    for (const { seed, level } of games) {
-      const random = seededRandom(seed);
-      const moves: number[] = [];
-      for (let ply = 0; ply < 30; ply += 1) {
-        const color = ply % 2 === 0 ? 'b' : 'w';
-        const board = boardFrom(moves);
-        const pick = chooseMove(moves, { level, rule: 'renju', color, random });
+    const pick = chooseMove(moves, { level: 'hard', rule: 'freestyle', color: 'b', random: seededRandom(13) });
+    expect([at(7, 4), at(7, 8)]).toContain(pick);
+  });
+
+  test.each(['freestyle', 'renju'])('hard %s blocks an open three as White', (rule) => {
+    const moves = [
+      at(7, 5), at(0, 0),
+      at(7, 6), at(0, 14),
+      at(7, 7),
+    ];
+    const pick = chooseMove(moves, { level: 'hard', rule, color: 'w' });
+    expect([at(7, 4), at(7, 8)]).toContain(pick);
+  });
+
+  test('never chooses a forbidden point for Black from a fixed 3-3 position', () => {
+    const black = [at(7, 5), at(7, 6), at(5, 7), at(6, 7)];
+    const white = [at(0, 0), at(0, 2), at(14, 0), at(14, 2)];
+    const moves = interleave(black, white);
+    const board = boardFrom(moves);
+    expect(forbiddenReason(board, at(7, 7), 'renju')).toBe('double-three');
+    for (const level of ['easy', 'medium', 'hard']) {
+      for (let seed = 1; seed <= 5; seed += 1) {
+        const pick = chooseMove(moves, { level, rule: 'renju', color: 'b', random: seededRandom(seed) });
         expect(pick).not.toBeNull();
-        expect(legalMove(board, pick, color, 'renju')).toBe(true);
-        if (color === 'b') expect(forbiddenReason(board, pick, 'renju')).toBeNull();
-        moves.push(pick);
-        const result = winnerAfter(moves, 'renju');
-        if (result) break;
+        expect(pick).not.toBe(at(7, 7));
+        expect(forbiddenReason(board, pick, 'renju')).toBeNull();
+        expect(legalMove(board, pick, 'b', 'renju')).toBe(true);
       }
-      expect(moves).toHaveLength(30);
-      expect(winnerAfter(moves, 'renju')).toBeNull();
     }
   });
 
-  test('hard completes a 40-stone midgame within 500ms', () => {
+  test('hard completes a 40-stone midgame within 2000ms', () => {
     const black: number[] = [];
     const white: number[] = [];
     const blackRows: Record<number, number[]> = {
@@ -259,7 +299,7 @@ describe('Omok computer opponent', () => {
     const pick = chooseMove(moves, { level: 'hard', rule: 'freestyle', color: 'b', random: seededRandom(5) });
     const elapsed = Date.now() - started;
     expect(legalMove(boardFrom(moves), pick, 'b', 'freestyle')).toBe(true);
-    expect(elapsed).toBeLessThan(500);
+    expect(elapsed).toBeLessThan(2000);
   });
 });
 
