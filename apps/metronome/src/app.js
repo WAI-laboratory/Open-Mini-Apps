@@ -19,6 +19,7 @@ let activeBeat = -1;
 let starting = false;
 let awake = false;
 let wakeLock = null;
+let howtoOpen = false;
 
 const clicker = createClicker();
 const root = document.getElementById('app');
@@ -30,6 +31,11 @@ let beatNodes = [];
 
 function saveSettings() {
   store.set('settings', settings).catch(() => {});
+}
+
+function announceBpm() {
+  const live = document.getElementById('bpm-live');
+  if (live) live.textContent = `${settings.bpm} BPM`;
 }
 
 function setAwake(on) {
@@ -74,12 +80,18 @@ function setAwake(on) {
 function updatePlayButton() {
   if (!playButtonNode) return;
   playButtonNode.textContent = engine.playing ? t('stop') : t('start');
-  playButtonNode.setAttribute('aria-pressed', String(engine.playing));
+  playButtonNode.classList.toggle('playing', engine.playing);
 }
 
 function updateActiveBeat() {
   beatNodes.forEach((node, index) => {
-    node.classList.toggle('active', index === activeBeat);
+    if (index === activeBeat) {
+      node.classList.remove('active');
+      void node.offsetWidth;
+      node.classList.add('active');
+    } else {
+      node.classList.remove('active');
+    }
   });
 }
 
@@ -103,6 +115,7 @@ const engine = createEngine({
 
 function adjustBpm(delta) {
   settings = cleanSettings({ ...settings, bpm: settings.bpm + delta });
+  announceBpm();
   saveSettings();
   draw();
 }
@@ -119,6 +132,7 @@ function tap() {
   taps = result.taps;
   if (result.bpm === null) return;
   settings = cleanSettings({ ...settings, bpm: result.bpm });
+  announceBpm();
   saveSettings();
   draw();
 }
@@ -144,11 +158,12 @@ async function togglePlay() {
 }
 
 function draw() {
+  const focusKey = document.activeElement?.dataset?.key;
   bpmValueNode = null;
   playButtonNode = null;
   beatNodes = [];
 
-  const bpmValue = h('span', { class: 'bpm-value', 'aria-live': 'polite' }, String(settings.bpm));
+  const bpmValue = h('span', { class: 'bpm-value' }, String(settings.bpm));
   bpmValueNode = bpmValue;
 
   const slider = h('input', {
@@ -158,6 +173,7 @@ function draw() {
     max: BPM_MAX,
     step: 1,
     value: settings.bpm,
+    'data-key': 'slider',
     'aria-label': t('tempo'),
     oninput: (event) => {
       settings = cleanSettings({ ...settings, bpm: Number(event.target.value) });
@@ -165,6 +181,7 @@ function draw() {
     },
     onchange: (event) => {
       settings = cleanSettings({ ...settings, bpm: Number(event.target.value) });
+      announceBpm();
       saveSettings();
       draw();
     },
@@ -174,8 +191,8 @@ function draw() {
     'button',
     {
       type: 'button',
-      class: 'mk-button block play-button',
-      'aria-pressed': String(engine.playing),
+      class: `mk-button block play-button${engine.playing ? ' playing' : ''}`,
+      'data-key': 'play',
       onclick: togglePlay,
     },
     engine.playing ? t('stop') : t('start'),
@@ -189,6 +206,7 @@ function draw() {
       {
         type: 'button',
         class: `beat-dot level-${level}${index === activeBeat ? ' active' : ''}`,
+        'data-key': `beat-${index}`,
         'aria-label': t('beatLabel', { n: index + 1, level: t(LEVEL_KEYS[level]) }),
         onclick: () => {
           const accents = settings.accents.map((value, position) =>
@@ -218,6 +236,7 @@ function draw() {
   );
   subdivisionRow.querySelectorAll('button').forEach((button, index) => {
     button.setAttribute('aria-label', t(`sub${SUBDIVISIONS[index]}`));
+    button.setAttribute('data-key', `sub-${SUBDIVISIONS[index]}`);
   });
 
   render(
@@ -236,6 +255,7 @@ function draw() {
           {
             type: 'button',
             class: 'round-button',
+            'data-key': 'slower',
             'aria-label': t('slower'),
             disabled: settings.bpm <= BPM_MIN,
             onclick: () => adjustBpm(-1),
@@ -248,6 +268,7 @@ function draw() {
           {
             type: 'button',
             class: 'round-button',
+            'data-key': 'faster',
             'aria-label': t('faster'),
             disabled: settings.bpm >= BPM_MAX,
             onclick: () => adjustBpm(1),
@@ -257,7 +278,7 @@ function draw() {
       ),
       h(
         'button',
-        { type: 'button', class: 'mk-button secondary block tap-button', onclick: tap },
+        { type: 'button', class: 'mk-button secondary block tap-button', 'data-key': 'tap', onclick: tap },
         t('tap'),
       ),
       h('p', { class: 'tap-hint' }, t('tapHint')),
@@ -284,6 +305,7 @@ function draw() {
             {
               type: 'button',
               class: 'round-button small',
+              'data-key': 'fewer',
               'aria-label': t('fewerBeats'),
               disabled: settings.beats <= BEATS_MIN,
               onclick: () => changeBeats(-1),
@@ -296,6 +318,7 @@ function draw() {
             {
               type: 'button',
               class: 'round-button small',
+              'data-key': 'more',
               'aria-label': t('moreBeats'),
               disabled: settings.beats >= BEATS_MAX,
               onclick: () => changeBeats(1),
@@ -313,7 +336,13 @@ function draw() {
     ),
     h(
       'details',
-      { class: 'mk-card howto-card' },
+      {
+        class: 'mk-card howto-card',
+        open: howtoOpen,
+        ontoggle: (event) => {
+          howtoOpen = event.target.open;
+        },
+      },
       h('summary', null, t('howTo')),
       h('p', null, t('howTo1')),
       h('p', null, t('howTo2')),
@@ -321,6 +350,7 @@ function draw() {
       h('p', null, t('howTo4')),
     ),
   );
+  root.querySelector(`[data-key="${focusKey}"]`)?.focus({ preventScroll: true });
 }
 
 document.addEventListener('visibilitychange', () => {

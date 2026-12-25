@@ -102,11 +102,11 @@
 
 .play-button {
   min-height: 56px;
-  margin: 14px 0;
+  margin: 14px 0 0;
   font-size: 1.05rem;
 }
 
-.play-button[aria-pressed='true'] {
+.play-button.playing {
   background: var(--ink);
   color: var(--surface);
 }
