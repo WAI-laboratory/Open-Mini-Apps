@@ -1,0 +1,68 @@
+{
+  "id": "com.sobabear.omok",
+  "slug": "omok",
+  "version": "1.0.0",
+  "name": {
+    "en": "Omok",
+    "ko": "오목"
+  },
+  "subtitle": {
+    "en": "Five in a row against the computer or a friend",
+    "ko": "컴퓨터나 친구와 두는 오목"
+  },
+  "description": {
+    "en": "A classic 15 × 15 Omok board for anyone who wants a quick five-in-a-row game against the computer or a friend on one phone. Play freestyle or renju, where Black cannot make an overline, double-three, or double-four. Tap a point once to preview a stone and again to place it, take back a mistake, and copy the result. It saves your game and record on the device and works fully offline with no ads or accounts.",
+    "ko": "컴퓨터나 친구와 한 휴대폰으로 빠르게 오목 한 판을 두고 싶은 사람을 위한 15×15 오목판이에요. 자유 오목과 렌주를 지원하며, 렌주에서는 흑이 장목(6목 이상), 쌍삼(3-3), 쌍사(4-4)를 만들 수 없어요. 교차점을 한 번 탭하면 미리 보기가 뜨고 다시 탭하면 돌을 놓으며, 수를 무르고 결과를 복사할 수 있어요. 진행 중인 게임과 전적은 기기에 저장되고 광고나 계정 없이 오프라인으로 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release: freestyle and renju on a 15 × 15 board, three computer levels or two players on one phone, take back, and a saved record.",
+    "ko": "첫 출시: 15 × 15 판의 자유룰과 렌주룰, 컴퓨터 세 단계 또는 한 폰으로 두 사람 대전, 무르기, 전적 저장."
+  },
+  "category": "games",
+  "tags": [
+    "gomoku",
+    "five in a row",
+    "renju",
+    "omok",
+    "board game",
+    "two player",
+    "오목",
+    "렌주",
+    "보드게임",
+    "2인용"
+  ],
+  "icon": {
+    "symbol": "circle.lefthalf.filled",
+    "tint": "#8A5A24",
+    "url": "apps/com.sobabear.omok/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.omok/1.0.0/screenshots/1-play.webp",
+    "apps/com.sobabear.omok/1.0.0/screenshots/2-win.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/omok",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your game in progress, settings and record are stored only on this device. The app makes no network requests.",
+      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-25T07:04:36.790Z",
+  "package": {
+    "url": "apps/com.sobabear.omok/1.0.0/package.zip",
+    "size": 22658,
+    "sha256": "55d9e0ae062ecb1f6d11560dfcee51e152dd4860c463824358d6a97dde3be16d",
+    "unpackedSize": 61519,
+    "files": 12
+  },
+  "webUrl": "apps/com.sobabear.omok/1.0.0/web/index.html"
+}

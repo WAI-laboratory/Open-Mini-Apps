@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 49,
-    "contentSha256": "4e3eaabd02b2a4b45b0948815e8c615e93f5fc2f76607c27c1ad3c26e81b77ed"
+    "sequence": 50,
+    "contentSha256": "4075170be8114d1f68e6caa1d1e3ae7b5b128c46a2777ed45d6bb8854630c3b6"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -5805,6 +5805,56 @@
             "strings.js": "b89df2ba5476fcd5b6fbf9700f93502aeed30fc8062e893d2a7a6e5f16c1340a"
           },
           "icon": "apps/com.sobabear.binarypuzzle/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.omok": {
+      "slug": "omok",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-25T07:04:36.790Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.omok",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: freestyle and renju on a 15 × 15 board, three computer levels or two players on one phone, take back, and a saved record.",
+            "ko": "첫 출시: 15 × 15 판의 자유룰과 렌주룰, 컴퓨터 세 단계 또는 한 폰으로 두 사람 대전, 무르기, 전적 저장."
+          },
+          "screenshots": [
+            "apps/com.sobabear.omok/1.0.0/screenshots/1-play.webp",
+            "apps/com.sobabear.omok/1.0.0/screenshots/2-win.webp"
+          ],
+          "package": {
+            "size": 22658,
+            "sha256": "55d9e0ae062ecb1f6d11560dfcee51e152dd4860c463824358d6a97dde3be16d",
+            "unpackedSize": 61519,
+            "files": 12
+          },
+          "fileHashes": {
+            "ai.js": "be015bd9f06b61abdf6dbdce914f234e138341598fa6693db180d957b8031272",
+            "app.css": "8f68b27aecf4da64b6c72da039be8aa379c066dd33c5cb9e166982fe4117d671",
+            "app.js": "a3596137cf0aaa238ff3fb44d85e6ceae23aaf930f43e9b90031a9c492ea9424",
+            "game.js": "11da18d2002797b878296f3460d087c69c52608b43056f0e8cadc389026c315f",
+            "icon.svg": "1486ac5c387f345ea36146eaaddfb4f22dbc6bccb476133620314429fb18cc5f",
+            "index.html": "8defc8fdad21e8b0b2de1f0049d4dbe8a19d5902e4c0b256b710d006cb9844db",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2f0742667ae0c2baf7cfb753c9e84d4bbfc23d5bd9b058b6b950a8086b5b9439",
+            "omok.js": "b14071674a9b71b45055654d17a831ef2c9d7380f7c36d81fc5c8699bb37088f",
+            "strings.js": "bee7b93edef165c67f9a7d661ed0f0c9ba3eaeadff793b2f0d7565f266c56aea"
+          },
+          "icon": "apps/com.sobabear.omok/1.0.0/web/icon.svg"
         }
       ]
     }
