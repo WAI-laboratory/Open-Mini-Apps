@@ -295,6 +295,7 @@ function paint() {
   else if (fresh) statusText = t('guide');
   else statusText = t('progress', { n: game.values.filter(Boolean).length, total: n * n });
   status.textContent = statusText;
+  status.hidden = solved;
   status.classList.toggle('solved', solved);
   status.classList.toggle('warning', !solved && clashes.size > 0);
   resultCard.hidden = !solved;

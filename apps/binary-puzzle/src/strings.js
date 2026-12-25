@@ -69,7 +69,7 @@ export const STRINGS = {
     givenSuffix: '{content}, 주어진 칸',
     breakSuffix: '{content}, 규칙 위반',
     howToPlay: '게임 방법',
-    ruleTap: '칸을 탭하면 빈칸, 채운 원, 빈 원 순서로 바뀌어요.',
+    ruleTap: '칸을 탭하면 빈칸, 채운 원, 고리 순서로 바뀌어요.',
     ruleFill: '모든 칸을 두 색 중 하나로 채워요.',
     ruleTriple: '가로나 세로로 같은 색이 셋 연속되면 안 돼요.',
     ruleBalance: '각 행과 열에 두 색이 같은 수만큼 들어가야 해요.',
