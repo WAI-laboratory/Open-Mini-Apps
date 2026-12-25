@@ -35,6 +35,7 @@ const status = h('p', { class: 'status', role: 'status', 'aria-live': 'polite' }
 const undoButton = button(t('undo'), takeBack);
 const hintButton = button(t('hint'), revealHint);
 const newButton = button(t('newPuzzle'), choosePuzzle, 'action primary');
+const actionsBar = h('div', { class: 'actions', role: 'group', 'aria-label': t('tools') }, undoButton, hintButton, newButton);
 const resultTitle = h('h2');
 const resultDetail = h('p');
 const resultCard = h('section', { class: 'mk-card result', hidden: true },
@@ -90,7 +91,7 @@ render(document.getElementById('app'),
     status,
     boardHolder,
     resultCard,
-    h('div', { class: 'actions', role: 'group', 'aria-label': t('tools') }, undoButton, hintButton, newButton),
+    actionsBar,
     h('details', { class: 'rules' },
       h('summary', null, t('howToPlay')),
       h('ul', null,
@@ -288,7 +289,7 @@ function paint() {
   bestValue.lastElementChild.textContent = best == null ? t('noBest') : formatTime(best);
   paintTime();
   let statusText;
-  if (solved) statusText = t('solved');
+  if (solved) statusText = '';
   else if (notice) statusText = notice;
   else if (clashes.size) statusText = t('conflict');
   else if (fresh) statusText = t('guide');
@@ -297,6 +298,8 @@ function paint() {
   status.classList.toggle('solved', solved);
   status.classList.toggle('warning', !solved && clashes.size > 0);
   resultCard.hidden = !solved;
+  newButton.hidden = solved;
+  actionsBar.classList.toggle('two', solved);
   if (solved) {
     resultTitle.textContent = t('solved');
     const time = formatTime(game.elapsedMs);

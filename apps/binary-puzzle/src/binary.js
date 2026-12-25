@@ -1,7 +1,7 @@
 export const SIZES = { easy: 6, medium: 8, hard: 10 };
 export const LEVELS = Object.keys(SIZES);
 
-const RATIOS = { easy: 0.5, medium: 0.4, hard: 0.35 };
+export const RATIOS = { easy: 0.5, medium: 0.4, hard: 0.35 };
 const COLORS = [1, 2];
 const HISTORY_LIMIT = 100;
 
@@ -127,6 +127,19 @@ function fits(values, n, cell, value) {
   return true;
 }
 
+/** After a placement: if the cell's row or column just became full, it must differ from every other full row or column. */
+function lineUnique(values, n, cell) {
+  const row = Math.floor(cell / n);
+  const column = cell % n;
+  const rowAt = (r, i) => values[r * n + i];
+  const colAt = (c, i) => values[i * n + c];
+  const full = (at, k) => { for (let i = 0; i < n; i += 1) if (!at(k, i)) return false; return true; };
+  const same = (at, a, b) => { for (let i = 0; i < n; i += 1) if (at(a, i) !== at(b, i)) return false; return true; };
+  if (full(rowAt, row)) for (let r = 0; r < n; r += 1) if (r !== row && full(rowAt, r) && same(rowAt, r, row)) return false;
+  if (full(colAt, column)) for (let c = 0; c < n; c += 1) if (c !== column && full(colAt, c) && same(colAt, c, column)) return false;
+  return true;
+}
+
 /**
  * Backtracking solver. Fills empty cells in row-major order with only values
  * that keep the board valid, and stops once `limit` solutions are found.
@@ -151,7 +164,7 @@ export function solve(puzzle, n, limit = 1, random) {
     for (const value of options) {
       if (fits(values, n, cell, value)) {
         values[cell] = value;
-        if (violations(values, n).size === 0) {
+        if (lineUnique(values, n, cell)) {
           search(cell + 1);
           if (count >= limit) {
             values[cell] = 0;
@@ -260,7 +273,13 @@ export function cleanGame(raw) {
   const n = SIZES[raw.level];
   if (raw.n !== n) return null;
   const total = n * n;
-  const isBoard = (list, valid) => Array.isArray(list) && list.length === total && list.every(valid);
+  const isBoard = (list, valid) => {
+    if (!Array.isArray(list) || list.length !== total) return false;
+    for (let i = 0; i < total; i += 1) {
+      if (!valid(list[i])) return false;
+    }
+    return true;
+  };
   if (!isBoard(raw.solution, isFilled) || countSolutions(raw.solution, n) !== 1) return null;
   if (!isBoard(raw.givens, isColor) || !isBoard(raw.values, isColor)) return null;
   for (let cell = 0; cell < total; cell += 1) {

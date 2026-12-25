@@ -11,7 +11,7 @@
   --on-accent: #ffffff;
   --color-a: #3a36a3;
   --color-b: #94500a;
-  --given-bg: #e3e6f3;
+  --given-bg: #c4c9e3;
   --active: #d6d9ff;
   --danger: #a1241b;
   --danger-bg: #fbe9e6;
@@ -33,7 +33,7 @@
     --on-accent: #17153a;
     --color-a: #a6a3ff;
     --color-b: #f0b25a;
-    --given-bg: #282c45;
+    --given-bg: #3a416b;
     --active: #3a3f72;
     --danger: #ff9f94;
     --danger-bg: #3a2228;
@@ -210,6 +210,14 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
+}
+
+.actions.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.action[hidden] {
+  display: none;
 }
 
 .action {

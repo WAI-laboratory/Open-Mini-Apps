@@ -1,8 +1,6 @@
 import {
-  LEVELS, SIZES, cleanBestTimes, cleanGame, countSolutions, hintCell, isSolved, newGame, play, solve, undo, violations,
+  LEVELS, RATIOS, SIZES, cleanBestTimes, cleanGame, countSolutions, hintCell, isSolved, newGame, play, solve, undo, violations,
 } from '../../apps/binary-puzzle/src/binary.js';
-
-const RATIOS: Record<string, number> = { easy: 0.5, medium: 0.4, hard: 0.35 };
 
 function seededRandom(seed: number) {
   return () => {
@@ -15,6 +13,24 @@ function sorted(set: Set<number>) {
   return [...set].sort((a, b) => a - b);
 }
 
+function referenceCount(puzzle: number[], n: number, limit = 2) {
+  const values = [...puzzle];
+  let count = 0;
+  const go = (start: number) => {
+    if (count >= limit) return;
+    let cell = start;
+    while (cell < values.length && values[cell]) cell += 1;
+    if (cell === values.length) { count += 1; return; }
+    for (const v of [1, 2]) {
+      values[cell] = v;
+      if (violations(values, n).size === 0) go(cell + 1);
+      values[cell] = 0;
+    }
+  };
+  if (violations(values, n).size === 0) go(0);
+  return count;
+}
+
 describe('Binary Puzzle generation', () => {
   test.each(LEVELS)('%s puzzles target the clue ratio and have one solution', (level) => {
     for (const seed of [17, 42, 91]) {
@@ -22,7 +38,7 @@ describe('Binary Puzzle generation', () => {
       const n = SIZES[level as keyof typeof SIZES];
       expect(game.level).toBe(level);
       expect(game.n).toBe(n);
-      expect(game.givens.filter(Boolean)).toHaveLength(Math.round(n * n * RATIOS[level]));
+      expect(game.givens.filter(Boolean)).toHaveLength(Math.round(n * n * RATIOS[level as keyof typeof RATIOS]));
       expect(countSolutions(game.givens, n)).toBe(1);
       expect(game.givens.every((value: number, cell: number) => !value || value === game.solution[cell])).toBe(true);
       expect(violations(game.solution, n).size).toBe(0);
@@ -56,6 +72,18 @@ describe('Binary Puzzle generation', () => {
       expect(performance.now() - start).toBeLessThan(1000);
       expect(game.n).toBe(10);
       expect(countSolutions(game.givens, game.n)).toBe(1);
+    }
+  });
+
+  test('fast solver matches the reference solver on partial boards', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const game = newGame(seed % 2 ? 'easy' : 'medium', seededRandom(seed));
+      const partial = [...game.solution];
+      const blank = seededRandom(seed * 7);
+      for (let cell = 0; cell < partial.length; cell += 1) {
+        if (blank() < 0.55) partial[cell] = 0;
+      }
+      expect(countSolutions(partial, game.n)).toBe(referenceCount(partial, game.n));
     }
   });
 });
@@ -175,6 +203,9 @@ describe('Binary Puzzle progress', () => {
     expect(cleanGame({ ...played, n: 8 })).toBeNull();
     expect(cleanGame({ ...played, givens: played.givens.slice(1) })).toBeNull();
     expect(cleanGame({ ...played, values: played.values.map((value: number, index: number) => (index === cell ? 3 : value)) })).toBeNull();
+    const withHole = [...played.values];
+    Reflect.deleteProperty(withHole, cell);
+    expect(cleanGame({ ...played, values: withHole })).toBeNull();
     expect(cleanGame({ ...played, givens: [...game.solution] })).toBeNull();
     expect(cleanBestTimes({ easy: 1200, hard: -1 })).toEqual({ easy: 1200, medium: null, hard: null });
     expect(cleanBestTimes(undefined)).toEqual({ easy: null, medium: null, hard: null });
