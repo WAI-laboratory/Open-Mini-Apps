@@ -9,7 +9,10 @@
     "en": "For students and anyone brushing up on world geography before a trip: identify highlighted countries on a world map by name, or name the capital of a country from four choices. Filter by continent, review missed countries first, and keep best scores offline with no ads or account.",
     "ko": "학생과 여행 전에 세계 지리를 익히려는 사람을 위한 앱입니다. 세계 지도에서 강조된 나라의 이름을 맞히거나, 카드에 나온 나라의 수도를 네 가지 보기에서 고르세요. 대륙별로 범위를 좁히고, 틀린 나라는 다음 판에 먼저 복습하며, 광고와 계정 없이 오프라인에서 최고 점수를 이 기기에 저장합니다."
   },
-  "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
+  "releaseNotes": {
+    "en": "First release: name the highlighted country on the map or pick its capital, for 166 countries by continent, with your best scores saved.",
+    "ko": "첫 출시: 지도에 강조된 나라 이름이나 수도를 맞히는 퀴즈. 166개국을 대륙별로 풀고 최고 점수를 저장해요."
+  },
   "category": "education",
   "tags": [
     "geography",
@@ -39,5 +42,5 @@
       "ko": "점수와 진행 상황은 이 기기에만 저장됩니다. 계정, 광고, 추적이 없습니다."
     }
   },
-  "status": "draft"
+  "status": "published"
 }

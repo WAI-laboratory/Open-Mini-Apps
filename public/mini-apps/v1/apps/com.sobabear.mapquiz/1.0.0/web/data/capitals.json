@@ -1,0 +1,666 @@
+{
+  "AE": {
+    "en": "Abu Dhabi",
+    "ko": "아부다비"
+  },
+  "AF": {
+    "en": "Kabul",
+    "ko": "카불"
+  },
+  "AL": {
+    "en": "Tirana",
+    "ko": "티라나"
+  },
+  "AM": {
+    "en": "Yerevan",
+    "ko": "예레반"
+  },
+  "AO": {
+    "en": "Luanda",
+    "ko": "루안다"
+  },
+  "AR": {
+    "en": "Buenos Aires",
+    "ko": "부에노스아이레스"
+  },
+  "AT": {
+    "en": "Vienna",
+    "ko": "빈"
+  },
+  "AU": {
+    "en": "Canberra",
+    "ko": "캔버라"
+  },
+  "AZ": {
+    "en": "Baku",
+    "ko": "바쿠"
+  },
+  "BA": {
+    "en": "Sarajevo",
+    "ko": "사라예보"
+  },
+  "BD": {
+    "en": "Dhaka",
+    "ko": "다카"
+  },
+  "BE": {
+    "en": "Brussels",
+    "ko": "브뤼셀"
+  },
+  "BF": {
+    "en": "Ouagadougou",
+    "ko": "와가두구"
+  },
+  "BG": {
+    "en": "Sofia",
+    "ko": "소피아"
+  },
+  "BI": {
+    "en": "Bujumbura",
+    "ko": "부줌부라"
+  },
+  "BJ": {
+    "en": "Porto-Novo",
+    "ko": "포르토노보"
+  },
+  "BN": {
+    "en": "Bandar Seri Begawan",
+    "ko": "반다르스리브가완"
+  },
+  "BO": {
+    "en": "Sucre",
+    "ko": "수크레"
+  },
+  "BR": {
+    "en": "Brasília",
+    "ko": "브라질리아"
+  },
+  "BS": {
+    "en": "Nassau",
+    "ko": "나소"
+  },
+  "BT": {
+    "en": "Thimphu",
+    "ko": "팀부"
+  },
+  "BW": {
+    "en": "Gaborone",
+    "ko": "가보로네"
+  },
+  "BY": {
+    "en": "Minsk",
+    "ko": "민스크"
+  },
+  "BZ": {
+    "en": "Belmopan",
+    "ko": "벨모판"
+  },
+  "CA": {
+    "en": "Ottawa",
+    "ko": "오타와"
+  },
+  "CD": {
+    "en": "Kinshasa",
+    "ko": "킨샤사"
+  },
+  "CF": {
+    "en": "Bangui",
+    "ko": "방기"
+  },
+  "CG": {
+    "en": "Brazzaville",
+    "ko": "브라자빌"
+  },
+  "CH": {
+    "en": "Bern",
+    "ko": "베른"
+  },
+  "CI": {
+    "en": "Yamoussoukro",
+    "ko": "야무수크로"
+  },
+  "CL": {
+    "en": "Santiago",
+    "ko": "산티아고"
+  },
+  "CM": {
+    "en": "Yaoundé",
+    "ko": "야운데"
+  },
+  "CN": {
+    "en": "Beijing",
+    "ko": "베이징"
+  },
+  "CO": {
+    "en": "Bogotá",
+    "ko": "보고타"
+  },
+  "CR": {
+    "en": "San José",
+    "ko": "산호세"
+  },
+  "CU": {
+    "en": "Havana",
+    "ko": "아바나"
+  },
+  "CY": {
+    "en": "Nicosia",
+    "ko": "니코시아"
+  },
+  "CZ": {
+    "en": "Prague",
+    "ko": "프라하"
+  },
+  "DE": {
+    "en": "Berlin",
+    "ko": "베를린"
+  },
+  "DJ": {
+    "en": "Djibouti",
+    "ko": "지부티"
+  },
+  "DK": {
+    "en": "Copenhagen",
+    "ko": "코펜하겐"
+  },
+  "DO": {
+    "en": "Santo Domingo",
+    "ko": "산토도밍고"
+  },
+  "DZ": {
+    "en": "Algiers",
+    "ko": "알제"
+  },
+  "EC": {
+    "en": "Quito",
+    "ko": "키토"
+  },
+  "EE": {
+    "en": "Tallinn",
+    "ko": "탈린"
+  },
+  "EG": {
+    "en": "Cairo",
+    "ko": "카이로"
+  },
+  "ER": {
+    "en": "Asmara",
+    "ko": "아스마라"
+  },
+  "ES": {
+    "en": "Madrid",
+    "ko": "마드리드"
+  },
+  "ET": {
+    "en": "Addis Ababa",
+    "ko": "아디스아바바"
+  },
+  "FI": {
+    "en": "Helsinki",
+    "ko": "헬싱키"
+  },
+  "FJ": {
+    "en": "Suva",
+    "ko": "수바"
+  },
+  "FR": {
+    "en": "Paris",
+    "ko": "파리"
+  },
+  "GA": {
+    "en": "Libreville",
+    "ko": "리브르빌"
+  },
+  "GB": {
+    "en": "London",
+    "ko": "런던"
+  },
+  "GE": {
+    "en": "Tbilisi",
+    "ko": "트빌리시"
+  },
+  "GH": {
+    "en": "Accra",
+    "ko": "아크라"
+  },
+  "GM": {
+    "en": "Banjul",
+    "ko": "반줄"
+  },
+  "GN": {
+    "en": "Conakry",
+    "ko": "코나크리"
+  },
+  "GQ": {
+    "en": "Malabo",
+    "ko": "말라보"
+  },
+  "GR": {
+    "en": "Athens",
+    "ko": "아테네"
+  },
+  "GT": {
+    "en": "Guatemala City",
+    "ko": "과테말라시티"
+  },
+  "GW": {
+    "en": "Bissau",
+    "ko": "비사우"
+  },
+  "GY": {
+    "en": "Georgetown",
+    "ko": "조지타운"
+  },
+  "HN": {
+    "en": "Tegucigalpa",
+    "ko": "테구시갈파"
+  },
+  "HR": {
+    "en": "Zagreb",
+    "ko": "자그레브"
+  },
+  "HT": {
+    "en": "Port-au-Prince",
+    "ko": "포르토프랭스"
+  },
+  "HU": {
+    "en": "Budapest",
+    "ko": "부다페스트"
+  },
+  "ID": {
+    "en": "Jakarta",
+    "ko": "자카르타"
+  },
+  "IE": {
+    "en": "Dublin",
+    "ko": "더블린"
+  },
+  "IL": {
+    "en": "Jerusalem",
+    "ko": "예루살렘"
+  },
+  "IN": {
+    "en": "New Delhi",
+    "ko": "뉴델리"
+  },
+  "IQ": {
+    "en": "Baghdad",
+    "ko": "바그다드"
+  },
+  "IR": {
+    "en": "Tehran",
+    "ko": "테헤란"
+  },
+  "IS": {
+    "en": "Reykjavík",
+    "ko": "레이캬비크"
+  },
+  "IT": {
+    "en": "Rome",
+    "ko": "로마"
+  },
+  "JM": {
+    "en": "Kingston",
+    "ko": "킹스턴"
+  },
+  "JO": {
+    "en": "Amman",
+    "ko": "암만"
+  },
+  "JP": {
+    "en": "Tokyo",
+    "ko": "도쿄"
+  },
+  "KE": {
+    "en": "Nairobi",
+    "ko": "나이로비"
+  },
+  "KG": {
+    "en": "Bishkek",
+    "ko": "비슈케크"
+  },
+  "KH": {
+    "en": "Phnom Penh",
+    "ko": "프놈펜"
+  },
+  "KP": {
+    "en": "Pyongyang",
+    "ko": "평양"
+  },
+  "KR": {
+    "en": "Seoul",
+    "ko": "서울"
+  },
+  "KW": {
+    "en": "Kuwait City",
+    "ko": "쿠웨이트시티"
+  },
+  "KZ": {
+    "en": "Astana",
+    "ko": "아스타나"
+  },
+  "LA": {
+    "en": "Vientiane",
+    "ko": "비엔티안"
+  },
+  "LB": {
+    "en": "Beirut",
+    "ko": "베이루트"
+  },
+  "LK": {
+    "en": "Sri Jayawardenepura Kotte",
+    "ko": "스리자야와르데네푸라코테"
+  },
+  "LR": {
+    "en": "Monrovia",
+    "ko": "몬로비아"
+  },
+  "LS": {
+    "en": "Maseru",
+    "ko": "마세루"
+  },
+  "LT": {
+    "en": "Vilnius",
+    "ko": "빌뉴스"
+  },
+  "LU": {
+    "en": "Luxembourg",
+    "ko": "룩셈부르크"
+  },
+  "LV": {
+    "en": "Riga",
+    "ko": "리가"
+  },
+  "LY": {
+    "en": "Tripoli",
+    "ko": "트리폴리"
+  },
+  "MA": {
+    "en": "Rabat",
+    "ko": "라바트"
+  },
+  "MD": {
+    "en": "Chișinău",
+    "ko": "키시너우"
+  },
+  "ME": {
+    "en": "Podgorica",
+    "ko": "포드고리차"
+  },
+  "MG": {
+    "en": "Antananarivo",
+    "ko": "안타나나리보"
+  },
+  "MK": {
+    "en": "Skopje",
+    "ko": "스코페"
+  },
+  "ML": {
+    "en": "Bamako",
+    "ko": "바마코"
+  },
+  "MM": {
+    "en": "Naypyidaw",
+    "ko": "네피도"
+  },
+  "MN": {
+    "en": "Ulaanbaatar",
+    "ko": "울란바토르"
+  },
+  "MR": {
+    "en": "Nouakchott",
+    "ko": "누악쇼트"
+  },
+  "MW": {
+    "en": "Lilongwe",
+    "ko": "릴롱궤"
+  },
+  "MX": {
+    "en": "Mexico City",
+    "ko": "멕시코시티"
+  },
+  "MY": {
+    "en": "Kuala Lumpur",
+    "ko": "쿠알라룸푸르"
+  },
+  "MZ": {
+    "en": "Maputo",
+    "ko": "마푸투"
+  },
+  "NA": {
+    "en": "Windhoek",
+    "ko": "빈트후크"
+  },
+  "NE": {
+    "en": "Niamey",
+    "ko": "니아메"
+  },
+  "NG": {
+    "en": "Abuja",
+    "ko": "아부자"
+  },
+  "NI": {
+    "en": "Managua",
+    "ko": "마나과"
+  },
+  "NL": {
+    "en": "Amsterdam",
+    "ko": "암스테르담"
+  },
+  "NO": {
+    "en": "Oslo",
+    "ko": "오슬로"
+  },
+  "NP": {
+    "en": "Kathmandu",
+    "ko": "카트만두"
+  },
+  "NZ": {
+    "en": "Wellington",
+    "ko": "웰링턴"
+  },
+  "OM": {
+    "en": "Muscat",
+    "ko": "무스카트"
+  },
+  "PA": {
+    "en": "Panama City",
+    "ko": "파나마시티"
+  },
+  "PE": {
+    "en": "Lima",
+    "ko": "리마"
+  },
+  "PG": {
+    "en": "Port Moresby",
+    "ko": "포트모르즈비"
+  },
+  "PH": {
+    "en": "Manila",
+    "ko": "마닐라"
+  },
+  "PK": {
+    "en": "Islamabad",
+    "ko": "이슬라마바드"
+  },
+  "PL": {
+    "en": "Warsaw",
+    "ko": "바르샤바"
+  },
+  "PT": {
+    "en": "Lisbon",
+    "ko": "리스본"
+  },
+  "PY": {
+    "en": "Asunción",
+    "ko": "아순시온"
+  },
+  "QA": {
+    "en": "Doha",
+    "ko": "도하"
+  },
+  "RO": {
+    "en": "Bucharest",
+    "ko": "부쿠레슈티"
+  },
+  "RS": {
+    "en": "Belgrade",
+    "ko": "베오그라드"
+  },
+  "RU": {
+    "en": "Moscow",
+    "ko": "모스크바"
+  },
+  "RW": {
+    "en": "Kigali",
+    "ko": "키갈리"
+  },
+  "SA": {
+    "en": "Riyadh",
+    "ko": "리야드"
+  },
+  "SB": {
+    "en": "Honiara",
+    "ko": "호니아라"
+  },
+  "SD": {
+    "en": "Khartoum",
+    "ko": "하르툼"
+  },
+  "SE": {
+    "en": "Stockholm",
+    "ko": "스톡홀름"
+  },
+  "SI": {
+    "en": "Ljubljana",
+    "ko": "류블랴나"
+  },
+  "SK": {
+    "en": "Bratislava",
+    "ko": "브라티슬라바"
+  },
+  "SL": {
+    "en": "Freetown",
+    "ko": "프리타운"
+  },
+  "SN": {
+    "en": "Dakar",
+    "ko": "다카르"
+  },
+  "SO": {
+    "en": "Mogadishu",
+    "ko": "모가디슈"
+  },
+  "SR": {
+    "en": "Paramaribo",
+    "ko": "파라마리보"
+  },
+  "SS": {
+    "en": "Juba",
+    "ko": "주바"
+  },
+  "SV": {
+    "en": "San Salvador",
+    "ko": "산살바도르"
+  },
+  "SY": {
+    "en": "Damascus",
+    "ko": "다마스쿠스"
+  },
+  "SZ": {
+    "en": "Mbabane",
+    "ko": "음바바네"
+  },
+  "TD": {
+    "en": "N'Djamena",
+    "ko": "은자메나"
+  },
+  "TG": {
+    "en": "Lomé",
+    "ko": "로메"
+  },
+  "TH": {
+    "en": "Bangkok",
+    "ko": "방콕"
+  },
+  "TJ": {
+    "en": "Dushanbe",
+    "ko": "두샨베"
+  },
+  "TL": {
+    "en": "Dili",
+    "ko": "딜리"
+  },
+  "TM": {
+    "en": "Ashgabat",
+    "ko": "아시가바트"
+  },
+  "TN": {
+    "en": "Tunis",
+    "ko": "튀니스"
+  },
+  "TR": {
+    "en": "Ankara",
+    "ko": "앙카라"
+  },
+  "TT": {
+    "en": "Port-of-Spain",
+    "ko": "포트오브스페인"
+  },
+  "TW": {
+    "en": "Taipei",
+    "ko": "타이베이"
+  },
+  "TZ": {
+    "en": "Dodoma",
+    "ko": "도도마"
+  },
+  "UA": {
+    "en": "Kyiv",
+    "ko": "키이우"
+  },
+  "UG": {
+    "en": "Kampala",
+    "ko": "캄팔라"
+  },
+  "US": {
+    "en": "Washington, D.C.",
+    "ko": "워싱턴 D.C."
+  },
+  "UY": {
+    "en": "Montevideo",
+    "ko": "몬테비데오"
+  },
+  "UZ": {
+    "en": "Tashkent",
+    "ko": "타슈켄트"
+  },
+  "VE": {
+    "en": "Caracas",
+    "ko": "카라카스"
+  },
+  "VN": {
+    "en": "Hanoi",
+    "ko": "하노이"
+  },
+  "VU": {
+    "en": "Port Vila",
+    "ko": "포트빌라"
+  },
+  "YE": {
+    "en": "Sanaa",
+    "ko": "사나"
+  },
+  "ZA": {
+    "en": "Pretoria",
+    "ko": "프리토리아"
+  },
+  "ZM": {
+    "en": "Lusaka",
+    "ko": "루사카"
+  },
+  "ZW": {
+    "en": "Harare",
+    "ko": "하라레"
+  }
+}

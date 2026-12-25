@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 50,
-    "contentSha256": "4075170be8114d1f68e6caa1d1e3ae7b5b128c46a2777ed45d6bb8854630c3b6"
+    "sequence": 51,
+    "contentSha256": "7c065357c0b40bdc6370d6b9532c597fef57a5ca01ead0bd1155c82fea28aaf0"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -5855,6 +5855,59 @@
             "strings.js": "bee7b93edef165c67f9a7d661ed0f0c9ba3eaeadff793b2f0d7565f266c56aea"
           },
           "icon": "apps/com.sobabear.omok/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.mapquiz": {
+      "slug": "map-quiz",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-25T10:12:16.840Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.mapquiz",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: name the highlighted country on the map or pick its capital, for 166 countries by continent, with your best scores saved.",
+            "ko": "첫 출시: 지도에 강조된 나라 이름이나 수도를 맞히는 퀴즈. 166개국을 대륙별로 풀고 최고 점수를 저장해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.mapquiz/1.0.0/screenshots/1-map-europe-light.webp",
+            "apps/com.sobabear.mapquiz/1.0.0/screenshots/2-small-country-dark.webp",
+            "apps/com.sobabear.mapquiz/1.0.0/screenshots/3-capital-mode-light.webp",
+            "apps/com.sobabear.mapquiz/1.0.0/screenshots/4-result-dark.webp"
+          ],
+          "package": {
+            "size": 82215,
+            "sha256": "e6a6d347c822a129bb6430c031c28b5ee4d596616cf284b015beae805090c6f3",
+            "unpackedSize": 256592,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "9b7c81f5468983d2e3acd821ca6067131de203fa102ba203a15c8f7514bed98f",
+            "app.js": "079e21103d6b98588b827aaf6ed358078652e2dc474a6c9de0e0015578c5e075",
+            "data/capitals.json": "d8488c897e2a0a836c24f663a08b2a96d5a4a67591eb9b6b3bc0b74389d429b3",
+            "data/countries.json": "b9d4401fadf2f8fde327e5acfc2672dbb7f560319ecd10c1b0701436641f3f3c",
+            "icon.svg": "9c8b4de19ec719b89cbe04257948222e7d5d95e63d3afccc5806135c33e878f7",
+            "index.html": "596d490d9e0ec6077e647d61988a9fb7280964e90166d5757c09d4eecdf1c89f",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "map.js": "654461ddaab93d1843b661ff21cfb8d847f908bf93212d0419ac51905aa2abdc",
+            "miniapp.json": "4b7bd6af90a27bb1a833a8289e958ade7892117ef0847aa485ef17ee8271c09b",
+            "quiz.js": "2d62e78ea6eca2b4976bbc9c6286d5d416b1bb8583f6ea81e7b1140f546983c7",
+            "strings.js": "6351eae2682cf9ca9b3d839d37e50ef5a72dcde8c7566ae8dc560d53a60c04ba"
+          },
+          "icon": "apps/com.sobabear.mapquiz/1.0.0/web/icon.svg"
         }
       ]
     }
