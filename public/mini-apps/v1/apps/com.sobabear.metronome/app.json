@@ -1,0 +1,81 @@
+{
+  "id": "com.sobabear.metronome",
+  "slug": "metronome",
+  "version": "1.0.0",
+  "name": {
+    "en": "Metronome",
+    "ko": "메트로놈"
+  },
+  "subtitle": {
+    "en": "Tap tempo, accents and subdivisions",
+    "ko": "탭 템포, 강세, 박 쪼개기"
+  },
+  "description": {
+    "en": "For musicians and students practicing an instrument or singing: set a tempo from 30 to 300 BPM, tap along to find a song's tempo, accent or mute any beat, and add eighth-note, triplet or sixteenth-note clicks. Works offline with no ads or account, and keeps the screen on while it plays.",
+    "ko": "악기나 노래를 연습하는 사람을 위한 메트로놈입니다. 30–300 BPM으로 템포를 맞추고, 탭으로 곡의 템포를 찾고, 박마다 강세나 무음을 넣고, 8분음표·셋잇단·16분음표 클릭을 더할 수 있습니다. 오프라인에서 동작하고 광고와 계정이 없으며, 재생 중에는 화면을 켜 둡니다."
+  },
+  "releaseNotes": {
+    "en": "First release: a metronome from 30 to 300 BPM with tap tempo, accented or muted beats, and eighth-note, triplet or sixteenth-note clicks.",
+    "ko": "첫 출시: 30–300 BPM 메트로놈. 탭 템포, 박마다 강세·무음, 8분음표·셋잇단·16분음표 클릭을 지원해요."
+  },
+  "category": "utilities",
+  "tags": [
+    "metronome",
+    "tempo",
+    "bpm",
+    "tap tempo",
+    "rhythm",
+    "music practice",
+    "메트로놈",
+    "박자기",
+    "템포",
+    "박자",
+    "악기 연습"
+  ],
+  "icon": {
+    "symbol": "metronome.fill",
+    "tint": "#D97706",
+    "url": "apps/com.sobabear.metronome/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.metronome/1.0.0/screenshots/1-default-light.webp",
+    "apps/com.sobabear.metronome/1.0.0/screenshots/2-waltz-dark.webp",
+    "apps/com.sobabear.metronome/1.0.0/screenshots/3-korean-light.webp",
+    "apps/com.sobabear.metronome/1.0.0/screenshots/4-twelve-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 3,
+  "minimumHostVersion": "8.14.1",
+  "hostVersions": {
+    "openminiapp-android": "1.2.0",
+    "snapnote-ios": "8.14.1"
+  },
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
+  "network": [],
+  "permissions": [
+    "screen.keepAwake"
+  ],
+  "canonicalUrl": "https://sobabear.com/mini-apps/metronome",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your tempo and beat settings stay on this device.",
+      "ko": "템포와 박 설정은 이 기기에만 저장됩니다."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-25T13:24:37.886Z",
+  "package": {
+    "url": "apps/com.sobabear.metronome/1.0.0/package.zip",
+    "size": 18836,
+    "sha256": "f94f5f673bf704d8aeae21d5064c981064a756f54b2e398b56f08227ad3eda11",
+    "unpackedSize": 49828,
+    "files": 12
+  },
+  "webUrl": "apps/com.sobabear.metronome/1.0.0/web/index.html"
+}

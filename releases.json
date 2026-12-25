@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 51,
-    "contentSha256": "7c065357c0b40bdc6370d6b9532c597fef57a5ca01ead0bd1155c82fea28aaf0"
+    "sequence": 52,
+    "contentSha256": "5491a9925f74800bc1a1d6453571426eaa4bb0f50056f5cf121067c2caad76fa"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -5908,6 +5908,64 @@
             "strings.js": "6351eae2682cf9ca9b3d839d37e50ef5a72dcde8c7566ae8dc560d53a60c04ba"
           },
           "icon": "apps/com.sobabear.mapquiz/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.metronome": {
+      "slug": "metronome",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-25T13:24:37.886Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.metronome",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 3,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "screen.keepAwake"
+            ],
+            "minimumHostVersion": "8.14.1",
+            "hostVersions": {
+              "openminiapp-android": "1.2.0",
+              "snapnote-ios": "8.14.1"
+            }
+          },
+          "releaseNotes": {
+            "en": "First release: a metronome from 30 to 300 BPM with tap tempo, accented or muted beats, and eighth-note, triplet or sixteenth-note clicks.",
+            "ko": "첫 출시: 30–300 BPM 메트로놈. 탭 템포, 박마다 강세·무음, 8분음표·셋잇단·16분음표 클릭을 지원해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.metronome/1.0.0/screenshots/1-default-light.webp",
+            "apps/com.sobabear.metronome/1.0.0/screenshots/2-waltz-dark.webp",
+            "apps/com.sobabear.metronome/1.0.0/screenshots/3-korean-light.webp",
+            "apps/com.sobabear.metronome/1.0.0/screenshots/4-twelve-dark.webp"
+          ],
+          "package": {
+            "size": 18836,
+            "sha256": "f94f5f673bf704d8aeae21d5064c981064a756f54b2e398b56f08227ad3eda11",
+            "unpackedSize": 49828,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "35e2ebc47fd0980ee37c33631896eb31114b0a0b586acdc44cba918b2a3b788f",
+            "app.js": "6025a7ec255bf0fcdd755a78d0b0073008ad184283384b080fc1e535e21b1881",
+            "audio.js": "ec6b093c5951979a5095a61e48bc08de70571a3e1bb1e23d8f61619f43af7566",
+            "engine.js": "e2f6560fe5d6de146052487465d781502187501fe812426aca561a6453b84fdc",
+            "icon.svg": "e34d1d767a791bc41baefbfa5b241f132a2ad6a83fee2d136eb7cee95f2b5d27",
+            "index.html": "c491587228f3fc27e88d4cf3bc3cb96b9a4070c6ca5c0fb0146f80e136f4fa87",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "metronome.js": "731256da0b26dbde8f3c6e6222b4682d2f27fcc46fa83ccf05352b58a6369649",
+            "miniapp.json": "c247d27b22996d58a24669bc1db397d217b17411bf72869065821556c79f6d44",
+            "strings.js": "de260709bc798ad376b4478557e0087add4fa57b34305505b6dadcfb239eb763"
+          },
+          "icon": "apps/com.sobabear.metronome/1.0.0/web/icon.svg"
         }
       ]
     }

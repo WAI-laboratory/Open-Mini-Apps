@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.metronome",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 3,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "screen.keepAwake"
+  ],
+  "minimumHostVersion": "8.14.1",
+  "hostVersions": {
+    "openminiapp-android": "1.2.0",
+    "snapnote-ios": "8.14.1"
+  }
+}
