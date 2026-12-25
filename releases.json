@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 48,
-    "contentSha256": "8e364e05f96e9c72f5174919a56666959be3c8648f84982817f7547a0261aef5"
+    "sequence": 49,
+    "contentSha256": "4e3eaabd02b2a4b45b0948815e8c615e93f5fc2f76607c27c1ad3c26e81b77ed"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -5755,6 +5755,56 @@
             "synth.js": "6a79188b4c6dd9510b9533fa0d2286e5f1bdf6b5238285449f14bc8bddc9506c"
           },
           "icon": "apps/com.sobabear.underrun/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.binarypuzzle": {
+      "slug": "binary-puzzle",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-25T03:46:49.041Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.binarypuzzle",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: 6 × 6, 8 × 8, and 10 × 10 puzzles with hints, undo, and saved best times.",
+            "ko": "첫 출시: 힌트와 되돌리기, 최고 기록 저장을 갖춘 6 × 6, 8 × 8, 10 × 10 퍼즐."
+          },
+          "screenshots": [
+            "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/1-progress-light.webp",
+            "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/2-progress-dark.webp",
+            "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/3-solved-light.webp",
+            "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/4-solved-dark.webp"
+          ],
+          "package": {
+            "size": 20070,
+            "sha256": "629c69d50387f682a7b3c53dcb89d0b1658bd7542393248b4ac8c322ec766fb2",
+            "unpackedSize": 56291,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "a92ee24a1fbe6a30e9a4638f7f4ae2f95a14b8834eb78f82bb7a4612f0423fa4",
+            "app.js": "28e1cab2c9ffaeefe355fb7bb190970bd47566719e34b694496d6b8b1f8dcec9",
+            "binary.js": "2e491dba1d740f0e7fb0c428c1aa6c42a9a26aab7a4ea7ec8efce0a9a25fbe6c",
+            "icon.svg": "08746b342007500e04ba6f7231b4785bfb95426ef38cc690ba6d710a67cf4d0f",
+            "index.html": "51e350faad75f0b1f459d2712409f6e0d91637cc13c93e6403492631ee2dfdce",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f2d3572045fe19aa57e033d384e73c06f2ee1f7a6523f715f42037ba7158ebd5",
+            "strings.js": "b89df2ba5476fcd5b6fbf9700f93502aeed30fc8062e893d2a7a6e5f16c1340a"
+          },
+          "icon": "apps/com.sobabear.binarypuzzle/1.0.0/web/icon.svg"
         }
       ]
     }

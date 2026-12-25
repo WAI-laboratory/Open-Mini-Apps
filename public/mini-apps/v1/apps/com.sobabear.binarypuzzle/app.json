@@ -1,0 +1,69 @@
+{
+  "id": "com.sobabear.binarypuzzle",
+  "slug": "binary-puzzle",
+  "version": "1.0.0",
+  "name": {
+    "en": "Binary Puzzle",
+    "ko": "이진 퍼즐"
+  },
+  "subtitle": {
+    "en": "Fill the grid with two colors, no three in a row",
+    "ko": "두 색으로 채우는 논리 퍼즐"
+  },
+  "description": {
+    "en": "A quiet logic puzzle for a coffee break or a commute. Fill each grid with two colors so no three match in a row, every row and column stays balanced, and no two lines repeat. Choose an easy 6 × 6, medium 8 × 8, or hard 10 × 10 board; undo, take a hint, and keep your best times on your device. Works fully offline with no account or ads.",
+    "ko": "잠깐의 여유나 이동 중에 즐기는 조용한 논리 퍼즐이에요. 같은 색이 가로나 세로로 셋 이어지지 않게, 각 행과 열의 두 색 개수를 같게, 같은 행과 열이 겹치지 않게 격자를 채워요. 쉬운 6 × 6, 보통 8 × 8, 어려운 10 × 10 중에서 골라 되돌리기와 힌트로 풀고, 최고 기록은 기기에 저장돼요. 계정도 광고도 없이 오프라인에서 모두 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release: 6 × 6, 8 × 8, and 10 × 10 puzzles with hints, undo, and saved best times.",
+    "ko": "첫 출시: 힌트와 되돌리기, 최고 기록 저장을 갖춘 6 × 6, 8 × 8, 10 × 10 퍼즐."
+  },
+  "category": "games",
+  "tags": [
+    "logic puzzle",
+    "binary puzzle",
+    "takuzu",
+    "puzzle",
+    "brain game",
+    "논리 퍼즐",
+    "이진 퍼즐",
+    "퍼즐",
+    "두뇌 게임"
+  ],
+  "icon": {
+    "symbol": "circle.grid.3x3.fill",
+    "tint": "#4743B5",
+    "url": "apps/com.sobabear.binarypuzzle/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/1-progress-light.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/2-progress-dark.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/3-solved-light.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/4-solved-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/binary-puzzle",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Puzzle progress, move history, and best times are stored only on this device. The app sends no data.",
+      "ko": "퍼즐 진행 상황, 입력 내역, 최고 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-25T03:46:49.041Z",
+  "package": {
+    "url": "apps/com.sobabear.binarypuzzle/1.0.0/package.zip",
+    "size": 20070,
+    "sha256": "629c69d50387f682a7b3c53dcb89d0b1658bd7542393248b4ac8c322ec766fb2",
+    "unpackedSize": 56291,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.binarypuzzle/1.0.0/web/index.html"
+}
