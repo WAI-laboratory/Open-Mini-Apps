@@ -3,24 +3,44 @@
   "id": "com.sobabear.metronome",
   "slug": "metronome",
   "version": "1.0.0",
-  "name": { "en": "Metronome" },
-  "subtitle": { "en": "One line that says what it does" },
-  "description": { "en": "Two or three sentences: the problem it solves, what you can do, and whether it works offline." },
-  "releaseNotes": { "en": "First release." },
+  "name": { "en": "Metronome", "ko": "메트로놈" },
+  "subtitle": { "en": "Tap tempo, accents and subdivisions", "ko": "탭 템포, 강세, 박 쪼개기" },
+  "description": {
+    "en": "For musicians and students practicing an instrument or singing: set a tempo from 30 to 300 BPM, tap along to find a song's tempo, accent or mute any beat, and add eighth-note, triplet or sixteenth-note clicks. Works offline with no ads or account, and keeps the screen on while it plays.",
+    "ko": "악기나 노래를 연습하는 사람을 위한 메트로놈입니다. 30–300 BPM으로 템포를 맞추고, 탭으로 곡의 템포를 찾고, 박마다 강세나 무음을 넣고, 8분음표·셋잇단·16분음표 클릭을 더할 수 있습니다. 오프라인에서 동작하고 광고와 계정이 없으며, 재생 중에는 화면을 켜 둡니다."
+  },
+  "releaseNotes": { "en": "First release.", "ko": "첫 출시." },
   "category": "utilities",
-  "tags": [],
-  "icon": { "symbol": "square.grid.2x2", "tint": "#2563EB" },
+  "tags": [
+    "metronome",
+    "tempo",
+    "bpm",
+    "tap tempo",
+    "rhythm",
+    "music practice",
+    "메트로놈",
+    "박자기",
+    "템포",
+    "박자",
+    "악기 연습"
+  ],
+  "icon": { "symbol": "metronome.fill", "tint": "#D97706" },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
-  "runtime": 1,
-  "minimumHostVersion": "8.14.0",
+  "runtime": 3,
+  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "minimumHostVersion": "8.14.1",
+  "hostVersions": { "snapnote-ios": "8.14.1", "openminiapp-android": "1.2.0" },
   "network": [],
-  "permissions": [],
+  "permissions": ["screen.keepAwake"],
   "ageRating": "4+",
   "privacy": {
     "collectsData": false,
-    "summary": { "en": "Everything stays on this device." }
+    "summary": {
+      "en": "Your tempo and beat settings stay on this device.",
+      "ko": "템포와 박 설정은 이 기기에만 저장됩니다."
+    }
   },
   "status": "draft"
 }

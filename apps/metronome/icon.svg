@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Metronome">
-  <rect width="120" height="120" rx="27" fill="#2563eb"/>
-  <g fill="#fff"><rect x="30" y="30" width="26" height="26" rx="6"/><rect x="64" y="30" width="26" height="26" rx="6"/><rect x="30" y="64" width="26" height="26" rx="6"/><rect x="64" y="64" width="26" height="26" rx="6"/></g>
+  <rect width="120" height="120" rx="27" fill="#D97706"/>
+  <path d="M48 25h24l18 72H30z" fill="#FFF7ED"/>
+  <path d="M34 97h52l2 5H32z" fill="#FFF7ED" opacity=".85"/>
+  <line x1="60" y1="89" x2="80" y2="17" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="66" y="35" width="12" height="25" rx="4" fill="#78350F" transform="rotate(15.5 72 47.5)"/>
+  <circle cx="60" cy="89" r="4.5" fill="#78350F"/>
 </svg>

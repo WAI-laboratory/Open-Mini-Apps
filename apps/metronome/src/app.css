@@ -1,9 +1,236 @@
 :root {
-  --accent: #2563eb;
+  --accent: #b45309;
+  --on-accent: #ffffff;
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #6ea8ff;
-    --on-accent: #001a40;
+    --accent: #fbbf24;
+    --on-accent: #1c1300;
   }
+}
+
+.tempo-card {
+  margin-top: 8px;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.bpm-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.bpm-value {
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bpm-unit {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tempo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tempo-slider {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.round-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.round-button.small {
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+}
+
+.round-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.round-button:disabled {
+  opacity: 0.4;
+}
+
+.tap-button {
+  margin-top: 10px;
+}
+
+.tap-hint {
+  margin: 6px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.play-button {
+  min-height: 56px;
+  margin: 14px 0;
+  font-size: 1.05rem;
+}
+
+.play-button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.beats-card,
+.beats-settings-card,
+.howto-card {
+  margin-top: 14px;
+}
+
+.beats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.beat-dot {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.beat-dot .dot {
+  display: block;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.beat-dot.level-accent .dot {
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+}
+
+.beat-dot.level-normal .dot {
+  width: 14px;
+  height: 14px;
+  background: var(--muted);
+}
+
+.beat-dot.level-mute .dot {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+  border: 2px solid var(--muted);
+}
+
+.beat-dot.active .dot {
+  animation: beat-pop 140ms ease-out;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+}
+
+@keyframes beat-pop {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-dot.active .dot {
+    animation: none;
+  }
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.setting-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper-value {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.setting-block {
+  margin-top: 12px;
+}
+
+.setting-block .mk-segments {
+  margin: 8px 0 0;
+}
+
+.setting-block .mk-segments button {
+  min-height: 44px;
+}
+
+.howto-card summary {
+  min-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.howto-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
