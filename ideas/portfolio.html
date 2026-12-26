@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미니앱 아이디어 포트폴리오</title>
+<meta name="claude:search" content="Open Mini Apps의 신규 미니앱 아이디어 포트폴리오입니다. 후보 15개를 걸러 남은 6개를 점수, 근거, 판정과 함께 표로 보여 주고, 선택한 3개의 구현 계획과 확인 브리프를 시작 프롬프트와 함께 담았습니다. 흰 바탕에 초록 띠로 된 제품 리뷰 문서 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a4f57,#a9bcb0);--line:light-dark(#dfe4e1,#1f3328);--mist:light-dark(#eafaf2,#0d2318);--green:#00a862;--band:light-dark(#00a862,#0a7a49);--onband:#fff;--warn:light-dark(#9a5b00,#ffc46b);--kill:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Apple SD Gothic Neo",sans-serif;font-weight:700;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}h3{font-size:19px}
+p{max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--onband)}
+.hero p{color:var(--onband);opacity:.92}
+.meta{font-size:14px;opacity:.85}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.funnel{display:grid;gap:10px}
+.funnel div{display:flex;align-items:center;gap:12px}
+.funnel b{font:700 40px/1 "Space Grotesk",sans-serif;min-width:2.2ch;text-align:right}
+.funnel span{display:block;height:28px;background:#fff;border-radius:4px;opacity:.95}
+.funnel em{font-style:normal;font-size:15px;white-space:nowrap}
+.cats{margin-top:22px;display:grid;gap:6px;font-size:14px}
+.cats div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2ch;gap:8px;align-items:center}
+.cats i{display:block;height:12px;background:rgba(255,255,255,.85);border-radius:3px}
+.cats .low i{background:#ffe08a}
+.scroll{overflow-x:auto}
+.links{display:flex;gap:18px;flex-wrap:nowrap;padding-block:12px;border-bottom:1px solid var(--line);font-size:15px}
+.links a{flex:none;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--line)}
+.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.def{background:var(--mist)}
+.adv{color:var(--green)}.val{color:var(--warn)}
+.score{font:700 18px "Space Grotesk",sans-serif}
+.strip{background:var(--mist)}
+.strip ul{margin:0;padding-left:1.2em}
+.strip li{margin:.35em 0;max-width:80ch}
+.ok{color:var(--green);font-weight:600}.thin{color:var(--warn);font-weight:600}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+details ul{padding-left:1.2em}
+.deliv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card code{font-size:14px}
+pre{overflow-x:auto;background:var(--mist);padding:14px;border-radius:8px;font-size:13px;line-height:1.5;margin:0;white-space:pre}
+.copy{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--green);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:var(--mist)}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="meta">Open Mini Apps · /ideate quick · 2026-12-25 · 기준 커밋 0994478</p>
+      <h1>게임 둘과 지도 퀴즈 하나를 먼저 검토한다</h1>
+      <p>후보 15개 중 6개가 남았고, 그중 3개를 골라 문서로 썼습니다. 오목과 이진 퍼즐은 지난 12/8 게임 조사에서 추천만 하고 만들지 않은 1·2위이고, 지도 퀴즈는 교육 카테고리의 빈자리를 채우는 확인용 브리프입니다.</p>
+      <p><strong>시작 전 확인할 것:</strong> Snapnote 게임 허브와 네이티브 도구 목록은 이 저장소에 없어서 겹치는지 확인하지 못했습니다.</p>
+    </div>
+    <div>
+      <div class="funnel" aria-label="후보 수의 변화">
+        <div><b>15</b><span style="width:100%"></span><em>후보</em></div>
+        <div><b>6</b><span style="width:40%"></span><em>남은 아이디어</em></div>
+        <div><b>3</b><span style="width:20%"></span><em>선택해 작성</em></div>
+      </div>
+      <div class="cats" aria-label="카테고리별 앱 수">
+        <div><span>games</span><i style="width:100%"></i><span>14</span></div>
+        <div><span>developer</span><i style="width:43%"></i><span>6</span></div>
+        <div><span>finance</span><i style="width:36%"></i><span>5</span></div>
+        <div><span>utilities</span><i style="width:36%"></i><span>5</span></div>
+        <div class="low"><span>education</span><i style="width:21%"></i><span>3</span></div>
+        <div><span>lifestyle</span><i style="width:21%"></i><span>3</span></div>
+        <div class="low"><span>productivity</span><i style="width:7%"></i><span>1</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="band" style="padding-block:0">
+  <div class="wrap scroll links">
+    <a href="#portfolio">포트폴리오</a><a href="#cards">아이디어별 근거</a><a href="#deliverables">작성한 문서</a><a href="#ledgers">보류·탈락</a><a href="#honesty">근거와 한계</a>
+  </div>
+</nav>
+
+<section class="band" id="portfolio">
+  <div class="wrap">
+    <h2>남은 6개 아이디어</h2>
+    <p>판정은 조언자의 평가이고, 상태는 선택 결과입니다. 점수는 사용자 수요 3 + 적합도 2 + 구현 가능성 2 + 근거 유형 수 2 + 차별성 1입니다.</p>
+    <table class="stack">
+      <thead><tr><th>#</th><th>아이디어</th><th>판정</th><th>점수</th><th>렌즈</th><th>근거</th><th>공수</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>오목(렌주룰, 컴퓨터·두 사람 대전)</td><td class="adv">Advance</td><td class="score">8</td><td>both</td><td>12/8 추천 1위, 체스 앱의 모드·난이도 구조를 재사용</td><td>M</td><td><span class="badge sel">계획 작성됨</span></td></tr>
+        <tr><td>2</td><td>Takuzu 이진 퍼즐</td><td class="adv">Advance</td><td class="score">8</td><td>both</td><td>12/8 추천 2위, 스도쿠의 유일해 생성기 구조를 재사용</td><td>S–M</td><td><span class="badge sel">계획 작성됨</span></td></tr>
+        <tr><td>3</td><td>세계 시계·회의 시간 플래너</td><td class="adv">Advance</td><td class="score">7</td><td>inside-out</td><td>golden-hour의 시간대 엔진과 도시 6,159곳, productivity 앱은 1개</td><td>S–M</td><td><span class="badge def">보류</span></td></tr>
+        <tr><td>4</td><td>스파이더 솔리테어</td><td class="val">Validate</td><td class="score">7</td><td>outside-in</td><td>12/8 추천 3위, 카드 UI는 저장소에 없음</td><td>M</td><td><span class="badge def">보류</span></td></tr>
+        <tr><td>5</td><td>지도 퀴즈(국가·수도, 영/한)</td><td class="val">Validate</td><td class="score">6</td><td>inside-out</td><td>earth-live 국가 GeoJSON, 한국어 이름은 Intl.DisplayNames</td><td>M</td><td><span class="badge sel">브리프 작성됨</span></td></tr>
+        <tr><td>6</td><td>날씨(R5 현재 위치)</td><td class="val">Validate</td><td class="score">5</td><td>inside-out</td><td>contract.js가 R5 대상으로 명시, 서버 경로 필요</td><td>M–L</td><td><span class="badge def">보류</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="cards" style="padding-top:0">
+  <div class="wrap">
+    <h2>아이디어별 근거와 판정 이유</h2>
+    <details><summary>1 · 오목 <span class="badge sel">계획 작성됨</span></summary><ul>
+      <li>누가: 짧은 세션으로 폰 게임을 하는 사람(P1). 게임 14개 중 컴퓨터와 1:1로 두는 보드게임은 체스뿐입니다.</li>
+      <li>근거: 12/8 오픈소스 게임 조사에서 "한국 사용자에게 1순위로 추천"한 항목이며, 아직 만들지 않았습니다. <code>apps/chess/src/game.js</code>의 모드·난이도·전적 구조를 그대로 옮길 수 있습니다.</li>
+      <li>범위: 엔진을 직접 작성합니다. 렌주 금수는 방향당 하나씩만 세는 단순화 판정이고, 코드에 주석으로 남깁니다. 칸이 약 24px이라 두 번 탭해서 둡니다.</li>
+      <li>위험: 게임 허브와 겹치는지 모릅니다. 게임 카테고리는 이미 14개입니다.</li>
+    </ul></details>
+    <details><summary>2 · Takuzu 이진 퍼즐 <span class="badge sel">계획 작성됨</span></summary><ul>
+      <li>근거: 12/8 추천 2위입니다. "0h h1"은 다른 회사의 브랜드라서 이름과 디자인을 새로 만듭니다.</li>
+      <li>범위: <code>apps/sudoku/src/sudoku.js</code>의 유일해 생성 루프를 복사해 6×6, 8×8, 10×10을 만듭니다. 두 색은 모양으로도 구분합니다.</li>
+      <li>위험: 차별성이 낮습니다(스도쿠 옆의 또 다른 격자 퍼즐). 유일해만 보장하고, 논리만으로 풀리는지는 보장하지 않습니다.</li>
+    </ul></details>
+    <details><summary>3 · 세계 시계·회의 시간 플래너 <span class="badge def">보류</span></summary><ul>
+      <li>근거: <code>apps/golden-hour/src/tz.js</code>가 서머타임 경계까지 처리하고, 도시 데이터에 영/한 이름이 있습니다. productivity 앱은 Countdowns 하나뿐입니다.</li>
+      <li>판정 이유: 점수 7은 Validate 구간이지만 Advance로 올렸습니다. 남은 질문은 호스트에 같은 기능이 있는지 하나뿐이고, 메인테이너가 바로 답할 수 있습니다.</li>
+    </ul></details>
+    <details><summary>4 · 스파이더 솔리테어 <span class="badge def">보류</span></summary><ul>
+      <li>근거: 12/8 추천 3위입니다. 원본 저장소는 별이 적어 품질을 확인해야 하고, 카드 렌더링과 드래그는 새로 만들어야 합니다.</li>
+    </ul></details>
+    <details><summary>5 · 지도 퀴즈 <span class="badge sel">브리프 작성됨</span></summary><ul>
+      <li>근거: 국가 177개 GeoJSON이 이미 번들돼 있고, 한국어 나라 이름은 데이터 없이 <code>Intl.DisplayNames</code>로 얻습니다. 교육 카테고리는 3개입니다.</li>
+      <li>미확인: 수도 데이터가 없습니다. maplibre는 1 MiB 예산에 비해 커서 SVG로 직접 그려야 합니다. 작은 나라와 분쟁 지역 처리 정책도 필요합니다.</li>
+    </ul></details>
+    <details><summary>6 · 날씨 <span class="badge def">보류</span></summary><ul>
+      <li>근거: <code>tools/lib/contract.js:115-116</code>이 날씨를 R5의 대상 앱으로 적었습니다.</li>
+      <li>미확인: 예보 제공자와 약관, worker 경로(별도 PR), OpenMiniApp 1.4.0 미출시.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="band strip" id="deliverables">
+  <div class="wrap">
+    <h2>작성한 문서 3개</h2>
+    <p>원본은 저장소의 <code>ideas/</code> 마크다운입니다. 시작 프롬프트를 복사해 새 세션이나 다른 에이전트에 붙여 넣으면 작업이 시작됩니다.</p>
+    <div class="deliv">
+      <article class="card">
+        <h3>오목 · 구현 계획</h3>
+        <code>ideas/001-omok.md</code>
+        <p>순수 엔진(omok.js), 컴퓨터(ai.js), 게임 기록(game.js), 두 번 탭 UI 순서로 진행하는 10단계입니다. 각 단계에 확인 명령이 있고, 렌주 3-3·4-4·장목 테스트 케이스를 명시했습니다.</p>
+        <pre id="k1">Read ideas/001-omok.md in the Open-Mini-Apps repo in full before doing anything.
+It is a self-contained implementation plan: follow the executor instructions at
+the top, run the drift check first, execute the steps in order verifying each,
+and stop at any STOP condition. Scope: a new draft mini-app at apps/omok/ plus
+test/apps/omok.test.ts and test/apps/omok.browser.test.ts. Work on a branch;
+when done, report against the Done criteria checklist. Do not run publish.</pre>
+        <button class="copy" type="button" data-k="k1">시작 프롬프트 복사</button>
+      </article>
+      <article class="card">
+        <h3>Takuzu 이진 퍼즐 · 구현 계획</h3>
+        <code>ideas/002-binary-puzzle.md</code>
+        <p>스도쿠의 유일해 생성기를 복사해 6·8·10 크기를 만드는 7단계입니다. 브랜드를 피하기 위해 이름은 Binary Puzzle로 하고, 10×10 생성은 1초 안에 끝나야 합니다.</p>
+        <pre id="k2">Read ideas/002-binary-puzzle.md in the Open-Mini-Apps repo in full before doing
+anything. It is a self-contained implementation plan: follow the executor
+instructions at the top, run the drift check first, execute the steps in order
+verifying each, and stop at any STOP condition. Scope: a new draft mini-app at
+apps/binary-puzzle/ plus test/apps/binary-puzzle.test.ts. Work on a branch;
+when done, report against the Done criteria checklist. Do not run publish.</pre>
+        <button class="copy" type="button" data-k="k2">시작 프롬프트 복사</button>
+      </article>
+      <article class="card">
+        <h3>지도 퀴즈 · 확인 브리프</h3>
+        <code>ideas/003-geography-quiz.md</code>
+        <p>하루짜리 스파이크입니다. SVG 지도 성능과 크기, 두 호스트의 Intl.DisplayNames 지원, 작은 나라 탭 문제, 수도 데이터 확보 가능성을 확인하고 "만든다 / 카드 퀴즈로 축소 / 접는다" 중 하나를 결정합니다.</p>
+        <pre id="k3">Read ideas/003-geography-quiz.md in the Open-Mini-Apps repo in full before
+doing anything. It is a design-spike brief: run the spike steps, answer the open
+questions, and report against its decision criteria. Scope: a throwaway
+prototype at apps/geo-quiz-spike/ on a spike branch, never merged or published.
+Do not build beyond the spike.</pre>
+        <button class="copy" type="button" data-k="k3">시작 프롬프트 복사</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ledgers">
+  <div class="wrap">
+    <h2>보류하거나 탈락시킨 9개</h2>
+    <details><summary>보류(Park) 5개: 조건이 바뀌면 다시 평가</summary>
+      <table class="stack"><thead><tr><th>아이디어</th><th>이유</th><th>가까운 대안</th></tr></thead><tbody>
+        <tr><td>수평계·나침반</td><td>iPhone 기본 앱과 겹치고, R5는 iOS에서만 동작</td><td>세계 시계</td></tr>
+        <tr><td>바코드 재고 카운터</td><td>Tally와 같은 일. Tally 모드로 하는 편이 낫고 스캔 규칙 정리가 먼저</td><td>Tally 개선</td></tr>
+        <tr><td>음성→자막</td><td>R6를 지원하는 호스트가 아직 없음</td><td>없음</td></tr>
+        <tr><td>속도·고도계</td><td>근거가 약하고 iOS에서만 동작, 위치 데이터</td><td>날씨</td></tr>
+        <tr><td>영수증→Split 입력</td><td>신규 앱이 아니라 Split 개선</td><td>Split 개선</td></tr>
+      </tbody></table>
+    </details>
+    <details><summary>탈락(Kill) 4개</summary>
+      <table class="stack"><thead><tr><th>아이디어</th><th>이유</th><th>가까운 대안</th></tr></thead><tbody>
+        <tr><td>공유 시트 링크 정리기</td><td>R6 호스트가 없고 Dev Tools와 겹침</td><td>Dev Tools</td></tr>
+        <tr><td>날짜·영업일 계산기</td><td>Countdowns에 이미 있음</td><td>세계 시계</td></tr>
+        <tr><td>손전등 모스 부호</td><td>새로움 외의 효과가 없음</td><td>없음</td></tr>
+        <tr><td>단가 비교기</td><td>이 카탈로그만의 근거가 없음</td><td>Units</td></tr>
+      </tbody></table>
+    </details>
+    <details><summary>신규 앱이 아닌 관찰 4개 (별도 PR 대상)</summary><ul>
+      <li>Borderfall은 runtime 1에 권한이 비어 있어서, 화면 켜두기와 진동 호출이 실제로는 동작하지 않습니다(<code>apps/borderfall/src/app.js:236</code>).</li>
+      <li>AGENTS.md는 스캔 앱을 금지하는데, <code>contract.js:116</code>은 QR-link 앱을 R5 대상으로 적었습니다.</li>
+      <li>kit에 브리지 헬퍼가 없어서 앱마다 기능 확인과 ICS 작성을 따로 구현했습니다.</li>
+      <li>README가 Media Prep을 아직 draft로 적고 있습니다.</li>
+    </ul></details>
+  </div>
+</section>
+
+<section class="band strip" id="honesty">
+  <div class="wrap">
+    <h2>근거는 얇고, 호스트 기능과 겹치는지 확인하지 못했다</h2>
+    <ul>
+      <li><span class="ok">받음</span> 코드 분석: 서브에이전트 1개. 핵심 인용은 직접 열어 다시 확인했습니다. 브리지 연산 43개 중 12개만 쓰이고, 쓰는 앱은 3개입니다.</li>
+      <li><span class="thin">직접 실행</span> 세션 기록: 10개(12/8–12/25)를 직접 스캔했습니다. 우회 작업이나 불편 패턴은 0건이었고, 게임을 추가해 달라는 요청과 12/8 게임 조사 결과만 나왔습니다. 독립 검증이 없어 확신을 한 단계 낮췄습니다.</li>
+      <li><span class="thin">답 없음</span> 인터뷰: 3문항 모두 "떠오르는 것 없음"이었습니다. 그래서 페르소나는 모두 낮은 확신입니다.</li>
+      <li>웹 리서치는 quick 모드라 하지 않았습니다. 12/8 게임 조사는 빌드 구조와 에셋 라이선스를 확인하지 않았습니다.</li>
+      <li>Snapnote 네이티브 도구 약 45개와 게임 허브 목록은 비공개라 확인하지 못했습니다. 아이디어 1·2·3·6의 가장 큰 위험입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">generated by /ideate · 기준 커밋 0994478 · 원본은 저장소의 <code>ideas/</code> 마크다운입니다. 이 페이지와 색인이 다르면 색인이 맞습니다.</div>
+</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.k).textContent;
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = '복사했습니다'; }
+      catch { b.textContent = '복사하지 못했습니다. 위 글을 직접 선택하세요'; }
+      setTimeout(() => { b.textContent = label; }, 2200);
+    });
+  }
+}
+</script>
+</body>
+</html>
