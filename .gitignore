@@ -10,3 +10,5 @@ dist/
 keys/
 __pycache__/
 *.pyc
+# Local agent scratch: logs, probes and captures (several GB). Plans live in ideas/ and plans/.
+/tasks/
