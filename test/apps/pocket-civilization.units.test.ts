@@ -12,7 +12,7 @@ import {
 } from '../../apps/pocket-civilization/src/engine/campaign.js';
 import {
   UNIT_INFO, createUnit, reachableTiles, pathPreview, moveUnit, setStance, citySite,
-  suggestedSites, hasSuggestedSite, foundCity, attackPreview, attackTargets, attack, cityDefense, unitsTurn,
+  suggestedSites, hasSuggestedSite, cityOfUnit, foundCity, attackPreview, attackTargets, attack, cityDefense, unitsTurn,
 } from '../../apps/pocket-civilization/src/engine/units.js';
 import {
   revealAround, revealTerritory, isExplored, isVisible, refreshVision, metKingdoms,
@@ -32,6 +32,7 @@ import { totalTech } from '../../apps/pocket-civilization/src/engine/technology.
 import { TERRAIN, isLandCode, DAYS_PER_YEAR } from '../../apps/pocket-civilization/src/engine/terrain.js';
 import { humanTick } from '../../apps/pocket-civilization/src/engine/agents.js';
 import { drawUnitOverlay } from '../../apps/pocket-civilization/src/engine/unit-art.js';
+import { regionLoops } from '../../apps/pocket-civilization/src/engine/region-path.js';
 
 type World = any;
 
@@ -967,7 +968,7 @@ describe('pocket civilization units engine', () => {
   });
 
   describe('review fixes', () => {
-    test('reachable range fills tiles and strokes only the outer boundary', () => {
+    test('reachable range is one smooth outline over explored land only', () => {
       const ops: any[] = [];
       const ctx = new Proxy({}, {
         get: (_target, prop) => (...args: any[]) => { ops.push([prop, ...args]); },
@@ -978,13 +979,42 @@ describe('pocket civilization units engine', () => {
         units: [{ id: 1, type: 'scout', kingdomId: 1, x: 1, y: 1, hp: 60 }],
         maps: { settlements: new Map() },
         settlements: [],
+        explored: new Uint8Array(100).fill(1),
       };
-      const reachable = new Map([[1 * 10 + 1, 0], [1 * 10 + 2, 1]]);
+      world.explored[1 * 10 + 3] = 0;
+      const reachable = new Map([[1 * 10 + 1, 0], [1 * 10 + 2, 1], [1 * 10 + 3, 2]]);
       drawUnitOverlay(ctx, world, { selectedUnitId: 1, reachable }, { ox: 0, oy: 0, zoom: 10, now: 0, reducedMotion: true });
       expect(ops.filter(([prop]) => prop === 'strokeRect')).toHaveLength(0);
-      expect(ops.filter(([prop]) => prop === 'fillRect')).toHaveLength(2);
-      const boundary = ops.filter(([prop]) => prop === 'moveTo' || prop === 'lineTo');
-      expect(boundary.length).toBe(12); // Six outer edges of a 2x1 region.
+      expect(ops.filter(([prop]) => prop === 'fillRect')).toHaveLength(0);
+      expect(ops.filter(([prop]) => prop === 'closePath')).toHaveLength(1);
+      const curves = ops.filter(([prop]) => prop === 'quadraticCurveTo');
+      expect(curves).toHaveLength(6); // Six corners and edges of a 2x1 region, in tile units.
+      for (const [, x, y] of curves) {
+        expect(x).toBeGreaterThanOrEqual(1);
+        expect(x).toBeLessThanOrEqual(3); // The unexplored third tile stays out.
+        expect(y).toBeGreaterThanOrEqual(1);
+        expect(y).toBeLessThanOrEqual(2);
+      }
+    });
+
+    test('region outlines close, keep corner-touching tiles apart, and trace holes', () => {
+      const loops = (rows: string[]) => regionLoops(rows.length, (x: number, y: number) => rows[y][x] === '#')
+        .map((loop: number[][]) => loop.length).sort((a: number, b: number) => a - b);
+      expect(loops(['...', '.#.', '...'])).toEqual([4]);
+      expect(loops(['#..', '.#.', '...'])).toEqual([4, 4]);
+      expect(loops(['###', '#.#', '###'])).toEqual([4, 12]);
+      expect(loops(['...', '...', '...'])).toEqual([]);
+    });
+
+    test('a unit belongs to its own city only while it stands inside it', () => {
+      const world = createCampaignWorld({ seed: 'unit-in-city', rivals: 1 });
+      const player = love(world);
+      const capital = capitalOf(world, player);
+      const x = Math.floor(capital.x);
+      const y = Math.floor(capital.y);
+      expect(cityOfUnit(world, { kingdomId: player.id, x, y })?.id).toBe(capital.id);
+      expect(cityOfUnit(world, { kingdomId: player.id, x: x + 4, y }) || null).toBeNull();
+      expect(cityOfUnit(world, { kingdomId: rivalsOf(world)[0].id, x, y }) || null).toBeNull();
     });
 
     test('a rival warrior attacks a city whose center is occupied and attacks a blocking unit in reach', () => {

@@ -39,6 +39,7 @@ import {
 } from './engine/campaign.js';
 import { DIFFICULTIES, INSPIRATION_DISCOUNT, NATIONS, NATION_KEYS } from './engine/campaign-rules.js';
 import { drawBuildingArt } from './engine/building-art.js';
+import { drawUnitFigures, symbolColor } from './engine/unit-art.js';
 import { createCampaignUI } from './campaign-ui.js';
 import { bonusText, resolveKoreanParticles } from './campaign-text.js';
 import {
@@ -109,6 +110,8 @@ const DEFAULT_SETTINGS = {
   animalKind: 'deer',
   historyInterval: 30,
   camera: null,
+  guideSeen: [],
+  guideOff: false,
 };
 const MAX_SAVED_WORLDS = 6;
 const MAX_IMPORT_BYTES = 12 * 1024 * 1024;
@@ -261,12 +264,15 @@ settings.paused = false;
 settings.camera = validateCamera(settings.camera);
 settings.lastMode = settings.lastMode === 'lead' ? 'lead' : 'sandbox';
 settings.seenCampaignIntro = Boolean(settings.seenCampaignIntro);
+settings.guideSeen = Array.isArray(settings.guideSeen) ? settings.guideSeen : [];
 let savedWorlds = await store.get('worlds');
 if (!Array.isArray(savedWorlds)) savedWorlds = [];
 savedWorlds = savedWorlds.filter((entry) => entry && entry.payload && entry.payload.format).slice(0, MAX_SAVED_WORLDS);
 settings.difficulty = Object.hasOwn(DIFFICULTIES, settings.difficulty || '') ? settings.difficulty : 'normal';
 let world = null;
 let firstRun = false;
+// While the first nation picker is open the world behind it is only a backdrop.
+let choosingNation = false;
 let loadedAutosave = null;
 let campaignSaveTurn = 0;
 let sandboxSaveAvailable = false;
@@ -373,7 +379,7 @@ function applySavedSettings(raw) {
   restored.camera = validateCamera(restored.camera);
   const seenIntro = settings.seenIntro;
   const seenCampaignIntro = settings.seenCampaignIntro || Boolean(raw.seenCampaignIntro);
-  const lastMode = settings.lastMode;
+  const { lastMode, guideSeen, guideOff } = settings;
   settings = {
     ...settings,
     ...restored,
@@ -381,6 +387,8 @@ function applySavedSettings(raw) {
     seenIntro,
     seenCampaignIntro,
     lastMode,
+    guideSeen,
+    guideOff,
   };
 }
 
@@ -398,7 +406,8 @@ function bannerStyle(banner, color) {
     `linear-gradient(90deg, transparent 48%, ${light} 48% 52%, transparent 52%), linear-gradient(0deg, transparent 48%, ${light} 48% 52%, transparent 52%)`,
     `radial-gradient(circle at 6px 6px, ${light} 0 2px, transparent 2px)`,
   ];
-  return `background-color:${color || '#c8873c'};background-image:${patterns[pattern % patterns.length]};background-size:12px 12px;`;
+  const base = color || '#c8873c';
+  return `background-color:${base};color:${symbolColor(base)};background-image:${patterns[pattern % patterns.length]};background-size:12px 12px;`;
 }
 
 function bannerGlyph(banner) {
@@ -1659,6 +1668,7 @@ function openHelp() {
         ...[1, 2, 3, 4].map((n) => h('li', {}, t(`help.campaign.turnOrder${n}`))),
       )),
       section(t('help.campaign.turnTitle'), h('p', {}, t('help.campaign.turn'))),
+      section(t('help.campaign.moveTitle'), h('p', {}, t('help.campaign.move'))),
       section(t('help.campaign.actionTitle'), h('p', {}, t('help.campaign.action'))),
       section(t('help.campaign.diplomacyTitle'), h('p', {}, t('help.campaign.diplomacy'))),
       section(t('help.campaign.saveTitle'), h('p', {}, t('help.campaign.save'))),
@@ -1677,7 +1687,16 @@ function openHelp() {
     subtitle: lead ? (playerKingdom(world)?.name || t('subtitle')) : t('subtitle'),
     body,
     iconName: 'help',
-    actions: [h('button', { type: 'button', class: 'pc-button primary', onclick: () => closeSheet() }, t('help.close'))],
+    actions: [lead ? h('button', {
+      type: 'button', class: 'pc-button secondary',
+      onclick: () => {
+        settings.guideSeen = [];
+        settings.guideOff = false;
+        saveSettingsSoon();
+        closeSheet();
+        campaignUi.update();
+      },
+    }, t('help.campaign.replay')) : null, h('button', { type: 'button', class: 'pc-button primary', onclick: () => closeSheet() }, t('help.close'))].filter(Boolean),
   });
 }
 
@@ -2428,6 +2447,56 @@ function wonderArt(type) {
   return canvas;
 }
 
+const itemArtCache = new Map();
+
+/** Cropped map drawing of a building, wonder or unit, so every card picture fills its frame. */
+function itemArtSource(type, color, era) {
+  const key = `${type}|${color}|${era}`;
+  if (itemArtCache.has(key)) return itemArtCache.get(key);
+  const source = h('canvas', { width: '256', height: '256' });
+  const ctx = source.getContext('2d', { willReadFrequently: true });
+  ctx.translate(128, 226);
+  if (type === 'wealth') {
+    for (const [x, count] of [[-44, 3], [44, 2], [0, 5]]) {
+      for (let i = 0; i < count; i += 1) {
+        ctx.beginPath();
+        ctx.ellipse(x, -20 - i * 16, 40, 18, 0, 0, Math.PI * 2);
+        ctx.fillStyle = i === count - 1 ? '#f1d27a' : '#d3a540';
+        ctx.fill();
+        ctx.strokeStyle = '#6b4810';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    }
+  } else if (UNIT_INFO[type]) drawUnitFigures(ctx, type, 0, 0, 110, color);
+  else drawBuildingArt(ctx, type, era, 0);
+  const { data } = ctx.getImageData(0, 0, 256, 256);
+  let [left, top, right, bottom] = [256, 256, 0, 0];
+  for (let i = 3; i < data.length; i += 4) {
+    if (data[i] < 90) continue;
+    const x = (i >> 2) % 256;
+    const y = (i >> 2) >> 8;
+    left = Math.min(left, x);
+    right = Math.max(right, x + 1);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y + 1);
+  }
+  const art = { source, left, top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
+  itemArtCache.set(key, art);
+  return art;
+}
+
+/** Card picture made by the same code as the map. */
+function itemArt(type, color = '#c9a55a') {
+  const canvas = h('canvas', { class: 'pc-item-art', width: '168', height: '168', 'aria-hidden': 'true', 'data-art': type });
+  const { source, left, top, width, height } = itemArtSource(type, color, playerKingdom(world)?.era || 0);
+  const scale = 152 / Math.max(width, height);
+  const w = width * scale;
+  const tall = height * scale;
+  canvas.getContext('2d').drawImage(source, left, top, width, height, (168 - w) / 2, (168 - tall) / 2, w, tall);
+  return canvas;
+}
+
 function openNewCampaignSheet({ welcome = false } = {}) {
   const replacing = isLead(world) && world.campaign?.turn >= 2 && !world.campaign?.outcome;
   const form = {
@@ -2556,6 +2625,10 @@ function openNewCampaignSheet({ welcome = false } = {}) {
   };
   paint();
   showSheet({
+    onClose: welcome ? () => {
+      choosingNation = false;
+      saveAutosave(true);
+    } : null,
     title: t(welcome ? 'campaign.chooseNation' : 'campaign.new'),
     subtitle: t(welcome ? 'campaign.welcomeHint' : 'campaign.newHint'),
     body: container,
@@ -2671,8 +2744,9 @@ async function shareWorld() {
   }
 }
 
+/** Resolves to the error when the save failed, so a caller can tell the player. */
 function saveAutosave(force = false) {
-  if (!world) return Promise.resolve();
+  if (!world || choosingNation) return Promise.resolve();
   if (!force && !settings.autoSave) return Promise.resolve();
   let payload;
   try {
@@ -2687,7 +2761,7 @@ function saveAutosave(force = false) {
     payload = payloadFor({ thumbnail: thumbnailCache });
   } catch (error) {
     console.warn('Pocket Civilization: autosave snapshot failed', error);
-    return Promise.resolve();
+    return Promise.resolve(error);
   }
   const lead = isLead(world);
   const slot = lead ? 'campaignAutosave' : 'autosave';
@@ -2706,6 +2780,7 @@ function saveAutosave(force = false) {
     })
     .catch((error) => {
       console.warn('Pocket Civilization: autosave failed', error);
+      return error;
     });
   return autosaveQueue;
 }
@@ -3106,6 +3181,20 @@ campaignUi = createCampaignUI({
   militaryPower,
   maxMoves,
   wonderArt,
+  itemArt,
+  openCityInfo: (id) => openSelection({ type: 'settlement', id }),
+  guide: {
+    wants: (step) => !settings.guideOff && !settings.guideSeen.includes(step),
+    done: (step) => {
+      if (settings.guideSeen.includes(step)) return;
+      settings.guideSeen = [...settings.guideSeen, step];
+      saveSettingsSoon();
+    },
+    stop: () => {
+      settings.guideOff = true;
+      saveSettingsSoon();
+    },
+  },
   syncViewInsets,
   isLead,
   playerKingdom,
@@ -3180,7 +3269,10 @@ renderer.render(performance.now());
 mounted = true;
 requestAnimationFrame(frame);
 host.ready();
-if (firstRun) openNewCampaignSheet({ welcome: true });
+if (firstRun) {
+  choosingNation = true;
+  openNewCampaignSheet({ welcome: true });
+}
 // Local sprite atlases load after the first frame; the fallback art draws meanwhile.
 loadArt();
 if (!introShown) {

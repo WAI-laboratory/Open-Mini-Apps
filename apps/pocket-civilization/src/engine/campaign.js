@@ -586,8 +586,9 @@ export function productionOptions(world, settlementId) {
     && hasSuggestedSite(world, settlement.x, settlement.y);
   // A one-city start whose capital grows very fast can keep a building need
   // score every turn and never reach the settlers branch. Once the lone
-  // capital is this crowded, let settlers outrank non-urgent buildings.
-  const crowdedCapital = myCities === 1 && populationNow >= 40 && settlerReady;
+  // capital can spare people, let settlers outrank non-urgent buildings.
+  // 14 founds the second city 4-5 turns sooner than 40 with the same win rate.
+  const crowdedCapital = myCities === 1 && populationNow >= 14 && settlerReady;
   if (!recommended) {
     const openBuildings = open.filter((option) => option.kind === 'building');
     const candidates = openBuildings.filter((option) => option.turns != null);

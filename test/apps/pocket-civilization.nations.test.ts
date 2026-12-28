@@ -50,7 +50,7 @@ describe('Pocket Civilization nations, wonders and inspirations', () => {
       for (const key of ['wonder', 'wonderFar', 'wonderLost', 'inspiration']) expect(lookup(locale, `event.${key}`)).toBeTruthy();
       for (const key of Object.keys(DIFFICULTIES)) expect(lookup(locale, `campaign.difficultyHint.${key}`)).toBeTruthy();
       // The attack button text was once overwritten by a later key of the same name.
-      expect(typeof lookup(locale, 'campaign.attack')).toBe('string');
+      expect(typeof lookup(locale, 'campaign.attackNow')).toBe('string');
     }
   });
 

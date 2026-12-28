@@ -52,8 +52,11 @@ import {
   rainStreaks, snowFlakes, droughtMotes, waterRipple, visualHash, effectAngles,
 } from './weather-art.js';
 import {
-  drawUnit, drawUnitOverlay, drawFogLayer, fogActive, fogStateAt, paintFogImage,
+  MAP_COLORS, drawUnit, drawUnitBadge, drawUnitHealth, drawUnitOverlay, drawFogLayer,
+  fogActive, fogStateAt, paintFogImage, symbolColor,
 } from './unit-art.js';
+import { cityOfUnit } from './units.js';
+import { regionLoops, traceLoops } from './region-path.js';
 
 export const OVERLAY_IDS = Object.freeze([
   'natural', 'kingdoms', 'population', 'resources', 'trade', 'fertility', 'temperature', 'military', 'growth',
@@ -129,6 +132,9 @@ export function buildingAnchor(building) {
 export function buildingSortY(building) {
   return building.y + 0.82;
 }
+
+// Trees up to this many tiles south of a unit stay behind it, so a forest never hides the unit.
+const UNIT_FRONT = 2;
 
 export class WorldRenderer {
   constructor(canvas, world) {
@@ -272,6 +278,7 @@ export class WorldRenderer {
     this.boatKey = '';
     this.lastLabels = [];
     this.lastFrameObjects = [];
+    this.unitBadges = [];
     this.villagerFrames.clear();
     this.villagerLooks.clear();
     this.buildingArtFrames.clear();
@@ -1367,6 +1374,37 @@ export class WorldRenderer {
     }
     this.territorySoft = soft;
     this.territoryStrong = strong;
+    this.borderPaths = world.mode === 'lead' ? world.kingdoms.filter((kingdom) => kingdom.active).map((kingdom) => {
+      const path = new Path2D();
+      traceLoops(path, regionLoops(world.size, (x, y) => world.owner[y * world.size + x] === kingdom.id));
+      return { color: kingdom.color, path };
+    }) : [];
+  }
+
+  /** Campaign borders: a crisp line in the nation color with a faint band inside it. */
+  drawBorders(ctx, ox, oy, zoom) {
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(zoom, zoom);
+    ctx.lineJoin = 'round';
+    for (const { color, path } of this.borderPaths) {
+      ctx.save();
+      // Clipped to its own land, so two neighbors' lines sit side by side.
+      ctx.clip(path);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 1.8;
+      ctx.stroke(path);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = MAP_COLORS.casing;
+      ctx.lineWidth = 8 / zoom;
+      ctx.stroke(path);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 5.5 / zoom;
+      ctx.stroke(path);
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   buildHeatCache(mode) {
@@ -1622,11 +1660,12 @@ export class WorldRenderer {
       ctx.globalAlpha = 1;
       ctx.drawImage(this.territoryStrong, ox, oy, world.size * zoom, world.size * zoom);
       ctx.globalAlpha = 1;
-    } else if (this.territorySoft && overlay !== 'military') {
+    } else if (this.territorySoft && overlay !== 'military' && world.mode !== 'lead') {
       ctx.globalAlpha = 0.9;
       ctx.drawImage(this.territorySoft, ox, oy, world.size * zoom, world.size * zoom);
       ctx.globalAlpha = 1;
     }
+
 
     if (this.heatCanvas && ['population', 'resources', 'fertility', 'temperature', 'military', 'growth'].includes(overlay)) {
       ctx.globalAlpha = overlay === 'military' ? 0.92 : 0.74;
@@ -1676,6 +1715,7 @@ export class WorldRenderer {
     const objects = this.collectObjects(scene, settlementFrames);
     this.drawContactShadows(ctx, objects, scene);
     this.drawObjects(ctx, objects, scene);
+    if (this.borderPaths?.length) this.drawBorders(ctx, ox, oy, zoom);
     if (tradeAlpha.above > 0) {
       if (tradeTransition) this.compositeTradeLayer(ctx, tradeAlpha.above, width, height);
       else this.drawTrade(ctx, width, height, camera, now, overlay, ox, oy, zoom, selection);
@@ -1697,7 +1737,16 @@ export class WorldRenderer {
         ox, oy, zoom, now, reducedMotion: this.reducedMotion,
       });
     }
-    this.drawSettlements(ctx, width, height, camera, now, options, ox, oy, zoom);
+    if (world.mode === 'lead') {
+      this.drawCityPlates(ctx, width, height, scene);
+      // A unit behind a name plate shows its badge just above the plate, so neither hides the other.
+      for (const badge of scene.badges) {
+        const plate = scene.live && this.lastLabels.find(({ x, y, w, h }) => badge.x > x - badge.r && badge.x < x + w + badge.r
+          && badge.y > y - badge.r && badge.y < y + h + badge.r);
+        if (plate) badge.y = plate.y - badge.r - 2;
+        badge.draw(badge.y);
+      }
+    } else this.drawSettlements(ctx, width, height, camera, now, options, ox, oy, zoom);
     this.drawSelection(ctx, width, height, camera, options, ox, oy, zoom);
     this.drawBrush(ctx, width, height, camera, options, ox, oy, zoom);
     ctx.restore();
@@ -3625,8 +3674,10 @@ export class WorldRenderer {
     for (const unit of world.units || []) {
       if (!unit) continue;
       if (fogOn && !visibleAt(unit.x + 0.5, unit.y + 0.5)) continue;
+      // Units in a city are shown by its name plate, unless one is selected or still walking in.
+      if (scene.unitOverlay?.selectedUnitId !== unit.id && !this.unitAnimations.has(unit.id) && cityOfUnit(world, unit)) continue;
       if (unit.x + 0.5 < rect.minX - 1 || unit.x + 0.5 > rect.maxX + 1 || unit.y + 0.5 < rect.minY - 1 || unit.y + 0.5 > rect.maxY + 1.6) continue;
-      objects.push({ kind: 'unit', order: 5, id: `u${unit.id}`, sortY: unit.y + 0.5, u: unit });
+      objects.push({ kind: 'unit', order: 5, id: `u${unit.id}`, sortY: unit.y + 0.5 + UNIT_FRONT, u: unit });
     }
 
     objects.sort((a, b) => {
@@ -3734,7 +3785,11 @@ export class WorldRenderer {
     // The live draw pass publishes exactly what it drew this frame; picking
     // walks this same list in reverse draw order instead of recomputing
     // visibility. Offscreen exports/thumbnails must leave it untouched.
-    if (scene.live) this.lastFrameObjects = objects;
+    if (scene.live) {
+      this.lastFrameObjects = objects;
+      this.unitBadges = [];
+    }
+    scene.badges = [];
     this.smokeBudget = 28;
     for (let i = 0; i < objects.length; i += 1) {
       const o = objects[i];
@@ -3766,13 +3821,17 @@ export class WorldRenderer {
         const kingdom = this.world.maps?.kingdoms?.get(unit.kingdomId);
         const selected = scene.unitOverlay?.selectedUnitId === unit.id
           || (scene.options?.selection?.type === 'unit' && scene.options.selection.id === unit.id);
-        drawUnit(ctx, unit, {
+        const badge = drawUnit(ctx, unit, {
           sx, sy, zoom,
           color: kingdom?.color || '#c9a55a',
+          own: unit.kingdomId === this.world.campaign?.kingdomId,
           selected,
           now,
           reducedMotion: this.reducedMotion || Boolean(scene.options?.staticWater),
         });
+        badge.id = unit.id;
+        scene.badges.push(badge);
+        if (scene.live) this.unitBadges.push(badge);
       }
     }
   }
@@ -4742,6 +4801,115 @@ export class WorldRenderer {
     }
     ctx.restore();
     void now;
+  }
+
+  /** Campaign name plates: population, name, current work, and the units inside the city. */
+  drawCityPlates(ctx, width, height, scene) {
+    const world = this.world;
+    const { options, ox, oy, zoom } = scene;
+    const fogOn = this.fogVisible();
+    const font = "-apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+    const titleFont = `700 14px ${font}`;
+    const subFont = `600 12px ${font}`;
+    const badgeR = 11;
+    const badgeStep = 32;
+    const showPlates = options.labels !== false && zoom >= 4.5;
+    const selectedCity = selectedSettlementId(world, options.selection);
+    const selectedUnit = scene.unitOverlay?.selectedUnitId || 0;
+    const garrisons = new Map();
+    for (const unit of world.units || []) {
+      const city = cityOfUnit(world, unit);
+      if (!city || this.unitAnimations.has(unit.id) || (fogOn && fogStateAt(world, unit.x, unit.y) !== 2)) continue;
+      if (!garrisons.has(city.id)) garrisons.set(city.id, []);
+      garrisons.get(city.id).push(unit);
+    }
+    const measure = (fontName, text) => {
+      ctx.font = fontName;
+      return Math.ceil(ctx.measureText(text).width);
+    };
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    const cities = [];
+    for (const settlement of world.settlements) {
+      if (!settlement.alive || (fogOn && !this.settlementKnown(settlement, true))) continue;
+      const x = ox + settlement.x * zoom;
+      const y = oy + settlement.y * zoom;
+      if (x < -130 || y < -130 || x > width + 130 || y > height + 130) continue;
+      const units = garrisons.get(settlement.id) || [];
+      const pop = String(Math.round(settlement.population || 0));
+      const popW = Math.max(24, measure(titleFont, pop) + 12);
+      const name = settlement.capital ? `★ ${settlement.name}` : settlement.name;
+      const sub = (zoom >= 6.2 && this.labelDetail?.(settlement)) || '';
+      const plateW = Math.max(popW + measure(titleFont, name) + 16, sub ? measure(subFont, sub) + 16 : 0);
+      const siege = Math.min(100, settlement.siege || 0);
+      cities.push({
+        id: settlement.id, settlement, x, y, units, pop, popW, name, sub, siege, plateW,
+        w: plateW + (units.length ? 6 + units.length * badgeStep : 0),
+        h: sub ? 44 : 24,
+        rank: settlement.id === selectedCity ? 0 : settlement.capital ? 1 : 2,
+        capital: Boolean(settlement.capital),
+        population: settlement.population || 0,
+        gapUp: Math.max(11, zoom * 1.45), gapDown: Math.max(8, zoom * 0.55), gapSide: Math.max(15, zoom * 1.05),
+      });
+    }
+    const insets = options.labelInsets || this.viewInsets || { top: 0, bottom: 0 };
+    const placed = new Map((showPlates ? layoutMapLabels(cities, {
+      width, height, top: insets.top || 0, bottom: insets.bottom || 0, margin: 5, pad: 4,
+    }) : []).map((label) => [label.id, label]));
+    if (scene.live) {
+      this.lastLabels = [...placed.values()].map((label) => ({
+        id: label.id, x: label.x, y: label.y, w: label.w, h: label.h,
+        placement: label.placement, capital: label.capital, rank: label.rank, titleH: label.titleH, subH: 0,
+      }));
+    }
+    for (const city of cities) {
+      const label = placed.get(city.id);
+      const color = world.maps.kingdoms.get(city.settlement.kingdomId)?.color || '#c9a55a';
+      let badgeX = city.x - ((city.units.length - 1) * badgeStep) / 2;
+      let badgeY = city.y - zoom * 0.9;
+      if (label) {
+        const { x, y } = label;
+        ctx.fillStyle = MAP_COLORS.casing;
+        roundRectPath(ctx, x, y, city.plateW, city.h, 4);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, city.popW, 24);
+        if (city.siege > 0) {
+          ctx.fillStyle = MAP_COLORS.attack;
+          ctx.fillRect(x, y + city.h - 3, city.plateW * city.siege / 100, 3);
+        }
+        ctx.restore();
+        ctx.strokeStyle = label.rank === 0 ? MAP_COLORS.route : color;
+        ctx.lineWidth = label.rank === 0 ? 2.5 : 1.5;
+        roundRectPath(ctx, x, y, city.plateW, city.h, 4);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.font = titleFont;
+        ctx.fillStyle = symbolColor(color);
+        ctx.fillText(city.pop, x + city.popW / 2, y + 12.5);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fffaee';
+        ctx.fillText(city.name, x + city.popW + 8, y + 12.5);
+        if (city.sub) {
+          ctx.font = subFont;
+          ctx.fillStyle = city.siege > 0 ? MAP_COLORS.attack : '#cdbe9c';
+          ctx.fillText(city.sub, x + 8, y + 33.5);
+        }
+        badgeX = x + city.plateW + 6 + badgeStep / 2;
+        badgeY = y + 12;
+      }
+      for (const unit of city.units) {
+        drawUnitBadge(ctx, badgeX, badgeY, badgeR, color, unit.type, {
+          own: unit.kingdomId === world.campaign.kingdomId, selected: unit.id === selectedUnit,
+        });
+        drawUnitHealth(ctx, unit, badgeX, badgeY + badgeR + 5, 22);
+        if (scene.live) this.unitBadges.push({ id: unit.id, x: badgeX, y: badgeY });
+        badgeX += badgeStep;
+      }
+    }
+    ctx.restore();
   }
 
   drawFires(ctx, width, height, camera, now, ox, oy, zoom) {
@@ -6129,20 +6297,22 @@ export class WorldRenderer {
     return null;
   }
 
-  /** Picks the topmost visible unit at a world point (campaign tap targeting). */
-  pickUnitAt(wx, wy) {
-    const objects = this.lastFrameObjects || [];
-    for (let i = objects.length - 1; i >= 0; i -= 1) {
-      const o = objects[i];
-      if (o.kind !== 'unit') continue;
-      const unit = o.u;
-      const zoom = this.camera?.zoom || 8;
-      const r = Math.max(0.62, 17 / zoom);
-      const dx = wx - (unit.x + 0.5);
-      const dy = wy - (unit.y + 0.5);
-      if (Math.abs(dx) <= r && dy <= r * 0.72 && dy >= -r * 1.15) return unit;
+  /** The unit whose badge is under a finger at this screen point, or 0. */
+  unitAtScreen(x, y) {
+    let best = 0;
+    let bestDistance = 22;
+    for (const badge of this.unitBadges) {
+      const d = Math.hypot(badge.x - x, badge.y - y);
+      if (d < bestDistance) [best, bestDistance] = [badge.id, d];
     }
-    return null;
+    return best;
+  }
+
+  /** The city whose name plate is at this screen point, or 0. */
+  cityAtScreen(x, y) {
+    const pad = 6;
+    return this.lastLabels.find((label) => x >= label.x - pad && x <= label.x + label.w + pad
+      && y >= label.y - pad && y <= label.y + label.h + pad)?.id || 0;
   }
 
   // -------------------------------------------------------------------------

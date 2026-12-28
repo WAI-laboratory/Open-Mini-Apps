@@ -7,33 +7,19 @@ import {
   INSPIRATION_DISCOUNT, NATIONS, WONDERS, WONDER_TYPES,
 } from './engine/campaign-rules.js';
 import { bonusText } from './campaign-text.js';
+import { cityOfUnit } from './engine/units.js';
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-const BUILDING_ICONS = {
-  house: 'settlement',
-  farm: 'grass',
-  lumberCamp: 'forest',
-  mine: 'mountain',
-  storage: 'save',
-  market: 'gift',
-  workshop: 'technology',
-  blacksmith: 'tools',
-  barracks: 'humans',
-  watchtower: 'eye',
-  harbor: 'ocean',
-  townHall: 'civ',
-  castle: 'civ',
-};
-
-const TECH_ICONS = {
-  agriculture: 'fertility',
-  construction: 'tools',
-  mining: 'mountain',
-  transport: 'migration',
-  trade: 'gift',
-  medicine: 'medicine',
-  military: 'military',
-  governance: 'governance',
+/** Map drawing shown for each technology: something it builds or improves. */
+const TECH_ART = {
+  agriculture: 'farm',
+  construction: 'workshop',
+  mining: 'mine',
+  transport: 'scout',
+  trade: 'market',
+  medicine: 'house',
+  military: 'warriors',
+  governance: 'townHall',
 };
 
 function roman(level) {
@@ -80,7 +66,7 @@ export function createCampaignUI(deps) {
     UNIT_INFO, reachableTiles, pathPreview, moveUnit, setStance,
     citySite, suggestedSites, foundCity, attackPreview, attackTargets, attack,
     canExplore, cityProduction,
-    isExplored, isVisible, growthStatus, militaryPower, maxMoves, wonderArt,
+    isExplored, isVisible, growthStatus, militaryPower, maxMoves, wonderArt, itemArt, openCityInfo, guide,
   } = deps;
 
   let ui = null;
@@ -106,6 +92,9 @@ export function createCampaignUI(deps) {
   let unitPanelKey = '';
   let unitOverlayKey = '';
   let unitPathKey = '';
+  let unitPathSince = 0;
+  let guideStep = '';
+  let blockedOpen = false;
   const UNIT_ICONS = { scout: 'scout', warriors: 'warriors', settlers: 'settlers' };
 
   const tabs = [
@@ -180,9 +169,21 @@ export function createCampaignUI(deps) {
     return settlement;
   }
 
-  function rowIcon(iconName, color) {
-    const style = color ? `border-left-color:${color}` : '';
-    return h('span', { class: 'pc-camp-row-icon', style }, ic(iconName, 18));
+  /** One choice in a sheet: drawing, name, one line of effect, and the result at the right. */
+  function choiceRow({ className = '', art, title, badge = null, effect, lines = [], side, onclick, ...attributes }) {
+    return h('button', { type: 'button', class: `pc-camp-row ${className}`, onclick, ...attributes },
+      art,
+      h('span', { class: 'pc-camp-row-main' },
+        h('span', { class: 'pc-camp-row-head' }, h('strong', { class: 'pc-camp-row-title' }, title), badge),
+        h('span', { class: 'pc-camp-row-effect' }, effect),
+        ...lines,
+      ),
+      side ? h('span', { class: 'pc-camp-turns' }, side) : null,
+    );
+  }
+
+  function recommendedBadge() {
+    return h('span', { class: 'pc-camp-badge rec' }, t('campaign.recommended'));
   }
 
   /* --------------------------------------------------------------- mount */
@@ -236,7 +237,15 @@ export function createCampaignUI(deps) {
     );
     top.append(status);
 
-    const hint = h('div', { class: 'pc-camp-hint', hidden: true });
+    const guideText = h('p', {});
+    const guideBox = h('div', { class: 'pc-camp-guide', hidden: true, role: 'status' },
+      guideText,
+      h('button', {
+        type: 'button', class: 'pc-camp-guide-off',
+        onclick: () => { guide.stop(); update(); },
+      }, t('campaign.guideOff')),
+    );
+    const saveError = h('div', { class: 'pc-camp-save-error', hidden: true, role: 'alert' });
 
     const tabButtons = new Map();
     const tabStatuses = new Map();
@@ -271,18 +280,19 @@ export function createCampaignUI(deps) {
     }, actionIcon, actionLabel);
 
     const noticesBox = h('div', { class: 'pc-camp-notices', hidden: true });
-    // Reserved slot: package D mounts the unit panel here, directly above the action button.
     const unitSlot = h('div', { class: 'pc-camp-units', 'data-slot': 'units', hidden: true });
+    const floatBox = h('div', { class: 'pc-camp-float' }, saveError, noticesBox, guideBox, unitSlot);
     const bottomBox = h('section', {
       class: 'pc-camp-bottom', hidden: true, 'aria-label': tabsLabel(),
-    }, hint, noticesBox, tabRow, unitSlot, actionButton);
+    },
+      floatBox, tabRow, actionButton);
     bottom.append(bottomBox);
 
     ui = {
       crest, name, identity, turnChip,
       scienceButton, scienceValue, goldButton, goldValue, goldNet, citiesButton, citiesValue,
-      status, hint, tabButtons, tabStatuses, tabNames, tabRow,
-      unitSlot, actionButton, actionIcon, actionLabel, noticesBox, bottomBox,
+      status, guideBox, guideText, saveError, tabButtons, tabStatuses, tabNames, tabRow,
+      unitSlot, actionButton, actionIcon, actionLabel, noticesBox, floatBox, bottomBox,
     };
   }
 
@@ -353,11 +363,10 @@ export function createCampaignUI(deps) {
     viewedSettlement(world, kingdom);
     syncIdentity(kingdom);
     updateTop(world, campaign, kingdom);
-    updateAction(world, campaign, kingdom);
+    updateUnitState(world, campaign, kingdom);
+    updateAction(world);
     updateTabStatuses(world, campaign, kingdom);
     updateTabs();
-    updateHint(campaign);
-    updateUnitState(world, campaign, kingdom);
     if (noticesDirty) updateNotices();
   }
 
@@ -369,7 +378,12 @@ export function createCampaignUI(deps) {
       season: t(`season.${seasonKey}`),
       year: t('worldYear', { year }),
     });
-    if (ui.turnChip.textContent !== turnText) ui.turnChip.textContent = turnText;
+    if (ui.turnChip.textContent !== turnText) {
+      ui.turnChip.textContent = turnText;
+      ui.turnChip.classList.remove('changed');
+      void ui.turnChip.offsetWidth; // restarts the short highlight
+      ui.turnChip.classList.add('changed');
+    }
 
     const science = signed(sciencePerTurn(world, kingdom));
     if (ui.scienceValue.textContent !== science) ui.scienceValue.textContent = science;
@@ -391,58 +405,101 @@ export function createCampaignUI(deps) {
     if (ui.citiesButton.getAttribute('aria-label') !== citiesAria) ui.citiesButton.setAttribute('aria-label', citiesAria);
   }
 
-  function updateAction(world, campaign, kingdom) {
-    let decision = null;
-    let mode = 'next';
-    let label = t('campaign.actionNext');
-    if (currentTurn) {
-      mode = 'running';
-      label = t('campaign.actionRunning');
-    } else {
-      decision = pendingDecisions(world)[0] || null;
-      if (!decision) {
-        mode = 'next';
-        label = t('campaign.actionNext');
-      } else if (decision.type === 'offer') {
-        mode = 'offer';
-        label = t('campaign.actionOffer');
-      } else if (decision.type === 'research') {
-        mode = 'research';
-        label = t('campaign.researchSelect');
-      } else if (decision.type === 'production') {
-        const settlement = findSettlement(world, decision.settlementId);
-        if (settlement) {
-          mode = 'production';
-          label = t('campaign.actionProduction', { city: settlement.name });
-        } else {
-          decision = null;
-        }
-      } else if (decision.type === 'unit') {
-        const unit = findUnit(world, decision.unitId);
-        if (unit) {
-          mode = 'unit';
-          label = t('campaign.actionUnit', { unit: t(`unit.${unit.type}`) });
-        } else {
-          decision = null;
-        }
+  function isWaiting(unit) {
+    return unit.stance === 'ready' && unit.moves > 0 && unit.goal === null;
+  }
+
+  /** What the big button does for a unit, or null when it already follows an order. */
+  function unitOrder(world, unit) {
+    if (unit.id === selectedUnitId) {
+      if (unitAttack) return { id: 'attack', label: t('campaign.attackNow'), run: () => confirmUnitAttack() };
+      if (unitPathPreview) {
+        return {
+          id: 'depart',
+          label: t('campaign.moveHere', { turns: turnsLabel(unitPathPreview.turns) }),
+          run: () => moveSelectedUnit(world, unit, unitPathTarget),
+        };
       }
     }
-    if (ui.actionLabel.textContent !== label) ui.actionLabel.textContent = label;
-    if (ui.actionButton.dataset.mode !== mode) ui.actionButton.dataset.mode = mode;
-    ui.actionButton.dataset.decision = decision ? decision.type : '';
-    ui.actionButton.disabled = Boolean(currentTurn);
-    ui.actionButton.setAttribute('aria-label', label);
-    ui.actionButton.setAttribute('aria-busy', currentTurn ? 'true' : 'false');
-    const decisionIcons = { offer: 'peace', research: 'technology', production: 'settlement' };
-    let actionIconName = decisionIcons[mode] || '';
-    if (mode === 'unit' && decision) {
-      const unit = findUnit(world, decision.unitId);
-      actionIconName = unit ? (UNIT_ICONS[unit.type] || 'military') : 'military';
+    if (unit.type === 'settlers' && citySite(world, unit.x, unit.y).ok) {
+      return { id: 'found', label: t('campaign.foundCity'), run: () => foundCityWith(unit) };
     }
-    if (ui.actionIcon.dataset.icon !== actionIconName) {
-      ui.actionIcon.dataset.icon = actionIconName;
-      if (actionIconName) ui.actionIcon.replaceChildren(ic(actionIconName, 19));
-      else ui.actionIcon.replaceChildren();
+    if (unit.type === 'settlers' && unit.goal === null) {
+      const site = suggestedSites(world, unit.id, 1)[0];
+      if (site) return { id: 'site', label: t('campaign.showSite'), run: () => previewSite(world, unit, site) };
+    }
+    if (unit.type === 'scout' && unit.stance !== 'exploring' && canExplore(world, unit.id)) {
+      return { id: 'explore', label: t('campaign.orderExplore'), run: () => giveStance(unit, 'exploring') };
+    }
+    if (unit.type === 'warriors' && unit.stance !== 'fortified') {
+      return { id: 'fortify', label: t('campaign.orderFortify'), run: () => giveStance(unit, 'fortified') };
+    }
+    if (isWaiting(unit)) return { id: 'skip', label: t('campaign.orderSkip', { unit: t(`unit.${unit.type}`) }), run: () => giveStance(unit, 'skipped') };
+    return null;
+  }
+
+  /** The one thing the big button does now. Its label always names what a press will do. */
+  function nextAction(world) {
+    if (currentTurn) return { mode: 'running', label: t('campaign.actionRunning'), icon: '' };
+    const first = pendingDecisions(world)[0] || null;
+    const decision = first?.type || '';
+    const forUnit = (unit) => {
+      const order = unit && unitOrder(world, unit);
+      return order && { ...order, mode: 'unit', decision: 'unit', icon: UNIT_ICONS[unit.type] || 'military' };
+    };
+    const selected = forUnit(selectedUnitId ? findUnit(world, selectedUnitId) : null);
+    if (selected) return selected;
+    if (decision === 'offer') {
+      return { mode: 'offer', decision, label: t('campaign.actionOffer'), icon: 'peace', run: () => openOffer(first.offerId) };
+    }
+    if (decision === 'research') {
+      return { mode: 'research', decision, label: t('campaign.researchSelect'), icon: 'technology', run: () => openResearch() };
+    }
+    const city = decision === 'production' ? findSettlement(world, first.settlementId) : null;
+    if (city) {
+      return {
+        mode: 'production', decision, icon: 'settlement',
+        label: t('campaign.actionProduction', { city: city.name }),
+        run: () => {
+          viewedSettlementId = city.id;
+          flyTo(city.x, city.y);
+          openProduction(city.id);
+        },
+      };
+    }
+    const waiting = forUnit(decision === 'unit' ? findUnit(world, first.unitId) : null);
+    if (waiting) return waiting;
+    return { mode: 'next', decision: '', label: t('campaign.actionNext'), icon: '', run: () => endTurn() };
+  }
+
+  function updateAction(world) {
+    const action = nextAction(world);
+    const button = ui.actionButton;
+    if (ui.actionLabel.textContent !== action.label) ui.actionLabel.textContent = action.label;
+    if (button.dataset.mode !== action.mode) button.dataset.mode = action.mode;
+    button.dataset.decision = action.decision || '';
+    button.dataset.order = action.id || '';
+    button.disabled = Boolean(currentTurn);
+    button.setAttribute('aria-label', action.label);
+    button.setAttribute('aria-busy', currentTurn ? 'true' : 'false');
+    if (ui.actionIcon.dataset.icon !== action.icon) {
+      ui.actionIcon.dataset.icon = action.icon;
+      ui.actionIcon.replaceChildren(...(action.icon ? [ic(action.icon, 20)] : []));
+    }
+    updateGuide(world, action);
+  }
+
+  /** First-turn help: one line above the button, once per step, gone after the step is done. */
+  function updateGuide(world, action) {
+    const step = { research: 'research', production: 'production', explore: 'scout', next: 'next', site: 'settlers' }[action.id || action.mode] || '';
+    if (guideStep && step !== guideStep && action.mode !== 'running') guide.done(guideStep);
+    if (action.mode !== 'running') guideStep = step && guide.wants(step) ? step : '';
+    const show = Boolean(guideStep) && !currentTurn && !world.campaign.outcome;
+    ui.guideBox.hidden = !show;
+    ui.actionButton.classList.toggle('guided', show);
+    if (show) {
+      const text = t(`campaign.guide.${guideStep}`);
+      if (ui.guideText.textContent !== text) ui.guideText.textContent = text;
     }
   }
 
@@ -524,13 +581,17 @@ export function createCampaignUI(deps) {
     }
   }
 
-  function updateHint(campaign) {
-    const show = campaign.turn === 1 && !campaign.outcome;
-    ui.hint.hidden = !show;
-    if (show) {
-      const text = t('campaign.hintFirst');
-      if (ui.hint.textContent !== text) ui.hint.textContent = text;
-    }
+  function showSaveError(reason) {
+    ui.saveError.hidden = !reason;
+    ui.saveError.replaceChildren(...(reason ? [
+      h('p', {}, t(reason === 'QuotaExceededError' ? 'campaign.saveFailedSpace' : 'campaign.saveFailed')),
+      h('button', { type: 'button', class: 'pc-camp-small-btn', 'data-save-again': 'true', onclick: () => save() }, t('campaign.saveAgain')),
+    ] : []));
+  }
+
+  /** Saves after a turn. A failure stays on screen until a later save works. */
+  function save() {
+    return Promise.resolve(saveNow()).then((error) => showSaveError(error?.name || (error ? 'error' : '')));
   }
 
   function updateNotices() {
@@ -614,7 +675,7 @@ export function createCampaignUI(deps) {
       if (player && unit.kingdomId !== player.id && !isVisible(world, unit.x, unit.y)) continue;
       const dx = x - (unit.x + 0.5);
       const dy = y - (unit.y + 0.5);
-      if (Math.abs(dx) > 0.72 || dy > 0.72 || dy < -1.15) continue;
+      if (Math.abs(dx) > 0.72 || dy > 0.72 || dy < -1.15 || (unit.id !== selectedUnitId && cityOfUnit(world, unit))) continue;
       const distance = dx * dx + dy * dy;
       if (distance < bestDistance) {
         bestDistance = distance;
@@ -642,6 +703,17 @@ export function createCampaignUI(deps) {
     return best;
   }
 
+  /** Any part of a city counts: its center, a building or resident, or the ground around it. */
+  function cityAround(world, x, y) {
+    const object = getRenderer()?.pickObject?.(x, y);
+    const homeId = object?.type === 'building' ? world.maps.buildings.get(object.id)?.settlementId
+      : object?.type === 'human' ? world.maps.humans.get(object.id)?.homeId : 0;
+    const near = findSettlement(world, homeId) || activeSettlements(world)
+      .filter((city) => Math.hypot(city.x - x, city.y - y) <= 3.1)
+      .sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+    return near && isExplored(world, near.x, near.y) ? near : null;
+  }
+
   function clearUnitChoice() {
     unitPathTarget = 0;
     unitPathPreview = null;
@@ -662,7 +734,7 @@ export function createCampaignUI(deps) {
     const stageRect = stageEl?.getBoundingClientRect?.();
     const topRect = topEl?.getBoundingClientRect?.();
     const bottomRect = bottomEl?.getBoundingClientRect?.();
-    const cardRect = ui?.unitSlot && !ui.unitSlot.hidden ? ui.unitSlot.getBoundingClientRect() : null;
+    const cardRect = ui?.floatBox?.getBoundingClientRect() || null;
     let mapTop = 0;
     let mapBottom = renderer.height;
     if (stageRect && topRect) mapTop = Math.max(0, topRect.bottom - stageRect.top);
@@ -746,32 +818,46 @@ export function createCampaignUI(deps) {
     return true;
   }
 
-  function setUnitStance(stance) {
-    const world = getWorld();
-    const unit = findUnit(world, selectedUnitId);
-    if (!world || !unit) return;
-    setStance(world, unit.id, stance);
+  function giveStance(unit, stance) {
+    setStance(getWorld(), unit.id, stance);
+    if (selectedUnitId !== unit.id) flyTo(unit.x + 0.5, unit.y + 0.5);
+    if (stance === 'exploring') toast(t('campaign.exploreStarted'));
     clearUnitSelection();
   }
 
-  function foundSelectedCity() {
+  /** Shows a route without moving. A second tap on the same tile, or the big button, departs. */
+  function previewMove(tileIndexValue, preview) {
+    unitPathTarget = tileIndexValue;
+    unitPathPreview = preview;
+    unitPathSince = performance.now();
+    unitAttack = null;
+    unitResultText = '';
+    update();
+  }
+
+  function previewSite(world, unit, site) {
+    if (selectedUnitId !== unit.id) selectUnit(unit.id);
+    const tileIndexValue = site.y * world.size + site.x;
+    const preview = pathPreview(world, unit.id, tileIndexValue);
+    if (preview) previewMove(tileIndexValue, preview);
+    fitSettlerCamera(world, unit);
+  }
+
+  function foundCityWith(unit) {
     const world = getWorld();
-    const unit = findUnit(world, selectedUnitId);
-    if (!world || !unit || unit.type !== 'settlers') return;
     const result = foundCity(world, unit.id);
     if (!result.ok) {
       toast(t('campaign.cannotDo'));
       update();
       return;
     }
-    const settlement = world.maps?.settlements?.get?.(result.settlementId)
-      || (world.settlements || []).find((entry) => entry && entry.id === result.settlementId);
-    if (settlement) toast(t('campaign.cityFounded', { city: settlement.name }));
-    selectedUnitId = 0;
-    clearUnitChoice();
-    unitResultText = '';
+    const settlement = findSettlement(world, result.settlementId);
+    if (settlement) {
+      toast(t('campaign.cityFounded', { city: settlement.name }));
+      flyTo(settlement.x, settlement.y);
+    }
     getRenderer()?.invalidateAll?.();
-    update();
+    clearUnitSelection();
   }
 
   function confirmUnitAttack() {
@@ -788,8 +874,8 @@ export function createCampaignUI(deps) {
     }
     const text = t('campaign.attackResult', { enemy: result.damageToTarget, unit: result.damageToUnit });
     unitResultText = result.captured ? `${text} · ${t('campaign.capturedCity')}` : text;
-    toast(unitResultText);
-    unitAttack = null;
+    // The unit card shows the result; a lost unit has no card.
+    if (!findUnit(world, unit.id)) toast(unitResultText);
     clearUnitChoice();
     getRenderer()?.invalidateAll?.();
     update();
@@ -803,6 +889,8 @@ export function createCampaignUI(deps) {
       selectedUnitId: unit.id,
       reachable,
       path: unitPathPreview?.path || [],
+      pathLabel: unitPathPreview ? t('campaign.moveHereTag') : '',
+      pathSince: unitPathSince,
       previewTarget: unitAttack?.target || null,
       attackTargets: attackTargets(world, unit.id),
       suggestedSites: sites,
@@ -863,9 +951,28 @@ export function createCampaignUI(deps) {
     updateUnitPanel(world, unit);
   }
 
+  /** One line that says what the unit can do right now. */
+  function unitLine(world, unit) {
+    if (unitAttack) {
+      const { preview } = unitAttack;
+      const text = t('campaign.attackPreview', { enemy: preview.damageToTarget, unit: preview.damageToUnit });
+      return ['pc-camp-unit-preview', preview.captures ? `${text} ${t('campaign.attackCapture')}` : text];
+    }
+    if (unitPathPreview) return ['pc-camp-unit-path', t('campaign.pathConfirm')];
+    if (unitResultText) return ['pc-camp-unit-result', unitResultText];
+    if (unit.type === 'settlers') {
+      const site = citySite(world, unit.x, unit.y);
+      if (site.ok) return ['pc-camp-unit-ready', t('campaign.siteReady')];
+      if (!suggestedSites(world, unit.id, 1).length) return ['pc-camp-unit-nosites', t('campaign.noSuggestedSites')];
+      return ['pc-camp-unit-reason', t(`campaign.siteReason.${site.reason || 'water'}`)];
+    }
+    if (unit.type === 'scout' && !canExplore(world, unit.id)) return ['pc-camp-unit-reason', t('campaign.noExploration')];
+    return ['pc-camp-unit-tip', t(unit.moves > 0 ? 'campaign.unitTip' : 'campaign.unitTired')];
+  }
+
   function updateUnitPanel(world, unit) {
     if (!ui?.unitSlot) return;
-    if (ui.bottomBox) ui.bottomBox.classList.toggle('pc-unit-open', Boolean(unit));
+    ui.bottomBox.classList.toggle('pc-unit-open', Boolean(unit));
     if (!unit) {
       if (!ui.unitSlot.hidden) {
         ui.unitSlot.hidden = true;
@@ -876,106 +983,37 @@ export function createCampaignUI(deps) {
       return;
     }
     const info = UNIT_INFO[unit.type] || UNIT_INFO.warriors;
-    const site = unit.type === 'settlers' ? citySite(world, unit.x, unit.y) : null;
-    const suggested = unit.type === 'settlers' ? suggestedSites(world, unit.id, 1) : [];
-    const scoutCanExplore = unit.type === 'scout' ? canExplore(world, unit.id) : true;
-    const preview = unitAttack?.preview || (unitAttack ? attackPreview(world, unit.id, unitAttack.target) : null);
-    const key = [
-      unit.id, unit.type, Math.round(unit.hp), Math.round(unit.moves * 10), unit.goal ?? '',
-      unitPathPreview ? unitPathPreview.turns : '', unitPathTarget,
-      preview ? `${preview.damageToTarget}:${preview.damageToUnit}:${preview.captures ? 1 : 0}` : '',
-      unitAttack ? `${unitAttack.target.type}:${unitAttack.target.id}` : '',
-      unitResultText, site ? `${site.ok ? 1 : 0}:${site.reason || ''}` : '', scoutCanExplore ? 1 : 0,
-      suggested.length,
-    ].join('|');
-    if (key === unitPanelKey && !ui.unitSlot.hidden) return;
-    unitPanelKey = key;
     const hp = Math.max(0, Math.round(unit.hp));
     const moves = Math.max(0, Math.floor(unit.moves + 0.001));
-    const card = h('div', { class: 'pc-camp-unit-card', 'data-unit': unit.id, 'data-type': unit.type });
-    const close = h('button', {
-      type: 'button', class: 'pc-camp-unit-close', 'data-unit-action': 'deselect',
-      'aria-label': t('close'), title: t('close'),
-      onclick: () => clearUnitSelection(),
-    }, ic('close', 15));
-    card.append(h('div', { class: 'pc-camp-unit-head' },
-      h('span', { class: 'pc-camp-unit-icon' }, ic(UNIT_ICONS[unit.type] || 'military', 18)),
-      h('span', { class: 'pc-camp-unit-title' },
-        h('strong', { class: 'pc-camp-unit-name' }, t(`unit.${unit.type}`)),
-        h('small', { class: 'pc-camp-unit-stats' }, t('campaign.unitStats', {
-          hp, maxHp: info.hp, moves, maxMoves: maxMoves(world, unit),
-        })),
-      ),
-      close,
-    ));
-    if (unitPathPreview) {
-      card.append(h('div', { class: 'pc-camp-unit-path' },
-        h('strong', {}, t('campaign.pathTurns', { n: unitPathPreview.turns })),
-        h('span', {}, t('campaign.pathConfirm')),
-        h('button', {
-          type: 'button', class: 'pc-camp-unit-btn pc-camp-unit-depart', 'data-unit-action': 'depart',
-          onclick: () => {
-            if (unitPathTarget) moveSelectedUnit(world, unit, unitPathTarget);
-          },
-        }, t('campaign.depart')),
-      ));
-    } else if (unit.type === 'settlers') {
-      // Reserve the route row height so the camera fit before the first tap
-      // already leaves room for the larger card after a route is previewed.
-      card.append(h('div', { class: 'pc-camp-unit-path reserve', 'aria-hidden': 'true' }));
-    }
-    if (unitAttack && preview) {
-      card.append(h('div', { class: 'pc-camp-unit-attack' },
-        h('p', { class: 'pc-camp-unit-preview' }, t('campaign.attackPreview', {
-          enemy: preview.damageToTarget, unit: preview.damageToUnit,
-        })),
-        preview.captures ? h('p', { class: 'pc-camp-unit-capture' }, t('campaign.attackCapture')) : null,
-        h('button', {
-          type: 'button', class: 'pc-camp-unit-btn primary', 'data-unit-action': 'attack',
-          onclick: () => confirmUnitAttack(),
-        }, t('campaign.attack')),
-      ));
-    }
-    if (unitResultText) {
-      card.append(h('div', { class: 'pc-camp-unit-result', role: 'status' }, unitResultText));
-    }
-    const actions = h('div', { class: 'pc-camp-unit-actions' });
-    if (unit.type === 'settlers') {
-      actions.append(h('button', {
-        type: 'button', class: 'pc-camp-unit-btn primary', 'data-unit-action': 'found',
-        disabled: !site?.ok,
-        onclick: () => foundSelectedCity(),
-      }, t('campaign.foundCity')));
-      if (site && !site.ok) {
-        card.append(h('p', {
-          class: `pc-camp-unit-reason${site.reason === 'own' ? ' guidance' : ''}`,
-        }, t(`campaign.siteReason.${site.reason || 'water'}`)));
-      }
-      if (suggested.length === 0) {
-        card.append(h('p', { class: 'pc-camp-unit-nosites', role: 'status' }, t('campaign.noSuggestedSites')));
-      }
-    } else if (unit.type === 'scout') {
-      actions.append(h('button', {
-        type: 'button', class: 'pc-camp-unit-btn primary', 'data-unit-action': 'explore',
-        disabled: !scoutCanExplore,
-        onclick: () => setUnitStance('exploring'),
-      }, t('campaign.autoExplore')));
-      if (!scoutCanExplore) {
-        card.append(h('p', { class: 'pc-camp-unit-reason' }, t('campaign.noExploration')));
-      }
-    } else if (unit.type === 'warriors') {
-      actions.append(h('button', {
-        type: 'button', class: 'pc-camp-unit-btn primary', 'data-unit-action': 'fortify',
-        onclick: () => setUnitStance('fortified'),
-      }, t('campaign.fortify')));
-    }
-    actions.append(h('button', {
-      type: 'button', class: 'pc-camp-unit-btn', 'data-unit-action': 'skip',
-      onclick: () => setUnitStance('skipped'),
-    }, t('campaign.skipTurn')));
-    card.append(actions);
+    const [lineClass, line] = unitLine(world, unit);
+    const waiting = isWaiting(unit);
+    const key = [unit.id, hp, moves, lineClass, line, waiting].join('|');
+    if (key === unitPanelKey && !ui.unitSlot.hidden) return;
+    unitPanelKey = key;
     ui.unitSlot.hidden = false;
-    ui.unitSlot.replaceChildren(card);
+    ui.unitSlot.replaceChildren(h('div', { class: 'pc-camp-unit-card', 'data-unit': unit.id, 'data-type': unit.type },
+      h('div', { class: 'pc-camp-unit-head' },
+        itemArt(unit.type, playerKingdom(world)?.color),
+        h('span', { class: 'pc-camp-unit-title' },
+          h('strong', { class: 'pc-camp-unit-name' }, t(`unit.${unit.type}`)),
+          h('small', { class: 'pc-camp-unit-stats' }, t('campaign.unitStats', {
+            hp, maxHp: info.hp, moves, maxMoves: maxMoves(world, unit),
+          })),
+        ),
+        h('button', {
+          type: 'button', class: 'pc-camp-unit-close', 'data-unit-action': 'deselect',
+          'aria-label': t('close'), title: t('close'),
+          onclick: () => clearUnitSelection(),
+        }, ic('close', 18)),
+      ),
+      h('div', { class: 'pc-camp-unit-row' },
+        h('p', { class: `pc-camp-unit-line ${lineClass}`, role: 'status' }, line),
+        waiting ? h('button', {
+          type: 'button', class: 'pc-camp-small-btn', 'data-unit-action': 'skip',
+          onclick: () => giveStance(unit, 'skipped'),
+        }, t('campaign.skipTurn')) : null,
+      ),
+    ));
     syncViewInsets?.();
   }
 
@@ -986,134 +1024,88 @@ export function createCampaignUI(deps) {
     if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= world.size || y >= world.size) return true;
     const player = playerKingdom(world);
     if (!player) return false;
-    const tx = Math.max(0, Math.min(world.size - 1, Math.floor(x)));
-    const ty = Math.max(0, Math.min(world.size - 1, Math.floor(y)));
-    const tileIndex = ty * world.size + tx;
-    const tappedUnit = unitAtPoint(world, x, y);
+    const renderer = getRenderer();
+    const point = renderer?.worldToScreen?.(x, y) || { x: -1, y: -1 };
+    const selected = selectedUnitId ? findUnit(world, selectedUnitId) : null;
+    const tappedUnit = findUnit(world, renderer?.unitAtScreen?.(point.x, point.y)) || unitAtPoint(world, x, y);
     if (tappedUnit) {
       if (tappedUnit.kingdomId === player.id) {
         if (selectedUnitId !== tappedUnit.id) selectUnit(tappedUnit.id);
         return true;
       }
-      if (selectedUnitId) {
-        const preview = attackPreview(world, selectedUnitId, { type: 'unit', id: tappedUnit.id });
-        if (preview) {
-          unitAttack = { target: { type: 'unit', id: tappedUnit.id }, preview };
-          unitPathTarget = 0;
-          unitPathPreview = null;
-          update();
-          return true;
-        }
-        const relation = player.relations?.[tappedUnit.kingdomId];
-        if ((relation?.state || 'peace') === 'war' && isVisible(world, tappedUnit.x, tappedUnit.y)) {
-          toast(t('campaign.outOfRange'));
-          return true;
-        }
-      }
-      if (!isVisible(world, tappedUnit.x, tappedUnit.y)) return true;
-      toast(t('campaign.cannotDo'));
-      return true;
+      return tapRivalUnit(world, player, tappedUnit);
     }
-    const settlement = settlementAtPoint(world, x, y);
-    const selected = selectedUnitId ? findUnit(world, selectedUnitId) : null;
-    if (selected && selected.kingdomId === player.id) {
-      if (settlement && settlement.kingdomId !== player.id) {
-        const relation = player.relations?.[settlement.kingdomId];
-        const state = relation?.state || 'peace';
-        if (state === 'war') {
-          const preview = attackPreview(world, selected.id, { type: 'settlement', id: settlement.id });
-          if (preview) {
-            unitAttack = { target: { type: 'settlement', id: settlement.id }, preview };
-            unitPathTarget = 0;
-            unitPathPreview = null;
-            update();
-          } else {
-            toast(t('campaign.outOfRange'));
-          }
-          return true;
-        }
-        if (isMet(world, settlement.kingdomId)) {
-          clearUnitChoice();
-          openDiplomacy();
-          return true;
-        }
+    const plated = findSettlement(world, renderer?.cityAtScreen?.(point.x, point.y));
+    const core = settlementAtPoint(world, x, y);
+    if (selected) {
+      const rival = [plated, core].find((city) => city && city.kingdomId !== player.id);
+      if (rival) return tapRivalCity(world, player, rival, selected);
+      if (core && cityOfUnit(world, selected)?.id === core.id) {
+        clearUnitSelection();
+        openProduction(core.id);
         return true;
       }
-      const reachable = selected.moves > 0 ? reachableTiles(world, selected.id) : new Map();
-      if (reachable.has(tileIndex)) {
-        moveSelectedUnit(world, selected, tileIndex);
-        return true;
-      }
+      const tileIndex = Math.floor(y) * world.size + Math.floor(x);
       const preview = pathPreview(world, selected.id, tileIndex);
+      if (!preview) toast(t('campaign.cannotReach'));
+      else if (!preview.path.length) {
+        clearUnitChoice();
+        update();
+      } else if (unitPathTarget === tileIndex) moveSelectedUnit(world, selected, tileIndex);
+      else previewMove(tileIndex, preview);
+      return true;
+    }
+    const city = plated || core || cityAround(world, x, y);
+    if (city?.kingdomId === player.id) {
+      openProduction(city.id);
+      return true;
+    }
+    if (city) return tapRivalCity(world, player, city, null);
+    return !isExplored(world, Math.floor(x), Math.floor(y));
+  }
+
+  function tapRivalUnit(world, player, unit) {
+    const target = { type: 'unit', id: unit.id };
+    const preview = selectedUnitId ? attackPreview(world, selectedUnitId, target) : null;
+    if (preview) {
+      clearUnitChoice();
+      unitAttack = { target, preview };
+      update();
+      return true;
+    }
+    if (!isVisible(world, unit.x, unit.y)) return true;
+    const war = player.relations?.[unit.kingdomId]?.state === 'war';
+    const owner = findKingdom(world, unit.kingdomId);
+    toast(selectedUnitId && war ? t('campaign.outOfRange')
+      : `${owner && isMet(world, owner.id) ? owner.name : t('campaign.unmetCiv')} · ${t(`unit.${unit.type}`)}`);
+    return true;
+  }
+
+  function tapRivalCity(world, player, city, selected) {
+    if (!isMet(world, city.kingdomId)) return true;
+    const war = player.relations?.[city.kingdomId]?.state === 'war';
+    if (selected && war) {
+      const target = { type: 'settlement', id: city.id };
+      const preview = attackPreview(world, selected.id, target);
       if (preview) {
-        if (unitPathTarget === tileIndex) {
-          moveSelectedUnit(world, selected, tileIndex);
-        } else {
-          unitPathTarget = tileIndex;
-          unitPathPreview = preview;
-          unitAttack = null;
-          update();
-        }
-        return true;
-      }
-      clearUnitSelection();
+        clearUnitChoice();
+        unitAttack = { target, preview };
+        update();
+      } else toast(t('campaign.outOfRange'));
       return true;
     }
-    if (settlement) {
-      if (!isExplored(world, settlement.x, settlement.y)) return true;
-      if (settlement.kingdomId === player.id) {
-        viewedSettlementId = settlement.id;
-        openProduction(settlement.id);
-        return true;
-      }
-      if (!isMet(world, settlement.kingdomId)) return true;
-      const state = player.relations?.[settlement.kingdomId]?.state || 'peace';
-      if (state !== 'war') {
-        openDiplomacy();
-        return true;
-      }
-      return true;
-    }
-    if (!isExplored(world, tx, ty)) return true;
-    return false;
+    clearUnitChoice();
+    openDiplomacy();
+    return true;
   }
 
   /* -------------------------------------------------------------- actions */
 
   function triggerAction() {
-    if (currentTurn) return;
     const world = getWorld();
-    if (!world || !isLead(world)) return;
-    const first = pendingDecisions(world)[0] || null;
-    if (!first) {
-      endTurn();
-      return;
-    }
-    if (first.type === 'research') {
-      openResearch();
-      return;
-    }
-    if (first.type === 'offer') {
-      openOffer(first.offerId);
-      return;
-    }
-    if (first.type === 'production') {
-      const settlement = findSettlement(world, first.settlementId);
-      if (!settlement) return;
-      viewedSettlementId = settlement.id;
-      flyTo(settlement.x, settlement.y);
-      update();
-      openProduction(settlement.id);
-      return;
-    }
-    if (first.type === 'unit') {
-      const unit = findUnit(world, first.unitId);
-      if (!unit) {
-        update();
-        return;
-      }
-      selectUnit(unit.id, { focus: true });
-    }
+    if (currentTurn || !world || !isLead(world)) return;
+    if (guideStep) guide.done(guideStep);
+    nextAction(world).run();
   }
 
   function endTurn() {
@@ -1196,13 +1188,7 @@ export function createCampaignUI(deps) {
     update();
     if (result) handleOutcome(world, result);
     const resolve = turn.resolve;
-    let saving = Promise.resolve();
-    try {
-      if (typeof saveNow === 'function') saving = Promise.resolve(saveNow(true)).catch(() => undefined);
-    } catch {
-      saving = Promise.resolve();
-    }
-    saving.then(() => resolve(result));
+    save().then(() => resolve(result));
   }
 
   function finishImmediately() {
@@ -1292,7 +1278,7 @@ export function createCampaignUI(deps) {
       let status = t('campaign.wonderOpen');
       if (world.campaign.wonders[type]) status = owner && (mine || isMet(world, owner.id)) ? owner.name : t('campaign.wonderFar');
       return h('div', { class: `pc-camp-wonder-row${mine ? ' you' : ''}`, 'data-wonder': type },
-        wonderArt(type),
+        itemArt(type),
         h('span', { class: 'pc-camp-row-main' },
           h('strong', {}, t(`building.${type}`)),
           h('small', {}, bonusText(t, WONDERS[type]))),
@@ -1347,7 +1333,7 @@ export function createCampaignUI(deps) {
             openProduction(settlement.id);
           },
         },
-          rowIcon('settlement', kingdom.color),
+          itemArt(status?.item || 'townHall', kingdom.color),
           h('span', { class: 'pc-camp-row-main' },
             h('span', { class: 'pc-camp-row-head' },
               h('strong', { class: 'pc-camp-row-title' }, settlement.name),
@@ -1359,7 +1345,6 @@ export function createCampaignUI(deps) {
               `${t('inspector.populationLabel')} ${whole(settlement.population)} · ${t(`stage.${STAGE_KEYS[settlement.stage] || 'camp'}`)}`),
             h('span', { class: 'pc-camp-row-meta' },
               h('span', { class: 'pc-camp-turns' }, summary),
-              h('span', { class: 'pc-camp-change' }, t('campaign.changeProduction')),
             ),
           ),
         );
@@ -1387,53 +1372,55 @@ export function createCampaignUI(deps) {
       const options = researchOptions(world);
       const rate = signed(sciencePerTurn(world, kingdom));
       const lead = h('p', { class: 'pc-camp-sheet-lead' },
-        t('campaign.scienceRate', { value: rate }));
+        t('campaign.scienceRate', { value: rate, n: Math.round(INSPIRATION_DISCOUNT * 100) }));
       if (!options.length) {
         return h('div', { class: 'pc-camp-sheet pc-camp-research-sheet' },
           lead,
           h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.allResearched')),
         );
       }
-      const rows = options.map((option) => {
+      const rowFor = (option) => {
         const current = world.campaign.research === option.key;
-        const title = `${t(`tech.${option.key}`)} ${roman(option.level)}`;
+        const large = option.recommended && !world.campaign.research;
         const unlocks = (option.unlocks || []).map((key) => t(`building.${key}`));
-        const turns = option.turns != null ? turnsLabel(option.turns) : '—';
-        return h('button', {
-          type: 'button',
-          class: `pc-camp-row pc-camp-research-row${current ? ' current' : ''}`,
+        const { inspiration } = option;
+        const effect = t(`campaign.techHint.${option.key}`);
+        let why = effect;
+        if (large && inspiration?.ready) why = t('campaign.why.inspired', { n: Math.round(INSPIRATION_DISCOUNT * 100) });
+        else if (large && unlocks.length) why = t('campaign.why.unlocks', { list: unlocks.join(', ') });
+        return choiceRow({
+          className: `pc-camp-research-row${current ? ' current' : ''}${large ? ' large' : ''}`,
           'data-tech': option.key,
+          art: itemArt(TECH_ART[option.key], kingdom.color),
+          title: `${t(`tech.${option.key}`)} ${roman(option.level)}`,
+          badge: current ? h('span', { class: 'pc-camp-badge cur' }, t('campaign.researching'))
+            : option.recommended ? recommendedBadge() : null,
+          effect: why,
+          lines: [
+            unlocks.length && why === effect ? h('span', { class: 'pc-camp-unlocks' }, t('campaign.unlocks', { list: unlocks.join(', ') })) : null,
+            inspiration ? h('span', { class: `pc-camp-inspiration${inspiration.ready ? ' ready' : ''}` },
+              h('span', { class: 'pc-camp-bar', 'aria-hidden': 'true' },
+                h('span', { style: `width:${Math.min(100, (inspiration.value / inspiration.goal) * 100)}%` })),
+              inspiration.ready
+                ? t('campaign.inspirationReady', { n: Math.round(INSPIRATION_DISCOUNT * 100) })
+                : t('campaign.inspirationGoal', {
+                  goal: t(`campaign.goal.${inspiration.metric}`),
+                  value: number(inspiration.value),
+                  total: number(inspiration.goal),
+                })) : null,
+          ],
+          side: option.turns != null ? turnsLabel(option.turns) : '—',
           onclick: () => {
             if (!setResearch(world, option.key)) return;
             closeSheet();
             update();
           },
-        },
-          rowIcon(TECH_ICONS[option.key] || 'technology', null),
-          h('span', { class: 'pc-camp-row-main' },
-            h('span', { class: 'pc-camp-row-head' },
-              h('strong', { class: 'pc-camp-row-title' }, title),
-              option.recommended ? h('span', { class: 'pc-camp-badge rec' }, t('campaign.recommended')) : null,
-              current ? h('span', { class: 'pc-camp-badge cur' }, t('campaign.researching')) : null,
-            ),
-            h('span', { class: 'pc-camp-row-effect' }, t(`campaign.techHint.${option.key}`)),
-            option.inspiration ? h('span', { class: `pc-camp-inspiration${option.inspiration.ready ? ' ready' : ''}` },
-              option.inspiration.ready
-                ? t('campaign.inspirationReady', { n: Math.round(INSPIRATION_DISCOUNT * 100) })
-                : t('campaign.inspirationGoal', {
-                  goal: t(`campaign.goal.${option.inspiration.metric}`),
-                  value: number(option.inspiration.value),
-                  total: number(option.inspiration.goal),
-                  n: Math.round(INSPIRATION_DISCOUNT * 100),
-                })) : null,
-            h('span', { class: 'pc-camp-row-meta' },
-              unlocks.length ? h('span', { class: 'pc-camp-unlocks' },
-                t('campaign.unlocks', { list: unlocks.join(', ') })) : null,
-              h('span', { class: 'pc-camp-turns' }, turns),
-            ),
-          ),
-        );
-      });
+        });
+      };
+      // What is being researched, or the advice while nothing is, comes first.
+      const first = options.find((option) => (world.campaign.research
+        ? option.key === world.campaign.research : option.recommended));
+      const rows = [first, ...options.filter((option) => option !== first)].filter(Boolean).map(rowFor);
       return h('div', { class: 'pc-camp-sheet pc-camp-research-sheet' },
         lead,
         h('div', { class: 'pc-camp-list' }, ...rows),
@@ -1476,7 +1463,32 @@ export function createCampaignUI(deps) {
       return;
     }
     viewedSettlementId = settlement.id;
+    blockedOpen = false;
     update();
+    const missingLine = (missing) => {
+      const text = Object.entries(missing || {})
+        .map(([key, value]) => t('campaign.shortage', { resource: t(`resource.${key}`), amount: missingQty(value) }))
+        .join(' · ');
+      return text ? h('span', { class: 'pc-camp-missing' }, text) : null;
+    };
+    const buyButton = (className, price, item, attributes) => {
+      const canBuy = (kingdom.treasury || 0) + 1e-9 >= price;
+      return h('button', {
+        type: 'button', class: className, disabled: !canBuy, ...attributes,
+        onclick: () => {
+          if (attributes['data-buy-item'] && !setProduction(world, settlement.id, item)) {
+            toast(t('campaign.cannotDo'));
+            return;
+          }
+          const result = buyProduction(world, settlement.id);
+          if (!result.ok) {
+            toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
+            return;
+          }
+          boughtItem(item, settlement);
+        },
+      }, canBuy ? t('campaign.buyNow', { gold: number(price) }) : t('campaign.buyShort', { gold: number(price) }));
+    };
     const build = () => {
       const status = productionStatus(world, settlement.id);
       const entry = world.campaign.production[settlement.id];
@@ -1487,200 +1499,167 @@ export function createCampaignUI(deps) {
         .map((key) => `${t(`resource.${key}`)} ${whole(settlement.resources?.[key] || 0)}`)
         .join(' · ');
       const growth = growthStatus(world, settlement);
+      const foodLeft = growth ? Math.ceil(growth.goal - growth.food) : 0;
+      const growthText = !growth ? '' : growth.blocked === 'homes' ? t('campaign.growthHomes')
+        : growth.blocked ? t('campaign.growthUnrest')
+          : foodLeft > 0 ? t('campaign.growth', { left: whole(foodLeft) }) : t('campaign.growthNext');
+      const garrison = (world.units || []).filter((unit) => unit.kingdomId === kingdom.id
+        && cityOfUnit(world, unit)?.id === settlement.id);
       const summary = h('div', { class: 'pc-camp-city-summary' },
-        h('span', {}, `${t('inspector.populationLabel')} ${whole(settlement.population)}`),
-        h('span', {}, summaryResources),
-        growth ? h('span', { class: `pc-camp-growth${growth.blocked ? ' blocked' : ''}` },
-          growth.blocked === 'homes' ? t('campaign.growthHomes')
-            : growth.blocked ? t('campaign.growthUnrest') : t('campaign.growth', { goal: whole(growth.goal) })) : null,
-        goldReadyFor(world, kingdom, settlement)
-          ? h('span', { class: 'pc-camp-gold-ready' }, t('campaign.goldReady'))
-          : null,
+        garrison.length ? h('div', { class: 'pc-camp-garrison', role: 'group', 'aria-label': t('campaign.garrison') },
+          h('span', {}, t('campaign.garrison')),
+          ...garrison.map((unit) => h('button', {
+            type: 'button', class: 'pc-camp-small-btn', 'data-garrison': unit.id,
+            onclick: () => {
+              closeSheet();
+              selectUnit(unit.id, { focus: true });
+            },
+          }, ic(UNIT_ICONS[unit.type] || 'military', 18), t(`unit.${unit.type}`)))) : null,
+        h('div', { class: 'pc-camp-summary-end' },
+          h('div', {},
+            h('p', {}, summaryResources),
+            growthText ? h('p', { class: `pc-camp-growth${growth.blocked ? ' blocked' : ''}` }, growthText) : null,
+            goldReadyFor(world, kingdom, settlement)
+              ? h('span', { class: 'pc-camp-badge pc-camp-gold-ready' }, t('campaign.goldReady')) : null,
+          ),
+          h('button', {
+            type: 'button', class: 'pc-camp-text-btn', 'data-city-info': settlement.id,
+            onclick: () => openCityInfo(settlement.id),
+          }, t('campaign.cityInfo')),
+        ),
       );
+      const wealthRate = t('campaign.wealthRate', { gold: Math.round(cityProduction(world, settlement) * 0.25) });
       let currentBox = null;
       if (status && status.item === 'wealth') {
         currentBox = h('div', { class: 'pc-camp-current wealth' },
           h('div', { class: 'pc-camp-current-head' },
+            itemArt('wealth'),
             h('strong', {}, itemLabel('wealth')),
             h('span', { class: 'pc-camp-badge cur' }, t('campaign.ongoing')),
-            h('span', { class: 'pc-camp-turns' }, t('campaign.wealthRate', {
-              gold: Math.round(cityProduction(world, settlement) * 0.25),
-            })),
+            h('span', { class: 'pc-camp-turns' }, wealthRate),
           ),
         );
       } else if (status) {
         const pct = status.work > 0
           ? Math.max(0, Math.min(100, ((status.progress || 0) / status.work) * 100))
           : 100;
-        const missingText = Object.entries(status.missing || {})
-          .map(([key, value]) => t('campaign.shortage', { resource: t(`resource.${key}`), amount: missingQty(value) }))
-          .join(' · ');
-        const canBuy = (kingdom.treasury || 0) + 1e-9 >= status.buyCost;
-        const buy = h('button', {
-          type: 'button', class: 'pc-camp-buy', 'data-buy': settlement.id,
-          disabled: !canBuy,
-          onclick: () => {
-            const result = buyProduction(world, settlement.id);
-            if (!result.ok) {
-              toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
-              return;
-            }
-            boughtItem(status.item, settlement);
-          },
-        }, t('campaign.buyNow', { gold: number(status.buyCost) }));
         currentBox = h('div', { class: 'pc-camp-current' },
           h('div', { class: 'pc-camp-current-head' },
+            itemArt(status.item, kingdom.color),
             h('strong', {}, itemLabel(status.item)),
             h('span', { class: 'pc-camp-badge cur' }, t('campaign.inProgress')),
             h('span', { class: 'pc-camp-turns' },
               status.turns != null ? turnsLabel(status.turns) : t('campaign.waiting')),
           ),
           h('div', {
-            class: 'pc-camp-bar', role: 'progressbar',
+            class: 'pc-camp-bar', role: 'progressbar', 'aria-label': itemLabel(status.item),
             'aria-valuemin': '0', 'aria-valuemax': String(status.work || 1),
             'aria-valuenow': String(Math.round(status.progress || 0)),
           }, h('span', { style: `width:${pct}%` })),
-          missingText ? h('div', { class: 'pc-camp-missing' }, missingText) : null,
-          buy,
-          !canBuy ? h('div', { class: 'pc-camp-buy-note' }, t('campaign.goldShort')) : null,
+          missingLine(status.missing),
+          buyButton('pc-camp-buy', status.buyCost, status.item, { 'data-buy': settlement.id }),
         );
       } else if (reaskOption) {
-        const missingText = Object.entries(reaskOption.missing || {})
-          .map(([key, value]) => t('campaign.shortage', { resource: t(`resource.${key}`), amount: missingQty(value) }))
-          .join(' · ');
-        const canBuy = (kingdom.treasury || 0) + 1e-9 >= reaskOption.buyCost;
-        const buy = h('button', {
-          type: 'button', class: 'pc-camp-buy', 'data-buy': settlement.id,
-          disabled: !canBuy,
-          onclick: () => {
-            const result = buyProduction(world, settlement.id);
-            if (!result.ok) {
-              toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
-              return;
-            }
-            closeSheet();
-            update();
-          },
-        }, t('campaign.buyNow', { gold: number(reaskOption.buyCost) }));
         currentBox = h('div', { class: 'pc-camp-current stalled', 'data-reask': reaskOption.item },
           h('div', { class: 'pc-camp-current-head' },
+            itemArt(reaskOption.item, kingdom.color),
             h('strong', {}, itemLabel(reaskOption.item)),
             h('span', { class: 'pc-camp-badge cur' }, t('campaign.stalled')),
             h('span', { class: 'pc-camp-turns' }, t('campaign.waiting')),
           ),
-          missingText ? h('div', { class: 'pc-camp-missing' }, missingText) : null,
-          buy,
-          !canBuy ? h('div', { class: 'pc-camp-buy-note' }, t('campaign.goldShort')) : null,
+          missingLine(reaskOption.missing),
+          buyButton('pc-camp-buy', reaskOption.buyCost, reaskOption.item, { 'data-buy': settlement.id }),
         );
       }
-      const options = [...allOptions]
-        .filter((option) => option.item !== currentItem)
-        .sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
+      const options = allOptions.filter((option) => option.item !== currentItem);
       const rowFor = (option) => {
-        const isUnit = option.kind === 'unit';
-        const info = isUnit ? (UNIT_INFO[option.item] || {}) : (BUILDING_INFO[option.item] || {});
+        const { item, kind } = option;
         const blocked = Boolean(option.blocked);
+        const info = kind === 'unit' ? UNIT_INFO[item] : BUILDING_INFO[item];
+        const large = option.recommended && !blocked && !status;
+        const effect = kind === 'wonder' ? bonusText(t, WONDERS[item]) : t(`${kind === 'unit' ? 'unitHint' : 'buildingHint'}.${item}`);
         const costText = Object.entries(option.cost || {})
-          .map(([key, value]) => `${t(`resource.${key}`)} ${whole(value)}`)
-          .join(' · ');
-        const missingText = Object.entries(option.missing || {})
-          .map(([key, value]) => t('campaign.shortage', { resource: t(`resource.${key}`), amount: missingQty(value) }))
-          .join(' · ');
-        let turnsText = '';
-        if (!blocked && option.item === 'wealth') {
-          turnsText = t('campaign.wealthRate', { gold: Math.round(cityProduction(world, settlement) * 0.25) });
-        } else if (!blocked) {
-          turnsText = option.turns != null ? turnsLabel(option.turns) : t('campaign.waiting');
-        }
-        const blockedText = blocked ? blockedReason(world, kingdom, option, info) : '';
-        const label = isUnit ? t(`unit.${option.item}`) : t(`building.${option.item}`);
-        const wonder = option.kind === 'wonder';
-        const hint = wonder ? bonusText(t, WONDERS[option.item]) : isUnit ? t(`unitHint.${option.item}`) : t(`buildingHint.${option.item}`);
-        const buyOption = !blocked && option.kind !== 'wealth'
-          && Object.keys(option.missing || {}).length > 0
-          && option.buyCost > 0
-          && (kingdom.treasury || 0) + 1e-9 >= option.buyCost;
-        const rowButton = h('button', {
-          type: 'button',
-          class: `pc-camp-row pc-camp-prod-row${blocked ? ' blocked' : ''}`,
-          'data-item': option.item,
-          'data-kind': option.kind || 'building',
-          disabled: blocked,
+          .map(([key, value]) => `${t(`resource.${key}`)} ${whole(value)}`).join(' · ');
+        let side = '';
+        if (item === 'wealth') side = t('campaign.ongoing');
+        else if (!blocked) side = option.turns != null ? turnsLabel(option.turns) : t('campaign.waiting');
+        const row = choiceRow({
+          className: `pc-camp-prod-row${blocked ? ' blocked' : ''}${large ? ' large' : ''}`,
+          'data-item': item, 'data-kind': kind, disabled: blocked,
+          art: itemArt(item, kingdom.color),
+          title: itemLabel(item),
+          badge: option.recommended && !blocked ? recommendedBadge() : null,
+          effect: large && kind !== 'wonder' ? t(`campaign.why.${item}`) : item === 'wealth' ? wealthRate : effect,
+          lines: [
+            costText && large ? h('span', { class: 'pc-camp-cost' }, costText) : null,
+            large && item === 'wealth' ? h('span', { class: 'pc-camp-cost' }, wealthRate) : null,
+            blocked ? null : missingLine(option.missing),
+            blocked ? h('span', { class: 'pc-camp-blocked' }, blockedReason(world, kingdom, option, info)) : null,
+          ],
+          side,
           onclick: () => {
-            if (blocked) return;
-            if (!setProduction(world, settlement.id, option.item)) return;
+            if (!setProduction(world, settlement.id, item)) return;
             closeSheet();
             update();
           },
-        },
-          wonder ? wonderArt(option.item) : rowIcon(isUnit ? (UNIT_ICONS[option.item] || 'military') : (BUILDING_ICONS[option.item] || 'settlement'), info.color),
-          h('span', { class: 'pc-camp-row-main' },
-            h('span', { class: 'pc-camp-row-head' },
-              h('strong', { class: 'pc-camp-row-title' }, label),
-              option.recommended && !blocked ? h('span', { class: 'pc-camp-badge rec' }, t('campaign.recommended')) : null,
-            ),
-            h('span', { class: 'pc-camp-row-effect' }, hint),
-            h('span', { class: 'pc-camp-row-meta' },
-              costText ? h('span', { class: 'pc-camp-cost' }, costText) : null,
-              turnsText ? h('span', { class: 'pc-camp-turns' }, turnsText) : null,
-              missingText ? h('span', { class: 'pc-camp-missing' }, missingText) : null,
-              blockedText ? h('span', { class: 'pc-camp-blocked' }, blockedText) : null,
-            ),
-          ),
-        );
-        if (!buyOption) return rowButton;
-        return h('div', { class: 'pc-camp-prod', 'data-prod-item': option.item },
-          rowButton,
-          h('button', {
-            type: 'button', class: 'pc-camp-row-buy',
-            'data-buy-item': option.item, 'data-buy-settlement': settlement.id,
-            onclick: () => {
-              if (!setProduction(world, settlement.id, option.item)) {
-                toast(t('campaign.cannotDo'));
-                return;
-              }
-              const result = buyProduction(world, settlement.id);
-              if (!result.ok) {
-                toast(result.reason === 'gold' ? t('campaign.goldShort') : t('campaign.cannotDo'));
-                return;
-              }
-              boughtItem(option.item, settlement);
-            },
-          }, t('campaign.buyNow', { gold: number(option.buyCost) })),
-        );
+        });
+        const canFinish = !blocked && kind !== 'wealth' && Object.keys(option.missing || {}).length > 0
+          && option.buyCost > 0 && (kingdom.treasury || 0) + 1e-9 >= option.buyCost;
+        if (!canFinish) return row;
+        return h('div', { class: 'pc-camp-prod', 'data-prod-item': item }, row,
+          buyButton('pc-camp-row-buy', option.buyCost, item, { 'data-buy-item': item, 'data-buy-settlement': settlement.id }));
       };
-      const unitOptions = options.filter((option) => option.kind === 'unit').sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
-      const wonderOptions = options.filter((option) => option.kind === 'wonder');
-      const buildingOptions = options.filter((option) => option.kind !== 'unit' && option.kind !== 'wonder').sort((a, b) => Number(Boolean(a.blocked)) - Number(Boolean(b.blocked)));
       const list = h('div', { class: 'pc-camp-list pc-camp-production-list' });
-      if (unitOptions.length) {
-        list.append(h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'units' }, t('campaign.unitsGroup')));
-        for (const option of unitOptions) list.append(rowFor(option));
+      const open = options.filter((option) => !option.blocked);
+      const best = status ? null : open.find((option) => option.recommended);
+      // Under threat the engine puts warriors that gold can finish first; keep them above the advice.
+      const urgent = open[0]?.item === 'warriors' && open[0] !== best && kingdomThreatened(world, kingdom) ? open[0] : null;
+      if (urgent) list.append(rowFor(urgent));
+      if (best) list.append(rowFor(best));
+      const group = (id, title, options) => {
+        if (options.length) list.append(h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': id }, title), ...options.map(rowFor));
+      };
+      const rest = open.filter((option) => option !== best && option !== urgent);
+      group('units', t('campaign.unitsGroup'), rest.filter((option) => option.kind === 'unit'));
+      group('buildings', t('campaign.buildingsGroup'), rest.filter((option) => option.kind === 'building' || option.kind === 'wealth'));
+      group('wonders', t('campaign.wondersTitle'), rest.filter((option) => option.kind === 'wonder'));
+      const locked = options.filter((option) => option.blocked);
+      if (locked.length) {
+        const details = h('details', { class: 'pc-camp-locked', ontoggle: () => { blockedOpen = details.open; } },
+          h('summary', {}, t('campaign.lockedCount', { n: locked.length })),
+          ...locked.map(rowFor));
+        details.open = blockedOpen;
+        list.append(details);
       }
-      if (buildingOptions.length) {
-        list.append(h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'buildings' }, t('campaign.buildingsGroup')));
-        for (const option of buildingOptions) list.append(rowFor(option));
-      }
-      if (wonderOptions.length) {
-        list.append(
-          h('h3', { class: 'pc-camp-sheet-h pc-camp-group-h', 'data-group': 'wonders' }, t('campaign.wondersGroup')),
-          h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.wondersHint')),
-        );
-        for (const option of wonderOptions) list.append(rowFor(option));
-      }
-      return h('div', { class: 'pc-camp-sheet pc-camp-production-sheet' },
-        summary,
-        currentBox,
-        list,
-      );
+      return h('div', { class: 'pc-camp-sheet pc-camp-production-sheet' }, summary, currentBox, list);
     };
     openSheetWithTab('cities', {
       title: settlement.name,
-      subtitle: `${t('campaign.production')} · ${t(`stage.${STAGE_KEYS[settlement.stage] || 'camp'}`)}${settlement.capital ? ` · ${t('inspector.capitalBadge')}` : ''}`,
+      subtitle: `${t('inspector.populationLabel')} ${whole(settlement.population)} · ${t(`stage.${STAGE_KEYS[settlement.stage] || 'camp'}`)}${settlement.capital ? ` · ${t('inspector.capitalBadge')}` : ''}`,
       body: build,
       iconName: 'settlement',
       tall: true,
     });
+  }
+
+  /** Nobody met yet: says why, and offers the step that changes it. */
+  function noRivals(world, player) {
+    const scouts = (world.units || []).filter((unit) => unit.kingdomId === player.id && unit.type === 'scout');
+    const idle = scouts.find((unit) => unit.stance !== 'exploring' && canExplore(world, unit.id));
+    const city = viewedSettlement(world, player);
+    let action = null;
+    if (idle) {
+      action = h('button', {
+        type: 'button', class: 'pc-button primary',
+        onclick: () => { closeSheet(); giveStance(idle, 'exploring'); },
+      }, t('campaign.orderExplore'));
+    } else if (!scouts.length && city) {
+      action = h('button', {
+        type: 'button', class: 'pc-button primary', onclick: () => openProduction(city.id),
+      }, t('campaign.makeScout'));
+    }
+    return h('div', { class: 'pc-camp-empty' },
+      h('p', {}, t(idle || !scouts.length ? 'campaign.noKnownRivals' : 'campaign.scoutsLooking')), action);
   }
 
   function openDiplomacy() {
@@ -1842,7 +1821,7 @@ export function createCampaignUI(deps) {
       }
       const own = ownCard();
       if (own) children.push(own);
-      if (!rivals.length) children.push(h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.noKnownRivals')));
+      if (!rivals.length) children.push(noRivals(world, player));
       for (const other of rivals) children.push(rivalCard(other));
       return h('div', { class: 'pc-camp-sheet pc-camp-diplomacy-sheet' }, ...children);
     };
@@ -1979,6 +1958,7 @@ export function createCampaignUI(deps) {
       const domTotal = status.domination.total || 0;
       const domHeld = status.domination.held || 0;
       return h('div', { class: 'pc-camp-sheet pc-camp-victory-sheet' },
+        h('p', { class: 'pc-camp-sheet-lead' }, t('campaign.victoryLead')),
         h('div', { class: 'pc-camp-victory-list' },
           victoryBar('domination', t('campaign.victoryDomination'),
             t('campaign.victoryCapitals', { held: domHeld, total: domTotal }),
