@@ -226,9 +226,8 @@ run('Pocket Civilization campaign screen', () => {
         return button ? { mode: button.dataset.mode || '', disabled: button.disabled } : null;
       });
       if (!state || state.mode !== 'unit' || state.disabled) return;
+      // One press gives the order named on the button.
       await page.click('.pc-camp-action');
-      await page.waitForSelector('.pc-camp-unit-card');
-      await page.click('[data-unit-action="skip"]');
       await wait(90);
     }
   }
@@ -343,14 +342,14 @@ run('Pocket Civilization campaign screen', () => {
       return {
         mode: world.mode,
         turn: world.campaign?.turn,
-        hint: document.querySelector('.pc-camp-hint')?.textContent || '',
-        hintHidden: (document.querySelector('.pc-camp-hint') as HTMLElement)?.hidden,
+        guide: document.querySelector('.pc-camp-guide p')?.textContent || '',
+        guideHidden: (document.querySelector('.pc-camp-guide') as HTMLElement)?.hidden,
       };
     });
     expect(initial.mode).toBe('lead');
     expect(initial.turn).toBe(1);
-    expect(initial.hintHidden).toBe(false);
-    expect(initial.hint).toBe('Pick research and production, then end the turn.');
+    expect(initial.guideHidden).toBe(false);
+    expect(initial.guide).toContain('Start with research.');
     const start = await actionState(page);
     expect(start.text).toBe('Choose research');
     expect(start.mode).toBe('research');
@@ -368,7 +367,7 @@ run('Pocket Civilization campaign screen', () => {
     expect(productionItem).toBeTruthy();
     const afterProduction = await actionState(page);
     expect(afterProduction.mode).toBe('unit');
-    expect(afterProduction.text).toContain('Unit orders');
+    expect(afterProduction.text).toBe('Send scout exploring');
     await settleUnitsForTurn(page);
     const ready = await actionState(page);
     expect(ready.mode).toBe('next');
@@ -395,14 +394,77 @@ run('Pocket Civilization campaign screen', () => {
     expect(after.tick).toBe(90);
     expect(after.research).toBe(researchKey);
     expect(Object.values(after.production).some((entry: any) => entry.item === productionItem)).toBe(true);
-    const nextTurn = await actionState(page);
-    expect(nextTurn.mode).toBe('unit');
-    await settleUnitsForTurn(page);
+    // Exploring and defending carry on, so nothing asks for an order again.
     const next = await actionState(page);
     expect(next.mode).toBe('next');
     expect(next.text).toBe('Next turn');
     expect(errors).toEqual([]);
   });
+
+  test('reloading while the first nation picker is open asks again, and a choice is kept', async () => {
+    const { page, errors } = await openCampaignPage();
+    await page.waitForSelector('.pc-nation-grid');
+    await wait(1800); // Past the first autosave.
+    await gotoApp(page);
+    await page.waitForSelector('.pc-nation-grid');
+    await leavePicker(page, 'greece');
+    await wait(500);
+    await gotoApp(page);
+    await wait(300);
+    expect(await page.$('.pc-nation-grid')).toBeNull();
+    expect(await page.$eval('.pc-camp-name', (node: Element) => node.textContent)).toBe('Greece');
+    expect(errors).toEqual([]);
+  }, 60000);
+
+  test('first-turn tips appear once per step, survive a reload, and can be turned off', async () => {
+    const { page, errors } = await openCampaignPage();
+    await leavePicker(page, 'egypt');
+    const guide = () => page.$eval('.pc-camp-guide', (node: Element) => ((node as HTMLElement).hidden ? '' : node.querySelector('p')?.textContent || ''));
+    expect(await guide()).toContain('Start with research.');
+    await chooseResearchByTab(page);
+    expect(await guide()).toContain('what your city makes');
+    await chooseProductionByTab(page);
+    expect(await guide()).toContain('Send it once');
+    await settleUnitsForTurn(page);
+    expect(await guide()).toContain('End the turn');
+    await page.click('.pc-camp-action');
+    await page.waitForFunction(() => (window as any).__pocketCivilization.getWorld().campaign.turn === 2, { timeout: 10000 });
+    await wait(900); // Settings are saved shortly after a change.
+    await gotoApp(page);
+    await wait(300);
+    expect(await guide()).toBe('');
+    await setCampaign(page, 'G-GUIDE');
+    expect(await guide()).toBe('');
+    // Help can bring the tips back, and one press turns them off.
+    await page.click('.pc-menu');
+    await page.evaluate(() => ([...document.querySelectorAll('.pc-menu-row')]
+      .find((node) => (node.textContent || '').includes('How to play')) as HTMLElement).click());
+    await page.waitForSelector('.pc-turn-order');
+    await page.click('.pc-sheet-footer .secondary');
+    expect(await guide()).toContain('Start with research.');
+    await page.click('.pc-camp-guide-off');
+    expect(await guide()).toBe('');
+    await chooseResearchByTab(page);
+    expect(await guide()).toBe('');
+    expect(errors).toEqual([]);
+  }, 60000);
+
+  test('a failed save says so and saves again on request', async () => {
+    const { page } = await openCampaignPage();
+    await setCampaign(page, 'G-SAVE');
+    await page.evaluate(() => {
+      const w = window as any;
+      w.__put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    });
+    await page.evaluate(() => (window as any).__pocketCivilization.endTurn());
+    await page.waitForFunction(() => !(document.querySelector('.pc-camp-save-error') as HTMLElement).hidden);
+    expect(await page.$eval('.pc-camp-save-error', (node: Element) => node.textContent)).toContain('out of space');
+    await page.evaluate(() => { IDBObjectStore.prototype.put = (window as any).__put; });
+    await page.click('.pc-camp-save-error button');
+    await page.waitForFunction(() => (document.querySelector('.pc-camp-save-error') as HTMLElement).hidden);
+    expect((await readStorageFromApp(page)).hasCampaign).toBe(true);
+  }, 60000);
 
   test('five presses while a turn runs advance once and the world stays still afterwards', async () => {
     const { page, errors } = await openCampaignPage();
@@ -1079,7 +1141,7 @@ run('Pocket Civilization campaign screen', () => {
         chipHeight: rect.height,
         chipHits: hits,
         tabs,
-        hintColor: getComputedStyle(document.querySelector('.pc-camp-hint') as Element).color,
+        guideColor: getComputedStyle(document.querySelector('.pc-camp-guide p') as Element).color,
         actionBg: cs.backgroundColor,
         actionColor: cs.color,
         actionIcon: Boolean(action.querySelector('.pc-camp-action-icon svg')),
@@ -1105,7 +1167,7 @@ run('Pocket Civilization campaign screen', () => {
     expect(initial.tabs[2].status).toBe('Peace');
     expect(initial.tabs[2].pending).toBe(false);
     expect(initial.tabs[3].status).toMatch(/^#\d+$/);
-    for (const tab of initial.tabs) expect(tab.nameColor).toBe(initial.hintColor);
+    for (const tab of initial.tabs) expect(tab.nameColor).toBe(initial.guideColor);
     expect(initial.actionBg).not.toBe('rgba(0, 0, 0, 0)');
     expect(initial.actionIcon).toBe(true);
     expect(contrastRatio(initial.actionColor, initial.actionBg)).toBeGreaterThanOrEqual(4.5);
@@ -1540,7 +1602,7 @@ run('Pocket Civilization campaign screen', () => {
       key: (row as HTMLElement).dataset.tech,
       unlocks: row.querySelector('.pc-camp-unlocks')?.textContent || '',
       hasUnlockLine: Boolean(row.querySelector('.pc-camp-unlocks')),
-      icon: row.querySelector('.pc-camp-row-icon svg')?.innerHTML || '',
+      icon: (row.querySelector('canvas.pc-item-art') as HTMLCanvasElement | null)?.toDataURL() || '',
       text: row.textContent || '',
     })));
     expect(rows).toHaveLength(8);
@@ -1696,6 +1758,38 @@ run('Pocket Civilization campaign screen', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a unit standing behind a city name shows its badge clear of the name', async () => {
+    const { page, errors } = await openCampaignPage();
+    await setCampaign(page, 'D-BADGE');
+    const result = await page.evaluate(async () => {
+      const pc = (window as any).__pocketCivilization;
+      const w = pc.getWorld();
+      const player = w.kingdoms.find((kingdom: any) => kingdom.id === w.campaign.kingdomId);
+      const capital = w.maps.settlements.get(player.capitalId);
+      const renderer = pc.getRenderer();
+      const unit = w.units.find((entry: any) => entry.kingdomId === player.id && entry.type === 'warriors');
+      pc.setCamera(capital.x, capital.y, 14);
+      const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await frame();
+      const hits: boolean[] = [];
+      for (let dy = -6; dy <= -2; dy += 1) {
+        for (let dx = -5; dx <= 5; dx += 1) {
+          unit.x = Math.floor(capital.x) + dx;
+          unit.y = Math.floor(capital.y) + dy;
+          await frame();
+          const plate = renderer.lastLabels.find((label: any) => label.id === capital.id);
+          const badge = renderer.unitBadges.find((entry: any) => entry.id === unit.id);
+          if (!plate || !badge?.r) continue; // Inside the city the badge sits beside the name.
+          hits.push(badge.x > plate.x && badge.x < plate.x + plate.w && badge.y + badge.r > plate.y && badge.y - badge.r < plate.y + plate.h);
+        }
+      }
+      return { checked: hits.length, covered: hits.filter(Boolean).length };
+    });
+    expect(result.checked).toBeGreaterThan(5);
+    expect(result.covered).toBe(0);
+    expect(errors).toEqual([]);
+  }, 60000);
+
   test('tap selects a scout, tapping a highlighted tile moves it and reveals fog', async () => {
     const { page, errors } = await openCampaignPage();
     await setCampaign(page, 'D-TAP-MOVE');
@@ -1711,12 +1805,10 @@ run('Pocket Civilization campaign screen', () => {
       const w = (window as any).__pocketCivilization.getWorld();
       return w.explored.reduce((sum: number, value: number) => sum + (value ? 1 : 0), 0);
     });
-    const scoutPoint = await page.evaluate(([x, y]: [number, number]) => {
-      const pc = (window as any).__pocketCivilization;
-      const p = pc.worldToScreen(x + 0.5, y + 0.5);
-      return { x: p.x, y: p.y + 6 };
-    }, [setup.x, setup.y]);
-    await page.mouse.click(scoutPoint.x, scoutPoint.y);
+    // A unit inside a city waits as a badge beside the city name.
+    const badge = await page.evaluate(([id]: [number]) => (window as any).__pocketCivilization.getRenderer()
+      .unitBadges.find((entry: any) => entry.id === id), [setup.id]);
+    await page.mouse.click(badge.x, badge.y);
     await page.waitForSelector('.pc-camp-unit-card[data-type="scout"]');
     const overlay = await page.evaluate(() => {
       const r = (window as any).__pocketCivilization.getRenderer();
@@ -1740,6 +1832,13 @@ run('Pocket Civilization campaign screen', () => {
       return best || null;
     }, [setup.id]);
     expect(target).toBeTruthy();
+    await page.mouse.click(target.sx, target.sy);
+    await wait(450);
+    const preview = await page.evaluate(([id]: [number]) => {
+      const unit = (window as any).__pocketCivilization.getWorld().units.find((entry: any) => entry.id === id);
+      return { x: unit.x, y: unit.y, action: (document.querySelector('.pc-camp-action')?.textContent || '').trim() };
+    }, [setup.id]);
+    expect(preview).toEqual({ x: setup.x, y: setup.y, action: 'Move here · 1 turn' });
     await page.mouse.click(target.sx, target.sy);
     await wait(450);
     const after = await page.evaluate(([beforeCount]: [number]) => {
@@ -1815,25 +1914,15 @@ run('Pocket Civilization campaign screen', () => {
       return sites[0] || null;
     })()`);
     expect(site).toBeTruthy();
-    // Move with the real tap flow: first tap previews or moves, a second tap starts a long path.
-    await page.evaluate(([ux, uy, sx, sy]: [number, number, number, number]) => {
-      const pc = (window as any).__pocketCivilization;
-      const midX = (ux + sx) / 2 + 0.5;
-      const midY = (uy + sy) / 2 + 0.5;
-      pc.setCamera(midX, midY, 8);
-    }, [settler.x, settler.y, site.x, site.y]);
-    await wait(250);
-    await tapWorld(page, settler.x + 0.5, settler.y + 0.5);
-    await page.waitForSelector('.pc-camp-unit-card[data-type="settlers"]');
-    await tapWorld(page, site.x + 0.5, site.y + 0.5);
+    // The big button alone shows the best site, then sends the settlers there.
+    await page.evaluate(([id]: [number]) => (window as any).__pocketCivilization.selectUnit(id), [settler.id]);
+    await page.waitForSelector('.pc-camp-action[data-order="site"]');
+    await page.click('.pc-camp-action');
+    await page.waitForSelector('.pc-camp-action[data-order="depart"]');
+    expect(await page.$('.pc-camp-unit-path')).toBeTruthy();
+    await page.click('.pc-camp-action');
     await wait(200);
-    const afterFirst = await page.evaluate(([unitId]: [number]) => {
-      const w = (window as any).__pocketCivilization.getWorld();
-      const unit = w.units.find((entry: any) => entry.id === unitId);
-      return { x: unit.x, y: unit.y, goal: unit.goal, pathVisible: Boolean(document.querySelector('.pc-camp-unit-path')) };
-    }, [settler.id]);
-    if (afterFirst.x !== site.x || afterFirst.y !== site.y) {
-      if (afterFirst.pathVisible) await tapWorld(page, site.x + 0.5, site.y + 0.5);
+    {
       for (let turn = 0; turn < 10; turn += 1) {
         const atSite = await page.evaluate(([unitId, sx, sy]: [number, number, number]) => {
           const w = (window as any).__pocketCivilization.getWorld();
@@ -1855,13 +1944,10 @@ run('Pocket Civilization campaign screen', () => {
       (window as any).__pocketCivilization.setCamera(sx + 0.5, sy + 0.5, 16);
     }, [site.x, site.y]);
     await wait(250);
-    await tapWorld(page, site.x + 0.5, site.y + 0.5);
+    if (!await page.$('.pc-camp-unit-card')) await tapWorld(page, site.x + 0.5, site.y + 0.5);
     await page.waitForSelector('.pc-camp-unit-card[data-type="settlers"]');
-    await page.waitForFunction(() => {
-      const button = document.querySelector('[data-unit-action="found"]') as HTMLButtonElement | null;
-      return Boolean(button && !button.disabled);
-    });
-    await page.click('[data-unit-action="found"]');
+    await page.waitForSelector('.pc-camp-action[data-order="found"]');
+    await page.click('.pc-camp-action');
     await wait(250);
     const founded = await page.evaluate(() => {
       const w = (window as any).__pocketCivilization.getWorld();
@@ -2002,7 +2088,7 @@ run('Pocket Civilization campaign screen', () => {
           await new Promise((resolve) => setTimeout(resolve, 120));
           const renderer = pc.getRenderer();
           const top = document.querySelector('.pc-top').getBoundingClientRect();
-          const bottom = document.querySelector('.pc-camp-bottom').getBoundingClientRect();
+          const bottom = document.querySelector('.pc-camp-float').getBoundingClientRect();
           const unitPoint = pc.worldToScreen(unit.x + 0.5, unit.y + 0.5);
           const sitePoint = site ? pc.worldToScreen(site.x + 0.5, site.y + 0.5) : null;
           const hit = (p) => (p ? document.elementFromPoint(p.x, p.y)?.tagName || '' : 'missing');
@@ -2049,14 +2135,14 @@ run('Pocket Civilization campaign screen', () => {
         }));
         expect(fogged.fogSites).toBe(0);
         expect(fogged.note).toBe(locale === 'ko-KR'
-          ? '정찰로 땅을 더 밝히면 추천 자리가 보여요'
-          : 'Explore to reveal more land and see a suggested site');
+          ? '도시를 세울 자리가 아직 안 보여요. 정찰로 땅을 더 밝혀 보세요.'
+          : 'No good city site in sight yet. Scout to reveal more land.');
         expect(errors).toEqual([]);
       }
     }
   }, 120000);
 
-  test('a settler route card reserves its line, leaves the site tappable, and offers Depart', async () => {
+  test('a settler route keeps the card height, leaves the site tappable, and the big button departs', async () => {
     for (const { width, height, locale } of [
       { width: 320, height: 568, locale: 'ko-KR' },
       { width: 375, height: 667, locale: 'en-US' },
@@ -2083,11 +2169,9 @@ run('Pocket Civilization campaign screen', () => {
         return {
           unitId: unit.id, site, point,
           slotHeight: slot ? slot.getBoundingClientRect().height : null,
-          reserve: Boolean(document.querySelector('.pc-camp-unit-path.reserve')),
         };
       })()`);
       expect(setup.site).toBeTruthy();
-      expect(setup.reserve).toBe(true);
       await page.touchscreen.tap(setup.point.x, setup.point.y);
       await wait(300);
       const afterTap = await page.evaluate(([sx, sy]: [number, number]) => {
@@ -2096,26 +2180,23 @@ run('Pocket Civilization campaign screen', () => {
         const top = document.elementFromPoint(point.x, point.y);
         const slot = document.querySelector('.pc-camp-units') as HTMLElement;
         const path = document.querySelector('.pc-camp-unit-card .pc-camp-unit-path');
-        const depart = document.querySelector('[data-unit-action="depart"]') as HTMLElement | null;
         return {
           hit: top?.tagName || '',
-          pathVisible: Boolean(path && !path.classList.contains('reserve')),
-          reserve: Boolean(document.querySelector('.pc-camp-unit-path.reserve')),
+          pathVisible: Boolean(path),
           slotsHeight: slot ? slot.getBoundingClientRect().height : null,
-          depart: depart?.textContent || '',
+          depart: (document.querySelector('.pc-camp-action')?.textContent || '').trim(),
         };
       }, [setup.site.x, setup.site.y]);
       expect(afterTap.pathVisible).toBe(true);
-      expect(afterTap.reserve).toBe(false);
       expect(afterTap.hit).toBe('CANVAS');
       expect(Math.abs(afterTap.slotsHeight - setup.slotHeight)).toBeLessThanOrEqual(1);
-      expect(afterTap.depart).toBe(locale === 'ko-KR' ? '출발' : 'Depart');
+      expect(afterTap.depart).toMatch(locale === 'ko-KR' ? /^여기로 이동 · \d+턴$/ : /^Move here · \d+ turns?$/);
       const beforeUnit = await page.evaluate(([id]: [number]) => {
         const w = (window as any).__pocketCivilization.getWorld();
         const unit = w.units.find((entry: any) => entry.id === id);
         return { x: unit.x, y: unit.y, goal: unit.goal };
       }, [setup.unitId]);
-      await page.click('[data-unit-action="depart"]');
+      await page.click('.pc-camp-action');
       await wait(300);
       const afterUnit = await page.evaluate(([id]: [number]) => {
         const w = (window as any).__pocketCivilization.getWorld();
@@ -2136,30 +2217,25 @@ run('Pocket Civilization campaign screen', () => {
         const w = pc.getWorld();
         const CS = await import('./engine/campaign-state.js');
         const U = await import('./engine/units.js');
+        const F = await import('./engine/fog.js');
         const player = CS.playerKingdom(w);
         const capital = w.maps.settlements.get(player.capitalId);
+        for (let i = 0; i < 8; i += 1) F.revealAround(w, capital.x, capital.y, 14);
         const unit = U.createUnit(w, 'settlers', player.id, Math.floor(capital.x), Math.floor(capital.y));
         await pc.selectUnit(unit.id);
         await new Promise((resolve) => setTimeout(resolve, 100));
         const reason = document.querySelector('.pc-camp-unit-card .pc-camp-unit-reason');
-        if (!reason) return { text: '', cls: '', color: '', teal: '' };
         const probe = document.createElement('span');
-        probe.style.color = 'var(--pc-teal)';
-        document.body.append(probe);
-        const teal = getComputedStyle(probe).color;
+        probe.style.color = 'var(--pc-danger)';
+        document.querySelector('.pc-stage').append(probe);
+        const danger = getComputedStyle(probe).color;
         probe.remove();
-        return {
-          text: reason.textContent || '',
-          cls: reason.className,
-          color: getComputedStyle(reason).color,
-          teal,
-        };
+        return { text: reason?.textContent || '', color: reason ? getComputedStyle(reason).color : '', danger };
       })()`);
       expect(info.text).toBe(locale === 'ko-KR'
-        ? '내 도시와 너무 가까워요. 표시된 자리로 옮기세요.'
-        : 'Too close to your own city. Move to a marked site.');
-      expect(info.cls).toContain('guidance');
-      expect(info.color).toBe(info.teal);
+        ? '다른 도시와 너무 가까워요. 추천 자리로 옮기세요.'
+        : 'Too close to another city. Move to the marked site.');
+      expect(info.color).not.toBe(info.danger);
       expect(errors).toEqual([]);
     }
   }, 90000);
@@ -2287,7 +2363,8 @@ run('Pocket Civilization campaign screen', () => {
     const numbers = (preview.match(/\d+/g) || []).map(Number);
     expect(numbers.length).toBeGreaterThanOrEqual(2);
     const [damageToTarget, damageToUnit] = numbers;
-    await page.click('[data-unit-action="attack"]');
+    expect((await actionState(page)).text).toBe('Attack');
+    await page.click('.pc-camp-action');
     await page.waitForSelector('.pc-camp-unit-result');
     const result = await page.evaluate(([unitId, capId, defense]: [number, number, number]) => {
       const w = (window as any).__pocketCivilization.getWorld();
@@ -2395,14 +2472,23 @@ run('Pocket Civilization campaign screen', () => {
         disabled: (node as HTMLButtonElement).disabled,
         blocked: node.querySelector('.pc-camp-blocked')?.textContent || '',
       }));
-      const unitIndex = [...document.querySelectorAll('.pc-camp-prod-row')].findIndex((node) => (node as HTMLElement).dataset.kind === 'unit');
-      const buildingIndex = [...document.querySelectorAll('.pc-camp-prod-row')].findIndex((node) => (node as HTMLElement).dataset.kind === 'building');
+      // The one recommendation sits above the groups.
+      const grouped = [...document.querySelectorAll('.pc-camp-prod-row:not(.large)')];
+      const unitIndex = grouped.findIndex((node) => (node as HTMLElement).dataset.kind === 'unit');
+      const buildingIndex = grouped.findIndex((node) => (node as HTMLElement).dataset.kind === 'building');
       return { groups, rows, unitIndex, buildingIndex };
     });
     expect(sheet.groups).toEqual(['units', 'buildings']);
     expect(sheet.unitIndex).toBeGreaterThanOrEqual(0);
     expect(sheet.buildingIndex).toBeGreaterThan(sheet.unitIndex);
     expect(sheet.rows.filter((row: any) => row.kind === 'unit').map((row: any) => row.item)).toEqual(['scout', 'warriors', 'settlers']);
+    // What cannot be made yet stays folded away at the end.
+    const locked = await page.$eval('.pc-camp-locked', (node: Element) => ({
+      open: (node as HTMLDetailsElement).open,
+      items: [...node.querySelectorAll('.pc-camp-prod-row')].map((row) => (row as HTMLElement).dataset.item),
+    }));
+    expect(locked.open).toBe(false);
+    expect(locked.items).toEqual(sheet.rows.filter((row: any) => row.disabled).map((row: any) => row.item));
     const settlers = sheet.rows.find((row: any) => row.item === 'settlers');
     expect(settlers.disabled).toBe(true);
     expect(settlers.blocked).toContain('population of 14');
@@ -2592,10 +2678,8 @@ run('Pocket Civilization campaign screen', () => {
         expect(compact.chipHeight).toBeLessThanOrEqual(36);
         expect(compact.chipTouch).toBeGreaterThanOrEqual(44);
         expect(compact.unitHidden).toBe(true);
-        const hint = await page.$eval('.pc-camp-hint', (node: Element) => node.textContent || '');
-        expect(hint).toBe(locale === 'ko-KR'
-          ? '연구와 생산을 고른 뒤 다음 턴을 누르세요.'
-          : 'Pick research and production, then end the turn.');
+        const guide = await page.$eval('.pc-camp-guide p', (node: Element) => node.textContent || '');
+        expect(guide).toContain(locale === 'ko-KR' ? '먼저 연구할 기술을 골라요.' : 'Start with research.');
         // The unit panel above the action button keeps the same map height and sizing rules.
         await page.evaluate(() => {
           const pc = (window as any).__pocketCivilization;

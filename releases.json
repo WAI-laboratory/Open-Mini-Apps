@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 52,
-    "contentSha256": "5491a9925f74800bc1a1d6453571426eaa4bb0f50056f5cf121067c2caad76fa"
+    "sequence": 53,
+    "contentSha256": "74e0c6f73bcd5e7f109fae955b6998d51bd62d8f4c65faa2cb5b2f6104784184"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -4982,6 +4982,101 @@
             "strings.js": "daf56f2a327bbe0d53447fc533d0eb456d8bf7f79f857a909362333f734a5e12"
           },
           "icon": "apps/com.sobabear.pocketcivilization/1.2.0/web/icon.svg"
+        },
+        {
+          "version": "1.3.0",
+          "publishedAt": "2026-12-28T05:15:58.078Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketcivilization",
+            "version": "1.3.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Easier to control. The big button always does the next job and says what it is, such as sending a scout out or showing the best city site. Tap a place once to see the way and tap again to go. Tap anywhere on your city to choose what it makes. Short tips guide the first turns and can be turned off. The map draws clear national borders, and units no longer hide behind trees or city names. Research and production show pictures from the game with one recommendation and its reason on top. Settlers are recommended earlier. Fixed the civilization picker disappearing if the app closed before a choice, and a failed save now says so.",
+            "ko": "조작이 쉬워졌습니다. 맨 아래 큰 버튼이 다음 할 일을 바로 하고, 정찰병 탐험 보내기나 추천 자리 보기처럼 무엇을 하는지 적혀 있습니다. 갈 곳을 한 번 누르면 길이 보이고 한 번 더 누르면 출발합니다. 내 도시 아무 곳이나 누르면 만들 것을 고릅니다. 첫 몇 턴에는 짧은 안내가 나오고 끌 수 있습니다. 지도에는 나라 경계가 선명하게 보이고, 유닛이 나무나 도시 이름에 가려지지 않습니다. 연구와 생산 화면은 게임 속 그림으로 바뀌었고 추천 하나와 그 이유가 맨 위에 나옵니다. 정착민을 더 일찍 추천합니다. 문명을 고르기 전에 앱을 닫으면 선택 화면이 사라지던 문제를 고쳤고, 저장에 실패하면 알려 줍니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/0-first-turn.webp",
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/1-units-and-fog.webp",
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/2-research.webp",
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/3-midgame-cities.webp",
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/4-victory.webp",
+            "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/5-choose-nation.webp"
+          ],
+          "package": {
+            "size": 839284,
+            "sha256": "1278d45985d22df183505d59d2c4324d9b825484962f6626cbcfa1cb80e1c926",
+            "unpackedSize": 2237392,
+            "files": 58
+          },
+          "fileHashes": {
+            "app.css": "6837d6b1a833df799a476b80e780efca43c73d604067c5b3482439f01d72a238",
+            "app.js": "9e64737db5cfa6c53fa012dafcc3e3758311eaee40dc5681449591f9b882cdac",
+            "art/terrain.webp": "ea17a6fe0048b0e77c487e5af17c43e1009765a04dc96c2ec31c5ed8de262d36",
+            "art/trees.webp": "0d277246dd6659ed6e9d6940df4c3f95599fe14f75b85fe867f70bd2704dc9f1",
+            "art/village.webp": "afb8c2dd8c3998509b2c4458731cefa6c43e5604e9997e17e70d91129c4e7e24",
+            "campaign-text.js": "fe48ea93ae256655fad67cebcc4d02b91f2463c21cffdc27cad65a35bfd88a38",
+            "campaign-ui.js": "4ac0eadf52dd28a3fe5d9d77ba64f97fc3110dd20ab10e353ee91e9d69c8ec57",
+            "engine/agents.js": "df68b922ee698501cae3eb3ffae14088b9922ecc438e09c1b9aa6b74acbe92e9",
+            "engine/alpha-mask.js": "010f72b36614fcda4c6048e28d42d1d8b8e78448ffbf610479da7dcaf77254e4",
+            "engine/art-atlas.js": "8f3d694ec76c7e2e819e03b01150756dab76e3c0d19f4b933cf1daeccba88161",
+            "engine/building-art.js": "617e160e3eb14e5ab6bcd94bb4266fac7f33be42544611d595768fc1552b6455",
+            "engine/buildings.js": "0c1647f82bf78b83d7e7df9d4924b408297c6145f7a70e0326a1daa27055daaa",
+            "engine/campaign-rules.js": "1f8cf2619bcc25f0274ca9757fdd83b6610492bda5a2f28d82763730ea0d8d09",
+            "engine/campaign-state.js": "de8d9739ca31644a653b539d2536d5fbc230cf36698ece4fb95659682dd78f43",
+            "engine/campaign.js": "6aa1c8e6bcf69dec5f0836385e96adc2121fb12e3f31a742195d8e375b7530d6",
+            "engine/challenges.js": "bc617cd3cce7113d6ec917b18d368647fc151a5a7908344f7c25a5fc81ad40f7",
+            "engine/diplomacy.js": "f749eb0c94a8661906929401786675905e0e8593e25dd42955618046fcfaace0",
+            "engine/disasters.js": "1062827245b592a6946fc43ee096cd261474f0a424e4fdb338133eba3fa61457",
+            "engine/economy.js": "01e7397e01ab6aa50d37516144b574d5c5641c016796e657e108e3de0f8e576b",
+            "engine/ecosystem.js": "8368b5b322c23a2166353f06b7835701fbc2f8551478ec2c5eeadf27912e8a39",
+            "engine/entities.js": "1544144306b90d3c1f36eff12ecc1a30f67ba9ee3bfdada238c580708f8a59e1",
+            "engine/fog.js": "d3bda2ca07d18bdcb732dfde0bbc619c264f350aaf206212283b7760a72ab354",
+            "engine/history.js": "59351540b4ea8362bcb874d93db658400fd90a4083e670dc1270c3ee399e0031",
+            "engine/input.js": "ed620d99aba6659de59cc9848a6c0a7ef33ee78e281c6e83af5342be8bdebdcb",
+            "engine/kingdoms.js": "329adbadd9cf2d8fd45f4e5b2306bdfab075040e9982f1585aac2a7d226489b2",
+            "engine/map-labels.js": "04075d68b46d040e242b55e1d5a4024433352b26e15be8c1f3a88c995e315f2a",
+            "engine/motion-art.js": "8e0554241759669b11cec26609b7b3fa17c66ad381bfd48889749e21b09fceb5",
+            "engine/names.js": "6f40cd2cbc6dc44bf7f688b4bdaa4e28f0d60b2fa406382215d2ac8d373c9f3a",
+            "engine/pathfinding.js": "6eab96f65377037323b56fd7ef9cb0e50ae79582d3ed08ec13777cab87b7cd9d",
+            "engine/powers.js": "dbbdc37ce263764098193829bea724e236694fe0f969236c64e10eac0ae79e77",
+            "engine/region-path.js": "66148d975aa6f2853323d52d894de4eba0c26ba439cf8d02bcc297606b27e5e8",
+            "engine/renderer.js": "9d0de8e3f0c8e39686755078bff46263f48ad9511855f67c6356e0bf335de606",
+            "engine/rng.js": "37b00030656350840300677d2899ee2baac99c97e32308dd6b32ad797a0aebe5",
+            "engine/scenarios.js": "935d909e49e49a6faf783e48ec11880d78c1e2ab639a5ec763a5e8ed890262a1",
+            "engine/serialize.js": "62484b15474225cbe280679d9d22305420b1b16d9beba26e23e3ce5832bbc937",
+            "engine/settlement-art.js": "e1405adbeb182a6aa5d1f8b5b2fee80549e9f2eea3861b3eabceaf69deb673e9",
+            "engine/settlements.js": "472a1be91d3b94e69c0a647c8dac652b1a0307da078cb62ce6f767dc10f6d18b",
+            "engine/sim.js": "85b64807ad510cf467823c76f378a20c421cb236917106f90b6e27075736d811",
+            "engine/spatial.js": "4cd54e3547b9d78ca5281ce595740593bcc39829a9ee59116b260e697b0a9584",
+            "engine/sprites.js": "3d311c01b69680923acca360cc6998adf19b91515b92e6f2cd20e9a209398b55",
+            "engine/technology.js": "fdfde7c2f949160882e60c406b626536a69aecd9b36383356c5a416a9bdc50ec",
+            "engine/terrain-art.js": "1a2d551c3ff575b798d67c2b95a912e52b83a2ed2064ac53e252642edaa73df4",
+            "engine/terrain.js": "ef22e35db181021ca61834af33c3acefdc6f5e7d88599869c1b5d4b676bafbd3",
+            "engine/trade-layout.js": "e814f76ebe88bf6b122393eee94e956327219e0a8f74ae8eaf44e231674fca84",
+            "engine/unit-art.js": "f5b357f5e36775f5a78e1b757592a17a82778cad606dd47a3aed67980365a77c",
+            "engine/units.js": "5e493183c33c278d408842410ce68f2fe381dc0ebee696f9f4b10712dd196bfe",
+            "engine/vegetation-art.js": "b0721fd1f6a0534e7c6433f9404a6df8df875aa4b5eb8fdb225136e6551faf1c",
+            "engine/villager-art.js": "9537c714417beda15d7d41099277f7ab2b3734d021f408433a3f2a5f9032f890",
+            "engine/weather-art.js": "16aca226c20c2a22554a7bc13536eb09977d99dcd33ed7771bfa6db06fed4d95",
+            "engine/wonder-art.js": "ee45e83ebbc91a469991c137a0202e0edfd6cb2f91372d33b305c535fd7a2e9e",
+            "engine/worldgen.js": "f02ae5c6deeaabffc4402f7a1dd20596d2b06b6d64a4d2a0e3b58a5eabc0b227",
+            "icon.svg": "9bff38ccbb65fa27c9194865dce8cb3e2769f5dd1f3d1a61ca95bc46e0051ec9",
+            "index.html": "18b481c9c525994d5bbfadffddd73868ee74ac4e8a48ed56c5971a7364a0a396",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "bda39ee69c9566b9824bffebf87a9b5761997f88f24c9246af766f8fb5e1f8fe",
+            "strings.js": "18571fcdf23c3bbdd45f983f27b377d353ad9df217b455b42ba044c36b07b09f"
+          },
+          "icon": "apps/com.sobabear.pocketcivilization/1.3.0/web/icon.svg"
         }
       ]
     },

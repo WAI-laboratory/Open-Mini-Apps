@@ -496,6 +496,12 @@ export function setStance(world, unitId, stance) {
   return true;
 }
 
+/** The city a unit is standing in, when the city belongs to its own nation. */
+export function cityOfUnit(world, unit) {
+  return activeSettlements(world).find((city) => city.kingdomId === unit.kingdomId
+    && Math.abs(unit.x + 0.5 - city.x) <= 1.65 && Math.abs(unit.y + 0.5 - city.y) <= 1.45) || null;
+}
+
 /* ---------------------------------------------------------- city sites */
 
 export function citySite(world, x, y) {

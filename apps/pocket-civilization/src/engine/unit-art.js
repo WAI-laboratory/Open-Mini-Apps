@@ -4,6 +4,10 @@
  */
 
 import { UNIT_INFO } from './units.js';
+import { regionLoops, traceLoops } from './region-path.js';
+
+/** Map marker colors; they stay the same in light and dark because the map does. */
+export const MAP_COLORS = { casing: '#0b1f22', move: '#d8fff3', route: '#ffe38a', attack: '#ff8a70' };
 
 /* ------------------------------------------------------------------ fog */
 
@@ -147,62 +151,60 @@ export function unitTypeGlyph(ctx, type, cx, cy, size, color = '#fff4d2') {
   ctx.restore();
 }
 
-export function drawShieldBadge(ctx, cx, cy, radius, color, type, selected = false) {
-  ctx.save();
-  if (selected) {
-    ctx.shadowColor = 'rgba(255, 224, 132, 0.95)';
-    ctx.shadowBlur = 9;
-  }
-  const rx = radius;
-  const ry = radius * 1.12;
-  const shape = () => {
+/** Dark symbols on light nation colors, cream symbols on dark ones. */
+export function symbolColor(color) {
+  const [r, g, b] = parseHex(color);
+  return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#172c34' : '#fffaee';
+}
+
+/** Unit marker: a shield for the player's units, a diamond for everyone else's. */
+export function drawUnitBadge(ctx, cx, cy, radius, color, type, { own = true, selected = false } = {}) {
+  const shape = (r) => {
     ctx.beginPath();
-    ctx.moveTo(cx - rx, cy - ry * 0.92);
-    ctx.lineTo(cx + rx, cy - ry * 0.92);
-    ctx.lineTo(cx + rx, cy + ry * 0.02);
-    ctx.quadraticCurveTo(cx + rx * 0.84, cy + ry * 0.68, cx, cy + ry);
-    ctx.quadraticCurveTo(cx - rx * 0.84, cy + ry * 0.68, cx - rx, cy + ry * 0.02);
+    if (own) {
+      ctx.moveTo(cx - r, cy - r);
+      ctx.lineTo(cx + r, cy - r);
+      ctx.lineTo(cx + r, cy + r * 0.1);
+      ctx.quadraticCurveTo(cx + r * 0.84, cy + r * 0.76, cx, cy + r * 1.16);
+      ctx.quadraticCurveTo(cx - r * 0.84, cy + r * 0.76, cx - r, cy + r * 0.1);
+    } else {
+      const d = r * 1.3;
+      ctx.moveTo(cx, cy - d);
+      ctx.lineTo(cx + d, cy);
+      ctx.lineTo(cx, cy + d);
+      ctx.lineTo(cx - d, cy);
+    }
     ctx.closePath();
   };
-  // Dark seat/shadow under the shield keeps it readable on bright terrain.
-  ctx.fillStyle = 'rgba(6, 14, 18, 0.38)';
-  ctx.beginPath();
-  ctx.ellipse(cx + 0.8, cy + ry * 0.9, rx * 0.95, ry * 0.3, 0, 0, Math.PI * 2);
-  ctx.fill();
-  shape();
-  ctx.fillStyle = shade(color, 0.08);
-  ctx.fill();
-  ctx.shadowColor = 'transparent';
-  ctx.shadowBlur = 0;
-  // Subtle upper-left light and lower-right shade.
   ctx.save();
-  shape();
-  ctx.clip();
-  ctx.fillStyle = 'rgba(255, 248, 226, 0.18)';
-  ctx.beginPath();
-  ctx.moveTo(cx - rx, cy - ry);
-  ctx.lineTo(cx, cy - ry);
-  ctx.lineTo(cx + rx * 0.24, cy + ry);
-  ctx.lineTo(cx - rx * 0.64, cy + ry);
-  ctx.closePath();
+  ctx.lineJoin = 'round';
+  shape(radius + 2);
+  ctx.fillStyle = MAP_COLORS.casing;
   ctx.fill();
-  ctx.fillStyle = 'rgba(10, 16, 22, 0.2)';
-  ctx.beginPath();
-  ctx.moveTo(cx + rx * 0.18, cy - ry);
-  ctx.lineTo(cx + rx, cy - ry);
-  ctx.lineTo(cx + rx, cy + ry * 0.3);
-  ctx.lineTo(cx + rx * 0.36, cy + ry * 0.9);
-  ctx.closePath();
+  shape(radius);
+  ctx.fillStyle = color;
   ctx.fill();
+  ctx.strokeStyle = selected ? MAP_COLORS.route : 'rgba(255, 250, 238, 0.9)';
+  ctx.lineWidth = selected ? 2.5 : 1.25;
+  ctx.stroke();
+  unitTypeGlyph(ctx, type, cx, cy, radius * 0.72, symbolColor(color));
   ctx.restore();
-  shape();
-  ctx.strokeStyle = selected ? '#ffe48c' : 'rgba(255, 240, 198, 0.88)';
-  ctx.lineWidth = Math.max(1.5, rx * 0.16);
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(32, 22, 16, 0.5)';
-  ctx.lineWidth = Math.max(0.8, rx * 0.07);
-  ctx.stroke();
-  unitTypeGlyph(ctx, type, cx, cy + ry * 0.02, rx * 0.72, '#fff6dc');
+}
+
+/** Short instruction plate on the map, such as "Move here". */
+export function drawMapTag(ctx, x, y, text) {
+  ctx.save();
+  ctx.font = "700 13px -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const w = Math.ceil(ctx.measureText(text).width) + 16;
+  ctx.fillStyle = MAP_COLORS.casing;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x - w / 2, y - 12, w, 24, 4);
+  else ctx.rect(x - w / 2, y - 12, w, 24);
+  ctx.fill();
+  ctx.fillStyle = MAP_COLORS.route;
+  ctx.fillText(text, x, y + 0.5);
   ctx.restore();
 }
 
@@ -326,38 +328,9 @@ function drawFigure(ctx, x, y, h, color, variant = {}) {
   ctx.restore();
 }
 
-/**
- * Draws one campaign unit on screen. opts: sx, sy (foot tile centre), zoom,
- * color, selected, now, reducedMotion, hp, maxHp.
- */
-export function drawUnit(ctx, unit, opts) {
-  if (!unit) return;
-  const info = UNIT_INFO[unit.type] || UNIT_INFO.warriors;
-  const { sx, sy, zoom } = opts;
-  const color = opts.color || '#c9a55a';
-  const selected = Boolean(opts.selected);
-  const figureH = Math.max(22, zoom * 0.88);
-  const groupY = sy + Math.max(0, zoom * 0.06);
-  ctx.save();
-  // Soft ground shadow.
-  ctx.fillStyle = 'rgba(8, 16, 18, 0.34)';
-  ctx.beginPath();
-  ctx.ellipse(sx, groupY + figureH * 0.06, figureH * 0.62, figureH * 0.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-  if (selected) {
-    ctx.strokeStyle = 'rgba(12, 22, 24, 0.6)';
-    ctx.lineWidth = 4.2;
-    ctx.beginPath();
-    ctx.ellipse(sx, groupY + figureH * 0.05, figureH * 0.58, figureH * 0.22, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = '#ffe38a';
-    ctx.lineWidth = 2.1;
-    ctx.stroke();
-  }
-  const bob = opts.reducedMotion ? 0 : Math.sin((opts.now || 0) / 420 + unit.id) * figureH * 0.025;
-  ctx.translate(0, bob);
-
-  if (unit.type === 'settlers') {
+/** The people of a unit, without marker or health. Shared by the map and the sheets. */
+export function drawUnitFigures(ctx, type, sx, groupY, figureH, color) {
+  if (type === 'settlers') {
     // Wagon with canvas cover and bundles, flanked by two walking settlers.
     const w = figureH * 1.25;
     const wagonX = sx + figureH * 0.08;
@@ -393,39 +366,73 @@ export function drawUnit(ctx, unit, opts) {
     ctx.fill();
     drawFigure(ctx, sx - figureH * 0.45, groupY, figureH * 0.8, color, { pack: true, hat: 'none', facing: 1 });
     drawFigure(ctx, sx + figureH * 0.68, groupY, figureH * 0.78, color, { hat: 'hood', facing: -1 });
-  } else if (unit.type === 'scout') {
+  } else if (type === 'scout') {
     // Cloaked scout with staff and a companion.
-    drawFigure(ctx, sx - figureH * 0.9, groupY, figureH * 0.9, color, { cloak: true, hat: 'hood', pack: true, facing: 1 });
+    drawFigure(ctx, sx - figureH * 0.62, groupY, figureH * 0.9, color, { cloak: true, hat: 'hood', pack: true, facing: 1 });
     drawFigure(ctx, sx + figureH * 0.04, groupY, figureH, color, { cloak: true, hat: 'hood', staff: true, facing: 1 });
   } else {
     // Warrior trio: front spear and shield, two flanking guards.
-    drawFigure(ctx, sx - figureH * 0.88, groupY, figureH * 0.86, color, { hat: 'helmet', spear: true, shield: true, facing: 1 });
-    drawFigure(ctx, sx + figureH * 0.88, groupY, figureH * 0.86, color, { hat: 'helmet', spear: true, shield: true, facing: -1 });
+    drawFigure(ctx, sx - figureH * 0.56, groupY, figureH * 0.86, color, { hat: 'helmet', spear: true, shield: true, facing: 1 });
+    drawFigure(ctx, sx + figureH * 0.56, groupY, figureH * 0.86, color, { hat: 'helmet', spear: true, shield: true, facing: -1 });
     drawFigure(ctx, sx, groupY, figureH * 1.02, color, { hat: 'helmet', spear: true, shield: true, facing: 1 });
   }
+}
+
+/**
+ * Draws one campaign unit on screen. opts: sx, sy (foot tile centre), zoom,
+ * color, own, selected, now, reducedMotion, hp, maxHp. Returns the badge place and
+ * its draw(y), which the renderer calls after the city name plates.
+ */
+export function drawUnit(ctx, unit, opts) {
+  if (!unit) return;
+  const { sx, sy, zoom } = opts;
+  const color = opts.color || '#c9a55a';
+  const selected = Boolean(opts.selected);
+  const figureH = Math.max(18, zoom * 0.8);
+  const groupY = sy + Math.max(0, zoom * 0.06);
+  ctx.save();
+  // Soft ground shadow.
+  ctx.fillStyle = 'rgba(8, 16, 18, 0.34)';
+  ctx.beginPath();
+  ctx.ellipse(sx, groupY + figureH * 0.06, figureH * 0.62, figureH * 0.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  if (selected) {
+    ctx.strokeStyle = MAP_COLORS.casing;
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.ellipse(sx, groupY + figureH * 0.05, figureH * 0.72, figureH * 0.26, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = MAP_COLORS.route;
+    ctx.lineWidth = 2.1;
+    ctx.stroke();
+  }
+  const bob = opts.reducedMotion ? 0 : Math.sin((opts.now || 0) / 420 + unit.id) * figureH * 0.025;
+  ctx.translate(0, bob);
+  drawUnitFigures(ctx, unit.type, sx, groupY, figureH, color);
   ctx.restore();
 
-  // Civilization shield badge with the unit type glyph (always >= 22px).
-  const shieldR = Math.max(11, zoom * 0.36);
-  const shieldY = sy - figureH - shieldR - 2 - bob;
-  drawShieldBadge(ctx, sx, shieldY, shieldR, color, unit.type, selected);
+  const badgeR = Math.max(11, zoom * 0.36);
+  const badgeY = sy - figureH - badgeR - 2 - bob;
+  const draw = (y) => {
+    drawUnitBadge(ctx, sx, y, badgeR, color, unit.type, { own: opts.own !== false, selected });
+    drawUnitHealth(ctx, unit, sx, y - badgeR * 1.18 - 7, Math.max(28, badgeR * 2.7), opts);
+  };
+  return { x: sx, y: badgeY, r: badgeR * 1.2, draw };
+}
 
-  // Health bar only once damaged.
-  const maxHp = opts.maxHp || info.hp;
+/** Health bar, only once damaged. */
+export function drawUnitHealth(ctx, unit, cx, y, width, opts = {}) {
+  const maxHp = opts.maxHp || (UNIT_INFO[unit.type] || UNIT_INFO.warriors).hp;
   const hp = opts.hp == null ? unit.hp : opts.hp;
-  if (hp < maxHp) {
-    const ratio = clamp(hp / maxHp, 0, 1);
-    const barW = Math.max(28, shieldR * 2.7);
-    const barH = 4;
-    const bx = sx - barW / 2;
-    const by = shieldY - shieldR * 1.18 - barH - 2;
-    ctx.save();
-    ctx.fillStyle = 'rgba(10, 18, 20, 0.78)';
-    ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
-    ctx.fillStyle = ratio > 0.55 ? '#79d487' : ratio > 0.28 ? '#e3bd5d' : '#e87562';
-    ctx.fillRect(bx, by, barW * ratio, barH);
-    ctx.restore();
-  }
+  if (hp >= maxHp) return;
+  const ratio = clamp(hp / maxHp, 0, 1);
+  const x = cx - width / 2;
+  ctx.save();
+  ctx.fillStyle = 'rgba(10, 18, 20, 0.78)';
+  ctx.fillRect(x - 1, y - 1, width + 2, 6);
+  ctx.fillStyle = ratio > 0.55 ? '#79d487' : ratio > 0.28 ? '#e3bd5d' : '#e87562';
+  ctx.fillRect(x, y, width * ratio, 4);
+  ctx.restore();
 }
 
 /* ---------------------------------------------------------- map overlays */
@@ -454,34 +461,26 @@ export function drawUnitOverlay(ctx, world, overlay, opts) {
   ctx.lineCap = 'round';
 
   if (selected && overlay.reachable) {
-    const entries = overlay.reachable instanceof Map ? [...overlay.reachable.entries()] : overlay.reachable;
-    const reachableSet = new Set(entries.map(([index]) => index));
-    const reachableAt = (tx, ty) => tx >= 0 && ty >= 0 && tx < size && ty < size && reachableSet.has(ty * size + tx);
-    ctx.fillStyle = 'rgba(112, 214, 196, 0.17)';
-    for (const [index] of entries) {
-      const tx = index % size;
-      const ty = Math.floor(index / size);
-      ctx.fillRect(ox + tx * zoom, oy + ty * zoom, zoom, zoom);
+    // Only land the player has seen: a line inside the fog reads as something else.
+    const tiles = new Set([...overlay.reachable.keys()].filter((index) => !world.explored || world.explored[index]));
+    tiles.add(selected.y * size + selected.x);
+    // A unit out of moves has nowhere to go, so there is no range to outline.
+    if (tiles.size > 1) {
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(zoom, zoom);
+      ctx.beginPath();
+      traceLoops(ctx, regionLoops(size, (tx, ty) => tiles.has(ty * size + tx)));
+      ctx.restore();
+      ctx.fillStyle = 'rgba(112, 214, 196, 0.2)';
+      ctx.fill();
+      ctx.strokeStyle = MAP_COLORS.casing;
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.strokeStyle = MAP_COLORS.move;
+      ctx.lineWidth = 1.75;
+      ctx.stroke();
     }
-    ctx.beginPath();
-    for (const [index] of entries) {
-      const tx = index % size;
-      const ty = Math.floor(index / size);
-      const left = ox + tx * zoom;
-      const right = left + zoom;
-      const top = oy + ty * zoom;
-      const bottom = top + zoom;
-      if (!reachableAt(tx, ty - 1)) { ctx.moveTo(left, top); ctx.lineTo(right, top); }
-      if (!reachableAt(tx, ty + 1)) { ctx.moveTo(left, bottom); ctx.lineTo(right, bottom); }
-      if (!reachableAt(tx - 1, ty)) { ctx.moveTo(left, top); ctx.lineTo(left, bottom); }
-      if (!reachableAt(tx + 1, ty)) { ctx.moveTo(right, top); ctx.lineTo(right, bottom); }
-    }
-    ctx.strokeStyle = 'rgba(10, 26, 28, 0.5)';
-    ctx.lineWidth = Math.max(2.5, zoom * 0.13);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(190, 250, 234, 0.78)';
-    ctx.lineWidth = Math.max(1, zoom * 0.06);
-    ctx.stroke();
   }
 
   if (selected && overlay.path && overlay.path.length) {
@@ -490,33 +489,40 @@ export function drawUnitOverlay(ctx, world, overlay, opts) {
       const p = tileIndexCenter(world, index);
       return toScreen(p.x, p.y);
     })];
-    const strokePath = () => {
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
-      for (let i = 1; i < points.length; i += 1) ctx.lineTo(points[i].x, points[i].y);
-    };
-    strokePath();
-    ctx.strokeStyle = 'rgba(8, 20, 22, 0.72)';
-    ctx.lineWidth = Math.max(4, zoom * 0.2);
+    // The route draws itself once from the unit to its goal.
+    const progress = opts.reducedMotion || !overlay.pathSince ? 1 : clamp(((opts.now || 0) - overlay.pathSince) / 225, 0, 1);
+    const shown = Math.max(1, Math.round((points.length - 1) * progress));
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i <= shown; i += 1) ctx.lineTo(points[i].x, points[i].y);
+    ctx.strokeStyle = MAP_COLORS.casing;
+    ctx.lineWidth = Math.max(5, zoom * 0.24);
     ctx.stroke();
-    strokePath();
-    ctx.strokeStyle = '#ffe38a';
-    ctx.lineWidth = Math.max(2, zoom * 0.1);
-    ctx.setLineDash([Math.max(4, zoom * 0.24), Math.max(3, zoom * 0.16)]);
+    ctx.strokeStyle = MAP_COLORS.route;
+    ctx.lineWidth = Math.max(2.5, zoom * 0.12);
+    ctx.setLineDash([Math.max(5, zoom * 0.26), Math.max(5, zoom * 0.26)]);
     ctx.stroke();
     ctx.setLineDash([]);
-    const last = points[points.length - 1];
-    ctx.fillStyle = 'rgba(8, 20, 22, 0.78)';
-    ctx.beginPath();
-    ctx.arc(last.x, last.y, Math.max(5, zoom * 0.22), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ffe38a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#ffe38a';
-    ctx.beginPath();
-    ctx.arc(last.x, last.y, Math.max(2, zoom * 0.08), 0, Math.PI * 2);
-    ctx.fill();
+    if (progress === 1) {
+      const last = points[points.length - 1];
+      const r = Math.max(8, zoom * 0.36);
+      ctx.fillStyle = MAP_COLORS.casing;
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      for (const [width, color] of [[5.5, MAP_COLORS.casing], [2.5, MAP_COLORS.route]]) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.arc(last.x, last.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = MAP_COLORS.route;
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+      if (overlay.pathLabel) drawMapTag(ctx, last.x, last.y - r - 20, overlay.pathLabel);
+    }
   }
 
   if (overlay.attackTargets && overlay.attackTargets.length) {
@@ -553,7 +559,7 @@ export function drawUnitOverlay(ctx, world, overlay, opts) {
       ctx.strokeStyle = 'rgba(14, 18, 20, 0.72)';
       ctx.lineWidth = preview ? 4.6 : 3.6;
       ctx.stroke();
-      ctx.strokeStyle = preview ? '#ff8f78' : 'rgba(255, 122, 102, 0.95)';
+      ctx.strokeStyle = MAP_COLORS.attack;
       ctx.lineWidth = preview ? 2.4 : 1.6;
       ctx.setLineDash(preview ? [] : [5, 3]);
       ctx.stroke();
