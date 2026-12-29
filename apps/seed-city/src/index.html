@@ -15,14 +15,14 @@
   <body>
     <main id="app" class="sc-app">
       <div class="sc-sky" aria-hidden="true"></div>
-      <canvas id="sc-canvas" class="sc-canvas" role="img" aria-label="Procedural 3D city"></canvas>
+      <canvas id="sc-canvas" class="sc-canvas" role="img" tabindex="0" aria-describedby="sc-hint" aria-label="Procedural 3D city"></canvas>
       <div class="sc-sun" id="sc-sun" aria-hidden="true"></div>
       <div class="sc-vignette" aria-hidden="true"></div>
       <header class="sc-top">
         <div class="sc-brand">
           <span class="sc-kicker" id="sc-kicker">Seed City</span>
           <h1 class="sc-seed-title" id="sc-title">seoul</h1>
-          <p class="sc-stats" id="sc-stats"></p>
+          <p class="sc-stats" id="sc-stats" aria-live="polite"></p>
         </div>
       </header>
       <div class="sc-fallback" id="sc-fallback" hidden></div>

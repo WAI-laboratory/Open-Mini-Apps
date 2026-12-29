@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Daily Sense">
   <defs>
     <linearGradient id="ds-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c5cff"/>
-      <stop offset="1" stop-color="#4b2fe0"/>
+      <stop offset="0" stop-color="#d9531e"/>
+      <stop offset="1" stop-color="#a3310a"/>
     </linearGradient>
   </defs>
   <rect width="120" height="120" rx="27" fill="url(#ds-bg)"/>
-  <circle cx="42" cy="44" r="17" fill="#fff"/>
-  <path d="M42 27a17 17 0 0 1 0 34z" fill="#3d27b8"/>
-  <rect x="68" y="28" width="22" height="7" rx="3.5" fill="#fff"/>
-  <rect x="68" y="41" width="14" height="7" rx="3.5" fill="#fff" opacity=".75"/>
-  <circle cx="78" cy="80" r="3.6" fill="#fff"/>
-  <circle cx="90" cy="80" r="3.6" fill="#fff"/>
-  <circle cx="78" cy="92" r="3.6" fill="#fff"/>
-  <circle cx="42" cy="80" r="11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 23"/>
-  <rect x="34" y="91" width="18" height="4" rx="2" fill="#fff" opacity=".8"/>
+  <circle cx="42" cy="44" r="17" fill="#fff8ee"/>
+  <path d="M42 27a17 17 0 0 1 0 34z" fill="#7a2607"/>
+  <rect x="68" y="28" width="22" height="7" rx="3.5" fill="#fff8ee"/>
+  <rect x="68" y="41" width="14" height="7" rx="3.5" fill="#fff8ee" opacity=".75"/>
+  <circle cx="78" cy="80" r="3.6" fill="#fff8ee"/>
+  <circle cx="90" cy="80" r="3.6" fill="#fff8ee"/>
+  <circle cx="78" cy="92" r="3.6" fill="#fff8ee"/>
+  <circle cx="42" cy="80" r="11" fill="none" stroke="#fff8ee" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 23"/>
+  <rect x="34" y="91" width="18" height="4" rx="2" fill="#fff8ee" opacity=".8"/>
 </svg>

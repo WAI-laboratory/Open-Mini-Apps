@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.dailysense",
   "slug": "daily-sense",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": { "en": "Daily Sense", "ko": "데일리 센스" },
   "subtitle": {
     "en": "Three quick senses, one score a day",
@@ -13,8 +13,8 @@
     "ko": "잠깐 머리를 식히고 싶을 때 즐기는 작은 데일리 감각 게임이에요. 매일 UTC 기준으로 모두에게 같은 세 가지 도전이 주어져요. 보이지 않는 시계를 목표 시간에 멈추기, 막대를 정확히 반으로 자르기, 기억 속 색을 다시 만들기, 잠깐 스친 점의 개수 어림하기 중 세 가지가 나와요. 각 도전은 100점 만점, 하루 총점은 300점 만점이며 연속 기록과 공유용 결과 카드, 켜고 끌 수 있는 매일 알림이 함께 있어요. 계정과 광고, 타이머 압박 없이 이 기기에서 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: three seeded daily challenges, a 300-point daily score, streaks, a shareable result card and a daily reminder.",
-    "ko": "첫 버전: 매일 바뀌는 세 가지 도전, 300점 만점 일일 점수, 연속 기록, 공유용 결과 카드, 매일 알림."
+    "en": "Refined the warm paper palette and type scale, larger 44 pt controls, a clearer empty history, an Exit button mid-round, friendlier color labels and correct day plurals.",
+    "ko": "따뜻한 종이색 팔레트와 글자 체계를 다듬고, 44pt 조작 영역, 더 명확한 빈 기록 안내, 도전 중 나가기 버튼, 쉬운 색 슬라이더 이름, 올바른 일수 표기를 적용했어요."
   },
   "category": "games",
   "tags": [
@@ -45,7 +45,7 @@
     "오프라인 게임",
     "광고 없음"
   ],
-  "icon": { "symbol": "brain.head.profile", "tint": "#6B4BFF" },
+  "icon": { "symbol": "brain.head.profile", "tint": "#BD3D0C" },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",

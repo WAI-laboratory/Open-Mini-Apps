@@ -90,6 +90,10 @@ function dateLabel() {
   return formatDay(todayKey, { weekday: 'long', month: 'long', day: 'numeric' });
 }
 
+function streakText(days) {
+  return days === 1 ? t('streakOne') : t('streakMany', { n: days });
+}
+
 function saveHistory() {
   store.set('history', history).catch(() => {});
 }
@@ -141,7 +145,7 @@ function drawHome() {
     h(
       'div',
       { class: 'ds-stats' },
-      h('div', { class: 'ds-stat' }, h('span', { class: 'ds-stat-label' }, t('streak')), h('strong', null, t('streakValue', { n: streak.current })), h('span', { class: 'ds-stat-sub' }, `🔥 ${streak.best}`)),
+      h('div', { class: 'ds-stat' }, h('span', { class: 'ds-stat-label' }, t('streak')), h('strong', null, streakText(streak.current)), h('span', { class: 'ds-stat-sub' }, streak.best > streak.current ? t('streakBest', { best: streakText(streak.best) }) : t('streakPersonalBest'))),
       h('div', { class: 'ds-stat' }, h('span', { class: 'ds-stat-label' }, t('best')), h('strong', null, t('bestValue', { total: bestTotal })), h('span', { class: 'ds-stat-sub' }, t('playedDays', { n: Object.keys(history).length }))),
     ),
     h(
@@ -234,14 +238,10 @@ function drawHome() {
           { class: 'mk-card ds-history-card' },
           recent.map((dateKey) => {
             const entry = history[dateKey];
-            const emojis = dailyPlan(dateKey)
-              .map((challenge) => tierFor(entry.scores[challenge.id] ?? 0).emoji)
-              .join('');
             return h(
               'div',
               { class: 'ds-history-row' },
               h('span', { class: 'ds-history-date' }, formatDay(dateKey)),
-              h('span', { class: 'ds-history-emojis', 'aria-hidden': 'true' }, emojis),
               h('span', { class: 'ds-history-total' }, t('historyRow', { total: entry.total })),
             );
           }),
@@ -302,7 +302,25 @@ function drawPlay() {
   render(
     root,
     header(t('title'), t('subtitle')),
-    progress,
+    h(
+      'div',
+      { class: 'ds-play-top' },
+      progress,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'ds-exit',
+          'aria-label': t('exitLabel'),
+          onclick: () => {
+            attempt = null;
+            view = 'home';
+            draw();
+          },
+        },
+        t('exit'),
+      ),
+    ),
     h(
       'section',
       { class: 'mk-card ds-play-card' },
@@ -704,7 +722,7 @@ function drawDone() {
       h('button', { type: 'button', class: 'mk-button secondary block', onclick: () => startAttempt() }, t('playAgain2')),
       h('button', { type: 'button', class: 'mk-button secondary block', onclick: () => { view = 'home'; draw(); } }, t('home')),
     ),
-    h('p', { class: 'mk-note ds-how' }, `${t('streak')}: ${t('streakValue', { n: streak.current })} · ${t('best')}: ${t('streakValue', { n: streak.best })}`),
+    h('p', { class: 'mk-note ds-how' }, t('streakFooter', { current: streakText(streak.current), best: streakText(streak.best) })),
   );
 }
 

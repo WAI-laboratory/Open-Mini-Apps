@@ -44,7 +44,6 @@ saveBtn.textContent = t('save');
 hintEl.textContent = t('hint');
 inputEl.placeholder = t('placeholder');
 inputEl.setAttribute('aria-label', t('inputLabel'));
-canvas.setAttribute('aria-label', t('canvasLabel'));
 fallbackEl.textContent = t('webglMissing');
 
 const todayWord = dailySeedWord();
@@ -68,6 +67,16 @@ let startTs = performance.now();
 let lastInteraction = 0;
 let pinchStart = 0;
 const pointers = new Map();
+
+const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+let reduceMotion = Boolean(motionQuery && motionQuery.matches);
+if (motionQuery) {
+  const onMotionChange = (event) => {
+    reduceMotion = event.matches;
+  };
+  if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionChange);
+  else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionChange);
+}
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -106,7 +115,7 @@ function applyTheme(theme) {
 function renderOnce() {
   if (!renderer || !city) return;
   try {
-    renderer.render(camera, (performance.now() - startTs) / 1000);
+    renderer.render(camera, reduceMotion ? 0 : (performance.now() - startTs) / 1000);
   } catch {
     showFallback();
   }
@@ -122,6 +131,7 @@ function setSeed(raw, { updateInput = true } = {}) {
   city = next;
   if (updateInput) inputEl.value = city.seed;
   titleEl.textContent = city.seed;
+  canvas.setAttribute('aria-label', t('canvasLabel', { seed: city.seed }));
   statsEl.textContent = t('stats', {
     buildings: formatNumber(city.stats.buildings),
     tallest: formatNumber(city.stats.tallest),
@@ -148,12 +158,12 @@ function frame(ts) {
   if (!running) return;
   const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
   lastTs = ts;
-  if (pointers.size === 0 && ts - lastInteraction > 2200) {
+  if (!reduceMotion && pointers.size === 0 && ts - lastInteraction > 2200) {
     camera.azimuth += dt * 0.045;
   }
   if (renderer && city) {
     try {
-      renderer.render(camera, (ts - startTs) / 1000);
+      renderer.render(camera, reduceMotion ? 0 : (ts - startTs) / 1000);
     } catch {
       showFallback();
     }
@@ -228,6 +238,37 @@ canvas.addEventListener(
   },
   { passive: false },
 );
+canvas.addEventListener('keydown', (event) => {
+  let handled = true;
+  switch (event.key) {
+    case 'ArrowLeft':
+      camera.azimuth -= 0.12;
+      break;
+    case 'ArrowRight':
+      camera.azimuth += 0.12;
+      break;
+    case 'ArrowUp':
+      camera.elevation = clamp(camera.elevation + 0.06, 0.16, 1.02);
+      break;
+    case 'ArrowDown':
+      camera.elevation = clamp(camera.elevation - 0.06, 0.16, 1.02);
+      break;
+    case '+':
+    case '=':
+      camera.distance = clamp(camera.distance * 0.92, MIN_DISTANCE, MAX_DISTANCE);
+      break;
+    case '-':
+    case '_':
+      camera.distance = clamp(camera.distance * 1.08, MIN_DISTANCE, MAX_DISTANCE);
+      break;
+    default:
+      handled = false;
+  }
+  if (handled) {
+    event.preventDefault();
+    lastInteraction = performance.now();
+  }
+});
 
 // ------------------------------------------------------------ photo and share
 

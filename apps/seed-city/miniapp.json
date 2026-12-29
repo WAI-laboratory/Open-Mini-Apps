@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.seedcity",
   "slug": "seed-city",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": { "en": "Seed City", "ko": "시드 시티" },
   "subtitle": {
     "en": "Any word grows a tiny 3D city",
@@ -13,8 +13,8 @@
     "ko": "아무 단어나 입력하면 그 단어에서 작은 도시가 자라나요. 단어가 하늘과 강, 공원 블록, 스카이라인, 랜드마크 타워까지 모두 정해 주고, 내장된 작은 3D 렌더러가 실시간으로 그려요. 드래그해 둘러보고 핀치나 스크롤로 확대·축소하며, 오늘의 도시를 열거나 섞기로 새로운 도시를 만나 보세요. 시드를 링크로 공유하면 친구도 똑같은 도시를 열 수 있고, 사진으로 저장할 수도 있어요. 계정과 광고, 추적 없이 이 기기에서 완전히 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: any word grows a procedurally generated 3D city with orbit and pinch controls, a daily shared seed, shareable app links and a photo export.",
-    "ko": "첫 버전: 단어 하나로 자라나는 절차적 3D 도시, 궤도·핀치 조작, 오늘의 공유 시드, 시드 링크 공유, 사진 저장."
+    "en": "New centered HUD on wide screens, larger 44 pt controls with a 2×2 action grid on phones, stronger panel contrast over bright skies, keyboard orbit controls, reduced-motion support and a seed-aware screen reader label.",
+    "ko": "넓은 화면의 중앙 정렬 HUD, 휴대폰에서 2×2로 정리된 44pt 조작 버튼, 밝은 하늘 위에서도 선명한 패널 대비, 키보드 궤도 조작, 모션 줄이기 지원, 시드를 읽어 주는 화면 읽기 라벨을 적용했어요."
   },
   "category": "lifestyle",
   "tags": [

@@ -1,4 +1,4 @@
-import { copyText, createI18n, h, header, render, toast } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, render, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import {
   MAX_CHARS,
@@ -291,7 +291,8 @@ function paintStep(step, schedule, index) {
         h('span', { class: symbolIndex === step.symbol ? 'sl-sym active' : 'sl-sym' }, symbol),
       ),
     );
-    statusEl.textContent = t('statusSending', { n: step.letter + 1, total: schedule.letters.length });
+    const label = t('statusSending', { n: step.letter + 1, total: schedule.letters.length });
+    if (statusEl.textContent !== label) statusEl.textContent = label;
   }
   progressFill.style.width = `${Math.round(((index + 1) / schedule.steps.length) * 100)}%`;
 }
