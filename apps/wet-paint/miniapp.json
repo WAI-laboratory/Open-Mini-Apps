@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.wetpaint",
+  "slug": "wet-paint",
+  "version": "1.0.1",
+  "name": {
+    "en": "Wet Paint",
+    "ko": "수채화 물감"
+  },
+  "subtitle": {
+    "en": "Watercolor that spreads, mixes and dries",
+    "ko": "번지고 섞이고 마르는 수채화"
+  },
+  "description": {
+    "en": "A slow watercolor toy for anyone who wants a quiet creative break: pick a pigment, drag across textured paper, and watch the paint bleed into wet neighbors, mix new colors, and dry into soft edges. Wipe it with water to lift dried color, press Dry when you are done, and share the finished page as a postcard image. Everything runs on the device, with no account, ads or network.",
+    "ko": "잠깐의 창작 휴식이 필요한 사람을 위한 느긋한 수채화 놀이입니다. 물감을 골라 결이 있는 종이 위를 문지르면 물감이 젖은 이웃으로 번지고, 새 색으로 섞이고, 마르며 부드러운 가장자리로 남습니다. 물붓으로 말라붙은 색을 다시 풀 수 있고, 다 그린 뒤 말리기를 누르면 엽서 이미지로 공유할 수 있습니다. 계정·광고·네트워크 없이 기기에서 모두 동작합니다."
+  },
+  "releaseNotes": {
+    "en": "Usability pass: the postcard exports as a lighter JPEG, the layout fits small phones and desktop screens, text is larger, swatches have a visible outline, and hints are shorter.",
+    "ko": "사용성 개선: 엽서를 가벼운 JPEG로 내보내고, 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요. 글자를 키우고 물감 버튼에 테두리를 더했으며 안내 문구를 짧게 정리했어요."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "watercolor",
+    "painting",
+    "paint",
+    "drawing",
+    "art",
+    "sketch",
+    "postcard",
+    "relax",
+    "toy",
+    "수채화",
+    "물감",
+    "그림",
+    "드로잉",
+    "낙서",
+    "엽서",
+    "힐링"
+  ],
+  "icon": {
+    "symbol": "paintbrush.pointed.fill",
+    "tint": "#0F766E"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 4,
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0"
+  },
+  "network": [],
+  "permissions": [
+    "files.export",
+    "share.compose"
+  ],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your painting and settings stay on this device. A postcard leaves the app only when you share or save it.",
+      "ko": "그림과 설정은 이 기기에만 저장됩니다. 엽서는 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다."
+    }
+  },
+  "status": "published"
+}
