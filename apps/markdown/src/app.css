@@ -1,0 +1,280 @@
+:root {
+  --accent: #7c3aed;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #a78bfa;
+    --on-accent: #1b0f3b;
+  }
+}
+
+.mode-bar {
+  margin-top: 2px;
+}
+
+.workspace {
+  display: grid;
+  gap: 12px;
+}
+
+.workspace[data-mode='write'] .preview-pane {
+  display: none;
+}
+
+.workspace[data-mode='preview'] .editor-pane {
+  display: none;
+}
+
+.pane {
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 0 8px;
+}
+
+.tool {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tool:active {
+  background: var(--surface-2);
+}
+
+.table-panel {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.table-panel .mk-field {
+  margin: 0;
+}
+
+.fields {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.fields.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.table-panel .mk-actions {
+  margin: 10px 0 0;
+}
+
+.editor-input {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  resize: vertical;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pane-label {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.preview-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.preview-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Preview typography */
+.preview-body > :first-child {
+  margin-top: 0;
+}
+
+.preview-body > :last-child {
+  margin-bottom: 0;
+}
+
+.preview-body h1,
+.preview-body h2,
+.preview-body h3,
+.preview-body h4,
+.preview-body h5,
+.preview-body h6 {
+  margin: 1em 0 0.4em;
+  line-height: 1.25;
+}
+
+.preview-body h1 {
+  font-size: 1.5rem;
+}
+
+.preview-body h2 {
+  font-size: 1.25rem;
+}
+
+.preview-body h3 {
+  font-size: 1.08rem;
+}
+
+.preview-body p {
+  margin: 0.7em 0;
+}
+
+.preview-body a {
+  color: var(--accent);
+}
+
+.preview-body code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.preview-body pre {
+  margin: 0.8em 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  overflow-x: auto;
+}
+
+.preview-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.preview-body blockquote {
+  margin: 0.8em 0;
+  padding: 2px 14px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.preview-body ul,
+.preview-body ol {
+  margin: 0.7em 0;
+  padding-left: 1.4em;
+}
+
+.preview-body li {
+  margin: 0.25em 0;
+}
+
+.preview-body .md-task {
+  list-style: none;
+  margin-left: -1.2em;
+}
+
+.preview-body hr {
+  margin: 1.2em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.preview-body .md-image {
+  font-style: italic;
+}
+
+.preview-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
+.table-scroll {
+  margin: 0.8em 0;
+  overflow-x: auto;
+}
+
+.preview-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.preview-body th,
+.preview-body td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.preview-body th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.preview-body .align-center {
+  text-align: center;
+}
+
+.preview-body .align-right {
+  text-align: right;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 10px 4px 0;
+}
+
+.stats,
+.save-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+@media (min-width: 720px) {
+  .workspace[data-mode='split'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .workspace[data-mode='split'] .editor-input,
+  .workspace[data-mode='split'] .preview-pane {
+    min-height: 460px;
+  }
+}

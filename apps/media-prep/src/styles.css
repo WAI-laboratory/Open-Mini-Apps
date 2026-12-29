@@ -73,6 +73,105 @@
   margin-top: 12px;
 }
 
+.quality-field {
+  grid-column: 1 / -1;
+}
+
+.quality-field.disabled {
+  opacity: 0.5;
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  accent-color: var(--accent);
+}
+
+.range:disabled {
+  opacity: 0.6;
+}
+
+.range-value {
+  min-width: 3.2em;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.quality-note {
+  grid-column: 1 / -1;
+  margin: 0 4px;
+}
+
+.result-block {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+}
+
+.result-block .mk-row-detail {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch {
+  margin-top: 12px;
+}
+
+.batch-summary {
+  margin: 0 0 8px 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch-list {
+  background: var(--surface-2);
+}
+
+.batch-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  position: relative;
+}
+
+.batch-row + .batch-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 0;
+  border-top: 0.5px solid var(--line);
+}
+
+.batch-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.batch-name {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mk-button.small {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
 .library {
   margin: 4px 0 16px;
 }

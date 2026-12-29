@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.markdown",
+  "slug": "markdown",
+  "version": "1.0.0",
+  "name": { "en": "Markdown Editor", "ko": "마크다운 편집기" },
+  "subtitle": {
+    "en": "Write Markdown with live preview and tables",
+    "ko": "마크다운을 쓰고 미리 보고 표를 만들어요"
+  },
+  "description": {
+    "en": "Write Markdown notes, README files and drafts in a simple editor with live preview. Formatting buttons add headings, bold, italic, code, quotes, lists, tasks and links; a table builder inserts a ready-to-fill grid. See word, character and line counts as you type, keep one draft on this device, copy the Markdown or rendered HTML, and export a .md file. Works offline and shows raw HTML as text.",
+    "ko": "마크다운 메모, README, 초안을 실시간 미리보기와 함께 쓰는 간단한 편집기입니다. 서식 버튼으로 제목·굵게·기울임·코드·인용·목록·할 일·링크를 넣고, 표 만들기로 바로 채울 수 있는 표를 넣을 수 있어요. 입력하는 동안 단어·글자·줄 수를 보여 주고, 초안 하나를 이 기기에 저장하며, 마크다운이나 렌더링된 HTML을 복사하고 .md 파일로 내보냅니다. 오프라인으로 동작하고 원본 HTML은 글자 그대로 표시합니다."
+  },
+  "releaseNotes": {
+    "en": "First release: live Markdown preview, a formatting toolbar, a table builder, word and character counts, an on-device draft, copy as Markdown or HTML, and .md export.",
+    "ko": "첫 출시: 실시간 마크다운 미리보기, 서식 도구 모음, 표 만들기, 단어·글자 수 세기, 기기 내 초안 저장, 마크다운·HTML 복사, .md 내보내기."
+  },
+  "category": "productivity",
+  "tags": [
+    "markdown",
+    "editor",
+    "preview",
+    "readme",
+    "notes",
+    "writing",
+    "table",
+    "html",
+    "마크다운",
+    "편집기",
+    "미리보기",
+    "메모",
+    "표",
+    "문서"
+  ],
+  "icon": { "symbol": "doc.richtext", "tint": "#7C3AED" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 4,
+  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": { "snapnote-ios": "8.14.2", "openminiapp-android": "1.3.0" },
+  "network": [],
+  "permissions": ["files.export"],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your draft stays on this device. Files leave the app only when you export them.",
+      "ko": "초안은 이 기기에만 저장됩니다. 직접 내보낼 때만 파일이 앱 밖으로 전달됩니다."
+    }
+  },
+  "status": "published"
+}

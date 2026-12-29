@@ -10,6 +10,16 @@ import {
   rectFromPoints,
   resizeRect,
 } from './crop.js';
+import {
+  FORMATS,
+  compressName,
+  compressionStats,
+  formatBytes,
+  formatInfo,
+  normalizeQuality,
+  qualityFraction,
+  scaledSize,
+} from './compress.js';
 import { strings } from './strings.js';
 
 const t = createI18n(strings);
@@ -21,6 +31,8 @@ document.title = t('title');
 
 /** Long edges offered for the cropped file; a host reads photos up to 4,096 px. */
 const LONG_EDGES = [4096, 2048, 1280, 800];
+/** Long edges offered for compressed copies; 0 keeps the original size. */
+const COMPRESS_EDGES = [0, 2048, 1600, 1280, 800];
 /** `share.compose` takes 5 MiB per file, so a crop is encoded under that. */
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ASPECTS = [
@@ -40,6 +52,10 @@ let crop;
 let aspect = 0;
 /** The trimmed video waiting to be saved or shared. */
 let result;
+/** The compressed copy of the current photo: blob in the browser, handle in a host. */
+let compressResult;
+/** Compressed copies from a batch pick. */
+let batchResults = [];
 let busy = false;
 let status = '';
 let controller;
@@ -50,14 +66,70 @@ let observer;
 
 // MARK: - Controls
 
-const format = h('select', { class: 'mk-select' }, h('option', { value: 'jpeg' }, 'JPEG'), h('option', { value: 'png' }, 'PNG'));
+const toBlob = (canvas, type, quality) => new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+
+/** Which encoders this browser can actually produce; JPEG and PNG always work. */
+async function supportedFormatIds() {
+  const ids = [];
+  for (const info of FORMATS) {
+    if (info.id === 'jpeg' || info.id === 'png') {
+      ids.push(info.id);
+      continue;
+    }
+    const blob = await toBlob(document.createElement('canvas'), info.mime, 0.8);
+    if (blob && blob.type === info.mime) ids.push(info.id);
+  }
+  return ids;
+}
+
+const supportedFormats = await supportedFormatIds();
+const FORMAT_NAMES = { jpeg: 'JPEG', png: 'PNG', webp: 'WebP', avif: 'AVIF' };
+
+function formatSelect() {
+  return h('select', { class: 'mk-select' }, ...supportedFormats.map((id) => h('option', { value: id }, FORMAT_NAMES[id])));
+}
+
+const format = formatSelect();
+const compressFormat = formatSelect();
 const longEdge = h('select', { class: 'mk-select' },
   ...LONG_EDGES.map((edge) => h('option', { value: String(edge) }, edge === 4096 ? t('sizeFull') : `${edge} px`)));
+const compressEdge = h('select', { class: 'mk-select' },
+  ...COMPRESS_EDGES.map((edge) => h('option', { value: String(edge) }, edge === 0 ? t('sizeFull') : `${edge} px`)));
+const quality = h('input', {
+  class: 'range',
+  type: 'range',
+  min: '10',
+  max: '100',
+  step: '5',
+  value: '80',
+  'aria-label': t('quality'),
+});
+const qualityValue = h('span', { class: 'range-value' }, '80%');
+quality.addEventListener('input', () => {
+  qualityValue.textContent = `${normalizeQuality(quality.value)}%`;
+});
+
+/** PNG ignores quality; reflect the chosen format in the slider and its note. */
+function syncCompressControls() {
+  const lossy = formatInfo(compressFormat.value).lossy;
+  quality.disabled = !lossy;
+  const row = app.querySelector('[data-quality-row]');
+  if (row) row.classList.toggle('disabled', !lossy);
+}
+compressFormat.addEventListener('change', syncCompressControls);
+
 const maxWidth = h('input', { class: 'mk-input', type: 'number', min: 1, max: 4096, value: 1280, required: true });
 const maxHeight = h('input', { class: 'mk-input', type: 'number', min: 1, max: 4096, value: 1280, required: true });
 const start = h('input', { class: 'mk-input', type: 'number', min: 0, step: 0.01, value: 0, required: true });
 const end = h('input', { class: 'mk-input', type: 'number', min: 0.01, step: 0.01, value: 3, required: true });
 const input = h('input', { class: 'mk-visually-hidden', type: 'file', accept: 'image/*,video/*', 'aria-label': t('choose') });
+const batchInput = h('input', {
+  class: 'mk-visually-hidden',
+  type: 'file',
+  accept: 'image/*',
+  multiple: true,
+  'aria-label': t('chooseBatch'),
+});
 
 input.addEventListener('change', () => {
   const file = input.files?.[0];
@@ -65,7 +137,13 @@ input.addEventListener('change', () => {
   if (!file) return;
   run(async () => openFile(file));
 });
-document.body.append(input);
+batchInput.addEventListener('change', () => {
+  const files = [...(batchInput.files || [])];
+  batchInput.value = '';
+  if (!files.length) return;
+  run(async () => compressBatchFiles(files));
+});
+document.body.append(input, batchInput);
 
 // MARK: - Helpers
 
@@ -74,18 +152,12 @@ const isVideo = (entry) => Boolean(entry) && String(entry.mimeType || '').starts
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
 /** How the preview is drawn: its size in CSS pixels and the scale it used. */
 const display = { width: 0, height: 0, scale: 0 };
-const scaleText = (bytes) => {
-  if (!bytes) return '';
-  if (bytes < 1024) return `${bytes} B`;
-  const kb = bytes / 1024;
-  return kb < 1000 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`;
-};
 
 function describe(entry) {
   const parts = [];
   if (entry.width && entry.height) parts.push(t('media', entry));
   if (entry.durationMs) parts.push(t('duration', { seconds: (entry.durationMs / 1000).toFixed(1) }));
-  if (entry.sizeBytes) parts.push(scaleText(entry.sizeBytes));
+  if (entry.sizeBytes) parts.push(formatBytes(entry.sizeBytes));
   return parts.join(' · ');
 }
 
@@ -155,8 +227,14 @@ async function run(task, cancellable = false) {
   }
 }
 
-function button(label, action, primary = false) {
-  return h('button', { class: primary ? 'mk-button' : 'mk-button secondary', type: 'button', onclick: action, disabled: busy }, t(label));
+function button(label, action, primary = false, dataAction) {
+  return h('button', {
+    type: 'button',
+    class: primary ? 'mk-button' : 'mk-button secondary',
+    onclick: action,
+    disabled: busy,
+    'data-action': dataAction,
+  }, t(label));
 }
 
 function field(label, control) {
@@ -204,6 +282,7 @@ async function clear() {
   item = undefined;
   crop = undefined;
   result = undefined;
+  await clearCompressResult();
   if (previous?.handle) await release(previous.handle);
   if (trimmed?.fileHandle) await release(trimmed.fileHandle);
   if (previous?.objectUrl) URL.revokeObjectURL(previous.objectUrl);
@@ -212,6 +291,7 @@ async function clear() {
 async function open(descriptor) {
   await clear();
   item = {
+    name: descriptor.name || '',
     handle: descriptor.fileHandle,
     mimeType: descriptor.mimeType,
     sizeBytes: descriptor.sizeBytes,
@@ -233,7 +313,7 @@ async function open(descriptor) {
 async function openFile(file) {
   await clear();
   const url = URL.createObjectURL(file);
-  item = { objectUrl: url, mimeType: file.type, sizeBytes: file.size };
+  item = { name: file.name || '', objectUrl: url, mimeType: file.type, sizeBytes: file.size };
   const image = isVideo(item) ? null : await decodeImage(url).catch(() => null);
   if (image) {
     item.image = image;
@@ -267,6 +347,298 @@ function choose() {
     if (picked.status !== 'ok') return message(picked);
     await open(picked.value[0]);
     return '';
+  });
+}
+
+// MARK: - Compression and conversion
+
+/** "1.8 MB → 234 KB · 87% smaller" for one result. */
+function percentText(originalBytes, newBytes) {
+  const stats = compressionStats(originalBytes, newBytes);
+  if (stats.savedBytes === 0) return t('sameSize');
+  return stats.savedBytes > 0
+    ? t('smallerPercent', { percent: stats.percent })
+    : t('largerPercent', { percent: -stats.percent });
+}
+
+function savingsText(originalBytes, newBytes) {
+  if (!originalBytes) return formatBytes(newBytes);
+  return `${formatBytes(originalBytes)} → ${formatBytes(newBytes)} · ${percentText(originalBytes, newBytes)}`;
+}
+
+/**
+ * Draws `image` into a canvas at `size` and encodes it to `info`. Returns a
+ * blob-backed result, or null when this browser cannot encode that format.
+ */
+async function encodeImage(image, size, info, qualityValue) {
+  if (!size.width || !size.height) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
+  if (info.id !== 'png') {
+    // JPEG has no alpha; fill white so transparent pixels do not turn black.
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, size.width, size.height);
+  }
+  context.drawImage(image, 0, 0, size.width, size.height);
+  const blob = await toBlob(canvas, info.mime, info.lossy ? qualityFraction(qualityValue) : undefined);
+  if (!blob || blob.type !== info.mime) return null;
+  return {
+    kind: 'blob',
+    blob,
+    mimeType: info.mime,
+    sizeBytes: blob.size,
+    width: size.width,
+    height: size.height,
+  };
+}
+
+async function replaceCompressResult(next) {
+  const previous = compressResult;
+  compressResult = next;
+  if (previous?.kind === 'handle') await release(previous.handle);
+}
+
+async function clearCompressResult() {
+  const previous = compressResult;
+  compressResult = undefined;
+  if (previous?.kind === 'handle') await release(previous.handle);
+}
+
+async function clearBatch() {
+  const previous = batchResults;
+  batchResults = [];
+  for (const entry of previous) {
+    if (entry.kind === 'handle') await release(entry.handle);
+  }
+}
+
+function batchTotals() {
+  let before = 0;
+  let after = 0;
+  for (const entry of batchResults) {
+    before += entry.originalBytes || 0;
+    after += entry.sizeBytes || 0;
+  }
+  return { before, after };
+}
+
+function batchSummaryMessage() {
+  if (!batchResults.length) return t('batchEmpty');
+  const { before, after } = batchTotals();
+  return t('batchSummary', {
+    n: batchResults.length,
+    before: formatBytes(before),
+    after: formatBytes(after),
+    percent: percentText(before, after),
+  });
+}
+
+function compressCurrent() {
+  run(async () => {
+    if (!item) return '';
+    const info = formatInfo(compressFormat.value);
+    const edge = Number(compressEdge.value);
+    const sourceWidth = item.image?.naturalWidth || item.width || 0;
+    const sourceHeight = item.image?.naturalHeight || item.height || 0;
+    const target = scaledSize(sourceWidth, sourceHeight, edge);
+    let next = null;
+
+    if (item.handle && has('image.resize') && (info.id === 'jpeg' || info.id === 'png')) {
+      const capped = scaledSize(target.width, target.height, 4096);
+      const args = { file: item.handle, maxWidth: capped.width, maxHeight: capped.height, format: info.id };
+      if (info.id === 'jpeg') args.quality = normalizeQuality(quality.value);
+      const response = await bridge.image.resize(args);
+      if (response.status !== 'ok') return message(response);
+      next = {
+        kind: 'handle',
+        handle: response.value.fileHandle,
+        mimeType: response.value.mimeType || info.mime,
+        sizeBytes: response.value.sizeBytes || 0,
+        width: response.value.width || capped.width,
+        height: response.value.height || capped.height,
+        name: compressName(item.name, info.id),
+        label: item.name || compressName(item.name, info.id),
+        originalBytes: item.sizeBytes || 0,
+      };
+    } else if (item.image) {
+      const encoded = await encodeImage(item.image, target, info, quality.value);
+      if (!encoded) return t('unsupported');
+      next = {
+        ...encoded,
+        name: compressName(item.name, info.id),
+        label: item.name || compressName(item.name, info.id),
+        originalBytes: item.sizeBytes || 0,
+      };
+    } else {
+      return t('compressUnavailable');
+    }
+
+    await replaceCompressResult(next);
+    return savingsText(next.originalBytes, next.sizeBytes);
+  });
+}
+
+async function compressBrowserFile(file, index) {
+  const info = formatInfo(compressFormat.value);
+  const url = URL.createObjectURL(file);
+  try {
+    const image = await decodeImage(url);
+    const target = scaledSize(image.naturalWidth, image.naturalHeight, Number(compressEdge.value));
+    const encoded = await encodeImage(image, target, info, quality.value);
+    if (!encoded) return null;
+    return {
+      ...encoded,
+      name: compressName(file.name, info.id, new Date(), index),
+      label: file.name,
+      originalBytes: file.size || 0,
+    };
+  } catch {
+    return null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function compressBatchFiles(files) {
+  await clearBatch();
+  for (let index = 0; index < files.length; index += 1) {
+    showStatus(t('batchWorking', { current: index + 1, total: files.length }));
+    const compressed = await compressBrowserFile(files[index], index + 1);
+    if (compressed) batchResults.push(compressed);
+  }
+  return batchSummaryMessage();
+}
+
+/** Compresses one native picker descriptor. The source handle is always released. */
+async function compressDescriptor(descriptor, index) {
+  const info = formatInfo(compressFormat.value);
+  const target = scaledSize(descriptor.width || 0, descriptor.height || 0, Number(compressEdge.value));
+  try {
+    if (has('image.resize') && (info.id === 'jpeg' || info.id === 'png')) {
+      const capped = scaledSize(target.width || descriptor.width || 1, target.height || descriptor.height || 1, 4096);
+      const args = { file: descriptor.fileHandle, maxWidth: capped.width, maxHeight: capped.height, format: info.id };
+      if (info.id === 'jpeg') args.quality = normalizeQuality(quality.value);
+      const response = await bridge.image.resize(args);
+      if (response.status !== 'ok') return null;
+      return {
+        kind: 'handle',
+        handle: response.value.fileHandle,
+        mimeType: response.value.mimeType || info.mime,
+        sizeBytes: response.value.sizeBytes || 0,
+        width: response.value.width || capped.width,
+        height: response.value.height || capped.height,
+        name: compressName('', info.id, new Date(), index),
+        label: compressName('', info.id, new Date(), index),
+        originalBytes: descriptor.sizeBytes || 0,
+      };
+    }
+    const image = await readPreview(descriptor);
+    if (!image) return null;
+    const size = scaledSize(image.naturalWidth, image.naturalHeight, Number(compressEdge.value));
+    const encoded = await encodeImage(image, size, info, quality.value);
+    if (!encoded) return null;
+    const name = compressName('', info.id, new Date(), index);
+    return { ...encoded, name, label: name, originalBytes: descriptor.sizeBytes || 0 };
+  } finally {
+    await release(descriptor.fileHandle);
+  }
+}
+
+function chooseBatch() {
+  if (!has('media.pick')) {
+    batchInput.click();
+    return;
+  }
+  run(async () => {
+    const picked = await bridge.media.pick({ types: ['image'], limit: 5 });
+    if (picked.status !== 'ok') return picked.status === 'cancelled' ? '' : message(picked);
+    await clearBatch();
+    const descriptors = Array.isArray(picked.value) ? picked.value : [];
+    for (let index = 0; index < descriptors.length; index += 1) {
+      showStatus(t('batchWorking', { current: index + 1, total: descriptors.length }));
+      const compressed = await compressDescriptor(descriptors[index], index + 1);
+      if (compressed) batchResults.push(compressed);
+    }
+    return batchSummaryMessage();
+  });
+}
+
+function clearBatchAction() {
+  run(async () => {
+    await clearBatch();
+    return '';
+  });
+}
+
+/** Saves one compressed result through the host save dialog or a download. */
+async function saveObject(entry) {
+  if (entry.kind === 'handle') {
+    if (!has('media.saveToLibrary')) return t('unsupported');
+    const response = await bridge.media.saveToLibrary({ file: entry.handle });
+    return response.status === 'ok' ? t('saved') : message(response);
+  }
+  const done = { width: entry.width, height: entry.height, size: formatBytes(entry.sizeBytes) };
+  if (has('files.export')) {
+    const response = await bridge.files.export({
+      name: entry.name,
+      mimeType: entry.mimeType,
+      data: base64(await entry.blob.arrayBuffer()),
+    });
+    return response.status === 'ok' ? t('savedFile', done) : message(response);
+  }
+  download(entry.blob, entry.name);
+  return t('downloaded', done);
+}
+
+/** Shares one compressed result through the host share sheet or the web share API. */
+async function shareObject(entry) {
+  if (entry.kind === 'handle') {
+    if (!has('share.open')) return t('unsupported');
+    const response = await bridge.share.open({ files: [entry.handle] });
+    return response.status === 'ok' ? '' : message(response);
+  }
+  if (has('share.compose')) {
+    const response = await bridge.share.compose({
+      files: [{ name: entry.name, mimeType: entry.mimeType, data: base64(await entry.blob.arrayBuffer()) }],
+    });
+    return response.status === 'ok' || response.status === 'cancelled' ? '' : message(response);
+  }
+  const file = new File([entry.blob], entry.name, { type: entry.mimeType });
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return '';
+    } catch (error) {
+      if (error?.name === 'AbortError') return t('cancelled');
+      throw error;
+    }
+  }
+  download(entry.blob, entry.name);
+  return t('downloaded', { width: entry.width, height: entry.height, size: formatBytes(entry.sizeBytes) });
+}
+
+function saveCompressResult() {
+  run(async () => (compressResult ? saveObject(compressResult) : ''));
+}
+
+function shareCompressResult() {
+  run(async () => (compressResult ? shareObject(compressResult) : ''));
+}
+
+function saveBatchRow(index) {
+  const entry = batchResults[index];
+  if (!entry) return;
+  run(async () => saveObject(entry));
+}
+
+function saveAllBatch() {
+  run(async () => {
+    for (const entry of batchResults) await saveObject(entry);
+    return t('savedBatch', { n: batchResults.length });
   });
 }
 
@@ -462,8 +834,6 @@ function cropCanvas() {
   return canvas;
 }
 
-const toBlob = (canvas, type, quality) => new Promise((resolve) => canvas.toBlob(resolve, type, quality));
-
 function shrink(canvas, factor) {
   const next = document.createElement('canvas');
   next.width = Math.max(1, Math.round(canvas.width * factor));
@@ -476,13 +846,13 @@ function shrink(canvas, factor) {
 
 /** Encodes the crop under the share sheet's limit, trading quality and then size. */
 async function encodeCrop() {
-  const type = format.value === 'png' ? 'image/png' : 'image/jpeg';
-  const qualities = type === 'image/jpeg' ? [0.92, 0.82, 0.72, 0.62, 0.5, 0.4] : [undefined];
+  const info = formatInfo(format.value);
+  const qualities = info.lossy ? [0.92, 0.82, 0.72, 0.62, 0.5, 0.4] : [undefined];
   let canvas = cropCanvas();
   for (let pass = 0; pass < 3; pass += 1) {
-    for (const quality of qualities) {
-      const blob = await toBlob(canvas, type, quality);
-      if (blob && blob.size <= MAX_FILE_BYTES) return { blob, width: canvas.width, height: canvas.height };
+    for (const qualityValue of qualities) {
+      const blob = await toBlob(canvas, info.mime, qualityValue);
+      if (blob && blob.type === info.mime && blob.size <= MAX_FILE_BYTES) return { blob, width: canvas.width, height: canvas.height };
     }
     if (canvas.width <= 480) break;
     canvas = shrink(canvas, 0.7);
@@ -504,7 +874,7 @@ function saveCrop() {
     const encoded = await encodeCrop();
     if (!encoded) return t('processingError');
     const name = fileName(format.value);
-    const done = { width: encoded.width, height: encoded.height, size: scaleText(encoded.blob.size) };
+    const done = { width: encoded.width, height: encoded.height, size: formatBytes(encoded.blob.size) };
     if (has('files.export')) {
       const response = await bridge.files.export({ name, mimeType: encoded.blob.type, data: base64(await encoded.blob.arrayBuffer()) });
       return response.status === 'ok' ? t('savedFile', done) : message(response);
@@ -536,7 +906,7 @@ function shareCrop() {
       }
     }
     download(encoded.blob, name);
-    return t('downloaded', { width: encoded.width, height: encoded.height, size: scaleText(encoded.blob.size) });
+    return t('downloaded', { width: encoded.width, height: encoded.height, size: formatBytes(encoded.blob.size) });
   });
 }
 
@@ -545,11 +915,13 @@ function shareCrop() {
 function resizeAndSave() {
   if (!maxWidth.reportValidity() || !maxHeight.reportValidity()) return;
   run(async () => {
+    // The native resize operation takes JPEG or PNG only.
+    const nativeFormat = formatInfo(format.value).id === 'png' ? 'png' : 'jpeg';
     const resized = await bridge.image.resize({
       file: item.handle,
       maxWidth: maxWidth.valueAsNumber,
       maxHeight: maxHeight.valueAsNumber,
-      format: format.value,
+      format: nativeFormat,
     });
     if (resized.status !== 'ok') return message(resized);
     try {
@@ -615,7 +987,7 @@ function previewResult() {
 function intro() {
   return h('section', { class: 'mk-card' },
     h('p', { class: 'mk-note' }, t('empty')),
-    h('div', { class: 'mk-actions' }, button('choose', choose, true)));
+    h('div', { class: 'mk-actions' }, button('choose', choose, true, 'choose')));
 }
 
 function summary() {
@@ -625,7 +997,7 @@ function summary() {
       h('span', { class: 'mk-row-detail' }, describe(item))),
     h('div', { class: 'mk-actions' },
       has('media.preview') && item.handle ? button('preview', previewSource) : null,
-      button('change', choose)));
+      button('change', choose, false, 'choose')));
 }
 
 function cropCard() {
@@ -658,8 +1030,77 @@ function cropCard() {
           onclick: () => setAspect(option.value),
         }, t(option.label)))),
       h('div', { class: 'fields' }, field('outputFormat', format), field('outputSize', longEdge)),
-      h('div', { class: 'mk-actions' }, button('share', shareCrop, true), button('save', saveCrop)),
+      h('div', { class: 'mk-actions' }, button('share', shareCrop, true, 'share-crop'), button('save', saveCrop, false, 'save-crop')),
       h('p', { class: 'mk-note' }, t('shareHint'))));
+}
+
+function compressResultBlock() {
+  if (!compressResult) return null;
+  const detail = savingsText(compressResult.originalBytes, compressResult.sizeBytes);
+  return h('div', { class: 'result-block' },
+    h('p', { class: 'mk-row-detail', 'data-compress-result': '' }, `${compressResult.width} × ${compressResult.height} · ${detail}`),
+    h('div', { class: 'mk-actions' },
+      button('save', saveCompressResult, true, 'save-compressed'),
+      button('share', shareCompressResult, false, 'share-compressed')));
+}
+
+function batchRow(entry, index) {
+  const detail = savingsText(entry.originalBytes, entry.sizeBytes);
+  return h('li', { class: 'batch-row' },
+    h('div', { class: 'batch-main' },
+      h('span', { class: 'batch-name' }, entry.label || entry.name),
+      h('span', { class: 'mk-row-detail' }, `${entry.width} × ${entry.height} · ${detail}`)),
+    h('button', {
+      type: 'button',
+      class: 'mk-button secondary small',
+      disabled: busy,
+      'data-action': 'save-batch-row',
+      onclick: () => saveBatchRow(index),
+    }, t('saveOne')));
+}
+
+function compressCard() {
+  const lossy = formatInfo(compressFormat.value).lossy;
+  const canCompress = Boolean(item && isImage(item) && (item.image || (item.handle && has('image.resize'))));
+  const parts = [
+    h('div', { class: 'fields' },
+      field('outputFormat', compressFormat),
+      field('maxEdge', compressEdge),
+      h('label', { class: `mk-field quality-field${lossy ? '' : ' disabled'}`, 'data-quality-row': '' },
+        h('span', {}, t('quality')),
+        h('div', { class: 'range-row' }, quality, qualityValue)),
+      h('p', { class: 'mk-note quality-note' }, t('qualityNote'))),
+    h('p', { class: 'mk-note' }, t('compressHint')),
+  ];
+  if (item && isImage(item)) {
+    if (canCompress) {
+      parts.push(h('div', { class: 'mk-actions' }, button('compressOne', compressCurrent, true, 'compress-one')));
+      const block = compressResultBlock();
+      if (block) parts.push(block);
+    } else {
+      parts.push(h('p', { class: 'mk-note' }, t('compressUnavailable')));
+    }
+  }
+  parts.push(h('div', { class: 'mk-actions' }, button('chooseBatch', chooseBatch, false, 'choose-batch')));
+  if (batchResults.length) {
+    const { before, after } = batchTotals();
+    parts.push(
+      h('div', { class: 'batch' },
+        h('p', { class: 'batch-summary' }, t('batchSummary', {
+          n: batchResults.length,
+          before: formatBytes(before),
+          after: formatBytes(after),
+          percent: percentText(before, after),
+        })),
+        h('ul', { class: 'mk-list batch-list' }, ...batchResults.map((entry, index) => batchRow(entry, index))),
+        h('div', { class: 'mk-actions' },
+          button('saveAll', saveAllBatch, true, 'save-batch'),
+          button('clearBatch', clearBatchAction, false, 'clear-batch'))),
+    );
+  }
+  return h('section', { class: 'mk-section', 'data-section': 'compress' },
+    h('h2', {}, t('compress')),
+    h('div', { class: 'mk-card' }, parts));
 }
 
 /** The whole-frame path for hosts that cannot share pixels, or for a quick resize. */
@@ -705,6 +1146,7 @@ function draw() {
     previewable ? cropCard() : null,
     item && isImage(item) && !previewable ? h('p', { class: 'mk-note' }, t('cropUnavailable')) : null,
     item && isImage(item) ? libraryCard() : null,
+    compressCard(),
     item && isVideo(item) ? videoCard() : null,
     result ? resultCard() : null,
     controller ? h('div', { class: 'mk-actions' },
@@ -712,6 +1154,7 @@ function draw() {
     h('p', { class: 'mk-note', role: 'status', 'data-status': '' }, status));
   paint();
   observe();
+  syncCompressControls();
 }
 
 draw();

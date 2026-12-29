@@ -114,5 +114,6 @@ export function outputSize(rect, maxEdge = 4096) {
 export function fileName(format, date = new Date()) {
   const pad = (value) => String(value).padStart(2, '0');
   const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
-  return `media-prep-${stamp}.${format === 'png' ? 'png' : 'jpg'}`;
+  const extensions = { png: 'png', webp: 'webp', avif: 'avif' };
+  return `media-prep-${stamp}.${extensions[format] || 'jpg'}`;
 }

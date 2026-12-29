@@ -1,22 +1,22 @@
 {
   "id": "com.sobabear.media-prep",
   "slug": "media-prep",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": {
     "en": "Media Prep",
     "ko": "미디어 손질"
   },
   "subtitle": {
-    "en": "Crop photos and trim videos",
-    "ko": "사진 자르기와 동영상 자르기"
+    "en": "Crop, compress and convert photos, and trim videos",
+    "ko": "사진 자르기·압축·변환과 동영상 자르기"
   },
   "description": {
-    "en": "Crop a photo before you post or send it: drag the frame, pick a ratio, and save a JPEG or PNG at the long edge you need. Trim a video to the part you want. Works offline and keeps the photo on your device.",
-    "ko": "사진을 올리거나 보내기 전에 자르세요. 틀을 끌어 영역을 정하고 비율과 긴 변 길이를 골라 JPEG이나 PNG로 저장할 수 있습니다. 동영상은 필요한 구간만 잘라 냅니다. 오프라인으로 동작하고 사진은 기기 밖으로 나가지 않습니다."
+    "en": "Crop a photo, compress or convert it, and trim a video before you post or send it. Drag the crop frame, pick a ratio, and save JPEG, PNG, WebP or AVIF at the long edge you need. Compress one photo or a batch of up to five with a quality slider and a maximum long edge, compare before and after sizes, and convert between formats. Works offline and keeps everything on your device.",
+    "ko": "사진을 올리거나 보내기 전에 자르고, 압축·변환하고, 동영상은 필요한 구간만 잘라 내세요. 틀을 끌어 영역을 정하고 비율과 형식(JPEG·PNG·WebP·AVIF), 긴 변 길이를 고를 수 있습니다. 품질 슬라이더와 최대 긴 변으로 사진 한 장 또는 최대 다섯 장을 한 번에 압축하고, 전후 용량을 비교하고, 형식도 바꿀 수 있어요. 오프라인으로 동작하고 모든 처리는 기기 안에서 끝납니다."
   },
   "releaseNotes": {
-    "en": "The photo you pick now appears in the app with a draggable crop frame, ratio choices, and JPEG or PNG output at the long edge you choose. Trimming video and saving a resized copy to Photos are still here.",
-    "ko": "고른 사진이 앱 안에 바로 보이고, 끌어서 움직이는 틀로 자를 수 있습니다. 비율과 형식, 긴 변 길이도 고를 수 있어요. 동영상 자르기와 사진 보관함에 줄여서 저장하기도 그대로 있습니다."
+    "en": "Compress and convert photos without leaving the app: choose JPEG, PNG, WebP or AVIF, set a quality slider and maximum long edge, and see before and after sizes. Pick up to five photos to compress as a batch. Cropping and video trimming are still here.",
+    "ko": "앱 안에서 사진을 압축하고 형식을 바꿀 수 있어요. JPEG·PNG·WebP·AVIF 중에서 고르고 품질 슬라이더와 최대 긴 변을 정하면 전후 용량을 보여 줍니다. 사진을 최대 다섯 장까지 한 번에 압축할 수도 있어요. 자르기와 동영상 자르기도 그대로 있습니다."
   },
   "category": "utilities",
   "tags": [
@@ -26,24 +26,33 @@
     "trim",
     "resize",
     "convert",
+    "compress",
+    "image compressor",
+    "webp",
+    "avif",
     "share",
     "사진",
     "동영상",
     "자르기",
     "크롭",
     "변환",
+    "압축",
+    "용량 줄이기",
+    "이미지 변환",
     "공유"
   ],
   "icon": {
     "symbol": "crop",
     "tint": "#0F766E",
-    "url": "apps/com.sobabear.media-prep/1.1.0/web/icon.svg"
+    "url": "apps/com.sobabear.media-prep/1.2.0/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.media-prep/1.1.0/screenshots/1-crop-light.webp",
-    "apps/com.sobabear.media-prep/1.1.0/screenshots/2-move-dark.webp",
-    "apps/com.sobabear.media-prep/1.1.0/screenshots/3-trim-light.webp",
-    "apps/com.sobabear.media-prep/1.1.0/screenshots/4-crop-ko.webp"
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/1-crop-light.webp",
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/2-move-dark.webp",
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/3-compress-light.webp",
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/4-batch-dark.webp",
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/5-compress-ko.webp",
+    "apps/com.sobabear.media-prep/1.2.0/screenshots/6-trim-light.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -74,18 +83,18 @@
   "privacy": {
     "collectsData": false,
     "summary": {
-      "en": "The photo or video you pick is processed on your device. The crop preview draws the photo's pixels inside the app, and a result leaves only through the save or share sheet you confirm.",
-      "ko": "고른 사진이나 동영상은 기기에서 처리됩니다. 자르기 미리보기는 사진의 픽셀을 앱 안에 그려 보여 주고, 결과물은 사용자가 확인한 저장 또는 공유 화면을 통해서만 나갑니다."
+      "en": "The photo or video you pick is processed on your device. The crop preview draws the photo's pixels inside the app, compressed copies are encoded on the device, and a result leaves only through the save or share sheet you confirm.",
+      "ko": "고른 사진이나 동영상은 기기에서 처리됩니다. 자르기 미리보기는 사진의 픽셀을 앱 안에 그려 보여 주고, 압축본도 기기에서 만들어지며, 결과물은 사용자가 확인한 저장 또는 공유 화면을 통해서만 나갑니다."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-15T13:02:44.498Z",
+  "publishedAt": "2026-12-29T08:09:00.397Z",
   "package": {
-    "url": "apps/com.sobabear.media-prep/1.1.0/package.zip",
-    "size": 42157,
-    "sha256": "8046b6b13f38dd86414b4acd6122f6fab5fca44e87078d277570041d743ce36d",
-    "unpackedSize": 89155,
-    "files": 10
+    "url": "apps/com.sobabear.media-prep/1.2.0/package.zip",
+    "size": 48060,
+    "sha256": "441a421dd30206b0be1d61bae4da61b57606b84d8857e5a6adef9f8d9ba4a8dd",
+    "unpackedSize": 112479,
+    "files": 11
   },
-  "webUrl": "apps/com.sobabear.media-prep/1.1.0/web/index.html"
+  "webUrl": "apps/com.sobabear.media-prep/1.2.0/web/index.html"
 }

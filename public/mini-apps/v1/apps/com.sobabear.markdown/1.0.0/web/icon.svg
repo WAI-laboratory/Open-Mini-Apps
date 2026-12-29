@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Markdown Editor">
+  <rect width="120" height="120" rx="27" fill="#7c3aed"/>
+  <path d="M26 79V41h9l11 14 11-14h9v38h-9V55L46 70 35 55v24z" fill="#fff"/>
+  <path d="M84 48v26m0 0l-8-8m8 8l8-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="76" y="82" width="16" height="5" rx="2.5" fill="#fff"/>
+</svg>

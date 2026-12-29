@@ -9,6 +9,19 @@ import {
   rectFromPoints,
   resizeRect,
 } from '../../apps/media-prep/src/crop.js';
+import {
+  compressName,
+  compressionStats,
+  FORMATS,
+  formatBytes,
+  formatInfo,
+  normalizeQuality,
+  QUALITY_DEFAULT,
+  QUALITY_MAX,
+  QUALITY_MIN,
+  qualityFraction,
+  scaledSize,
+} from '../../apps/media-prep/src/compress.js';
 
 const bounds = { width: 4000, height: 3000 };
 const round = (value: number) => Math.round(value * 1000) / 1000;
@@ -90,5 +103,65 @@ describe('Media Prep crop', () => {
   test('names the saved file after the format', () => {
     expect(fileName('jpeg', new Date(2026, 11, 14, 15, 30))).toBe('media-prep-20261214-1530.jpg');
     expect(fileName('png', new Date(2026, 0, 2, 9, 5))).toBe('media-prep-20260102-0905.png');
+    expect(fileName('webp', new Date(2026, 5, 1, 8, 7))).toBe('media-prep-20260601-0807.webp');
+    expect(fileName('avif', new Date(2026, 5, 1, 8, 7))).toBe('media-prep-20260601-0807.avif');
+  });
+});
+
+describe('Media Prep compression', () => {
+  test('maps format ids to mime types, extensions and lossy flags', () => {
+    expect(FORMATS.map((format: any) => format.id)).toEqual(['jpeg', 'png', 'webp', 'avif']);
+    expect(formatInfo('webp')).toMatchObject({ mime: 'image/webp', ext: 'webp', lossy: true });
+    expect(formatInfo('png')).toMatchObject({ mime: 'image/png', ext: 'png', lossy: false });
+    expect(formatInfo('avif')).toMatchObject({ mime: 'image/avif', ext: 'avif', lossy: true });
+    expect(formatInfo('unknown')).toMatchObject({ id: 'jpeg', mime: 'image/jpeg' });
+  });
+
+  test('clamps quality to an integer 10–100', () => {
+    expect(normalizeQuality(80)).toBe(80);
+    expect(normalizeQuality('65')).toBe(65);
+    expect(normalizeQuality(2)).toBe(QUALITY_MIN);
+    expect(normalizeQuality(400)).toBe(QUALITY_MAX);
+    expect(normalizeQuality(79.6)).toBe(80);
+    expect(normalizeQuality('')).toBe(QUALITY_DEFAULT);
+    expect(normalizeQuality(undefined)).toBe(QUALITY_DEFAULT);
+    expect(qualityFraction(80)).toBe(0.8);
+    expect(qualityFraction(250)).toBe(1);
+  });
+
+  test('fits an image under a long edge without upscaling', () => {
+    expect(scaledSize(4000, 3000, 2048)).toEqual({ width: 2048, height: 1536 });
+    expect(scaledSize(3000, 4000, 2048)).toEqual({ width: 1536, height: 2048 });
+    expect(scaledSize(800, 600, 0)).toEqual({ width: 800, height: 600 });
+    expect(scaledSize(800, 600, 2048)).toEqual({ width: 800, height: 600 });
+    expect(scaledSize(1001, 667, 800)).toEqual({ width: 800, height: 533 });
+    expect(scaledSize(0, 100, 800)).toEqual({ width: 0, height: 0 });
+    expect(scaledSize(NaN, 100)).toEqual({ width: 0, height: 0 });
+  });
+
+  test('formats byte sizes the way the summary reads', () => {
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(820)).toBe('820 B');
+    expect(formatBytes(240_000)).toBe('234 KB');
+    expect(formatBytes(1_842_000)).toBe('1.8 MB');
+    expect(formatBytes(-5)).toBe('0 B');
+  });
+
+  test('reports saved bytes and percent, including growth', () => {
+    expect(compressionStats(1_000_000, 250_000)).toEqual({ savedBytes: 750_000, percent: 75 });
+    expect(compressionStats(1_000_000, 1_500_000)).toEqual({ savedBytes: -500_000, percent: -50 });
+    expect(compressionStats(1_000_000, 1_000_000)).toEqual({ savedBytes: 0, percent: 0 });
+    expect(compressionStats(0, 500)).toEqual({ savedBytes: -500, percent: 0 });
+    expect(compressionStats(undefined, 500)).toEqual({ savedBytes: -500, percent: 0 });
+  });
+
+  test('names compressed copies from the source stem and format', () => {
+    const date = new Date(2026, 11, 14, 15, 30);
+    expect(compressName('IMG_2041.JPG', 'jpeg', date)).toBe('IMG_2041-compressed.jpg');
+    expect(compressName('holiday.heic', 'webp', date)).toBe('holiday-compressed.webp');
+    expect(compressName('photo.png', 'avif', date, 2)).toBe('photo-2-compressed.avif');
+    expect(compressName('', 'webp', date)).toBe('media-prep-20261214-1530-compressed.webp');
+    expect(compressName('', 'webp', date, 3)).toBe('media-prep-20261214-1530-3-compressed.webp');
+    expect(compressName('C:\\fakepath\\a:b?.jpg', 'png', date)).toBe('a-b-compressed.png');
   });
 });

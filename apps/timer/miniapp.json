@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.timer",
+  "slug": "timer",
+  "version": "1.0.0",
+  "name": { "en": "Timer", "ko": "타이머" },
+  "subtitle": { "en": "Countdown, stopwatch and Pomodoro", "ko": "카운트다운·스톱워치·뽀모도로" },
+  "description": {
+    "en": "A small timer that works offline: start a countdown from quick presets or your own hours, minutes and seconds, time laps with the stopwatch, and work in Pomodoro focus and break sessions. The countdown keeps running when the tab is in the background, keeps the screen on while it runs, and shows the time left in the tab title. Everything stays on this device.",
+    "ko": "오프라인에서 쓰는 타이머입니다. 빠른 시작 버튼이나 직접 입력한 시·분·초로 카운트다운을 시작하고, 스톱워치로 랩을 재고, 뽀모도로 집중·휴식 세션으로 일할 수 있어요. 다른 탭을 보고 있어도 시간은 계속 흐르고, 작동 중에는 화면을 켜 두며, 남은 시간이 탭 제목에 표시됩니다. 모든 설정은 이 기기에만 저장됩니다."
+  },
+  "releaseNotes": {
+    "en": "First release: countdown timers with quick presets and +1 minute, a stopwatch with laps, and Pomodoro sessions with adjustable lengths and auto-start.",
+    "ko": "첫 출시: 빠른 시작과 +1분을 지원하는 카운트다운, 랩이 있는 스톱워치, 길이를 조절할 수 있는 뽀모도로 세션."
+  },
+  "category": "productivity",
+  "tags": [
+    "timer",
+    "countdown",
+    "stopwatch",
+    "pomodoro",
+    "focus",
+    "kitchen timer",
+    "alarm",
+    "타이머",
+    "카운트다운",
+    "스톱워치",
+    "뽀모도로",
+    "집중",
+    "알람"
+  ],
+  "icon": { "symbol": "timer", "tint": "#0284C7" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 3,
+  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "minimumHostVersion": "8.14.1",
+  "hostVersions": { "snapnote-ios": "8.14.1", "openminiapp-android": "1.2.0" },
+  "network": [],
+  "permissions": ["screen.keepAwake"],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your timers, laps and Pomodoro settings are stored only on this device. The app makes no network requests.",
+      "ko": "타이머·랩·뽀모도로 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published"
+}
