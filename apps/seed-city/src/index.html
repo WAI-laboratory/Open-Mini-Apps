@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b1220" />
     <meta name="description" content="Type any word and watch a tiny procedural 3D city grow from it. Drag to look around, share the seed or save a photo." />
@@ -20,28 +20,33 @@
       <div class="sc-vignette" aria-hidden="true"></div>
       <header class="sc-top">
         <div class="sc-brand">
-          <span class="sc-kicker" id="sc-kicker">Seed City</span>
+          <div class="sc-brand-head">
+            <span class="sc-kicker" id="sc-kicker">Seed City</span>
+            <button class="sc-auto" id="sc-auto" type="button" aria-pressed="true">Pause spin</button>
+          </div>
           <h1 class="sc-seed-title" id="sc-title">seoul</h1>
           <p class="sc-stats" id="sc-stats" aria-live="polite"></p>
         </div>
       </header>
       <div class="sc-fallback" id="sc-fallback" hidden></div>
       <footer class="sc-bottom">
-        <form class="sc-form" id="sc-form" autocomplete="off">
-          <input
-            class="sc-input"
-            id="sc-input"
-            type="text"
-            maxlength="32"
-            enterkeyhint="go"
-            autocapitalize="none"
-            autocorrect="off"
-            spellcheck="false"
-            aria-label="City seed word"
-            placeholder="Type any word…"
-          />
-          <button class="sc-build" id="sc-build" type="submit">Build</button>
-        </form>
+        <div class="sc-seed-field">
+          <label class="sc-field-label" id="sc-input-label" for="sc-input">City seed word</label>
+          <form class="sc-form" id="sc-form" autocomplete="off">
+            <input
+              class="sc-input"
+              id="sc-input"
+              type="text"
+              maxlength="32"
+              enterkeyhint="go"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Type any word…"
+            />
+            <button class="sc-build" id="sc-build" type="submit">Build</button>
+          </form>
+        </div>
         <div class="sc-actions">
           <button class="sc-chip" id="sc-today" type="button">Today</button>
           <button class="sc-chip" id="sc-shuffle" type="button">Shuffle</button>

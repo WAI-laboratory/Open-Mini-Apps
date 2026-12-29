@@ -1,7 +1,7 @@
 import { copyText, createI18n, h, header, host, render, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
+import { challengeIcon } from './icons.js';
 import {
-  CHALLENGE_EMOJI,
   MAX_TOTAL,
   cleanHistory,
   cleanSettings,
@@ -151,16 +151,9 @@ function drawHome() {
     h(
       'div',
       { class: 'ds-chips' },
-      plan.map((challenge) => h('span', { class: 'ds-chip' }, `${CHALLENGE_EMOJI[challenge.id]} ${t(CH_KEYS[challenge.id])}`)),
+      plan.map((challenge) => h('span', { class: 'ds-chip' }, challengeIcon(challenge.id), t(CH_KEYS[challenge.id]))),
     ),
-    today
-      ? h(
-          'div',
-          { class: 'ds-today' },
-          h('span', { class: 'ds-today-emojis' }, plan.map((challenge) => tierFor(today.scores[challenge.id] ?? 0).emoji).join(' ')),
-          h('span', { class: 'ds-today-total' }, t('todayBest', { total: today.total })),
-        )
-      : null,
+    today ? h('div', { class: 'ds-today' }, h('span', { class: 'ds-today-total' }, t('todayBest', { total: today.total }))) : null,
     h(
       'button',
       {
@@ -328,7 +321,7 @@ function drawPlay() {
         'div',
         { class: 'ds-play-head' },
         h('span', { class: 'ds-play-count' }, t('stepOf', { n: attempt.index + 1, total: plan.length })),
-        h('h2', null, `${CHALLENGE_EMOJI[challenge.id]} ${t(CH_KEYS[challenge.id])}`),
+        h('h2', null, challengeIcon(challenge.id, { size: 24 }), h('span', null, t(CH_KEYS[challenge.id]))),
         attempt.phase === 'result' ? null : h('p', { class: 'ds-hint' }, t(HINT_KEYS[challenge.id])),
       ),
       stage,
@@ -600,7 +593,6 @@ function drawResult(stage, challenge) {
       'div',
       { class: 'ds-result' },
       h('div', { class: 'ds-result-score' }, h('span', { class: 'ds-result-num' }, String(score)), h('span', { class: 'ds-result-max' }, '/100')),
-      h('p', { class: 'ds-result-emoji', 'aria-hidden': 'true' }, tier.emoji),
       h('p', { class: 'ds-result-feedback' }, t(tier.key)),
       attempt.detail ? h('p', { class: 'ds-stage-note' }, attempt.detail) : null,
       attempt.reveal || null,
@@ -678,20 +670,16 @@ function drawDone() {
     return;
   }
   const streak = streakInfo(history, todayKey);
-  const average = Math.round(entry.total / plan.length);
-  const tier = tierFor(average);
 
   const rows = plan.map((challenge) => {
     const score = entry.scores[challenge.id] ?? 0;
-    const itemTier = tierFor(score);
     return h(
       'div',
       { class: 'ds-score-row' },
-      h('span', { class: 'ds-score-emoji', 'aria-hidden': 'true' }, CHALLENGE_EMOJI[challenge.id]),
+      h('span', { class: 'ds-score-icon' }, challengeIcon(challenge.id)),
       h('span', { class: 'ds-score-name' }, t(CH_KEYS[challenge.id])),
       h('span', { class: 'ds-score-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${score}%` })),
       h('span', { class: 'ds-score-num' }, String(score)),
-      h('span', { class: 'ds-score-tier', 'aria-hidden': 'true' }, itemTier.emoji),
     );
   });
 
@@ -709,7 +697,6 @@ function drawDone() {
         { class: 'ds-done-total' },
         h('strong', null, String(entry.total)),
         h('span', null, `/${MAX_TOTAL}`),
-        h('span', { class: 'ds-done-tier', 'aria-hidden': 'true' }, tier.emoji),
       ),
       h('div', { class: 'ds-score-list' }, rows),
       lastImproved ? h('p', { class: 'ds-new-best' }, t('newBest')) : null,

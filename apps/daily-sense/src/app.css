@@ -59,6 +59,38 @@ body {
   background: var(--canvas);
 }
 
+.mk-app {
+  min-height: 100dvh;
+}
+
+button:not(:disabled),
+.ds-switch,
+.ds-range {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.ds-icon {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .ds-primary:hover:not(:disabled) {
+    background: var(--ds-btn-deep);
+  }
+  .ds-switch[aria-pressed='false']:hover,
+  .ds-exit:hover,
+  .ds-step-btn:hover {
+    background: var(--ds-soft);
+  }
+  .ds-actions .mk-button.secondary:hover {
+    background: var(--surface);
+  }
+}
+
 .mk-header h1 {
   font-size: var(--fs-lg);
   line-height: 1.15;
@@ -147,6 +179,9 @@ body {
 }
 
 .ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
   padding: var(--sp-1) var(--sp-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
@@ -156,20 +191,16 @@ body {
   white-space: nowrap;
 }
 
+.ds-chip .ds-icon {
+  color: var(--muted);
+}
+
 .ds-today {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-2);
   margin-top: var(--sp-3);
   padding: var(--sp-2) var(--sp-3);
   border-radius: var(--radius-control);
   background: var(--ds-soft);
-}
-
-.ds-today-emojis {
-  font-size: var(--fs-base);
-  letter-spacing: 0.08em;
+  text-align: center;
 }
 
 .ds-today-total {
@@ -386,6 +417,9 @@ body {
 }
 
 .ds-play-head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
   margin: 0;
   font-size: var(--fs-lg);
   font-weight: 800;
@@ -722,12 +756,6 @@ body {
   color: var(--muted);
 }
 
-.ds-result-emoji {
-  margin: 0;
-  font-size: var(--fs-lg);
-  line-height: 1;
-}
-
 .ds-result-feedback {
   margin: 0;
   font-size: var(--fs-lg);
@@ -767,15 +795,10 @@ body {
   letter-spacing: -0.03em;
 }
 
-.ds-done-total > span:not(.ds-done-tier) {
+.ds-done-total > span {
   font-size: var(--fs-base);
   font-weight: 600;
   color: var(--muted);
-}
-
-.ds-done-tier {
-  margin-left: auto;
-  font-size: var(--fs-lg);
 }
 
 .ds-score-list {
@@ -785,7 +808,7 @@ body {
 
 .ds-score-row {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 48px 32px 20px;
+  grid-template-columns: 24px minmax(0, 1fr) 48px 36px;
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-2) 0;
@@ -796,8 +819,9 @@ body {
   border-top: 1px solid var(--line);
 }
 
-.ds-score-emoji {
-  font-size: var(--fs-base);
+.ds-score-icon {
+  display: inline-flex;
+  color: var(--muted);
 }
 
 .ds-score-name {
@@ -827,10 +851,6 @@ body {
   font-weight: 700;
   text-align: end;
   font-variant-numeric: tabular-nums;
-}
-
-.ds-score-tier {
-  font-size: var(--fs-sm);
 }
 
 .ds-new-best {

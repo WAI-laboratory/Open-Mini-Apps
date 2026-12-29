@@ -45,6 +45,42 @@
   }
 }
 
+.mk-app {
+  min-height: 100dvh;
+}
+
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.sl-input {
+  cursor: text;
+}
+
+@media (hover: hover) {
+  .sl-chip-btn:hover:not(:disabled) {
+    background: var(--surface);
+  }
+  .sl-sos:hover:not(:disabled) {
+    border-color: #991b1b;
+    background: #991b1b;
+  }
+  .sl-speed:hover {
+    color: var(--ink);
+  }
+  .sl-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  .sl-ref summary:hover {
+    color: var(--accent);
+  }
+}
+
 .mk-header h1 {
   font-size: var(--fs-lg);
   line-height: 1.15;
@@ -172,6 +208,10 @@
   letter-spacing: 0.04em;
 }
 
+.sl-input:hover {
+  border-color: var(--ink);
+}
+
 .sl-input::placeholder {
   color: var(--muted);
   opacity: 1;
@@ -261,7 +301,7 @@
 
 .sl-speed-group {
   display: flex;
-  gap: var(--sp-1);
+  gap: var(--sp-2);
   width: 100%;
   padding: var(--sp-1);
   border-radius: var(--radius-control);

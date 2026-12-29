@@ -22,6 +22,8 @@ const canvas = document.getElementById('sc-canvas');
 const sky = root.querySelector('.sc-sky');
 const sun = document.getElementById('sc-sun');
 const kicker = document.getElementById('sc-kicker');
+const fieldLabel = document.getElementById('sc-input-label');
+const autoBtn = document.getElementById('sc-auto');
 const titleEl = document.getElementById('sc-title');
 const statsEl = document.getElementById('sc-stats');
 const fallbackEl = document.getElementById('sc-fallback');
@@ -42,8 +44,8 @@ shuffleBtn.textContent = t('shuffle');
 shareBtn.textContent = t('share');
 saveBtn.textContent = t('save');
 hintEl.textContent = t('hint');
+fieldLabel.textContent = t('inputLabel');
 inputEl.placeholder = t('placeholder');
-inputEl.setAttribute('aria-label', t('inputLabel'));
 fallbackEl.textContent = t('webglMissing');
 
 const todayWord = dailySeedWord();
@@ -70,13 +72,24 @@ const pointers = new Map();
 
 const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 let reduceMotion = Boolean(motionQuery && motionQuery.matches);
+let autoRotate = !reduceMotion;
+let focusPaused = false;
 if (motionQuery) {
   const onMotionChange = (event) => {
     reduceMotion = event.matches;
+    if (reduceMotion) autoRotate = false;
+    updateAutoButton();
   };
   if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', onMotionChange);
   else if (typeof motionQuery.addListener === 'function') motionQuery.addListener(onMotionChange);
 }
+
+function updateAutoButton() {
+  autoBtn.textContent = autoRotate ? t('pauseSpin') : t('resumeSpin');
+  autoBtn.setAttribute('aria-pressed', autoRotate ? 'true' : 'false');
+}
+
+updateAutoButton();
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -89,7 +102,15 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastEl.hidden = true;
-  }, 2200);
+  }, 3200);
+}
+
+function setBusy(next) {
+  busy = next;
+  shareBtn.disabled = next;
+  saveBtn.disabled = next;
+  shareBtn.setAttribute('aria-busy', next ? 'true' : 'false');
+  saveBtn.setAttribute('aria-busy', next ? 'true' : 'false');
 }
 
 function showFallback() {
@@ -158,7 +179,7 @@ function frame(ts) {
   if (!running) return;
   const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
   lastTs = ts;
-  if (!reduceMotion && pointers.size === 0 && ts - lastInteraction > 2200) {
+  if (autoRotate && !focusPaused && pointers.size === 0 && ts - lastInteraction > 2200) {
     camera.azimuth += dt * 0.045;
   }
   if (renderer && city) {
@@ -281,7 +302,7 @@ function currentPhotoBlob() {
 
 async function savePhoto() {
   if (busy || !city) return;
-  busy = true;
+  setBusy(true);
   try {
     const blob = await currentPhotoBlob();
     if (!blob) {
@@ -294,7 +315,7 @@ async function savePhoto() {
   } catch {
     showToast(t('photoFailed'));
   } finally {
-    busy = false;
+    setBusy(false);
   }
 }
 
@@ -305,7 +326,7 @@ function fallbackLink() {
 
 async function shareCity() {
   if (busy || !city) return;
-  busy = true;
+  setBusy(true);
   try {
     const native = typeof window !== 'undefined' ? window.SnapnoteMiniApp : undefined;
     const can = (operation) => Boolean(native?.capabilities?.includes(operation));
@@ -353,7 +374,7 @@ async function shareCity() {
   } catch {
     showToast(t('shareFailed'));
   } finally {
-    busy = false;
+    setBusy(false);
   }
 }
 
@@ -427,6 +448,19 @@ inputEl.addEventListener('focus', () => {
     // selection is a convenience
   }
 });
+autoBtn.addEventListener('click', () => {
+  autoRotate = !autoRotate;
+  lastInteraction = performance.now();
+  updateAutoButton();
+});
+const syncFocusPause = () => {
+  const active = document.activeElement;
+  focusPaused = Boolean(active && active !== autoBtn && active !== canvas && root.contains(active));
+};
+root.addEventListener('focusin', syncFocusPause);
+root.addEventListener('focusout', () => {
+  setTimeout(syncFocusPause, 0);
+});
 
 startTs = performance.now();
 const bootSeed = await initialSeed();
@@ -438,6 +472,7 @@ window.__seedCity = {
   getCity: () => city,
   getCamera: () => ({ ...camera }),
   hasRenderer: () => Boolean(renderer),
+  getMotion: () => ({ autoRotate, focusPaused, reduceMotion }),
 };
 host.ready();
 

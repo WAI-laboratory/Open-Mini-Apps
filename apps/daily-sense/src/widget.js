@@ -4,7 +4,7 @@
  */
 import { createI18n, h, host, render } from './kit/kit.js';
 import { openStore } from './kit/store.js';
-import { CHALLENGE_EMOJI, MAX_TOTAL, cleanHistory, dailyPlan, streakInfo, tierFor, utcDateKey } from './daily.js';
+import { MAX_TOTAL, cleanHistory, streakInfo, utcDateKey } from './daily.js';
 import { STRINGS } from './strings.js';
 
 const t = createI18n(STRINGS);
@@ -13,9 +13,9 @@ document.documentElement.lang = t.locale;
 const store = await openStore({ schema: 1, keys: ['history', 'settings'] });
 const history = cleanHistory(await store.get('history'));
 const todayKey = utcDateKey();
-const plan = dailyPlan(todayKey);
 const entry = history[todayKey];
 const streak = streakInfo(history, todayKey);
+const streakLabel = streak.current === 1 ? t('streakOne') : t('streakMany', { n: streak.current });
 
 let dateLabel = todayKey;
 try {
@@ -27,35 +27,15 @@ try {
 }
 
 const root = document.getElementById('widget');
-const head = h(
-  'div',
-  { class: 'w-head' },
-  h('span', { class: 'w-date' }, dateLabel),
-  h('span', { class: 'w-streak' }, `🔥 ${streak.current}`),
-);
+const head = h('div', { class: 'w-head' }, h('span', { class: 'w-date' }, dateLabel), h('span', { class: 'w-streak' }, streakLabel));
 
 if (entry) {
   render(
     root,
     head,
-    h(
-      'div',
-      { class: 'w-body' },
-      h('span', { class: 'w-emojis', 'aria-hidden': 'true' }, plan.map((challenge) => tierFor(entry.scores[challenge.id] ?? 0).emoji).join(' ')),
-      h('span', { class: 'w-total' }, `${entry.total}/${MAX_TOTAL}`),
-    ),
+    h('div', { class: 'w-body' }, h('span', { class: 'w-total' }, `${entry.total}/${MAX_TOTAL}`), h('span', { class: 'w-sub' }, t('widgetTodayBest'))),
   );
 } else {
-  render(
-    root,
-    head,
-    h(
-      'div',
-      { class: 'w-body' },
-      h('span', { class: 'w-title' }, t('title')),
-      h('span', { class: 'w-chips', 'aria-hidden': 'true' }, plan.map((challenge) => CHALLENGE_EMOJI[challenge.id]).join(' ')),
-      h('span', { class: 'w-cta' }, t('widgetPlay')),
-    ),
-  );
+  render(root, head, h('div', { class: 'w-body' }, h('span', { class: 'w-title' }, t('title')), h('span', { class: 'w-cta' }, t('widgetPlay'))));
 }
 host.ready();
