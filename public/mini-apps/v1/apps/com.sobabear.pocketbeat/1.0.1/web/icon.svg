@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Pocket Beat">
+  <rect width="120" height="120" rx="27" fill="#BE185D"/>
+  <g fill="#FBCFE8">
+    <rect x="26" y="30" width="16" height="16" rx="4"/>
+    <rect x="46" y="30" width="16" height="16" rx="4" opacity=".45"/>
+    <rect x="66" y="30" width="16" height="16" rx="4"/>
+    <rect x="86" y="30" width="8" height="16" rx="4" opacity=".45"/>
+    <rect x="26" y="52" width="16" height="16" rx="4" opacity=".45"/>
+    <rect x="46" y="52" width="16" height="16" rx="4"/>
+    <rect x="66" y="52" width="16" height="16" rx="4" opacity=".45"/>
+    <rect x="86" y="52" width="8" height="16" rx="4"/>
+    <rect x="26" y="74" width="16" height="16" rx="4"/>
+    <rect x="46" y="74" width="16" height="16" rx="4" opacity=".45"/>
+    <rect x="66" y="74" width="16" height="16" rx="4" opacity=".45"/>
+    <rect x="86" y="74" width="8" height="16" rx="4"/>
+  </g>
+  <rect x="46" y="52" width="16" height="16" rx="4" fill="#FFFFFF"/>
+</svg>

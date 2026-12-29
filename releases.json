@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 55,
-    "contentSha256": "62914d39650fde886aaf17e239902a7d68c6013f45f9e2bdab471e71c7ca0dda"
+    "sequence": 56,
+    "contentSha256": "50e3be0f2b5c6034dfc90d44d873a774ca8302ab0c5775f35601fe9349e1c56e"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -6282,6 +6282,179 @@
             "timer.js": "005d83d99ead5b08434333c9e6df2bf72b65b3c3c3d2aa08443e3c01f87a0d1a"
           },
           "icon": "apps/com.sobabear.timer/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.flipbook": {
+      "slug": "flipbook",
+      "releases": [
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T08:54:38.794Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.flipbook",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Usability pass: deleting a frame or starting over can now be undone instead of confirmed, touch targets and text are larger, frame thumbnails have a clear outline, and the layout fits small phones and desktop screens.",
+            "ko": "사용성 개선: 장면 삭제와 처음부터 다시 시작을 확인 창 대신 되돌리기로 되살릴 수 있어요. 터치 영역과 글자를 키우고, 장면 썸네일에 또렷한 테두리를 더했으며, 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.flipbook/1.0.1/screenshots/1-bounce-light.webp",
+            "apps/com.sobabear.flipbook/1.0.1/screenshots/2-flower-dark.webp",
+            "apps/com.sobabear.flipbook/1.0.1/screenshots/3-walk-light-ko.webp",
+            "apps/com.sobabear.flipbook/1.0.1/screenshots/4-rocket-dark-ko.webp"
+          ],
+          "package": {
+            "size": 20403,
+            "sha256": "4245cfa494a1beda3fc03c23f00edbc092328868088206ae40fb4594fa1e77df",
+            "unpackedSize": 57709,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "5ca1e01299a21bd6efe9620a77cce9587b4e75c653b0421e8895636aaf2cec03",
+            "app.js": "2f52667a0181b8980dfbaeb5aa227b4a9590290494ccc5f69e1ce1b4f68b9d01",
+            "export.js": "215958c47d737070e107512606163d9cd1fdea81340e03b39d3ea20d0e02197b",
+            "flipbook.js": "8ab0d3edc1b7d562e23cde5d333ff266769ba6a9bb0dbbd1371e85ce8da1c91c",
+            "icon.svg": "6a91912f1183e5791d4740f23ce7f0e3b6b0d7c1131fdee58c537337c6eb39a5",
+            "index.html": "00f86322a56db5db7a01f30aca47a5588ba7502062089082cb691ffd651fd088",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "92cc353e3536b81052b50e5abe670e5e132e652e12df8505e69183040d5cd701",
+            "strings.js": "066eb9607ad76c76d0804131779ae789a1999b9f21934b07deb9efac77376438"
+          },
+          "icon": "apps/com.sobabear.flipbook/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.pocketbeat": {
+      "slug": "pocket-beat",
+      "releases": [
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T08:54:38.794Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.pocketbeat",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 3,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "screen.keepAwake"
+            ],
+            "minimumHostVersion": "8.14.1",
+            "hostVersions": {
+              "openminiapp-android": "1.2.0",
+              "snapnote-ios": "8.14.1"
+            }
+          },
+          "releaseNotes": {
+            "en": "Usability pass: undo for pattern edits, a clearer beat-grouped grid with larger steps, a hint when Play is pressed on an empty pattern, labeled tempo and swing controls, and a layout that fits small phones and desktop screens.",
+            "ko": "사용성 개선: 패턴 편집을 되돌릴 수 있고, 박마다 묶인 더 큰 스텝 격자와 빈 패턴에서 재생을 누를 때의 안내, 템포·스윙 라벨을 갖췄어요. 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.pocketbeat/1.0.1/screenshots/1-house-light.webp",
+            "apps/com.sobabear.pocketbeat/1.0.1/screenshots/2-boombap-dark.webp",
+            "apps/com.sobabear.pocketbeat/1.0.1/screenshots/3-korean-light.webp",
+            "apps/com.sobabear.pocketbeat/1.0.1/screenshots/4-sixteenths-dark-ko.webp"
+          ],
+          "package": {
+            "size": 20796,
+            "sha256": "6132a6c0b144a2c4369664a778642be86784f08eb341d180e5c4c1a8ea2a826f",
+            "unpackedSize": 58112,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "39e78e1f2fe2446b790fd8eb532b661eb7abf04b722580d113167a92a58ae562",
+            "app.js": "1e600085b989e80c5341a9cb47c70595a1d6fe5c91a20609811d989883e079fe",
+            "audio.js": "df9bbd0df2111338a048b3f65073654a74f48b6ba365ca854fd229efa5adf792",
+            "beat.js": "cfc498012de2e2d3cbbc4d23d42726d6ef81e855c858392148c0c0eff8a28235",
+            "engine.js": "f14ea310edd5bedb4ae3f7c4315524f07d25130f54b2c276412ce8e40c84bf2f",
+            "icon.svg": "61becc64bd4aa3be84a59e5ef36d840e6afbd84774835218f62d78f1e9b7cc40",
+            "index.html": "fec3ac8020faecfaff5e3c6847d81e81fe4e40b0ba6a329cd802e60230b02b21",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "ede939809ad3ec43d77f789ad36fe479b57a82fd28ae0504d73874b4f86cb79d",
+            "strings.js": "c2c4e03e73b87247d523184af5e9a10a1e65cea615388da72ee071fb6d9a1fe4"
+          },
+          "icon": "apps/com.sobabear.pocketbeat/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.wetpaint": {
+      "slug": "wet-paint",
+      "releases": [
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T08:54:38.794Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.wetpaint",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Usability pass: the postcard exports as a lighter JPEG, the layout fits small phones and desktop screens, text is larger, swatches have a visible outline, and hints are shorter.",
+            "ko": "사용성 개선: 엽서를 가벼운 JPEG로 내보내고, 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요. 글자를 키우고 물감 버튼에 테두리를 더했으며 안내 문구를 짧게 정리했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.wetpaint/1.0.1/screenshots/1-sunset-light.webp",
+            "apps/com.sobabear.wetpaint/1.0.1/screenshots/2-meadow-dark.webp",
+            "apps/com.sobabear.wetpaint/1.0.1/screenshots/3-rainbow-light-ko.webp",
+            "apps/com.sobabear.wetpaint/1.0.1/screenshots/4-ink-mountains-dark-ko.webp"
+          ],
+          "package": {
+            "size": 23849,
+            "sha256": "b198ac72a536b75e8277f9fc6a650a39903bba6700abf35c5f8166d5df31a478",
+            "unpackedSize": 65504,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "1761bc5ad5e435623c6f26c9844022d926c1875a217d29a501b5b84e871836b7",
+            "app.js": "fb22816a84ac99a1dc6dba8259ab396c84702d6cd8204ea8aa14f7e12d0cc030",
+            "export.js": "70454c6144953f3ddc3c3536bd70b79e7873117188e7a4f2ee343c53772e54a3",
+            "icon.svg": "6f8ff86602e864766bffa7ea2671961fd03418574bc998a050898e3fa7701a45",
+            "index.html": "956288e5284379cc249374d6121437c2a1cc5166144c42b290c9c9ed7949002c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "73a1a38ee260ff1eb21f76420d2d92de6ccd6e4363e4c4ea9d76badc52719080",
+            "pigment.js": "509710ea8f4bc3cff7d08728996629509b8128f0861f790cea25f828f62d2b75",
+            "sim.js": "53095d1f47c973890c92f472040e19632679007a6689b6a42c96e8e256aa4e44",
+            "strings.js": "a93730803f72a3c992c5eeced935cfaf03cee1320dc790ecdf5da8f795afa37c"
+          },
+          "icon": "apps/com.sobabear.wetpaint/1.0.1/web/icon.svg"
         }
       ]
     }

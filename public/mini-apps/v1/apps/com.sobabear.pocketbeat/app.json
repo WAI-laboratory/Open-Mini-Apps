@@ -1,0 +1,86 @@
+{
+  "id": "com.sobabear.pocketbeat",
+  "slug": "pocket-beat",
+  "version": "1.0.1",
+  "name": {
+    "en": "Pocket Beat",
+    "ko": "포켓 비트"
+  },
+  "subtitle": {
+    "en": "A 16-step drum machine in your pocket",
+    "ko": "주머니 속 16스텝 드럼 머신"
+  },
+  "description": {
+    "en": "A tiny beat maker for anyone who taps on tables: switch on a kick, snare, hi-hat and bleep arpeggio, tap steps to build a loop, nudge the tempo and swing, and roll for a surprise pattern. Every sound is synthesized on the device, so it works offline with no samples, ads or account, and the screen stays awake while your loop plays.",
+    "ko": "책상을 두드리며 리듬을 타는 사람을 위한 작은 비트 메이커입니다. 킥·스네어·하이햇·블립 아르페지오를 켜고 스텝을 눌러 루프를 만들고, 템포와 스윙을 조절하고, 랜덤 버튼으로 뜻밖의 패턴을 뽑아 보세요. 모든 소리는 기기에서 합성되므로 샘플·광고·계정 없이 오프라인으로 동작하고, 루프가 도는 동안 화면이 꺼지지 않습니다."
+  },
+  "releaseNotes": {
+    "en": "Usability pass: undo for pattern edits, a clearer beat-grouped grid with larger steps, a hint when Play is pressed on an empty pattern, labeled tempo and swing controls, and a layout that fits small phones and desktop screens.",
+    "ko": "사용성 개선: 패턴 편집을 되돌릴 수 있고, 박마다 묶인 더 큰 스텝 격자와 빈 패턴에서 재생을 누를 때의 안내, 템포·스윙 라벨을 갖췄어요. 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "beat maker",
+    "drum machine",
+    "sequencer",
+    "rhythm",
+    "music",
+    "loop",
+    "synth",
+    "chiptune",
+    "비트메이커",
+    "드럼머신",
+    "시퀀서",
+    "리듬",
+    "음악",
+    "루프",
+    "신스",
+    "비트"
+  ],
+  "icon": {
+    "symbol": "waveform",
+    "tint": "#BE185D",
+    "url": "apps/com.sobabear.pocketbeat/1.0.1/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.pocketbeat/1.0.1/screenshots/1-house-light.webp",
+    "apps/com.sobabear.pocketbeat/1.0.1/screenshots/2-boombap-dark.webp",
+    "apps/com.sobabear.pocketbeat/1.0.1/screenshots/3-korean-light.webp",
+    "apps/com.sobabear.pocketbeat/1.0.1/screenshots/4-sixteenths-dark-ko.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 3,
+  "minimumHostVersion": "8.14.1",
+  "hostVersions": {
+    "openminiapp-android": "1.2.0",
+    "snapnote-ios": "8.14.1"
+  },
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
+  "network": [],
+  "permissions": [
+    "screen.keepAwake"
+  ],
+  "canonicalUrl": "https://sobabear.com/mini-apps/pocket-beat",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your pattern and settings stay on this device. The app makes no network requests.",
+      "ko": "패턴과 설정은 이 기기에만 저장됩니다. 앱은 네트워크를 쓰지 않아요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-29T08:54:38.794Z",
+  "package": {
+    "url": "apps/com.sobabear.pocketbeat/1.0.1/package.zip",
+    "size": 20796,
+    "sha256": "6132a6c0b144a2c4369664a778642be86784f08eb341d180e5c4c1a8ea2a826f",
+    "unpackedSize": 58112,
+    "files": 12
+  },
+  "webUrl": "apps/com.sobabear.pocketbeat/1.0.1/web/index.html"
+}
