@@ -1,0 +1,408 @@
+/*
+ * Seed City — full-bleed procedural city with a centered HUD column.
+ * Panels are functional dark scrims over a changing scene, so text holds
+ * contrast on every sky. Type scale: 0.83 / 1 / 1.73rem.
+ */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0b1220;
+}
+
+body {
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sc-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+
+  --sc-panel: rgba(9, 13, 24, 0.78);
+  --sc-panel-border: rgba(255, 255, 255, 0.16);
+  --sc-control-border: rgba(255, 255, 255, 0.42);
+  --sc-muted: rgba(255, 255, 255, 0.82);
+  --sc-control: #ffffff;
+
+  --fs-sm: 0.83rem;
+  --fs-base: 1rem;
+  --fs-title: 1.73rem;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+}
+
+.sc-app button:not(:disabled) {
+  cursor: pointer;
+}
+
+.sc-app button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.sc-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #24336a 0%, #8a4f77 8%, #f3a377 18%, #f3a377 100%);
+}
+
+.sc-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.sc-canvas:active {
+  cursor: grabbing;
+}
+
+.sc-canvas:focus-visible {
+  outline: 2px solid var(--sc-control);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 8px rgba(9, 13, 24, 0.7);
+}
+
+.sc-app.no-webgl .sc-canvas {
+  display: none;
+}
+
+.sc-sun {
+  position: absolute;
+  z-index: 1;
+  width: 130vmin;
+  height: 130vmin;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.sc-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 8, 16, 0.3) 0%, rgba(4, 8, 16, 0) 24%, rgba(4, 8, 16, 0) 58%, rgba(4, 8, 16, 0.36) 100%);
+}
+
+.sc-top {
+  position: absolute;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top));
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sc-brand {
+  max-width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--sc-panel-border);
+  border-radius: var(--radius-panel);
+  background: rgba(9, 13, 24, 0.74);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+
+.sc-brand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.sc-kicker {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+}
+
+.sc-auto {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--sc-control-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sc-auto[aria-pressed='true'] {
+  border-color: transparent;
+  background: #ffffff;
+  color: #0b1220;
+}
+
+.sc-seed-title {
+  margin: var(--sp-1) 0;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.sc-stats {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--sc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-fallback {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  z-index: 1;
+  width: min(84%, 340px);
+  padding: var(--sp-4);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--sc-panel-border);
+  border-radius: var(--radius-panel);
+  background: var(--sc-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.sc-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: min(calc(100% - 20px), 520px);
+  padding: var(--sp-3);
+  transform: translateX(-50%);
+  border: 1px solid var(--sc-panel-border);
+  border-radius: var(--radius-panel);
+  background: var(--sc-panel);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.sc-seed-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.sc-field-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--sc-muted);
+}
+
+.sc-form {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.sc-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--sc-control-border);
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: var(--fs-base);
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.sc-input::placeholder {
+  color: rgba(255, 255, 255, 0.76);
+  opacity: 1;
+}
+
+.sc-input:focus {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sc-build {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: #ffffff;
+  color: #0b1220;
+  font-size: var(--fs-base);
+  font-weight: 800;
+}
+
+.sc-build:active {
+  transform: translateY(1px);
+}
+
+.sc-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@media (min-width: 480px) {
+  .sc-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sc-chip {
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--sc-control-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sc-chip:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sc-chip.sc-share {
+  border-color: transparent;
+  background: #ffffff;
+  color: #0b1220;
+}
+
+.sc-hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--sc-muted);
+  text-align: center;
+}
+
+.sc-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(272px + env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: calc(100% - 40px);
+  padding: var(--sp-2) var(--sp-4);
+  transform: translateX(-50%);
+  border: 1px solid var(--sc-panel-border);
+  border-radius: var(--radius-pill);
+  background: rgba(8, 10, 18, 0.92);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (min-width: 480px) {
+  .sc-toast {
+    bottom: calc(216px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: hover) {
+  .sc-chip:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .sc-chip.sc-share:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.86);
+  }
+  .sc-build:hover:not(:disabled) {
+    background: #eef2f8;
+  }
+  .sc-auto:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .sc-auto[aria-pressed='true']:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.86);
+  }
+}
+
+@media (max-height: 520px) {
+  .sc-brand {
+    padding: var(--sp-2) var(--sp-3);
+  }
+  .sc-seed-title {
+    font-size: var(--fs-base);
+    margin: 0;
+  }
+  .sc-hint {
+    display: none;
+  }
+  .sc-bottom {
+    padding: var(--sp-2);
+    gap: var(--sp-1);
+  }
+}
+
+.sc-chip:focus-visible,
+.sc-build:focus-visible,
+.sc-auto:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.sc-input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-sun {
+    filter: none;
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.signallamp",
   "slug": "signal-lamp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Signal Lamp",
     "ko": "시그널 램프"
@@ -15,8 +15,8 @@
     "ko": "입력한 문장을 깜빡이는 모스 부호로 바꿔 보내요. 시그널 램프는 손전등을 정확한 점·선 박자로 깜빡이면서 소리와 진동을 함께 울리고, 화면 속 램프에 지금 보내는 글자를 보여 줘요. 속도는 5~20 WPM 중에 고를 수 있고, 모스 부호 복사와 내장 부호표, 한 번에 보내는 SOS 버튼도 있어요. 완전 오프라인으로 동작하고 초안은 이 기기에만 저장되며, 브라우저에서는 화면 램프와 소리로 대신 재생돼요."
   },
   "releaseNotes": {
-    "en": "Refined the type scale and spacing, 44 pt quick and speed controls that fit on one line, clearer contrast on the Stop button and reference rows, and a steady status readout. Fixed a startup error from a missing import.",
-    "ko": "글자 체계와 간격을 다듬고, 한 줄에 들어오는 44pt 속도·빠른 버튼, 멈추기 버튼과 부호표의 선명한 대비, 안정적인 상태 표시를 적용했어요. 시작 오류도 고쳤어요."
+    "en": "Wider 8 pt spacing between speed controls, added hover, pointer and disabled cues, and a 100dvh layout.",
+    "ko": "속도 버튼 간격을 8pt로 넓히고, 호버·포인터·비활성 표시와 100dvh 레이아웃을 적용했어요."
   },
   "category": "utilities",
   "tags": [
@@ -42,12 +42,12 @@
   "icon": {
     "symbol": "flashlight.on.fill",
     "tint": "#F5A524",
-    "url": "apps/com.sobabear.signallamp/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.signallamp/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.signallamp/1.0.1/screenshots/1-ready.webp",
-    "apps/com.sobabear.signallamp/1.0.1/screenshots/2-playing.webp",
-    "apps/com.sobabear.signallamp/1.0.1/screenshots/3-reference.webp"
+    "apps/com.sobabear.signallamp/1.0.2/screenshots/1-ready.webp",
+    "apps/com.sobabear.signallamp/1.0.2/screenshots/2-playing.webp",
+    "apps/com.sobabear.signallamp/1.0.2/screenshots/3-reference.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -76,13 +76,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T12:54:43.861Z",
+  "publishedAt": "2026-12-29T13:22:43.645Z",
   "package": {
-    "url": "apps/com.sobabear.signallamp/1.0.1/package.zip",
-    "size": 19535,
-    "sha256": "555545c58d68df9ff6898c68b2737c9888675ec86ec2b80f4abde239ccd33a44",
-    "unpackedSize": 54131,
+    "url": "apps/com.sobabear.signallamp/1.0.2/package.zip",
+    "size": 19694,
+    "sha256": "d9c50900ee8eafd0a9fb41507c45a4792b5c049f3cec1c8645f83b80805137d8",
+    "unpackedSize": 54698,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.signallamp/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.signallamp/1.0.2/web/index.html"
 }

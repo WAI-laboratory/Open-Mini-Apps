@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 58,
-    "contentSha256": "1f6cd398415f4910803b8c2f77876206e88eb0b046622e999fe5e9cf141b4c24"
+    "sequence": 59,
+    "contentSha256": "77f23ca00aff69beb1a73eee27afeb5a6eeebe980e54918dc1dc1612002adb94"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -6580,6 +6580,67 @@
             "widget.js": "79cf1ccf19f7858fc6b7d3b1d12382734d9f9a5ccbc9fc6d170b0e195f1f62dc"
           },
           "icon": "apps/com.sobabear.dailysense/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-29T13:22:43.645Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.dailysense",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "haptics.play",
+              "notifications.schedule",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.15.0",
+            "hostVersions": {
+              "openminiapp-android": "1.4.0"
+            },
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "Replaced UI emoji with one consistent outline icon family, added hover and pointer states, and cleaned up the widget readout.",
+            "ko": "화면 이모지를 하나의 일관된 라인 아이콘 세트로 바꾸고, 호버·커서 상태와 위젯 표시를 다듬었어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.dailysense/1.0.2/screenshots/1-home.webp",
+            "apps/com.sobabear.dailysense/1.0.2/screenshots/2-time.webp",
+            "apps/com.sobabear.dailysense/1.0.2/screenshots/3-half.webp",
+            "apps/com.sobabear.dailysense/1.0.2/screenshots/4-color.webp",
+            "apps/com.sobabear.dailysense/1.0.2/screenshots/5-done.webp"
+          ],
+          "package": {
+            "size": 28917,
+            "sha256": "c79a43474dd9458727e557de53206850c0ddc116295e9b4b9d709859f35344dd",
+            "unpackedSize": 89772,
+            "files": 14
+          },
+          "fileHashes": {
+            "app.css": "6f91c7ed0ae959f6cdb19c615e258d6a0fa05de640585e2cd14a5740801192de",
+            "app.js": "0989c32608c9441274a120c2a44f5e516714260af1eec177c34451dbc20e6cc8",
+            "daily.js": "030c2a2099927b93dc8c0d91de7ebc0028ffb13ebf870f4442466c06e81434c8",
+            "icon.svg": "8ca51fd1bb531e088f5c77c78f4c2b8443689e2ad38706b52961a8892af85307",
+            "icons.js": "94830d2060a386abc9bbde80f53a248582abf04fcf89224d6c08a9f38cda315d",
+            "index.html": "19314394eed6fc986ed5b94ffacc38692ccb81d0dce19acce0cac5fcf3ffe5b6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "96b297347536cec3e1c7a0914186eacf7dfa420ec7e5753c7608b0b4977b75dc",
+            "strings.js": "af54e972c31cc358d550ce9a562379445cae7e74d43be20b9f31b1cc8bbdc0b0",
+            "widget.css": "2c6792ab2a013674cb6109aa579e670d959a4526d10ef842a4ff5133cc6b64b6",
+            "widget.html": "b81a4dfc4d8c2756767f4925b63a865122213be9c3652b16bf5f42043b1b819f",
+            "widget.js": "11e93efc21428bd8cecd083461c823dce057a8778e7dd960aac02d7a3dc7254f"
+          },
+          "icon": "apps/com.sobabear.dailysense/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -6695,6 +6756,61 @@
             "strings.js": "d84897409db09a15c40839dfcad00e31c38b2eca65adbc3470d6559822467093"
           },
           "icon": "apps/com.sobabear.seedcity/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-29T13:22:43.645Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seedcity",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 6,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "launch.context",
+              "share.appLink",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.16.0",
+            "hostVersions": {
+              "openminiapp-android": "1.5.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Added a visible seed-word label and an auto-rotate pause/resume control that stops on focus, restored pinch zoom, busy states for share and save, 3-second toasts and a compact landscape layout.",
+            "ko": "보이는 시드 단어 라벨과 포커스 시 멈추는 자동 회전 일시정지/재개 버튼, 핀치 줌 허용, 공유·저장 처리 상태, 3초 토스트, 가로 화면용 컴팩트 레이아웃을 적용했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seedcity/1.0.2/screenshots/1-today.webp",
+            "apps/com.sobabear.seedcity/1.0.2/screenshots/2-tokyo.webp",
+            "apps/com.sobabear.seedcity/1.0.2/screenshots/3-busan-ko.webp"
+          ],
+          "package": {
+            "size": 29705,
+            "sha256": "e162ca752e5fe8c180d083a261be13f4ea19cc300e9385b23c68730080cea6cd",
+            "unpackedSize": 86333,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "49908b7e7b0b88061afd7c096436ca886d6cbc59cad6417b283cb9455f5d8060",
+            "app.js": "09dac945928b955b1c8983b279848eaf43e725f3135b70d0b96c870f33eb33b1",
+            "city.js": "a7c56a26695b92ae10ce14de66dc5d9ceaa74972a0b33dcaa17febe59ccbd4db",
+            "deliver.js": "7cec74899e408181b4b671698464dc06289d2d31e1b0c8734f17787c277727c1",
+            "icon.svg": "7bc276fde898b4b3e25d92be5c82fc4e5f9bf7866f0f7fa06a1463a571c85476",
+            "index.html": "e06e8a4e998c3048a44d69f302ec74dd3e3fe79089c65c57029bb56b744546e8",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "27379ff9915838a92b32194f81e1132b7af71ccf4af917ffa53007519b053f70",
+            "photo.js": "db180b8738e4c8eeb27f30e9c966131fd79d9eed4035a665ff678049a134a21d",
+            "render.js": "4346824d62edb50b10380175cabc88082cbc3045de37f0ee96c54aec52f5b978",
+            "strings.js": "9edd419db952e54ff96d4ac8119e3e950e1166b6a59c90d0f8c589d3bc9471bd"
+          },
+          "icon": "apps/com.sobabear.seedcity/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -6802,6 +6918,57 @@
             "strings.js": "56a77e8a2a9e653b6c8d869398a29a9e0cc9193928e48bd44940bade6e04125a"
           },
           "icon": "apps/com.sobabear.signallamp/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2026-12-29T13:22:43.645Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.signallamp",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "haptics.play",
+              "screen.keepAwake",
+              "torch.set"
+            ],
+            "minimumHostVersion": "8.15.0",
+            "hostVersions": {
+              "openminiapp-android": "1.4.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Wider 8 pt spacing between speed controls, added hover, pointer and disabled cues, and a 100dvh layout.",
+            "ko": "속도 버튼 간격을 8pt로 넓히고, 호버·포인터·비활성 표시와 100dvh 레이아웃을 적용했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.signallamp/1.0.2/screenshots/1-ready.webp",
+            "apps/com.sobabear.signallamp/1.0.2/screenshots/2-playing.webp",
+            "apps/com.sobabear.signallamp/1.0.2/screenshots/3-reference.webp"
+          ],
+          "package": {
+            "size": 19694,
+            "sha256": "d9c50900ee8eafd0a9fb41507c45a4792b5c049f3cec1c8645f83b80805137d8",
+            "unpackedSize": 54698,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "37644d7a26971f819d2df9ad8fc6d4108e0f5b2556f9e1e424a57e26094b0fb3",
+            "app.js": "2f9437951129e6dc6650dc72be92642978bd14da249c5520e6f27db5bd968981",
+            "icon.svg": "1ee88196aa5e3f9d3d4d6f8d53387a0faef94d812f59c68782cd85837e508eb7",
+            "index.html": "5e48e0be88b5117b1c4bc177f9ce76ec4c8c1123a7c9aa1b8d8c56d9c2d01bfe",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "b854e4905cd1d6ca12c2a2ee2e4709ef4a0198cf3d0b7b9b9296c66cb34b6379",
+            "morse.js": "eb678f7cecf8dac88c3624631f4832680b3a01bc7ae5c5844530f9e3fd09b5f0",
+            "strings.js": "56a77e8a2a9e653b6c8d869398a29a9e0cc9193928e48bd44940bade6e04125a"
+          },
+          "icon": "apps/com.sobabear.signallamp/1.0.2/web/icon.svg"
         }
       ]
     }

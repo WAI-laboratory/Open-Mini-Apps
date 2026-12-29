@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.signallamp",
+  "version": "1.0.2",
+  "entry": "index.html",
+  "runtime": 5,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "haptics.play",
+    "screen.keepAwake",
+    "torch.set"
+  ],
+  "minimumHostVersion": "8.15.0",
+  "hostVersions": {
+    "openminiapp-android": "1.4.0"
+  }
+}

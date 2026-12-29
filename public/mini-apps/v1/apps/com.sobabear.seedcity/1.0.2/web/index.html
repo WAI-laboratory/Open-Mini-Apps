@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="Type any word and watch a tiny procedural 3D city grow from it. Drag to look around, share the seed or save a photo." />
+    <title>Seed City</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="kit/kit.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="app" class="sc-app">
+      <div class="sc-sky" aria-hidden="true"></div>
+      <canvas id="sc-canvas" class="sc-canvas" role="img" tabindex="0" aria-describedby="sc-hint" aria-label="Procedural 3D city"></canvas>
+      <div class="sc-sun" id="sc-sun" aria-hidden="true"></div>
+      <div class="sc-vignette" aria-hidden="true"></div>
+      <header class="sc-top">
+        <div class="sc-brand">
+          <div class="sc-brand-head">
+            <span class="sc-kicker" id="sc-kicker">Seed City</span>
+            <button class="sc-auto" id="sc-auto" type="button" aria-pressed="true">Pause spin</button>
+          </div>
+          <h1 class="sc-seed-title" id="sc-title">seoul</h1>
+          <p class="sc-stats" id="sc-stats" aria-live="polite"></p>
+        </div>
+      </header>
+      <div class="sc-fallback" id="sc-fallback" hidden></div>
+      <footer class="sc-bottom">
+        <div class="sc-seed-field">
+          <label class="sc-field-label" id="sc-input-label" for="sc-input">City seed word</label>
+          <form class="sc-form" id="sc-form" autocomplete="off">
+            <input
+              class="sc-input"
+              id="sc-input"
+              type="text"
+              maxlength="32"
+              enterkeyhint="go"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Type any word…"
+            />
+            <button class="sc-build" id="sc-build" type="submit">Build</button>
+          </form>
+        </div>
+        <div class="sc-actions">
+          <button class="sc-chip" id="sc-today" type="button">Today</button>
+          <button class="sc-chip" id="sc-shuffle" type="button">Shuffle</button>
+          <button class="sc-chip sc-share" id="sc-share" type="button">Share</button>
+          <button class="sc-chip" id="sc-save" type="button">Save photo</button>
+        </div>
+        <p class="sc-hint" id="sc-hint">Drag to look around · pinch or scroll to zoom</p>
+      </footer>
+      <div class="sc-toast" id="sc-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <noscript>Seed City needs JavaScript.</noscript>
+  </body>
+</html>
