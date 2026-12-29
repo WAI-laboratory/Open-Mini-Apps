@@ -1,0 +1,97 @@
+{
+  "id": "com.sobabear.seedcity",
+  "slug": "seed-city",
+  "version": "1.0.0",
+  "name": {
+    "en": "Seed City",
+    "ko": "시드 시티"
+  },
+  "subtitle": {
+    "en": "Any word grows a tiny 3D city",
+    "ko": "단어 하나로 자라나는 작은 3D 도시"
+  },
+  "description": {
+    "en": "Type any word and watch a tiny procedural city rise from it. The word picks the sky, the river, the park blocks, the skyline and a landmark tower, all drawn in real time with a small built-in 3D renderer. Drag to orbit, pinch or scroll to zoom, tap Today for the shared daily city, or Shuffle for a surprise. Share the seed as a link so a friend opens the exact same city, or save a photo of it. Works fully offline on this device with no account, ads or tracking.",
+    "ko": "아무 단어나 입력하면 그 단어에서 작은 도시가 자라나요. 단어가 하늘과 강, 공원 블록, 스카이라인, 랜드마크 타워까지 모두 정해 주고, 내장된 작은 3D 렌더러가 실시간으로 그려요. 드래그해 둘러보고 핀치나 스크롤로 확대·축소하며, 오늘의 도시를 열거나 섞기로 새로운 도시를 만나 보세요. 시드를 링크로 공유하면 친구도 똑같은 도시를 열 수 있고, 사진으로 저장할 수도 있어요. 계정과 광고, 추적 없이 이 기기에서 완전히 오프라인으로 동작해요."
+  },
+  "releaseNotes": {
+    "en": "First release: any word grows a procedurally generated 3D city with orbit and pinch controls, a daily shared seed, shareable app links and a photo export.",
+    "ko": "첫 버전: 단어 하나로 자라나는 절차적 3D 도시, 궤도·핀치 조작, 오늘의 공유 시드, 시드 링크 공유, 사진 저장."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "3d city",
+    "city",
+    "procedural",
+    "generative",
+    "generator",
+    "creative toy",
+    "webgl",
+    "relaxing",
+    "sandbox",
+    "seed",
+    "word",
+    "skyline",
+    "offline",
+    "no ads",
+    "3D 도시",
+    "도시",
+    "절차적 생성",
+    "제너레이티브",
+    "창작",
+    "힐링",
+    "샌드박스",
+    "시드",
+    "단어",
+    "스카이라인",
+    "오프라인",
+    "광고 없음"
+  ],
+  "icon": {
+    "symbol": "building.2.fill",
+    "tint": "#0EA5A4",
+    "url": "apps/com.sobabear.seedcity/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.seedcity/1.0.0/screenshots/1-today.webp",
+    "apps/com.sobabear.seedcity/1.0.0/screenshots/2-tokyo.webp",
+    "apps/com.sobabear.seedcity/1.0.0/screenshots/3-busan-ko.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 6,
+  "minimumHostVersion": "8.16.0",
+  "hostVersions": {
+    "openminiapp-android": "1.5.0"
+  },
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
+  "network": [],
+  "permissions": [
+    "files.export",
+    "launch.context",
+    "share.appLink",
+    "share.compose"
+  ],
+  "canonicalUrl": "https://sobabear.com/mini-apps/seed-city",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "City seeds, photos and shared links are generated on this device. A shared link contains only the public seed word you chose to share and opens the system share sheet or save dialog first; nothing is uploaded. The app makes no network requests and has no accounts, tracking or ads.",
+      "ko": "도시 시드와 사진, 공유 링크는 모두 이 기기에서 만들어져요. 공유 링크에는 직접 공유하기로 한 공개 시드 단어만 담기고, 시스템 공유 시트나 저장 창을 거쳐요. 어디로도 업로드되지 않으며 네트워크 요청, 계정, 추적, 광고가 없어요."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-29T12:15:16.293Z",
+  "package": {
+    "url": "apps/com.sobabear.seedcity/1.0.0/package.zip",
+    "size": 28466,
+    "sha256": "620d0f94327053a63663ff26a7a2ccca457f2505984fc32f3a2dd3777ab98ee7",
+    "unpackedSize": 80656,
+    "files": 13
+  },
+  "webUrl": "apps/com.sobabear.seedcity/1.0.0/web/index.html"
+}

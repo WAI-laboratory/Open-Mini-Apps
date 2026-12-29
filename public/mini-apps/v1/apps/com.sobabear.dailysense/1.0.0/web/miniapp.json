@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.dailysense",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 5,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "haptics.play",
+    "notifications.schedule",
+    "share.compose"
+  ],
+  "minimumHostVersion": "8.15.0",
+  "hostVersions": {
+    "openminiapp-android": "1.4.0"
+  },
+  "widget": {
+    "entry": "widget.html",
+    "size": "small"
+  }
+}
