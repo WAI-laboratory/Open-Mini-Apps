@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.signallamp",
+  "slug": "signal-lamp",
+  "version": "1.0.0",
+  "name": { "en": "Signal Lamp", "ko": "시그널 램프" },
+  "subtitle": {
+    "en": "Send Morse code with your flashlight",
+    "ko": "손전등으로 모스 부호 보내기"
+  },
+  "description": {
+    "en": "Turn anything you type into blinking Morse code. Signal Lamp flashes your phone's flashlight in exact dot-and-dash timing while playing a tone and tapping out the rhythm on your wrist, with an on-screen lamp that shows each letter as it goes. Pick a speed from 5 to 20 WPM, copy the plain Morse, check the built-in chart, or send SOS in one tap. Works fully offline, keeps your draft on this device, and falls back to the on-screen lamp and tone in a browser.",
+    "ko": "입력한 문장을 깜빡이는 모스 부호로 바꿔 보내요. 시그널 램프는 손전등을 정확한 점·선 박자로 깜빡이면서 소리와 진동을 함께 울리고, 화면 속 램프에 지금 보내는 글자를 보여 줘요. 속도는 5~20 WPM 중에 고를 수 있고, 모스 부호 복사와 내장 부호표, 한 번에 보내는 SOS 버튼도 있어요. 완전 오프라인으로 동작하고 초안은 이 기기에만 저장되며, 브라우저에서는 화면 램프와 소리로 대신 재생돼요."
+  },
+  "releaseNotes": {
+    "en": "First release: flashlight, tone and haptic Morse playback with 5–20 WPM speeds, an on-screen signal lamp, Morse copy and a one-tap SOS.",
+    "ko": "첫 버전: 손전등·소리·진동 모스 재생, 5~20 WPM 속도, 화면 신호 램프, 모스 부호 복사, 원터치 SOS."
+  },
+  "category": "utilities",
+  "tags": [
+    "morse",
+    "morse code",
+    "flashlight",
+    "torch",
+    "signal",
+    "sos",
+    "blink",
+    "light signal",
+    "ham radio",
+    "offline tool",
+    "손전등",
+    "모스부호",
+    "모스 부호",
+    "신호",
+    "SOS",
+    "깜빡이",
+    "불빛",
+    "오프라인 도구"
+  ],
+  "icon": { "symbol": "flashlight.on.fill", "tint": "#F5A524" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 5,
+  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "minimumHostVersion": "8.15.0",
+  "hostVersions": { "openminiapp-android": "1.4.0" },
+  "network": [],
+  "permissions": ["torch.set", "haptics.play", "screen.keepAwake"],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your draft message and speed stay only on this device. The flashlight, vibration and screen wake lock run only while a signal is playing and the app is on screen. The app makes no network requests and has no accounts, tracking or ads.",
+      "ko": "작성 중인 메시지와 속도 설정은 이 기기에만 저장돼요. 손전등과 진동, 화면 켜짐 유지는 신호를 보내는 동안 앱이 화면에 떠 있을 때만 동작해요. 앱은 네트워크 요청을 하지 않고 계정, 추적, 광고가 없어요."
+    }
+  },
+  "status": "draft"
+}
