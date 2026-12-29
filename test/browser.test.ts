@@ -124,7 +124,7 @@ run('mini-apps in a browser', () => {
     await page.type('textarea', '{"b":1,"a":2}');
     await page.waitForFunction(() => document.querySelector('pre.mk-output')?.textContent?.includes('"b": 1'));
     const chips = await page.$$('.mk-chip');
-    await chips[3].click();
+    await chips[5].click();
     await page.type('textarea', 'abc');
     await page.waitForFunction(() => document.body.textContent?.includes('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'));
     expect(errors).toEqual([]);

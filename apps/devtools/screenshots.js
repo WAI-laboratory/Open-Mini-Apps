@@ -16,8 +16,28 @@ module.exports = {
       locale: 'en-US',
       before: async (page) => {
         const chips = await page.$$('.mk-chip');
-        await chips[4].click();
+        await chips[6].click();
         await page.type('textarea', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsImlhdCI6MTc2NDcyMDAwMCwiZXhwIjoxOTIyNDAwMDAwfQ.signature');
+      },
+    },
+    {
+      name: '3-hex',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        const chips = await page.$$('.mk-chip');
+        await chips[2].click();
+        await page.type('textarea', '한글 😀');
+      },
+    },
+    {
+      name: '4-escapes',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        const chips = await page.$$('.mk-chip');
+        await chips[3].click();
+        await page.type('textarea', '<b>&"</b>');
       },
     },
   ],

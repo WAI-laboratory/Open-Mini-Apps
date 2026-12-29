@@ -1,22 +1,22 @@
 {
   "id": "com.sobabear.devtools",
   "slug": "devtools",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": {
     "en": "Dev Tools",
     "ko": "개발 도구"
   },
   "subtitle": {
-    "en": "JSON, Base64, hashes, JWT, time",
-    "ko": "JSON, Base64, 해시, JWT, 시간"
+    "en": "JSON, Base64, hashes, JWT, hex",
+    "ko": "JSON, Base64, 해시, JWT, 16진수"
   },
   "description": {
-    "en": "Nine everyday developer tools that work offline: format and validate JSON, encode and decode Base64 and URLs, SHA-1/256/384/512 hashes, decode JWTs with their expiry, convert Unix timestamps, generate UUIDs, change text case and count characters, and convert number bases of any size. Nothing you paste is stored or sent anywhere.",
-    "ko": "오프라인에서 쓰는 개발 도구 아홉 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
+    "en": "Eleven everyday developer tools that work offline: format and validate JSON, encode and decode Base64 and URLs, SHA-1/256/384/512 hashes, decode JWTs with their expiry, convert Unix timestamps, generate UUIDs, change text case and count characters, convert number bases of any size, convert text to and from hex, and encode or decode HTML entities and Unicode escapes. Nothing you paste is stored or sent anywhere.",
+    "ko": "오프라인에서 쓰는 개발 도구 열한 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환, 텍스트와 16진수 변환, HTML 엔티티와 Unicode 이스케이프 인코딩·디코딩. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
   },
   "releaseNotes": {
-    "en": "Keep your input, options, and results when switching tools during the same session.",
-    "ko": "앱을 열어 둔 동안에는 다른 도구로 전환해도 입력, 옵션, 결과가 유지돼요."
+    "en": "Add Hex and Escapes tabs: convert text to and from hex, HTML entities and Unicode escapes offline, with byte counts and clear errors on invalid input.",
+    "ko": "Hex와 Escapes 탭을 추가했어요: 텍스트와 16진수, HTML 엔티티, Unicode 이스케이프를 오프라인에서 양방향 변환하고 바이트 수와 잘못된 입력 오류를 보여 줍니다."
   },
   "category": "developer",
   "tags": [
@@ -30,17 +30,22 @@
     "timestamp",
     "epoch",
     "hex",
+    "html entities",
+    "unicode",
+    "escape",
     "developer",
     "개발자"
   ],
   "icon": {
     "symbol": "curlybraces",
     "tint": "#2563EB",
-    "url": "apps/com.sobabear.devtools/1.0.4/web/icon.svg"
+    "url": "apps/com.sobabear.devtools/1.0.5/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.devtools/1.0.4/screenshots/1-json.webp",
-    "apps/com.sobabear.devtools/1.0.4/screenshots/2-jwt.webp"
+    "apps/com.sobabear.devtools/1.0.5/screenshots/1-json.webp",
+    "apps/com.sobabear.devtools/1.0.5/screenshots/2-jwt.webp",
+    "apps/com.sobabear.devtools/1.0.5/screenshots/3-hex.webp",
+    "apps/com.sobabear.devtools/1.0.5/screenshots/4-escapes.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -58,13 +63,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T10:53:43.489Z",
+  "publishedAt": "2026-12-29T08:12:44.760Z",
   "package": {
-    "url": "apps/com.sobabear.devtools/1.0.4/package.zip",
-    "size": 34181,
-    "sha256": "efb6964ad5d377974c4f183511d67e2887376d2ecb94b393faf6dee8b7347dd9",
-    "unpackedSize": 71788,
+    "url": "apps/com.sobabear.devtools/1.0.5/package.zip",
+    "size": 37223,
+    "sha256": "114bd11f04be0adfca156dc5f3a5c54f17a9ff1451728780055dd326fafdd3d9",
+    "unpackedSize": 84801,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.devtools/1.0.4/web/index.html"
+  "webUrl": "apps/com.sobabear.devtools/1.0.5/web/index.html"
 }

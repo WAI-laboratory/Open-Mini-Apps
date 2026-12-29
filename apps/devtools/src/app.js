@@ -1,17 +1,25 @@
-import { copyText, createI18n, h, header, host, prefs, render, toast } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, prefs, render, segments, toast } from './kit/kit.js';
 import { STRINGS } from './strings.js';
 import {
+  ENCODING_INPUT_LIMIT,
   HASHES,
   base64Decode,
   base64Encode,
   caseVariants,
   convertBase,
   decodeJWT,
+  encodingByteCounts,
   formatJSON,
   hashText,
+  hexDecode,
+  hexEncode,
+  htmlDecode,
+  htmlEncode,
   parseTime,
   parseURL,
   textStats,
+  unicodeEscape,
+  unicodeUnescape,
   urlDecode,
   urlEncode,
   uuidV4,
@@ -24,7 +32,7 @@ const locale = host.locale || t.locale;
 const root = document.getElementById('app');
 
 // Only the selected tool is remembered. What people paste may be a secret, so it is never stored.
-const TOOLS = ['json', 'base64', 'url', 'hash', 'jwt', 'time', 'uuid', 'text', 'base'];
+const TOOLS = ['json', 'base64', 'hex', 'escapes', 'url', 'hash', 'jwt', 'time', 'uuid', 'text', 'base'];
 let tool = TOOLS.includes(prefs.get('devtools.tool')) ? prefs.get('devtools.tool') : 'json';
 
 const area = (attrs = {}) =>
@@ -50,6 +58,65 @@ const copyButton = (getText) => h('button', { type: 'button', class: 'mk-button 
 
 function toggle(label, checked, onchange) {
   return h('label', { class: 'mk-toggle' }, h('span', null, label), h('input', { type: 'checkbox', checked, onchange: (event) => onchange(event.target.checked) }));
+}
+
+const ENCODING_ERROR_KEYS = {
+  'lone-surrogate': 'encodingLoneSurrogate',
+  'invalid-utf8': 'encodingUtf8',
+  'odd-hex': 'hexErrorOdd',
+  'invalid-hex': 'hexErrorInvalid',
+  'invalid-entity': 'htmlError',
+  'unknown-entity': 'htmlError',
+  'invalid-codepoint': 'htmlError',
+  'invalid-escape': 'escapeError',
+};
+
+function encodingErrorMessage(code) {
+  const key = ENCODING_ERROR_KEYS[code];
+  return key ? t(key) : t('encodingError');
+}
+
+function tooLongMessage() {
+  return t('encodingTooLong', { n: ENCODING_INPUT_LIMIT.toLocaleString(locale) });
+}
+
+function byteCountsMessage(text) {
+  const counts = encodingByteCounts(text);
+  if (!counts.ok) return encodingErrorMessage(counts.error);
+  return t('encodingBytes', { u8: counts.utf8.toLocaleString(locale), u16: counts.utf16le.toLocaleString(locale) });
+}
+
+/** A segments control that keeps its buttons in place so focus and arrow keys work. */
+function choiceTabs(items, initial, onChange, label) {
+  let current = initial;
+  const node = segments(
+    items,
+    current,
+    (id) => {
+      if (id === current) return;
+      current = id;
+      [...node.children].forEach((button, index) => {
+        button.setAttribute('aria-selected', items[index].id === id ? 'true' : 'false');
+      });
+      onChange(id);
+    },
+    label,
+  );
+  node.addEventListener('keydown', (event) => {
+    const buttons = [...node.children];
+    const index = buttons.indexOf(document.activeElement);
+    if (index < 0) return;
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % buttons.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + buttons.length) % buttons.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = buttons.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    buttons[next].click();
+    buttons[next].focus();
+  });
+  return node;
 }
 
 function rows(pairs) {
@@ -312,9 +379,137 @@ const views = {
     from.addEventListener('change', run);
     return [h('div', { class: 'pair' }, h('label', { class: 'mk-field' }, h('span', null, t('input')), input), h('label', { class: 'mk-field' }, h('span', null, t('baseFrom')), from)), result];
   },
+
+  hex() {
+    const input = area({ rows: '5' });
+    const out = output();
+    const error = h('p', { class: 'mk-error', role: 'alert' });
+    const empty = h('p', { class: 'mk-note encoding-empty' }, t('encodingEmpty'));
+    const counts = h('p', { class: 'mk-note encoding-counts' });
+    const result = h(
+      'section',
+      { class: 'mk-section', hidden: true },
+      h('h2', null, t('output')),
+      out,
+      h('div', { class: 'mk-actions' }, copyButton(() => out.textContent)),
+    );
+    let mode = 'encode';
+    const hideAll = () => {
+      empty.hidden = true;
+      result.hidden = true;
+      counts.hidden = true;
+    };
+    const fail = (message) => {
+      hideAll();
+      error.textContent = message;
+    };
+    const run = () => {
+      error.textContent = '';
+      out.textContent = '';
+      counts.textContent = '';
+      const value = input.value;
+      if (!value) {
+        hideAll();
+        empty.hidden = false;
+        return;
+      }
+      if (value.length > ENCODING_INPUT_LIMIT) return fail(tooLongMessage());
+      const converted = mode === 'encode' ? hexEncode(value) : hexDecode(value);
+      if (!converted.ok) return fail(encodingErrorMessage(converted.error));
+      hideAll();
+      result.hidden = false;
+      counts.hidden = false;
+      out.textContent = converted.text;
+      counts.textContent = byteCountsMessage(mode === 'encode' ? value : converted.text);
+    };
+    const modes = choiceTabs(
+      [
+        { id: 'encode', label: t('textToHex') },
+        { id: 'decode', label: t('hexToText') },
+      ],
+      mode,
+      (id) => {
+        mode = id;
+        run();
+      },
+      t('hexTab'),
+    );
+    input.addEventListener('input', run);
+    run();
+    return [modes, input, error, empty, result, counts];
+  },
+
+  escapes() {
+    const input = area({ rows: '5' });
+    const out = output();
+    const error = h('p', { class: 'mk-error', role: 'alert' });
+    const empty = h('p', { class: 'mk-note encoding-empty' }, t('encodingEmpty'));
+    const result = h(
+      'section',
+      { class: 'mk-section', hidden: true },
+      h('h2', null, t('output')),
+      out,
+      h('div', { class: 'mk-actions' }, copyButton(() => out.textContent)),
+    );
+    let type = 'html';
+    let direction = 'encode';
+    const hideAll = () => {
+      empty.hidden = true;
+      result.hidden = true;
+    };
+    const fail = (message) => {
+      hideAll();
+      error.textContent = message;
+    };
+    const run = () => {
+      error.textContent = '';
+      out.textContent = '';
+      const value = input.value;
+      if (!value) {
+        hideAll();
+        empty.hidden = false;
+        return;
+      }
+      if (value.length > ENCODING_INPUT_LIMIT) return fail(tooLongMessage());
+      let converted;
+      if (type === 'html') converted = direction === 'encode' ? htmlEncode(value) : htmlDecode(value);
+      else converted = direction === 'encode' ? unicodeEscape(value) : unicodeUnescape(value);
+      if (!converted.ok) return fail(encodingErrorMessage(converted.error));
+      hideAll();
+      result.hidden = false;
+      out.textContent = converted.text;
+    };
+    const typeBar = choiceTabs(
+      [
+        { id: 'html', label: t('htmlEntities') },
+        { id: 'unicode', label: t('unicodeEscapes') },
+      ],
+      type,
+      (id) => {
+        type = id;
+        run();
+      },
+      t('encodingType'),
+    );
+    const directionBar = choiceTabs(
+      [
+        { id: 'encode', label: t('encode') },
+        { id: 'decode', label: t('decode') },
+      ],
+      direction,
+      (id) => {
+        direction = id;
+        run();
+      },
+      t('direction'),
+    );
+    input.addEventListener('input', run);
+    run();
+    return [typeBar, directionBar, input, error, empty, result];
+  },
 };
 
-const LABELS = { json: 'json', base64: 'base64', url: 'url', hash: 'hash', jwt: 'jwt', time: 'time', uuid: 'uuid', text: 'text', base: 'base' };
+const LABELS = { json: 'json', base64: 'base64', url: 'url', hash: 'hash', jwt: 'jwt', time: 'time', uuid: 'uuid', text: 'text', base: 'base', hex: 'hexTab', escapes: 'escapes' };
 
 const panelSlot = h('div');
 const panels = new Map();
@@ -357,4 +552,6 @@ render(
   panelSlot,
   h('p', { class: 'mk-note' }, t('privacy')),
 );
+const activeChip = toolbar.querySelector('[aria-pressed="true"]');
+if (activeChip) activeChip.scrollIntoView({ block: 'nearest', inline: 'center' });
 host.ready();

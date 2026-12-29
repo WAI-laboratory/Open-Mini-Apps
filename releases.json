@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 54,
-    "contentSha256": "9d0026eea96f7bb858acf225c85f5a622cddacfca5f4605502bb3bf9d5d3f579"
+    "sequence": 55,
+    "contentSha256": "62914d39650fde886aaf17e239902a7d68c6013f45f9e2bdab471e71c7ca0dda"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -584,6 +584,51 @@
             "tools.js": "fa57438d300e2753a4dfa417e5b5fd4fadc64ed239b9c38707b68df390c394c0"
           },
           "icon": "apps/com.sobabear.devtools/1.0.4/web/icon.svg"
+        },
+        {
+          "version": "1.0.5",
+          "publishedAt": "2026-12-29T08:12:44.760Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.devtools",
+            "version": "1.0.5",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Add Hex and Escapes tabs: convert text to and from hex, HTML entities and Unicode escapes offline, with byte counts and clear errors on invalid input.",
+            "ko": "Hex와 Escapes 탭을 추가했어요: 텍스트와 16진수, HTML 엔티티, Unicode 이스케이프를 오프라인에서 양방향 변환하고 바이트 수와 잘못된 입력 오류를 보여 줍니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.devtools/1.0.5/screenshots/1-json.webp",
+            "apps/com.sobabear.devtools/1.0.5/screenshots/2-jwt.webp",
+            "apps/com.sobabear.devtools/1.0.5/screenshots/3-hex.webp",
+            "apps/com.sobabear.devtools/1.0.5/screenshots/4-escapes.webp"
+          ],
+          "package": {
+            "size": 37223,
+            "sha256": "114bd11f04be0adfca156dc5f3a5c54f17a9ff1451728780055dd326fafdd3d9",
+            "unpackedSize": 84801,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "3f6f0efbe28486ac2a6eab9c59b629f4047d1e152fd871b3ff463372680e8cb4",
+            "app.js": "3934265b213bae41817e4f49f0489238d9b40655eeccc69b7dadb70c3c46394f",
+            "icon.svg": "7bc423301f6aa9843e987b37e3526f4b1cea0b393b8eed592ccf84dfe0f56965",
+            "index.html": "c342b1970743a6df4eaf04d6cf6b18a114e6c726556c7e409b68e4ce1cbab44e",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "942ce77c112e00eb0ac619ecd58632ef53a434dcca2ad9d68cbbae6bd6ab7d40",
+            "strings.js": "29bb838afc0bbb854acc10b898099796498913004d91f52b6525c36578f8a5b6",
+            "tools.js": "ca1ab7de909e726e6885a9fb2b251a8b32e3da8664fbac643511bd7d8f5fffc4"
+          },
+          "icon": "apps/com.sobabear.devtools/1.0.5/web/icon.svg"
         }
       ]
     },

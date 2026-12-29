@@ -7,8 +7,23 @@
     --on-accent: #001a40;
   }
 }
+.mk-header h1 {
+  line-height: 1.15;
+}
+.mk-section > h2 {
+  line-height: 1.2;
+}
+.mk-chip {
+  min-height: 44px;
+}
 .tool {
   margin-top: 4px;
+}
+.tool .mk-textarea {
+  font-size: max(16px, 1rem);
+}
+.tool .mk-segments button {
+  min-height: 44px;
 }
 .options {
   margin: 10px 0;

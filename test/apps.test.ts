@@ -17,15 +17,23 @@ import {
   weeksAndDays,
 } from '../apps/countdowns/src/dates.js';
 import {
+  ENCODING_INPUT_LIMIT,
   base64Decode,
   base64Encode,
   caseVariants,
   convertBase,
   decodeJWT,
+  encodingByteCounts,
   formatJSON,
+  hexDecode,
+  hexEncode,
+  htmlDecode,
+  htmlEncode,
   parseTime,
   parseURL,
   textStats,
+  unicodeEscape,
+  unicodeUnescape,
   urlDecode,
 } from '../apps/devtools/src/tools.js';
 import {
@@ -330,6 +338,45 @@ describe('Dev Tools', () => {
     expect(convertBase('255', 10)).toEqual({ ok: true, values: { 2: '11111111', 8: '377', 10: '255', 16: 'FF' } });
     expect(convertBase('0xFFFFFFFFFFFFFFFFFF', 16)).toEqual(expect.objectContaining({ ok: true, values: expect.objectContaining({ 10: '4722366482869645213695' }) }));
     expect(convertBase('102', 2).ok).toBe(false);
+  });
+
+  test('hex encodes and decodes UTF-8 text strictly', () => {
+    expect(hexEncode('한글 😀')).toEqual({ ok: true, text: 'ed959ceab88020f09f9880' });
+    expect(hexDecode('ed959c ea b880 20 f0 9f 98 80')).toEqual({ ok: true, text: '한글 😀' });
+    expect(hexDecode('')).toEqual({ ok: true, text: '' });
+    expect(hexDecode('abc')).toEqual({ ok: false, error: 'odd-hex' });
+    expect(hexDecode('zz')).toEqual({ ok: false, error: 'invalid-hex' });
+    expect(hexDecode('fffe')).toEqual({ ok: false, error: 'invalid-utf8' });
+    expect(hexEncode('\ud800')).toEqual({ ok: false, error: 'lone-surrogate' });
+    expect(ENCODING_INPUT_LIMIT).toBe(100000);
+  });
+
+  test('encoding byte counts report UTF-8 and UTF-16LE', () => {
+    expect(encodingByteCounts('héllo')).toEqual({ ok: true, utf8: 6, utf16le: 10 });
+    expect(encodingByteCounts('😀')).toEqual({ ok: true, utf8: 4, utf16le: 4 });
+    expect(encodingByteCounts('\ud800')).toEqual({ ok: false, error: 'lone-surrogate' });
+  });
+
+  test('HTML entities encode and decode strictly', () => {
+    expect(htmlEncode('<a href="x">&\'')).toEqual({ ok: true, text: '&lt;a href=&quot;x&quot;&gt;&amp;&#39;' });
+    expect(htmlDecode('&lt;b&gt;&amp;&quot;&#39;&lt;/b&gt;')).toEqual({ ok: true, text: '<b>&"\'</b>' });
+    expect(htmlDecode('&#60; &#x1F600; &nbsp;')).toEqual({ ok: true, text: '< 😀 \u00a0' });
+    expect(htmlDecode('&bogus;')).toEqual({ ok: false, error: 'unknown-entity' });
+    expect(htmlDecode('&amp')).toEqual({ ok: false, error: 'invalid-entity' });
+    expect(htmlDecode('&#xD800;')).toEqual({ ok: false, error: 'invalid-codepoint' });
+    expect(htmlDecode('&#x110000;')).toEqual({ ok: false, error: 'invalid-codepoint' });
+    expect(htmlEncode('\udc00')).toEqual({ ok: false, error: 'lone-surrogate' });
+  });
+
+  test('Unicode escapes encode and decode code units and code points', () => {
+    expect(unicodeEscape('A😀')).toEqual({ ok: true, text: '\\u0041\\ud83d\\ude00' });
+    expect(unicodeUnescape('\\u0041\\uD83D\\uDE00')).toEqual({ ok: true, text: 'A😀' });
+    expect(unicodeUnescape('\\u{1F600}')).toEqual({ ok: true, text: '😀' });
+    expect(unicodeUnescape('C:\\temp\\u0041')).toEqual({ ok: true, text: 'C:\\tempA' });
+    expect(unicodeUnescape('\\u12')).toEqual({ ok: false, error: 'invalid-escape' });
+    expect(unicodeUnescape('\\uD83D')).toEqual({ ok: false, error: 'lone-surrogate' });
+    expect(unicodeUnescape('\\u{110000}')).toEqual({ ok: false, error: 'invalid-escape' });
+    expect(unicodeEscape('\udc00')).toEqual({ ok: false, error: 'lone-surrogate' });
   });
 });
 

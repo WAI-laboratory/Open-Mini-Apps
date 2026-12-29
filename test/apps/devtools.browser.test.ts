@@ -49,7 +49,7 @@ run('Dev Tools in a browser', () => {
       const input = '.tool textarea';
       const sortKeys = '.tool input[type=checkbox]';
       const jsonChip = 'nav button:first-child';
-      const hashChip = 'nav button:nth-child(4)';
+      const hashChip = 'nav button:nth-child(6)';
       const selected = 'nav button[aria-pressed=true]';
       const draft = '{"b":1,"a":2}';
       const expectedJson = JSON.stringify({ a: 2, b: 1 }, null, 2);
@@ -99,6 +99,88 @@ run('Dev Tools in a browser', () => {
       expect(await inputValue()).toBe('');
       expect(await sortEnabled()).toBe(false);
       expect(await output()).toBe('');
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('Hex and Escapes tabs convert, report errors and keep drafts', async () => {
+    const context = await browser.createBrowserContext();
+    try {
+      const page = await context.newPage();
+      const errors: string[] = [];
+      await page.evaluateOnNewDocument(() => {
+        Object.defineProperty(navigator, 'language', { value: 'en-US' });
+        Object.defineProperty(navigator, 'languages', { value: ['en-US'] });
+      });
+      await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text());
+      });
+      await page.goto(url, { waitUntil: 'load' });
+
+      const input = '.tool textarea';
+      const output = '.tool pre';
+      const error = '.tool .mk-error';
+      const setInput = (value: string) =>
+        page.$eval(
+          input,
+          (node: HTMLTextAreaElement, next: string) => {
+            node.value = next;
+            node.dispatchEvent(new Event('input', { bubbles: true }));
+          },
+          value,
+        );
+      const text = (selector: string) => page.$eval(selector, (node: HTMLElement) => node.textContent || '');
+      const hexChip = 'nav button:nth-child(3)';
+      const escapesChip = 'nav button:nth-child(4)';
+      const clickSegment = async (bar: number, button: number) => {
+        const bars = await page.$$('.tool .mk-segments');
+        const buttons = await bars[bar].$$('button');
+        await buttons[button].click();
+      };
+
+      await page.click(hexChip);
+      expect(await page.$eval('.tool .encoding-empty', (node: HTMLElement) => node.hidden)).toBe(false);
+      expect(await page.$eval('.tool .mk-section', (node: HTMLElement) => node.hidden)).toBe(true);
+      await page.type(input, '한글 😀');
+      expect(await text(output)).toBe('ed959ceab88020f09f9880');
+      expect(await text('.tool .encoding-counts')).toContain('UTF-8 bytes: 11');
+      expect(await text('.tool .encoding-counts')).toContain('UTF-16LE bytes: 10');
+
+      await clickSegment(0, 1);
+      expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('Hex → Text');
+      await setInput('ed959c ea b880 20 f0 9f 98 80');
+      expect(await text(output)).toBe('한글 😀');
+      await setInput('abc');
+      expect(await text(error)).toBe('Hex needs an even number of digits.');
+      expect(await text(output)).toBe('');
+      await setInput('fffe');
+      expect(await text(error)).toBe('These bytes are not valid UTF-8 text.');
+
+      await page.click(escapesChip);
+      await page.type(input, '<b>&"');
+      expect(await text(output)).toBe('&lt;b&gt;&amp;&quot;');
+      await clickSegment(1, 1);
+      expect(await text(error)).toBe('Not a valid HTML entity.');
+      await setInput('&lt;b&gt;&amp;');
+      expect(await text(output)).toBe('<b>&');
+      await clickSegment(0, 1);
+      await setInput('\\u0041\\uD83D\\uDE00');
+      expect(await text(output)).toBe('A😀');
+      await clickSegment(1, 0);
+      await setInput('A😀');
+      expect(await text(output)).toBe('\\u0041\\ud83d\\ude00');
+      await clickSegment(1, 1);
+      await setInput('\\u12');
+      expect(await text(error)).toBe('Not a valid Unicode escape.');
+
+      await page.click('nav button:nth-child(6)');
+      await page.click(hexChip);
+      expect(await page.$eval(input, (node: HTMLTextAreaElement) => node.value)).toBe('fffe');
       expect(errors).toEqual([]);
     } finally {
       await context.close();

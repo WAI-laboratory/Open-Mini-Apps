@@ -63,6 +63,127 @@ export function toHex(bytes) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+// MARK: Hex and escapes
+
+export const ENCODING_INPUT_LIMIT = 100000;
+
+export function hasLoneSurrogate(text) {
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = text.charCodeAt(i + 1);
+      if (!(next >= 0xdc00 && next <= 0xdfff)) return true;
+      i += 1;
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function hexEncode(text) {
+  if (typeof text !== 'string') return { ok: false, error: 'not-text' };
+  if (hasLoneSurrogate(text)) return { ok: false, error: 'lone-surrogate' };
+  return { ok: true, text: toHex(new TextEncoder().encode(text)) };
+}
+
+export function hexDecode(input) {
+  if (typeof input !== 'string') return { ok: false, error: 'not-text' };
+  const clean = input.replace(/\s+/g, '');
+  if (!clean) return { ok: true, text: '' };
+  if (clean.length % 2 !== 0) return { ok: false, error: 'odd-hex' };
+  if (!/^[0-9a-fA-F]+$/.test(clean)) return { ok: false, error: 'invalid-hex' };
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < bytes.length; i += 1) bytes[i] = Number.parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  try {
+    return { ok: true, text: new TextDecoder('utf-8', { fatal: true }).decode(bytes) };
+  } catch {
+    return { ok: false, error: 'invalid-utf8' };
+  }
+}
+
+export function encodingByteCounts(text) {
+  if (hasLoneSurrogate(text)) return { ok: false, error: 'lone-surrogate' };
+  return { ok: true, utf8: new TextEncoder().encode(text).length, utf16le: text.length * 2 };
+}
+
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const HTML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+
+export function htmlEncode(text) {
+  if (typeof text !== 'string') return { ok: false, error: 'not-text' };
+  if (hasLoneSurrogate(text)) return { ok: false, error: 'lone-surrogate' };
+  return { ok: true, text: text.replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]) };
+}
+
+function codePointText(codePoint) {
+  if (!Number.isInteger(codePoint) || codePoint < 0 || codePoint > 0x10ffff) return null;
+  if (codePoint >= 0xd800 && codePoint <= 0xdfff) return null;
+  return String.fromCodePoint(codePoint);
+}
+
+export function htmlDecode(input) {
+  if (typeof input !== 'string') return { ok: false, error: 'not-text' };
+  let out = '';
+  for (let i = 0; i < input.length; i += 1) {
+    if (input[i] !== '&') {
+      out += input[i];
+      continue;
+    }
+    const semi = input.indexOf(';', i + 1);
+    if (semi < 0 || semi === i + 1) return { ok: false, error: 'invalid-entity' };
+    const body = input.slice(i + 1, semi);
+    if (body[0] === '#') {
+      const hex = body[1] === 'x' || body[1] === 'X';
+      const digits = hex ? body.slice(2) : body.slice(1);
+      if (!digits || !(hex ? /^[0-9a-fA-F]+$/ : /^[0-9]+$/).test(digits)) return { ok: false, error: 'invalid-entity' };
+      const decoded = codePointText(Number.parseInt(digits, hex ? 16 : 10));
+      if (decoded === null) return { ok: false, error: 'invalid-codepoint' };
+      out += decoded;
+    } else {
+      if (!Object.prototype.hasOwnProperty.call(HTML_ENTITIES, body)) return { ok: false, error: 'unknown-entity' };
+      out += HTML_ENTITIES[body];
+    }
+    i = semi;
+  }
+  return hasLoneSurrogate(out) ? { ok: false, error: 'lone-surrogate' } : { ok: true, text: out };
+}
+
+export function unicodeEscape(text) {
+  if (typeof text !== 'string') return { ok: false, error: 'not-text' };
+  if (hasLoneSurrogate(text)) return { ok: false, error: 'lone-surrogate' };
+  let out = '';
+  for (let i = 0; i < text.length; i += 1) out += `\\u${text.charCodeAt(i).toString(16).padStart(4, '0')}`;
+  return { ok: true, text: out };
+}
+
+export function unicodeUnescape(input) {
+  if (typeof input !== 'string') return { ok: false, error: 'not-text' };
+  let out = '';
+  for (let i = 0; i < input.length; i += 1) {
+    if (input[i] !== '\\' || input[i + 1] !== 'u') {
+      out += input[i];
+      continue;
+    }
+    if (input[i + 2] === '{') {
+      const close = input.indexOf('}', i + 3);
+      if (close < 0) return { ok: false, error: 'invalid-escape' };
+      const digits = input.slice(i + 3, close);
+      if (!/^[0-9a-fA-F]{1,6}$/.test(digits)) return { ok: false, error: 'invalid-escape' };
+      const decoded = codePointText(Number.parseInt(digits, 16));
+      if (decoded === null) return { ok: false, error: 'invalid-escape' };
+      out += decoded;
+      i = close;
+    } else {
+      const digits = input.slice(i + 2, i + 6);
+      if (!/^[0-9a-fA-F]{4}$/.test(digits)) return { ok: false, error: 'invalid-escape' };
+      out += String.fromCharCode(Number.parseInt(digits, 16));
+      i += 5;
+    }
+  }
+  return hasLoneSurrogate(out) ? { ok: false, error: 'lone-surrogate' } : { ok: true, text: out };
+}
+
 // MARK: URL
 
 export function urlEncode(text) {
