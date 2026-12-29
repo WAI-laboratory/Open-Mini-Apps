@@ -3,15 +3,17 @@
 **Small web apps that install like apps.**
 
 Open Mini Apps is an open-source collection of tiny, useful tools — unit converters, countdowns,
-bill splitters, color checkers, developer utilities — that run in a browser or install into
-[Snapnote](https://apps.apple.com/app/id1607455034) on iOS and
-[OpenMiniApp](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) on Android.
+bill splitters, color checkers, developer utilities — that run in a browser, in the Open Mini Apps
+Chrome side-panel extension, or install into [Snapnote](https://apps.apple.com/app/id1607455034) on
+iOS and [OpenMiniApp](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) on
+Android.
 
 The mini-apps have no accounts, no ads and no tracking. Most tools work fully offline, and every app
 here is plain HTML, CSS and JavaScript you can read, audit and copy.
 
 [Get OpenMiniApp on Google Play](https://play.google.com/store/apps/details?id=com.sobabear.openminiapp) ·
 [Get Snapnote on the App Store](https://apps.apple.com/app/id1607455034) ·
+[Get the Chrome extension](https://chromewebstore.google.com/detail/open-mini-apps/bodheffdmpdfeoadejieeliibahdeoae) ·
 [Browse the web directory](https://sobabear.com/mini-apps/)
 
 | I want to… | Start here |
@@ -37,8 +39,9 @@ remembers its own data, and updates without updating the host app.
 
 ### Why build one?
 
-- **Write once, run in three places.** The same HTML, CSS and JavaScript runs in Snapnote,
-  OpenMiniApp and the browser.
+- **Write once, reach every host.** The same HTML, CSS and JavaScript runs in Snapnote,
+  OpenMiniApp and the browser, and the Open Mini Apps Chrome extension opens every mini-app from
+  Chrome's side panel.
 - **No backend to run.** Most tools are static and offline. If a feature needs data, this repository
   already has a Cloudflare Worker for small public APIs.
 - **No app-store review for every update.** Accepted apps update through the signed catalog, without
@@ -52,6 +55,7 @@ remembers its own data, and updates without updating the host app.
 | --- | --- |
 | **Snapnote** on iPhone or iPad (8.14.1 or later, iOS 17+) | Open **Explore → Mini-App Store**, choose a tool, tap **Get**, then **Open**. |
 | **OpenMiniApp** on Android (1.2.0 or later, Android 9+) | Open **Explore → Store**, choose a tool, tap **Get**, then **Open**. |
+| **Chrome extension** (Chrome 116 or later) | Install [Open Mini Apps](https://chromewebstore.google.com/detail/open-mini-apps/bodheffdmpdfeoadejieeliibahdeoae) from the Chrome Web Store, pin the toolbar icon and click it to open the side panel. Choose a tool to open it in a tab. |
 | **Any browser** | Open the [web directory](https://sobabear.com/mini-apps/), choose a tool and select **Open in browser**. |
 
 Installed tools stay in Explore and keep their data across launches and updates. The store labels
@@ -73,6 +77,16 @@ Screenshots captured on a Pixel 8 emulator using the public catalog.
 | <img src="docs/images/snapnote-mini-app-store.png" width="245" alt="Snapnote's Mini-App Store with published mini-apps"> | <img src="docs/images/snapnote-units-details.png" width="245" alt="Units app details in Snapnote before installation"> | <img src="docs/images/snapnote-units-running.png" width="245" alt="The installed Units mini-app running in Snapnote"> |
 
 Screenshots from Snapnote on an iPhone simulator using the live catalog.
+
+### Open Mini Apps for Chrome
+
+A Manifest V3 side-panel launcher for Chrome 116 or later. It searches and filters the same signed
+catalog, verifies its Ed25519 signature with the publisher's pinned keys, keeps the last verified
+catalog for offline browsing and remembers recently opened apps. Each mini-app opens its browser
+copy on `sobabear.com` in a regular tab; the extension never downloads or executes mini-app code.
+
+[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/open-mini-apps/bodheffdmpdfeoadejieeliibahdeoae) ·
+[Source code](https://github.com/sobabear/Open-mini-apps-web-extension)
 
 ## What's inside
 
@@ -222,12 +236,16 @@ the link to [AGENTS.md](AGENTS.md) and [contract/README.md](contract/README.md).
 2. A maintainer publishes a version and signs the catalog. Pushing the generated catalog and
    versioned packages to `main` deploys them together to Cloudflare.
    [Publishing guide](docs/publishing.md)
-3. Snapnote and OpenMiniApp refresh the signed catalog and show compatible listings. Users install
-   or update mini-apps independently of host app releases.
+3. Snapnote, OpenMiniApp and the [Open Mini Apps Chrome
+   extension](https://chromewebstore.google.com/detail/open-mini-apps/bodheffdmpdfeoadejieeliibahdeoae)
+   refresh the signed catalog. The mobile hosts show compatible listings, while the extension lists
+   the catalog and opens each mini-app's browser copy in a tab. Users install or update mini-apps
+   independently of host app releases.
 
-Both hosts verify the catalog signature and each package's size and SHA-256 before installation.
-Each installed mini-app gets its own sandbox and persistent storage. Network access is limited to
-declared origins. [Security and trust model](docs/security.md)
+Both mobile hosts verify the catalog signature and each package's size and SHA-256 before
+installation. The Chrome extension verifies the same catalog signature before listing apps and
+never installs packages. Each installed mini-app gets its own sandbox and persistent storage.
+Network access is limited to declared origins. [Security and trust model](docs/security.md)
 
 The web directory and host stores can also request unsigned discovery sections (featured, popular
 this week, popular this month and new) from `/api/mini-apps/v1/discover`. The endpoint only orders
