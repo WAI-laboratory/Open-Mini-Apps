@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.seedcity",
+  "version": "1.0.1",
+  "entry": "index.html",
+  "runtime": 6,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "files.export",
+    "launch.context",
+    "share.appLink",
+    "share.compose"
+  ],
+  "minimumHostVersion": "8.16.0",
+  "hostVersions": {
+    "openminiapp-android": "1.5.0"
+  }
+}

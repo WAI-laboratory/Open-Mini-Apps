@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 57,
-    "contentSha256": "80c68c083b3b2fa042ce7141e5209024d84fcd23e2c1d821567e165985164ed3"
+    "sequence": 58,
+    "contentSha256": "1f6cd398415f4910803b8c2f77876206e88eb0b046622e999fe5e9cf141b4c24"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -6520,6 +6520,66 @@
             "widget.js": "79cf1ccf19f7858fc6b7d3b1d12382734d9f9a5ccbc9fc6d170b0e195f1f62dc"
           },
           "icon": "apps/com.sobabear.dailysense/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T12:54:43.861Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.dailysense",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "haptics.play",
+              "notifications.schedule",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.15.0",
+            "hostVersions": {
+              "openminiapp-android": "1.4.0"
+            },
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "Refined the warm paper palette and type scale, larger 44 pt controls, a clearer empty history, an Exit button mid-round, friendlier color labels and correct day plurals.",
+            "ko": "따뜻한 종이색 팔레트와 글자 체계를 다듬고, 44pt 조작 영역, 더 명확한 빈 기록 안내, 도전 중 나가기 버튼, 쉬운 색 슬라이더 이름, 올바른 일수 표기를 적용했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.dailysense/1.0.1/screenshots/1-home.webp",
+            "apps/com.sobabear.dailysense/1.0.1/screenshots/2-time.webp",
+            "apps/com.sobabear.dailysense/1.0.1/screenshots/3-half.webp",
+            "apps/com.sobabear.dailysense/1.0.1/screenshots/4-color.webp",
+            "apps/com.sobabear.dailysense/1.0.1/screenshots/5-done.webp"
+          ],
+          "package": {
+            "size": 28204,
+            "sha256": "45e71ffaf39ebc5d032e623667e736bf7adb2b469c85085ede859b384b287f08",
+            "unpackedSize": 87947,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "efa05a2657b0b28bd49c7595bf80be3bdfc5fe3fcda4dce09b277cca0c1fd334",
+            "app.js": "09ab74e92f152964b0c6474df3b322d8e436cb58f7d09cb91f2a4fe8abf0b8a0",
+            "daily.js": "030c2a2099927b93dc8c0d91de7ebc0028ffb13ebf870f4442466c06e81434c8",
+            "icon.svg": "8ca51fd1bb531e088f5c77c78f4c2b8443689e2ad38706b52961a8892af85307",
+            "index.html": "19314394eed6fc986ed5b94ffacc38692ccb81d0dce19acce0cac5fcf3ffe5b6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "836a615015174f7b7b427b7f19a2bf334816b702bf58542f654f7f2cac03f90b",
+            "strings.js": "8997219746075ef87efca75843678e63109096ba2971280a4780e78544612b9b",
+            "widget.css": "13520dfbf56a6a273fea131e8fc5b16beda859fab7bd853ff9fbe3b4655ea1e9",
+            "widget.html": "b81a4dfc4d8c2756767f4925b63a865122213be9c3652b16bf5f42043b1b819f",
+            "widget.js": "79cf1ccf19f7858fc6b7d3b1d12382734d9f9a5ccbc9fc6d170b0e195f1f62dc"
+          },
+          "icon": "apps/com.sobabear.dailysense/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -6580,6 +6640,61 @@
             "strings.js": "56ea42a04142c12c5227691c84e8529fab134a80daa77295fb13c42effbb3ea6"
           },
           "icon": "apps/com.sobabear.seedcity/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T12:54:43.861Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seedcity",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 6,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "launch.context",
+              "share.appLink",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.16.0",
+            "hostVersions": {
+              "openminiapp-android": "1.5.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "New centered HUD on wide screens, larger 44 pt controls with a 2×2 action grid on phones, stronger panel contrast over bright skies, keyboard orbit controls, reduced-motion support and a seed-aware screen reader label.",
+            "ko": "넓은 화면의 중앙 정렬 HUD, 휴대폰에서 2×2로 정리된 44pt 조작 버튼, 밝은 하늘 위에서도 선명한 패널 대비, 키보드 궤도 조작, 모션 줄이기 지원, 시드를 읽어 주는 화면 읽기 라벨을 적용했어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seedcity/1.0.1/screenshots/1-today.webp",
+            "apps/com.sobabear.seedcity/1.0.1/screenshots/2-tokyo.webp",
+            "apps/com.sobabear.seedcity/1.0.1/screenshots/3-busan-ko.webp"
+          ],
+          "package": {
+            "size": 29088,
+            "sha256": "d0bac6b56db45ccd4543a412e5bcdfb3ac642b8351f55518d097ece795f2d506",
+            "unpackedSize": 83355,
+            "files": 13
+          },
+          "fileHashes": {
+            "app.css": "78e41d3e78c4e95178e3cd5b1347b597521553fabd7803e90a78d95c5037d9a3",
+            "app.js": "7d9d796aea84d98459c862ca7c06e787755d981a23e7fc59808914407f1a9d79",
+            "city.js": "a7c56a26695b92ae10ce14de66dc5d9ceaa74972a0b33dcaa17febe59ccbd4db",
+            "deliver.js": "7cec74899e408181b4b671698464dc06289d2d31e1b0c8734f17787c277727c1",
+            "icon.svg": "7bc276fde898b4b3e25d92be5c82fc4e5f9bf7866f0f7fa06a1463a571c85476",
+            "index.html": "38abfbf1c4ef065d1a7ee2781010f970afe096832befb406b183ec6c8882b19f",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "8e49286e9da6e4eab8f0c187ab51b14497544be449b7a39780860dd31e05d2fb",
+            "photo.js": "db180b8738e4c8eeb27f30e9c966131fd79d9eed4035a665ff678049a134a21d",
+            "render.js": "4346824d62edb50b10380175cabc88082cbc3045de37f0ee96c54aec52f5b978",
+            "strings.js": "d84897409db09a15c40839dfcad00e31c38b2eca65adbc3470d6559822467093"
+          },
+          "icon": "apps/com.sobabear.seedcity/1.0.1/web/icon.svg"
         }
       ]
     },
@@ -6636,6 +6751,57 @@
             "strings.js": "56a77e8a2a9e653b6c8d869398a29a9e0cc9193928e48bd44940bade6e04125a"
           },
           "icon": "apps/com.sobabear.signallamp/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-29T12:54:43.861Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.signallamp",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "haptics.play",
+              "screen.keepAwake",
+              "torch.set"
+            ],
+            "minimumHostVersion": "8.15.0",
+            "hostVersions": {
+              "openminiapp-android": "1.4.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "Refined the type scale and spacing, 44 pt quick and speed controls that fit on one line, clearer contrast on the Stop button and reference rows, and a steady status readout. Fixed a startup error from a missing import.",
+            "ko": "글자 체계와 간격을 다듬고, 한 줄에 들어오는 44pt 속도·빠른 버튼, 멈추기 버튼과 부호표의 선명한 대비, 안정적인 상태 표시를 적용했어요. 시작 오류도 고쳤어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.signallamp/1.0.1/screenshots/1-ready.webp",
+            "apps/com.sobabear.signallamp/1.0.1/screenshots/2-playing.webp",
+            "apps/com.sobabear.signallamp/1.0.1/screenshots/3-reference.webp"
+          ],
+          "package": {
+            "size": 19535,
+            "sha256": "555545c58d68df9ff6898c68b2737c9888675ec86ec2b80f4abde239ccd33a44",
+            "unpackedSize": 54131,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "58d778e1d4db8d58f99a993a3f87b459b0524e2180dffb608acbf66d3c66f3c3",
+            "app.js": "2f9437951129e6dc6650dc72be92642978bd14da249c5520e6f27db5bd968981",
+            "icon.svg": "1ee88196aa5e3f9d3d4d6f8d53387a0faef94d812f59c68782cd85837e508eb7",
+            "index.html": "5e48e0be88b5117b1c4bc177f9ce76ec4c8c1123a7c9aa1b8d8c56d9c2d01bfe",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "265ae12d34533536d5cca250d0beec88d30d525a505ade930088ac0aafb37c8d",
+            "morse.js": "eb678f7cecf8dac88c3624631f4832680b3a01bc7ae5c5844530f9e3fd09b5f0",
+            "strings.js": "56a77e8a2a9e653b6c8d869398a29a9e0cc9193928e48bd44940bade6e04125a"
+          },
+          "icon": "apps/com.sobabear.signallamp/1.0.1/web/icon.svg"
         }
       ]
     }

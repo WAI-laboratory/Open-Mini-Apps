@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.seedcity",
   "slug": "seed-city",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Seed City",
     "ko": "시드 시티"
@@ -15,8 +15,8 @@
     "ko": "아무 단어나 입력하면 그 단어에서 작은 도시가 자라나요. 단어가 하늘과 강, 공원 블록, 스카이라인, 랜드마크 타워까지 모두 정해 주고, 내장된 작은 3D 렌더러가 실시간으로 그려요. 드래그해 둘러보고 핀치나 스크롤로 확대·축소하며, 오늘의 도시를 열거나 섞기로 새로운 도시를 만나 보세요. 시드를 링크로 공유하면 친구도 똑같은 도시를 열 수 있고, 사진으로 저장할 수도 있어요. 계정과 광고, 추적 없이 이 기기에서 완전히 오프라인으로 동작해요."
   },
   "releaseNotes": {
-    "en": "First release: any word grows a procedurally generated 3D city with orbit and pinch controls, a daily shared seed, shareable app links and a photo export.",
-    "ko": "첫 버전: 단어 하나로 자라나는 절차적 3D 도시, 궤도·핀치 조작, 오늘의 공유 시드, 시드 링크 공유, 사진 저장."
+    "en": "New centered HUD on wide screens, larger 44 pt controls with a 2×2 action grid on phones, stronger panel contrast over bright skies, keyboard orbit controls, reduced-motion support and a seed-aware screen reader label.",
+    "ko": "넓은 화면의 중앙 정렬 HUD, 휴대폰에서 2×2로 정리된 44pt 조작 버튼, 밝은 하늘 위에서도 선명한 패널 대비, 키보드 궤도 조작, 모션 줄이기 지원, 시드를 읽어 주는 화면 읽기 라벨을 적용했어요."
   },
   "category": "lifestyle",
   "tags": [
@@ -50,12 +50,12 @@
   "icon": {
     "symbol": "building.2.fill",
     "tint": "#0EA5A4",
-    "url": "apps/com.sobabear.seedcity/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.seedcity/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.seedcity/1.0.0/screenshots/1-today.webp",
-    "apps/com.sobabear.seedcity/1.0.0/screenshots/2-tokyo.webp",
-    "apps/com.sobabear.seedcity/1.0.0/screenshots/3-busan-ko.webp"
+    "apps/com.sobabear.seedcity/1.0.1/screenshots/1-today.webp",
+    "apps/com.sobabear.seedcity/1.0.1/screenshots/2-tokyo.webp",
+    "apps/com.sobabear.seedcity/1.0.1/screenshots/3-busan-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -85,13 +85,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T12:15:16.293Z",
+  "publishedAt": "2026-12-29T12:54:43.861Z",
   "package": {
-    "url": "apps/com.sobabear.seedcity/1.0.0/package.zip",
-    "size": 28466,
-    "sha256": "620d0f94327053a63663ff26a7a2ccca457f2505984fc32f3a2dd3777ab98ee7",
-    "unpackedSize": 80656,
+    "url": "apps/com.sobabear.seedcity/1.0.1/package.zip",
+    "size": 29088,
+    "sha256": "d0bac6b56db45ccd4543a412e5bcdfb3ac642b8351f55518d097ece795f2d506",
+    "unpackedSize": 83355,
     "files": 13
   },
-  "webUrl": "apps/com.sobabear.seedcity/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.seedcity/1.0.1/web/index.html"
 }
