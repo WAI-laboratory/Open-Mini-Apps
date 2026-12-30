@@ -1,0 +1,76 @@
+{
+  "id": "com.sobabear.huolong",
+  "slug": "huolong",
+  "version": "1.0.0",
+  "name": {
+    "en": "Huolong",
+    "ko": "화룡"
+  },
+  "subtitle": {
+    "en": "Ink becomes watercolor under a fire dragon",
+    "ko": "먹을 그리면 불용이 수채화로 물들여요"
+  },
+  "description": {
+    "en": "A quiet ink-and-watercolor toy: drag a finger to paint black brush strokes on warm rice paper, then watch a small fire dragon sweep across the page. Where it passes, the ink dissolves into spreading watercolor blooms that dry into soft washes. Pick a color mood (Ember, Blossom, Tide or Autumn), call the dragon with Summon, or wipe the paper with Clear. Everything is drawn live on this device with no assets, accounts, ads or network.",
+    "ko": "조용한 먹과 수채화 놀이입니다. 손가락으로 따뜻한 화선지 위에 검은 먹 선을 그리면 작은 불용이 페이지를 가로질러 날아와요. 용이 지나간 자리에서 먹이 풀리며 번지는 수채화 물감으로 바뀌고, 천천히 마르며 부드러운 색면으로 남습니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기를 고르고, 부르기로 용을 재촉하거나 지우기로 종이를 비울 수 있어요. 에셋·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다."
+  },
+  "releaseNotes": {
+    "en": "First release: draw ink on rice paper and a fire dragon sweeps by to turn every stroke into spreading watercolor. Four color moods (Ember, Blossom, Tide, Autumn), Summon, one-tap Undo after Clear, and reduced-motion support.",
+    "ko": "첫 출시: 화선지에 먹을 그리면 불용이 날아와 먹을 번지는 수채화로 바꿔 줍니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기, 부르기, 지우기 후 한 번에 되돌리기, 모션 감소 설정을 지원해요."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "ink",
+    "watercolor",
+    "dragon",
+    "drawing",
+    "painting",
+    "art",
+    "toy",
+    "relax",
+    "generative",
+    "calligraphy",
+    "먹",
+    "수채화",
+    "용",
+    "불용",
+    "그림",
+    "드로잉",
+    "아트",
+    "힐링"
+  ],
+  "icon": {
+    "symbol": "flame.fill",
+    "tint": "#D9531E",
+    "url": "apps/com.sobabear.huolong/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.huolong/1.0.0/screenshots/1-first-bloom.webp",
+    "apps/com.sobabear.huolong/1.0.0/screenshots/2-blossom-garden.webp",
+    "apps/com.sobabear.huolong/1.0.0/screenshots/3-tide-ko.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/huolong",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your drawing stays in this app's memory while it is open and is never uploaded. There are no accounts, analytics, ads or network requests.",
+      "ko": "그림은 앱이 열려 있는 동안 이 기기의 메모리에만 남으며 어디로도 전송되지 않습니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-30T01:59:35.123Z",
+  "package": {
+    "url": "apps/com.sobabear.huolong/1.0.0/package.zip",
+    "size": 23055,
+    "sha256": "171be7777d586f3bfc3130edf4c9053bce7a291009b4545d2f55b3ecb9940a7e",
+    "unpackedSize": 65302,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.huolong/1.0.0/web/index.html"
+}

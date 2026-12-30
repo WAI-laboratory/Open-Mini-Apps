@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.nightstreet",
+  "slug": "night-street",
+  "version": "1.0.0",
+  "name": { "en": "Night Street", "ko": "밤거리" },
+  "subtitle": {
+    "en": "Walk an endless neon street after rain",
+    "ko": "비 온 뒤 끝없는 네온 거리를 걷기"
+  },
+  "description": {
+    "en": "A slow first-person stroll down an endless neon street after rain, built entirely from code. Every 16-metre block is generated from the seed: shopfronts, lit windows, glowing signs, street lamps, strings of lanterns, vending machines, crosswalks, a wet road with light smears, passing cars and falling drizzle. Drag to look around while the walk carries on, pause whenever you like, or switch to a new street. No downloads, photos, accounts, ads or network; everything is drawn live on this device.",
+    "ko": "비 온 뒤 끝없이 이어지는 네온 거리를 천천히 걷는 1인칭 산책입니다. 16미터 블록마다 시드로 생성되는 상점가, 불 켜진 창문, 빛나는 간판, 가로등, 줄지어 매달린 등불, 자판기, 횡단보도, 네온이 번지는 젖은 노면, 지나가는 차와 가랑비까지 모두 코드로만 그려집니다. 걸으면서 드래그해 주변을 둘러보고, 원할 때 멈추거나 새 거리로 바꿔 보세요. 다운로드·사진·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다."
+  },
+  "releaseNotes": {
+    "en": "First release: stroll down an endless procedural neon street after rain with shopfronts, glowing signs, street lamps, lantern strings, vending machines, crosswalks, wet-road reflections, passing cars and drizzle. Drag to look around, pause or walk, and switch to a new street. Honors reduced motion.",
+    "ko": "첫 출시: 비 온 뒤 끝없이 이어지는 절차적 네온 거리를 걷습니다. 상점가와 불 켜진 창문, 빛나는 간판, 가로등, 줄등, 자판기, 횡단보도, 젖은 노면의 반사, 지나가는 차와 가랑비가 모두 코드로 그려져요. 드래그로 둘러보고, 멈추거나 걷고, 새 거리로 바꿀 수 있어요. 모션 감소 설정을 따릅니다."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "night",
+    "street",
+    "neon",
+    "walk",
+    "walking",
+    "rain",
+    "city",
+    "procedural",
+    "generative",
+    "relaxing",
+    "ambient",
+    "toy",
+    "밤거리",
+    "산책",
+    "네온",
+    "비",
+    "도시",
+    "절차적",
+    "제너레이티브",
+    "힐링"
+  ],
+  "icon": { "symbol": "moon.stars.fill", "tint": "#3B2A7A" },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Everything is generated and drawn on this device. The app has no accounts, analytics, ads or network requests.",
+      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+    }
+  },
+  "status": "published"
+}

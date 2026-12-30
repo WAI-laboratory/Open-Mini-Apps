@@ -1,0 +1,214 @@
+/*
+ * Atlantis — full-bleed procedural flight over a sunlit garden city.
+ * Panels are small dark-glass scrims so text holds on bright sky and water.
+ */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0a2a4a;
+}
+
+body {
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.at-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+
+  --at-panel: rgba(6, 28, 52, 0.72);
+  --at-panel-border: rgba(255, 255, 255, 0.2);
+  --at-control-border: rgba(255, 255, 255, 0.45);
+  --at-muted: rgba(255, 255, 255, 0.86);
+
+  --fs-sm: 0.83rem;
+  --fs-base: 1rem;
+  --fs-title: 1.6rem;
+}
+
+.at-app button:not(:disabled) {
+  cursor: pointer;
+}
+
+.at-app button {
+  touch-action: manipulation;
+}
+
+.at-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.at-canvas:active {
+  cursor: grabbing;
+}
+
+.at-canvas:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -8px;
+  box-shadow: inset 0 0 0 14px rgba(6, 28, 52, 0.6);
+}
+
+.at-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 22, 44, 0.32) 0%, rgba(4, 22, 44, 0) 22%, rgba(4, 22, 44, 0) 72%, rgba(4, 22, 44, 0.34) 100%);
+}
+
+.at-top {
+  position: absolute;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top));
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.at-brand {
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--at-panel-border);
+  border-radius: 20px;
+  background: var(--at-panel);
+  box-shadow: 0 8px 24px rgba(0, 18, 40, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: none;
+}
+
+.at-brand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.at-kicker {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-muted);
+}
+
+.at-auto {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--at-control-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.at-auto[aria-pressed='true'] {
+  border-color: transparent;
+  background: #ffffff;
+  color: #0b2f52;
+}
+
+.at-auto:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+.at-auto:active {
+  filter: brightness(0.9);
+}
+
+.at-title {
+  margin: 4px 0 3px;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.at-stats {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--at-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.at-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 2;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.at-hint {
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--at-panel-border);
+  border-radius: 999px;
+  background: var(--at-panel);
+  color: var(--at-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  text-align: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-height: 520px) {
+  .at-top {
+    top: calc(8px + env(safe-area-inset-top));
+  }
+  .at-brand {
+    padding: 8px 12px;
+  }
+  .at-title {
+    font-size: 1.2rem;
+  }
+  .at-stats {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-auto {
+    transition: none;
+  }
+}

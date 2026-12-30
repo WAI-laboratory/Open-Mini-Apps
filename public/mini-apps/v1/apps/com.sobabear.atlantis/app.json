@@ -1,0 +1,77 @@
+{
+  "id": "com.sobabear.atlantis",
+  "slug": "atlantis",
+  "version": "1.0.0",
+  "name": {
+    "en": "Atlantis",
+    "ko": "아틀란티스"
+  },
+  "subtitle": {
+    "en": "Fly over a procedural garden city of canals and crystal",
+    "ko": "운하와 수정으로 빚은 절차적 정원 도시를 날아다니기"
+  },
+  "description": {
+    "en": "A sunlit island city drawn live from code: four turquoise canals, eight radial bridges, ring after ring of white villas, spiral towers and turquoise domes, flowering trees, farmland and hazy mountains, all circling a crystal lotus on a stepped podium. Sit back on Auto flight for a slow scenic orbit, or drag (or use the arrow keys / WASD) to take the controls and steer through the streets yourself. No downloads, assets, accounts or network; everything is generated and rendered on this device.",
+    "ko": "코드만으로 실시간에 그려지는 햇살 가득한 섬 도시입니다. 청록빛 운하 네 개, 여덟 개의 다리, 흰 저택과 나선형 탑과 청록 돔이 늘어선 고리, 꽃나무와 농지와 아득한 산맥이 계단식 대좌 위의 수정 연꽃을 둘러싸요. 자동 비행으로 느긋한 궤도를 감상하거나, 드래그(또는 방향키·WASD)로 직접 조종해 거리 사이를 누벼 보세요. 다운로드·에셋·계정·네트워크 없이 이 기기에서 모두 생성되고 그려집니다."
+  },
+  "releaseNotes": {
+    "en": "First release: fly over a procedural garden city of four canals, eight bridges, white villas, spiral towers, turquoise domes, flowering trees and a crystal lotus. Drag, or use the arrow keys or WASD, to take the controls; Auto flight returns to the scenic orbit. Honors reduced motion.",
+    "ko": "첫 출시: 운하 네 개와 다리 여덟 개, 흰 저택과 나선형 탑, 청록 돔, 꽃나무, 수정 연꽃으로 빚은 절차적 정원 도시를 날아다닙니다. 드래그하거나 방향키·WASD로 직접 조종하고, 자동 비행을 누르면 궤도로 돌아와요. 모션 감소 설정을 따릅니다."
+  },
+  "category": "lifestyle",
+  "tags": [
+    "atlantis",
+    "city",
+    "procedural",
+    "generative",
+    "flying",
+    "flight",
+    "toy",
+    "relaxing",
+    "canvas",
+    "art",
+    "crystal",
+    "아틀란티스",
+    "도시",
+    "절차적",
+    "제너레이티브",
+    "비행",
+    "힐링",
+    "명상",
+    "아트"
+  ],
+  "icon": {
+    "symbol": "water.waves",
+    "tint": "#0E8FB0",
+    "url": "apps/com.sobabear.atlantis/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.atlantis/1.0.0/screenshots/1-garden-city.webp",
+    "apps/com.sobabear.atlantis/1.0.0/screenshots/2-crystal-lotus.webp",
+    "apps/com.sobabear.atlantis/1.0.0/screenshots/3-steering-ko.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/atlantis",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Everything is generated and drawn on this device. The app has no accounts, analytics, ads or network requests.",
+      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-30T01:59:35.123Z",
+  "package": {
+    "url": "apps/com.sobabear.atlantis/1.0.0/package.zip",
+    "size": 24937,
+    "sha256": "a32eef9f8ee31342bdede27c7a4b473ff3fd73cf17b8039091db48934471f191",
+    "unpackedSize": 73622,
+    "files": 11
+  },
+  "webUrl": "apps/com.sobabear.atlantis/1.0.0/web/index.html"
+}

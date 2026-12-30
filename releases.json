@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 59,
-    "contentSha256": "77f23ca00aff69beb1a73eee27afeb5a6eeebe980e54918dc1dc1612002adb94"
+    "sequence": 60,
+    "contentSha256": "a054ad7b5ce96d492d3ba6dcb7fd873518a1216a593c23789527ade3b89d8329"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -6969,6 +6969,152 @@
             "strings.js": "56a77e8a2a9e653b6c8d869398a29a9e0cc9193928e48bd44940bade6e04125a"
           },
           "icon": "apps/com.sobabear.signallamp/1.0.2/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.atlantis": {
+      "slug": "atlantis",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-30T01:59:35.123Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.atlantis",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "First release: fly over a procedural garden city of four canals, eight bridges, white villas, spiral towers, turquoise domes, flowering trees and a crystal lotus. Drag, or use the arrow keys or WASD, to take the controls; Auto flight returns to the scenic orbit. Honors reduced motion.",
+            "ko": "첫 출시: 운하 네 개와 다리 여덟 개, 흰 저택과 나선형 탑, 청록 돔, 꽃나무, 수정 연꽃으로 빚은 절차적 정원 도시를 날아다닙니다. 드래그하거나 방향키·WASD로 직접 조종하고, 자동 비행을 누르면 궤도로 돌아와요. 모션 감소 설정을 따릅니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.atlantis/1.0.0/screenshots/1-garden-city.webp",
+            "apps/com.sobabear.atlantis/1.0.0/screenshots/2-crystal-lotus.webp",
+            "apps/com.sobabear.atlantis/1.0.0/screenshots/3-steering-ko.webp"
+          ],
+          "package": {
+            "size": 24937,
+            "sha256": "a32eef9f8ee31342bdede27c7a4b473ff3fd73cf17b8039091db48934471f191",
+            "unpackedSize": 73622,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "5e10d590b9cfce29006e0a9530052220ce7834b23c09c3c05fb664e7b3952df2",
+            "app.js": "42dac802a044bdd7a4303fd4c7fc35786c6de3011e715fa2342b82b3f50ef1d2",
+            "city.js": "8df33ee2a053fb72f5cca928b3c174b4620e420edd622306c55387804cb5f645",
+            "icon.svg": "40b6d0ef6f33a4a3d53167b3700b3884897c2ccb2bbf09b0c189b32826eebfd1",
+            "index.html": "9046b55a3f377f0eac1008b1a4c8bd9ec3550c436102e85380a0a36dcc5c89c9",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "ef5ae12a980cbc1e644351c59f408eff57f030e6fb855825f7752ff0c9e4f217",
+            "render.js": "8169dfda62c7cd5a959f02973e5307030a19d453e7c4cdb590343248411b9dad",
+            "strings.js": "8a1afbd0b5d8dc287a58dcb10997856eb920a66831a9d428c00ccb11644ec59d"
+          },
+          "icon": "apps/com.sobabear.atlantis/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.huolong": {
+      "slug": "huolong",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-30T01:59:35.123Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.huolong",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "First release: draw ink on rice paper and a fire dragon sweeps by to turn every stroke into spreading watercolor. Four color moods (Ember, Blossom, Tide, Autumn), Summon, one-tap Undo after Clear, and reduced-motion support.",
+            "ko": "첫 출시: 화선지에 먹을 그리면 불용이 날아와 먹을 번지는 수채화로 바꿔 줍니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기, 부르기, 지우기 후 한 번에 되돌리기, 모션 감소 설정을 지원해요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.huolong/1.0.0/screenshots/1-first-bloom.webp",
+            "apps/com.sobabear.huolong/1.0.0/screenshots/2-blossom-garden.webp",
+            "apps/com.sobabear.huolong/1.0.0/screenshots/3-tide-ko.webp"
+          ],
+          "package": {
+            "size": 23055,
+            "sha256": "171be7777d586f3bfc3130edf4c9053bce7a291009b4545d2f55b3ecb9940a7e",
+            "unpackedSize": 65302,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "fadfe9ec964cc68b3704b709ac1f69ec9197102eba769e1b2e4f32f053067f17",
+            "app.js": "c4418763bc98fb337fb687ffae90d0650ec2bd1aa458840346ba417b36799f28",
+            "dragon.js": "49764f89d980b42189b1f4579cfb476d84c935d4c3616d8573d93458c2a96127",
+            "icon.svg": "175eb0c7b385446a5fde0b55e7eba62bd3c931d8888276ea8499846c03cfa8cc",
+            "index.html": "9b7ae0ba73861c799488e0973a7529c6b087e19fe278c9869dc471f5d36db25b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "b96962ecb58699de0c1620c178cf7a9e5cb69d45a31bc44ba24ef0664ecfc1d9",
+            "strings.js": "fa73b8ada7854bafc0e56e79cd547a7d5c32f6c6e93af129080286eeecabd86c"
+          },
+          "icon": "apps/com.sobabear.huolong/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.nightstreet": {
+      "slug": "night-street",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-30T01:59:35.123Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.nightstreet",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "First release: stroll down an endless procedural neon street after rain with shopfronts, glowing signs, street lamps, lantern strings, vending machines, crosswalks, wet-road reflections, passing cars and drizzle. Drag to look around, pause or walk, and switch to a new street. Honors reduced motion.",
+            "ko": "첫 출시: 비 온 뒤 끝없이 이어지는 절차적 네온 거리를 걷습니다. 상점가와 불 켜진 창문, 빛나는 간판, 가로등, 줄등, 자판기, 횡단보도, 젖은 노면의 반사, 지나가는 차와 가랑비가 모두 코드로 그려져요. 드래그로 둘러보고, 멈추거나 걷고, 새 거리로 바꿀 수 있어요. 모션 감소 설정을 따릅니다."
+          },
+          "screenshots": [
+            "apps/com.sobabear.nightstreet/1.0.0/screenshots/1-after-rain.webp",
+            "apps/com.sobabear.nightstreet/1.0.0/screenshots/2-neon-look.webp",
+            "apps/com.sobabear.nightstreet/1.0.0/screenshots/3-harbor-ko.webp"
+          ],
+          "package": {
+            "size": 25031,
+            "sha256": "ad204c446b3312a1e2201830a7da378581eadd91b38babfb3aa66e1e1e3ecaec",
+            "unpackedSize": 73635,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "b700df8cd9b7f73b180b1af307038bd72e64bcfb184883318f313d4abac3d397",
+            "app.js": "8559ad4c5ea3528171e570c15ea588f5ff0dada40d66224b5008ddf01cefa89c",
+            "icon.svg": "19ce32bc5bff18616291a4d67ea0f3f82da81bc25c4a2ee57a9720b5a29ce122",
+            "index.html": "9ebf3878f1ad7809f1522f738bbeb64a2c9db1c68061d2f556afc03360e69d7b",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "c785e5c89cb6ab64ff065e6b90628aa068cc2f8b290e1f350f192cae834269af",
+            "render.js": "5c26a236c6198f880fed99b8163ce08a81fd26467e425df3c1bc7b4bfe2ecdda",
+            "street.js": "65c802694eedfeb11966a6bf063da1428c4a34ae2e295ab061c49a65791b7bd3",
+            "strings.js": "3acc4c6b3628e29e4e4461c050c652e716a7b114be5332222d29050f62beb249"
+          },
+          "icon": "apps/com.sobabear.nightstreet/1.0.0/web/icon.svg"
         }
       ]
     }
