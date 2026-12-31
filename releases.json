@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 63,
-    "contentSha256": "79386d3fc70657997c782dd4814cbbc0e1e92662fbf2533360936ee13de05aa4"
+    "sequence": 64,
+    "contentSha256": "8435a4ffbc54b36631b83c66cf86845912d539d92aec6a013e08646ef9bfe1fd"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -7239,6 +7239,73 @@
             "strings.js": "c9c9a39ef3b1dc7515ee2a6df03cb3e350c590d4e838a4bac437e028f3360db8"
           },
           "icon": "apps/com.sobabear.circuitbench/1.1.0/web/icon.svg"
+        },
+        {
+          "version": "1.2.0",
+          "publishedAt": "2026-12-31T06:51:43.350Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.circuitbench",
+            "version": "1.2.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Board lab gets 9 new parts: relay, slide switch, PIR motion sensor, soil moisture, gas, flame and force sensors, a 74HC595 7-segment display with shiftOut(), and a 4-wire stepper motor with the Stepper library. New: build your own reusable custom parts from eight safe templates (buttons, switches, analog sensors, lamps, relays, motors, buzzers and servos), manage them under My parts, and use them in any sketch. Four new examples: Plant alarm, Motion alarm, Seven-segment counter and Stepper sweep.",
+            "ko": "보드 실험실에 새 부품 9가지가 추가됐어요. 릴레이, 슬라이드 스위치, PIR 움직임 센서, 토양 수분·가스·불꽃·힘 센서, shiftOut()을 쓰는 74HC595 7세그먼트 표시기, Stepper 라이브러리를 쓰는 4선 스텝 모터예요. 새 기능: 안전한 템플릿 8가지(버튼, 스위치, 아날로그 센서, 램프, 릴레이, 모터, 부저, 서보)로 재사용할 커스텀 부품을 만들고 '내 부품'에서 관리해 모든 스케치에서 써 보세요. 새 예제 4개: 화분 알림, 움직임 경보, 7세그먼트 카운터, 스텝 모터 회전."
+          },
+          "screenshots": [
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/1-led-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/10-board-pir-alarm-dark.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/11-board-seven-segment-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/12-board-custom-builder-dark.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/2-two-led-dark.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/3-inspector-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/4-readout-dark.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/5-board-blink-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/6-board-night-light-dark.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/7-board-editor-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/8-board-weather-light.webp",
+            "apps/com.sobabear.circuitbench/1.2.0/screenshots/9-board-plotter-dark.webp"
+          ],
+          "package": {
+            "size": 115185,
+            "sha256": "efb19db47746c20e7f34f8962570e0f9ea19999548e8bc65986a86f167404975",
+            "unpackedSize": 425811,
+            "files": 24
+          },
+          "fileHashes": {
+            "app.css": "0b3c0f0f1912ede08fab1235f7c1bbb1be054d6f274953034a160c058681cbb1",
+            "app.js": "3637e5f379cbab41cc67563dce1abfb2bcc952f4f0570ce4550dc273a0c014f4",
+            "board-presets.js": "c9d1a862f5621fdbf32d224d08619310ee797e4dd9845f9b2a30dc90ed2ef1b7",
+            "board-render.js": "3f4a1cfc72efb3e610c4544ba665c30a61900eee1cd10f9db0c145fb7b24ceba",
+            "board-view.js": "736eed7abc5e38b2b56f25f5ae8d53dd81a65a1698b6b670f34230097436d3d4",
+            "board.js": "41030dd8f88d2eca843303be69f9c0fce2f682866c92b9d93dad788e1e672121",
+            "circuit.js": "80066420fc363b2f2538010c78665854049615c829491206751a14388564d000",
+            "custom-parts.js": "cdc515fb67b2a14fe7da6861d8eafc49d7f3d31261ee5568237135cd1c5b29af",
+            "icon.svg": "6382eb831085752d41ef598e949d3cefcc151b4821b3c8b5ed6294e893ed2579",
+            "icons.js": "877f8a37fc91a1395d4eb462e385aec41cf0dd8644380cde0dbd217314748e1e",
+            "index.html": "ec592fe38fad193dbeb1224a36b040fbbe780d5f23a8f5052bd9452cb94b6db2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "4b89e9f3332c47e414463add53fe7920996abb3ebfaf93bccfb9c2a4f1db6e76",
+            "presets.js": "ef260629d82b13fd1fe5d8806c2535ce43ffc6758d49e4078f5b1df9a39501c3",
+            "render.js": "929e2c62d9ff0cce3bc3c1fd0d2e97b793fe404ccf74df66978a782e50014230",
+            "serial-plot.js": "4aaf16000466ef61a8911daa0662fe082561cc28a8f749bddc83e3761770d087",
+            "sketch-library.js": "40394cdfdf6034d3dedd75c60b1f9c02490e4c65df0e5c23eb32e02f8b497027",
+            "sketch-libs.js": "fc45c19de7218e7f7dfe24d52a9099416bafeb7b256d8829c10443631eeb236f",
+            "sketch-parser.js": "70da41e5bd2d1be1de84951a03503b7d2c225824a54e2af8722d12abf71016b3",
+            "sketch-values.js": "1b8672f6ce2c223c6625ec2bfa4d1ad5a46ed19e126a7e0a1cd882d2bbc5ed1c",
+            "sketch.js": "c2d27d1f2fc705391031e08e36c7449c3ae482d4bce30e7d34ab50ab130680a6",
+            "strings.js": "b489d794a9264a5ecab4bea4afb755942ac5817fb061cab6e37ac24c7ec61200"
+          },
+          "icon": "apps/com.sobabear.circuitbench/1.2.0/web/icon.svg"
         }
       ]
     },

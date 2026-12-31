@@ -4,7 +4,7 @@
 
 사용자 요청: "부품이 너무 적은거 같다. 부품더 추가해줘 조사해숴, 그리고 커스텀하게 유저가 부품 만들 수 있는것도 넣어줘"
 
-상태: DONE (로컬 구현·검증 완료, 1.2.0 서명 발행은 대기)
+상태: DONE (1.2.0 서명·게시 완료)
 
 ## 조사
 
@@ -72,9 +72,9 @@
 - Circuit Bench 브라우저 테스트 **10개 통과** (320/390px 새 부품 카드, 새 예제, 커스텀 부품 생성→사용→조절→새로고침→편집→삭제).
 - 공용 브라우저 테스트 **31개 통과**.
 - 스크린샷 12장 생성·검토, `npm run miniapps -- build circuit-bench`: **112.5 KB 패키지, 415.8 KB unpacked, 24 files**.
-- 로컬 `verify`는 게시 전 예상대로 "ready to publish (published: 1.1.0)" 안내와 함께, 1.2.0 소스 메타데이터 변경으로 인한 catalog 불일치만 보고한다. 1.2.0을 서명·게시하면 해소된다.
+- `npm run miniapps -- publish circuit-bench`: **1.2.0 게시** (115,185바이트, 24개 파일, 스크린샷 12장), 카탈로그 **시퀀스 64**, `publishedAt` `2026-12-31T06:51:43.350Z`, `verify: ok`.
+- 게시 후 `test/published.test.ts`, `platform.test.ts`, Circuit Bench 테스트 5개 스위트: **7개 스위트 / 176개 테스트 통과**.
 
 ## 남은 일
 
-- 오너가 1.2.0을 게시할 때 `npm run miniapps -- publish circuit-bench` 실행 후 `releases.json`, `public/mini-apps`를 커밋하고 원격 main에 푸시한다.
-- 현재 작업은 로컬 브랜치에 있으며 push·배포하지 않았다.
+- 없음. `main`에 푸시하면 Cloudflare 배포가 갱신된다.

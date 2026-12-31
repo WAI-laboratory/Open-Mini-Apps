@@ -69,7 +69,7 @@ subset is supported.
 
 ```
 apps/circuit-bench/
-  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0/1.1.0, 1.2.0 ready
+  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0, 1.1.0 and 1.2.0
   icon.svg              original vector mark (central LED node + four traces)
   NOTICE.md             inspiration and license boundary
   DESIGN.md             this document
@@ -249,7 +249,7 @@ without marking the example as "Edited"; code/wiring changes do.
 
 ## 4. Testing and measurements
 
-**1.2.0**, measured locally before publish (draft-ready, not yet signed):
+**1.2.0**, as recorded at release:
 
 - `npx jest test/apps/circuit-bench.test.ts test/apps/circuit-bench-board.test.ts test/apps/circuit-bench-arduino.test.ts test/apps/circuit-bench-library.test.ts test/apps/circuit-bench-parts.test.ts --runInBand`:
   **153 tests passed** across five suites. The new `circuit-bench-parts.test.ts` adds 20 tests for
@@ -265,11 +265,13 @@ without marking the example as "Edited"; code/wiring changes do.
   adding PIR alarm (dark), seven-segment counter (light) and the custom part builder (dark).
 - `npm run miniapps -- build circuit-bench`: **112.5 KB package, 415.8 KB unpacked, 24 files** —
   well under the 1 MiB recommended budget.
-- Local `verify` currently reports the expected pre-publish note (`ready to publish`, published
-  1.1.0) and a catalog mismatch because the 1.2.0 source `description`, `tags` and `privacy`
-  metadata changed; signing/publishing 1.2.0 resolves it. Full Jest before signing has the same
-  single expected `published.test.ts` failure; all other 65 suites pass (the full run is slow in
-  this environment due to unrelated Playwright work).
+- Before signing, the only Jest failure was the expected `published.test.ts` catalog mismatch
+  (all other 65 suites passed); `verify` reported the same pre-publish note. After signing both
+  pass: `npx jest test/published.test.ts test/platform.test.ts test/apps/circuit-bench*.test.ts
+  --runInBand` → **7 suites / 176 tests passed** and `npm run miniapps -- verify` → `verify: ok`.
+- `npm run miniapps -- publish circuit-bench`: published **1.2.0** (115,185-byte package, 24
+  files, 12 screenshots), catalog signed as **sequence 64**, `publishedAt`
+  `2026-12-31T06:51:43.350Z`.
 
 **1.1.0**, as recorded at release:
 
@@ -385,10 +387,9 @@ npm run miniapps -- verify
 ```
 
 Published with the owner's `sobabear-2026-a` signing key on 2026-12-31:
-**1.0.0** at `2026-12-31T02:02:08.982Z` (catalog sequence 61) and **1.1.0** at
-`2026-12-31T03:12:06.543Z` (catalog sequence 62). **1.2.0** is bumped and ready
-in source with updated description, tags and privacy summary; it has not been
-signed or published yet. Immutable packages, web copies, screenshots,
-`releases.json` and the signed catalog live under `public/mini-apps/v1/`; any
-later change needs a version bump and a fresh signed publish. Pushing to the
-deploy branch publishes the static catalog to the site.
+**1.0.0** at `2026-12-31T02:02:08.982Z` (catalog sequence 61), **1.1.0** at
+`2026-12-31T03:12:06.543Z` (catalog sequence 62) and **1.2.0** at
+`2026-12-31T06:51:43.350Z` (catalog sequence 64). Immutable packages, web
+copies, screenshots, `releases.json` and the signed catalog live under
+`public/mini-apps/v1/`; any later change needs a version bump and a fresh signed
+publish. Pushing to the deploy branch publishes the static catalog to the site.
