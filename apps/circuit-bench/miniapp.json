@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.circuitbench",
+  "slug": "circuit-bench",
+  "version": "1.0.0",
+  "name": {
+    "en": "Circuit Bench",
+    "ko": "회로 실험대"
+  },
+  "subtitle": {
+    "en": "DC circuits + Arduino-style board lab",
+    "ko": "직류 회로와 아두이노 스타일 보드 실험"
+  },
+  "description": {
+    "en": "A pocket electronics lab for students, teachers and hobbyists with two modes. Schematic: build DC circuits on a snap-to-grid board with batteries, resistors, LEDs and switches, then probe voltages and watch current flow and warnings update live. Board: a virtual Bench Mini board with D2–D9 (PWM on D3, D5, D6, D9), A0–A3 and a built-in LED, a sketch editor, serial monitor and pin monitor. Add up to six interactive parts — LED, RGB LED, pushbutton, potentiometer, photoresistor, temperature sensor, buzzer, servo or motor — and run nine starter sketches including Blink, Button input, PWM fade, Night light, Knob servo, Melody, RGB mixer and Temp alarm. The Board lab uses a lightweight, original Arduino-style subset (setup/loop, variables, if/for/while, functions, pinMode, digitalRead/Write, analogRead/Write, delay, millis, tone, Serial print/println and Servo attach/write) interpreted on this device; it is not an AVR emulator or C++ compiler. Everything works offline, saves your work locally, and explains its models. For learning and quick experiments, not safety certification.",
+    "ko": "학생, 교사, 전자 공학 입문자를 위한 주머니 속 전자 실험실이에요. 회로도 모드에서는 격자 보드에 전지·저항·LED·스위치로 직류 회로를 만들고, 전압을 프로브하고 전류 흐름과 경고를 실시간으로 확인해요. 보드 모드에는 D2~D9(PWM은 D3, D5, D6, D9), A0~A3, 내장 LED가 있는 가상 Bench Mini 보드와 스케치 편집기, 시리얼 모니터, 핀 모니터가 있어요. LED, RGB LED, 푸시버튼, 가변저항, 광센서, 온도 센서, 부저, 서보 모터, DC 모터 중 최대 6개를 놓고 깜빡이기, 버튼 입력, PWM 페이드, 야간 조명, 손잡이 서보, 멜로디, RGB 믹서, 온도 경보 등 아홉 가지 예제 스케치를 실행해 보세요. 보드 실험실은 이 기기에서 해석하는 독자적인 아두이노 스타일 부분 집합(setup/loop, 변수, if/for/while, 함수, pinMode, digitalRead/Write, analogRead/Write, delay, millis, tone, Serial print/println, Servo attach/write)을 사용해요. AVR 에뮬레이터나 C++ 컴파일러가 아니에요. 모든 기능이 오프라인으로 동작하고 작업을 기기에 저장하며 계산 모델을 설명해요. 학습과 빠른 실험용이며 안전 인증용이 아니에요."
+  },
+  "releaseNotes": {
+    "en": "First release: a DC schematic lab plus an Arduino-style Board lab with sketch editor, serial monitor, pin monitor, nine interactive parts and nine starter sketches.",
+    "ko": "첫 버전: 직류 회로도 실험실과 스케치 편집기, 시리얼 모니터, 핀 모니터, 아홉 가지 부품, 아홉 가지 예제 스케치를 담은 아두이노 스타일 보드 실험실."
+  },
+  "category": "education",
+  "tags": [
+    "circuit simulator",
+    "circuit",
+    "schematic",
+    "electronics",
+    "dc circuit",
+    "arduino",
+    "arduino simulator",
+    "arduino-style",
+    "microcontroller",
+    "sketch",
+    "serial monitor",
+    "breadboard",
+    "pwm",
+    "servo",
+    "buzzer",
+    "potentiometer",
+    "photoresistor",
+    "temperature sensor",
+    "rgb led",
+    "pushbutton",
+    "motor",
+    "옴의 법칙",
+    "회로 시뮬레이터",
+    "회로",
+    "회로도",
+    "전자",
+    "아두이노",
+    "아두이노 시뮬레이터",
+    "마이크로컨트롤러",
+    "스케치",
+    "시리얼 모니터",
+    "서보",
+    "부저",
+    "가변저항",
+    "광센서",
+    "온도 센서",
+    "푸시버튼",
+    "모터",
+    "교육"
+  ],
+  "icon": {
+    "symbol": "cpu",
+    "tint": "#0F766E"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your circuits, saved custom circuit, current board sketch, saved sketch and display settings stay on this device in the app's own storage. The app makes no network requests; credit links open only if you tap them.",
+      "ko": "회로, 저장된 내 회로, 현재 보드 스케치, 저장된 스케치, 표시 설정은 앱 전용 저장소에만 남아요. 앱은 네트워크 요청을 하지 않고, 출처 링크는 누를 때만 열려요."
+    }
+  },
+  "status": "draft"
+}
