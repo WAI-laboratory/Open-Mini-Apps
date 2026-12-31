@@ -66,7 +66,7 @@ subset is supported.
 
 ```
 apps/circuit-bench/
-  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0, 1.1.0 ready
+  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0 and 1.1.0
   icon.svg              original vector mark (central LED node + four traces)
   NOTICE.md             inspiration and license boundary
   DESIGN.md             this document
@@ -212,10 +212,26 @@ positions and the current board are persisted without marking the example as
 
 ## 4. Testing and measurements
 
-**1.1.0.** Unit tests: `circuit-bench*.test.ts` (schematic, board, 78 Arduino acceptance cases, saved
-sketches, plotter). Browser tests: `MINIAPPS_BROWSER=1 npx jest test/apps/circuit-bench.browser.test.ts`
-covers opening 1.0.0 data, saved sketches and undo, serial input, the plotter, error lines, and every
-new part at 320 and 390 px. Package: 99 KB, 23 files.
+**1.1.0**, as recorded at release:
+
+- `npx jest test/apps/circuit-bench.test.ts test/apps/circuit-bench-board.test.ts test/apps/circuit-bench-arduino.test.ts test/apps/circuit-bench-library.test.ts --runInBand`:
+  **133 tests passed** across four suites — schematic, board, 78 Arduino acceptance
+  cases (values, syntax, timing, pins, modules, workflow) and saved sketches/plotter/library code.
+- `MINIAPPS_BROWSER=1 npx jest test/apps/circuit-bench.browser.test.ts --runInBand`:
+  **6 tests passed** (run twice consecutively) — opening 1.0.0 data, separate edited
+  sketches and Undo, serial input driving an LED, live plotter, error-line jump, and
+  every new part at 320 and 390 px with no overflow.
+- `npm run test:browser`: **31 tests passed** across the existing shared browser suites.
+- Full `npx jest` before signing: **65 suites / 1,370 tests passed**; the only failure was
+  `published.test.ts` reporting the expected pre-publish catalog mismatch for 1.1.0
+  (19 opt-in browser suites / 230 tests skipped). After signing, `test/published.test.ts`
+  and `verify` pass.
+- `npm run miniapps -- screenshots circuit-bench`: **9 store images** regenerated and
+  reviewed, including Weather LCD (light) and Distance plotter (dark).
+- `npm run miniapps -- build circuit-bench`: **99.2 KB package, 351.2 KB unpacked,
+  23 files** — under the 1 MiB recommended budget.
+- `npm run miniapps -- publish circuit-bench`: published **1.1.0** (101,602-byte
+  package, 23 files, 9 screenshots), catalog signed as **sequence 62**, then `verify: ok`.
 
 **1.0.0**, as recorded at release:
 
@@ -295,13 +311,15 @@ new part at 320 and 390 px. Package: 99 KB, 23 files.
 ```bash
 npm run miniapps -- preview circuit-bench
 npm run miniapps -- screenshots circuit-bench
-npx jest test/apps/circuit-bench.test.ts test/apps/circuit-bench-board.test.ts --runInBand
+npx jest test/apps/circuit-bench.test.ts test/apps/circuit-bench-board.test.ts test/apps/circuit-bench-arduino.test.ts test/apps/circuit-bench-library.test.ts --runInBand
+MINIAPPS_BROWSER=1 npx jest test/apps/circuit-bench.browser.test.ts --runInBand
 npm run miniapps -- build circuit-bench
 npm run miniapps -- verify
 ```
 
-Published as 1.0.0 with the owner's `sobabear-2026-a` signing key on
-2026-12-31 (`publishedAt` `2026-12-31T02:02:08.982Z`). Immutable package, web
-copy, screenshots, `releases.json` and the signed catalog live under
+Published with the owner's `sobabear-2026-a` signing key on 2026-12-31:
+**1.0.0** at `2026-12-31T02:02:08.982Z` (catalog sequence 61) and **1.1.0** at
+`2026-12-31T03:12:06.543Z` (catalog sequence 62). Immutable packages, web copies,
+screenshots, `releases.json` and the signed catalog live under
 `public/mini-apps/v1/`; any later change needs a version bump and a fresh signed
 publish. Pushing to the deploy branch publishes the static catalog to the site.

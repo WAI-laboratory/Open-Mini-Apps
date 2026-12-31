@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 61,
-    "contentSha256": "ad62857727773ce37585288024996f0404c107f7f5a169f77d9b7c03bb7f2f90"
+    "sequence": 62,
+    "contentSha256": "22098c22147693150be78f42a476ad64324ff2a9be65afc4b95831f712c6d4fd"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -7176,6 +7176,69 @@
             "strings.js": "b32f5b1460c3027581247e9c997757c92bd80e9e6303fccd09ffe2e6d0651a32"
           },
           "icon": "apps/com.sobabear.circuitbench/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2026-12-31T03:12:06.543Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.circuitbench",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "The Board lab now runs many more Arduino sketches: whole-number math matches an Uno, and arrays, switch, String, interrupts and accurate delay() timing work. New: pins D10–D13 and A4–A5, serial input and plotter, distance sensor, DHT sensor, NeoPixel strip, 16×2 LCD, four examples, and up to 20 saved sketches. Fixed: editing a second example no longer replaces your saved sketch.",
+            "ko": "보드 실험실에서 훨씬 많은 아두이노 스케치가 돌아가요. 정수 계산이 Uno와 같아졌고 배열, switch, String, 인터럽트, 정확한 delay() 시간을 지원해요. 새 기능: D10~D13과 A4~A5 핀, 시리얼 입력과 그래프, 초음파 센서, 온습도 센서, 네오픽셀, 16×2 LCD, 예제 4개, 스케치 20개 저장. 수정: 다른 예제를 고쳐도 저장한 스케치를 덮어쓰지 않아요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/1-led-light.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/2-two-led-dark.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/3-inspector-light.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/4-readout-dark.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/5-board-blink-light.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/6-board-night-light-dark.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/7-board-editor-light.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/8-board-weather-light.webp",
+            "apps/com.sobabear.circuitbench/1.1.0/screenshots/9-board-plotter-dark.webp"
+          ],
+          "package": {
+            "size": 101602,
+            "sha256": "89e58ce02b519e6c8c602918df1cb807eea603de6ce2f0f20400d34c9bd76c93",
+            "unpackedSize": 359593,
+            "files": 23
+          },
+          "fileHashes": {
+            "app.css": "8567584dcc62e7b2654fb1dd858ea244a6010fffe6ce6babbc5033765328c92b",
+            "app.js": "fb20489d2a28caffcb671b1e6dc986bef8dab69b8c3d48f72f521cf562ce886a",
+            "board-presets.js": "d908d504b01431604fd8b7ed2d8a308bbc1abed636cbbc8582cde2f1f4f04791",
+            "board-render.js": "df4ee99028b91ad0151b54c28f240ae95efc642ddacfd99a091da41d90ecacf3",
+            "board-view.js": "762da122a66eb2e3704b6a942192c2c42ca38d3348c575cdb5a2b9a061e9200b",
+            "board.js": "ce93acc41cf651da369bd82e749691086bd9ecbfcbd0066f559682c0c26d96a1",
+            "circuit.js": "80066420fc363b2f2538010c78665854049615c829491206751a14388564d000",
+            "icon.svg": "6382eb831085752d41ef598e949d3cefcc151b4821b3c8b5ed6294e893ed2579",
+            "icons.js": "848468530191c9a6df409126571860d7b4b31441dbe1bd1b5dd47a6f748fabd3",
+            "index.html": "ec592fe38fad193dbeb1224a36b040fbbe780d5f23a8f5052bd9452cb94b6db2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "d5a42b44efca4e4b0b4a30cb45180a62d8c2f6232d58f2337c393349b2346947",
+            "presets.js": "ef260629d82b13fd1fe5d8806c2535ce43ffc6758d49e4078f5b1df9a39501c3",
+            "render.js": "929e2c62d9ff0cce3bc3c1fd0d2e97b793fe404ccf74df66978a782e50014230",
+            "serial-plot.js": "4aaf16000466ef61a8911daa0662fe082561cc28a8f749bddc83e3761770d087",
+            "sketch-library.js": "40394cdfdf6034d3dedd75c60b1f9c02490e4c65df0e5c23eb32e02f8b497027",
+            "sketch-libs.js": "d9efe7936c105983d75b593628c5a10a2ee1639dda38871725911d9a520e3e81",
+            "sketch-parser.js": "70da41e5bd2d1be1de84951a03503b7d2c225824a54e2af8722d12abf71016b3",
+            "sketch-values.js": "1b8672f6ce2c223c6625ec2bfa4d1ad5a46ed19e126a7e0a1cd882d2bbc5ed1c",
+            "sketch.js": "ac35b889a72ed8bc151810932c71828919eea87f45679bca33631e7254ea6179",
+            "strings.js": "c9c9a39ef3b1dc7515ee2a6df03cb3e350c590d4e838a4bac437e028f3360db8"
+          },
+          "icon": "apps/com.sobabear.circuitbench/1.1.0/web/icon.svg"
         }
       ]
     }
