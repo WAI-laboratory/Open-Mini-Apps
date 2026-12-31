@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Circuit Bench">
+  <defs>
+    <linearGradient id="cb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12857b"/>
+      <stop offset="1" stop-color="#0a5a55"/>
+    </linearGradient>
+    <radialGradient id="cb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffd166" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#cb-bg)"/>
+  <g fill="none" stroke="#eaf6f4" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 36h14l12 12"/>
+    <path d="M100 36H86L74 48"/>
+    <path d="M28 92h14l12-12"/>
+    <path d="M100 92H86L74 80"/>
+  </g>
+  <g fill="#eaf6f4">
+    <circle cx="28" cy="36" r="6"/>
+    <circle cx="100" cy="36" r="6"/>
+    <circle cx="28" cy="92" r="6"/>
+    <circle cx="100" cy="92" r="6"/>
+  </g>
+  <circle cx="64" cy="64" r="29" fill="url(#cb-glow)"/>
+  <circle cx="64" cy="64" r="14" fill="#ffc857" stroke="#fff4d6" stroke-width="4.5"/>
+</svg>

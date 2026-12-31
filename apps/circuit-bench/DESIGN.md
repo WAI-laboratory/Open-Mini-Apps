@@ -66,7 +66,7 @@ subset is supported.
 
 ```
 apps/circuit-bench/
-  miniapp.json          metadata; education, full offline, runtime 1, draft
+  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0
   icon.svg              original vector mark (central LED node + four traces)
   NOTICE.md             inspiration and license boundary
   DESIGN.md             this document
@@ -267,8 +267,9 @@ Executed in this environment:
   RGB mixer editor + serial + pin monitor (light).
 - `npm run miniapps -- build circuit-bench`: **80.0 KB package, 295.3 KB
   unpacked, 18 files** — well under the 1 MiB recommended budget.
-- `npm run miniapps -- verify`: `verify: ok` (with the expected note that
-  `circuit-bench 1.0.0` is still a draft).
+- `npm run miniapps -- publish circuit-bench`: published **1.0.0** (81,921-byte
+  package, 18 files, 7 screenshots), catalog signed as **sequence 61**, then
+  `verify: ok`.
 
 ## 5. Limitations
 
@@ -309,5 +310,8 @@ npm run miniapps -- build circuit-bench
 npm run miniapps -- verify
 ```
 
-Publishing is a maintainer step with the owner's signing key; the app stays
-`"status": "draft"` and `releases.json` / `public/mini-apps/` are untouched.
+Published as 1.0.0 with the owner's `sobabear-2026-a` signing key on
+2026-12-31 (`publishedAt` `2026-12-31T02:02:08.982Z`). Immutable package, web
+copy, screenshots, `releases.json` and the signed catalog live under
+`public/mini-apps/v1/`; any later change needs a version bump and a fresh signed
+publish. Pushing to the deploy branch publishes the static catalog to the site.

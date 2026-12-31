@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 60,
-    "contentSha256": "a054ad7b5ce96d492d3ba6dcb7fd873518a1216a593c23789527ade3b89d8329"
+    "sequence": 61,
+    "contentSha256": "ad62857727773ce37585288024996f0404c107f7f5a169f77d9b7c03bb7f2f90"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -7115,6 +7115,67 @@
             "strings.js": "3acc4c6b3628e29e4e4461c050c652e716a7b114be5332222d29050f62beb249"
           },
           "icon": "apps/com.sobabear.nightstreet/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.circuitbench": {
+      "slug": "circuit-bench",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-31T02:02:08.982Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.circuitbench",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: a DC schematic lab plus an Arduino-style Board lab with sketch editor, serial monitor, pin monitor, nine interactive parts and nine starter sketches.",
+            "ko": "첫 버전: 직류 회로도 실험실과 스케치 편집기, 시리얼 모니터, 핀 모니터, 아홉 가지 부품, 아홉 가지 예제 스케치를 담은 아두이노 스타일 보드 실험실."
+          },
+          "screenshots": [
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/1-led-light.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/2-two-led-dark.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/3-inspector-light.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/4-readout-dark.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/5-board-blink-light.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/6-board-night-light-dark.webp",
+            "apps/com.sobabear.circuitbench/1.0.0/screenshots/7-board-editor-light.webp"
+          ],
+          "package": {
+            "size": 81921,
+            "sha256": "1fcce8d3abef168684b8a98ddeb7e35e31c7637a00dab05ed54fb3154a94fcc2",
+            "unpackedSize": 302394,
+            "files": 18
+          },
+          "fileHashes": {
+            "app.css": "440c2ba53f65ca5a340286c1001b332fa859e9f3bdb27a69138bab11e02c8e81",
+            "app.js": "5c402195c4173c08b7edf237c8b3c3f6cf973a514577ecc32bd5cc37f4971c1a",
+            "board-presets.js": "eb43f621cdf4e951e51609d87b5a3ef9d50147125be6ff570e11fc898288cf28",
+            "board-render.js": "fd9da10c889583532fa820274a8721c178d3a557dfd3ba93884db7851b6b4685",
+            "board-view.js": "f7967d0b993b6e43685667f9fce02e74bf18e63921e5ef57dc67087e82e7989c",
+            "board.js": "759194208a94dc8b458b1b9631023d41cb8eda08681f9d71ed738566fd6ad1dd",
+            "circuit.js": "80066420fc363b2f2538010c78665854049615c829491206751a14388564d000",
+            "icon.svg": "6382eb831085752d41ef598e949d3cefcc151b4821b3c8b5ed6294e893ed2579",
+            "icons.js": "2fbf45cb5afe252e3d8b3cfabccddbf37962fbe2d26dcbd4eede3b1e86281ac8",
+            "index.html": "ec592fe38fad193dbeb1224a36b040fbbe780d5f23a8f5052bd9452cb94b6db2",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "7725b9551a4660c7e2a10d97b8b8fc26723508f0df8487ef9fdd86947bdf32f3",
+            "presets.js": "ef260629d82b13fd1fe5d8806c2535ce43ffc6758d49e4078f5b1df9a39501c3",
+            "render.js": "929e2c62d9ff0cce3bc3c1fd0d2e97b793fe404ccf74df66978a782e50014230",
+            "sketch.js": "5bbac0d6e569469ccdfd8ecf7381e12690b858133156ca7334ba15dea480c36b",
+            "strings.js": "b32f5b1460c3027581247e9c997757c92bd80e9e6303fccd09ffe2e6d0651a32"
+          },
+          "icon": "apps/com.sobabear.circuitbench/1.0.0/web/icon.svg"
         }
       ]
     }
