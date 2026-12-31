@@ -38,6 +38,10 @@ const ICONS = {
   buzzer: '<circle cx="10" cy="12" r="6"/><circle cx="10" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M17 8a6 6 0 0 1 0 8M20 5.5a10 10 0 0 1 0 13"/>',
   servo: '<rect x="4" y="10" width="12" height="8" rx="2"/><circle cx="10" cy="10" r="2.5"/><path d="M10 10l8-5"/><path d="M2 20h16"/>',
   motor: '<circle cx="12" cy="12" r="8"/><path d="M12 12l-1-7M12 12l6 4M12 12l-6 4"/>',
+  sonar: '<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M8 6a6 6 0 0 1 8 0M10 8.5a3 3 0 0 1 4 0"/>',
+  dht: '<rect x="6" y="3" width="12" height="14" rx="2"/><path d="M9 7h6M9 10h6M9 13h6M9 17v4M12 17v4M15 17v4"/>',
+  pixels: '<rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/>',
+  lcd: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h3M11 10h3M16 10h2M6 14h2M10 14h4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
 };
 

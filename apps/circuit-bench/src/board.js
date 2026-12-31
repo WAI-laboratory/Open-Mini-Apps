@@ -1,62 +1,73 @@
 /**
  * Board Lab model: pins, parts, runtime state and board I/O.
  *
- * This module is DOM-free. It models a small Arduino-style board with digital
- * pins D2–D9 (PWM on D3, D5, D6, D9), analog inputs A0–A3, a built-in LED on
- * D13, and six workbench slots for interactive parts.
+ * This module is DOM-free. It models a small board with the Arduino Uno pin layout: digital pins
+ * D2–D13 (PWM on D3, D5, D6, D9, D10, D11), analog inputs A0–A5, a built-in LED on D13, and eight
+ * workbench slots for interactive parts. D0 and D1 stay reserved for Serial.
  */
 import { LED_COLORS } from './circuit.js';
 
-export const BOARD_MAX_PARTS = 6;
+export const BOARD_MAX_PARTS = 8;
 export const BUILTIN_LED_PIN = 13;
 
-export const DIGITAL_PINS = [2, 3, 4, 5, 6, 7, 8, 9];
-export const PWM_PINS = [3, 5, 6, 9];
-export const ANALOG_PINS = [14, 15, 16, 17];
+export const DIGITAL_PINS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+export const PWM_PINS = [3, 5, 6, 9, 10, 11];
+export const ANALOG_PINS = [14, 15, 16, 17, 18, 19];
 export const PIN_INPUT = 0;
 export const PIN_OUTPUT = 1;
 export const PIN_INPUT_PULLUP = 2;
-export const PIN_VALID = [...DIGITAL_PINS, BUILTIN_LED_PIN, ...ANALOG_PINS];
+export const PIN_VALID = [...DIGITAL_PINS, ...ANALOG_PINS];
 
-export const BOARD_PART_TYPES = ['led', 'rgb', 'button', 'pot', 'ldr', 'temp', 'buzzer', 'servo', 'motor'];
 export const LED_RESISTORS = [220, 330, 1000, 0];
-export const TEMP_MIN = -10;
-export const TEMP_MAX = 50;
+export const BUTTON_WIRINGS = ['gnd', '5v'];
+export const PIXEL_COUNT = 8;
+export const LCD_ADDRESS = 0x27;
+const SERIAL_INPUT_LIMIT = 1000;
 
-const PIN_NAMES = {
-  2: 'D2', 3: 'D3', 4: 'D4', 5: 'D5', 6: 'D6', 7: 'D7', 8: 'D8', 9: 'D9',
-  13: 'D13', 14: 'A0', 15: 'A1', 16: 'A2', 17: 'A3',
+const digital = (...prefer) => ({ allowed: DIGITAL_PINS, prefer });
+const pwm = (...prefer) => ({ allowed: PWM_PINS, prefer });
+const analog = (...prefer) => ({ allowed: ANALOG_PINS, prefer });
+const fixed = (pin) => ({ allowed: [pin], prefer: [pin] });
+
+/** Every part's terminals. A single terminal is stored in part.pin, several in part.pins. */
+const PART_TERMINALS = {
+  led: { pin: digital(9, 8, 7, 6, 5, 4, 3, 2) },
+  rgb: { r: pwm(9, 6, 5, 3), g: pwm(9, 6, 5, 3), b: pwm(9, 6, 5, 3) },
+  button: { pin: digital(2, 3, 4) },
+  pot: { pin: analog(14) },
+  ldr: { pin: analog(15) },
+  temp: { pin: analog(16) },
+  sonar: { trig: digital(7, 12, 4), echo: digital(8, 11, 5) },
+  dht: { pin: digital(4, 2, 7) },
+  buzzer: { pin: digital(8, 7, 4) },
+  servo: { pin: digital(9, 6, 5, 3) },
+  motor: { pin: digital(6, 5, 3, 9) },
+  pixels: { pin: digital(6, 5, 10) },
+  lcd: { sda: fixed(18), scl: fixed(19) },
+};
+export const BOARD_PART_TYPES = Object.keys(PART_TERMINALS);
+
+/** Adjustable inputs. The first one also follows a drag on the part's card. */
+export const PART_INPUTS = {
+  pot: [{ key: 'position', min: 0, max: 1, step: 0.001, initial: 0.5 }],
+  ldr: [{ key: 'light', min: 0, max: 1, step: 0.001, initial: 0.5 }],
+  temp: [{ key: 'celsius', min: -10, max: 50, step: 0.5, initial: 25 }],
+  sonar: [{ key: 'distance', min: 2, max: 400, step: 1, initial: 50 }],
+  dht: [
+    { key: 'celsius', min: -40, max: 80, step: 0.5, initial: 24 },
+    { key: 'humidity', min: 0, max: 100, step: 1, initial: 50 },
+  ],
 };
 
-const PART_PIN_PREFS = {
-  led: [9, 8, 7, 6, 5, 4, 3, 2],
-  rgb: [9, 6, 5, 3],
-  button: [2, 3, 4, 5, 6, 7, 8, 9],
-  pot: [14, 15, 16, 17],
-  ldr: [15, 14, 16, 17],
-  temp: [16, 14, 15, 17],
-  buzzer: [8, 7, 4, 6, 5, 3, 9, 2],
-  servo: [9, 6, 5, 3, 8, 7, 4, 2],
-  motor: [6, 5, 3, 9, 8, 7, 4, 2],
+const ID_PREFIX = {
+  led: 'led', rgb: 'rgb', button: 'btn', pot: 'pot', ldr: 'ldr', temp: 'tmp', sonar: 'son', dht: 'dht',
+  buzzer: 'buz', servo: 'srv', motor: 'mot', pixels: 'pix', lcd: 'lcd',
 };
-
-const ALLOWED_PINS = {
-  led: DIGITAL_PINS,
-  rgb: PWM_PINS,
-  button: DIGITAL_PINS,
-  pot: ANALOG_PINS,
-  ldr: ANALOG_PINS,
-  temp: ANALOG_PINS,
-  buzzer: DIGITAL_PINS,
-  servo: DIGITAL_PINS,
-  motor: DIGITAL_PINS,
-};
-
-const ID_PREFIX = { led: 'led', rgb: 'rgb', button: 'btn', pot: 'pot', ldr: 'ldr', temp: 'tmp', buzzer: 'buz', servo: 'srv', motor: 'mot' };
-const SENSOR_TYPES = ['pot', 'ldr', 'temp'];
+const ANALOG_TYPES = ['pot', 'ldr', 'temp'];
 
 export function pinLabel(pin) {
-  return PIN_NAMES[pin] || String(pin);
+  if (DIGITAL_PINS.includes(pin)) return `D${pin}`;
+  return ANALOG_PINS.includes(pin) ? `A${pin - 14}` : String(pin);
 }
 
 export function pinIsPwm(pin) {
@@ -67,8 +78,16 @@ export function validBoardPin(pin) {
   return PIN_VALID.includes(pin);
 }
 
-export function isSensorType(type) {
-  return SENSOR_TYPES.includes(type);
+export function isAnalogPart(type) {
+  return ANALOG_TYPES.includes(type);
+}
+
+/** Limits an input to its range and step. Anything that is not a number becomes the initial value. */
+export function inputValue(input, raw) {
+  const value = raw === null || raw === undefined ? NaN : Number(raw);
+  if (!Number.isFinite(value)) return input.initial;
+  const stepped = Math.round((value - input.min) / input.step) * input.step + input.min;
+  return Math.min(input.max, Math.max(input.min, Number(stepped.toFixed(3))));
 }
 
 export function clonePart(part) {
@@ -80,68 +99,57 @@ export function cloneParts(parts) {
   return parts.map(clonePart);
 }
 
-/** Pins used by a part, with RGB LEDs reporting three terminals. */
+/** Pins used by a part, one entry per terminal. */
 export function partPins(part) {
-  if (part.type === 'rgb') {
-    return [
-      { terminal: 'r', pin: part.pins.r },
-      { terminal: 'g', pin: part.pins.g },
-      { terminal: 'b', pin: part.pins.b },
-    ];
-  }
-  return [{ terminal: 'pin', pin: part.pin }];
+  return Object.keys(PART_TERMINALS[part.type]).map((terminal) => ({
+    terminal,
+    pin: part.pins ? part.pins[terminal] : part.pin,
+  }));
 }
 
 export function usedPins(parts, excludePartId = null) {
-  const used = new Set();
-  for (const part of parts) {
-    if (part.id === excludePartId) continue;
-    for (const entry of partPins(part)) used.add(entry.pin);
-  }
-  return used;
+  return new Set(parts.filter((part) => part.id !== excludePartId).flatMap((part) => partPins(part).map((entry) => entry.pin)));
 }
 
 /** Allowed pins for a terminal, minus pins already taken by other parts. */
 export function freePins(parts, type, terminal = 'pin', excludePartId = null) {
-  const allowed = ALLOWED_PINS[type] || [];
   const used = usedPins(parts, excludePartId);
-  return allowed.filter((pin) => !used.has(pin));
+  return (PART_TERMINALS[type]?.[terminal]?.allowed || []).filter((pin) => !used.has(pin));
 }
 
 function nextPartId(type, parts) {
-  const prefix = ID_PREFIX[type] || 'part';
   const ids = new Set(parts.map((part) => part.id));
   let n = 1;
-  while (ids.has(`${prefix}${n}`)) n += 1;
-  return `${prefix}${n}`;
+  while (ids.has(`${ID_PREFIX[type]}${n}`)) n += 1;
+  return `${ID_PREFIX[type]}${n}`;
 }
 
-function pickPins(parts, type) {
-  const used = usedPins(parts);
-  const allowed = ALLOWED_PINS[type] || [];
-  return PART_PIN_PREFS[type].filter((pin) => allowed.includes(pin) && !used.has(pin));
+function setPins(part, pins) {
+  if (PART_TERMINALS[part.type].pin) part.pin = pins.pin;
+  else part.pins = pins;
 }
 
 /**
- * Creates a new part with a free pin (or three PWM pins for an RGB LED).
+ * Creates a new part on free pins.
  * @returns {{ok: true, part: any} | {ok: false, error: 'unknown'|'full'|'no-pins'}}
  */
 export function createPart(type, parts) {
   if (!BOARD_PART_TYPES.includes(type)) return { ok: false, error: 'unknown' };
   if (parts.length >= BOARD_MAX_PARTS) return { ok: false, error: 'full' };
-  const id = nextPartId(type, parts);
-  const available = pickPins(parts, type);
-  if (type === 'rgb') {
-    if (available.length < 3) return { ok: false, error: 'no-pins' };
-    return { ok: true, part: { id, type, pins: { r: available[0], g: available[1], b: available[2] } } };
+  const used = usedPins(parts);
+  const pins = {};
+  for (const [terminal, { allowed, prefer }] of Object.entries(PART_TERMINALS[type])) {
+    const pin = [...prefer, ...allowed].find((candidate) => !used.has(candidate));
+    if (pin === undefined) return { ok: false, error: 'no-pins' };
+    pins[terminal] = pin;
+    used.add(pin);
   }
-  if (!available.length) return { ok: false, error: 'no-pins' };
-  const pin = available[0];
-  if (type === 'led') return { ok: true, part: { id, type, pin, color: 'red', resistor: 220 } };
-  if (type === 'pot') return { ok: true, part: { id, type, pin, position: 0.5 } };
-  if (type === 'ldr') return { ok: true, part: { id, type, pin, light: 0.5 } };
-  if (type === 'temp') return { ok: true, part: { id, type, pin, celsius: 25 } };
-  return { ok: true, part: { id, type, pin } };
+  const part = { id: nextPartId(type, parts), type };
+  setPins(part, pins);
+  if (type === 'led') Object.assign(part, { color: 'red', resistor: 220 });
+  if (type === 'button') part.wiring = 'gnd';
+  for (const input of PART_INPUTS[type] || []) part[input.key] = input.initial;
+  return { ok: true, part };
 }
 
 /** Validates untrusted stored board data and returns a clean copy, or null. */
@@ -153,37 +161,25 @@ export function sanitizeBoard(raw) {
   for (const item of raw.parts.slice(0, 30)) {
     if (!item || typeof item !== 'object' || !BOARD_PART_TYPES.includes(item.type)) continue;
     if (parts.length >= BOARD_MAX_PARTS) break;
-    const type = item.type;
+    const { type } = item;
+    const pins = {};
+    for (const [terminal, { allowed }] of Object.entries(PART_TERMINALS[type])) {
+      const pin = terminal === 'pin' ? item.pin : item.pins?.[terminal];
+      if (allowed.includes(pin) && !used.has(pin) && !Object.values(pins).includes(pin)) pins[terminal] = pin;
+    }
+    if (Object.keys(pins).length !== Object.keys(PART_TERMINALS[type]).length) continue;
     let id = typeof item.id === 'string' && /^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(item.id) ? item.id : null;
     if (!id || seenIds.has(id)) id = nextPartId(type, parts);
     const clean = { id, type };
-    if (type === 'rgb') {
-      const pins = item.pins && typeof item.pins === 'object' ? item.pins : {};
-      const keys = ['r', 'g', 'b'];
-      if (!keys.every((key) => PWM_PINS.includes(pins[key]) && !used.has(pins[key]))) continue;
-      if (new Set(keys.map((key) => pins[key])).size !== 3) continue;
-      clean.pins = { r: pins.r, g: pins.g, b: pins.b };
-      keys.forEach((key) => used.add(pins[key]));
-    } else {
-      const allowed = ALLOWED_PINS[type];
-      if (!allowed.includes(item.pin) || used.has(item.pin)) continue;
-      clean.pin = item.pin;
-      used.add(item.pin);
-      if (type === 'led') {
-        clean.color = item.color in LED_COLORS && Object.prototype.hasOwnProperty.call(LED_COLORS, item.color) ? item.color : 'red';
-        const resistor = Number(item.resistor);
-        clean.resistor = Number.isFinite(resistor) && resistor >= 0 && resistor <= 1e6 ? resistor : 220;
-      } else if (type === 'pot') {
-        const value = Number(item.position);
-        clean.position = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.5;
-      } else if (type === 'ldr') {
-        const value = Number(item.light);
-        clean.light = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.5;
-      } else if (type === 'temp') {
-        const value = Number(item.celsius);
-        clean.celsius = Number.isFinite(value) ? Math.min(TEMP_MAX, Math.max(TEMP_MIN, value)) : 25;
-      }
+    setPins(clean, pins);
+    if (type === 'led') {
+      clean.color = Object.hasOwn(LED_COLORS, item.color) ? item.color : 'red';
+      const resistor = Number(item.resistor);
+      clean.resistor = Number.isFinite(resistor) && resistor >= 0 && resistor <= 1e6 ? resistor : 220;
     }
+    if (type === 'button') clean.wiring = BUTTON_WIRINGS.includes(item.wiring) ? item.wiring : 'gnd';
+    for (const input of PART_INPUTS[type] || []) clean[input.key] = inputValue(input, item[input.key]);
+    Object.values(pins).forEach((pin) => used.add(pin));
     seenIds.add(id);
     parts.push(clean);
   }
@@ -200,7 +196,11 @@ export function createRuntime() {
     tones: {},
     servoAngles: {},
     servoAttached: {},
+    sonarTriggered: {},
+    pixels: {},
+    lcd: null,
     serial: '',
+    serialInput: '',
     serialVersion: 0,
     warnings: [],
     warningKeys: new Set(),
@@ -209,22 +209,19 @@ export function createRuntime() {
 }
 
 export function resetRuntime(runtime) {
-  runtime.modes = {};
-  runtime.outputs = {};
-  runtime.tones = {};
-  runtime.servoAngles = {};
-  runtime.servoAttached = {};
-  runtime.serial = '';
-  runtime.serialVersion += 1;
-  runtime.warnings = [];
-  runtime.warningKeys = new Set();
-  runtime.pressed = {};
+  Object.assign(runtime, createRuntime(), { serialVersion: runtime.serialVersion + 1 });
 }
 
 /** Turns outputs and sounds off while keeping serial output and modes. */
 export function silenceRuntime(runtime) {
   runtime.outputs = {};
   runtime.tones = {};
+  runtime.pixels = {};
+}
+
+/** Text typed into the serial monitor. */
+export function pushSerialInput(runtime, text) {
+  runtime.serialInput = (runtime.serialInput + text).slice(0, SERIAL_INPUT_LIMIT);
 }
 
 function addRuntimeWarning(runtime, warning) {
@@ -240,6 +237,21 @@ function addReadingWarning(list, keySet, warning) {
   if (keySet.has(key)) return;
   keySet.add(key);
   list.push(warning);
+}
+
+/** What digitalRead() sees on a pin, and whether nothing drives it. */
+export function digitalLevel(parts, runtime, pin) {
+  const mode = runtime.modes[pin] ?? PIN_INPUT;
+  if (mode === PIN_OUTPUT) return { level: (runtime.outputs[pin] || 0) >= 128 ? 1 : 0, floating: false };
+  const button = parts.find((part) => part.type === 'button' && part.pin === pin);
+  const pressed = Boolean(button && runtime.pressed[button.id]);
+  if (button && button.wiring === '5v') return { level: pressed ? 1 : 0, floating: false };
+  if (mode === PIN_INPUT_PULLUP) return { level: pressed ? 0 : 1, floating: false };
+  if (pressed) return { level: 0, floating: false };
+  const sensor = parts.find((part) => (isAnalogPart(part.type) || part.type === 'dht') && part.pin === pin);
+  if (sensor) return { level: isAnalogPart(sensor.type) && analogValueForPart(sensor) < 512 ? 0 : 1, floating: false };
+  const echo = parts.some((part) => part.type === 'sonar' && part.pins.echo === pin);
+  return { level: 0, floating: !echo };
 }
 
 /** Raw 10-bit analog reading for a sensor part. */
@@ -283,6 +295,8 @@ export function createBoardIO(parts, runtime) {
     },
     digitalWrite(pin, level) {
       if (!outputAllowed(pin)) return;
+      // An HC-SR04 measures once after its trigger pin goes HIGH, then LOW.
+      if (runtime.outputs[pin] && !level) runtime.sonarTriggered[pin] = true;
       runtime.outputs[pin] = level ? 255 : 0;
     },
     analogWrite(pin, value) {
@@ -300,21 +314,28 @@ export function createBoardIO(parts, runtime) {
         warn({ code: 'bad-pin', pin });
         return 0;
       }
-      const mode = runtime.modes[pin] ?? PIN_INPUT;
-      if (mode === PIN_OUTPUT) return (runtime.outputs[pin] || 0) >= 128 ? 1 : 0;
-      const button = parts.find((part) => part.type === 'button' && part.pin === pin);
-      const pressed = button ? Boolean(runtime.pressed[button.id]) : false;
-      if (mode === PIN_INPUT_PULLUP) return button ? (pressed ? 0 : 1) : 1;
-      if (button && pressed) return 0;
-      warn({ code: 'floating-input', pin });
-      return 0;
+      const { level, floating } = digitalLevel(parts, runtime, pin);
+      if (floating) warn({ code: 'floating-input', pin });
+      return level;
     },
-    analogRead(pin) {
+    readLevel: (pin) => digitalLevel(parts, runtime, pin).level,
+    pulseIn(pin, level) {
+      const sonar = parts.find((part) => part.type === 'sonar' && part.pins.echo === pin);
+      if (!sonar) {
+        warn({ code: 'no-echo', pin });
+        return 0;
+      }
+      if (!level || !runtime.sonarTriggered[sonar.pins.trig]) return 0;
+      runtime.sonarTriggered[sonar.pins.trig] = false;
+      return Math.round((sonar.distance * 2) / 0.0343);
+    },
+    analogRead(channel) {
+      const pin = channel >= 0 && channel < ANALOG_PINS.length ? ANALOG_PINS[channel] : channel;
       if (!ANALOG_PINS.includes(pin)) {
         warn({ code: 'not-analog', pin });
         return 0;
       }
-      const sensor = parts.find((part) => isSensorType(part.type) && part.pin === pin);
+      const sensor = parts.find((part) => isAnalogPart(part.type) && part.pin === pin);
       if (!sensor) {
         warn({ code: 'no-sensor', pin });
         return 0;
@@ -356,8 +377,30 @@ export function createBoardIO(parts, runtime) {
     },
     serialWrite(text) {
       runtime.serial += String(text);
-      if (runtime.serial.length > 5000) runtime.serial = runtime.serial.slice(-4400);
+      if (runtime.serial.length > 5000) {
+        // Start at a whole line so the plotter never reads half a number.
+        const recent = runtime.serial.slice(-4400);
+        runtime.serial = recent.slice(recent.indexOf('\n') + 1);
+      }
       runtime.serialVersion += 1;
+    },
+    serialInput: () => runtime.serialInput,
+    serialTake(count) {
+      runtime.serialInput = runtime.serialInput.slice(count);
+    },
+    dhtRead(pin) {
+      const sensor = parts.find((part) => part.type === 'dht' && part.pin === pin);
+      if (!sensor) warn({ code: 'no-dht', pin });
+      return sensor || null;
+    },
+    pixelsShow(pin, colors) {
+      if (!parts.some((part) => part.type === 'pixels' && part.pin === pin)) warn({ code: 'no-pixels', pin });
+      runtime.pixels[pin] = colors;
+    },
+    lcdUpdate(address, screen) {
+      if (!parts.some((part) => part.type === 'lcd')) warn({ code: 'no-lcd' });
+      else if (address !== LCD_ADDRESS) warn({ code: 'lcd-address' });
+      else runtime.lcd = screen;
     },
     warn,
   };
@@ -413,6 +456,24 @@ export function computeBoardReadings(parts, runtime, simTime) {
     if (part.type === 'temp') {
       const raw = analogValueForPart(part);
       readings[part.id] = { raw, voltage: 0.5 + 0.01 * part.celsius, celsius: part.celsius };
+      continue;
+    }
+    if (part.type === 'sonar') {
+      readings[part.id] = { distance: part.distance };
+      continue;
+    }
+    if (part.type === 'dht') {
+      readings[part.id] = { celsius: part.celsius, humidity: part.humidity };
+      continue;
+    }
+    if (part.type === 'pixels') {
+      const shown = runtime.pixels[part.pin] || [];
+      const colors = Array.from({ length: PIXEL_COUNT }, (_, i) => `#${(shown[i] || 0).toString(16).padStart(6, '0')}`);
+      readings[part.id] = { colors, count: colors.filter((color) => color !== '#000000').length };
+      continue;
+    }
+    if (part.type === 'lcd') {
+      readings[part.id] = runtime.lcd || { lines: [' '.repeat(16), ' '.repeat(16)], backlight: false };
       continue;
     }
     if (part.type === 'button') {

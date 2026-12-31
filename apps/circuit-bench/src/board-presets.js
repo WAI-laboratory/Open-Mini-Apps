@@ -133,7 +133,7 @@ void setup() {
 
 void loop() {
   int raw = analogRead(KNOB);
-  int angle = round(map(raw, 0, 1023, 0, 180));
+  int angle = map(raw, 0, 1023, 0, 180);
   arm.write(angle);
   Serial.print("Angle: ");
   Serial.println(angle);
@@ -193,9 +193,9 @@ void setup() {
 }
 
 void loop() {
-  int r = round(map(analogRead(A0), 0, 1023, 0, 255));
-  int g = round(map(analogRead(A1), 0, 1023, 0, 255));
-  int b = round(map(analogRead(A2), 0, 1023, 0, 255));
+  int r = map(analogRead(A0), 0, 1023, 0, 255);
+  int g = map(analogRead(A1), 0, 1023, 0, 255);
+  int b = map(analogRead(A2), 0, 1023, 0, 255);
   analogWrite(RED, r);
   analogWrite(GREEN, g);
   analogWrite(BLUE, b);
@@ -236,6 +236,165 @@ void loop() {
   Serial.println(" C");
   digitalWrite(LED, tempC > 30);
   delay(500);
+}
+`,
+  },
+  {
+    id: 'distance',
+    icon: 'sonar',
+    nameKey: 'board.preset.distance.name',
+    chipKey: 'board.preset.distance.chip',
+    descKey: 'board.preset.distance.desc',
+    parts: [
+      { id: 'son1', type: 'sonar', pins: { trig: 7, echo: 8 }, distance: 60 },
+      { id: 'buz1', type: 'buzzer', pin: 3 },
+    ],
+    code: `const int TRIG = 7;
+const int ECHO = 8;
+const int BUZZER = 3;
+
+long readDistance() {
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  return pulseIn(ECHO, HIGH) * 0.0343 / 2;
+}
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  long cm = readDistance();
+  Serial.print("Distance: ");
+  Serial.println(cm);
+  if (cm < 100) {
+    tone(BUZZER, 880, 60);
+  }
+  delay(constrain(cm * 8, 80, 800));
+}
+`,
+  },
+  {
+    id: 'weather',
+    icon: 'lcd',
+    nameKey: 'board.preset.weather.name',
+    chipKey: 'board.preset.weather.chip',
+    descKey: 'board.preset.weather.desc',
+    parts: [
+      { id: 'dht1', type: 'dht', pin: 2, celsius: 24, humidity: 55 },
+      { id: 'lcd1', type: 'lcd', pins: { sda: 18, scl: 19 } },
+    ],
+    code: `#include <DHT.h>
+#include <LiquidCrystal_I2C.h>
+
+#define DHTPIN 2
+
+DHT dht(DHTPIN, DHT22);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  dht.begin();
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop() {
+  float temp = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  lcd.clear();
+  lcd.print("Temp: ");
+  lcd.print(temp, 1);
+  lcd.print(" C");
+  lcd.setCursor(0, 1);
+  lcd.print("Humidity: ");
+  lcd.print(humidity, 0);
+  lcd.print("%");
+  delay(1000);
+}
+`,
+  },
+  {
+    id: 'rainbow',
+    icon: 'pixels',
+    nameKey: 'board.preset.rainbow.name',
+    chipKey: 'board.preset.rainbow.chip',
+    descKey: 'board.preset.rainbow.desc',
+    parts: [
+      { id: 'pix1', type: 'pixels', pin: 6 },
+    ],
+    code: `#include <Adafruit_NeoPixel.h>
+
+const int COUNT = 8;
+Adafruit_NeoPixel strip(COUNT, 6, NEO_GRB + NEO_KHZ800);
+
+const byte COLORS[][3] = {
+  {255, 40, 40}, {255, 140, 0}, {255, 220, 0}, {0, 200, 80},
+  {0, 160, 255}, {70, 70, 255}, {190, 60, 255}
+};
+const int COLOR_COUNT = sizeof(COLORS) / sizeof(COLORS[0]);
+int offset = 0;
+
+void setup() {
+  strip.begin();
+  strip.setBrightness(200);
+}
+
+void loop() {
+  for (int i = 0; i < COUNT; i++) {
+    int c = (i + offset) % COLOR_COUNT;
+    strip.setPixelColor(i, strip.Color(COLORS[c][0], COLORS[c][1], COLORS[c][2]));
+  }
+  strip.show();
+  offset++;
+  delay(150);
+}
+`,
+  },
+  {
+    id: 'serial-led',
+    icon: 'terminal',
+    nameKey: 'board.preset.serial-led.name',
+    chipKey: 'board.preset.serial-led.chip',
+    descKey: 'board.preset.serial-led.desc',
+    parts: [
+      { id: 'led1', type: 'led', pin: 9, color: 'green', resistor: 220 },
+    ],
+    code: `const int LED = 9;
+char mode = '0';
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Send 1, 0 or b");
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == '1' || c == '0' || c == 'b') {
+      mode = c;
+      Serial.print("Mode: ");
+      Serial.println(mode);
+    }
+  }
+
+  switch (mode) {
+    case '1':
+      digitalWrite(LED, HIGH);
+      break;
+    case 'b':
+      digitalWrite(LED, millis() / 250 % 2);
+      break;
+    default:
+      digitalWrite(LED, LOW);
+  }
+  delay(10);
 }
 `,
   },

@@ -28,7 +28,7 @@ document.documentElement.lang = t.locale;
 document.title = t('title');
 const root = document.getElementById('app');
 
-const store = await openStore({ schema: 1, keys: ['circuit', 'custom', 'settings', 'board', 'boardCustom'] });
+const store = await openStore({ schema: 1, keys: ['circuit', 'custom', 'settings', 'board', 'boardCustom', 'boardSketches'] });
 
 const motionQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 let reduceMotion = Boolean(motionQuery && motionQuery.matches);
@@ -46,6 +46,7 @@ const savedCustom = normalizeStored(await store.get('custom'));
 const boardMemory = {
   current: (await store.get('board')) || null,
   custom: (await store.get('boardCustom')) || null,
+  sketches: (await store.get('boardSketches')) || null,
 };
 
 const state = {

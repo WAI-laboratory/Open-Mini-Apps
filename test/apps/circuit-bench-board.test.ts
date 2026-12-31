@@ -57,9 +57,9 @@ const buttonParts = () => cloneParts(getBoardPreset('button').parts);
 
 describe('Board Lab parts and pins', () => {
   test('pin labels and PWM groups match the board layout', () => {
-    expect(DIGITAL_PINS).toEqual([2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(PWM_PINS).toEqual([3, 5, 6, 9]);
-    expect(ANALOG_PINS).toEqual([14, 15, 16, 17]);
+    expect(DIGITAL_PINS).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    expect(PWM_PINS).toEqual([3, 5, 6, 9, 10, 11]);
+    expect(ANALOG_PINS).toEqual([14, 15, 16, 17, 18, 19]);
     expect(pinLabel(9)).toBe('D9');
     expect(pinLabel(14)).toBe('A0');
     expect(pinIsPwm(9)).toBe(true);
@@ -68,14 +68,14 @@ describe('Board Lab parts and pins', () => {
 
   test('createPart chooses sensible free pins and respects limits', () => {
     const parts: any[] = [];
-    for (const type of ['led', 'button', 'pot', 'ldr', 'temp', 'buzzer']) {
+    for (const type of ['led', 'button', 'pot', 'ldr', 'temp', 'buzzer', 'sonar', 'lcd']) {
       const made = createPart(type, parts);
       expect(made.ok).toBe(true);
       if (made.ok) parts.push(made.part);
     }
     expect(parts.length).toBe(BOARD_MAX_PARTS);
     expect(parts.find((p) => p.type === 'led')).toMatchObject({ type: 'led', pin: 9, color: 'red', resistor: 220 });
-    expect(parts.find((p) => p.type === 'button')).toMatchObject({ pin: 2 });
+    expect(parts.find((p) => p.type === 'button')).toMatchObject({ pin: 2, wiring: 'gnd' });
     expect(parts.find((p) => p.type === 'pot')).toMatchObject({ pin: 14, position: 0.5 });
     expect(parts.find((p) => p.type === 'ldr')).toMatchObject({ pin: 15, light: 0.5 });
     expect(parts.find((p) => p.type === 'temp')).toMatchObject({ pin: 16, celsius: 25 });
@@ -89,7 +89,7 @@ describe('Board Lab parts and pins', () => {
     const motor = createPart('motor', [{ id: 'led1', type: 'led', pin: 9, color: 'red', resistor: 220 }]);
     expect(motor.ok).toBe(true);
     if (motor.ok) expect(motor.part).toMatchObject({ type: 'motor', pin: 6 });
-    expect(BOARD_PART_TYPES).toHaveLength(9);
+    expect(BOARD_PART_TYPES).toHaveLength(13);
   });
 
   test('RGB LED needs three free PWM pins', () => {
@@ -100,10 +100,11 @@ describe('Board Lab parts and pins', () => {
       { id: 'a', type: 'led', pin: 9, color: 'red', resistor: 220 },
       { id: 'b', type: 'led', pin: 6, color: 'red', resistor: 220 },
       { id: 'c', type: 'led', pin: 5, color: 'red', resistor: 220 },
+      { id: 'd', type: 'servo', pin: 10 },
     ];
     expect(createPart('rgb', almostFull)).toEqual({ ok: false, error: 'no-pins' });
-    expect(freePins(almostFull, 'rgb')).toEqual([3]);
-    expect(freePins(almostFull, 'led')).toEqual([2, 3, 4, 7, 8]);
+    expect(freePins(almostFull, 'rgb', 'r')).toEqual([3, 11]);
+    expect(freePins(almostFull, 'led')).toEqual([2, 3, 4, 7, 8, 11, 12, 13]);
   });
 
   test('sanitizeBoard drops bad wiring and clamps inputs', () => {
@@ -135,6 +136,23 @@ describe('Board Lab parts and pins', () => {
     expect(sanitizeBoard(null)).toBeNull();
     expect(sanitizeBoard({ code: 1, parts: [] })).toBeNull();
     expect(sanitizeBoard({ code: 'x', parts: [], presetId: 'Bad Id' }).presetId).toBe('custom');
+  });
+
+  test('sanitizeBoard limits the new sensors and keeps the LCD on its pins', () => {
+    const clean = sanitizeBoard({
+      code: '',
+      parts: [
+        { type: 'sonar', pins: { trig: 7, echo: 7 }, distance: 50 }, // one pin for both terminals
+        { type: 'sonar', pins: { trig: 7, echo: 8 }, distance: 9999 },
+        { type: 'dht', pin: 2, celsius: -100, humidity: 'wet' },
+        { type: 'lcd', pins: { sda: 14, scl: 15 } }, // wrong I2C pins
+        { type: 'lcd', pins: { sda: 18, scl: 19 } },
+        { type: 'pixels', pin: 6 },
+      ],
+    });
+    expect(clean.parts.map((part: any) => part.type)).toEqual(['sonar', 'dht', 'lcd', 'pixels']);
+    expect(clean.parts[0].distance).toBe(400);
+    expect(clean.parts[1]).toMatchObject({ celsius: -40, humidity: 50 });
   });
 
   test('resetRuntime and silenceRuntime clear the right state', () => {
@@ -465,8 +483,8 @@ void loop() {
   test('compile errors carry helpful line numbers', () => {
     expect(() => compileSketch('void setup() {}')).toThrow(SketchError);
     expect(() => compileSketch('void setup() {}\n')).toThrow(/Define void loop/);
-    expect(() => compileSketch('void loop() {\n  int xs[3];\n}')).toThrow(/Arrays are not supported/);
-    expect(() => compileSketch('void loop() {\n  switch (1) {}\n}')).toThrow(/not supported/);
+    expect(() => compileSketch('struct P { int x; };\nvoid loop() {}')).toThrow(/"struct" is not supported/);
+    expect(() => compileSketch('void f(int &x) {}\nvoid loop() {}')).toThrow(/Reference parameters/);
     expect(() => compileSketch('void loop() {\n  int x = ;\n}')).toThrow(SketchError);
     expect(() => compileSketch('Servo arm = 5;\nvoid loop() {}')).toThrow(/Declare a Servo/);
     try {
@@ -481,7 +499,7 @@ void loop() {
       startSketch('void loop() {\n  digitalWrite(NOPE, HIGH);\n  delay(10);\n}', []);
       throw new Error('should have thrown');
     } catch (error: any) {
-      expect(error).toBeInstanceOf(SketchRuntimeError);
+      expect(error).toBeInstanceOf(SketchError);
       expect(error.message).toMatch(/Unknown name "NOPE"/);
       expect(error.line).toBe(2);
     }
@@ -489,6 +507,7 @@ void loop() {
       startSketch('void loop() {\n  int x = 1 / 0;\n}', []);
       throw new Error('should have thrown');
     } catch (error: any) {
+      expect(error).toBeInstanceOf(SketchRuntimeError);
       expect(error.message).toMatch(/Division by zero/);
       expect(error.line).toBe(2);
     }
@@ -496,8 +515,8 @@ void loop() {
     expect(() => startSketch('void loop() {\n  break;\n}', [])).toThrow(/break\/continue/);
   });
 
-  test('a while loop without delay is stopped by the step guard', () => {
-    expect(() => startSketch('void loop() {\n  while (true) {\n  }\n}', [])).toThrow(/without delay/);
+  test('a while loop without delay hands the frame back', () => {
+    expect(() => startSketch('void loop() {\n  while (true) {\n  }\n}', [])).not.toThrow();
   });
 
   test('a loop with millis() and no delay still yields between frames', () => {
@@ -514,14 +533,14 @@ void loop() {
     last = millis();
   }
 }`, blinkParts(), runtime);
-    // First loop() call finds millis() == 0 and returns; runSlice yields after 40 loops.
+    // The clock starts at 0, so the first slice ends before the first toggle.
     expect(runtime.outputs[9] ?? 0).toBe(0);
     expect(runtime.serial).toBe('');
     machine.advance(101);
     expect(runtime.outputs[9]).toBe(255);
-    expect(runtime.serial).toBe('101\n');
+    expect(runtime.serial).toBe('100\n');
     machine.advance(150);
-    // millis() is still 150, so the next toggle waits for the next slice.
+    // The next toggle is due at 200 ms.
     expect(runtime.outputs[9]).toBe(255);
     machine.advance(202);
     expect(runtime.outputs[9]).toBe(0);
@@ -530,7 +549,7 @@ void loop() {
 
 describe('Board Lab presets', () => {
   test('every preset has valid pins, compiles, and runs for three seconds without warnings', () => {
-    expect(BOARD_PRESET_IDS).toEqual(['blink', 'button', 'fade', 'night-light', 'knob-servo', 'melody', 'rgb-mixer', 'temp-alarm', 'blank']);
+    expect(BOARD_PRESET_IDS).toEqual(['blink', 'button', 'fade', 'night-light', 'knob-servo', 'melody', 'rgb-mixer', 'temp-alarm', 'distance', 'weather', 'rainbow', 'serial-led', 'blank']);
     expect(DEFAULT_BOARD_PRESET).toBe('blink');
     for (const preset of BOARD_PRESETS) {
       expect(preset.parts.length).toBeLessThanOrEqual(BOARD_MAX_PARTS);
@@ -584,8 +603,8 @@ describe('Board Lab presets', () => {
     runtime = createRuntime();
     machine = createSketchMachine(compileSketch(getBoardPreset('rgb-mixer').code), createBoardIO(parts, runtime));
     machine.start(0);
-    expect(computeBoardReadings(parts, runtime, 0).readings.rgb1.hex).toBe('#cc5926');
-    expect(runtime.serial).toBe('RGB 204, 89, 38\n');
+    expect(computeBoardReadings(parts, runtime, 0).readings.rgb1.hex).toBe('#cb5926');
+    expect(runtime.serial).toBe('RGB 203, 89, 38\n');
 
     // Temperature alarm: 35 °C is above the 30 °C threshold and lights the LED.
     parts = cloneParts(getBoardPreset('temp-alarm').parts);
@@ -616,7 +635,7 @@ describe('Board Lab presets', () => {
         for (const key of [preset.nameKey, preset.chipKey, preset.descKey]) expect(table[key]).toBeTruthy();
       }
       for (const type of BOARD_PART_TYPES) expect(table[`board.part.${type}`]).toBeTruthy();
-      for (const code of ['bad-pin', 'not-output', 'no-pwm', 'floating-input', 'not-analog', 'no-sensor', 'servo-no-attach', 'led-overcurrent']) {
+      for (const code of ['bad-pin', 'not-output', 'no-pwm', 'floating-input', 'not-analog', 'no-sensor', 'servo-no-attach', 'led-overcurrent', 'bad-mode', 'no-echo', 'no-dht', 'no-pixels', 'no-lcd', 'lcd-address']) {
         expect(table[`board.warn.${code}`]).toBeTruthy();
       }
     }

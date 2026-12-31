@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.circuitbench",
   "slug": "circuit-bench",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Circuit Bench",
     "ko": "회로 실험대"
@@ -12,12 +12,12 @@
     "ko": "직류 회로와 아두이노 스타일 보드 실험"
   },
   "description": {
-    "en": "A pocket electronics lab for students, teachers and hobbyists with two modes. Schematic: build DC circuits on a snap-to-grid board with batteries, resistors, LEDs and switches, then probe voltages and watch current flow and warnings update live. Board: a virtual Bench Mini board with D2–D9 (PWM on D3, D5, D6, D9), A0–A3 and a built-in LED, a sketch editor, serial monitor and pin monitor. Add up to six interactive parts — LED, RGB LED, pushbutton, potentiometer, photoresistor, temperature sensor, buzzer, servo or motor — and run nine starter sketches including Blink, Button input, PWM fade, Night light, Knob servo, Melody, RGB mixer and Temp alarm. The Board lab uses a lightweight, original Arduino-style subset (setup/loop, variables, if/for/while, functions, pinMode, digitalRead/Write, analogRead/Write, delay, millis, tone, Serial print/println and Servo attach/write) interpreted on this device; it is not an AVR emulator or C++ compiler. Everything works offline, saves your work locally, and explains its models. For learning and quick experiments, not safety certification.",
-    "ko": "학생, 교사, 전자 공학 입문자를 위한 주머니 속 전자 실험실이에요. 회로도 모드에서는 격자 보드에 전지·저항·LED·스위치로 직류 회로를 만들고, 전압을 프로브하고 전류 흐름과 경고를 실시간으로 확인해요. 보드 모드에는 D2~D9(PWM은 D3, D5, D6, D9), A0~A3, 내장 LED가 있는 가상 Bench Mini 보드와 스케치 편집기, 시리얼 모니터, 핀 모니터가 있어요. LED, RGB LED, 푸시버튼, 가변저항, 광센서, 온도 센서, 부저, 서보 모터, DC 모터 중 최대 6개를 놓고 깜빡이기, 버튼 입력, PWM 페이드, 야간 조명, 손잡이 서보, 멜로디, RGB 믹서, 온도 경보 등 아홉 가지 예제 스케치를 실행해 보세요. 보드 실험실은 이 기기에서 해석하는 독자적인 아두이노 스타일 부분 집합(setup/loop, 변수, if/for/while, 함수, pinMode, digitalRead/Write, analogRead/Write, delay, millis, tone, Serial print/println, Servo attach/write)을 사용해요. AVR 에뮬레이터나 C++ 컴파일러가 아니에요. 모든 기능이 오프라인으로 동작하고 작업을 기기에 저장하며 계산 모델을 설명해요. 학습과 빠른 실험용이며 안전 인증용이 아니에요."
+    "en": "A pocket electronics lab for students, teachers and hobbyists with two modes. Schematic: build DC circuits on a snap-to-grid board with batteries, resistors, LEDs and switches, then probe voltages and watch current flow and warnings update live. Board: paste or write an Arduino-style sketch and run it on a virtual board with the Uno's D2–D13 and A0–A5 pins. Add up to eight interactive parts — LED, RGB LED, pushbutton, potentiometer, photoresistor, TMP36-style and DHT temperature sensors, HC-SR04-style distance sensor, buzzer, servo, DC motor, NeoPixel strip and 16×2 I2C LCD. Type into the serial monitor, graph values in the plotter, watch every pin, and keep up to 20 sketches. Thirteen starter sketches include Blink, Night light, Parking sensor and Weather display. Sketches run in an original interpreter on this device, with Uno-style whole-number math, arrays, switch, String, interrupts and the Servo, DHT, Adafruit_NeoPixel and LiquidCrystal_I2C libraries. It is not an AVR emulator or C++ compiler; structs, classes, pointers and other libraries are not supported. Everything works offline and saves on your device. For learning and quick experiments, not safety certification.",
+    "ko": "학생, 교사, 전자 공학 입문자를 위한 주머니 속 전자 실험실이에요. 회로도 모드에서는 격자 보드에 전지·저항·LED·스위치로 직류 회로를 만들고, 전압을 프로브하고 전류 흐름과 경고를 실시간으로 확인해요. 보드 모드에서는 아두이노 스타일 스케치를 붙여 넣거나 직접 써서 Uno의 D2~D13, A0~A5 핀을 갖춘 가상 보드에서 실행해요. LED, RGB LED, 푸시버튼, 가변저항, 광센서, TMP36 방식 온도 센서, DHT 온습도 센서, HC-SR04 방식 초음파 센서, 부저, 서보 모터, DC 모터, 네오픽셀, 16×2 I2C LCD 중 최대 8개를 놓을 수 있어요. 시리얼 모니터로 글자를 보내고, 값을 그래프로 보고, 모든 핀을 확인하고, 스케치를 20개까지 저장하세요. 깜빡이기, 야간 조명, 주차 센서, 날씨 표시기 등 예제 스케치 13개가 들어 있어요. 스케치는 이 기기의 독자적인 해석기로 실행되며 Uno 방식의 정수 계산, 배열, switch, String, 인터럽트와 Servo, DHT, Adafruit_NeoPixel, LiquidCrystal_I2C 라이브러리를 지원해요. AVR 에뮬레이터나 C++ 컴파일러가 아니며 구조체, 클래스, 포인터와 그 밖의 라이브러리는 지원하지 않아요. 모든 기능이 오프라인으로 동작하고 작업은 기기에 저장돼요. 학습과 빠른 실험용이며 안전 인증용이 아니에요."
   },
   "releaseNotes": {
-    "en": "First release: a DC schematic lab plus an Arduino-style Board lab with sketch editor, serial monitor, pin monitor, nine interactive parts and nine starter sketches.",
-    "ko": "첫 버전: 직류 회로도 실험실과 스케치 편집기, 시리얼 모니터, 핀 모니터, 아홉 가지 부품, 아홉 가지 예제 스케치를 담은 아두이노 스타일 보드 실험실."
+    "en": "The Board lab now runs many more Arduino sketches: whole-number math matches an Uno, and arrays, switch, String, interrupts and accurate delay() timing work. New: pins D10–D13 and A4–A5, serial input and plotter, distance sensor, DHT sensor, NeoPixel strip, 16×2 LCD, four examples, and up to 20 saved sketches. Fixed: editing a second example no longer replaces your saved sketch.",
+    "ko": "보드 실험실에서 훨씬 많은 아두이노 스케치가 돌아가요. 정수 계산이 Uno와 같아졌고 배열, switch, String, 인터럽트, 정확한 delay() 시간을 지원해요. 새 기능: D10~D13과 A4~A5 핀, 시리얼 입력과 그래프, 초음파 센서, 온습도 센서, 네오픽셀, 16×2 LCD, 예제 4개, 스케치 20개 저장. 수정: 다른 예제를 고쳐도 저장한 스케치를 덮어쓰지 않아요."
   },
   "category": "education",
   "tags": [
@@ -59,7 +59,15 @@
     "온도 센서",
     "푸시버튼",
     "모터",
-    "교육"
+    "교육",
+    "ultrasonic",
+    "neopixel",
+    "lcd",
+    "dht",
+    "serial plotter",
+    "초음파 센서",
+    "네오픽셀",
+    "온습도 센서"
   ],
   "icon": {
     "symbol": "cpu",
@@ -76,7 +84,7 @@
   "privacy": {
     "collectsData": false,
     "summary": {
-      "en": "Your circuits, saved custom circuit, current board sketch, saved sketch and display settings stay on this device in the app's own storage. The app makes no network requests; credit links open only if you tap them.",
+      "en": "Your circuits, saved custom circuit, current board sketch, saved sketches and display settings stay on this device in the app's own storage. The app makes no network requests; credit links open only if you tap them.",
       "ko": "회로, 저장된 내 회로, 현재 보드 스케치, 저장된 스케치, 표시 설정은 앱 전용 저장소에만 남아요. 앱은 네트워크 요청을 하지 않고, 출처 링크는 누를 때만 열려요."
     }
   },

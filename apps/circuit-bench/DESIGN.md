@@ -6,7 +6,7 @@ labs:
 - **Schematic** — build and probe steady-state DC circuits on a snap-to-grid
   board with a live nodal solver, animated current, node voltages and warnings.
 - **Board** — an Arduino-style virtual workbench: a Bench Mini board, a sketch
-  editor, a parts tray with nine interactive parts, nine starter sketches, a
+  editor, a parts tray with thirteen interactive parts, thirteen starter sketches, a
   serial monitor, a pin monitor and live part inspectors.
 
 It ships as a packaged web app (`com.sobabear.circuitbench`, slug
@@ -66,19 +66,24 @@ subset is supported.
 
 ```
 apps/circuit-bench/
-  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0
+  miniapp.json          metadata; education, full offline, runtime 1, published 1.0.0, 1.1.0 ready
   icon.svg              original vector mark (central LED node + four traces)
   NOTICE.md             inspiration and license boundary
   DESIGN.md             this document
   screenshots.js        store-screenshot driver (not packaged)
-  screenshots/          seven generated store images (schematic + board)
+  screenshots/          nine generated store images (schematic + board)
   src/index.html        page shell
   src/circuit.js        schematic model, parser, MNA solver, sanitizer
   src/presets.js        six schematic examples + blank board
   src/render.js         schematic Canvas 2D renderer
   src/board.js          Board lab pins, parts, runtime, board I/O, readings
-  src/sketch.js         preprocessor, parser, generator interpreter, machine
-  src/board-presets.js  nine starter sketches + virtual wiring
+  src/sketch.js         generator interpreter and machine
+  src/sketch-parser.js  preprocessor, lexer, parser, static checks
+  src/sketch-values.js  Uno number types, text and arrays
+  src/sketch-libs.js    Serial, Servo, DHT, NeoPixel and LCD APIs
+  src/sketch-library.js saved sketches and the 1.0.0 migration
+  src/serial-plot.js    serial output to plot lines
+  src/board-presets.js  thirteen starter sketches + virtual wiring
   src/board-render.js   workbench Canvas 2D renderer (board, wires, parts)
   src/board-view.js     Board lab DOM, editor, serial, inspector, gestures, RAF
   src/icons.js          inline stroke icon set
@@ -109,82 +114,64 @@ apps/circuit-bench/
 
 ### Board lab
 
-**Board and pins.** Bench Mini board illustrated on canvas: D2–D9 (5 V logic;
-PWM on D3, D5, D6, D9), A0–A3 (10-bit ADC, 0–1023), a built-in L LED on D13
-(also `LED_BUILTIN`), and visual 5V/GND header pads. Pin header shows activity
-glow while running; analog pins glow with sensor readings.
+**Board and pins.** The canvas board has the Arduino Uno pin layout: D2–D13 (5 V logic; PWM on
+D3, D5, D6, D9, D10, D11), A0–A5 (10-bit ADC; `analogRead(0)`–`analogRead(5)` also work), a built-in L
+LED on D13, and visual 5V/GND pads. D0 and D1 are reserved for Serial.
 
-**Parts.** Nine interactive part types in the tray, maximum six per workbench,
-each on exclusive pins (RGB LEDs use three PWM pins):
+**Parts.** Thirteen part types, at most eight on the workbench, each on its own pins. `PART_TERMINALS`
+in `board.js` is the one table for allowed and preferred pins; `PART_INPUTS` is the one table for
+adjustable values, their ranges and defaults.
 
-| Part | Pins | Interaction / model |
+| Part | Pins | Model |
 | --- | --- | --- |
-| LED | D2–D9 | Five colors; series resistor 220 Ω / 330 Ω / 1 kΩ / None (overcurrent warning). Brightness from solved current (20 mA = 100%); PWM average voltage. |
-| RGB LED | three of D3/D5/D6/D9 | Three PWM channels mixed into a hex color; glow and leads colored by channel. |
-| Pushbutton | D2–D9 | Hold on canvas or toggle in inspector; works with `INPUT_PULLUP`; floating `INPUT` warns. |
-| Potentiometer | A0–A3 | Knob slider 0–100%; `analogRead` = round(position × 1023). Drag bar or knob graphic on canvas. |
-| Photoresistor | A0–A3 | Light 0–100%; `analogRead` = round(light × 1023); glow/rays on canvas. |
-| Temp sensor | A0–A3 | −10…50 °C; TMP36-style 0.5 V + 10 mV/°C, 5 V reference, 10-bit ADC. |
-| Buzzer | D2–D9 | `tone(pin, freq[, duration])`, `noTone`, or continuous digital HIGH = 440 Hz. Visual waves; optional Web Audio triangle tone at low gain. |
-| Servo motor | D2–D9 | `Servo name; name.attach(pin); name.write(angle)` (0–180°); arm drawn on canvas. |
-| DC motor | D2–D9 | `analogWrite` duty 0–255 sets speed; non-PWM pins act as on/off with a warning; spinning rotor visual. |
+| LED | digital | Five colors; 220 Ω / 330 Ω / 1 kΩ / no resistor (overcurrent warning). 20 mA = 100% brightness. |
+| RGB LED | three PWM | Three channels mixed into one color. |
+| Pushbutton | digital | Wired to GND (`INPUT_PULLUP`) or to 5V with a pull-down resistor (`INPUT`, HIGH when pressed). |
+| Potentiometer, photoresistor | analog | 0–100% → 0–1023. |
+| Temp sensor | analog | TMP36 style: 0.5 V + 10 mV/°C, 5 V reference. |
+| Distance sensor | two digital | HC-SR04 style: one echo per trigger pulse, `round(cm * 2 / 0.0343)` µs. |
+| DHT sensor | digital | Temperature −40–80 °C and humidity 0–100% through the `DHT` library API. |
+| Buzzer | digital | `tone`/`noTone`, or HIGH = 440 Hz. Optional Web Audio. |
+| Servo motor | digital | `Servo` library API, 0–180°. |
+| DC motor | digital | PWM duty sets speed. |
+| NeoPixel strip | digital | Eight pixels through the `Adafruit_NeoPixel` API; colors appear on `show()`. |
+| LCD 16×2 | A4, A5 | `LiquidCrystal_I2C` API at address 0x27. |
 
-Each part is wired to the board by its pin assignment; the workbench draws
-colored bezier jumper wires from the selected header pads to the part cards.
-Ground/power returns are implicit in this virtual wiring model.
+Ground and power returns are implicit in this virtual wiring model.
 
-**Runtime and I/O.** `createRuntime()` holds pin modes (INPUT / OUTPUT /
-INPUT_PULLUP), PWM outputs, tone records with expiry times, servo attachments
-and angles, serial buffer (capped at 5,000 characters), structured warnings and
-pressed-button state. `createBoardIO(parts, runtime)` implements:
+**Sketch engine.** Four DOM-free modules:
 
-- `pinMode`, `digitalWrite`, `digitalRead`, `analogRead`, `analogWrite`
-- `tone`, `noTone`
-- Servo `attach` / `write` / `detach`
-- serial write
-- structured warnings: `bad-pin`, `not-output`, `no-pwm`, `floating-input`,
-  `not-analog`, `no-sensor`, `servo-no-attach`, `led-overcurrent`, `bad-mode`
+- `sketch-parser.js` — preprocessor (`#define` token substitution, `#ifdef`/`#ifndef`/`#else`),
+  lexer, parser and static checks: unknown names, duplicate declarations, writes to `const` and wrong
+  argument counts are reported before the sketch runs.
+- `sketch-values.js` — integers are plain numbers; floats, chars and arrays are wrapped. Every store
+  goes through `coerce(type, value)`, so 16-bit `int`, 8-bit `byte` and the rest wrap as on an Uno.
+- `sketch-libs.js` — Serial and the four libraries. Hardware effects go through the `io` callbacks.
+- `sketch.js` — tree-walking generator interpreter and the machine.
 
-`computeBoardReadings(parts, runtime, simTime)` converts raw state into per-part
-visual readings and warnings; it never mutates state.
+Supported: one- and two-dimensional arrays, `char[]`, `const char*`, `String` methods, `switch`,
+`do`, bit operations, `static`, `volatile`, `enum`, casts, prototypes, `sizeof`, `pulseIn`,
+`attachInterrupt` on D2/D3. Not supported, with a line-numbered error: `struct`, `class`, pointers,
+reference parameters, templates, function-like macros and other libraries.
 
-**Sketch engine (`sketch.js`).**
+**Time.** The machine keeps its own clock. `advance(now)` runs until that clock reaches `now`, and
+`delay()` continues from its own wake time, so short delays run several times per frame and do not
+drift. A loop pass that does not wait costs 0.05 ms, so `while (millis() - t < 100) {}` ends. After
+8,000 steps the machine hands the frame back and drops the lost time. `poll(now)` runs once per
+frame and calls interrupt functions even while the sketch is in `delay()`.
 
-- Preprocessor: converts `#define NAME value` on the same line to an untyped
-  `const` (preserving line numbers), ignores `#include`/`#pragma`/directives.
-- Lexer/parser: numbers, strings/chars, identifiers, comments; declarations
-  with optional type words; `setup`/`loop`; other functions with parameters and
-  `return`; blocks; `if`/`else`; `while`; `for`; `break`/`continue`;
-  assignments and compound assignments; prefix/postfix `++`/`--`; ternary;
-  `||`, `&&`, comparisons, arithmetic, unary operators; member calls
-  (`Serial.print`, `Servo.write`).
-- Unsupported syntax (arrays, `switch`, `do`, bitwise operators) produces a
-  parser error with a line number rather than failing silently.
-- Interpreter: tree-walking generator functions (`function*`) so `delay(ms)`
-  suspends without blocking the UI. Function calls catch `return`; loops catch
-  `break`/`continue`; recursion depth capped at 48.
-- Machine: `start(now)` runs global declarations, `setup()` and enters `loop()`;
-  `advance(now)` runs until the next `delay`, or until 40 loop iterations per
-  slice (so a no-delay `loop()` still shares the frame). Loop back-edges carry a
-  step checkpoint; 60,000 steps in one slice without a delay raises
-  "This loop runs without delay(). Add delay() or use millis()." instead of
-  freezing the page.
-- Built-ins: `pinMode`, `digitalWrite`, `digitalRead`, `analogRead`,
-  `analogWrite`, `delay`, `millis`, `micros`, `tone`, `noTone`, `min`, `max`,
-  `abs`, `round`, `floor`, `ceil`, `sqrt`, `sq`, `pow`, `constrain`, `map`,
-  `random`, `randomSeed`, `Serial.begin/print/println/available/read/flush`
-  (`print`/`println` support optional `DEC`/`HEX`/`BIN` second argument), and
-  `Servo.attach/write/detach`.
-- Constants: `HIGH`, `LOW`, `INPUT`, `OUTPUT`, `INPUT_PULLUP`, `LED_BUILTIN` (13),
-  `A0`–`A3` (14–17), `DEC`, `HEX`, `BIN`, `PI`, `true`, `false`.
-- Errors: `SketchError` (compile) and `SketchRuntimeError` (runtime) carry a
-  line number; Board lab shows "Line N: message" in the Sketch card.
+Known differences from a real Uno: intermediate results do not overflow (`60 * 1000` is 60000),
+floats are double precision, dividing by zero stops the sketch, and calculation speed differs.
 
-**Starter sketches (9).** Blink, Button input, PWM fade, Night light, Knob
-servo, Buzzer melody, RGB mixer, Temp alarm, Blank sketch. Each pairs code with
-default parts; tapping a chip loads, saves, and auto-runs it. "My sketch" keeps
-the last edited sketch/wiring when switching away; the header Reset button
-restores the active example and reruns it.
+**Starter sketches (13).** Blink, Button, Fade, Night light, Knob servo, Melody, RGB mixer, Temp
+alarm, Parking sensor, Weather LCD, NeoPixel, Serial LED, Blank. Tapping a chip loads and runs it.
+
+**Saved sketches.** `sketch-library.js` keeps up to 20 under `boardSketches`. Leaving an edited
+example saves it as a new entry; nothing is overwritten. The first run brings over the single sketch
+1.0.0 kept in `boardCustom` and leaves the old key alone. Delete offers Undo.
+
+**Serial.** The monitor sends one line (with `\n`) to `Serial.read()` and friends. The plotter
+(`serial-plot.js`) graphs up to four series from the newest 200 lines.
 
 **Board UI flow.**
 
@@ -215,7 +202,7 @@ active tone frequency; it ramps down and stops on silence, pause, reset, error,
 pause/resume, leaving Board mode, or page hide. Audio failures are swallowed.
 
 **Persistence.** `openStore({ schema: 1, keys: ['circuit', 'custom', 'settings',
-'board', 'boardCustom'] })` stores the schematic state, schematic snapshot,
+'board', 'boardCustom', 'boardSketches'] })` stores the schematic state, schematic snapshot,
 shared settings (`showVoltages`, `animate`, `mode`, `boardSound`), current board
 sketch/wiring and custom board snapshot. Board code is capped at 20,000
 characters. `sanitizeBoard()` drops invalid parts, duplicate/used pins, wrong
@@ -225,7 +212,12 @@ positions and the current board are persisted without marking the example as
 
 ## 4. Testing and measurements
 
-Executed in this environment:
+**1.1.0.** Unit tests: `circuit-bench*.test.ts` (schematic, board, 78 Arduino acceptance cases, saved
+sketches, plotter). Browser tests: `MINIAPPS_BROWSER=1 npx jest test/apps/circuit-bench.browser.test.ts`
+covers opening 1.0.0 data, saved sketches and undo, serial input, the plotter, error lines, and every
+new part at 320 and 390 px. Package: 99 KB, 23 files.
+
+**1.0.0**, as recorded at release:
 
 - `npx jest test/apps/circuit-bench.test.ts test/apps/circuit-bench-board.test.ts --runInBand`:
   **49 tests passed** (24 schematic + 25 board).
@@ -273,18 +265,16 @@ Executed in this environment:
 
 ## 5. Limitations
 
-- **Not an AVR emulator / C++ compiler.** Board lab interprets an Arduino-style
-  subset. Libraries beyond the built-ins (`Servo`, `Serial` methods) are not
-  supported; there are no arrays, classes/structs, pointers, `switch`, `do`,
-  bitwise operators, interrupts, timers, EEPROM, I²C/SPI, LCD, 7-segment or
-  NeoPixel parts.
-- **Numeric behaviour.** All numbers are JavaScript double precision; `int`
-  declarations do not truncate and integer division stays fractional. Use
-  `round()`/`floor()` in sketches. `micros()` is derived from simulated
-  milliseconds. `Serial.read()` currently returns −1.
+- **Not an AVR emulator / C++ compiler.** Board lab interprets an Arduino-style subset. There are no
+  structs, classes, pointers, reference parameters or function-like macros, and no libraries beyond
+  Servo, DHT, Adafruit_NeoPixel and LiquidCrystal_I2C. Hardware timers, EEPROM and SPI are missing.
+- **Numeric behaviour.** Stored integers wrap as on an Uno; intermediate results do not. Floats are
+  double precision.
+- **Fast multiplexing.** The canvas shows the state at each frame, so software PWM or a multiplexed
+  display flickers instead of blending.
 - **Virtual wiring.** Parts connect to the board by pin assignment and the
   workbench draws the jumper wires; 5V/GND returns are implicit rather than
-  free-form breadboard routing. Pins are exclusive between parts. Maximum six
+  free-form breadboard routing. Pins are exclusive between parts. Maximum eight
   parts.
 - **Sensors.** Photoresistor, temperature and potentiometer values are sliders,
   not physics simulations; the temperature sensor follows a TMP36-style curve.

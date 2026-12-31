@@ -122,5 +122,39 @@ module.exports = {
         await scrollTo(page, '.cb-sketch-card', 12);
       },
     },
+    {
+      name: '8-board-weather-light',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await openBoard(page);
+        await clickBoardPreset(page, 'weather');
+        await wait(400);
+        await scrollBoardWorkbench(page);
+      },
+    },
+    {
+      name: '9-board-plotter-dark',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await openBoard(page);
+        await clickBoardPreset(page, 'distance');
+        await page.evaluate(() => document.querySelectorAll('.cb-serial-view button')[1].click());
+        // Move the object so the graph has a shape.
+        for (const distance of [70, 85, 95, 80, 55, 35, 20, 15, 25, 45]) {
+          await page.evaluate((fraction) => {
+            const canvas = document.querySelector('.cb-board-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const at = (x) => ({ pointerId: 1, bubbles: true, pointerType: 'touch', clientX: rect.left + (x / 360) * rect.width, clientY: rect.top + (215 / 516) * rect.height });
+            canvas.dispatchEvent(new PointerEvent('pointerdown', at(30)));
+            canvas.dispatchEvent(new PointerEvent('pointermove', at(72 + fraction * 96)));
+            canvas.dispatchEvent(new PointerEvent('pointerup', at(72 + fraction * 96)));
+          }, distance / 400);
+          await wait(320);
+        }
+        await scrollTo(page, '.cb-serial-card', 12);
+      },
+    },
   ],
 };

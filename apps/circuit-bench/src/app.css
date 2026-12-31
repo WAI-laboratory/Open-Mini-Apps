@@ -876,7 +876,7 @@ button:not(:disabled) {
 .cb-board-canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 360 / 430;
+  aspect-ratio: 360 / 516;
   touch-action: pan-y;
   cursor: pointer;
   user-select: none;
@@ -1006,6 +1006,85 @@ button:not(:disabled) {
   color: rgba(191, 239, 229, 0.56);
   font-family: inherit;
   font-size: 0.78rem;
+}
+
+.cb-serial-view {
+  margin-bottom: 8px;
+}
+.cb-serial-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cb-serial-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.cb-serial-form :disabled {
+  opacity: 0.5;
+}
+.cb-plot {
+  padding: 8px;
+  border-radius: 10px;
+  background: #0d1a21;
+}
+.cb-plot-canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+.cb-plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-height: 18px;
+  margin-top: 6px;
+  color: #bfefe5;
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+.cb-plot-key {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.cb-plot-key::before {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: #5eead4;
+  vertical-align: middle;
+  content: '';
+}
+.cb-plot-key-1::before {
+  background: #ffc857;
+}
+.cb-plot-key-2::before {
+  background: #ff8a7a;
+}
+.cb-plot-key-3::before {
+  background: #a9b8ff;
+}
+.cb-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+}
+.cb-error-go {
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
 /* Inspector & pin monitor */

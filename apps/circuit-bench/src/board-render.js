@@ -1,12 +1,12 @@
 /**
  * Canvas renderer for Board Lab's workbench: the virtual board, jumper wires,
- * six part slots and live part visuals. Drawing only; it never mutates state.
+ * eight part slots and live part visuals. Drawing only; it never mutates state.
  */
 import { LED_COLORS, formatSI } from './circuit.js';
-import { BOARD_MAX_PARTS, TEMP_MAX, TEMP_MIN, pinLabel } from './board.js';
+import { ANALOG_PINS, BOARD_MAX_PARTS, DIGITAL_PINS, PART_INPUTS, isAnalogPart, partPins, pinLabel } from './board.js';
 
 export const BOARD_VIEW_W = 360;
-export const BOARD_VIEW_H = 430;
+export const BOARD_VIEW_H = 516;
 
 const SLOT_LEFT = 10;
 const SLOT_TOP = 176;
@@ -18,25 +18,16 @@ const TAU = Math.PI * 2;
 const SANS = '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif';
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
+// Digital pins use the bare numbers printed on a real board.
 const PINS = [
-  { pin: 2, label: 'D2', kind: 'digital' },
-  { pin: 3, label: 'D3', kind: 'digital' },
-  { pin: 4, label: 'D4', kind: 'digital' },
-  { pin: 5, label: 'D5', kind: 'digital' },
-  { pin: 6, label: 'D6', kind: 'digital' },
-  { pin: 7, label: 'D7', kind: 'digital' },
-  { pin: 8, label: 'D8', kind: 'digital' },
-  { pin: 9, label: 'D9', kind: 'digital' },
-  { pin: 14, label: 'A0', kind: 'analog' },
-  { pin: 15, label: 'A1', kind: 'analog' },
-  { pin: 16, label: 'A2', kind: 'analog' },
-  { pin: 17, label: 'A3', kind: 'analog' },
+  ...DIGITAL_PINS.map((pin) => ({ pin, label: String(pin), kind: 'digital' })),
+  ...ANALOG_PINS.map((pin) => ({ pin, label: pinLabel(pin), kind: 'analog' })),
   { pin: null, label: '5V', kind: 'power' },
   { pin: null, label: 'GND', kind: 'ground' },
 ];
 
-const PIN_X0 = 24;
-const PIN_STEP = 24;
+const PIN_X0 = 17.5;
+const PIN_STEP = 17.1;
 const PIN_Y = 124;
 
 const PIN_COLORS = {
@@ -118,10 +109,12 @@ function pinIndexOf(pin) {
 }
 
 function pinActivity(pin, parts, runtime, readings, builtin) {
-  if (pin === 13) return builtin ? builtin.level : 0;
+  if (pin === 13 && builtin && builtin.level > 0) return builtin.level;
   if (!Number.isInteger(pin)) return 0;
   if (pin >= 14) {
-    const sensor = parts.find((part) => part.pin === pin && ['pot', 'ldr', 'temp'].includes(part.type));
+    const lcd = parts.find((part) => part.type === 'lcd' && partPins(part).some((entry) => entry.pin === pin));
+    if (lcd) return readings[lcd.id] && readings[lcd.id].backlight ? 0.6 : 0;
+    const sensor = parts.find((part) => part.pin === pin && isAnalogPart(part.type));
     if (!sensor) return 0;
     const reading = readings[sensor.id];
     return reading ? Math.min(1, (reading.value ?? reading.raw ?? 0) / 1023) : 0;
@@ -260,7 +253,7 @@ function drawBoard(ctx, model) {
       ctx.arc(x, PIN_Y, 15, 0, TAU);
       ctx.fill();
     }
-    text(ctx, entry.label, x, 110, `700 7px ${MONO}`, PIN_COLORS[entry.kind], 'center');
+    text(ctx, entry.label, x, 110, `700 ${entry.label.length > 2 ? 7.4 : 8.8}px ${MONO}`, PIN_COLORS[entry.kind], 'center');
     const padFill = entry.kind === 'power' ? '#f0b7a9' : entry.kind === 'ground' ? '#c3cdd1' : '#E8C46A';
     fillRound(ctx, x - 5.5, PIN_Y - 5.5, 11, 11, 2.5, padFill, 'rgba(8, 19, 25, 0.55)', 1);
     ctx.beginPath();
@@ -271,14 +264,13 @@ function drawBoard(ctx, model) {
 }
 
 function wireDestination(part, terminalIndex, terminalCount, rect) {
-  const offsets = terminalCount === 3 ? [-22, 0, 22] : [0];
-  return { x: rect.x + rect.w / 2 + offsets[terminalIndex], y: rect.y + 2 };
+  return { x: rect.x + rect.w / 2 + (terminalIndex - (terminalCount - 1) / 2) * 22, y: rect.y + 2 };
 }
 
 function wireColor(part, terminal) {
   if (part.type === 'rgb') return terminal === 'r' ? '#FF7A6E' : terminal === 'g' ? '#5EE07A' : '#6AA9FF';
-  if (part.type === 'pot' || part.type === 'ldr' || part.type === 'temp') return '#6FD9C8';
-  if (part.type === 'servo' || part.type === 'motor') return '#FFB020';
+  if (PART_INPUTS[part.type]) return '#6FD9C8';
+  if (part.type === 'servo' || part.type === 'motor' || part.type === 'pixels') return '#FFB020';
   return '#E7C36B';
 }
 
@@ -288,9 +280,7 @@ function drawWires(ctx, model) {
   ctx.lineCap = 'round';
   parts.forEach((part, slotIndex) => {
     const rect = slotRect(slotIndex);
-    const terminals = part.type === 'rgb'
-      ? [{ terminal: 'r', pin: part.pins.r }, { terminal: 'g', pin: part.pins.g }, { terminal: 'b', pin: part.pins.b }]
-      : [{ terminal: 'pin', pin: part.pin }];
+    const terminals = partPins(part);
     terminals.forEach((entry, terminalIndex) => {
       const index = pinIndexOf(entry.pin);
       if (index < 0) return;
@@ -302,6 +292,8 @@ function drawWires(ctx, model) {
       if (part.type === 'led') activity = readings[part.id] ? readings[part.id].brightness : 0;
       if (part.type === 'motor') activity = readings[part.id] ? readings[part.id].speed : 0;
       if (part.type === 'buzzer') activity = readings[part.id] && readings[part.id].active ? 1 : 0;
+      if (part.type === 'pixels') activity = readings[part.id] ? readings[part.id].count / 8 : 0;
+      if (part.type === 'sonar' || part.type === 'dht') activity = 0.4;
       if (part.type === 'servo') activity = readings[part.id] && readings[part.id].attached ? 0.55 : 0;
       const color = wireColor(part, entry.terminal);
       const alpha = 0.36 + Math.min(1, activity) * 0.46;
@@ -479,8 +471,13 @@ function drawLdrGraphic(ctx, part, gx, gy) {
   ctx.globalAlpha = 1;
 }
 
+function inputFraction(part) {
+  const [input] = PART_INPUTS[part.type];
+  return (part[input.key] - input.min) / (input.max - input.min);
+}
+
 function drawTempGraphic(ctx, part, gx, gy) {
-  const fraction = Math.min(1, Math.max(0, (part.celsius - TEMP_MIN) / (TEMP_MAX - TEMP_MIN)));
+  const fraction = Math.min(1, Math.max(0, inputFraction(part)));
   const color = part.celsius > 30 ? '#FF8A5B' : part.celsius > 15 ? '#FFD166' : '#6FD9C8';
   ctx.lineCap = 'round';
   ctx.fillStyle = '#15262e';
@@ -607,6 +604,59 @@ function drawMotorGraphic(ctx, reading, gx, gy, time, reduceMotion) {
   ctx.fill();
 }
 
+function drawSonarGraphic(ctx, gx, gy) {
+  fillRound(ctx, gx - 23, gy - 12, 46, 24, 4, '#1d4f7a', 'rgba(220, 231, 234, 0.5)', 1.2);
+  for (const x of [gx - 12, gx + 12]) {
+    ctx.beginPath();
+    ctx.arc(x, gy, 8.5, 0, TAU);
+    ctx.fillStyle = '#c3cdd1';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x, gy, 5.5, 0, TAU);
+    ctx.fillStyle = '#26333b';
+    ctx.fill();
+  }
+}
+
+function drawDhtGraphic(ctx, gx, gy) {
+  fillRound(ctx, gx - 13, gy - 19, 26, 36, 4, '#e8eef0', 'rgba(220, 231, 234, 0.6)', 1.2);
+  ctx.fillStyle = '#7c919b';
+  for (let row = 0; row < 5; row += 1) {
+    for (let col = 0; col < 3; col += 1) ctx.fillRect(gx - 9 + col * 6.5, gy - 14 + row * 5.6, 5, 2.6);
+  }
+}
+
+function drawPixelsGraphic(ctx, reading, rect) {
+  const step = (rect.w - 28) / 7;
+  reading.colors.forEach((color, index) => {
+    const x = rect.x + 14 + index * step;
+    const y = rect.y + 56;
+    const lit = color !== '#000000';
+    if (lit) drawGlow(ctx, x, y, 14, color, 0.8);
+    fillRound(ctx, x - 7, y - 7, 14, 14, 3, '#e8eef0', null);
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, TAU);
+    ctx.fillStyle = lit ? color : '#31424b';
+    ctx.fill();
+  });
+}
+
+function drawLcdGraphic(ctx, reading, rect) {
+  const x = rect.x + 7;
+  const w = rect.w - 14;
+  fillRound(ctx, x, rect.y + 23, w, 46, 5, reading.backlight ? '#2f6fd0' : '#1a2f4d', 'rgba(220, 231, 234, 0.4)', 1.2);
+  const cell = (w - 8) / 16;
+  reading.lines.forEach((line, row) => {
+    for (let col = 0; col < 16; col += 1) {
+      const cx = x + 4 + col * cell;
+      const cy = rect.y + 27 + row * 19.5;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+      ctx.fillRect(cx + 0.4, cy, cell - 0.8, 18);
+      text(ctx, line[col], cx + cell / 2, cy + 9.5, `700 13px ${MONO}`, reading.backlight ? '#FFFFFF' : 'rgba(220, 231, 234, 0.35)', 'center');
+    }
+  });
+}
+
 function partLines(part, reading, t) {
   if (part.type === 'led') {
     const resistor = Number(part.resistor) > 0 ? formatSI(part.resistor, 'Ω') : t('board.noResistor');
@@ -626,6 +676,9 @@ function partLines(part, reading, t) {
   if (part.type === 'ldr') {
     return [pinLabel(part.pin), `${Math.round(part.light * 100)}% · ${reading ? reading.value : 0}`];
   }
+  if (part.type === 'sonar') return [`T ${pinLabel(part.pins.trig)} · E ${pinLabel(part.pins.echo)}`, `${part.distance} cm`];
+  if (part.type === 'dht') return [pinLabel(part.pin), `${part.celsius.toFixed(1)} °C · ${part.humidity}%`];
+  if (part.type === 'lcd') return ['A4 · A5 · 0x27', ''];
   if (part.type === 'temp') {
     return [pinLabel(part.pin), `${Math.round(part.celsius)} °C · ${reading ? reading.raw : 0}`];
   }
@@ -653,6 +706,14 @@ function drawPartSlot(ctx, model, part, index) {
   fillRound(ctx, rect.x, rect.y, rect.w, rect.h, 12, selected ? 'rgba(31, 38, 36, 0.92)' : 'rgba(10, 22, 29, 0.88)', selected ? '#FFB020' : 'rgba(220, 231, 234, 0.14)', selected ? 1.7 : 1.1);
   ctx.restore();
 
+  // The LCD and the light strip use the whole card, with their name and pins on one line.
+  if (part.type === 'lcd' || part.type === 'pixels') {
+    text(ctx, t(`board.part.${part.type}`), rect.x + 10, rect.y + 13, `700 10px ${SANS}`, selected ? '#FFE2AC' : '#F2F7F8');
+    text(ctx, partLines(part, reading, t)[0], rect.x + rect.w - 10, rect.y + 13, `600 8.2px ${MONO}`, '#9DB4BD', 'right');
+    if (reading) (part.type === 'lcd' ? drawLcdGraphic : drawPixelsGraphic)(ctx, reading, rect);
+    return;
+  }
+
   const gx = rect.x + 34;
   const gy = rect.y + 38;
   if (part.type === 'led') drawLedGraphic(ctx, part, reading, gx, gy);
@@ -661,6 +722,8 @@ function drawPartSlot(ctx, model, part, index) {
   else if (part.type === 'pot') drawPotGraphic(ctx, part, gx, gy, '#6FD9C8');
   else if (part.type === 'ldr') drawLdrGraphic(ctx, part, gx, gy);
   else if (part.type === 'temp') drawTempGraphic(ctx, part, gx, gy);
+  else if (part.type === 'sonar') drawSonarGraphic(ctx, gx, gy - 4);
+  else if (part.type === 'dht') drawDhtGraphic(ctx, gx, gy);
   else if (part.type === 'buzzer') drawBuzzerGraphic(ctx, reading, gx, gy, time);
   else if (part.type === 'servo') drawServoGraphic(ctx, reading, gx, gy);
   else if (part.type === 'motor') drawMotorGraphic(ctx, reading, gx, gy, time, reduceMotion);
@@ -668,11 +731,11 @@ function drawPartSlot(ctx, model, part, index) {
   const [line1, line2] = partLines(part, reading, t);
   text(ctx, t(`board.part.${part.type}`), rect.x + 62, rect.y + 20, `700 10px ${SANS}`, selected ? '#FFE2AC' : '#F2F7F8');
   text(ctx, line1, rect.x + 62, rect.y + 37, `600 8.2px ${MONO}`, '#9DB4BD');
-  const active = Boolean(reading && (reading.lit || reading.pressed || reading.active || (reading.attached && part.type === 'servo') || (reading.speed > 0.01) || part.type === 'pot' || part.type === 'ldr' || part.type === 'temp'));
+  const active = Boolean(reading && (reading.lit || reading.pressed || reading.active || (reading.attached && part.type === 'servo') || (reading.speed > 0.01) || PART_INPUTS[part.type]));
   text(ctx, line2, rect.x + 62, rect.y + 53, `700 8.4px ${MONO}`, active ? '#FFD27A' : '#C9D8DD');
 
-  if (part.type === 'pot' || part.type === 'ldr' || part.type === 'temp') {
-    const fraction = part.type === 'pot' ? part.position : part.type === 'ldr' ? part.light : (part.celsius - TEMP_MIN) / (TEMP_MAX - TEMP_MIN);
+  if (PART_INPUTS[part.type]) {
+    const fraction = inputFraction(part);
     const barX = rect.x + 62;
     const barY = rect.y + 64;
     const barW = rect.w - 72;
