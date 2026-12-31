@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Map Quiz">
+  <defs>
+    <clipPath id="globe">
+      <circle cx="60" cy="60" r="36"/>
+    </clipPath>
+  </defs>
+  <rect width="120" height="120" rx="27" fill="#0f766e"/>
+  <circle cx="60" cy="60" r="36" fill="#ccfbf1"/>
+  <g clip-path="url(#globe)" fill="none" stroke="#0f766e" stroke-width="1.6" opacity="0.22">
+    <ellipse cx="60" cy="60" rx="16" ry="36"/>
+    <path d="M24 60h72M29 43h62M29 77h62"/>
+  </g>
+  <g clip-path="url(#globe)" fill="#0f766e">
+    <path d="M52 39l8-4 8 3 3 6-5 3-4-3-6 4-5-2z"/>
+    <path d="M57 54l10-2 5 5-2 12-7 10-6-3 1-11-6-5z"/>
+  </g>
+  <circle cx="70" cy="45" r="6.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2.4"/>
+</svg>

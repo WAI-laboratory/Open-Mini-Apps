@@ -2,16 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.golden-hour",
   "slug": "golden-hour",
-  "version": "1.1.0",
-  "name": { "en": "Golden Hour", "ko": "골든아워" },
-  "subtitle": { "en": "Sun, light and moon planner for photos", "ko": "사진가를 위한 해·빛·달 플래너" },
+  "version": "1.1.1",
+  "name": {
+    "en": "Golden Hour",
+    "ko": "골든아워",
+    "ja": "ゴールデンアワー",
+    "zh-Hans": "黄金时段",
+    "zh-Hant": "黃金時段",
+    "fr": "Heure d'or",
+    "es": "Hora Dorada",
+    "pt-BR": "Hora Dourada",
+    "ru": "Золотой час",
+    "nl": "Gouden Uur",
+    "ar": "الساعة الذهبية"
+  },
+  "subtitle": {
+    "en": "Sun, light and moon planner for photos",
+    "ko": "사진가를 위한 해·빛·달 플래너",
+    "ja": "太陽、光、月の写真用プランナー",
+    "zh-Hans": "太阳、光线和月亮照片规划器",
+    "zh-Hant": "太陽、光線和月亮照片規劃器",
+    "fr": "Planificateur de soleil, de lumière et de lune pour les photos",
+    "es": "Planificador de sol, luz y luna para fotos.",
+    "pt-BR": "Planejador de sol, luz e lua para fotos",
+    "ru": "Планировщик Солнца, Света и Луны для фотографий",
+    "nl": "Zon-, licht- en maanplanner voor foto's",
+    "ar": "مخطط الشمس والضوء والقمر للصور"
+  },
   "description": {
     "en": "For photographers, travelers and creators planning a shoot: see when golden hour and blue hour start at any place and date, where the sun rises and sets on a map, and how the light changes through the day with a time slider. It also shows twilight, solar noon, daylight, a seven-day schedule, the moon's phase, rise, set and direction, and short tips for each kind of light. Use your location, get a reminder before a golden or blue hour, and point the compass at the sun. Everything is calculated on the device, so it works offline, including city search; it doesn't predict weather.",
-    "ko": "촬영을 계획하는 사진가, 여행자, 크리에이터를 위한 앱입니다. 원하는 장소와 날짜의 골든아워와 블루아워 시작 시각, 지도 위 일출·일몰 방향, 시간 슬라이더로 하루 동안 바뀌는 빛을 확인하세요. 박명, 남중, 낮 길이, 7일 일정, 달의 위상·월출·월몰·방향과 빛에 맞는 짧은 촬영 팁도 보여줘요. 현재 위치를 쓰고, 골든아워·블루아워 전에 알림을 받고, 나침반으로 해의 방향을 확인할 수 있어요. 모든 계산은 기기에서 이뤄져 도시 검색까지 오프라인에서 동작하며, 날씨는 예측하지 않아요."
+    "ko": "촬영을 계획하는 사진가, 여행자, 크리에이터를 위한 앱입니다. 원하는 장소와 날짜의 골든아워와 블루아워 시작 시각, 지도 위 일출·일몰 방향, 시간 슬라이더로 하루 동안 바뀌는 빛을 확인하세요. 박명, 남중, 낮 길이, 7일 일정, 달의 위상·월출·월몰·방향과 빛에 맞는 짧은 촬영 팁도 보여줘요. 현재 위치를 쓰고, 골든아워·블루아워 전에 알림을 받고, 나침반으로 해의 방향을 확인할 수 있어요. 모든 계산은 기기에서 이뤄져 도시 검색까지 오프라인에서 동작하며, 날씨는 예측하지 않아요.",
+    "ja": "撮影を計画している写真家、旅行者、クリエイター向け: 任意の場所と日付でゴールデン アワーとブルー アワーがいつ始まるか、地図上で太陽が昇る場所と沈む場所、タイム スライダーで 1 日を通して光がどのように変化するかを確認できます。また、夕暮れ、太陽の正午、日中、7 日間のスケジュール、月の満ち欠け、日の出、日の入り、方角、および光の種類ごとの簡単なヒントも表示されます。現在地を使用し、ゴールデンアワーまたはブルーアワーの前にリマインダーを受け取り、コンパスを太陽に向けます。すべてがデバイス上で計算されるため、都市検索も含めてオフラインで動作します。天気を予測するものではありません。",
+    "zh-Hans": "对于计划拍摄的摄影师、旅行者和创作者：查看任意地点和日期的黄金时段和蓝色时段的开始时间、太阳在地图上的升起和落下位置，以及使用时间滑块在一天中光线如何变化。它还显示黄昏、太阳正午、白天、七天时间表、月相、升起、落下和方向，以及每种光线的简短提示。使用您的位置，在黄金时间或蓝色时间之前收到提醒，并将指南针指向太阳。一切都在设备上计算，因此可以离线工作，包括城市搜索；它不能预测天气。",
+    "zh-Hant": "對於計劃拍攝的攝影師、旅行者和創作者：查看任意地點和日期的黃金時段和藍色時段的開始時間、太陽在地圖上的升起和落下位置，以及使用時間滑塊在一天中光線如何變化。它還顯示黃昏、太陽正午、白天、七天時間表、月相、升起、落下和方向，以及每種光線的簡短提示。使用您的位置，在黃金時間或藍色時間之前收到提醒，並將指南針指向太陽。一切都在設備上計算，因此可以離線工作，包括城市搜尋；它不能預測天氣。",
+    "fr": "Pour les photographes, les voyageurs et les créateurs planifiant une séance photo : voyez quand l'heure d'or et l'heure bleue commencent à n'importe quel endroit et à n'importe quelle date, où le soleil se lève et se couche sur une carte, et comment la lumière change au cours de la journée avec un curseur temporel. Il indique également le crépuscule, le midi solaire, la lumière du jour, un programme sur sept jours, la phase, le lever, le coucher et la direction de la lune, ainsi que de courts conseils pour chaque type de lumière. Utilisez votre position, recevez un rappel avant une heure dorée ou bleue et pointez la boussole vers le soleil. Tout est calculé sur l'appareil, donc cela fonctionne hors ligne, y compris la recherche de villes ; il ne prédit pas la météo.",
+    "es": "Para fotógrafos, viajeros y creadores que planean una sesión fotográfica: vea cuándo comienzan la hora dorada y la hora azul en cualquier lugar y fecha, dónde sale y se pone el sol en un mapa y cómo cambia la luz a lo largo del día con un control deslizante de tiempo. También muestra el crepúsculo, el mediodía solar, la luz del día, un horario de siete días, la fase, salida, puesta y dirección de la luna, y breves consejos para cada tipo de luz. Utilice su ubicación, reciba un recordatorio antes de una hora dorada o azul y apunte la brújula hacia el sol. Todo se calcula en el dispositivo, por lo que funciona sin conexión, incluida la búsqueda de ciudades; no predice el clima.",
+    "pt-BR": "Para fotógrafos, viajantes e criadores que planejam uma sessão fotográfica: veja quando a hora dourada e a hora azul começam em qualquer lugar e data, onde o sol nasce e se põe em um mapa e como a luz muda ao longo do dia com um controle deslizante de tempo. Também mostra crepúsculo, meio-dia solar, luz do dia, programação de sete dias, fase, nascer, pôr e direção da lua, além de dicas curtas para cada tipo de luz. Use sua localização, receba um lembrete antes de uma hora dourada ou azul e aponte a bússola para o sol. Tudo é calculado no aparelho, por isso funciona offline, inclusive busca por cidades; não prevê o tempo.",
+    "ru": "Для фотографов, путешественников и авторов, планирующих съемку: посмотрите, когда начинается золотой час и синий час в любом месте и дате, где солнце встает и заходит на карте, а также как свет меняется в течение дня с помощью ползунка времени. Он также показывает сумерки, солнечный полдень, дневной свет, семидневное расписание, фазу, восход, заход и направление луны, а также краткие советы для каждого вида освещения. Используйте свое местоположение, получите напоминание перед золотым или синим часом и направьте компас на солнце. Все рассчитано на устройстве, поэтому работает в автономном режиме, включая поиск по городу; он не предсказывает погоду.",
+    "nl": "Voor fotografen, reizigers en makers die een shoot plannen: bekijk op een kaart wanneer het gouden uur en het blauwe uur beginnen, waar de zon opkomt en ondergaat en hoe het licht gedurende de dag verandert met een tijdschuifregelaar. Het toont ook schemering, zonnemiddag, daglicht, een zevendaags schema, de fase van de maan, opkomst, ondergang en richting, en korte tips voor elk soort licht. Gebruik uw locatie, ontvang een herinnering vóór een gouden of blauw uur en richt het kompas op de zon. Alles wordt op het toestel berekend, waardoor het ook offline werkt, inclusief zoeken op stad; het voorspelt geen weer.",
+    "ar": "بالنسبة للمصورين والمسافرين والمبدعين الذين يخططون للتصوير: شاهد متى تبدأ الساعة الذهبية والساعة الزرقاء في أي مكان وتاريخ، وأين تشرق الشمس وتغرب على الخريطة، وكيف يتغير الضوء خلال اليوم باستخدام شريط تمرير الوقت. كما يُظهر أيضًا الشفق، والظهيرة الشمسية، وضوء النهار، وجدولًا زمنيًا لسبعة أيام، ومرحلة القمر، وشروقه، وغروبه، واتجاهه، ونصائح قصيرة لكل نوع من أنواع الضوء. استخدم موقعك، واحصل على تذكير قبل الساعة الذهبية أو الزرقاء، ووجه البوصلة نحو الشمس. يتم حساب كل شيء على الجهاز، لذلك فهو يعمل دون اتصال بالإنترنت، بما في ذلك البحث عن المدينة؛ لا يتنبأ بالطقس."
   },
   "releaseNotes": {
-    "en": "First release: golden and blue hour, the sun's path on a map, a solar timeline, moon phase and a seven-day schedule, all offline. Use your location, set a reminder before a golden or blue hour, and point the sun compass at the light. Web builds get a calendar file instead of a notification.",
-    "ko": "첫 버전: 골든아워와 블루아워, 지도 위 해의 경로, 하루 빛 타임라인, 달의 위상, 7일 일정. 모두 오프라인에서 동작해요. 현재 위치 사용, 골든아워·블루아워 전 알림, 해 나침반까지 담았어요. 웹에서는 알림 대신 캘린더 파일을 받을 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -41,22 +83,43 @@
     "나침반",
     "골든아워 알림"
   ],
-  "icon": { "symbol": "sun.horizon.fill", "tint": "#C2621C" },
+  "icon": {
+    "symbol": "sun.horizon.fill",
+    "tint": "#C2621C"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
   "runtime": 5,
-  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
   "minimumHostVersion": "8.15.0",
-  "hostVersions": { "openminiapp-android": "1.4.0" },
+  "hostVersions": {
+    "openminiapp-android": "1.4.0"
+  },
   "network": [],
-  "permissions": ["location.current", "notifications.schedule", "sensors.watch"],
+  "permissions": [
+    "location.current",
+    "notifications.schedule",
+    "sensors.watch"
+  ],
   "ageRating": "4+",
   "privacy": {
     "collectsData": false,
     "summary": {
       "en": "No account, ads, tracking or network requests. Your location is read only when you tap Use my location, is used on this device to calculate times, and is never sent anywhere. Reminders are scheduled on this device. The compass reads the phone's heading only while the app is on screen. Saved locations and settings stay on this device.",
-      "ko": "계정, 광고, 추적, 네트워크 요청이 없습니다. 위치는 '현재 위치 사용'을 탭할 때만 읽어 이 기기에서 시각 계산에만 쓰며 어디로도 보내지 않습니다. 알림은 이 기기에서 예약되고, 나침반은 앱이 화면에 떠 있는 동안에만 휴대폰의 방향을 읽습니다. 저장한 위치와 설정은 이 기기에만 남습니다."
+      "ko": "계정, 광고, 추적, 네트워크 요청이 없습니다. 위치는 '현재 위치 사용'을 탭할 때만 읽어 이 기기에서 시각 계산에만 쓰며 어디로도 보내지 않습니다. 알림은 이 기기에서 예약되고, 나침반은 앱이 화면에 떠 있는 동안에만 휴대폰의 방향을 읽습니다. 저장한 위치와 설정은 이 기기에만 남습니다.",
+      "ja": "アカウント、広告、追跡、ネットワーク リクエストはありません。あなたの位置情報は、[位置情報を使用] をタップした場合にのみ読み取られ、このデバイスで時間の計算に使用され、どこにも送信されることはありません。このデバイスではリマインダーがスケジュールされています。コンパスは、アプリが画面に表示されている間のみ、携帯電話の方向を読み取ります。保存された場所と設定はこのデバイスに残ります。",
+      "zh-Hans": "没有帐户、广告、跟踪或网络请求。当您点按“使用我的位置”时，您的位置信息将被只读，并在此设备上用于计算时间，并且绝不会发送到任何地方。此设备上已安排提醒。仅当应用程序在屏幕上时，指南针才会读取手机的航向。保存的位置和设置保留在此设备上。",
+      "zh-Hant": "沒有帳戶、廣告、追蹤或網路請求。當您點擊「使用我的位置」時，您的位置資訊將被只讀，並在此裝置上用於計算時間，並且絕不會發送到任何地方。此設備上已安排提醒。只有當應用程式在螢幕上時，指南針才會讀取手機的航向。儲存的位置和設定保留在此裝置上。",
+      "fr": "Pas de compte, de publicité, de suivi ou de demande de réseau. Votre position est lue uniquement lorsque vous appuyez sur Utiliser ma position, est utilisée sur cet appareil pour calculer les heures et n'est jamais envoyée nulle part. Des rappels sont programmés sur cet appareil. La boussole lit le cap du téléphone uniquement lorsque l'application est à l'écran. Les emplacements et paramètres enregistrés restent sur cet appareil.",
+      "es": "Sin cuentas, anuncios, seguimiento o solicitudes de red. Tu ubicación se lee solo cuando tocas Usar mi ubicación, se usa en este dispositivo para calcular tiempos y nunca se envía a ninguna parte. Los recordatorios están programados en este dispositivo. La brújula lee el rumbo del teléfono solo mientras la aplicación está en la pantalla. Las ubicaciones y configuraciones guardadas permanecen en este dispositivo.",
+      "pt-BR": "Nenhuma conta, anúncios, rastreamento ou solicitações de rede. Sua localização é somente lida quando você toca em Usar minha localização, é usada neste dispositivo para calcular horários e nunca é enviada para lugar nenhum. Os lembretes estão programados neste dispositivo. A bússola lê a direção do telefone apenas enquanto o aplicativo está na tela. Os locais e configurações salvos permanecem neste dispositivo.",
+      "ru": "Никакой учетной записи, рекламы, отслеживания или сетевых запросов. Ваше местоположение считывается только тогда, когда вы нажимаете «Использовать мое местоположение», используется на этом устройстве для расчета времени и никогда никуда не отправляется. Напоминания запланированы на этом устройстве. Компас считывает направление телефона только тогда, когда приложение отображается на экране. Сохраненные местоположения и настройки останутся на этом устройстве.",
+      "nl": "Geen account-, advertenties-, tracking- of netwerkverzoeken. Uw locatie wordt alleen gelezen als u op Gebruik mijn locatie tikt, wordt op dit apparaat gebruikt om tijden te berekenen en wordt nooit ergens naartoe verzonden. Op dit apparaat worden herinneringen gepland. Het kompas leest de koers van de telefoon alleen als de app op het scherm staat. Opgeslagen locaties en instellingen blijven op dit apparaat staan.",
+      "ar": "لا يوجد حساب أو إعلانات أو تتبع أو طلبات الشبكة. تتم قراءة موقعك فقط عند النقر فوق استخدام موقعي، ويتم استخدامه على هذا الجهاز لحساب الأوقات، ولا يتم إرساله إلى أي مكان أبدًا. تمت جدولة التذكيرات على هذا الجهاز. تقرأ البوصلة عنوان الهاتف فقط أثناء وجود التطبيق على الشاشة. تظل المواقع والإعدادات المحفوظة على هذا الجهاز."
     }
   },
   "status": "published"

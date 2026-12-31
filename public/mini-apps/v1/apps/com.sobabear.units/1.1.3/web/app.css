@@ -1,0 +1,74 @@
+:root {
+  --accent: #0f8a7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #3cc8b4;
+    --on-accent: #00201c;
+  }
+}
+
+.converter .mk-field {
+  margin-top: 0;
+}
+.converter .mk-select {
+  margin-bottom: 4px;
+}
+.value-input {
+  font-size: max(20px, 1.4rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.swap-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 2px;
+}
+.swap-row .mk-icon-button {
+  background: var(--surface-2);
+  font-size: 1.3rem;
+}
+.star[aria-pressed='true'] {
+  color: #e0a800;
+}
+.result {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  font-size: max(22px, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.result.placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.rates-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 4px 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.fav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  padding: 0;
+}

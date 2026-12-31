@@ -1,0 +1,28 @@
+:root {
+  --accent: #2563eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #6ea8ff;
+    --on-accent: #001a40;
+  }
+}
+
+.tool {
+  margin-top: 4px;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+.kv .mk-row-title {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.ula {
+  display: block;
+  padding: 18px 12px;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

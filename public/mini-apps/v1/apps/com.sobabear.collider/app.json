@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.collider",
   "slug": "collider",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Collider Tycoon",
-    "ko": "콜라이더 타이쿤"
+    "ko": "콜라이더 타이쿤",
+    "ja": "コライダータイクーン",
+    "zh-Hans": "对撞机大亨",
+    "zh-Hant": "對撞機大亨",
+    "fr": "Magnat du collisionneur",
+    "es": "Magnate del colisionador",
+    "pt-BR": "Magnata do Colisor",
+    "ru": "Коллайдер Тайкун",
+    "nl": "Collider-tycoon",
+    "ar": "قطب المصادم"
   },
   "subtitle": {
     "en": "Run a particle lab in this idle game",
-    "ko": "입자 연구소를 운영하는 방치형 게임"
+    "ko": "입자 연구소를 운영하는 방치형 게임",
+    "ja": "このアイドル ゲームでパーティクル ラボを実行します",
+    "zh-Hans": "在这款闲置游戏中运行粒子实验室",
+    "zh-Hant": "在這款閒置遊戲中運行粒子實驗室",
+    "fr": "Dirigez un laboratoire de particules dans ce jeu inactif",
+    "es": "Dirige un laboratorio de partículas en este juego inactivo",
+    "pt-BR": "Administre um laboratório de partículas neste jogo inativo",
+    "ru": "Запустите лабораторию частиц в этой простой игре",
+    "nl": "Run een deeltjeslab in dit inactieve spel",
+    "ar": "قم بتشغيل معمل الجسيمات في هذه اللعبة الخاملة"
   },
   "description": {
     "en": "Tap a particle detector to collect data, then use it to rediscover the Standard Model: CP violation, the J/ψ, the top quark and finally the Higgs boson. Discoveries earn reputation, reputation brings in funding, and funding hires students, postdocs and Nobel laureates who collect data for you. Every discovery opens a short article about the real physics and the people behind it, with more to read as you research further. Good for curious kids, students and anyone who liked physics class. No ads, works offline. Based on Particle Clicker, made at CERN Webfest 2014 (MIT License).",
-    "ko": "입자 검출기를 눌러 데이터를 모으고, 그 데이터로 표준 모형을 다시 발견해 보세요. CP 대칭성 깨짐, J/ψ, 꼭대기 쿼크, 마지막으로 힉스 보손까지. 발견하면 명성이 오르고, 명성은 연구비를 가져오고, 연구비로 석사생, 박사후연구원, 노벨상 수상자를 뽑으면 대신 데이터를 모아 줘요. 발견할 때마다 실제 물리와 과학자 이야기를 담은 짧은 글이 열리고, 더 연구할수록 더 많이 읽을 수 있어요. 호기심 많은 아이, 학생, 물리를 좋아했던 누구에게나 좋아요. 광고 없이 오프라인으로 동작해요. CERN Webfest 2014에서 만든 Particle Clicker(MIT 라이선스)를 바탕으로 했어요."
+    "ko": "입자 검출기를 눌러 데이터를 모으고, 그 데이터로 표준 모형을 다시 발견해 보세요. CP 대칭성 깨짐, J/ψ, 꼭대기 쿼크, 마지막으로 힉스 보손까지. 발견하면 명성이 오르고, 명성은 연구비를 가져오고, 연구비로 석사생, 박사후연구원, 노벨상 수상자를 뽑으면 대신 데이터를 모아 줘요. 발견할 때마다 실제 물리와 과학자 이야기를 담은 짧은 글이 열리고, 더 연구할수록 더 많이 읽을 수 있어요. 호기심 많은 아이, 학생, 물리를 좋아했던 누구에게나 좋아요. 광고 없이 오프라인으로 동작해요. CERN Webfest 2014에서 만든 Particle Clicker(MIT 라이선스)를 바탕으로 했어요.",
+    "ja": "粒子検出器をタップしてデータを収集し、それを使用して標準モデル (CP 違反、J/ψ、トップ クォーク、そして最後にヒッグス粒子) を再検出します。発見は評判を獲得し、評判が資金をもたらし、資金によってデータを収集してくれる学生、ポスドク、ノーベル賞受賞者を雇用します。発見ごとに、実際の物理学とその背後にある人々に関する短い記事が表示され、さらに調査を進めるとさらに読むことができます。好奇心旺盛な子供、学生、物理の授業が好きな人には最適です。広告はなく、オフラインでも動作します。 CERN Webfest 2014 で作成された Particle Clicker に基づいています (MIT ライセンス)。",
+    "zh-Hans": "点击粒子探测器来收集数据，然后用它来重新发现标准模型：CP 破坏、J/ψ、顶夸克，最后是希格斯玻色子。发现赢得声誉，声誉带来资金，资金雇佣学生、博士后和诺贝尔奖获得者为你收集数据。每一项发现都会打开一篇关于真实物理学及其背后的人的短文，随着您进一步研究，还有更多内容可供阅读。适合好奇的孩子、学生和任何喜欢物理课的人。无广告，离线工作。基于 Particle Clicker，在 CERN Webfest 2014 上制作（MIT 许可证）。",
+    "zh-Hant": "點擊粒子探測器來收集數據，然後用它來重新發現標準模型：CP 破壞、J/ψ、頂夸克，最後是希格斯玻色子。發現贏得聲譽，聲譽帶來資金，資金僱用學生、博士後和諾貝爾獎得主為你收集數據。每一項發現都會打開一篇關於真實物理學及其背後的人的短文，隨著您進一步研究，還有更多內容可供閱讀。適合好奇的孩子、學生和任何喜歡物理課的人。無廣告，離線工作。基於 Particle Clicker，在 CERN Webfest 2014 上製作（MIT 授權）。",
+    "fr": "Appuyez sur un détecteur de particules pour collecter des données, puis utilisez-le pour redécouvrir le modèle standard : la violation de CP, le J/ψ, le quark top et enfin le boson de Higgs. Les découvertes gagnent en réputation, la réputation rapporte des financements, et les financements embauchent des étudiants, des postdoctorants et des lauréats du prix Nobel qui collectent des données pour vous. Chaque découverte ouvre un court article sur la physique réelle et les personnes qui la sous-tendent, avec d'autres informations à lire au fur et à mesure de vos recherches. Idéal pour les enfants curieux, les étudiants et tous ceux qui aiment les cours de physique. Aucune publicité, fonctionne hors ligne. Basé sur Particle Clicker, réalisé au CERN Webfest 2014 (licence MIT).",
+    "es": "Toque un detector de partículas para recopilar datos, luego utilícelo para redescubrir el modelo estándar: violación CP, el J/ψ, el quark top y finalmente el bosón de Higgs. Los descubrimientos ganan reputación, la reputación genera financiación y la financiación contrata estudiantes, postdoctorados y premios Nobel que recopilan datos para usted. Cada descubrimiento abre un breve artículo sobre la física real y las personas detrás de ella, con más información para leer a medida que investigas más. Bueno para niños curiosos, estudiantes y cualquiera a quien le guste la clase de física. Sin anuncios, funciona sin conexión. Basado en Particle Clicker, realizado en CERN Webfest 2014 (Licencia MIT).",
+    "pt-BR": "Toque em um detector de partículas para coletar dados e, em seguida, use-o para redescobrir o Modelo Padrão: violação de CP, o J/ψ, o quark top e, finalmente, o bóson de Higgs. As descobertas ganham reputação, a reputação traz financiamento e o financiamento contrata estudantes, pós-doutorandos e ganhadores do Nobel que coletam dados para você. Cada descoberta abre um pequeno artigo sobre a física real e as pessoas por trás dela, com mais para ler à medida que você pesquisa mais. Bom para crianças curiosas, estudantes e quem gostou das aulas de física. Sem anúncios, funciona offline. Baseado no Particle Clicker, feito no CERN Webfest 2014 (Licença MIT).",
+    "ru": "Коснитесь детектора частиц, чтобы собрать данные, а затем используйте его, чтобы заново открыть Стандартную модель: нарушение CP, J/ψ, топ-кварк и, наконец, бозон Хиггса. Открытия зарабатывают репутацию, репутация приносит финансирование, а финансирование нанимает студентов, постдоков и нобелевских лауреатов, которые собирают для вас данные. Каждое открытие открывает короткую статью о реальной физике и людях, стоящих за ней, и по мере дальнейшего исследования вы сможете прочитать еще больше. Подходит для любознательных детей, студентов и всех, кто любит уроки физики. Нет рекламы, работает оффлайн. На основе Particle Clicker, созданного на CERN Webfest 2014 (лицензия MIT).",
+    "nl": "Tik op een deeltjesdetector om gegevens te verzamelen en gebruik deze vervolgens om het standaardmodel te herontdekken: CP-schending, de J/ψ, de top-quark en ten slotte het Higgs-deeltje. Ontdekkingen verdienen reputatie, reputatie levert geld op, en geld levert studenten, postdocs en Nobelprijswinnaars op die gegevens voor u verzamelen. Elke ontdekking opent een kort artikel over de echte natuurkunde en de mensen erachter, en meer om te lezen terwijl je verder onderzoek doet. Goed voor nieuwsgierige kinderen, studenten en iedereen die van natuurkundelessen houdt. Geen advertenties, werkt offline. Gebaseerd op Particle Clicker, gemaakt op CERN Webfest 2014 (MIT-licentie).",
+    "ar": "اضغط على كاشف الجسيمات لجمع البيانات، ثم استخدمه لإعادة اكتشاف النموذج القياسي: انتهاك CP، وJ/ψ، والكوارك العلوي، وأخيرًا بوزون هيغز. تكسب الاكتشافات السمعة، والسمعة تجلب التمويل، ويوظف التمويل الطلاب وباحثي ما بعد الدكتوراه والحائزين على جائزة نوبل الذين يجمعون البيانات نيابةً عنك. يفتح كل اكتشاف مقالًا قصيرًا عن الفيزياء الحقيقية والأشخاص الذين يقفون وراءها، مع المزيد لقراءته أثناء إجراء المزيد من البحث. جيد للأطفال الفضوليين والطلاب وأي شخص يحب دروس الفيزياء. لا توجد إعلانات، ويعمل حاليا. استنادًا إلى Particle Clicker، الذي تم إجراؤه في CERN Webfest 2014 (ترخيص MIT)."
   },
   "releaseNotes": {
-    "en": "Track data toward your first discovery and see when research is ready.",
-    "ko": "첫 연구에 필요한 데이터와 연구를 시작할 시점을 알려 줘요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -49,12 +85,12 @@
   "icon": {
     "symbol": "burst.fill",
     "tint": "#4F46E5",
-    "url": "apps/com.sobabear.collider/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.collider/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.collider/1.0.2/screenshots/1-research.webp",
-    "apps/com.sobabear.collider/1.0.2/screenshots/2-article.webp",
-    "apps/com.sobabear.collider/1.0.2/screenshots/3-hire.webp"
+    "apps/com.sobabear.collider/1.0.3/screenshots/1-research.webp",
+    "apps/com.sobabear.collider/1.0.3/screenshots/2-article.webp",
+    "apps/com.sobabear.collider/1.0.3/screenshots/3-hire.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -68,17 +104,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your lab and progress are stored only on this device. The app makes no network requests; links to Wikipedia open only when you tap them.",
-      "ko": "연구소와 진행 상황은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고, 위키백과 링크는 누를 때만 열려요."
+      "ko": "연구소와 진행 상황은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고, 위키백과 링크는 누를 때만 열려요.",
+      "ja": "ラボと進行状況はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。 Wikipedia へのリンクは、タップした場合にのみ開きます。",
+      "zh-Hans": "您的实验和进度仅存储在此设备上。该应用程序不发出网络请求；维基百科的链接仅在您点击时打开。",
+      "zh-Hant": "您的實驗和進度僅儲存在此裝置上。該應用程式不會發出網路請求；維基百科的連結僅在您點擊時開啟。",
+      "fr": "Votre laboratoire et vos progrès sont stockés uniquement sur cet appareil. L'application n'effectue aucune requête réseau ; les liens vers Wikipédia ne s'ouvrent que lorsque vous appuyez dessus.",
+      "es": "Su laboratorio y su progreso se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red; Los enlaces a Wikipedia se abren sólo cuando los tocas.",
+      "pt-BR": "Seu laboratório e progresso são armazenados somente neste dispositivo. O aplicativo não faz solicitações de rede; links para a Wikipedia abrem apenas quando você toca neles.",
+      "ru": "Ваша лаборатория и прогресс хранятся только на этом устройстве. Приложение не отправляет сетевые запросы; ссылки на Википедию открываются только при нажатии на них.",
+      "nl": "Je lab en voortgang worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken; koppelingen naar Wikipedia worden alleen geopend als u erop tikt.",
+      "ar": "يتم تخزين مختبرك وتقدمك على هذا الجهاز فقط. لا يقدم التطبيق أي طلبات للشبكة؛ يتم فتح الروابط إلى ويكيبيديا فقط عند النقر عليها."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.collider/1.0.2/package.zip",
-    "size": 74056,
-    "sha256": "e0b84584664fb65719e94ab181b8928a1a12c3c1b0915c60d332ea3eb0824172",
-    "unpackedSize": 167696,
+    "url": "apps/com.sobabear.collider/1.0.3/package.zip",
+    "size": 146257,
+    "sha256": "caff37dd01d97159f520b3b1b3b96e609868adc4f54c5fcb9bba150c27df4c29",
+    "unpackedSize": 456910,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.collider/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.collider/1.0.3/web/index.html"
 }

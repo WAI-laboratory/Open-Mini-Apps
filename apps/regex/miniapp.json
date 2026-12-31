@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.regex",
   "slug": "regex",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Regex Lab",
-    "ko": "정규식 실험실"
+    "ko": "정규식 실험실",
+    "ja": "正規表現ラボ",
+    "zh-Hans": "正则表达式实验室",
+    "zh-Hant": "正規表示式實驗室",
+    "fr": "Labo Regex",
+    "es": "Lab Regex",
+    "pt-BR": "Laboratório Regex",
+    "ru": "Regex Lab",
+    "nl": "Regex Lab",
+    "ar": "مختبر ريجكس"
   },
   "subtitle": {
     "en": "Test patterns, matches and replacements",
-    "ko": "패턴·매치·치환 테스트"
+    "ko": "패턴·매치·치환 테스트",
+    "ja": "テストパターン、一致および置換",
+    "zh-Hans": "测试模式、匹配和替换",
+    "zh-Hant": "測試模式、匹配和替換",
+    "fr": "Modèles de test, correspondances et remplacements",
+    "es": "Patrones de prueba, coincidencias y reemplazos.",
+    "pt-BR": "Padrões de teste, correspondências e substituições",
+    "ru": "Тестовые шаблоны, совпадения и замены",
+    "nl": "Testpatronen, overeenkomsten en vervangingen",
+    "ar": "أنماط الاختبار والمطابقات والبدائل"
   },
   "description": {
     "en": "Test JavaScript regular expressions against your own text: see matches, capture groups, named groups and a replacement preview. A concise cheat sheet and examples help you build patterns, while input caps and a backtracking warning keep the page responsive. Nothing is uploaded or saved; works offline.",
-    "ko": "JavaScript 정규식을 직접 만든 텍스트에 적용해 매치, 캡처 그룹, 이름 있는 그룹, 치환 결과를 확인하세요. 간단한 치트 시트와 예제로 패턴을 만들 수 있고, 입력 제한과 백트래킹 경고로 화면이 멈추지 않게 했어요. 업로드하거나 저장하지 않으며 오프라인에서 동작해요."
+    "ko": "JavaScript 정규식을 직접 만든 텍스트에 적용해 매치, 캡처 그룹, 이름 있는 그룹, 치환 결과를 확인하세요. 간단한 치트 시트와 예제로 패턴을 만들 수 있고, 입력 제한과 백트래킹 경고로 화면이 멈추지 않게 했어요. 업로드하거나 저장하지 않으며 오프라인에서 동작해요.",
+    "ja": "独自のテキストに対して JavaScript 正規表現をテストします。一致、キャプチャ グループ、名前付きグループ、置換プレビューを確認します。簡潔なチートシートと例はパターンの構築に役立ち、入力キャップとバックトラッキング警告によりページの応答性が維持されます。何もアップロードまたは保存されません。オフラインでも動作します。",
+    "zh-Hans": "针对您自己的文本测试 JavaScript 正则表达式：查看匹配、捕获组、命名组和替换预览。简洁的备忘单和示例可帮助您构建模式，而输入上限和回溯警告可保持页面的响应能力。未上传或保存任何内容；离线工作。",
+    "zh-Hant": "針對您自己的文字測試 JavaScript 正規表示式：查看匹配、捕獲群組、命名群組和替換預覽。簡潔的備忘單和範例可協助您建立模式，而輸入上限和回溯警告可保持頁面的回應能力。未上傳或儲存任何內容；離線工作。",
+    "fr": "Testez les expressions régulières JavaScript par rapport à votre propre texte : consultez les correspondances, capturez des groupes, des groupes nommés et un aperçu de remplacement. Une aide-mémoire concise et des exemples vous aident à créer des modèles, tandis que les limites de saisie et un avertissement de retour en arrière maintiennent la page réactive. Rien n'est téléchargé ou enregistré ; fonctionne hors ligne.",
+    "es": "Pruebe expresiones regulares de JavaScript con su propio texto: vea coincidencias, capture grupos, grupos con nombre y una vista previa de reemplazo. Una hoja de referencia concisa y ejemplos le ayudarán a crear patrones, mientras que las mayúsculas de entrada y una advertencia de retroceso mantienen la página receptiva. No se carga ni guarda nada; funciona sin conexión.",
+    "pt-BR": "Teste expressões regulares JavaScript em seu próprio texto: veja correspondências, grupos de captura, grupos nomeados e uma visualização de substituição. Uma folha de dicas concisa e exemplos ajudam a criar padrões, enquanto os limites de entrada e um aviso de retrocesso mantêm a página responsiva. Nada é carregado ou salvo; funciona off-line.",
+    "ru": "Протестируйте регулярные выражения JavaScript на основе собственного текста: просмотрите совпадения, группы захвата, именованные группы и предварительный просмотр замены. Краткая шпаргалка и примеры помогут вам создавать шаблоны, а ограничения ввода и предупреждение об возврате обеспечивают отзывчивость страницы. Ничего не загружается и не сохраняется; работает в автономном режиме.",
+    "nl": "Test JavaScript-reguliere expressies met uw eigen tekst: bekijk overeenkomsten, leg groepen vast, benoemde groepen en een vervangend voorbeeld. Een beknopt spiekbriefje en voorbeelden helpen u bij het bouwen van patronen, terwijl invoerlimieten en een backtracking-waarschuwing ervoor zorgen dat de pagina responsief blijft. Er wordt niets geüpload of opgeslagen; werkt offline.",
+    "ar": "اختبر تعبيرات JavaScript العادية مقابل النص الخاص بك: شاهد التطابقات، والتقاط المجموعات، والمجموعات المسماة ومعاينة الاستبدال. تساعدك ورقة الغش الموجزة والأمثلة على بناء الأنماط، بينما تحافظ الأحرف الكبيرة وتحذير التراجع على استجابة الصفحة. لا يتم تحميل أو حفظ أي شيء؛ يعمل حاليا."
   },
   "releaseNotes": {
-    "en": "Five more starting patterns: phone, IPv4, slug, version and ZIP code.",
-    "ko": "전화번호, IPv4, 슬러그, 버전, 우편번호 예제를 추가했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -47,7 +83,16 @@
     "collectsData": false,
     "summary": {
       "en": "The pattern and test text stay on this device. Nothing is uploaded or saved.",
-      "ko": "패턴과 테스트 텍스트는 이 기기에만 있어요. 업로드하거나 저장하지 않아요."
+      "ko": "패턴과 테스트 텍스트는 이 기기에만 있어요. 업로드하거나 저장하지 않아요.",
+      "ja": "パターンとテスト テキストはこのデバイスに残ります。何もアップロードまたは保存されません。",
+      "zh-Hans": "图案和测试文本保留在此设备上。没有上传或保存任何内容。",
+      "zh-Hant": "圖案和測試文字保留在此裝置上。沒有上傳或儲存任何內容。",
+      "fr": "Le modèle et le texte du test restent sur cet appareil. Rien n'est téléchargé ou enregistré.",
+      "es": "El patrón y el texto de prueba permanecen en este dispositivo. No se carga ni guarda nada.",
+      "pt-BR": "O padrão e o texto de teste permanecem neste dispositivo. Nada é carregado ou salvo.",
+      "ru": "Шаблон и тестовый текст останутся на этом устройстве. Ничего не загружается и не сохраняется.",
+      "nl": "Het patroon en de testtekst blijven op dit apparaat staan. Er wordt niets geüpload of opgeslagen.",
+      "ar": "يبقى النمط ونص الاختبار على هذا الجهاز. لا يتم تحميل أو حفظ أي شيء."
     }
   },
   "status": "published"

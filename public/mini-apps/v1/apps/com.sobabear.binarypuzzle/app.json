@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.binarypuzzle",
   "slug": "binary-puzzle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Binary Puzzle",
-    "ko": "이진 퍼즐"
+    "ko": "이진 퍼즐",
+    "ja": "バイナリパズル",
+    "zh-Hans": "二元拼图",
+    "zh-Hant": "二元拼圖",
+    "fr": "Puzzle binaire",
+    "es": "Rompecabezas binario",
+    "pt-BR": "Quebra-cabeça Binário",
+    "ru": "Бинарная головоломка",
+    "nl": "Binaire puzzel",
+    "ar": "لغز ثنائي"
   },
   "subtitle": {
     "en": "Fill the grid with two colors, no three in a row",
-    "ko": "두 색으로 채우는 논리 퍼즐"
+    "ko": "두 색으로 채우는 논리 퍼즐",
+    "ja": "グリッドを 2 色で塗りつぶします (3 色続けてはいけません)",
+    "zh-Hans": "用两种颜色填充网格，不能连续使用三种颜色",
+    "zh-Hant": "用兩種顏色填滿網格，不能連續使用三種顏色",
+    "fr": "Remplissez la grille avec deux couleurs, pas trois à la suite",
+    "es": "Llena la cuadrícula con dos colores, no tres seguidos",
+    "pt-BR": "Preencha a grade com duas cores, não três seguidas",
+    "ru": "Заполните сетку двумя цветами, а не тремя подряд.",
+    "nl": "Vul het raster met twee kleuren, geen drie op een rij",
+    "ar": "املأ الشبكة بلونين، وليس ثلاثة ألوان متتالية"
   },
   "description": {
     "en": "A quiet logic puzzle for a coffee break or a commute. Fill each grid with two colors so no three match in a row, every row and column stays balanced, and no two lines repeat. Choose an easy 6 × 6, medium 8 × 8, or hard 10 × 10 board; undo, take a hint, and keep your best times on your device. Works fully offline with no account or ads.",
-    "ko": "잠깐의 여유나 이동 중에 즐기는 조용한 논리 퍼즐이에요. 같은 색이 가로나 세로로 셋 이어지지 않게, 각 행과 열의 두 색 개수를 같게, 같은 행과 열이 겹치지 않게 격자를 채워요. 쉬운 6 × 6, 보통 8 × 8, 어려운 10 × 10 중에서 골라 되돌리기와 힌트로 풀고, 최고 기록은 기기에 저장돼요. 계정도 광고도 없이 오프라인에서 모두 동작해요."
+    "ko": "잠깐의 여유나 이동 중에 즐기는 조용한 논리 퍼즐이에요. 같은 색이 가로나 세로로 셋 이어지지 않게, 각 행과 열의 두 색 개수를 같게, 같은 행과 열이 겹치지 않게 격자를 채워요. 쉬운 6 × 6, 보통 8 × 8, 어려운 10 × 10 중에서 골라 되돌리기와 힌트로 풀고, 최고 기록은 기기에 저장돼요. 계정도 광고도 없이 오프라인에서 모두 동작해요.",
+    "ja": "コーヒーブレイクや通勤時にぴったりの静かな論理パズルです。各グリッドを 2 色で塗りつぶします。そうすることで、行内に 3 つが一致せず、すべての行と列のバランスが保たれ、2 つの線が繰り返されなくなります。イージー 6 × 6、ミディアム 8 × 8、またはハード 10 × 10 ボードを選択します。元に戻したり、ヒントを参考にしたりして、デバイス上でベストタイムを維持してください。アカウントや広告なしで完全にオフラインで動作します。",
+    "zh-Hans": "适合喝咖啡休息或通勤时安静的逻辑谜题。用两种颜色填充每个网格，这样一行中就不会出现三个匹配的颜色，每行和每列都保持平衡，并且没有两行重复。选择简单的 6 × 6、中等的 8 × 8 或困难的 10 × 10 板；撤消、获取提示并在您的设备上保留您的最佳时光。完全离线工作，没有帐户或广告。",
+    "zh-Hant": "適合喝咖啡休息或通勤時安靜的邏輯謎題。用兩種顏色填滿每個網格，這樣一行中就不會出現三個匹配的顏色，每行和每列都保持平衡，並且沒有兩行重複。選擇簡單的 6 × 6、中等的 8 × 8 或困難的 10 × 10 板；撤消、獲取提示並在您的設備上保留您的最佳時光。完全離線工作，沒有帳戶或廣告。",
+    "fr": "Un casse-tête logique et silencieux pour une pause-café ou un trajet. Remplissez chaque grille avec deux couleurs afin qu'aucune ligne ne corresponde à trois, que chaque ligne et colonne reste équilibrée et qu'aucune ligne ne se répète. Choisissez une planche facile 6 × 6, moyenne 8 × 8 ou dure 10 × 10 ; annulez, écoutez un indice et conservez vos meilleurs temps sur votre appareil. Fonctionne entièrement hors ligne, sans compte ni publicité.",
+    "es": "Un acertijo de lógica tranquilo para tomar un café o viajar al trabajo. Llene cada cuadrícula con dos colores para que no coincidan tres en una fila, cada fila y columna permanezca equilibrada y no se repitan dos líneas. Elija un tablero fácil de 6 × 6, mediano de 8 × 8 o duro de 10 × 10; Deshacer, seguir una pista y conservar tus mejores tiempos en tu dispositivo. Funciona completamente sin conexión, sin cuenta ni anuncios.",
+    "pt-BR": "Um quebra-cabeça lógico silencioso para uma pausa para o café ou para o trabalho. Preencha cada grade com duas cores para que não haja três correspondências seguidas, cada linha e coluna permaneçam equilibradas e nenhuma linha se repita. Escolha um tabuleiro fácil 6 × 6, médio 8 × 8 ou rígido 10 × 10; desfaça, dê uma dica e mantenha seus melhores tempos no seu dispositivo. Funciona totalmente offline, sem conta ou anúncios.",
+    "ru": "Тихая логическая головоломка для перерыва на кофе или поездки на работу. Заполните каждую сетку двумя цветами, чтобы три строки не совпадали подряд, каждая строка и столбец оставались сбалансированными и две строки не повторялись. Выберите легкую доску 6×6, среднюю 8×8 или жесткую доску 10×10; отмените, получите подсказку и сохраните свои лучшие результаты на своем устройстве. Работает полностью в автономном режиме, без учетной записи и рекламы.",
+    "nl": "Een rustige logische puzzel voor een koffiepauze of woon-werkverkeer. Vul elk raster met twee kleuren, zodat er geen drie op een rij overeenkomen, elke rij en kolom in balans blijft en er geen twee lijnen worden herhaald. Kies een eenvoudig bord van 6 × 6, medium 8 × 8 of hard 10 × 10; ongedaan maken, een hint opvangen en uw beste tijden op uw apparaat bewaren. Werkt volledig offline zonder account of advertenties.",
+    "ar": "لغز منطقي هادئ لقضاء استراحة لتناول القهوة أو للتنقل. املأ كل شبكة بلونين بحيث لا تتطابق ثلاثة ألوان في صف واحد، ويظل كل صف وعمود متوازنًا، ولا يتكرر أي سطرين. اختر لوحة سهلة مقاس 6 × 6 أو متوسطة 8 × 8 أو صلبة مقاس 10 × 10؛ التراجع، خذ تلميحًا، واحتفظ بأفضل الأوقات على جهازك. يعمل بشكل كامل بدون اتصال بالإنترنت بدون حساب أو إعلانات."
   },
   "releaseNotes": {
-    "en": "First release: 6 × 6, 8 × 8, and 10 × 10 puzzles with hints, undo, and saved best times.",
-    "ko": "첫 출시: 힌트와 되돌리기, 최고 기록 저장을 갖춘 6 × 6, 8 × 8, 10 × 10 퍼즐."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -33,13 +69,13 @@
   "icon": {
     "symbol": "circle.grid.3x3.fill",
     "tint": "#4743B5",
-    "url": "apps/com.sobabear.binarypuzzle/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.binarypuzzle/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/1-progress-light.webp",
-    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/2-progress-dark.webp",
-    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/3-solved-light.webp",
-    "apps/com.sobabear.binarypuzzle/1.0.0/screenshots/4-solved-dark.webp"
+    "apps/com.sobabear.binarypuzzle/1.0.1/screenshots/1-progress-light.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.1/screenshots/2-progress-dark.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.1/screenshots/3-solved-light.webp",
+    "apps/com.sobabear.binarypuzzle/1.0.1/screenshots/4-solved-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -53,17 +89,26 @@
     "collectsData": false,
     "summary": {
       "en": "Puzzle progress, move history, and best times are stored only on this device. The app sends no data.",
-      "ko": "퍼즐 진행 상황, 입력 내역, 최고 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요."
+      "ko": "퍼즐 진행 상황, 입력 내역, 최고 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요.",
+      "ja": "パズルの進行状況、移動履歴、ベストタイムはこのデバイスにのみ保存されます。アプリはデータを送信しません。",
+      "zh-Hans": "拼图进度、移动历史记录和最佳时间仅存储在此设备上。该应用程序不发送数据。",
+      "zh-Hant": "拼圖進度、移動歷史記錄和最佳時間僅儲存在此裝置上。該應用程式不發送資料。",
+      "fr": "La progression du puzzle, l'historique des mouvements et les meilleurs temps sont stockés uniquement sur cet appareil. L'application n'envoie aucune donnée.",
+      "es": "El progreso de los rompecabezas, el historial de movimientos y los mejores tiempos se almacenan únicamente en este dispositivo. La aplicación no envía datos.",
+      "pt-BR": "O progresso do quebra-cabeça, o histórico de movimentos e os melhores tempos são armazenados apenas neste dispositivo. O aplicativo não envia dados.",
+      "ru": "Прогресс головоломки, история ходов и лучшее время сохраняются только на этом устройстве. Приложение не отправляет данные.",
+      "nl": "Puzzelvoortgang, verplaatsingsgeschiedenis en beste tijden worden alleen op dit apparaat opgeslagen. De app verzendt geen gegevens.",
+      "ar": "يتم تخزين تقدم اللغز وسجل النقل وأفضل الأوقات على هذا الجهاز فقط. التطبيق لا يرسل أي بيانات."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-25T03:46:49.041Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.binarypuzzle/1.0.0/package.zip",
-    "size": 20070,
-    "sha256": "629c69d50387f682a7b3c53dcb89d0b1658bd7542393248b4ac8c322ec766fb2",
-    "unpackedSize": 56291,
+    "url": "apps/com.sobabear.binarypuzzle/1.0.1/package.zip",
+    "size": 25533,
+    "sha256": "d7754cd7bfaf0e2ea3a038efee92a968b62ea0de6de08d62fd7ff639fcd0a58d",
+    "unpackedSize": 74063,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.binarypuzzle/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.binarypuzzle/1.0.1/web/index.html"
 }

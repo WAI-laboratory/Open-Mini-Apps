@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.mapquiz",
   "slug": "map-quiz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Map Quiz",
-    "ko": "지도 퀴즈"
+    "ko": "지도 퀴즈",
+    "ja": "地図クイズ",
+    "zh-Hans": "地图测验",
+    "zh-Hant": "地圖測驗",
+    "fr": "Quiz sur la carte",
+    "es": "Prueba de mapas",
+    "pt-BR": "Questionário de mapa",
+    "ru": "Викторина по картам",
+    "nl": "Kaartquiz",
+    "ar": "مسابقة الخريطة"
   },
   "subtitle": {
     "en": "Offline map and capital quiz",
-    "ko": "오프라인 지도·수도 퀴즈"
+    "ko": "오프라인 지도·수도 퀴즈",
+    "ja": "オフライン地図・首都クイズ",
+    "zh-Hans": "离线地图与首都测验",
+    "zh-Hant": "離線地圖與首都測驗",
+    "fr": "Carte hors ligne et quiz sur la capitale",
+    "es": "Mapa sin conexión y cuestionario de capital",
+    "pt-BR": "Mapa offline e teste de capital",
+    "ru": "Офлайн-карта и столичная викторина",
+    "nl": "Offline kaart en hoofdquiz",
+    "ar": "خريطة حاليا ومسابقة رأس المال"
   },
   "description": {
     "en": "For students and anyone brushing up on world geography before a trip: identify highlighted countries on a world map by name, or name the capital of a country from four choices. Filter by continent, review missed countries first, and keep best scores offline with no ads or account.",
-    "ko": "학생과 여행 전에 세계 지리를 익히려는 사람을 위한 앱입니다. 세계 지도에서 강조된 나라의 이름을 맞히거나, 카드에 나온 나라의 수도를 네 가지 보기에서 고르세요. 대륙별로 범위를 좁히고, 틀린 나라는 다음 판에 먼저 복습하며, 광고와 계정 없이 오프라인에서 최고 점수를 이 기기에 저장합니다."
+    "ko": "학생과 여행 전에 세계 지리를 익히려는 사람을 위한 앱입니다. 세계 지도에서 강조된 나라의 이름을 맞히거나, 카드에 나온 나라의 수도를 네 가지 보기에서 고르세요. 대륙별로 범위를 좁히고, 틀린 나라는 다음 판에 먼저 복습하며, 광고와 계정 없이 오프라인에서 최고 점수를 이 기기에 저장합니다.",
+    "ja": "学生や旅行前に世界地理を勉強している人向け: 世界地図上で強調表示されている国を名前で特定するか、4 つの選択肢から国の首都の名前を付けます。大陸ごとにフィルターし、見逃した国を最初に確認し、広告やアカウントなしでオフラインで最高のスコアを維持します。",
+    "zh-Hans": "对于学生和旅行前温习世界地理的任何人：通过名称识别世界地图上突出显示的国家，或从四个选项中命名一个国家的首都。按大陆过滤，首先查看错过的国家/地区，并在没有广告或帐户的情况下离线保留最佳分数。",
+    "zh-Hant": "對於學生和旅行前溫習世界地理的任何人：透過名稱識別世界地圖上突出顯示的國家，或從四個選項中命名一個國家的首都。按大陸過濾，首先查看錯過的國家/地區，並在沒有廣告或帳戶的情況下離線保留最佳分數。",
+    "fr": "Pour les étudiants et tous ceux qui se familiarisent avec la géographie mondiale avant un voyage : identifiez par leur nom les pays mis en évidence sur une carte du monde ou nommez la capitale d'un pays parmi quatre choix. Filtrez par continent, examinez d'abord les pays manqués et conservez les meilleurs scores hors ligne, sans publicité ni compte.",
+    "es": "Para estudiantes y cualquiera que esté repasando geografía mundial antes de un viaje: identifique los países resaltados en un mapa mundial por su nombre o nombre la capital de un país entre cuatro opciones. Filtre por continente, revise primero los países perdidos y mantenga las mejores puntuaciones sin conexión, sin anuncios ni cuentas.",
+    "pt-BR": "Para estudantes e qualquer pessoa que esteja se atualizando sobre a geografia mundial antes de uma viagem: identifique os países destacados em um mapa mundial pelo nome ou nomeie a capital de um país entre quatro opções. Filtre por continente, analise primeiro os países perdidos e mantenha as melhores pontuações off-line, sem anúncios ou conta.",
+    "ru": "Для студентов и всех, кто знакомится с географией мира перед поездкой: назовите выделенные страны на карте мира по названию или назовите столицу страны из четырех вариантов. Фильтруйте по континентам, сначала просматривайте пропущенные страны и сохраняйте лучшие результаты в автономном режиме без рекламы и аккаунта.",
+    "nl": "Voor studenten en iedereen die vóór een reis de wereldgeografie wil opfrissen: identificeer gemarkeerde landen op een wereldkaart met hun naam, of noem de hoofdstad van een land uit vier keuzes. Filter op continent, bekijk eerst de gemiste landen en houd de beste scores offline bij, zonder advertenties of account.",
+    "ar": "للطلاب وأي شخص يدرس الجغرافيا العالمية قبل الرحلة: حدد البلدان المميزة على خريطة العالم بالاسم، أو قم بتسمية عاصمة بلد ما من بين أربعة اختيارات. قم بالتصفية حسب القارة، وقم بمراجعة البلدان التي لم تتمكن من مشاهدتها أولاً، واحتفظ بأفضل النتائج في وضع عدم الاتصال بدون إعلانات أو حساب."
   },
   "releaseNotes": {
-    "en": "First release: name the highlighted country on the map or pick its capital, for 166 countries by continent, with your best scores saved.",
-    "ko": "첫 출시: 지도에 강조된 나라 이름이나 수도를 맞히는 퀴즈. 166개국을 대륙별로 풀고 최고 점수를 저장해요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "education",
   "tags": [
@@ -34,13 +70,13 @@
   "icon": {
     "symbol": "globe.europe.africa.fill",
     "tint": "#0F766E",
-    "url": "apps/com.sobabear.mapquiz/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.mapquiz/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.mapquiz/1.0.0/screenshots/1-map-europe-light.webp",
-    "apps/com.sobabear.mapquiz/1.0.0/screenshots/2-small-country-dark.webp",
-    "apps/com.sobabear.mapquiz/1.0.0/screenshots/3-capital-mode-light.webp",
-    "apps/com.sobabear.mapquiz/1.0.0/screenshots/4-result-dark.webp"
+    "apps/com.sobabear.mapquiz/1.0.1/screenshots/1-map-europe-light.webp",
+    "apps/com.sobabear.mapquiz/1.0.1/screenshots/2-small-country-dark.webp",
+    "apps/com.sobabear.mapquiz/1.0.1/screenshots/3-capital-mode-light.webp",
+    "apps/com.sobabear.mapquiz/1.0.1/screenshots/4-result-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -54,17 +90,26 @@
     "collectsData": false,
     "summary": {
       "en": "Scores and progress are saved only on this device. No account, ads or tracking.",
-      "ko": "점수와 진행 상황은 이 기기에만 저장됩니다. 계정, 광고, 추적이 없습니다."
+      "ko": "점수와 진행 상황은 이 기기에만 저장됩니다. 계정, 광고, 추적이 없습니다.",
+      "ja": "スコアと進行状況はこのデバイスにのみ保存されます。アカウント、広告、追跡はありません。",
+      "zh-Hans": "分数和进度仅保存在此设备上。没有帐户、广告或跟踪。",
+      "zh-Hant": "分數和進度僅保存在此設備上。沒有帳戶、廣告或追蹤。",
+      "fr": "Les scores et les progrès sont enregistrés uniquement sur cet appareil. Pas de compte, de publicité ou de suivi.",
+      "es": "Las puntuaciones y el progreso se guardan solo en este dispositivo. Sin cuenta, anuncios ni seguimiento.",
+      "pt-BR": "As pontuações e o progresso são salvos apenas neste dispositivo. Nenhuma conta, anúncios ou rastreamento.",
+      "ru": "Очки и прогресс сохраняются только на этом устройстве. Никакой учетной записи, рекламы или отслеживания.",
+      "nl": "Scores en voortgang worden alleen op dit apparaat opgeslagen. Geen account, advertenties of tracking.",
+      "ar": "يتم حفظ النتائج والتقدم على هذا الجهاز فقط. لا يوجد حساب أو إعلانات أو تتبع."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-25T10:12:16.840Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.mapquiz/1.0.0/package.zip",
-    "size": 82215,
-    "sha256": "e6a6d347c822a129bb6430c031c28b5ee4d596616cf284b015beae805090c6f3",
-    "unpackedSize": 256592,
+    "url": "apps/com.sobabear.mapquiz/1.0.1/package.zip",
+    "size": 87846,
+    "sha256": "7725330f59ec25550abfce613d64dd8a81ad03315187ba8f56ef660c2631ec6d",
+    "unpackedSize": 275304,
     "files": 13
   },
-  "webUrl": "apps/com.sobabear.mapquiz/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.mapquiz/1.0.1/web/index.html"
 }

@@ -2,27 +2,89 @@
   "schemaVersion": 1,
   "id": "com.sobabear.tally",
   "slug": "tally",
-  "version": "1.1.2",
-  "name": { "en": "Tally", "ko": "카운터" },
-  "subtitle": { "en": "Tap counters and a two-team scoreboard", "ko": "탭 카운터와 2팀 점수판" },
+  "version": "1.1.3",
+  "name": {
+    "en": "Tally",
+    "ko": "카운터",
+    "ja": "タリー",
+    "zh-Hans": "Tally",
+    "zh-Hant": "Tally",
+    "fr": "Tally",
+    "es": "Tally",
+    "pt-BR": "Tally",
+    "ru": "Tally",
+    "nl": "Tally",
+    "ar": "Tally"
+  },
+  "subtitle": {
+    "en": "Tap counters and a two-team scoreboard",
+    "ko": "탭 카운터와 2팀 점수판",
+    "ja": "タップカウンターと2チームのスコアボード",
+    "zh-Hans": "点击计数器和两队记分板",
+    "zh-Hant": "點擊計數器和兩隊記分板",
+    "fr": "Appuyez sur des compteurs et un tableau de bord à deux équipes",
+    "es": "Toca contadores y un marcador de dos equipos.",
+    "pt-BR": "Contadores de toque e um placar de duas equipes",
+    "ru": "Счетчики касаний и табло для двух команд",
+    "nl": "Tik op tellers en een scorebord voor twee teams",
+    "ar": "اضغط على العدادات ولوحة النتائج المكونة من فريقين"
+  },
   "description": {
     "en": "Count anything with big buttons: laps, visitors, reps or stock. Keep as many counters as you need, set how much each tap adds, and add a goal with a progress bar. Scoreboard mode keeps score for two sides with undo, swapping ends and team names. Counts are saved on this device the moment you tap, and everything works offline.",
-    "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요."
+    "ko": "큰 버튼으로 무엇이든 세세요. 운동 횟수, 방문객 수, 바퀴 수, 재고까지. 카운터를 여러 개 만들고, 한 번 누를 때 더할 수와 목표를 정하면 진행 막대가 보여요. 점수판 모드는 두 팀 점수를 실행 취소, 자리 바꾸기, 팀 이름과 함께 기록해요. 누르는 순간 이 기기에 저장되고 인터넷 없이 동작해요.",
+    "ja": "ラップ、訪問者、担当者、ストックなど、大きなボタンが付いたものをすべてカウントします。必要な数のカウンターを保持し、タップごとに追加される量を設定し、進行状況バーを備えた目標を追加します。スコアボード モードでは、元に戻したり、エンドやチーム名を交換したりして、両側のスコアを維持します。タップした瞬間にカウントがこのデバイスに保存され、すべてがオフラインで動作します。",
+    "zh-Hans": "使用大按钮计算任何内容：圈数、访客、代表或库存。根据需要保留尽可能多的计数器，设置每次点击添加的数量，并添加带有进度条的目标。记分板模式可通过撤消、交换双方和球队名称来记录双方的得分。当您点击时，计数就会保存在此设备上，并且一切都可以离线工作。",
+    "zh-Hant": "使用大按鈕計算任何內容：圈數、訪客、代表或庫存。根據需要保留盡可能多的計數器，設定每次點擊新增的數量，並新增帶有進度條的目標。記分板模式可透過撤銷、交換雙方和球隊名稱來記錄雙方的得分。當您點擊時，計數就會保存在此裝置上，並且一切都可以離線工作。",
+    "fr": "Comptez tout ce qui est doté de gros boutons : tours, visiteurs, répétitions ou stock. Conservez autant de compteurs que nécessaire, définissez le montant ajouté à chaque pression et ajoutez un objectif avec une barre de progression. Le mode Tableau de bord conserve le score des deux côtés avec annulation, échange des extrémités et des noms d'équipe. Les comptes sont enregistrés sur cet appareil au moment où vous appuyez sur, et tout fonctionne hors ligne.",
+    "es": "Cuente cualquier cosa con botones grandes: vueltas, visitantes, repeticiones o acciones. Mantenga tantos contadores como necesite, establezca cuánto agrega cada toque y agregue un objetivo con una barra de progreso. El modo marcador mantiene la puntuación de dos lados con deshacer, intercambiar extremos y nombres de equipos. Los recuentos se guardan en este dispositivo en el momento en que tocas y todo funciona sin conexión.",
+    "pt-BR": "Conte qualquer coisa com botões grandes: voltas, visitantes, representantes ou estoque. Mantenha quantos contadores precisar, defina quanto cada toque acrescenta e adicione uma meta com uma barra de progresso. O modo placar mantém a pontuação de dois lados com desfazer, troca de pontas e nomes de times. As contagens são salvas neste dispositivo no momento em que você toca e tudo funciona offline.",
+    "ru": "С помощью больших кнопок считайте что угодно: круги, посетителей, повторений или акции. Сохраняйте столько счетчиков, сколько вам нужно, задайте, сколько будет прибавляться каждое нажатие, и добавьте цель с индикатором выполнения. В режиме табло ведется счет для двух сторон с возможностью отмены, замены концов и названий команд. Счет сохраняется на этом устройстве в момент нажатия, и все работает в автономном режиме.",
+    "nl": "Tel alles met grote knoppen: ronden, bezoekers, herhalingen of voorraad. Bewaar zoveel tellers als je nodig hebt, stel in hoeveel elke tik toevoegt en voeg een doel toe met een voortgangsbalk. De scorebordmodus houdt de score bij voor twee partijen met ongedaan maken, wisselen van speelhelft en teamnamen. Tellingen worden op dit apparaat opgeslagen zodra je tikt, en alles werkt offline.",
+    "ar": "قم بإحصاء أي شيء بأزرار كبيرة: الدورات أو الزوار أو المندوبين أو المخزون. احتفظ بالعدد الذي تحتاجه من العدادات، وحدد المقدار الذي تضيفه كل نقرة، وأضف هدفًا باستخدام شريط التقدم. يحافظ وضع لوحة النتائج على النتيجة لكلا الجانبين من خلال التراجع وتبديل الأطراف وأسماء الفريق. يتم حفظ الأعداد على هذا الجهاز بمجرد النقر، ويعمل كل شيء دون اتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "Copy counters or the scoreboard as CSV for a spreadsheet.",
-    "ko": "카운터와 점수판을 CSV로 복사해 스프레드시트에 붙여넣을 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
-    "counter", "tally", "clicker", "tally counter", "count", "scoreboard", "score keeper", "points", "reps",
-    "카운터", "계수기", "숫자 세기", "점수판", "스코어보드", "점수 기록", "횟수"
+    "counter",
+    "tally",
+    "clicker",
+    "tally counter",
+    "count",
+    "scoreboard",
+    "score keeper",
+    "points",
+    "reps",
+    "카운터",
+    "계수기",
+    "숫자 세기",
+    "점수판",
+    "스코어보드",
+    "점수 기록",
+    "횟수"
   ],
-  "icon": { "symbol": "plusminus.circle", "tint": "#0F766E" },
+  "icon": {
+    "symbol": "plusminus.circle",
+    "tint": "#0F766E"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
-  "widget": { "entry": "widget.html", "size": "small" },
+  "widget": {
+    "entry": "widget.html",
+    "size": "small"
+  },
   "runtime": 1,
   "minimumHostVersion": "8.14.0",
   "network": [],
@@ -32,7 +94,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your counters and scores are stored only on this device. The app makes no network requests.",
-      "ko": "카운터와 점수는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "카운터와 점수는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "カウンターとスコアはこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的计数器和分数仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您的計數器和分數僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Vos compteurs et scores sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Sus contadores y puntuaciones se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seus contadores e pontuações são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваши счетчики и результаты хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Uw tellers en scores worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين العدادات والنتائج الخاصة بك على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published"

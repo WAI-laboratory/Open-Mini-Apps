@@ -2,23 +2,82 @@
   "schemaVersion": 1,
   "id": "com.sobabear.split",
   "slug": "split",
-  "version": "1.1.3",
-  "name": { "en": "Split", "ko": "더치페이" },
-  "subtitle": { "en": "Split the bill, evenly or by item", "ko": "N분의 1, 또는 먹은 만큼 나누기" },
+  "version": "1.1.4",
+  "name": {
+    "en": "Split",
+    "ko": "더치페이",
+    "ja": "Split",
+    "zh-Hans": "Split",
+    "zh-Hant": "Split",
+    "fr": "Split",
+    "es": "Split",
+    "pt-BR": "Split",
+    "ru": "Split",
+    "nl": "Split",
+    "ar": "Split"
+  },
+  "subtitle": {
+    "en": "Split the bill, evenly or by item",
+    "ko": "N분의 1, 또는 먹은 만큼 나누기",
+    "ja": "均等または品目ごとに請求を分割します",
+    "zh-Hans": "平均或按项目分摊账单",
+    "zh-Hant": "平均或按項目分攤帳單",
+    "fr": "Divisez la facture, de manière égale ou par article",
+    "es": "Divida la factura, en partes iguales o por artículo",
+    "pt-BR": "Divida a conta, uniformemente ou por item",
+    "ru": "Разделите счет поровну или по позициям",
+    "nl": "Verdeel de rekening, gelijkmatig of per item",
+    "ar": "قم بتقسيم الفاتورة بالتساوي أو حسب السلعة"
+  },
   "description": {
     "en": "Work out who pays what in seconds. Split a bill evenly with an optional tip, and round each share up to a cash amount; the app shows exactly what is left over. Or split by item: list what was ordered and who shared it, add a tip and a shared fee such as delivery, and get each person's total. Shares always add up to the bill, 14 currencies are supported, and it works offline.",
-    "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요."
+    "ko": "누가 얼마 낼지 바로 계산하세요. N분의 1로 나누고 팁을 더할 수 있고, 1인당 금액을 100원·1,000원 단위로 올리면 남는 금액도 정확히 보여 줘요. 먹은 만큼 나누기에서는 주문한 메뉴와 같이 먹은 사람을 넣고, 팁과 배달비 같은 공통 비용까지 더해 사람별 금액을 구해요. 나눈 금액의 합은 항상 총액과 같고, 14개 통화를 지원하며 인터넷 없이 동작해요.",
+    "ja": "誰が何を支払うかを数秒で計算します。オプションのチップを加えて請求書を均等に分割し、各シェアを現金金額に切り上げます。アプリには何が残っているかが正確に表示されます。またはアイテムごとに分割します。注文されたものとそれを誰が共有したかをリストし、チップと配達などの共有料金を追加して、各人の合計を取得します。株式は常に請求額に加算され、14 通貨がサポートされ、オフラインで動作します。",
+    "zh-Hans": "在几秒钟内计算出谁支付了费用。平分账单并可选择支付小费，并将每一份四舍五入为现金金额；该应用程序准确显示剩余的内容。或者按项目拆分：列出订购的内容和共享的人，添加小费和共享费用（例如送货），并获取每个人的总计。股票总能算进账单，支持 14 种货币，并且可以离线使用。",
+    "zh-Hant": "在幾秒鐘內計算出誰支付了費用。平分帳單並可選擇支付小費，並將每一份四捨五入為現金金額；該應用程式準確顯示剩餘的內容。或按項目拆分：列出訂購的內容和共享的人，添加小費和共享費用（例如送貨），並獲取每個人的總和。股票總是可以算進帳單，支援 14 種貨幣，並且可以離線使用。",
+    "fr": "Déterminez qui paie quoi en quelques secondes. Répartissez une facture de manière égale avec un pourboire facultatif et arrondissez chaque part à un montant en espèces ; l'application montre exactement ce qui reste. Ou divisez par article : répertoriez ce qui a été commandé et qui l'a partagé, ajoutez un pourboire et des frais partagés tels que la livraison, et obtenez le total de chaque personne. Les actions s'ajoutent toujours à la facture, 14 devises sont prises en charge et cela fonctionne hors ligne.",
+    "es": "Descubra quién paga qué en segundos. Divida una factura en partes iguales con una propina opcional y redondee cada acción hasta un monto en efectivo; la aplicación muestra exactamente lo que queda. O divídalo por artículo: enumere lo que se ordenó y quién lo compartió, agregue una propina y una tarifa compartida, como la entrega, y obtenga el total de cada persona. Las acciones siempre suman la factura, se admiten 14 monedas y funciona sin conexión.",
+    "pt-BR": "Descubra quem paga o quê em segundos. Divida uma conta igualmente com uma gorjeta opcional e arredonde cada parcela para um valor em dinheiro; o aplicativo mostra exatamente o que sobrou. Ou divida por item: liste o que foi pedido e quem compartilhou, adicione uma gorjeta e uma taxa compartilhada, como entrega, e obtenha o total de cada pessoa. As ações sempre somam a conta, são suportadas 14 moedas e funciona offline.",
+    "ru": "Узнайте, кто и что платит за считанные секунды. Разделите счет поровну с дополнительными чаевыми и округлите каждую долю до суммы наличных; приложение показывает, что именно осталось. Или разделите по пунктам: перечислите, что было заказано и кто им поделился, добавьте чаевые и общую плату, например за доставку, и получите общую сумму для каждого человека. Акции всегда добавляются к счету, поддерживаются 14 валют, работает в автономном режиме.",
+    "nl": "Bereken binnen enkele seconden wie wat betaalt. Verdeel een rekening gelijkmatig met een optionele fooi en rond elk aandeel af op een contant bedrag; de app laat precies zien wat er overblijft. Of opgesplitst per item: noteer wat er is besteld en wie het heeft gedeeld, voeg een fooi en een gedeelde vergoeding toe, zoals bezorging, en ontvang het totaal van elke persoon. Aandelen tellen altijd op, er worden 14 valuta's ondersteund en het werkt offline.",
+    "ar": "معرفة من يدفع ماذا في ثوان. قم بتقسيم الفاتورة بالتساوي باستخدام إكرامية اختيارية، وقم بتقريب كل سهم إلى مبلغ نقدي؛ يعرض التطبيق بالضبط ما تبقى. أو قم بالتقسيم حسب العنصر: قم بإدراج ما تم طلبه ومن شاركه، وأضف إكرامية ورسومًا مشتركة مثل التسليم، واحصل على الإجمالي لكل شخص. تُضاف المشاركات دائمًا إلى الفاتورة، ويدعم 14 عملة، ويعمل دون اتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "A tip guide for the selected currency, with no-tipping markets called out.",
-    "ko": "통화에 맞는 팁 안내를 추가했고, 팁을 주지 않는 나라도 알려 드려요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "finance",
   "tags": [
-    "split bill", "bill splitter", "tip calculator", "split check", "dutch pay", "share expenses", "per person", "group dinner",
-    "더치페이", "N빵", "엔빵", "N분의 1", "정산", "회비 계산", "팁 계산", "배달비 나누기"
+    "split bill",
+    "bill splitter",
+    "tip calculator",
+    "split check",
+    "dutch pay",
+    "share expenses",
+    "per person",
+    "group dinner",
+    "더치페이",
+    "N빵",
+    "엔빵",
+    "N분의 1",
+    "정산",
+    "회비 계산",
+    "팁 계산",
+    "배달비 나누기"
   ],
-  "icon": { "symbol": "divide.circle", "tint": "#15803D" },
+  "icon": {
+    "symbol": "divide.circle",
+    "tint": "#15803D"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -31,7 +90,16 @@
     "collectsData": false,
     "summary": {
       "en": "Amounts and names are stored only on this device. The app makes no network requests.",
-      "ko": "금액과 이름은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "금액과 이름은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "金額と名前はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "金额和名称仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "金額和名稱僅儲存在此設備上。該應用程式不發出網路請求。",
+      "fr": "Les montants et les noms sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Las cantidades y los nombres se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Valores e nomes são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Суммы и имена хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Bedragen en namen worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين المبالغ والأسماء فقط على هذا الجهاز. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published"

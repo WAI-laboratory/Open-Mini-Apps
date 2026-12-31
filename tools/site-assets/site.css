@@ -61,13 +61,14 @@ h2 { font-size: 1.15rem; margin: 32px 0 8px; }
 /* Localized text: one language at a time. English is the no-script default. */
 .i18n { display: none; }
 .i18n[data-lang="en"] { display: revert; }
-html[data-locale="ko"] .i18n[data-lang="en"],
-html[data-locale="ja"] .i18n[data-lang="en"],
-html[data-locale="zh-Hans"] .i18n[data-lang="en"],
-html[data-locale="zh-Hant"] .i18n[data-lang="en"],
-html[data-locale="ru"] .i18n[data-lang="en"] { display: none; }
+html:not([data-locale="en"]) .i18n[data-lang="en"] { display: none; }
 html[data-locale="ko"] .i18n[data-lang="ko"],
 html[data-locale="ja"] .i18n[data-lang="ja"],
 html[data-locale="zh-Hans"] .i18n[data-lang="zh-Hans"],
 html[data-locale="zh-Hant"] .i18n[data-lang="zh-Hant"],
-html[data-locale="ru"] .i18n[data-lang="ru"] { display: revert; }
+html[data-locale="fr"] .i18n[data-lang="fr"],
+html[data-locale="es"] .i18n[data-lang="es"],
+html[data-locale="pt-BR"] .i18n[data-lang="pt-BR"],
+html[data-locale="ru"] .i18n[data-lang="ru"],
+html[data-locale="nl"] .i18n[data-lang="nl"],
+html[data-locale="ar"] .i18n[data-lang="ar"] { display: revert; }

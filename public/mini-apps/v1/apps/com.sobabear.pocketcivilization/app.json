@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.pocketcivilization",
   "slug": "pocket-civilization",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "name": {
     "en": "Pocket Civilization",
-    "ko": "포켓 문명"
+    "ko": "포켓 문명",
+    "ja": "ポケット文明",
+    "zh-Hans": "口袋文明",
+    "zh-Hant": "口袋文明",
+    "fr": "Civilisation de poche",
+    "es": "Civilización de bolsillo",
+    "pt-BR": "Civilização de Bolso",
+    "ru": "Карманная цивилизация",
+    "nl": "Zakbeschaving",
+    "ar": "حضارة الجيب"
   },
   "subtitle": {
     "en": "Lead a civilization, turn by turn",
-    "ko": "턴마다 문명을 이끄는 포켓 전략"
+    "ko": "턴마다 문명을 이끄는 포켓 전략",
+    "ja": "ターンバイターンで文明をリードする",
+    "zh-Hans": "轮流引领文明",
+    "zh-Hant": "輪流引領文明",
+    "fr": "Dirigez une civilisation, tour à tour",
+    "es": "Lidera una civilización, paso a paso",
+    "pt-BR": "Lidere uma civilização, passo a passo",
+    "ru": "Возглавьте цивилизацию, шаг за шагом",
+    "nl": "Leid een beschaving, beurt voor beurt",
+    "ar": "قيادة الحضارة، بدوره بدوره"
   },
   "description": {
     "en": "A turn-based civilization strategy for anyone who wants to lead one people in short sessions on a phone. Pick one of eight nations, each with its own strength, and a difficulty. Each turn you choose research, city production and diplomacy, move scouts, settlers and warriors across a fog-covered map, found new cities, race for six world wonders, and defend your borders as rivals grow and scheme. Win by conquest, science or score in a campaign that saves after every turn, or switch to the original sandbox and shape living worlds as a god with powers, scenarios, challenges and observation mode. Every world has a chronicle, save slots and a shareable map. Fully offline, with no accounts, ads or network.",
-    "ko": "짧은 시간에 한 문명을 직접 이끌고 싶은 분들을 위한 턴제 문명 전략 게임입니다. 강점이 다른 여덟 문명 가운데 하나와 난이도를 고르고 시작합니다. 매 턴 연구와 도시 생산, 외교를 고르고 안개에 덮인 지도에서 정찰병·정착민·전사를 움직여 새 도시를 세우고, 여섯 불가사의를 먼저 짓고, 라이벌의 성장을 견제하세요. 정복·과학·점수 승리를 노리는 캠페인은 턴마다 자동으로 저장됩니다. 원래의 샌드박스로 바꾸면 신이 되어 권능으로 살아 있는 세계를 빚고, 시나리오와 도전 과제, 관찰 모드를 즐길 수 있습니다. 연대기, 여러 저장 슬롯, 공유할 수 있는 지도도 그대로입니다. 완전한 오프라인 플레이이며 계정도 광고도 네트워크도 없습니다."
+    "ko": "짧은 시간에 한 문명을 직접 이끌고 싶은 분들을 위한 턴제 문명 전략 게임입니다. 강점이 다른 여덟 문명 가운데 하나와 난이도를 고르고 시작합니다. 매 턴 연구와 도시 생산, 외교를 고르고 안개에 덮인 지도에서 정찰병·정착민·전사를 움직여 새 도시를 세우고, 여섯 불가사의를 먼저 짓고, 라이벌의 성장을 견제하세요. 정복·과학·점수 승리를 노리는 캠페인은 턴마다 자동으로 저장됩니다. 원래의 샌드박스로 바꾸면 신이 되어 권능으로 살아 있는 세계를 빚고, 시나리오와 도전 과제, 관찰 모드를 즐길 수 있습니다. 연대기, 여러 저장 슬롯, 공유할 수 있는 지도도 그대로입니다. 완전한 오프라인 플레이이며 계정도 광고도 네트워크도 없습니다.",
+    "ja": "電話での短いセッションで 1 人の人々を導きたい人のためのターンベースの文明戦略です。それぞれ独自の強さと難易度を持つ 8 つの国から 1 つを選択します。各ターン、あなたは研究、都市の生産、外交を選択し、霧に覆われた地図上で偵察兵、入植者、戦士を移動させ、新しい都市を発見し、世界の 6 つの驚異を目指して競争し、ライバルが成長して計画する中で国境を守ります。ターンごとに保存されるキャンペーンで征服、科学、スコアによって勝利するか、オリジナルのサンドボックスに切り替えて、力、シナリオ、チャレンジ、観察モードを備えた神として生きている世界を形作ってください。すべての世界には年代記、保存スロット、共有可能なマップがあります。完全にオフラインで、アカウント、広告、ネットワークはありません。",
+    "zh-Hans": "这是一款回合制文明策略，适合任何想要在电话上进行简短会议的人。从八个国家中选择一个，每个国家都有自己的优势和困难。每回合你都选择研究、城市生产和外交，在迷雾覆盖的地图上移动侦察兵、定居者和战士，发现新的城市，争夺六大世界奇迹，并在对手的成长和阴谋中保卫你的边界。在每回合都会保存的战役中通过征服、科学或分数获胜，或者切换到原始沙盒，用力量、场景、挑战和观察模式塑造生活世界。每个世界都有编年史、保存槽和可共享的地图。完全离线，没有帐户、广告或网络。",
+    "zh-Hant": "這是一款回合製文明策略，適合任何想要在電話上進行簡短會議的人。從八個國家中選擇一個，每個國家都有自己的優勢和困難。每回合你都選擇研究、城市生產和外交，在迷霧覆蓋的地圖上移動偵察兵、定居者和戰士，發現新的城市，爭奪六大世界奇蹟，並在對手的成長和陰謀中保衛你的邊界。在每回合都會保存的戰役中透過征服、科學或分數獲勝，或切換到原始沙盒，用力量、場景、挑戰和觀察模式塑造生活世界。每個世界都有編年史、保存槽和可分享的地圖。完全離線，沒有帳戶、廣告或網路。",
+    "fr": "Une stratégie de civilisation au tour par tour pour tous ceux qui souhaitent diriger un peuple lors de courtes sessions sur un téléphone. Choisissez une des huit nations, chacune avec sa propre force et sa propre difficulté. À chaque tour, vous choisissez la recherche, la production urbaine et la diplomatie, déplacez des éclaireurs, des colons et des guerriers sur une carte couverte de brouillard, fondez de nouvelles villes, faites la course pour six merveilles du monde et défendez vos frontières alors que vos rivaux grandissent et complotent. Gagnez par la conquête, la science ou le score dans une campagne qui sauvegarde après chaque tour, ou passez au bac à sable original et façonnez les mondes vivants comme un dieu avec des pouvoirs, des scénarios, des défis et un mode d'observation. Chaque monde a une chronique, des emplacements de sauvegarde et une carte partageable. Entièrement hors ligne, sans compte, sans publicité ni réseau.",
+    "es": "Una estrategia de civilización por turnos para cualquiera que quiera liderar a un pueblo en sesiones cortas por teléfono. Elige una de las ocho naciones, cada una con su propia fuerza y ​​dificultad. En cada turno, eliges investigación, producción de ciudades y diplomacia, mueves exploradores, colonos y guerreros a través de un mapa cubierto de niebla, encuentras nuevas ciudades, compites por seis maravillas del mundo y defiendes tus fronteras a medida que los rivales crecen y conspiran. Gana por conquista, ciencia o puntuación en una campaña que guarda después de cada turno, o cambia al sandbox original y da forma a mundos vivientes como un dios con poderes, escenarios, desafíos y modo de observación. Cada mundo tiene una crónica, espacios para guardar y un mapa que se puede compartir. Totalmente fuera de línea, sin cuentas, anuncios ni red.",
+    "pt-BR": "Uma estratégia de civilização baseada em turnos para quem deseja liderar um povo em sessões curtas ao telefone. Escolha uma das oito nações, cada uma com sua própria força e dificuldade. Em cada turno você escolhe a pesquisa, a produção de cidades e a diplomacia, move batedores, colonos e guerreiros por um mapa coberto de neblina, encontra novas cidades, corre por seis maravilhas do mundo e defende suas fronteiras enquanto os rivais crescem e planejam. Vença por conquista, ciência ou pontuação em uma campanha que salva a cada turno, ou mude para a caixa de areia original e molde mundos vivos como um deus com poderes, cenários, desafios e modo de observação. Cada mundo tem uma crônica, slots para salvar e um mapa compartilhável. Totalmente offline, sem contas, anúncios ou rede.",
+    "ru": "Пошаговая цивилизационная стратегия для всех, кто хочет руководить одним народом в коротких сессиях на телефоне. Выберите одну из восьми наций, каждая со своей силой и сложностью. Каждый ход вы выбираете исследования, городское производство и дипломатию, перемещаете разведчиков, поселенцев и воинов по покрытой туманом карте, открываете новые города, соревнуетесь за шесть чудес света и защищаете свои границы, пока соперники растут и строят планы. Побеждайте с помощью завоеваний, науки или очков в кампании, которая сохраняется после каждого хода, или переключитесь на исходную песочницу и формируйте живые миры как бог с силами, сценариями, испытаниями и режимом наблюдения. В каждом мире есть хроника, слоты для сохранения и общая карта. Полностью офлайн, без учетных записей, рекламы или сети.",
+    "nl": "Een turn-based beschavingsstrategie voor iedereen die een volk wil leiden in korte sessies via de telefoon. Kies een van de acht landen, elk met zijn eigen kracht en een moeilijkheidsgraad. Elke beurt kies je voor onderzoek, stadsproductie en diplomatie, verplaats verkenners, kolonisten en krijgers over een met mist bedekte kaart, vind nieuwe steden, race voor zes wereldwonderen en verdedig je grenzen terwijl rivalen groeien en plannen maken. Win door verovering, wetenschap of score in een campagne die na elke beurt bespaart, of schakel over naar de originele sandbox en vorm levende werelden als een god met krachten, scenario's, uitdagingen en observatiemodus. Elke wereld heeft een kroniek, opslagplaatsen en een deelbare kaart. Volledig offline, zonder accounts, advertenties of netwerk.",
+    "ar": "استراتيجية حضارية تعتمد على الأدوار لكل من يريد قيادة شعب ما في جلسات قصيرة على الهاتف. اختر واحدة من ثماني دول، لكل منها قوتها وصعوبتها. في كل دور تختار البحث وإنتاج المدينة والدبلوماسية، وتحريك الكشافة والمستوطنين والمحاربين عبر خريطة مغطاة بالضباب، وإيجاد مدن جديدة، والتنافس على عجائب الدنيا الستة، والدفاع عن حدودك مع نمو المنافسين ومخططهم. اربح عن طريق الغزو أو العلم أو النتيجة في حملة تنقذ بعد كل منعطف، أو قم بالتبديل إلى وضع الحماية الأصلي وشكل عوالم حية كإله يتمتع بالقوى والسيناريوهات والتحديات ووضع المراقبة. يحتوي كل عالم على سجل زمني وحفظ فتحات وخريطة قابلة للمشاركة. غير متصل بالإنترنت بالكامل، بدون حسابات أو إعلانات أو شبكة."
   },
   "releaseNotes": {
-    "en": "Easier to control. The big button always does the next job and says what it is, such as sending a scout out or showing the best city site. Tap a place once to see the way and tap again to go. Tap anywhere on your city to choose what it makes. Short tips guide the first turns and can be turned off. The map draws clear national borders, and units no longer hide behind trees or city names. Research and production show pictures from the game with one recommendation and its reason on top. Settlers are recommended earlier. Fixed the civilization picker disappearing if the app closed before a choice, and a failed save now says so.",
-    "ko": "조작이 쉬워졌습니다. 맨 아래 큰 버튼이 다음 할 일을 바로 하고, 정찰병 탐험 보내기나 추천 자리 보기처럼 무엇을 하는지 적혀 있습니다. 갈 곳을 한 번 누르면 길이 보이고 한 번 더 누르면 출발합니다. 내 도시 아무 곳이나 누르면 만들 것을 고릅니다. 첫 몇 턴에는 짧은 안내가 나오고 끌 수 있습니다. 지도에는 나라 경계가 선명하게 보이고, 유닛이 나무나 도시 이름에 가려지지 않습니다. 연구와 생산 화면은 게임 속 그림으로 바뀌었고 추천 하나와 그 이유가 맨 위에 나옵니다. 정착민을 더 일찍 추천합니다. 문명을 고르기 전에 앱을 닫으면 선택 화면이 사라지던 문제를 고쳤고, 저장에 실패하면 알려 줍니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -60,15 +96,15 @@
   "icon": {
     "symbol": "globe.americas.fill",
     "tint": "#2E8F7C",
-    "url": "apps/com.sobabear.pocketcivilization/1.3.0/web/icon.svg"
+    "url": "apps/com.sobabear.pocketcivilization/1.3.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/0-first-turn.webp",
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/1-units-and-fog.webp",
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/2-research.webp",
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/3-midgame-cities.webp",
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/4-victory.webp",
-    "apps/com.sobabear.pocketcivilization/1.3.0/screenshots/5-choose-nation.webp"
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/0-first-turn.webp",
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/1-units-and-fog.webp",
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/2-research.webp",
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/3-midgame-cities.webp",
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/4-victory.webp",
+    "apps/com.sobabear.pocketcivilization/1.3.1/screenshots/5-choose-nation.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -82,17 +118,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your worlds and settings stay in this app's storage on this device. The app makes no network requests.",
-      "ko": "세계와 설정은 이 기기의 앱 저장 공간에만 남아요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "세계와 설정은 이 기기의 앱 저장 공간에만 남아요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "あなたの世界と設定は、このデバイス上のこのアプリのストレージに残ります。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的世界和设置保留在此设备上的应用程序存储中。该应用程序不发出网络请求。",
+      "zh-Hant": "您的世界和設定保留在此裝置上的應用程式儲存中。該應用程式不發出網路請求。",
+      "fr": "Vos mondes et paramètres restent dans le stockage de cette application sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Tus mundos y configuraciones permanecen en el almacenamiento de esta aplicación en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seus mundos e configurações permanecem no armazenamento deste aplicativo neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваши миры и настройки остаются в памяти приложения на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je werelden en instellingen blijven in de opslag van deze app op dit apparaat. De app doet geen netwerkverzoeken.",
+      "ar": "تبقى عوالمك وإعداداتك في مساحة تخزين هذا التطبيق على هذا الجهاز. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-28T05:15:58.078Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.pocketcivilization/1.3.0/package.zip",
-    "size": 839284,
-    "sha256": "1278d45985d22df183505d59d2c4324d9b825484962f6626cbcfa1cb80e1c926",
-    "unpackedSize": 2237392,
+    "url": "apps/com.sobabear.pocketcivilization/1.3.1/package.zip",
+    "size": 976386,
+    "sha256": "d87f0d9cdc79bffa734a4a74a732d3118028dac0bb4fd93d8a18b0a4e0330825",
+    "unpackedSize": 2727365,
     "files": 58
   },
-  "webUrl": "apps/com.sobabear.pocketcivilization/1.3.0/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketcivilization/1.3.1/web/index.html"
 }

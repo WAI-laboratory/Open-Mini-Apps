@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.chess",
   "slug": "chess",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "name": {
     "en": "Chess",
-    "ko": "체스"
+    "ko": "체스",
+    "ja": "チェス",
+    "zh-Hans": "国际象棋",
+    "zh-Hant": "西洋棋",
+    "fr": "Échecs",
+    "es": "Ajedrez",
+    "pt-BR": "Xadrez",
+    "ru": "Шахматы",
+    "nl": "Schaken",
+    "ar": "الشطرنج"
   },
   "subtitle": {
     "en": "Offline chess against the computer or a friend",
-    "ko": "컴퓨터나 친구와 두는 오프라인 체스"
+    "ko": "컴퓨터나 친구와 두는 오프라인 체스",
+    "ja": "コンピューターまたは友人とのオフラインチェス",
+    "zh-Hans": "与电脑或朋友离线下棋",
+    "zh-Hant": "與電腦或朋友離線下棋",
+    "fr": "Échecs hors ligne contre l'ordinateur ou un ami",
+    "es": "Ajedrez sin conexión contra la computadora o un amigo",
+    "pt-BR": "Xadrez offline contra o computador ou um amigo",
+    "ru": "Оффлайн шахматы против компьютера или друга",
+    "nl": "Offline schaken tegen de computer of een vriend",
+    "ar": "لعبة الشطرنج دون اتصال بالإنترنت ضد الكمبيوتر أو صديق"
   },
   "description": {
     "en": "A clean chessboard for one or two players. Play the computer at three levels, from Easy for beginners and kids to Hard for club players, or pass the phone to a friend. Tap or drag to move, take back a mistake, and follow the game in standard notation. Every rule is in, including castling, en passant, promotion, and draws by stalemate, repetition, the 50-move rule and lack of material. It saves your game, keeps your record against the computer, and works offline with no ads or accounts.",
-    "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+    "ko": "혼자 또는 둘이 두는 깔끔한 체스판이에요. 처음 배우는 사람과 아이에게 맞는 쉬움부터 실력자를 위한 어려움까지 세 단계의 컴퓨터와 두거나, 휴대폰을 친구에게 건네며 둘 수 있어요. 탭하거나 끌어서 말을 옮기고, 실수는 무르고, 표준 기보로 게임을 따라갈 수 있어요. 캐슬링, 앙파상, 승진, 스테일메이트·3회 반복·50수 규칙·기물 부족 무승부까지 모든 규칙을 지원해요. 진행 중인 게임과 컴퓨터 상대 전적을 저장하고, 광고나 계정 없이 오프라인으로 동작해요.",
+    "ja": "1 人または 2 人用のきれいなチェス盤。初心者や子供向けの簡単なものからクラブプレーヤー向けの難しいものまで、3 つのレベルでコンピューターをプレイしたり、友人に電話を渡したりできます。タップまたはドラッグして移動したり、ミスを取り返したり、標準表記でゲームをフォローしたりできます。キャスリング、アンパッサン、プロモーション、手詰まりによる引き分け、反復、50手ルール、素材不足など、あらゆるルールが適用されます。ゲームを保存し、記録をコンピュータに保存し、広告やアカウントなしでオフラインで動作します。",
+    "zh-Hans": "适合一两个玩家的干净棋盘。在三个级别上玩电脑，从适合初学者和儿童的“简单”到适合俱乐部玩家的“困难”，或者将手机交给朋友。点击或拖动进行移动，收回错误，并以标准符号跟随游戏。每条规则都在，包括易位、过路、晋级、平局、重复、50步规则和缺乏材料。它可以保存您的游戏，在计算机上保存您的记录，并且可以离线工作，没有广告或帐户。",
+    "zh-Hant": "適合一兩個玩家的乾淨棋盤。在三個層面上玩電腦，從適合初學者和兒童的“簡單”到適合俱樂部玩家的“困難”，或將手機交給朋友。點擊或拖曳進行移動，收回錯誤，並以標準符號跟隨遊戲。每條規則都在，包括易位、過路、晉級、平局、重複、50步規則和缺乏材料。它可以保存您的遊戲，在電腦上保存您的記錄，並且可以離線工作，沒有廣告或帳戶。",
+    "fr": "Un échiquier propre pour un ou deux joueurs. Jouez à l'ordinateur à trois niveaux, de Facile pour les débutants et les enfants à Difficile pour les joueurs de club, ou passez le téléphone à un ami. Appuyez ou faites glisser pour vous déplacer, corriger une erreur et suivre le jeu en notation standard. Toutes les règles sont présentes, y compris le roque, le passage, la promotion et les nuls par impasse, répétition, règle des 50 coups et manque de matériel. Il enregistre votre partie, conserve votre enregistrement sur l'ordinateur et fonctionne hors ligne, sans publicité ni compte.",
+    "es": "Un tablero de ajedrez limpio para uno o dos jugadores. Juega en la computadora en tres niveles, desde Fácil para principiantes y niños hasta Difícil para jugadores de clubes, o pasa el teléfono a un amigo. Toca o arrastra para moverte, corregir un error y seguir el juego en notación estándar. Todas las reglas están vigentes, incluido el enroque, el paso, la promoción y los empates por punto muerto, la repetición, la regla de los 50 movimientos y la falta de material. Guarda tu juego, mantiene tu registro en la computadora y funciona sin conexión, sin anuncios ni cuentas.",
+    "pt-BR": "Um tabuleiro de xadrez limpo para um ou dois jogadores. Jogue no computador em três níveis, de Fácil para iniciantes e crianças a Difícil para jogadores de clube, ou passe o telefone para um amigo. Toque ou arraste para mover, corrigir um erro e seguir o jogo na notação padrão. Todas as regras estão em vigor, incluindo roque, en passant, promoção e empates por impasse, repetição, regra dos 50 lances e falta de material. Ele salva seu jogo, mantém seu registro no computador e funciona offline, sem anúncios ou contas.",
+    "ru": "Чистая шахматная доска для одного или двух игроков. Играйте на компьютере на трех уровнях: от «Легкого» для новичков и детей до «Сложного» для клубных игроков или передайте телефон другу. Коснитесь или перетащите, чтобы двигаться, исправить ошибку и следить за ходом игры в стандартных обозначениях. Действуют все правила, включая рокировку, проход на проходе, продвижение по службе и ничьи в результате пата, повторение, правило 50 ходов и недостаток материала. Он сохраняет вашу игру, хранит ваши записи на компьютере и работает в автономном режиме без рекламы и учетных записей.",
+    "nl": "Een schoon schaakbord voor één of twee spelers. Speel op de computer op drie niveaus, van Makkelijk voor beginners en kinderen tot Moeilijk voor clubspelers, of geef de telefoon door aan een vriend. Tik of sleep om te verplaatsen, maak een fout ongedaan en volg het spel in de standaardnotatie. Elke regel is ingevoerd, inclusief rokeren, en passant, promotie, en remise door patstelling, herhaling, de 50-zettenregel en gebrek aan materiaal. Het slaat je spel op, bewaart je gegevens op de computer en werkt offline zonder advertenties of accounts.",
+    "ar": "رقعة شطرنج نظيفة للاعب أو لاعبين. قم بتشغيل الكمبيوتر على ثلاثة مستويات، من السهل للمبتدئين والأطفال إلى الصعب للاعبي النادي، أو قم بتمرير الهاتف إلى صديق. انقر أو اسحب للتحرك، واسترجاع الخطأ، واتبع اللعبة بالتدوين القياسي. كل قاعدة موجودة، بما في ذلك التبييت، والتمرين، والترقية، والتعادل عن طريق الجمود، والتكرار، وقاعدة الخمسين حركة ونقص المواد. فهو يحفظ لعبتك، ويحتفظ بسجلك على الكمبيوتر، ويعمل دون اتصال بالإنترنت بدون إعلانات أو حسابات."
   },
   "releaseNotes": {
-    "en": "Pieces slide smoothly into place, captured pieces fade away, and a king in check flashes briefly. You can keep tapping right away while pieces move.",
-    "ko": "기물이 부드럽게 미끄러져 이동하고, 잡힌 기물은 사라지며, 체크된 킹은 잠깐 강조돼요. 기물이 움직이는 동안에도 바로 다음 수를 둘 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -40,11 +76,11 @@
   "icon": {
     "symbol": "checkerboard.rectangle",
     "tint": "#3B5B8C",
-    "url": "apps/com.sobabear.chess/1.0.5/web/icon.svg"
+    "url": "apps/com.sobabear.chess/1.0.6/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.chess/1.0.5/screenshots/1-play.webp",
-    "apps/com.sobabear.chess/1.0.5/screenshots/2-checkmate.webp"
+    "apps/com.sobabear.chess/1.0.6/screenshots/1-play.webp",
+    "apps/com.sobabear.chess/1.0.6/screenshots/2-checkmate.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -58,17 +94,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your game in progress, settings and record are stored only on this device. The app makes no network requests.",
-      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "進行中のゲーム、設定、記録はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您正在进行的游戏、设置和记录仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您正在進行的遊戲、設定和記錄僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Votre partie en cours, vos paramètres et votre enregistrement sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "El juego en curso, la configuración y el registro se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seu jogo em andamento, configurações e registros são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваша игра, настройки и запись хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je lopende game, instellingen en gegevens worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين لعبتك قيد التقدم والإعدادات والسجل على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T14:54:10.254Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.chess/1.0.5/package.zip",
-    "size": 75061,
-    "sha256": "06c6ac36075392d63bf983a4cf77494ed0329bce90f471b19f46e972e689cd0f",
-    "unpackedSize": 150050,
+    "url": "apps/com.sobabear.chess/1.0.6/package.zip",
+    "size": 84461,
+    "sha256": "800783abc14c7b7adb5a68558594b6f5131272aaae6aeeba5c0f09406c32f2ec",
+    "unpackedSize": 184440,
     "files": 13
   },
-  "webUrl": "apps/com.sobabear.chess/1.0.5/web/index.html"
+  "webUrl": "apps/com.sobabear.chess/1.0.6/web/index.html"
 }

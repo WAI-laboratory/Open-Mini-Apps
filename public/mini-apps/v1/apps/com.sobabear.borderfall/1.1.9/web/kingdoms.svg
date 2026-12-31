@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 180">
+  <defs>
+    <pattern id="sea" width="43" height="26" patternUnits="userSpaceOnUse">
+      <rect width="43" height="26" fill="#12394e"/>
+      <path d="M3 8q5-3 9 0t9 0m9 13h10" stroke="#266179" stroke-width="2" fill="none"/>
+    </pattern>
+    <g id="keep" stroke="#18283c" stroke-width="2.5" stroke-linejoin="round">
+      <ellipse cy="2" rx="42" ry="10" fill="#15324b" opacity=".45" stroke="none"/>
+      <path d="M0-43v-39" stroke-width="3"/>
+      <path fill="currentColor" d="M1-83h35l-9 9 9 9H1z"/>
+      <path fill="#fbf1cd" d="M-19-55h8v6h7v-6h8v6h7v-6h8v13l-4 4v32h-30v-32l-4-4z"/>
+      <path fill="#b6aba1" stroke="none" d="M4-47h9v31H4z"/>
+      <path d="M-6-37v7m11-7v7" stroke-width="4"/>
+      <path fill="#e8dbc0" d="M-32-21h64V3h-64z"/>
+      <path fill="currentColor" d="M-33-26h66v8h-66z"/>
+      <path fill="#293042" d="M-8 3V-8q8-12 16 0V3z"/>
+      <path fill="#fff4d6" d="M-38 3v-36h18V3zm58 0v-36h18V3z"/>
+      <path fill="#baafa1" stroke="none" d="M-27 1v-31h6V1zm58 0v-31h6V1z"/>
+      <path fill="currentColor" d="m-42-30 13-20 13 20zm58 0 13-20 13 20z"/>
+      <path d="M-30-21v8m58-8v8" stroke-width="4"/>
+    </g>
+    <g id="trees">
+      <path fill="#356453" d="M0 0l9-20 9 20zm12 4 8-17L28 4z"/>
+      <path fill="#1f4645" d="M9-20v20h9zm11 7V4h8z"/>
+    </g>
+    <g id="peak"><path fill="#7f837b" d="m0 0 20-31L40 0z"/><path fill="#555e66" d="M20-31v31h20z"/><path fill="#fff8dc" d="m10-15 10-16 11 17-8-4-4 6-3-6z"/></g>
+  </defs>
+  <rect width="440" height="180" fill="url(#sea)"/>
+  <path fill="#648779" stroke="#72c6cc" stroke-width="5" d="M0 20h115l18 13 24-5 25 17 42-6 32-19 34 3 18-23h132v139l-38-3-25 17-33-7-27 17-30-11-35 9-30-17-53 1-17 35H0z"/>
+  <path fill="#dbce93" d="M0 19h115l18 13 24-5 25 17 42-6 32-19 34 3 18-23h132v130l-38-3-25 17-33-7-27 17-30-11-35 9-30-17-53 1-17 45H0z"/>
+  <path fill="#478fcb" d="M0 19h115l18 13 24-5 18 13-17 19 9 14-12 25 28 19-14 18-17 45H0z"/>
+  <path fill="#d55e55" d="m276 21 14 1 18-23h132v130l-38-3-25 17-33-7-27 17-30-11-18-22 17-21-16-16 11-19-12-15z"/>
+  <path d="m175 40-17 19 9 14-12 25 28 19-14 18M276 21l-7 28 12 15-11 19 16 16-17 21 18 22" stroke="#fff5c9" stroke-width="2.5" fill="none"/>
+  <g opacity=".9">
+    <use href="#trees" x="4" y="61"/><use href="#trees" x="17" y="84"/><use href="#trees" x="124" y="58"/>
+    <use href="#trees" x="136" y="147"/><use href="#trees" x="189" y="62"/><use href="#trees" x="224" y="130"/>
+    <use href="#trees" x="405" y="46"/><use href="#trees" x="296" y="136"/>
+    <use href="#peak" x="210" y="53"/><use href="#peak" x="234" y="60"/><use href="#peak" x="14" y="140"/>
+    <use href="#peak" x="386" y="113"/>
+  </g>
+  <use href="#keep" color="#165797" x="88" y="114"/>
+  <use href="#keep" color="#be353d" x="351" y="99"/>
+  <g stroke-linecap="round" fill="none">
+    <path stroke="#233b51" stroke-width="10" d="M134 98q88-49 155-14"/>
+    <path stroke="#fff2b4" stroke-width="4" stroke-dasharray="5 10" d="M134 98q88-49 155-14"/>
+    <path fill="#fff2b4" stroke="#233b51" stroke-width="4" stroke-linejoin="round" d="m278 63 26 28-39 6 16-13z"/>
+  </g>
+</svg>

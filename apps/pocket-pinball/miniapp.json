@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.pocketpinball",
   "slug": "pocket-pinball",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Pocket Pinball",
-    "ko": "포켓 핀볼"
+    "ko": "포켓 핀볼",
+    "ja": "ポケットピンボール",
+    "zh-Hans": "口袋弹珠",
+    "zh-Hant": "口袋彈珠",
+    "fr": "Flipper de poche",
+    "es": "Pinball de bolsillo",
+    "pt-BR": "Pinball de bolso",
+    "ru": "Карманный пинбол",
+    "nl": "Pocket flipperkast",
+    "ar": "لعبة الكرة والدبابيس الجيبية"
   },
   "subtitle": {
     "en": "Four original neon pinball tables in your pocket",
-    "ko": "주머니 속 네 개의 오리지널 네온 핀볼 테이블"
+    "ko": "주머니 속 네 개의 오리지널 네온 핀볼 테이블",
+    "ja": "ポケットに 4 台のオリジナル ネオン ピンボール テーブル",
+    "zh-Hans": "口袋里有四张原创霓虹弹球桌",
+    "zh-Hant": "口袋裡有四張原創霓虹彈珠桌",
+    "fr": "Quatre tables de flipper néon originales dans votre poche",
+    "es": "Cuatro originales mesas de pinball de neón en tu bolsillo",
+    "pt-BR": "Quatro mesas de pinball neon originais no seu bolso",
+    "ru": "Четыре оригинальных неоновых стола для игры в пинбол в вашем кармане",
+    "nl": "Vier originele neon flipperkasten op zak",
+    "ar": "أربع طاولات الكرة والدبابيس الأصلية في جيبك"
   },
   "description": {
     "en": "Real pinball physics, built for two thumbs. Flip, nudge and trap the ball across four original tables: the synthwave lanes of Neon Arcade, the black hole of Deep Space, the data highways of Cyber City and the treasure traps of Ancient Temple. Light the lanes, clear drop targets, spin the wheel, stack multipliers and start multiball, with missions, skill shots, jackpots and local high scores. Classic, Time Attack, Survival and Zen modes are included. Every table, sound and light is generated on the device: no downloads, no accounts, no ads, and it plays fully offline.",
-    "ko": "두 엄지로 즐기는 진짜 핀볼 물리. 네온 아케이드의 신스웨이브 레인, 딥 스페이스의 블랙홀, 사이버 시티의 데이터 고속도로, 고대 신전의 보물 함정까지 네 개의 오리지널 테이블에서 공을 튕기고, 받아 내고, 노려 치세요. 레인을 점등하고 드롭 타깃을 모두 쓰러뜨리고 스피너를 돌려 배수를 쌓고 멀티볼을 터뜨리세요. 미션, 스킬 샷, 잭팟, 로컬 최고 점수가 있어요. 클래식, 타임 어택, 서바이벌, 젠 모드를 지원해요. 모든 테이블과 사운드, 조명은 기기에서 생성되며 다운로드, 계정, 광고 없이 오프라인으로 즐길 수 있어요."
+    "ko": "두 엄지로 즐기는 진짜 핀볼 물리. 네온 아케이드의 신스웨이브 레인, 딥 스페이스의 블랙홀, 사이버 시티의 데이터 고속도로, 고대 신전의 보물 함정까지 네 개의 오리지널 테이블에서 공을 튕기고, 받아 내고, 노려 치세요. 레인을 점등하고 드롭 타깃을 모두 쓰러뜨리고 스피너를 돌려 배수를 쌓고 멀티볼을 터뜨리세요. 미션, 스킬 샷, 잭팟, 로컬 최고 점수가 있어요. 클래식, 타임 어택, 서바이벌, 젠 모드를 지원해요. 모든 테이블과 사운드, 조명은 기기에서 생성되며 다운로드, 계정, 광고 없이 오프라인으로 즐길 수 있어요.",
+    "ja": "本物のピンボール物理学、2 本の親指向けに構築されています。ネオン アーケードのシンセウェーブ レーン、ディープ スペースのブラック ホール、サイバー シティのデータ ハイウェイ、エンシェント テンプルの宝の罠の 4 つのオリジナル テーブル上でボールをフリップ、ナッジ、トラップします。レーンを照らし、ドロップターゲットをクリアし、ホイールをスピンし、マルチプライヤーを積み上げ、ミッション、スキルショット、ジャックポット、ローカルハイスコアを備えたマルチボールを開始します。クラシック、タイムアタック、サバイバル、禅モードが含まれています。すべてのテーブル、サウンド、ライトはデバイス上で生成されます。ダウンロード、アカウント、広告はなく、完全にオフラインで再生されます。",
+    "zh-Hans": "真正的弹球物理，专为两个拇指而设计。在四个原始桌子上翻转、轻推和捕获球：霓虹街机的合成波通道、深空的黑洞、网络城的数据高速公路和古庙的宝藏陷阱。照亮球道、清除掉落目标、旋转方向盘、堆叠乘数并开始多球游戏，包括任务、技巧射击、累积奖金和本地高分。包括经典、计时、生存和禅宗模式。每一张桌子、声音和灯光都是在设备上生成的：无需下载、无需帐户、没有广告，并且完全离线播放。",
+    "zh-Hant": "真正的彈珠物理，專為兩個拇指而設計。在四個原始桌子上翻轉、輕推和捕獲球：霓虹街機的合成波通道、深空的黑洞、網絡城的數據高速公路和古廟的寶藏陷阱。照亮球道、清除掉落目標、旋轉方向盤、堆疊乘數並開始多球遊戲，包括任務、技巧射擊、累積獎金和本地高分。包括經典、計時、生存和禪宗模式。每一張桌子、聲音和燈光都是在裝置上產生的：無需下載、無需帳戶、沒有廣告，並且完全離線播放。",
+    "fr": "Une vraie physique de flipper, conçue pour deux pouces. Lancez, poussez et piégez la balle sur quatre tables originales : les voies synthwave de Neon Arcade, le trou noir de Deep Space, les autoroutes de données de Cyber ​​City et les pièges à trésor d'Ancient Temple. Allumez les voies, éliminez les cibles, faites tourner la roue, empilez des multiplicateurs et démarrez le multibilles, avec des missions, des tirs d'adresse, des jackpots et des scores élevés locaux. Les modes Classique, Time Attack, Survival et Zen sont inclus. Chaque table, son et lumière est généré sur l'appareil : pas de téléchargements, pas de compte, pas de publicité, et le jeu est entièrement hors ligne.",
+    "es": "Física de pinball real, diseñada para dos pulgares. Gira, empuja y atrapa la pelota en cuatro mesas originales: las líneas de ondas sintéticas de Neon Arcade, el agujero negro de Deep Space, las autopistas de datos de Cyber ​​City y las trampas de tesoros de Ancient Temple. Ilumina las líneas, limpia los objetivos, gira la rueda, acumula multiplicadores y comienza el juego multibola, con misiones, tiros de habilidad, premios mayores y puntuaciones locales altas. Se incluyen los modos Clásico, Contrarreloj, Supervivencia y Zen. Cada mesa, sonido y luz se genera en el dispositivo: sin descargas, sin cuentas, sin anuncios, y se reproduce completamente sin conexión.",
+    "pt-BR": "Física de pinball real, construída para dois polegares. Vire, empurre e prenda a bola em quatro mesas originais: as pistas de ondas sintéticas do Neon Arcade, o buraco negro do Deep Space, as rodovias de dados da Cyber ​​City e as armadilhas do tesouro do Ancient Temple. Ilumine as pistas, elimine alvos, gire a roda, empilhe multiplicadores e inicie multibola, com missões, tiros de habilidade, jackpots e pontuações mais altas locais. Os modos Clássico, Time Attack, Survival e Zen estão incluídos. Cada mesa, som e luz são gerados no dispositivo: sem downloads, sem contas, sem anúncios, e é reproduzido totalmente offline.",
+    "ru": "Настоящая физика пинбола, рассчитанная на два больших пальца. Подбрасывайте, подталкивайте и ловите мяч на четырех оригинальных столах: синтезаторных дорожках Neon Arcade, черной дыре Deep Space, магистралях передачи данных Кибер-Сити и ловушках с сокровищами Древнего Храма. Освещайте дорожки, очищайте мишени, вращайте колесо, складывайте множители и начинайте мультибол с миссиями, навыками, джекпотами и местными рекордами. Включены режимы Classic, Time Attack, Survival и Zen. Каждая таблица, звук и свет генерируются на устройстве: никаких загрузок, никаких учетных записей, никакой рекламы, и все воспроизводится полностью в автономном режиме.",
+    "nl": "Echte flipperkastfysica, gebouwd voor twee duimen. Draai, duw en vang de bal over vier originele tafels: de synthwave-banen van Neon Arcade, het zwarte gat van Deep Space, de datasnelwegen van Cyber ​​City en de schatvallen van Ancient Temple. Verlicht de rijstroken, ruim dropdoelen op, draai aan het wiel, stapel vermenigvuldigers en start multiball, met missies, skill shots, jackpots en lokale topscores. De modi Klassiek, Time Attack, Survival en Zen zijn inbegrepen. Elke tafel, geluid en licht wordt op het apparaat gegenereerd: geen downloads, geen accounts, geen advertenties en het speelt volledig offline.",
+    "ar": "فيزياء الكرة والدبابيس الحقيقية، مصممة لإبهامين. اقلب الكرة وادفعها واحتجزها عبر أربع طاولات أصلية: ممرات الموجات المركبة في Neon Arcade، والثقب الأسود في Deep Space، وطرق البيانات السريعة في Cyber ​​City، ومصائد الكنوز في Ancient Temple. قم بإضاءة الممرات، ومسح أهداف الإسقاط، وقم بتدوير العجلة، وتكديس المضاعفات، وابدأ اللعب المتعدد، مع المهام، ولقطات المهارة، والجوائز الكبرى، والنتائج العالية المحلية. تم تضمين أوضاع Classic وTime Attack وSurvival وZen. يتم إنشاء كل طاولة وصوت وضوء على الجهاز: لا توجد تنزيلات، ولا حسابات، ولا إعلانات، ويتم تشغيلها بالكامل دون الاتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "Bigger, easier-to-read text across the menus and play screen, plus roomier touch targets on every button, tab and switch.",
-    "ko": "메뉴와 플레이 화면의 글씨를 더 크고 읽기 쉽게 키웠고, 모든 버튼과 탭, 스위치를 누르기 편하게 넓혔어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -61,7 +97,16 @@
     "collectsData": false,
     "summary": {
       "en": "Scores, records and settings are stored only on this device. The game makes no network requests and has no accounts or ads.",
-      "ko": "점수, 기록, 설정은 이 기기에만 저장돼요. 게임은 네트워크를 쓰지 않고 계정이나 광고도 없어요."
+      "ko": "점수, 기록, 설정은 이 기기에만 저장돼요. 게임은 네트워크를 쓰지 않고 계정이나 광고도 없어요.",
+      "ja": "スコア、記録、設定はこのデバイスにのみ保存されます。ゲームはネットワーク リクエストを行わず、アカウントや広告もありません。",
+      "zh-Hans": "分数、记录和设置仅存储在此设备上。该游戏不发出任何网络请求，也没有帐户或广告。",
+      "zh-Hant": "分數、記錄和設定僅儲存在此裝置上。該遊戲不發出任何網路請求，也沒有帳戶或廣告。",
+      "fr": "Les scores, records et paramètres sont stockés uniquement sur cet appareil. Le jeu ne fait aucune demande de réseau et n'a aucun compte ni publicité.",
+      "es": "Las puntuaciones, registros y configuraciones se almacenan únicamente en este dispositivo. El juego no realiza solicitudes de red y no tiene cuentas ni anuncios.",
+      "pt-BR": "Pontuações, registros e configurações são armazenados apenas neste dispositivo. O jogo não faz solicitações de rede e não possui contas ou anúncios.",
+      "ru": "Результаты, рекорды и настройки хранятся только на этом устройстве. Игра не отправляет сетевые запросы, не имеет учетных записей и рекламы.",
+      "nl": "Scores, records en instellingen worden alleen op dit apparaat opgeslagen. De game doet geen netwerkverzoeken en heeft geen accounts of advertenties.",
+      "ar": "يتم تخزين النتائج والسجلات والإعدادات على هذا الجهاز فقط. لا تقدم اللعبة أي طلبات للشبكة ولا تحتوي على حسابات أو إعلانات."
     }
   },
   "status": "published"

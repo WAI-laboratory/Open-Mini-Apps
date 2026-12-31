@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.wetpaint",
   "slug": "wet-paint",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Wet Paint",
-    "ko": "수채화 물감"
+    "ko": "수채화 물감",
+    "ja": "ウェットペイント",
+    "zh-Hans": "水彩湿画",
+    "zh-Hant": "水彩濕畫",
+    "fr": "Aquarelle humide",
+    "es": "Acuarela húmeda",
+    "pt-BR": "Aquarela úmida",
+    "ru": "Мокрая акварель",
+    "nl": "Natte aquarel",
+    "ar": "ألوان مائية رطبة"
   },
   "subtitle": {
     "en": "Watercolor that spreads, mixes and dries",
-    "ko": "번지고 섞이고 마르는 수채화"
+    "ko": "번지고 섞이고 마르는 수채화",
+    "ja": "広げて混ぜて乾かす水彩",
+    "zh-Hans": "可以涂抹、混合和干燥的水彩画",
+    "zh-Hant": "可以塗抹、混合和乾燥的水彩畫",
+    "fr": "Aquarelle qui s'étale, se mélange et sèche",
+    "es": "Acuarela que se extiende, mezcla y seca.",
+    "pt-BR": "Aquarela que espalha, mistura e seca",
+    "ru": "Акварель, которая растекается, смешивается и сохнет.",
+    "nl": "Waterverf die zich verspreidt, mengt en droogt",
+    "ar": "ألوان مائية تنتشر وتمزج وتجف"
   },
   "description": {
     "en": "A slow watercolor toy for anyone who wants a quiet creative break: pick a pigment, drag across textured paper, and watch the paint bleed into wet neighbors, mix new colors, and dry into soft edges. Wipe it with water to lift dried color, press Dry when you are done, and share the finished page as a postcard image. Everything runs on the device, with no account, ads or network.",
-    "ko": "잠깐의 창작 휴식이 필요한 사람을 위한 느긋한 수채화 놀이입니다. 물감을 골라 결이 있는 종이 위를 문지르면 물감이 젖은 이웃으로 번지고, 새 색으로 섞이고, 마르며 부드러운 가장자리로 남습니다. 물붓으로 말라붙은 색을 다시 풀 수 있고, 다 그린 뒤 말리기를 누르면 엽서 이미지로 공유할 수 있습니다. 계정·광고·네트워크 없이 기기에서 모두 동작합니다."
+    "ko": "잠깐의 창작 휴식이 필요한 사람을 위한 느긋한 수채화 놀이입니다. 물감을 골라 결이 있는 종이 위를 문지르면 물감이 젖은 이웃으로 번지고, 새 색으로 섞이고, 마르며 부드러운 가장자리로 남습니다. 물붓으로 말라붙은 색을 다시 풀 수 있고, 다 그린 뒤 말리기를 누르면 엽서 이미지로 공유할 수 있습니다. 계정·광고·네트워크 없이 기기에서 모두 동작합니다.",
+    "ja": "静かに創造的な休憩をとりたい人のための、ゆっくりとした水彩画のおもちゃです。顔料を選び、テクスチャーのある紙の上をドラッグし、絵の具が濡れた隣の色ににじみ、新しい色を混ぜ、ソフトエッジに乾燥するのを観察します。水で拭いて乾燥した色を浮き上がらせ、完了したら「乾燥」を押して、完成したページをポストカード画像として共有します。すべてがデバイス上で実行され、アカウント、広告、ネットワークは必要ありません。",
+    "zh-Hans": "这是一个缓慢的水彩玩具，适合任何想要安静的创意休息的人：选择一种颜料，在纹理纸上拖动，观察颜料渗入潮湿的邻居，混合新的颜色，然后干燥成柔软的边缘。用水擦拭以去除干燥的颜色，完成后按干燥，并将完成的页面作为明信片图像分享。一切都在设备上运行，没有帐户、广告或网络。",
+    "zh-Hant": "這是一個緩慢的水彩玩具，適合任何想要安靜的創意休息的人：選擇一種顏料，在紋理紙上拖動，觀察顏料滲入潮濕的鄰居，混合新的顏色，然後乾燥成柔軟的邊緣。用水擦拭以去除乾燥的顏色，完成後按乾燥，並將完成的頁面作為明信片圖像分享。一切都在設備上運行，沒有帳戶、廣告或網路。",
+    "fr": "Un jouet d'aquarelle lente pour tous ceux qui souhaitent une pause créative tranquille : choisissez un pigment, faites-le glisser sur du papier texturé et regardez la peinture saigner sur les voisins humides, mélanger de nouvelles couleurs et sécher pour obtenir des bords doux. Essuyez-le avec de l'eau pour enlever la couleur séchée, appuyez sur Sécher lorsque vous avez terminé et partagez la page terminée sous forme d'image de carte postale. Tout fonctionne sur l'appareil, sans compte, sans publicité ni réseau.",
+    "es": "Un juguete de acuarela lenta para cualquiera que quiera un descanso creativo tranquilo: elija un pigmento, arrástrelo sobre papel texturizado y observe cómo la pintura se derrama en los vecinos húmedos, mezcla nuevos colores y se seca hasta formar bordes suaves. Límpielo con agua para levantar el color seco, presione Secar cuando haya terminado y comparta la página terminada como una imagen de postal. Todo se ejecuta en el dispositivo, sin cuenta, anuncios ni red.",
+    "pt-BR": "Um brinquedo de aquarela lento para quem deseja uma pausa criativa tranquila: escolha um pigmento, arraste sobre papel texturizado e observe a tinta escorrer para os vizinhos molhados, misturar novas cores e secar em bordas suaves. Limpe-o com água para retirar a cor seca, pressione Secar quando terminar e compartilhe a página finalizada como uma imagem de cartão postal. Tudo roda no aparelho, sem conta, anúncios ou rede.",
+    "ru": "Медленная акварельная игрушка для всех, кто хочет тихого творческого перерыва: возьмите пигмент, проведите его по фактурной бумаге и наблюдайте, как краска растекается по влажным соседям, смешивайте новые цвета и высыхайте, образуя мягкие края. Протрите ее водой, чтобы убрать засохший цвет, когда закончите, нажмите «Сушка» и поделитесь готовой страницей как изображением открытки. Все работает на устройстве, без учетной записи, рекламы или сети.",
+    "nl": "Een langzaam aquarelspeelgoed voor iedereen die een rustige creatieve pauze wil: kies een pigment, sleep over structuurpapier en zie hoe de verf in natte buren uitbloedt, nieuwe kleuren mengt en droogt tot zachte randen. Veeg het af met water om de opgedroogde kleur op te tillen, druk op Droog als u klaar bent en deel de voltooide pagina als een ansichtkaartafbeelding. Alles draait op het apparaat, zonder account, advertenties of netwerk.",
+    "ar": "لعبة ألوان مائية بطيئة لأي شخص يريد استراحة إبداعية هادئة: اختر صبغة، واسحبها عبر ورق مزخرف، وشاهد الطلاء ينزف إلى الجيران المبلل، وامزج الألوان الجديدة، ثم جفف إلى حواف ناعمة. امسحها بالماء لرفع اللون المجفف، واضغط على \"تجفيف\" عند الانتهاء، وشارك الصفحة النهائية كصورة بطاقة بريدية. كل شيء يعمل على الجهاز، بدون حساب أو إعلانات أو شبكة."
   },
   "releaseNotes": {
-    "en": "Usability pass: the postcard exports as a lighter JPEG, the layout fits small phones and desktop screens, text is larger, swatches have a visible outline, and hints are shorter.",
-    "ko": "사용성 개선: 엽서를 가벼운 JPEG로 내보내고, 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요. 글자를 키우고 물감 버튼에 테두리를 더했으며 안내 문구를 짧게 정리했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -64,7 +100,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your painting and settings stay on this device. A postcard leaves the app only when you share or save it.",
-      "ko": "그림과 설정은 이 기기에만 저장됩니다. 엽서는 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다."
+      "ko": "그림과 설정은 이 기기에만 저장됩니다. 엽서는 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다.",
+      "ja": "ペイントと設定はこのデバイスに残ります。ポストカードは、共有または保存した場合にのみアプリから削除されます。",
+      "zh-Hans": "您的绘画和设置保留在此设备上。仅当您共享或保存明信片时，明信片才会离开应用程序。",
+      "zh-Hant": "您的繪畫和設定保留在此裝置上。只有當您共享或保存明信片時，明信片才會離開應用程式。",
+      "fr": "Votre peinture et vos paramètres restent sur cet appareil. Une carte postale quitte l'application uniquement lorsque vous la partagez ou l'enregistrez.",
+      "es": "Su pintura y configuración permanecen en este dispositivo. Una postal sale de la aplicación solo cuando la compartes o la guardas.",
+      "pt-BR": "Sua pintura e configurações permanecem neste dispositivo. Um cartão postal sai do aplicativo somente quando você o compartilha ou salva.",
+      "ru": "Ваша картина и настройки останутся на этом устройстве. Открытка покидает приложение только тогда, когда вы делитесь ею или сохраняете ее.",
+      "nl": "Je schilderij en instellingen blijven op dit apparaat staan. Een ansichtkaart verlaat de app alleen wanneer u deze deelt of opslaat.",
+      "ar": "تظل اللوحة والإعدادات الخاصة بك على هذا الجهاز. لا تترك البطاقة البريدية التطبيق إلا عند مشاركتها أو حفظها."
     }
   },
   "status": "published"

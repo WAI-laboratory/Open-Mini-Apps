@@ -11,6 +11,11 @@
       if (tag.indexOf('ko') === 0) return 'ko';
       if (tag.indexOf('ja') === 0) return 'ja';
       if (tag.indexOf('ru') === 0) return 'ru';
+      if (tag.indexOf('nl') === 0) return 'nl';
+      if (tag.indexOf('ar') === 0) return 'ar';
+      if (tag.indexOf('fr') === 0) return 'fr';
+      if (tag.indexOf('es') === 0) return 'es';
+      if (tag.indexOf('pt') === 0) return 'pt-BR';
       if (tag.indexOf('zh') === 0) {
         if (tag.indexOf('hant') !== -1 || tag.indexOf('-tw') !== -1 || tag.indexOf('-hk') !== -1 || tag.indexOf('-mo') !== -1) return 'zh-Hant';
         return 'zh-Hans';
@@ -24,6 +29,7 @@
   var root = document.documentElement;
   root.setAttribute('data-locale', locale);
   root.setAttribute('lang', locale);
+  root.setAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
 
   function localized(id) {
     var node = document.querySelector('#' + id + ' [data-lang="' + locale + '"]');

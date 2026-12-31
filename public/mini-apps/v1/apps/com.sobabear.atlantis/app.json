@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.atlantis",
   "slug": "atlantis",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Atlantis",
-    "ko": "아틀란티스"
+    "ko": "아틀란티스",
+    "ja": "アトランティス",
+    "zh-Hans": "亚特兰蒂斯",
+    "zh-Hant": "亞特蘭提斯",
+    "fr": "Atlantide",
+    "es": "Atlántida",
+    "pt-BR": "Atlântida",
+    "ru": "Атлантида",
+    "nl": "Atlantis",
+    "ar": "أتلانتس"
   },
   "subtitle": {
     "en": "Fly over a procedural garden city of canals and crystal",
-    "ko": "운하와 수정으로 빚은 절차적 정원 도시를 날아다니기"
+    "ko": "운하와 수정으로 빚은 절차적 정원 도시를 날아다니기",
+    "ja": "運河とクリスタルの自動庭園都市の上空を飛行",
+    "zh-Hans": "飞越一座由运河和水晶组成的程序花园城市",
+    "zh-Hant": "飛越一座由運河和水晶組成的程序花園城市",
+    "fr": "Survolez une cité-jardin procédurale faite de canaux et de cristaux",
+    "es": "Vuela sobre una ciudad jardín procesal de canales y cristal",
+    "pt-BR": "Voe sobre uma cidade-jardim processual de canais e cristal",
+    "ru": "Пролетите над процедурным городом-садом из каналов и хрусталя.",
+    "nl": "Vlieg over een procedurele tuinstad vol grachten en kristal",
+    "ar": "قم بالتحليق فوق مدينة الحدائق الإجرائية المليئة بالقنوات والكريستال"
   },
   "description": {
     "en": "A sunlit island city drawn live from code: four turquoise canals, eight radial bridges, ring after ring of white villas, spiral towers and turquoise domes, flowering trees, farmland and hazy mountains, all circling a crystal lotus on a stepped podium. Sit back on Auto flight for a slow scenic orbit, or drag (or use the arrow keys / WASD) to take the controls and steer through the streets yourself. No downloads, assets, accounts or network; everything is generated and rendered on this device.",
-    "ko": "코드만으로 실시간에 그려지는 햇살 가득한 섬 도시입니다. 청록빛 운하 네 개, 여덟 개의 다리, 흰 저택과 나선형 탑과 청록 돔이 늘어선 고리, 꽃나무와 농지와 아득한 산맥이 계단식 대좌 위의 수정 연꽃을 둘러싸요. 자동 비행으로 느긋한 궤도를 감상하거나, 드래그(또는 방향키·WASD)로 직접 조종해 거리 사이를 누벼 보세요. 다운로드·에셋·계정·네트워크 없이 이 기기에서 모두 생성되고 그려집니다."
+    "ko": "코드만으로 실시간에 그려지는 햇살 가득한 섬 도시입니다. 청록빛 운하 네 개, 여덟 개의 다리, 흰 저택과 나선형 탑과 청록 돔이 늘어선 고리, 꽃나무와 농지와 아득한 산맥이 계단식 대좌 위의 수정 연꽃을 둘러싸요. 자동 비행으로 느긋한 궤도를 감상하거나, 드래그(또는 방향키·WASD)로 직접 조종해 거리 사이를 누벼 보세요. 다운로드·에셋·계정·네트워크 없이 이 기기에서 모두 생성되고 그려집니다.",
+    "ja": "コードからライブで描かれた太陽に照らされた島の都市: 4 つのターコイズブルーの運河、8 つの放射状の橋、リング状に連なる白い別荘、螺旋状の塔とターコイズブルーのドーム、花の咲く木々、農地、霞んだ山々、すべてが階段状の表彰台上のクリスタルの蓮の周りを囲んでいます。自動飛行に座ってゆっくりとした風光明媚な軌道を飛行するか、ドラッグ (または矢印キー / WASD を使用) してコントロールを取り、自分で街を操縦します。ダウンロード、アセット、アカウント、ネットワークは必要ありません。すべてがこのデバイス上で生成され、レンダリングされます。",
+    "zh-Hans": "这座阳光明媚的岛屿城市是根据代码现场绘制的：四条绿松石运河、八座放射状桥梁、一圈又一圈的白色别墅、螺旋塔和绿松石圆顶、开花的树木、农田和朦胧的山脉，所有这些都围绕着阶梯式平台上的水晶莲花。坐在自动飞行上享受缓慢的风景轨道，或者拖动（或使用箭头键/WASD）来控制并自己驾驶穿过街道。没有下载、资产、帐户或网络；一切都是在此设备上生成和呈现的。",
+    "zh-Hant": "這座陽光明媚的島嶼城市是根據代碼現場繪製的：四條綠松石運河、八座放射狀橋樑、一圈又一圈的白色別墅、螺旋塔和綠松石圓頂、開花的樹木、農田和朦朧的山脈，所有這些都圍繞著階梯式平台上的水晶蓮花。坐在自動飛行上享受緩慢的風景軌道，或拖曳（或使用箭頭鍵/WASD）來控制並自己駕駛穿過街道。沒有下載、資產、帳戶或網路；一切都是在此裝置上產生和呈現的。",
+    "fr": "Une ville insulaire ensoleillée dessinée en direct à partir d'un code : quatre canaux turquoise, huit ponts radiaux, un anneau après l'autre de villas blanches, des tours en spirale et des dômes turquoise, des arbres en fleurs, des terres agricoles et des montagnes brumeuses, le tout encerclant un lotus de cristal sur un podium à gradins. Asseyez-vous sur le vol automatique pour une orbite panoramique lente, ou faites glisser (ou utilisez les touches fléchées / WASD) pour prendre les commandes et naviguer vous-même dans les rues. Aucun téléchargement, actif, compte ou réseau ; tout est généré et rendu sur cet appareil.",
+    "es": "Una ciudad isleña iluminada por el sol extraída del código: cuatro canales de color turquesa, ocho puentes radiales, anillo tras anillo de villas blancas, torres en espiral y cúpulas de color turquesa, árboles en flor, tierras de cultivo y montañas brumosas, todo alrededor de un loto de cristal en un podio escalonado. Siéntese en el vuelo automático para disfrutar de una órbita panorámica lenta, o arrastre (o use las teclas de flecha / WASD) para tomar los controles y conducir por las calles usted mismo. Sin descargas, activos, cuentas o red; todo se genera y renderiza en este dispositivo.",
+    "pt-BR": "Uma cidade-ilha iluminada pelo sol desenhada ao vivo a partir do código: quatro canais azul-turquesa, oito pontes radiais, anel após anel de vilas brancas, torres espirais e cúpulas turquesa, árvores floridas, terras agrícolas e montanhas nebulosas, tudo circulando um lótus de cristal em um pódio escalonado. Sente-se no vôo automático para uma órbita panorâmica lenta ou arraste (ou use as teclas de seta / WASD) para assumir os controles e dirigir pelas ruas você mesmo. Sem downloads, ativos, contas ou rede; tudo é gerado e renderizado neste dispositivo.",
+    "ru": "Залитый солнцем островной город, нарисованный вживую по коду: четыре бирюзовых канала, восемь радиальных мостов, кольцо за кольцом белых вилл, спиральные башни и бирюзовые купола, цветущие деревья, сельскохозяйственные угодья и туманные горы - все это кружит хрустальный лотос на ступенчатом подиуме. Откиньтесь на автоматический полет и медленно перемещайтесь по живописной орбите или перетащите (или используйте клавиши со стрелками / WASD), чтобы взять управление в свои руки и проехать по улицам самостоятельно. Никаких загрузок, ресурсов, учетных записей или сети; все генерируется и отображается на этом устройстве.",
+    "nl": "Een zonovergoten eilandstad, live getekend vanuit code: vier turquoise grachten, acht radiale bruggen, ring na ring van witte villa's, spiraalvormige torens en turquoise koepels, bloeiende bomen, landbouwgrond en wazige bergen, allemaal rond een kristallen lotus op een getrapt podium. Leun achterover op Auto Flight voor een langzame rondvlucht, of sleep (of gebruik de pijltjestoetsen / WASD) om de besturing over te nemen en zelf door de straten te sturen. Geen downloads, activa, accounts of netwerk; alles wordt op dit apparaat gegenereerd en weergegeven.",
+    "ar": "مدينة جزيرة مضاءة بنور الشمس مرسومة مباشرة من الكود: أربع قنوات فيروزية، وثمانية جسور شعاعية، وحلقة تلو الأخرى من الفيلات البيضاء، وأبراج حلزونية وقباب فيروزية، وأشجار مزهرة، وأراضي زراعية، وجبال ضبابية، كلها تدور حول زهرة لوتس كريستالية على منصة متدرجة. اجلس على الطيران التلقائي في مدار بطيء ذو مناظر خلابة، أو اسحب (أو استخدم مفاتيح الأسهم / WASD) لتولي عناصر التحكم والتوجيه عبر الشوارع بنفسك. لا توجد تنزيلات أو أصول أو حسابات أو شبكة؛ يتم إنشاء كل شيء وتقديمه على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "First release: fly over a procedural garden city of four canals, eight bridges, white villas, spiral towers, turquoise domes, flowering trees and a crystal lotus. Drag, or use the arrow keys or WASD, to take the controls; Auto flight returns to the scenic orbit. Honors reduced motion.",
-    "ko": "첫 출시: 운하 네 개와 다리 여덟 개, 흰 저택과 나선형 탑, 청록 돔, 꽃나무, 수정 연꽃으로 빚은 절차적 정원 도시를 날아다닙니다. 드래그하거나 방향키·WASD로 직접 조종하고, 자동 비행을 누르면 궤도로 돌아와요. 모션 감소 설정을 따릅니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -43,12 +79,12 @@
   "icon": {
     "symbol": "water.waves",
     "tint": "#0E8FB0",
-    "url": "apps/com.sobabear.atlantis/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.atlantis/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.atlantis/1.0.0/screenshots/1-garden-city.webp",
-    "apps/com.sobabear.atlantis/1.0.0/screenshots/2-crystal-lotus.webp",
-    "apps/com.sobabear.atlantis/1.0.0/screenshots/3-steering-ko.webp"
+    "apps/com.sobabear.atlantis/1.0.1/screenshots/1-garden-city.webp",
+    "apps/com.sobabear.atlantis/1.0.1/screenshots/2-crystal-lotus.webp",
+    "apps/com.sobabear.atlantis/1.0.1/screenshots/3-steering-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -61,17 +97,26 @@
     "collectsData": false,
     "summary": {
       "en": "Everything is generated and drawn on this device. The app has no accounts, analytics, ads or network requests.",
-      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다.",
+      "ja": "すべてはこのデバイス上で生成され、描画されます。アプリにはアカウント、分析、広告、ネットワーク リクエストはありません。",
+      "zh-Hans": "一切都是在这个设备上生成和绘制的。该应用程序没有帐户、分析、广告或网络请求。",
+      "zh-Hant": "一切都是在這個設備上生成和繪製的。該應用程式沒有帳戶、分析、廣告或網路請求。",
+      "fr": "Tout est généré et dessiné sur cet appareil. L'application n'a pas de comptes, d'analyses, de publicités ou de demandes de réseau.",
+      "es": "Todo se genera y dibuja en este dispositivo. La aplicación no tiene cuentas, análisis, anuncios ni solicitudes de red.",
+      "pt-BR": "Tudo é gerado e desenhado neste dispositivo. O aplicativo não possui contas, análises, anúncios ou solicitações de rede.",
+      "ru": "Все генерируется и рисуется на этом устройстве. В приложении нет учетных записей, аналитики, рекламы и сетевых запросов.",
+      "nl": "Alles wordt op dit apparaat gegenereerd en getekend. De app heeft geen accounts, analyses, advertenties of netwerkverzoeken.",
+      "ar": "يتم إنشاء كل شيء ورسمه على هذا الجهاز. لا يحتوي التطبيق على حسابات أو تحليلات أو إعلانات أو طلبات شبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-30T01:59:35.123Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.atlantis/1.0.0/package.zip",
-    "size": 24937,
-    "sha256": "a32eef9f8ee31342bdede27c7a4b473ff3fd73cf17b8039091db48934471f191",
-    "unpackedSize": 73622,
+    "url": "apps/com.sobabear.atlantis/1.0.1/package.zip",
+    "size": 26985,
+    "sha256": "6fd19df1a60a0c39c5016e9867a12be408d7c14c4b2ab0b6ab294def8b19a8a9",
+    "unpackedSize": 79261,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.atlantis/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.atlantis/1.0.1/web/index.html"
 }

@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.nightstreet",
   "slug": "night-street",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Night Street",
-    "ko": "밤거리"
+    "ko": "밤거리",
+    "ja": "ナイトストリート",
+    "zh-Hans": "夜街",
+    "zh-Hant": "夜街",
+    "fr": "Rue de nuit",
+    "es": "Calle Nocturna",
+    "pt-BR": "Rua Noturna",
+    "ru": "Ночная улица",
+    "nl": "Nachtstraat",
+    "ar": "شارع الليل"
   },
   "subtitle": {
     "en": "Walk an endless neon street after rain",
-    "ko": "비 온 뒤 끝없는 네온 거리를 걷기"
+    "ko": "비 온 뒤 끝없는 네온 거리를 걷기",
+    "ja": "雨上がりの果てしないネオン街を歩く",
+    "zh-Hans": "雨后走一望无际的霓虹街",
+    "zh-Hant": "雨後走一望無際的霓虹街",
+    "fr": "Marchez dans une rue néon sans fin après la pluie",
+    "es": "Camina por una interminable calle de neón después de la lluvia.",
+    "pt-BR": "Ande por uma interminável rua neon depois da chuva",
+    "ru": "Прогуляйтесь по бесконечной неоновой улице после дождя",
+    "nl": "Loop na een regenbui door een eindeloze neonstraat",
+    "ar": "قم بالسير في شارع نيون لا نهاية له بعد المطر"
   },
   "description": {
     "en": "A slow first-person stroll down an endless neon street after rain, built entirely from code. Every 16-metre block is generated from the seed: shopfronts, lit windows, glowing signs, street lamps, strings of lanterns, vending machines, crosswalks, a wet road with light smears, passing cars and falling drizzle. Drag to look around while the walk carries on, pause whenever you like, or switch to a new street. No downloads, photos, accounts, ads or network; everything is drawn live on this device.",
-    "ko": "비 온 뒤 끝없이 이어지는 네온 거리를 천천히 걷는 1인칭 산책입니다. 16미터 블록마다 시드로 생성되는 상점가, 불 켜진 창문, 빛나는 간판, 가로등, 줄지어 매달린 등불, 자판기, 횡단보도, 네온이 번지는 젖은 노면, 지나가는 차와 가랑비까지 모두 코드로만 그려집니다. 걸으면서 드래그해 주변을 둘러보고, 원할 때 멈추거나 새 거리로 바꿔 보세요. 다운로드·사진·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다."
+    "ko": "비 온 뒤 끝없이 이어지는 네온 거리를 천천히 걷는 1인칭 산책입니다. 16미터 블록마다 시드로 생성되는 상점가, 불 켜진 창문, 빛나는 간판, 가로등, 줄지어 매달린 등불, 자판기, 횡단보도, 네온이 번지는 젖은 노면, 지나가는 차와 가랑비까지 모두 코드로만 그려집니다. 걸으면서 드래그해 주변을 둘러보고, 원할 때 멈추거나 새 거리로 바꿔 보세요. 다운로드·사진·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다.",
+    "ja": "雨上がりの果てしなく続くネオン街を一人称視点でゆっくりと散歩するゲームで、完全にコードから構築されています。 16 メートルのブロックごとにシードから生成されます。店先、明かりが灯る窓、光る看板、街灯、ランタンの列、自動販売機、横断歩道、軽い汚れのある濡れた道路、通過する車、降り注ぐ霧雨などです。ドラッグして散歩を続けながら周囲を見回したり、好きなときに一時停止したり、新しい通りに切り替えたりできます。ダウンロード、写真、アカウント、広告、ネットワークはありません。すべてがこのデバイス上でライブで描画されます。",
+    "zh-Hans": "雨后，第一人称缓慢漫步在无尽的霓虹灯街道上，完全由代码构建。每一个 16 米的街区都是由种子生成的：店面、明亮的窗户、发光的标志、路灯、灯笼、自动售货机、人行横道、带有光迹的潮湿道路、过往的汽车和飘落的毛毛雨。在步行过程中拖动即可环顾四周，随时暂停，或切换到新街道。没有下载、照片、帐户、广告或网络；一切都是在这个设备上实时绘制的。",
+    "zh-Hant": "雨後，第一人稱緩慢漫步在無盡的霓虹燈街道上，完全由程式碼建構。每個 16 公尺的街區都是由種子生成的：店面、明亮的窗戶、發光的標誌、路燈、燈籠、自動販賣機、人行道、帶有光蹟的潮濕道路、過往的汽車和飄落的毛毛雨。在步行過程中拖曳即可環顧四周，隨時暫停，或切換到新街道。沒有下載、照片、帳戶、廣告或網路；一切都是在這個裝置上即時繪製的。",
+    "fr": "Une lente promenade à la première personne dans une rue néon sans fin après la pluie, entièrement construite à partir de code. Chaque bloc de 16 mètres est généré à partir de la graine : des devantures de magasins, des fenêtres éclairées, des panneaux lumineux, des lampadaires, des guirlandes de lanternes, des distributeurs automatiques, des passages pour piétons, une route mouillée avec des taches légères, des voitures qui passent et de la bruine qui tombe. Faites glisser pour regarder autour de vous pendant que la promenade continue, faites une pause quand vous le souhaitez ou passez à une nouvelle rue. Pas de téléchargements, photos, comptes, publicités ou réseau ; tout est dessiné en direct sur cet appareil.",
+    "es": "Un lento paseo en primera persona por una interminable calle de neón después de la lluvia, construido enteramente a partir de código. Cada bloque de 16 metros se genera a partir de la semilla: escaparates, ventanas iluminadas, carteles luminosos, farolas, hileras de faroles, máquinas expendedoras, pasos de peatones, una carretera mojada con manchas de luz, coches que pasan y llovizna. Arrastre para mirar a su alrededor mientras continúa la caminata, haga una pausa cuando lo desee o cambie a una nueva calle. Sin descargas, fotos, cuentas, anuncios o redes; todo se dibuja en vivo en este dispositivo.",
+    "pt-BR": "Um lento passeio em primeira pessoa por uma interminável rua de néon depois da chuva, construído inteiramente a partir de código. Cada bloco de 16 metros é gerado a partir da semente: vitrines de lojas, vitrines iluminadas, letreiros luminosos, luminárias de rua, fileiras de lanternas, máquinas de venda automática, faixas de pedestres, uma estrada molhada com manchas de luz, carros passando e garoa caindo. Arraste para olhar ao redor enquanto a caminhada continua, faça uma pausa quando quiser ou mude para uma nova rua. Sem downloads, fotos, contas, anúncios ou rede; tudo é desenhado ao vivo neste dispositivo.",
+    "ru": "Медленная прогулка от первого лица по бесконечной неоновой улице после дождя, полностью построенной на коде. Каждый 16-метровый блок генерируется из затравки: витрины магазинов, освещенные окна, светящиеся вывески, уличные фонари, гирлянды фонарей, торговые автоматы, пешеходные переходы, мокрая дорога со светлыми мазками, проезжающие машины и падающий дождь. Перетащите, чтобы осмотреться во время прогулки, сделайте паузу в любой момент или переключитесь на новую улицу. Никаких загрузок, фотографий, аккаунтов, рекламы или сетей; на этом устройстве все нарисовано вживую.",
+    "nl": "Een langzame first-person wandeling door een eindeloze neonstraat na een regenbui, volledig opgebouwd uit code. Uit het zaad ontstaat elk blok van 16 meter: winkelpuien, verlichte ramen, gloeiende borden, straatlantaarns, lantaarnslierten, automaten, zebrapaden, een natte weg met lichte vegen, passerende auto's en vallende motregen. Sleep om rond te kijken terwijl de wandeling voortduurt, pauzeer wanneer je maar wilt of schakel naar een nieuwe straat. Geen downloads, foto's, accounts, advertenties of netwerk; alles wordt live getekend op dit apparaat.",
+    "ar": "نزهة بطيئة من منظور الشخص الأول في شارع نيون لا نهاية له بعد المطر، مبنية بالكامل من الكود. يتم إنشاء كل كتلة يبلغ طولها 16 مترًا من البذور: واجهات المتاجر، والنوافذ المضاءة، واللافتات المتوهجة، ومصابيح الشوارع، وسلاسل الفوانيس، وآلات البيع، وممرات المشاة، والطريق الرطب مع مسحات ضوئية، والسيارات المارة، والرذاذ المتساقط. اسحب لتنظر حولك أثناء استمرار المشي، أو توقف مؤقتًا وقتما تشاء، أو قم بالتبديل إلى شارع جديد. لا توجد تنزيلات أو صور أو حسابات أو إعلانات أو شبكة؛ يتم رسم كل شيء مباشرة على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "First release: stroll down an endless procedural neon street after rain with shopfronts, glowing signs, street lamps, lantern strings, vending machines, crosswalks, wet-road reflections, passing cars and drizzle. Drag to look around, pause or walk, and switch to a new street. Honors reduced motion.",
-    "ko": "첫 출시: 비 온 뒤 끝없이 이어지는 절차적 네온 거리를 걷습니다. 상점가와 불 켜진 창문, 빛나는 간판, 가로등, 줄등, 자판기, 횡단보도, 젖은 노면의 반사, 지나가는 차와 가랑비가 모두 코드로 그려져요. 드래그로 둘러보고, 멈추거나 걷고, 새 거리로 바꿀 수 있어요. 모션 감소 설정을 따릅니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -44,12 +80,12 @@
   "icon": {
     "symbol": "moon.stars.fill",
     "tint": "#3B2A7A",
-    "url": "apps/com.sobabear.nightstreet/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.nightstreet/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.nightstreet/1.0.0/screenshots/1-after-rain.webp",
-    "apps/com.sobabear.nightstreet/1.0.0/screenshots/2-neon-look.webp",
-    "apps/com.sobabear.nightstreet/1.0.0/screenshots/3-harbor-ko.webp"
+    "apps/com.sobabear.nightstreet/1.0.1/screenshots/1-after-rain.webp",
+    "apps/com.sobabear.nightstreet/1.0.1/screenshots/2-neon-look.webp",
+    "apps/com.sobabear.nightstreet/1.0.1/screenshots/3-harbor-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -62,17 +98,26 @@
     "collectsData": false,
     "summary": {
       "en": "Everything is generated and drawn on this device. The app has no accounts, analytics, ads or network requests.",
-      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+      "ko": "모든 장면이 이 기기에서 생성되고 그려집니다. 계정, 분석, 광고, 네트워크 요청이 없습니다.",
+      "ja": "すべてはこのデバイス上で生成され、描画されます。アプリにはアカウント、分析、広告、ネットワーク リクエストはありません。",
+      "zh-Hans": "一切都是在这个设备上生成和绘制的。该应用程序没有帐户、分析、广告或网络请求。",
+      "zh-Hant": "一切都是在這個設備上生成和繪製的。該應用程式沒有帳戶、分析、廣告或網路請求。",
+      "fr": "Tout est généré et dessiné sur cet appareil. L'application n'a pas de comptes, d'analyses, de publicités ou de demandes de réseau.",
+      "es": "Todo se genera y dibuja en este dispositivo. La aplicación no tiene cuentas, análisis, anuncios ni solicitudes de red.",
+      "pt-BR": "Tudo é gerado e desenhado neste dispositivo. O aplicativo não possui contas, análises, anúncios ou solicitações de rede.",
+      "ru": "Все генерируется и рисуется на этом устройстве. В приложении нет учетных записей, аналитики, рекламы и сетевых запросов.",
+      "nl": "Alles wordt op dit apparaat gegenereerd en getekend. De app heeft geen accounts, analyses, advertenties of netwerkverzoeken.",
+      "ar": "يتم إنشاء كل شيء ورسمه على هذا الجهاز. لا يحتوي التطبيق على حسابات أو تحليلات أو إعلانات أو طلبات شبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-30T01:59:35.123Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.nightstreet/1.0.0/package.zip",
-    "size": 25031,
-    "sha256": "ad204c446b3312a1e2201830a7da378581eadd91b38babfb3aa66e1e1e3ecaec",
-    "unpackedSize": 73635,
+    "url": "apps/com.sobabear.nightstreet/1.0.1/package.zip",
+    "size": 26841,
+    "sha256": "dc3dffb8647e49a7ea5dfdc85df51b003939f9e91b5191c9efba3b13ce78ff6b",
+    "unpackedSize": 78459,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.nightstreet/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.nightstreet/1.0.1/web/index.html"
 }

@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.flipbook",
   "slug": "flipbook",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Flipbook",
-    "ko": "플립북"
+    "ko": "플립북",
+    "ja": "フリップブック",
+    "zh-Hans": "翻页书",
+    "zh-Hant": "翻頁書",
+    "fr": "Flipbook",
+    "es": "Libro animado",
+    "pt-BR": "Flipbook",
+    "ru": "флипбук",
+    "nl": "Flipboek",
+    "ar": "دفتر صور متحركة"
   },
   "subtitle": {
     "en": "Doodle frames, loop them at 6 to 15 fps",
-    "ko": "한 장씩 그려 6–15fps로 반복 재생"
+    "ko": "한 장씩 그려 6–15fps로 반복 재생",
+    "ja": "落書きフレーム、6 ～ 15 fps でループ",
+    "zh-Hans": "涂鸦帧，以 6 到 15 fps 的速度循环播放",
+    "zh-Hant": "塗鴉幀，以 6 到 15 fps 的速度循環播放",
+    "fr": "Images Doodle, bouclez-les à 6 à 15 ips",
+    "es": "Cuadros de garabatos, bucle de 6 a 15 fps",
+    "pt-BR": "Doodle quadros, faça um loop deles de 6 a 15 fps",
+    "ru": "Кадры для рисования, зацикливайте их со скоростью от 6 до 15 кадров в секунду.",
+    "nl": "Doodle frames, loop ze met 6 tot 15 fps",
+    "ar": "إطارات رسومات الشعار المبتكرة، قم بتكرارها بمعدل 6 إلى 15 إطارًا في الثانية"
   },
   "description": {
     "en": "A pocket flipbook for doodlers and doodle-note fans: draw a frame with your finger, add the next one, and let onion skin show the frame before it faintly underneath while you adjust the motion. Press play to loop the sequence, keep the pages on your device, and share the flipbook as a sprite sheet PNG. Works fully offline with no account or ads.",
-    "ko": "낙서를 좋아하는 사람과 손그림 애니메이션을 만들어 보고 싶은 분을 위한 주머니 속 플립북입니다. 손가락으로 한 장을 그리고 다음 장을 이어 그리면, 어니언 스킨이 이전 장을 아래에 비쳐 보여 줘 움직임을 다듬기 쉽습니다. 재생을 누르면 장면이 반복되고, 작품은 기기에 저장되며 스프라이트 시트 PNG로 공유할 수 있습니다. 계정·광고·네트워크 없이 완전히 오프라인으로 동작합니다."
+    "ko": "낙서를 좋아하는 사람과 손그림 애니메이션을 만들어 보고 싶은 분을 위한 주머니 속 플립북입니다. 손가락으로 한 장을 그리고 다음 장을 이어 그리면, 어니언 스킨이 이전 장을 아래에 비쳐 보여 줘 움직임을 다듬기 쉽습니다. 재생을 누르면 장면이 반복되고, 작품은 기기에 저장되며 스프라이트 시트 PNG로 공유할 수 있습니다. 계정·광고·네트워크 없이 완전히 오프라인으로 동작합니다.",
+    "ja": "落書き家や落書きノートのファンのためのポケット パラパラ漫画: 指でフレームを描き、次のフレームを追加し、モーションを調整しながらオニオン スキンでその前のフレームをその下にうっすらと表示させます。 [再生] を押してシーケンスをループし、ページをデバイスに保存し、フリップブックをスプライト シート PNG として共有します。アカウントや広告なしで完全にオフラインで動作します。",
+    "zh-Hans": "一本适合涂鸦者和涂鸦笔记爱好者的袖珍翻页书：用手指画一个框架，添加下一个框架，然后在调整动作时让洋葱皮显示框架，然后在框架下方隐约可见。按“播放”以循环播放序列，将页面保留在您的设备上，并以 PNG 精灵表形式共享翻页书。完全离线工作，没有帐户或广告。",
+    "zh-Hant": "一本適合塗鴉者和塗鴉筆記愛好者的袖珍翻頁書：用手指畫一個框架，添加下一個框架，然後在調整動作時讓洋蔥皮顯示框架，然後在框架下方隱約可見。按下「播放」以循環播放序列，將頁面保留在您的裝置上，並以 PNG 精靈表形式共用翻頁書。完全離線工作，沒有帳戶或廣告。",
+    "fr": "Un flipbook de poche pour les amateurs de gribouillages et de notes de gribouillage : dessinez un cadre avec votre doigt, ajoutez le suivant et laissez la pelure d'oignon montrer légèrement le cadre qui le précède pendant que vous ajustez le mouvement. Appuyez sur Lecture pour boucler la séquence, conserver les pages sur votre appareil et partager le flipbook sous forme de feuille de sprite PNG. Fonctionne entièrement hors ligne, sans compte ni publicité.",
+    "es": "Un flipbook de bolsillo para garabateadores y fanáticos de las notas: dibuja un marco con el dedo, agrega el siguiente y deja que la piel de cebolla muestre el marco antes de que quede ligeramente por debajo mientras ajustas el movimiento. Presiona reproducir para repetir la secuencia, mantener las páginas en tu dispositivo y compartir el flipbook como una hoja de sprites PNG. Funciona completamente sin conexión, sin cuenta ni anuncios.",
+    "pt-BR": "Um flipbook de bolso para rabiscadores e fãs de rabiscos: desenhe uma moldura com o dedo, adicione a próxima e deixe a casca da cebola mostrar a moldura antes dela, levemente por baixo, enquanto você ajusta o movimento. Pressione play para repetir a sequência, manter as páginas no seu dispositivo e compartilhar o flipbook como uma folha de sprite PNG. Funciona totalmente offline, sem conta ou anúncios.",
+    "ru": "Карманный флипбук для любителей рисования и рисования заметок: нарисуйте рамку пальцем, добавьте следующую и позвольте луковой шелухе показать рамку перед ней и слегка под ней, пока вы регулируете движение. Нажмите «Воспроизведение», чтобы зациклить последовательность, сохранить страницы на своем устройстве и поделиться флипбуком в виде спрайтового листа PNG. Работает полностью в автономном режиме, без учетной записи и рекламы.",
+    "nl": "Een pocket flipbook voor doodlers en fans van doodle-notes: teken een kader met je vinger, voeg het volgende toe en laat de uienhuid het frame vóór het vaag eronder laten zien terwijl je de beweging aanpast. Druk op play om de reeks te herhalen, bewaar de pagina's op uw apparaat en deel het flipbook als een sprite-blad PNG. Werkt volledig offline zonder account of advertenties.",
+    "ar": "كتاب صور متحركة للجيب لرسامي رسومات الشعار المبتكرة ومحبي ملاحظات رسومات الشعار المبتكرة: ارسم إطارًا بإصبعك، وأضف الإطار التالي، واترك قشر البصل يظهر الإطار قبل أن يظهر بشكل خافت في الأسفل بينما تقوم بضبط الحركة. اضغط على \"تشغيل\" لتكرار التسلسل، واحتفظ بالصفحات على جهازك، وشارك دفتر الصور المتحركة على شكل ورقة متحركة PNG. يعمل بشكل كامل بدون اتصال بالإنترنت بدون حساب أو إعلانات."
   },
   "releaseNotes": {
-    "en": "Usability pass: deleting a frame or starting over can now be undone instead of confirmed, touch targets and text are larger, frame thumbnails have a clear outline, and the layout fits small phones and desktop screens.",
-    "ko": "사용성 개선: 장면 삭제와 처음부터 다시 시작을 확인 창 대신 되돌리기로 되살릴 수 있어요. 터치 영역과 글자를 키우고, 장면 썸네일에 또렷한 테두리를 더했으며, 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -41,13 +77,13 @@
   "icon": {
     "symbol": "square.stack.fill",
     "tint": "#7C3AED",
-    "url": "apps/com.sobabear.flipbook/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.flipbook/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.flipbook/1.0.1/screenshots/1-bounce-light.webp",
-    "apps/com.sobabear.flipbook/1.0.1/screenshots/2-flower-dark.webp",
-    "apps/com.sobabear.flipbook/1.0.1/screenshots/3-walk-light-ko.webp",
-    "apps/com.sobabear.flipbook/1.0.1/screenshots/4-rocket-dark-ko.webp"
+    "apps/com.sobabear.flipbook/1.0.2/screenshots/1-bounce-light.webp",
+    "apps/com.sobabear.flipbook/1.0.2/screenshots/2-flower-dark.webp",
+    "apps/com.sobabear.flipbook/1.0.2/screenshots/3-walk-light-ko.webp",
+    "apps/com.sobabear.flipbook/1.0.2/screenshots/4-rocket-dark-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -71,17 +107,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your flipbook pages stay on this device. A sprite sheet leaves the app only when you share or save it.",
-      "ko": "플립북 페이지는 이 기기에만 저장됩니다. 스프라이트 시트는 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다."
+      "ko": "플립북 페이지는 이 기기에만 저장됩니다. 스프라이트 시트는 직접 공유하거나 저장할 때만 앱 밖으로 나갑니다.",
+      "ja": "フリップブックのページはこのデバイスに残ります。スプライト シートは、共有または保存した場合にのみアプリから削除されます。",
+      "zh-Hans": "您的活页簿页面保留在此设备上。仅当您共享或保存精灵表时，精灵表才会离开应用程序。",
+      "zh-Hant": "您的活頁簿頁面保留在此裝置上。只有當您共用或儲存精靈表時，精靈表才會離開應用程式。",
+      "fr": "Vos pages de flipbook restent sur cet appareil. Une feuille de sprite quitte l'application uniquement lorsque vous la partagez ou l'enregistrez.",
+      "es": "Las páginas de tu flipbook permanecen en este dispositivo. Una hoja de sprites sale de la aplicación solo cuando la compartes o la guardas.",
+      "pt-BR": "As páginas do seu flipbook permanecem neste dispositivo. Uma sprite sheet sai do aplicativo somente quando você a compartilha ou salva.",
+      "ru": "Страницы вашего флипбука останутся на этом устройстве. Лист спрайтов покидает приложение только тогда, когда вы делитесь им или сохраняете его.",
+      "nl": "Uw flipbookpagina's blijven op dit apparaat staan. Een sprite-blad verlaat de app alleen wanneer u het deelt of opslaat.",
+      "ar": "تبقى صفحات دفتر الصور المتحركة الخاصة بك على هذا الجهاز. لا تترك ورقة الرموز المتحركة التطبيق إلا عند مشاركتها أو حفظها."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T08:54:38.794Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.flipbook/1.0.1/package.zip",
-    "size": 20403,
-    "sha256": "4245cfa494a1beda3fc03c23f00edbc092328868088206ae40fb4594fa1e77df",
-    "unpackedSize": 57709,
+    "url": "apps/com.sobabear.flipbook/1.0.2/package.zip",
+    "size": 23920,
+    "sha256": "8abde85f7c82fb31482a037111b892ce2692b51ff9c17dae6cd8dfd777c85367",
+    "unpackedSize": 69305,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.flipbook/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.flipbook/1.0.2/web/index.html"
 }

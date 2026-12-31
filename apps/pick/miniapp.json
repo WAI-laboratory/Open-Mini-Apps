@@ -2,23 +2,86 @@
   "schemaVersion": 1,
   "id": "com.sobabear.pick",
   "slug": "pick",
-  "version": "1.1.2",
-  "name": { "en": "Pick", "ko": "뽑기" },
-  "subtitle": { "en": "Coin, dice, numbers, lists and teams", "ko": "동전, 주사위, 번호, 목록, 팀 나누기" },
+  "version": "1.1.3",
+  "name": {
+    "en": "Pick",
+    "ko": "뽑기",
+    "ja": "Pick",
+    "zh-Hans": "Pick",
+    "zh-Hant": "Pick",
+    "fr": "Pick",
+    "es": "Pick",
+    "pt-BR": "Pick",
+    "ru": "Pick",
+    "nl": "Pick",
+    "ar": "Pick"
+  },
+  "subtitle": {
+    "en": "Coin, dice, numbers, lists and teams",
+    "ko": "동전, 주사위, 번호, 목록, 팀 나누기",
+    "ja": "コイン、サイコロ、数字、リスト、チーム",
+    "zh-Hans": "硬币、骰子、数字、列表和团队",
+    "zh-Hant": "硬幣、骰子、數字、清單和團隊",
+    "fr": "Pièces de monnaie, dés, chiffres, listes et équipes",
+    "es": "Monedas, dados, números, listas y equipos.",
+    "pt-BR": "Moeda, dados, números, listas e equipes",
+    "ru": "Монета, кости, числа, списки и команды",
+    "nl": "Munten, dobbelstenen, cijfers, lijsten en teams",
+    "ar": "العملة والنرد والأرقام والقوائم والفرق"
+  },
   "description": {
     "en": "Settle it fairly. Flip a coin, roll up to six dice, draw numbers with or without repeats for a raffle or a lottery pick, pick one item from a list or shuffle its order, and split a group into even teams. Picks can leave the list so no one wins twice. Results come from your device's secure random generator, and everything works offline.",
-    "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요."
+    "ko": "공정하게 정하세요. 동전 던지기, 주사위 최대 6개 굴리기, 중복 있게 또는 없이 번호 뽑기(로또 번호도 한 번에), 목록에서 하나 고르거나 순서 섞기, 인원을 고르게 팀으로 나누기까지. 뽑힌 항목을 목록에서 빼서 같은 사람이 두 번 당첨되지 않게 할 수 있어요. 결과는 기기의 보안 난수로 만들고, 인터넷 없이 동작해요.",
+    "ja": "公平に解決してください。コインを投げ、最大 6 つのサイコロを転がし、ラッフルまたは宝くじの選択のために繰り返しの有無にかかわらず数字を引き、リストから 1 つのアイテムを選ぶか、その順序をシャッフルし、グループを均等なチームに分割します。ピックはリストから外れる可能性があるため、誰も 2 回勝つことはできません。結果はデバイスの安全なランダム ジェネレーターから取得され、すべてがオフラインで動作します。",
+    "zh-Hans": "公平地解决吧。抛一枚硬币，滚动最多六个骰子，抽出有或没有重复的号码进行抽奖或抽奖，从列表中选择一个项目或打乱其顺序，并将一组分成偶数组。选秀权可以离开名单，因此没有人能赢得两次。结果来自您设备的安全随机生成器，并且一切都可以离线运行。",
+    "zh-Hant": "公平地解決吧。拋一枚硬幣，滾動最多六個骰子，抽出有或沒有重複的號碼進行抽獎或抽獎，從列表中選擇一個項目或打亂其順序，並將一組分成偶數組。選秀權可以離開名單，因此沒有人能贏得兩次。結果來自您裝置的安全隨機產生器，並且一切都可以離線運行。",
+    "fr": "Réglez-le équitablement. Lancez une pièce de monnaie, lancez jusqu'à six dés, tirez des numéros avec ou sans répétitions pour un tirage au sort ou un choix de loterie, choisissez un élément dans une liste ou mélangez son ordre et divisez un groupe en équipes paires. Les choix peuvent quitter la liste afin que personne ne gagne deux fois. Les résultats proviennent du générateur aléatoire sécurisé de votre appareil et tout fonctionne hors ligne.",
+    "es": "Resolverlo de manera justa. Lanza una moneda, tira hasta seis dados, extrae números con o sin repeticiones para una rifa o lotería, elige un elemento de una lista o baraja su orden y divide un grupo en equipos pares. Las selecciones pueden salir de la lista para que nadie gane dos veces. Los resultados provienen del generador aleatorio seguro de su dispositivo y todo funciona sin conexión.",
+    "pt-BR": "Resolva isso de forma justa. Jogue uma moeda, jogue até seis dados, sorteie números com ou sem repetições para um sorteio ou escolha de loteria, escolha um item de uma lista ou embaralhe sua ordem e divida um grupo em equipes pares. As escolhas podem sair da lista para que ninguém ganhe duas vezes. Os resultados vêm do gerador aleatório seguro do seu dispositivo e tudo funciona offline.",
+    "ru": "Решите это честно. Подбросьте монету, бросьте до шести кубиков, вытяните числа с повторениями или без них для лотереи или лотереи, выберите один предмет из списка или перетасуйте его порядок, а также разделите группу на четные команды. Игроки могут покинуть список, чтобы никто не выиграл дважды. Результаты поступают от безопасного генератора случайных чисел вашего устройства, и все работает в автономном режиме.",
+    "nl": "Regel het eerlijk. Draai een munt om, gooi maximaal zes dobbelstenen, trek getallen met of zonder herhalingen voor een loterij of loterij, kies een item uit een lijst of schud de volgorde ervan, en verdeel een groep in even teams. Keuzes kunnen de lijst verlaten, zodat niemand twee keer wint. De resultaten komen van de beveiligde willekeurige generator van uw apparaat en alles werkt offline.",
+    "ar": "تسويتها بشكل عادل. اقلب عملة معدنية، وقم بلف ما يصل إلى ستة أحجار نرد، وارسم أرقامًا مع أو بدون تكرار للسحب أو اختيار اليانصيب، واختر عنصرًا واحدًا من القائمة أو قم بتعديل ترتيبه، وتقسيم المجموعة إلى فرق متساوية. يمكن أن تترك اللقطات القائمة حتى لا يفوز أحد مرتين. تأتي النتائج من المولد العشوائي الآمن بجهازك، وكل شيء يعمل دون اتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
-    "random", "picker", "coin flip", "dice", "roll", "lottery", "raffle", "draw", "shuffle", "team generator", "decide",
-    "뽑기", "랜덤", "동전", "주사위", "로또", "추첨", "제비뽑기", "팀 나누기", "점심 메뉴"
+    "random",
+    "picker",
+    "coin flip",
+    "dice",
+    "roll",
+    "lottery",
+    "raffle",
+    "draw",
+    "shuffle",
+    "team generator",
+    "decide",
+    "뽑기",
+    "랜덤",
+    "동전",
+    "주사위",
+    "로또",
+    "추첨",
+    "제비뽑기",
+    "팀 나누기",
+    "점심 메뉴"
   ],
-  "icon": { "symbol": "die.face.5", "tint": "#6D28D9" },
+  "icon": {
+    "symbol": "die.face.5",
+    "tint": "#6D28D9"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -31,7 +94,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your lists and settings are stored only on this device. The app makes no network requests.",
-      "ko": "목록과 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "목록과 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "リストと設定はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的列表和设置仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您的清單和設定僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Vos listes et paramètres sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Sus listas y configuraciones se almacenan solo en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Suas listas e configurações são armazenadas somente neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваши списки и настройки хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Uw lijsten en instellingen worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين قوائمك وإعداداتك على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published"

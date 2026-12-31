@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.pocketevolution",
   "slug": "pocket-evolution",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Pocket Evolution",
-    "ko": "포켓 에볼루션"
+    "ko": "포켓 에볼루션",
+    "ja": "ポケットエボリューション",
+    "zh-Hans": "口袋进化",
+    "zh-Hant": "口袋進化",
+    "fr": "Évolution de poche",
+    "es": "Evolución de bolsillo",
+    "pt-BR": "Evolução de bolso",
+    "ru": "Карманная Эволюция",
+    "nl": "Pocket-evolutie",
+    "ar": "تطور الجيب"
   },
   "subtitle": {
     "en": "A living world in your pocket",
-    "ko": "주머니 속 살아 있는 세계"
+    "ko": "주머니 속 살아 있는 세계",
+    "ja": "ポケットの中に生きた世界が",
+    "zh-Hans": "口袋里的鲜活世界",
+    "zh-Hant": "口袋裡的鮮活世界",
+    "fr": "Un monde vivant dans votre poche",
+    "es": "Un mundo vivo en tu bolsillo",
+    "pt-BR": "Um mundo vivo no seu bolso",
+    "ru": "Живой мир в твоем кармане",
+    "nl": "Een levende wereld in je zak",
+    "ar": "عالم حي في جيبك"
   },
   "description": {
     "en": "A microscopic artificial-life sandbox for anyone curious about evolution, ecosystems or just watching a tiny world find its own balance. Seed a petri dish, paint water, deserts and mountains, then let organisms with heritable genomes eat, hunt, court, reproduce, age and die. Every creature carries thirteen genes with real costs: speed burns energy, size needs food, camouflage narrows vision, fertility shrinks reserves. Mutations, crossover and reproductive isolation can branch a lineage into a new species while climate, food and predators choose who survives. Inspect any specimen, follow its family, run evolution challenges, read population and trait charts, keep several worlds, export one as JSON and capture a shareable still. Everything runs offline on this device with no account, ads, tracking or network access.",
-    "ko": "진화와 생태계, 또는 작은 세계가 스스로 균형을 찾는 모습이 궁금한 사람을 위한 미시적 인공 생명 샌드박스입니다. 페트리 디시에 생명을 뿌리고 물과 사막, 산을 칠한 뒤 유전 가능한 유전체를 가진 생명체가 먹고, 사냥하고, 구애하고, 번식하고, 늙고, 죽는 모습을 지켜보세요. 모든 생명체는 열세 개의 유전자를 지니며 각각 실제 비용이 따릅니다. 속도는 에너지를 태우고, 크기는 먹이를 더 필요로 하며, 위장은 시야를 줄이고, 높은 번식력은 비축량을 줄입니다. 돌연변이와 유전자 교차, 생식 격리는 한 계보를 새로운 종으로 갈라놓고, 기후와 먹이, 포식자가 누가 살아남을지 고릅니다. 개체를 관찰하고 가족을 따라가며, 진화 챌린지와 개체 수·형질 차트를 즐기고, 여러 세계를 보관하거나 JSON으로 내보내고, 한 장면을 캡처해 공유하세요. 계정, 광고, 추적, 네트워크 접속 없이 이 기기에서 완전히 오프라인으로 동작합니다."
+    "ko": "진화와 생태계, 또는 작은 세계가 스스로 균형을 찾는 모습이 궁금한 사람을 위한 미시적 인공 생명 샌드박스입니다. 페트리 디시에 생명을 뿌리고 물과 사막, 산을 칠한 뒤 유전 가능한 유전체를 가진 생명체가 먹고, 사냥하고, 구애하고, 번식하고, 늙고, 죽는 모습을 지켜보세요. 모든 생명체는 열세 개의 유전자를 지니며 각각 실제 비용이 따릅니다. 속도는 에너지를 태우고, 크기는 먹이를 더 필요로 하며, 위장은 시야를 줄이고, 높은 번식력은 비축량을 줄입니다. 돌연변이와 유전자 교차, 생식 격리는 한 계보를 새로운 종으로 갈라놓고, 기후와 먹이, 포식자가 누가 살아남을지 고릅니다. 개체를 관찰하고 가족을 따라가며, 진화 챌린지와 개체 수·형질 차트를 즐기고, 여러 세계를 보관하거나 JSON으로 내보내고, 한 장면을 캡처해 공유하세요. 계정, 광고, 추적, 네트워크 접속 없이 이 기기에서 완전히 오프라인으로 동작합니다.",
+    "ja": "進化や生態系に興味がある人、あるいは小さな世界が独自のバランスを見つけるのを見ているだけの人のための、極小の人工生命のサンドボックス。ペトリ皿に種をまき、水、砂漠、山々を描き、遺伝性ゲノムを持つ生物に食べ、狩り、求愛し、生殖させ、老化させて死にます。すべての生き物は、実際の代償を伴う 13 個の遺伝子を持っています。速度はエネルギーを消費し、体の大きさは食物を必要とし、迷彩は視野を狭め、繁殖力は埋蔵量を減らします。気候、食物、捕食者が誰が生き残るかを選択する一方で、突然変異、交叉、生殖隔離によって系統が新しい種に分岐する可能性があります。あらゆる標本を検査し、その家族を追跡し、進化チャレンジを実行し、個体群と特性チャートを読み取り、いくつかのワールドを保持し、1 つを JSON としてエクスポートし、共有可能な静止画をキャプチャします。このデバイスでは、アカウント、広告、追跡、ネットワーク アクセスなしで、すべてがオフラインで実行されます。",
+    "zh-Hans": "一个微观的人工生命沙箱，适合任何对进化、生态系统或只是观察一个微小世界找到自身平衡感到好奇的人。在培养皿中播种，涂上水、沙漠和山脉，然后让具有遗传基因组的生物体进食、狩猎、求爱、繁殖、衰老和死亡。每一种生物都携带着十三个基因，这些基因都有实际的代价：速度会消耗能量，体型需要食物，伪装会缩小视野，生育力会减少储备。突变、交叉和生殖隔离可以将一个谱系分支成一个新物种，而气候、食物和捕食者则选择谁能幸存。检查任何标本、追踪其家族、进行进化挑战、阅读种群和性状图表、保留多个世界、将一个世界导出为 JSON 并捕获可共享的静态图像。一切都在此设备上离线运行，没有帐户、广告、跟踪或网络访问。",
+    "zh-Hant": "一個微觀的人工生命沙箱，適合任何對進化、生態系統或只是觀察一個微小世界找到自身平衡感到好奇的人。在培養皿中播種，塗上水、沙漠和山脈，然後讓具有遺傳基因組的生物體進食、狩獵、求愛、繁殖、衰老和死亡。每一種生物都帶著十三個基因，這些基因都有實際的代價：速度會消耗能量，體型需要食物，偽裝會縮小視野，生育力會減少儲備。突變、交叉和生殖隔離可以將一個譜系分支成一個新物種，而氣候、食物和掠食者則選擇誰能存活下來。檢查任何標本、追蹤其家族、進行進化挑戰、閱讀種群和性狀圖表、保留多個世界、將一個世界導出為 JSON 並捕獲可共享的靜態圖像。一切都在此設備上離線運行，沒有帳戶、廣告、追蹤或網路存取。",
+    "fr": "Un bac à sable microscopique de vie artificielle pour tous ceux qui sont curieux de connaître l'évolution, les écosystèmes ou qui regardent simplement un petit monde trouver son propre équilibre. Semez une boîte de Pétri, peignez de l'eau, des déserts et des montagnes, puis laissez les organismes dotés de génomes héréditaires manger, chasser, courtiser, se reproduire, vieillir et mourir. Chaque créature porte treize gènes avec des coûts réels : la vitesse brûle de l'énergie, la taille a besoin de nourriture, le camouflage rétrécit la vision, la fertilité réduit les réserves. Les mutations, les croisements et l'isolement reproductif peuvent ramifier une lignée en une nouvelle espèce tandis que le climat, la nourriture et les prédateurs choisissent qui survit. Inspectez n'importe quel spécimen, suivez sa famille, lancez des défis d'évolution, lisez les tableaux de population et de traits, conservez plusieurs mondes, exportez-en un au format JSON et capturez une image partageable. Tout fonctionne hors ligne sur cet appareil, sans compte, sans publicité, sans suivi ni accès au réseau.",
+    "es": "Un entorno de pruebas microscópico de vida artificial para cualquiera que tenga curiosidad sobre la evolución, los ecosistemas o simplemente observar cómo un mundo diminuto encuentra su propio equilibrio. Sembrar una placa de Petri, pintar agua, desiertos y montañas, y luego dejar que organismos con genomas hereditarios coman, cacen, cortejen, se reproduzcan, envejezcan y mueran. Cada criatura lleva trece genes con costos reales: la velocidad quema energía, el tamaño necesita alimento, el camuflaje reduce la visión, la fertilidad reduce las reservas. Las mutaciones, los cruces y el aislamiento reproductivo pueden ramificar un linaje en una nueva especie, mientras que el clima, la alimentación y los depredadores eligen quién sobrevive. Inspeccione cualquier espécimen, siga a su familia, ejecute desafíos de evolución, lea gráficos de población y rasgos, mantenga varios mundos, exporte uno como JSON y capture una imagen para compartir. Todo se ejecuta sin conexión en este dispositivo, sin cuenta, anuncios, seguimiento ni acceso a la red.",
+    "pt-BR": "Uma caixa de areia microscópica de vida artificial para qualquer pessoa curiosa sobre evolução, ecossistemas ou apenas observar um pequeno mundo encontrar seu próprio equilíbrio. Semeie uma placa de Petri, pinte água, desertos e montanhas, depois deixe organismos com genomas hereditários comerem, caçarem, cortejarem, reproduzirem, envelhecerem e morrerem. Cada criatura carrega treze genes com custos reais: a velocidade queima energia, o tamanho precisa de comida, a camuflagem estreita a visão, a fertilidade diminui as reservas. Mutações, cruzamentos e isolamento reprodutivo podem ramificar uma linhagem em uma nova espécie, enquanto o clima, a alimentação e os predadores escolhem quem sobrevive. Inspecione qualquer espécime, siga sua família, execute desafios de evolução, leia gráficos populacionais e de características, mantenha vários mundos, exporte um como JSON e capture uma imagem compartilhada compartilhável. Tudo funciona offline neste dispositivo, sem conta, anúncios, rastreamento ou acesso à rede.",
+    "ru": "Микроскопическая песочница с искусственной жизнью для всех, кто интересуется эволюцией, экосистемами или просто наблюдает, как крошечный мир находит свой собственный баланс. Засейте чашку Петри, нарисуйте воду, пустыни и горы, а затем позвольте организмам с наследственными геномами есть, охотиться, ухаживать, размножаться, стареть и умирать. Каждое существо несет в себе тринадцать генов, которые имеют реальные издержки: скорость сжигает энергию, размер требует еды, камуфляж сужает обзор, плодовитость сокращает запасы. Мутации, скрещивание и репродуктивная изоляция могут разветвить линию на новый вид, в то время как климат, пища и хищники решают, кто выживет. Осмотрите любой экземпляр, проследите за его семейством, запустите задачи по эволюции, прочитайте диаграммы популяций и признаков, сохраните несколько миров, экспортируйте один в формате JSON и сделайте снимок, которым можно поделиться. На этом устройстве все работает в автономном режиме, без учетной записи, рекламы, отслеживания или доступа к сети.",
+    "nl": "Een microscopisch kleine zandbak met kunstmatig leven voor iedereen die nieuwsgierig is naar evolutie, ecosystemen of gewoon wil zien hoe een kleine wereld zijn eigen balans vindt. Zaai een petrischaaltje, schilder water, woestijnen en bergen, en laat organismen met erfelijke genomen eten, jagen, het hof maken, zich voortplanten, verouderen en sterven. Elk wezen heeft dertien genen met reële kosten: snelheid verbrandt energie, grootte heeft voedsel nodig, camouflage vernauwt het gezichtsvermogen, vruchtbaarheid slinkt de reserves. Mutaties, cross-over en reproductieve isolatie kunnen een afstammingslijn vertakken naar een nieuwe soort, terwijl klimaat, voedsel en roofdieren kiezen wie er overleeft. Inspecteer elk exemplaar, volg de familie ervan, voer evolutie-uitdagingen uit, lees populatie- en eigenschappengrafieken, bewaar verschillende werelden, exporteer er één als JSON en leg een deelbare still vast. Alles draait offline op dit apparaat zonder account, advertenties, tracking of netwerktoegang.",
+    "ar": "عالم مجهري للحياة الاصطناعية لأي شخص مهتم بالتطور أو النظم البيئية أو مجرد مشاهدة عالم صغير يجد توازنه الخاص. ازرع طبق بتري، وارسم الماء والصحاري والجبال، ثم اسمح للكائنات الحية ذات الجينومات الموروثة أن تأكل وتصطاد وتتودد وتتكاثر وتشيخ وتموت. يحمل كل مخلوق ثلاثة عشر جينًا بتكاليف حقيقية: السرعة تحرق الطاقة، والحجم يحتاج إلى طعام، والتمويه يضيق الرؤية، والخصوبة تقلل الاحتياطيات. يمكن للطفرات والتهجين والعزلة الإنجابية أن تؤدي إلى تفرع سلالة إلى نوع جديد بينما يختار المناخ والغذاء والحيوانات المفترسة من يبقى على قيد الحياة. قم بفحص أي عينة، وتتبع عائلتها، وقم بتشغيل تحديات التطور، واقرأ مخططات السكان والسمات، واحتفظ بعدة عوالم، وقم بتصدير واحد كـ JSON والتقط صورة ثابتة قابلة للمشاركة. كل شيء يعمل دون اتصال بالإنترنت على هذا الجهاز بدون حساب أو إعلانات أو تتبع أو وصول إلى الشبكة."
   },
   "releaseNotes": {
-    "en": "Explore richer terrain with crisp shorelines and clearer creatures, and read larger labels with easier-to-tap controls.",
-    "ko": "해안선과 생물이 또렷해진 지형을 살펴보고, 더 큰 글씨와 누르기 쉬운 버튼으로 편하게 둘러보세요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -56,19 +92,19 @@
   "icon": {
     "symbol": "ant.fill",
     "tint": "#7DF3C5",
-    "url": "apps/com.sobabear.pocketevolution/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.pocketevolution/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/01-onboarding.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/02-living-world.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/03-specimen.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/04-analytics.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/05-traits.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/06-species-creator.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/07-world-tools.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/08-lineage-tree.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/09-challenges.webp",
-    "apps/com.sobabear.pocketevolution/1.0.2/screenshots/10-light.webp"
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/01-onboarding.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/02-living-world.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/03-specimen.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/04-analytics.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/05-traits.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/06-species-creator.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/07-world-tools.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/08-lineage-tree.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/09-challenges.webp",
+    "apps/com.sobabear.pocketevolution/1.0.3/screenshots/10-light.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -82,17 +118,26 @@
     "collectsData": false,
     "summary": {
       "en": "Worlds, genomes, settings and challenge records stay in the mini-app's own storage on this device. The app makes no network requests and collects or shares no data. Captures and JSON files are created only when you ask for them.",
-      "ko": "세계, 유전체, 설정, 챌린지 기록은 이 기기의 미니앱 전용 저장소에만 남습니다. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않습니다. 캡처와 JSON 파일은 사용자가 요청할 때만 만들어집니다."
+      "ko": "세계, 유전체, 설정, 챌린지 기록은 이 기기의 미니앱 전용 저장소에만 남습니다. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않습니다. 캡처와 JSON 파일은 사용자가 요청할 때만 만들어집니다.",
+      "ja": "ワールド、ゲノム、設定、チャレンジ記録は、このデバイス上のミニアプリ自体のストレージに残ります。アプリはネットワーク要求を行わず、データを収集または共有しません。キャプチャと JSON ファイルは、要求された場合にのみ作成されます。",
+      "zh-Hans": "世界、基因组、设置和挑战记录保留在该设备上迷你应用程序自己的存储中。该应用程序不发出网络请求，也不收集或共享任何数据。仅当您要求时才会创建捕获和 JSON 文件。",
+      "zh-Hant": "世界、基因組、設定和挑戰記錄保留在該設備上迷你應用程式自己的儲存中。該應用程式不發出網路請求，也不收集或共享任何資料。僅當您要求時才會建立捕獲和 JSON 檔案。",
+      "fr": "Les mondes, les génomes, les paramètres et les enregistrements de défis restent dans le propre stockage de la mini-application sur cet appareil. L'application n'effectue aucune requête réseau et ne collecte ni ne partage aucune donnée. Les captures et les fichiers JSON sont créés uniquement lorsque vous les demandez.",
+      "es": "Los mundos, genomas, configuraciones y registros de desafíos permanecen en el almacenamiento de la miniaplicación en este dispositivo. La aplicación no realiza solicitudes de red y no recopila ni comparte datos. Las capturas y los archivos JSON se crean solo cuando usted los solicita.",
+      "pt-BR": "Mundos, genomas, configurações e registros de desafios permanecem no armazenamento do próprio miniaplicativo neste dispositivo. O aplicativo não faz solicitações de rede e não coleta ou compartilha dados. As capturas e os arquivos JSON são criados somente quando você os solicita.",
+      "ru": "Миры, геномы, настройки и записи испытаний остаются в собственном хранилище мини-приложения на этом устройстве. Приложение не отправляет сетевые запросы, не собирает и не передает данные. Снимки и файлы JSON создаются только по вашему запросу.",
+      "nl": "Werelden, genomen, instellingen en uitdagingsrecords blijven in de eigen opslag van de mini-app op dit apparaat. De app doet geen netwerkverzoeken en verzamelt of deelt geen gegevens. Opnames en JSON-bestanden worden alleen gemaakt als u erom vraagt.",
+      "ar": "تبقى العوالم والجينومات والإعدادات وسجلات التحدي في مساحة تخزين التطبيق المصغر على هذا الجهاز. لا يقدم التطبيق أي طلبات للشبكة ولا يجمع أو يشارك أي بيانات. يتم إنشاء اللقطات وملفات JSON فقط عندما تطلبها."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T14:53:38.957Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.pocketevolution/1.0.2/package.zip",
-    "size": 124189,
-    "sha256": "0c8531e81c10373a61db005ade22c7004d69801f02008ce74fa0b14399993183",
-    "unpackedSize": 470061,
+    "url": "apps/com.sobabear.pocketevolution/1.0.3/package.zip",
+    "size": 179746,
+    "sha256": "75008dfe94122695f7a46532a9fd3d7aedf82a932c671fcda0886889da3c2162",
+    "unpackedSize": 693084,
     "files": 21
   },
-  "webUrl": "apps/com.sobabear.pocketevolution/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.pocketevolution/1.0.3/web/index.html"
 }

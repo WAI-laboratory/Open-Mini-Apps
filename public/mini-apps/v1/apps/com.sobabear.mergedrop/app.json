@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.mergedrop",
   "slug": "merge-drop",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Merge Drop",
-    "ko": "머지 드롭"
+    "ko": "머지 드롭",
+    "ja": "マージドロップ",
+    "zh-Hans": "合并掉落",
+    "zh-Hant": "合併掉落",
+    "fr": "Merge Drop",
+    "es": "Fusionar y soltar",
+    "pt-BR": "Soltar e mesclar",
+    "ru": "Merge Drop",
+    "nl": "Samenvoegen en vallen",
+    "ar": "دمج وإسقاط"
   },
   "subtitle": {
     "en": "Drop and merge balls in a physics puzzle",
-    "ko": "공을 떨어뜨려 합치는 물리 퍼즐"
+    "ko": "공을 떨어뜨려 합치는 물리 퍼즐",
+    "ja": "物理パズルでボールをドロップして結合する",
+    "zh-Hans": "在物理谜题中放置和合并球",
+    "zh-Hant": "在物理謎題中放置和合併球",
+    "fr": "Déposez et fusionnez des balles dans un puzzle physique",
+    "es": "Suelta y fusiona bolas en un rompecabezas de física",
+    "pt-BR": "Solte e mescle bolas em um quebra-cabeça de física",
+    "ru": "Сбрасывайте и объединяйте шарики в физической головоломке",
+    "nl": "Laat ballen vallen en samenvoegen in een natuurkundepuzzel",
+    "ar": "إسقاط ودمج الكرات في لغز الفيزياء"
   },
   "description": {
     "en": "A one-thumb physics puzzle built around the numbers you know. Aim the ball above the container, release, and let gravity do the rest: two matching balls merge into the next number, and the new ball is big enough to set off another merge. Chain reactions multiply the score up to ×5, while the stack rises toward the overflow line. A seeded daily challenge gives everyone the same drops each UTC day, with a local daily best and a streak to keep alive. Choose Midnight, Blossom or Lagoon looks, and fill the ball collection as you improve. Your best score, largest ball, best chain and game in progress stay on the device. It works offline with no ads, accounts or timers.",
-    "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 매일 UTC 기준으로 모두에게 같은 공이 떨어지는 데일리 챌린지에서는 오늘의 최고 점수와 연속 기록에 도전할 수 있어요. 미드나이트, 블라썸, 라군 세 가지 테마와 공 컬렉션도 준비되어 있어요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요."
+    "ko": "익숙한 숫자로 즐기는 한 손가락 물리 퍼즐이에요. 용기 위에서 공을 조준해 놓으면 중력이 알아서 굴려 주고, 같은 숫자의 공 두 개가 만나면 다음 숫자로 합쳐져요. 새로 생긴 공이 옆 공과 또 만나면 연쇄가 이어져 점수 배율이 최대 ×5까지 올라가요. 매일 UTC 기준으로 모두에게 같은 공이 떨어지는 데일리 챌린지에서는 오늘의 최고 점수와 연속 기록에 도전할 수 있어요. 미드나이트, 블라썸, 라군 세 가지 테마와 공 컬렉션도 준비되어 있어요. 최고 점수와 가장 큰 공, 최고 연쇄, 진행 중인 게임은 기기에 저장돼요. 광고나 계정, 타이머 없이 오프라인으로 동작해요.",
+    "ja": "知っている数字を中心に構築された、親指 1 つでできる物理パズルです。ボールをコンテナの上に向けて放し、残りは重力に任せます。一致する 2 つのボールが次の番号に結合され、新しいボールは別の結合を開始するのに十分な大きさになります。連鎖反応によりスコアは最大 5 倍になり、スタックはオーバーフロー ラインに向かって上昇します。シードされたデイリー チャレンジでは、UTC 日ごとに全員に同じドロップが与えられ、ローカルのデイリー ベストと連続記録が維持されます。ミッドナイト、ブロッサム、またはラグーンのルックスを選択し、上達するにつれてボール コレクションを埋めていきます。最高のスコア、最大のボール、最高のチェーン、進行中のゲームがデバイスに残ります。広告、アカウント、タイマーなしでオフラインで動作します。",
+    "zh-Hans": "围绕您所知道的数字构建的一个拇指物理谜题。将球瞄准容器上方，释放，然后让重力完成剩下的工作：两个匹配的球合并到下一个数字中，并且新球足够大以引发另一次合并。连锁反应将分数乘以 5 倍，同时堆栈向溢出线上升。种子每日挑战在每个 UTC 日为每个人提供相同的掉落，并提供本地每日最佳成绩和保持活力的连胜。选择“午夜”、“花朵”或“泻湖”外观，并随着您的进步而充实球系列。您的最佳得分、最大的球、最佳链和正在进行的比赛都会保留在设备上。它可以离线工作，没有广告、帐户或计时器。",
+    "zh-Hant": "圍繞您所知道的數字構建的一個拇指物理謎題。將球瞄準容器上方，釋放，然後讓重力完成剩下的工作：兩個匹配的球合併到下一個數字中，並且新球足夠大以引發另一次合併。連鎖反應將分數乘以 5 倍，同時堆疊向溢位線上升。種子每日挑戰在每個 UTC 日為每個人提供相同的掉落，並提供當地每日最佳成績和保持活力的連勝。選擇“午夜”、“花朵”或“潟湖”外觀，並隨著您的進步而充實球系列。您的最佳得分、最大的球、最佳鍊和正在進行的比賽都會保留在設備上。它可以離線工作，沒有廣告、帳戶或計時器。",
+    "fr": "Un puzzle physique à un pouce construit autour des nombres que vous connaissez. Dirigez la balle au-dessus du conteneur, relâchez-la et laissez la gravité faire le reste : deux balles correspondantes fusionnent pour former le numéro suivant, et la nouvelle balle est suffisamment grosse pour déclencher une autre fusion. Les réactions en chaîne multiplient le score jusqu'à ×5, tandis que la pile monte vers la ligne de débordement. Un défi quotidien prédéfini donne à chacun les mêmes récompenses chaque jour UTC, avec un record quotidien local et une séquence à maintenir en vie. Choisissez les looks Midnight, Blossom ou Lagoon et remplissez la collection de balles au fur et à mesure de votre progression. Votre meilleur score, la plus grosse balle, la meilleure chaîne et le jeu en cours restent sur l'appareil. Il fonctionne hors ligne, sans publicité, compte ou minuterie.",
+    "es": "Un rompecabezas de física de un solo pulgar construido en torno a los números que conoces. Apunta la bola por encima del contenedor, suéltala y deja que la gravedad haga el resto: dos bolas iguales se fusionan en el siguiente número y la nueva bola es lo suficientemente grande como para provocar otra fusión. Las reacciones en cadena multiplican la puntuación hasta ×5, mientras la pila se eleva hacia la línea de desbordamiento. Un desafío diario con semillas les brinda a todos las mismas gotas cada día UTC, con un mejor valor diario local y una racha para mantenerse con vida. Elige los estilos Midnight, Blossom o Lagoon y completa la colección de bolas a medida que mejoras. Tu mejor puntuación, tu bola más grande, tu mejor cadena y el juego en curso permanecen en el dispositivo. Funciona sin conexión, sin anuncios, cuentas ni temporizadores.",
+    "pt-BR": "Um quebra-cabeça de física de um polegar construído em torno dos números que você conhece. Aponte a bola acima do recipiente, solte e deixe a gravidade fazer o resto: duas bolas iguais se fundem no próximo número, e a nova bola é grande o suficiente para desencadear outra fusão. As reações em cadeia multiplicam a pontuação até ×5, enquanto a pilha sobe em direção à linha de estouro. Um desafio diário inicial dá a todos os mesmos drops a cada dia UTC, com um melhor diário local e uma seqüência para se manterem vivos. Escolha os looks Midnight, Blossom ou Lagoon e preencha a coleção de bolas à medida que for melhorando. Sua melhor pontuação, maior bola, melhor corrente e jogo em andamento permanecem no dispositivo. Funciona offline sem anúncios, contas ou temporizadores.",
+    "ru": "Физическая головоломка, состоящая из знакомых вам чисел. Направьте шар над контейнером, отпустите и позвольте гравитации сделать все остальное: два одинаковых шара сливаются в следующий номер, и новый шар достаточно велик, чтобы вызвать еще одно слияние. Цепные реакции умножают счет до ×5, а стопка поднимается к линии переполнения. Ежедневное испытание с посевом дает всем одинаковые трофеи каждый день UTC, с местным ежедневным рекордом и полосой, которую нужно сохранить. Выбирайте образы «Полночь», «Цветение» или «Лагуна» и пополняйте коллекцию мячей по мере улучшения. Ваш лучший результат, самый большой мяч, лучшая цепочка и информация о ходе игры останутся на устройстве. Он работает в автономном режиме, без рекламы, учетных записей и таймеров.",
+    "nl": "Een natuurkundige puzzel met één duim, opgebouwd rond de getallen die je kent. Richt de bal boven de container, laat los en laat de zwaartekracht de rest doen: twee bijpassende ballen versmelten tot het volgende getal, en de nieuwe bal is groot genoeg om nog een samenvoeging te veroorzaken. Kettingreacties vermenigvuldigen de score tot ×5, terwijl de stapel stijgt richting de overlooplijn. Een geplaatste dagelijkse uitdaging geeft iedereen elke UTC-dag dezelfde drops, met een lokale dagelijkse beste en een streak om in leven te houden. Kies de looks Midnight, Blossom of Lagoon en vul de ballencollectie terwijl je verbetert. Je beste score, grootste bal, beste ketting en lopende spel blijven op het apparaat staan. Het werkt offline zonder advertenties, accounts of timers.",
+    "ar": "لغز فيزيائي بإبهام واحد مبني على الأرقام التي تعرفها. قم بتوجيه الكرة فوق الحاوية، ثم أطلقها، واترك الجاذبية تقوم بالباقي: تندمج كرتان متطابقتان في الرقم التالي، وتكون الكرة الجديدة كبيرة بما يكفي لبدء عملية دمج أخرى. تضاعف التفاعلات المتسلسلة النتيجة حتى ×5، بينما ترتفع المكدس نحو خط الفائض. يمنح التحدي اليومي المصنف الجميع نفس السقطات في كل يوم بالتوقيت العالمي المنسق، مع أفضل مستوى يومي محلي وخط مستمر للبقاء على قيد الحياة. اختر مظهر Midnight أو Blossom أو Lagoon، واملأ مجموعة الكرات كلما تحسنت. أفضل درجاتك وأكبر كرة وأفضل سلسلة ولعبة قيد التقدم تبقى على الجهاز. إنه يعمل دون اتصال بالإنترنت بدون إعلانات أو حسابات أو مؤقتات."
   },
   "releaseNotes": {
-    "en": "Scores, labels and the ball guide are easier to read, and the collection shows every ball in a larger grid.",
-    "ko": "점수와 라벨, 공 안내를 더 읽기 쉽게 키웠고 컬렉션은 모든 공을 더 큰 격자로 보여 줘요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -66,14 +102,14 @@
   "icon": {
     "symbol": "circle.grid.2x2.fill",
     "tint": "#F4C149",
-    "url": "apps/com.sobabear.mergedrop/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.mergedrop/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.mergedrop/1.0.2/screenshots/1-play.webp",
-    "apps/com.sobabear.mergedrop/1.0.2/screenshots/2-chain.webp",
-    "apps/com.sobabear.mergedrop/1.0.2/screenshots/3-over.webp",
-    "apps/com.sobabear.mergedrop/1.0.2/screenshots/4-pause.webp",
-    "apps/com.sobabear.mergedrop/1.0.2/screenshots/5-collection.webp"
+    "apps/com.sobabear.mergedrop/1.0.3/screenshots/1-play.webp",
+    "apps/com.sobabear.mergedrop/1.0.3/screenshots/2-chain.webp",
+    "apps/com.sobabear.mergedrop/1.0.3/screenshots/3-over.webp",
+    "apps/com.sobabear.mergedrop/1.0.3/screenshots/4-pause.webp",
+    "apps/com.sobabear.mergedrop/1.0.3/screenshots/5-collection.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -87,17 +123,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your scores, settings and game in progress are stored only on this device. The app makes no network requests and has no accounts or ads.",
-      "ko": "점수와 설정, 진행 중인 게임은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고도 없어요."
+      "ko": "점수와 설정, 진행 중인 게임은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고도 없어요.",
+      "ja": "スコア、設定、進行中のゲームはこのデバイスにのみ保存されます。このアプリはネットワーク リクエストを行わず、アカウントや広告もありません。",
+      "zh-Hans": "您的分数、设置和正在进行的游戏仅存储在此设备上。该应用程序不发出网络请求，也没有帐户或广告。",
+      "zh-Hant": "您的分數、設定和正在進行的遊戲僅儲存在此裝置上。該應用程式不發出網路請求，也沒有帳戶或廣告。",
+      "fr": "Vos scores, paramètres et partie en cours sont stockés uniquement sur cet appareil. L'application ne fait aucune demande de réseau et n'a aucun compte ni publicité.",
+      "es": "Tus puntuaciones, configuraciones y juegos en curso se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red y no tiene cuentas ni anuncios.",
+      "pt-BR": "Suas pontuações, configurações e jogo em andamento são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede e não possui contas ou anúncios.",
+      "ru": "Ваши результаты, настройки и информация о ходе игры хранятся только на этом устройстве. Приложение не отправляет сетевые запросы, не имеет учетных записей и рекламы.",
+      "nl": "Je scores, instellingen en lopende game worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken en heeft geen accounts of advertenties.",
+      "ar": "يتم تخزين نتائجك وإعداداتك واللعبة الجارية على هذا الجهاز فقط. لا يقدم التطبيق أي طلبات للشبكة ولا يحتوي على حسابات أو إعلانات."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T14:56:22.967Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.mergedrop/1.0.2/package.zip",
-    "size": 49347,
-    "sha256": "595f3b5b179756e76d5a5ee1975086effaa67b94cf33d91979ae03bb4ebe61b8",
-    "unpackedSize": 164806,
+    "url": "apps/com.sobabear.mergedrop/1.0.3/package.zip",
+    "size": 57589,
+    "sha256": "22d900401bc9eae8e88472e303782b815bf1c8c52d31efb7fa8805f4a4783a66",
+    "unpackedSize": 194147,
     "files": 15
   },
-  "webUrl": "apps/com.sobabear.mergedrop/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.mergedrop/1.0.3/web/index.html"
 }

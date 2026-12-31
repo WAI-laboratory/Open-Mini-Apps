@@ -2,20 +2,75 @@
   "schemaVersion": 1,
   "id": "com.sobabear.countdowns",
   "slug": "countdowns",
-  "version": "1.2.3",
-  "name": { "en": "Countdowns", "ko": "디데이" },
-  "subtitle": { "en": "Days until, days since, date math", "ko": "남은 날, 지난 날, 날짜 계산" },
+  "version": "1.2.4",
+  "name": {
+    "en": "Countdowns",
+    "ko": "디데이",
+    "ja": "カウントダウン",
+    "zh-Hans": "倒计时",
+    "zh-Hant": "倒數計時",
+    "fr": "Comptes à rebours",
+    "es": "Cuenta atrás",
+    "pt-BR": "Contagens regressivas",
+    "ru": "Обратный отсчет",
+    "nl": "Aftellingen",
+    "ar": "العد التنازلي"
+  },
+  "subtitle": {
+    "en": "Days until, days since, date math",
+    "ko": "남은 날, 지난 날, 날짜 계산",
+    "ja": "あと何日・何日経過・日付計算",
+    "zh-Hans": "倒数日、已过天数与日期计算",
+    "zh-Hant": "倒數日、已過天數與日期計算",
+    "fr": "Jours restants, jours écoulés et calculs de dates",
+    "es": "Días restantes, días pasados y cálculo de fechas",
+    "pt-BR": "Dias restantes, dias passados e cálculo de datas",
+    "ru": "Дней осталось, дней прошло и расчёт дат",
+    "nl": "Dagen te gaan, dagen geleden en datumrekenen",
+    "ar": "أيام متبقية وأيام مضت وحساب التواريخ"
+  },
   "description": {
     "en": "Keep the dates that matter (a trip, an exam, a birthday) and see at a glance how many days are left or how many have passed. The date calculator counts the days between two dates and adds or subtracts days, weeks, months or years. Works fully offline; your dates stay on this device.",
-    "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다."
+    "ko": "여행, 시험, 생일처럼 중요한 날짜를 저장하고 남은 날과 지난 날을 디데이로 한눈에 확인하세요. 날짜 계산기로 두 날짜 사이의 일수를 세고, 날짜에 일·주·개월·년을 더하거나 뺄 수 있어요. 인터넷 없이 동작하며 날짜는 이 기기에만 저장됩니다.",
+    "ja": "重要な日付 (旅行、試験、誕生日) を記録しておくと、残り何日か、または何日が経過したかが一目でわかります。日付計算ツールは、2 つの日付の間の日数を数え、日、週、月、または年を加算または減算します。完全にオフラインで動作します。日付はこのデバイスに残ります。",
+    "zh-Hans": "保留重要的日期（旅行、考试、生日），并一目了然地查看还剩多少天或已经过去了多少天。日期计算器计算两个日期之间的天数，并添加或减去天、周、月或年。完全离线工作；您的日期保留在此设备上。",
+    "zh-Hant": "保留重要的日期（旅行、考試、生日），並一目了然地查看還剩多少天或已經過去了多少天。日期計算器計算兩個日期之間的天數，並加或減去天、週、月或年。完全離線工作；您的日期保留在此設備上。",
+    "fr": "Conservez les dates qui comptent (un voyage, un examen, un anniversaire) et voyez d'un coup d'oeil combien de jours il reste ou combien se sont écoulés. Le calculateur de date compte les jours entre deux dates et ajoute ou soustrait des jours, des semaines, des mois ou des années. Fonctionne entièrement hors ligne ; vos dates restent sur cet appareil.",
+    "es": "Mantén las fechas que importan (un viaje, un examen, un cumpleaños) y mira de un vistazo cuántos días quedan o cuántos han pasado. La calculadora de fechas cuenta los días entre dos fechas y suma o resta días, semanas, meses o años. Funciona completamente sin conexión; Tus fechas permanecen en este dispositivo.",
+    "pt-BR": "Guarde as datas importantes (uma viagem, um exame, um aniversário) e veja rapidamente quantos dias faltam ou quantos já passaram. A calculadora de datas conta os dias entre duas datas e adiciona ou subtrai dias, semanas, meses ou anos. Funciona totalmente offline; suas datas permanecem neste dispositivo.",
+    "ru": "Сохраняйте важные даты (поездка, экзамен, день рождения) и сразу узнавайте, сколько дней осталось или сколько прошло. Калькулятор дат подсчитывает дни между двумя датами и добавляет или вычитает дни, недели, месяцы или годы. Работает полностью в автономном режиме; ваши свидания останутся на этом устройстве.",
+    "nl": "Houd de data bij die er toe doen (een reis, een examen, een verjaardag) en zie in één oogopslag hoeveel dagen er nog over zijn of hoeveel er verstreken zijn. De datumcalculator telt de dagen tussen twee datums en telt dagen, weken, maanden of jaren op of trekt deze af. Werkt volledig offline; je dates blijven op dit apparaat staan.",
+    "ar": "احتفظ بالتواريخ المهمة (رحلة، امتحان، عيد ميلاد) وشاهد بنظرة سريعة عدد الأيام المتبقية أو عدد الأيام التي مرت. حاسبة التاريخ تحسب الأيام بين تاريخين وتضيف أو تطرح الأيام أو الأسابيع أو الأشهر أو السنوات. يعمل دون اتصال بالإنترنت بشكل كامل؛ تواريخك تبقى على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "Copy one countdown or the whole list to a message.",
-    "ko": "디데이 하나 또는 전체 목록을 메시지로 복사할 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "productivity",
-  "tags": ["d-day", "countdown", "days until", "days since", "date calculator", "anniversary", "디데이", "기념일", "날짜 계산"],
-  "icon": { "symbol": "calendar.badge.clock", "tint": "#C2410C" },
+  "tags": [
+    "d-day",
+    "countdown",
+    "days until",
+    "days since",
+    "date calculator",
+    "anniversary",
+    "디데이",
+    "기념일",
+    "날짜 계산"
+  ],
+  "icon": {
+    "symbol": "calendar.badge.clock",
+    "tint": "#C2410C"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -28,7 +83,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your dates are stored only on this device. The app makes no network requests.",
-      "ko": "날짜는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "날짜는 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "日付はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的日期仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您的日期僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Vos dates sont stockées uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Tus fechas se almacenan solo en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Suas datas são armazenadas apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваши даты хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Uw data worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين التواريخ الخاصة بك على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published"

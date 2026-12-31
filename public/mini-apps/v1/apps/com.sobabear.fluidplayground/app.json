@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.fluidplayground",
   "slug": "fluid-playground",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Fluid Playground",
-    "ko": "유체 놀이터"
+    "ko": "유체 놀이터",
+    "ja": "流動的な遊び場",
+    "zh-Hans": "流体游乐场",
+    "zh-Hant": "流體遊樂場",
+    "fr": "Terrain de jeu fluide",
+    "es": "Patio de juegos fluido",
+    "pt-BR": "Parque Fluido",
+    "ru": "Жидкая игровая площадка",
+    "nl": "Vloeiende speeltuin",
+    "ar": "ملعب السوائل"
   },
   "subtitle": {
     "en": "Touch, flow, and create",
-    "ko": "손끝에서 흐르는 색"
+    "ko": "손끝에서 흐르는 색",
+    "ja": "触れて、流れて、創造する",
+    "zh-Hans": "触摸、流动、创造",
+    "zh-Hant": "觸摸、流動、創造",
+    "fr": "Touchez, coulez et créez",
+    "es": "Toca, fluye y crea",
+    "pt-BR": "Toque, flua e crie",
+    "ru": "Прикасайтесь, перемещайтесь и создавайте",
+    "nl": "Aanraken, stromen en creëren",
+    "ar": "اللمس والتدفق والإبداع"
   },
   "description": {
     "en": "Turn your fingertips into flowing colors. Explore ten hand-tuned fluid worlds, create mesmerizing patterns, and relax with interactive simulations that run entirely offline. Choose Ambient to let slow currents play on their own, Burst to paint with explosions, Flow for constant streams, or Symmetry to mirror every touch. Every world has its own palette, background, glow, and physics; tune them, save your own looks, and capture a moment as a PNG. Made for anyone who likes color, motion, or a quiet moment with their phone. No account, ads, tracking, or network access.",
-    "ko": "손끝으로 흐르는 색을 만들어 보세요. 열 가지 유체 월드를 넘나들며 멋진 무늬를 그리고, 완전히 오프라인으로 동작하는 인터랙티브 시뮬레이션으로 쉬어 갈 수 있어요. 앰비언트는 느린 물결이 스스로 흐르고, 버스트는 색의 폭발을 그리고, 플로우는 끊임없는 흐름을 만들며, 대칭은 모든 터치를 거울처럼 비춰요. 월드마다 색, 배경, 빛 번짐, 물리가 달라서 직접 조율하고 나만의 모습을 저장하고 PNG로 남길 수 있어요. 색과 움직임, 또는 잠깐의 휴식을 좋아하는 누구에게나 어울려요. 계정, 광고, 추적, 네트워크 접속이 없습니다."
+    "ko": "손끝으로 흐르는 색을 만들어 보세요. 열 가지 유체 월드를 넘나들며 멋진 무늬를 그리고, 완전히 오프라인으로 동작하는 인터랙티브 시뮬레이션으로 쉬어 갈 수 있어요. 앰비언트는 느린 물결이 스스로 흐르고, 버스트는 색의 폭발을 그리고, 플로우는 끊임없는 흐름을 만들며, 대칭은 모든 터치를 거울처럼 비춰요. 월드마다 색, 배경, 빛 번짐, 물리가 달라서 직접 조율하고 나만의 모습을 저장하고 PNG로 남길 수 있어요. 색과 움직임, 또는 잠깐의 휴식을 좋아하는 누구에게나 어울려요. 계정, 광고, 추적, 네트워크 접속이 없습니다.",
+    "ja": "指先を流れるような色彩に変えます。手作業で調整された 10 の流体の世界を探索し、魅惑的なパターンを作成し、完全にオフラインで実行されるインタラクティブなシミュレーションでリラックスしましょう。遅い流れをそのまま再生するには「アンビエント」、爆発でペイントするには「バースト」、一定の流れを表示するには「フロー」、あらゆるタッチを反映するには「シンメトリー」を選択します。すべての世界には独自のパレット、背景、輝き、物理学があります。それらを調整し、独自の外観を保存し、瞬間を PNG としてキャプチャします。色、動き、携帯電話で静かな時間を過ごすのが好きな人のために作られました。アカウント、広告、追跡、ネットワーク アクセスはありません。",
+    "zh-Hans": "将指尖变成流动的色彩。探索十个手动调整的流体世界，创建令人着迷的图案，并通过完全离线运行的交互式模拟来放松。选择“环境”让缓慢的电流自行发挥作用，选择“突发”以爆炸方式进行绘画，选择“流动”以实现恒定的电流流，或选择“对称”以反映每次触摸。每个世界都有自己的调色板、背景、发光和物理；调整它们，保存您自己的外观，并以 PNG 格式捕捉瞬间。专为喜欢色彩、运动或享受手机安静时刻的人士而设计。没有帐户、广告、跟踪或网络访问。",
+    "zh-Hant": "將指尖變成流動的色彩。探索十個手動調整的流體世界，創建令人著迷的圖案，並透過完全離線運行的互動模擬來放鬆。選擇「環境」讓緩慢的電流自行發揮作用，選擇「突發」以爆炸方式進行繪畫，選擇「流動」以實現恆定的電流流，或選擇「對稱」以反映每次觸摸。每個世界都有自己的調色板、背景、發光和物理；調整它們，保存您自己的外觀，並以 PNG 格式捕捉瞬間。專為喜歡色彩、運動或享受手機安靜時刻的人士而設計。沒有帳戶、廣告、追蹤或網路存取。",
+    "fr": "Transformez le bout de vos doigts en couleurs fluides. Explorez dix mondes fluides réglés manuellement, créez des motifs fascinants et détendez-vous avec des simulations interactives entièrement hors ligne. Choisissez Ambient pour laisser les courants lents jouer d'eux-mêmes, Burst pour peindre avec des explosions, Flow pour des flux constants ou Symmetry pour refléter chaque contact. Chaque monde a sa propre palette, son arrière-plan, sa lueur et sa physique ; Ajustez-les, enregistrez vos propres looks et capturez un moment au format PNG. Conçu pour tous ceux qui aiment la couleur, le mouvement ou un moment de calme avec leur téléphone. Aucun compte, publicité, suivi ou accès au réseau.",
+    "es": "Convierte tus dedos en colores fluidos. Explora diez mundos fluidos ajustados a mano, crea patrones fascinantes y relájate con simulaciones interactivas que se ejecutan completamente sin conexión. Elija Ambiente para dejar que las corrientes lentas jueguen por sí solas, Ráfaga para pintar con explosiones, Flujo para corrientes constantes o Simetría para reflejar cada toque. Cada mundo tiene su propia paleta, fondo, brillo y física; sintonízalos, guarda tus propios looks y captura un momento como PNG. Diseñado para cualquiera a quien le guste el color, el movimiento o un momento de tranquilidad con su teléfono. Sin cuenta, anuncios, seguimiento ni acceso a la red.",
+    "pt-BR": "Transforme as pontas dos dedos em cores fluidas. Explore dez mundos fluidos ajustados à mão, crie padrões fascinantes e relaxe com simulações interativas totalmente off-line. Escolha Ambiente para permitir que correntes lentas sejam reproduzidas por conta própria, Explosão para pintar com explosões, Fluxo para fluxos constantes ou Simetria para espelhar cada toque. Cada mundo tem sua própria paleta, fundo, brilho e física; ajuste-os, salve sua própria aparência e capture um momento como PNG. Feito para quem gosta de cor, movimento ou um momento de tranquilidade com o telefone. Nenhuma conta, anúncios, rastreamento ou acesso à rede.",
+    "ru": "Превратите кончики пальцев в плавные цвета. Исследуйте десять плавных миров, настроенных вручную, создавайте завораживающие узоры и расслабляйтесь с помощью интерактивных симуляций, которые работают полностью в автономном режиме. Выберите «Ambient», чтобы медленные потоки играли сами по себе, «Burst», чтобы рисовать взрывами, «Flow», чтобы создавать постоянные потоки, или «Symetry», чтобы отражать каждое прикосновение. У каждого мира есть своя палитра, фон, свечение и физика; настройте их, сохраните собственные образы и запечатлейте момент в формате PNG. Создано для всех, кто любит цвет, движение или тишину со своим телефоном. Никакой учетной записи, рекламы, отслеживания или доступа к сети.",
+    "nl": "Verander uw vingertoppen in vloeiende kleuren. Verken tien met de hand afgestemde, vloeiende werelden, creëer betoverende patronen en ontspan met interactieve simulaties die volledig offline draaien. Kies Ambient om langzame stromingen zelfstandig te laten spelen, Burst om te schilderen met explosies, Flow voor constante stromen of Symmetry om elke aanraking te spiegelen. Elke wereld heeft zijn eigen palet, achtergrond, gloed en natuurkunde; stem ze af, sla je eigen looks op en leg een moment vast als PNG. Gemaakt voor iedereen die van kleur, beweging of een rustig moment met zijn telefoon houdt. Geen account, advertenties, tracking of netwerktoegang.",
+    "ar": "حول أطراف أصابعك إلى ألوان متدفقة. استكشف عشرة عوالم مرنة تم ضبطها يدويًا، وأنشئ أنماطًا ساحرة، واستمتع بالاسترخاء من خلال عمليات المحاكاة التفاعلية التي تعمل دون الاتصال بالإنترنت تمامًا. اختر Ambient للسماح للتيارات البطيئة بالتشغيل من تلقاء نفسها، أو Burst للرسم باستخدام الانفجارات، أو Flow للتدفقات المستمرة، أو Symmetry لعكس كل لمسة. كل عالم له لوحة الألوان والخلفية والتوهج والفيزياء الخاصة به؛ قم بضبطها، واحفظ مظهرك الخاص، والتقط لحظة بصيغة PNG. مصمم لأي شخص يحب اللون أو الحركة أو لحظة هادئة مع هاتفه. لا يوجد حساب أو إعلانات أو تتبع أو الوصول إلى الشبكة."
   },
   "releaseNotes": {
-    "en": "First release: ten worlds, five ways to play, saved looks, and PNG capture.",
-    "ko": "첫 버전: 열 가지 월드, 다섯 가지 놀이 방식, 저장한 모습, PNG 캡처."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -55,16 +91,16 @@
   "icon": {
     "symbol": "water.waves",
     "tint": "#7C3AED",
-    "url": "apps/com.sobabear.fluidplayground/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.fluidplayground/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/1-aurora.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/2-worlds.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/3-modes.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/4-settings.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/5-nebula.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/6-ink-art.webp",
-    "apps/com.sobabear.fluidplayground/1.0.0/screenshots/7-capture.webp"
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/1-aurora.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/2-worlds.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/3-modes.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/4-settings.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/5-nebula.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/6-ink-art.webp",
+    "apps/com.sobabear.fluidplayground/1.0.1/screenshots/7-capture.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -78,17 +114,26 @@
     "collectsData": false,
     "summary": {
       "en": "Settings, saved worlds, and the onboarding flag stay on this device in the app's own storage. The app makes no network requests and does not collect or share any data.",
-      "ko": "설정, 저장한 월드, 시작 안내 확인 여부는 앱 전용 저장소에만 남아요. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않아요."
+      "ko": "설정, 저장한 월드, 시작 안내 확인 여부는 앱 전용 저장소에만 남아요. 앱은 네트워크 요청을 하지 않고 어떤 데이터도 수집하거나 공유하지 않아요.",
+      "ja": "設定、保存されたワールド、オンボーディング フラグは、このデバイスのアプリ独自のストレージに残ります。アプリはネットワーク要求を行わず、データを収集または共有しません。",
+      "zh-Hans": "设置、保存的世界和入门标志保留在该设备上应用程序自己的存储中。该应用程序不发出网络请求，也不收集或共享任何数据。",
+      "zh-Hant": "設定、保存的世界和入門標誌保留在該裝置上應用程式自己的儲存空間中。該應用程式不發出網路請求，也不收集或共享任何資料。",
+      "fr": "Les paramètres, les mondes enregistrés et le drapeau d'intégration restent sur cet appareil dans le propre stockage de l'application. L'application ne fait aucune requête réseau et ne collecte ni ne partage aucune donnée.",
+      "es": "La configuración, los mundos guardados y la bandera de incorporación permanecen en este dispositivo en el almacenamiento propio de la aplicación. La aplicación no realiza solicitudes de red y no recopila ni comparte ningún dato.",
+      "pt-BR": "As configurações, os mundos salvos e o sinalizador de integração permanecem neste dispositivo no armazenamento do próprio aplicativo. O aplicativo não faz solicitações de rede e não coleta ou compartilha dados.",
+      "ru": "Настройки, сохраненные миры и флаг регистрации остаются на этом устройстве в собственном хранилище приложения. Приложение не отправляет сетевые запросы, не собирает и не передает никаких данных.",
+      "nl": "Instellingen, opgeslagen werelden en de onboarding-vlag blijven op dit apparaat in de eigen opslag van de app. De app doet geen netwerkverzoeken en verzamelt of deelt geen gegevens.",
+      "ar": "تظل الإعدادات والعوالم المحفوظة وعلامة الإعداد على هذا الجهاز في مساحة تخزين التطبيق الخاصة. لا يقدم التطبيق أي طلبات للشبكة ولا يجمع أو يشارك أي بيانات."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-13T15:38:16.836Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.fluidplayground/1.0.0/package.zip",
-    "size": 91397,
-    "sha256": "2f3696fcc57e8998e32689c3ae185b741b60a6b48232b8c741e84cbb6c0714d4",
-    "unpackedSize": 275514,
+    "url": "apps/com.sobabear.fluidplayground/1.0.1/package.zip",
+    "size": 111414,
+    "sha256": "fc09a1a6af27b8669322a653cb6a205dcae687382c3ba8592a314d1e497218be",
+    "unpackedSize": 353741,
     "files": 19
   },
-  "webUrl": "apps/com.sobabear.fluidplayground/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.fluidplayground/1.0.1/web/index.html"
 }

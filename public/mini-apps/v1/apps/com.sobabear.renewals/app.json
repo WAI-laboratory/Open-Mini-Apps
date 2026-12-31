@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.renewals",
   "slug": "renewals",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Renewals",
     "ko": "리뉴얼즈",
@@ -42,17 +42,17 @@
     "ar": "تابع اشتراكاتك دون ربط حساب بنكي. أضف خدمات البث والعضويات والتطبيقات والفترات التجريبية، وشاهد الإجماليات الشهرية والسنوية والدفعات القادمة وتقويم التجديد لـ12 شهرًا وتواريخ انتهاء الفترات التجريبية وسجل الأسعار وقائمة المراجعة. تُحفظ كل البيانات على هذا الجهاز فقط ويعمل دون اتصال، بلا حسابات أو إعلانات أو طلبات شبكة."
   },
   "releaseNotes": {
-    "en": "First release: track subscriptions and free trials offline, with monthly and yearly totals, a 12-month calendar, price history and local backups.",
-    "ko": "첫 출시: 구독과 무료체험을 오프라인으로 기록하고 월·연 환산, 12개월 캘린더, 가격 이력, 로컬 백업을 사용할 수 있어요.",
-    "ja": "初回リリース：サブスクと無料トライアルをオフラインで記録。月額・年額換算、12か月カレンダー、価格履歴、ローカルバックアップに対応。",
-    "zh-Hans": "首个版本：离线记录订阅与免费试用，支持每月和每年合计、12 个月日历、价格记录与本地备份。",
-    "zh-Hant": "首個版本：離線記錄訂閱與免費試用，支援每月與每年合計、12 個月行事曆、價格紀錄與本機備份。",
-    "fr": "Première version : suivez abonnements et essais gratuits hors ligne, avec totaux mensuels et annuels, calendrier sur 12 mois, historique des prix et sauvegardes locales.",
-    "es": "Primera versión: sigue suscripciones y pruebas gratis sin conexión, con totales mensuales y anuales, calendario de 12 meses, historial de precios y copias locales.",
-    "pt-BR": "Primeira versão: acompanhe assinaturas e testes grátis offline, com totais mensais e anuais, calendário de 12 meses, histórico de preços e backups locais.",
-    "ru": "Первый выпуск: учёт подписок и пробных периодов офлайн — суммы за месяц и год, календарь на 12 месяцев, история цен и локальные резервные копии.",
-    "nl": "Eerste versie: volg abonnementen en proefperiodes offline, met maand- en jaartotalen, een kalender voor 12 maanden, prijsgeschiedenis en lokale back-ups.",
-    "ar": "الإصدار الأول: تابع الاشتراكات والفترات التجريبية دون اتصال، مع الإجماليات الشهرية والسنوية وتقويم 12 شهرًا وسجل الأسعار والنسخ الاحتياطي المحلي."
+    "en": "Reliable language matching for Simplified and Traditional Chinese, Portuguese and Arabic, with the shared mini-app helpers updated.",
+    "ko": "중국어 간체·번체, 포르투갈어, 아랍어를 비롯한 언어 선택을 더 정확하게 맞추고 공용 미니앱 도우미를 업데이트했어요.",
+    "ja": "簡体字中国語、繁体字中国語、ポルトガル語、アラビア語の信頼できる言語マッチングと、共有ミニアプリ ヘルパーの更新。",
+    "zh-Hans": "可靠的简体中文、繁体中文、葡萄牙语和阿拉伯语语言匹配，并更新了共享的小应用程序帮助程序。",
+    "zh-Hant": "可靠的簡體中文、繁體中文、葡萄牙語和阿拉伯語語言匹配，並更新了共享的小型應用程式幫助程式。",
+    "fr": "Correspondance linguistique fiable pour le chinois simplifié et traditionnel, le portugais et l'arabe, avec les mini-applications partagées mises à jour.",
+    "es": "Coincidencia de idiomas confiable para chino simplificado y tradicional, portugués y árabe, con miniaplicaciones de ayuda compartidas actualizadas.",
+    "pt-BR": "Correspondência de idiomas confiável para chinês simplificado e tradicional, português e árabe, com ajudantes de miniaplicativos compartilhados atualizados.",
+    "ru": "Надежное сопоставление языков для упрощенного и традиционного китайского, португальского и арабского языков с обновленными общими помощниками мини-приложений.",
+    "nl": "Betrouwbare taalmatching voor vereenvoudigd en traditioneel Chinees, Portugees en Arabisch, waarbij de gedeelde mini-app-helpers zijn bijgewerkt.",
+    "ar": "مطابقة لغة موثوقة للصينية المبسطة والتقليدية والبرتغالية والعربية، مع تحديث مساعدي التطبيقات المصغرة المشتركة."
   },
   "category": "finance",
   "tags": [
@@ -113,14 +113,14 @@
   "icon": {
     "symbol": "calendar.badge.clock",
     "tint": "#4338CA",
-    "url": "apps/com.sobabear.renewals/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.renewals/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.renewals/1.0.0/screenshots/1-overview.webp",
-    "apps/com.sobabear.renewals/1.0.0/screenshots/2-subscriptions.webp",
-    "apps/com.sobabear.renewals/1.0.0/screenshots/3-calendar.webp",
-    "apps/com.sobabear.renewals/1.0.0/screenshots/4-detail.webp",
-    "apps/com.sobabear.renewals/1.0.0/screenshots/5-add.webp"
+    "apps/com.sobabear.renewals/1.0.1/screenshots/1-overview.webp",
+    "apps/com.sobabear.renewals/1.0.1/screenshots/2-subscriptions.webp",
+    "apps/com.sobabear.renewals/1.0.1/screenshots/3-calendar.webp",
+    "apps/com.sobabear.renewals/1.0.1/screenshots/4-detail.webp",
+    "apps/com.sobabear.renewals/1.0.1/screenshots/5-add.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -151,13 +151,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T16:28:21.636Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.renewals/1.0.0/package.zip",
-    "size": 58555,
-    "sha256": "1910c8fa0f134834ae6afaf77cc1ebfba4444e5c4a39243c578b597dd8470d34",
-    "unpackedSize": 195495,
+    "url": "apps/com.sobabear.renewals/1.0.1/package.zip",
+    "size": 58859,
+    "sha256": "b410006039af6274279bf4806162b2cb3b3a8d5fd3e6b72cef8ea271c0c1dde4",
+    "unpackedSize": 196511,
     "files": 19
   },
-  "webUrl": "apps/com.sobabear.renewals/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.renewals/1.0.1/web/index.html"
 }

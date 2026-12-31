@@ -2,19 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.media-prep",
   "slug": "media-prep",
-  "version": "1.2.0",
-  "name": { "en": "Media Prep", "ko": "미디어 손질" },
+  "version": "1.2.1",
+  "name": {
+    "en": "Media Prep",
+    "ko": "미디어 손질",
+    "ja": "メディアの準備",
+    "zh-Hans": "媒体准备",
+    "zh-Hant": "媒體準備",
+    "fr": "Préparation des médias",
+    "es": "Preparación de medios",
+    "pt-BR": "Preparação de mídia",
+    "ru": "Подготовка СМИ",
+    "nl": "Mediavoorbereiding",
+    "ar": "إعداد الوسائط"
+  },
   "subtitle": {
     "en": "Crop, compress and convert photos, and trim videos",
-    "ko": "사진 자르기·압축·변환과 동영상 자르기"
+    "ko": "사진 자르기·압축·변환과 동영상 자르기",
+    "ja": "写真の切り抜き、圧縮、変換、ビデオのトリミング",
+    "zh-Hans": "裁剪、压缩和转换照片以及修剪视频",
+    "zh-Hant": "裁剪、壓縮和轉換照片以及修剪視頻",
+    "fr": "Recadrez, compressez et convertissez des photos et découpez des vidéos",
+    "es": "Recorta, comprime y convierte fotos y recorta vídeos",
+    "pt-BR": "Corte, comprima e converta fotos e corte vídeos",
+    "ru": "Обрезайте, сжимайте и конвертируйте фотографии, а также обрезайте видео.",
+    "nl": "Foto's bijsnijden, comprimeren en converteren, en video's bijsnijden",
+    "ar": "يمكنك قص الصور وضغطها وتحويلها وتقليم مقاطع الفيديو"
   },
   "description": {
     "en": "Crop a photo, compress or convert it, and trim a video before you post or send it. Drag the crop frame, pick a ratio, and save JPEG, PNG, WebP or AVIF at the long edge you need. Compress one photo or a batch of up to five with a quality slider and a maximum long edge, compare before and after sizes, and convert between formats. Works offline and keeps everything on your device.",
-    "ko": "사진을 올리거나 보내기 전에 자르고, 압축·변환하고, 동영상은 필요한 구간만 잘라 내세요. 틀을 끌어 영역을 정하고 비율과 형식(JPEG·PNG·WebP·AVIF), 긴 변 길이를 고를 수 있습니다. 품질 슬라이더와 최대 긴 변으로 사진 한 장 또는 최대 다섯 장을 한 번에 압축하고, 전후 용량을 비교하고, 형식도 바꿀 수 있어요. 오프라인으로 동작하고 모든 처리는 기기 안에서 끝납니다."
+    "ko": "사진을 올리거나 보내기 전에 자르고, 압축·변환하고, 동영상은 필요한 구간만 잘라 내세요. 틀을 끌어 영역을 정하고 비율과 형식(JPEG·PNG·WebP·AVIF), 긴 변 길이를 고를 수 있습니다. 품질 슬라이더와 최대 긴 변으로 사진 한 장 또는 최대 다섯 장을 한 번에 압축하고, 전후 용량을 비교하고, 형식도 바꿀 수 있어요. 오프라인으로 동작하고 모든 처리는 기기 안에서 끝납니다.",
+    "ja": "投稿または送信する前に、写真をトリミングし、圧縮または変換し、ビデオをトリミングします。トリミング フレームをドラッグし、比率を選択し、必要な長辺で JPEG、PNG、WebP、または AVIF を保存します。品質スライダーと最大長辺を使用して 1 枚の写真または最大 5 枚の写真を一括圧縮し、前後のサイズを比較し、形式間で変換します。オフラインでも動作し、すべてがデバイス上に保存されます。",
+    "zh-Hans": "在发布或发送照片之前，裁剪照片、压缩或转换照片以及修剪视频。拖动裁剪框，选择比例，然后将 JPEG、PNG、WebP 或 AVIF 保存在您需要的长边处。使用质量滑块和最大长边压缩一张照片或一批最多五张照片，比较前后尺寸，并在格式之间进行转换。离线工作并将所有内容保留在您的设备上。",
+    "zh-Hant": "在發布或發送照片之前，裁剪照片、壓縮或轉換照片以及修剪影片。拖曳裁剪框，選擇比例，然後將 JPEG、PNG、WebP 或 AVIF 儲存在您需要的長邊處。使用品質滑桿和最大長邊壓縮一張照片或一批最多五張照片，比較前後尺寸，並在格式之間進行轉換。離線工作並將所有內容保留在您的裝置上。",
+    "fr": "Recadrez une photo, compressez-la ou convertissez-la et découpez une vidéo avant de la publier ou de l'envoyer. Faites glisser le cadre de recadrage, choisissez un rapport et enregistrez les fichiers JPEG, PNG, WebP ou AVIF sur le bord long dont vous avez besoin. Compressez une photo ou un lot de cinq maximum avec un curseur de qualité et un bord long maximum, comparez les tailles avant et après et convertissez entre les formats. Fonctionne hors ligne et conserve tout sur votre appareil.",
+    "es": "Recorta una foto, comprímela o conviértela y recorta un vídeo antes de publicarlo o enviarlo. Arrastre el marco de recorte, elija una proporción y guarde JPEG, PNG, WebP o AVIF en el borde largo que necesite. Comprima una foto o un lote de hasta cinco con un control deslizante de calidad y un borde largo máximo, compare los tamaños de antes y después y convierta entre formatos. Funciona sin conexión y mantiene todo en su dispositivo.",
+    "pt-BR": "Corte uma foto, compacte-a ou converta-a e corte um vídeo antes de publicá-lo ou enviá-lo. Arraste a moldura de corte, escolha uma proporção e salve JPEG, PNG, WebP ou AVIF na borda longa necessária. Comprima uma foto ou um lote de até cinco com um controle deslizante de qualidade e uma borda longa máxima, compare os tamanhos antes e depois e converta entre formatos. Funciona offline e mantém tudo no seu dispositivo.",
+    "ru": "Обрезайте фотографию, сжимайте или конвертируйте ее, а также обрезайте видео перед публикацией или отправкой. Перетащите рамку обрезки, выберите соотношение сторон и сохраните JPEG, PNG, WebP или AVIF по нужному длинному краю. Сжимайте одну фотографию или группу из пяти фотографий с помощью ползунка качества и максимально длинного края, сравнивайте размеры «до» и «после» и конвертируйте между форматами. Работает в автономном режиме и сохраняет все на вашем устройстве.",
+    "nl": "Snijd een foto bij, comprimeer of converteer deze, en trim een ​​video voordat u deze plaatst of verzendt. Versleep het bijsnijdkader, kies een verhouding en sla JPEG, PNG, WebP of AVIF op aan de lange zijde die u nodig heeft. Comprimeer één foto of een batch van maximaal vijf met een kwaliteitsschuifregelaar en een maximale lange rand, vergelijk de voor- en na-formaten en converteer tussen formaten. Werkt offline en bewaart alles op uw apparaat.",
+    "ar": "يمكنك قص الصورة وضغطها أو تحويلها وقص مقطع الفيديو قبل نشره أو إرساله. اسحب إطار الاقتصاص، واختر النسبة، واحفظ JPEG، أو PNG، أو WebP أو AVIF على الحافة الطويلة التي تحتاجها. يمكنك ضغط صورة واحدة أو مجموعة تصل إلى خمس صور باستخدام شريط تمرير عالي الجودة وحافة طويلة كحد أقصى، ومقارنة الأحجام قبل وبعد، والتحويل بين التنسيقات. يعمل دون اتصال بالإنترنت ويحتفظ بكل شيء على جهازك."
   },
   "releaseNotes": {
-    "en": "Compress and convert photos without leaving the app: choose JPEG, PNG, WebP or AVIF, set a quality slider and maximum long edge, and see before and after sizes. Pick up to five photos to compress as a batch. Cropping and video trimming are still here.",
-    "ko": "앱 안에서 사진을 압축하고 형식을 바꿀 수 있어요. JPEG·PNG·WebP·AVIF 중에서 고르고 품질 슬라이더와 최대 긴 변을 정하면 전후 용량을 보여 줍니다. 사진을 최대 다섯 장까지 한 번에 압축할 수도 있어요. 자르기와 동영상 자르기도 그대로 있습니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -39,14 +78,23 @@
     "이미지 변환",
     "공유"
   ],
-  "icon": { "symbol": "crop", "tint": "#0F766E" },
+  "icon": {
+    "symbol": "crop",
+    "tint": "#0F766E"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
   "runtime": 4,
-  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
   "minimumHostVersion": "8.14.2",
-  "hostVersions": { "snapnote-ios": "8.14.2", "openminiapp-android": "1.3.0" },
+  "hostVersions": {
+    "snapnote-ios": "8.14.2",
+    "openminiapp-android": "1.3.0"
+  },
   "network": [],
   "permissions": [
     "files.export",
@@ -64,7 +112,16 @@
     "collectsData": false,
     "summary": {
       "en": "The photo or video you pick is processed on your device. The crop preview draws the photo's pixels inside the app, compressed copies are encoded on the device, and a result leaves only through the save or share sheet you confirm.",
-      "ko": "고른 사진이나 동영상은 기기에서 처리됩니다. 자르기 미리보기는 사진의 픽셀을 앱 안에 그려 보여 주고, 압축본도 기기에서 만들어지며, 결과물은 사용자가 확인한 저장 또는 공유 화면을 통해서만 나갑니다."
+      "ko": "고른 사진이나 동영상은 기기에서 처리됩니다. 자르기 미리보기는 사진의 픽셀을 앱 안에 그려 보여 주고, 압축본도 기기에서 만들어지며, 결과물은 사용자가 확인한 저장 또는 공유 화면을 통해서만 나갑니다.",
+      "ja": "選択した写真またはビデオはデバイス上で処理されます。切り抜きプレビューはアプリ内で写真のピクセルを描画し、圧縮されたコピーはデバイス上でエンコードされ、結果はユーザーが確認したシートの保存または共有を通じてのみ残されます。",
+      "zh-Hans": "您选择的照片或视频将在您的设备上进行处理。裁剪预览在应用程序内绘制照片的像素，压缩副本在设备上进行编码，结果仅通过您确认的保存或共享表留下。",
+      "zh-Hant": "您選擇的照片或影片將在您的裝置上處理。裁剪預覽在應用程式內繪製照片的像素，壓縮副本在裝置上進行編碼，結果僅透過您確認的儲存或共享表留下。",
+      "fr": "La photo ou la vidéo que vous choisissez est traitée sur votre appareil. L'aperçu du recadrage dessine les pixels de la photo dans l'application, les copies compressées sont encodées sur l'appareil et le résultat ne sort que via la feuille de sauvegarde ou de partage que vous confirmez.",
+      "es": "La foto o el vídeo que elijas se procesa en tu dispositivo. La vista previa de recorte dibuja los píxeles de la foto dentro de la aplicación, las copias comprimidas se codifican en el dispositivo y el resultado sale solo a través de la hoja para guardar o compartir que usted confirma.",
+      "pt-BR": "A foto ou vídeo escolhido é processado no seu dispositivo. A visualização do corte desenha os pixels da foto dentro do aplicativo, as cópias compactadas são codificadas no dispositivo e o resultado sai apenas através da planilha de salvamento ou compartilhamento que você confirma.",
+      "ru": "Выбранная вами фотография или видео обрабатывается на вашем устройстве. Предварительный просмотр кадрирования рисует пиксели фотографии внутри приложения, сжатые копии кодируются на устройстве, и результат уходит только через подтвержденный вами лист сохранения или публикации.",
+      "nl": "De door u gekozen foto of video wordt op uw apparaat verwerkt. Het bijsnijdvoorbeeld tekent de pixels van de foto in de app, gecomprimeerde kopieën worden gecodeerd op het apparaat en er verschijnt alleen een resultaat via het opslag- of deelblad dat u bevestigt.",
+      "ar": "تتم معالجة الصورة أو الفيديو الذي تختاره على جهازك. تقوم معاينة الاقتصاص برسم وحدات بكسل الصورة داخل التطبيق، ويتم تشفير النسخ المضغوطة على الجهاز، ولا تظهر النتيجة إلا من خلال ورقة الحفظ أو المشاركة التي تؤكدها."
     }
   },
   "status": "published"

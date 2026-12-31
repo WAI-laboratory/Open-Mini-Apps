@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.password",
   "slug": "password",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Password Generator",
-    "ko": "비밀번호 생성기"
+    "ko": "비밀번호 생성기",
+    "ja": "パスワードジェネレーター",
+    "zh-Hans": "密码生成器",
+    "zh-Hant": "密碼產生器",
+    "fr": "Générateur de mot de passe",
+    "es": "Generador de contraseñas",
+    "pt-BR": "Gerador de senha",
+    "ru": "Генератор паролей",
+    "nl": "Wachtwoordgenerator",
+    "ar": "مولد كلمة المرور"
   },
   "subtitle": {
     "en": "Strong passwords and passphrases",
-    "ko": "강력한 비밀번호와 패스프레이즈"
+    "ko": "강력한 비밀번호와 패스프레이즈",
+    "ja": "強力なパスワードとパスフレーズ",
+    "zh-Hans": "强密码和密码短语",
+    "zh-Hant": "強密碼和密碼短語",
+    "fr": "Mots de passe et phrases secrètes forts",
+    "es": "Contraseñas y frases de contraseña seguras",
+    "pt-BR": "Senhas e senhas fortes",
+    "ru": "Надежные пароли и парольные фразы",
+    "nl": "Sterke wachtwoorden en wachtzinnen",
+    "ar": "كلمات مرور وعبارات مرور قوية"
   },
   "description": {
     "en": "Generate strong random passwords or memorable passphrases with explicit rules, an entropy estimate and an honest crack-time range. Exclude look-alike characters, require one from each selected set, copy the result, and hide it. Nothing is stored or sent; the value disappears when you close the app. Works fully offline.",
-    "ko": "규칙을 직접 정해 강력한 무작위 비밀번호나 기억하기 쉬운 패스프레이즈를 만드세요. 엔트로피와 현실적인 추측 시간 범위를 보여 주고, 헷갈리는 문자를 제외하거나 각 문자 종류를 하나 이상 포함하게 할 수 있어요. 결과를 복사하거나 가릴 수 있으며, 아무것도 저장하거나 보내지 않아요. 앱을 닫으면 생성한 값은 사라지고, 인터넷 없이 동작해요."
+    "ko": "규칙을 직접 정해 강력한 무작위 비밀번호나 기억하기 쉬운 패스프레이즈를 만드세요. 엔트로피와 현실적인 추측 시간 범위를 보여 주고, 헷갈리는 문자를 제외하거나 각 문자 종류를 하나 이상 포함하게 할 수 있어요. 결과를 복사하거나 가릴 수 있으며, 아무것도 저장하거나 보내지 않아요. 앱을 닫으면 생성한 값은 사라지고, 인터넷 없이 동작해요.",
+    "ja": "明示的なルール、エントロピー推定値、および正確なクラックタイム範囲を使用して、強力なランダム パスワードまたは記憶に残るパスフレーズを生成します。類似した文字を除外し、選択した各セットから 1 つずつ要求し、結果をコピーして非表示にします。何も保存または送信されません。アプリを閉じると値は消えます。完全にオフラインで動作します。",
+    "zh-Hans": "使用明确的规则、熵估计和诚实的破解时间范围生成强随机密码或难忘的密码。排除相似的字符，要求每个选定的字符集中有一个字符，复制结果并将其隐藏。不存储或发送任何内容；当您关闭应用程序时，该值就会消失。完全离线工作。",
+    "zh-Hant": "使用明確的規則、熵估計和誠實的破解時間範圍來產生強隨機密碼或難忘的密碼。排除相似的字符，要求每個選定的字符集中有一個字符，複製結果並將其隱藏。不儲存或發送任何內容；當您關閉應用程式時，該值就會消失。完全離線工作。",
+    "fr": "Générez des mots de passe aléatoires forts ou des phrases secrètes mémorables avec des règles explicites, une estimation de l'entropie et une plage de temps de crack honnête. Excluez les caractères similaires, exigez-en un dans chaque ensemble sélectionné, copiez le résultat et masquez-le. Rien n'est stocké ou envoyé ; la valeur disparaît lorsque vous fermez l'application. Fonctionne entièrement hors ligne.",
+    "es": "Genere contraseñas aleatorias seguras o frases de contraseña memorables con reglas explícitas, una estimación de entropía y un rango de tiempo de descifrado honesto. Excluya caracteres parecidos, solicite uno de cada conjunto seleccionado, copie el resultado y ocultelo. No se almacena ni envía nada; el valor desaparece cuando cierras la aplicación. Funciona completamente sin conexión.",
+    "pt-BR": "Gere senhas aleatórias fortes ou senhas memoráveis ​​com regras explícitas, uma estimativa de entropia e um intervalo de tempo de crack honesto. Exclua caracteres semelhantes, exija um de cada conjunto selecionado, copie o resultado e oculte-o. Nada é armazenado ou enviado; o valor desaparece quando você fecha o aplicativo. Funciona totalmente offline.",
+    "ru": "Создавайте надежные случайные пароли или запоминающиеся парольные фразы с четкими правилами, оценкой энтропии и честным диапазоном времени взлома. Исключите похожие символы, запросите по одному из каждого выбранного набора, скопируйте результат и скройте его. Ничего не сохраняется и не отправляется; значение исчезает, когда вы закрываете приложение. Работает полностью в автономном режиме.",
+    "nl": "Genereer sterke willekeurige wachtwoorden of gedenkwaardige wachtwoordzinnen met expliciete regels, een entropieschatting en een eerlijk kraaktijdsbereik. Sluit gelijksoortige tekens uit, heb er één nodig uit elke geselecteerde set, kopieer het resultaat en verberg het. Er wordt niets opgeslagen of verzonden; de waarde verdwijnt wanneer u de app sluit. Werkt volledig offline.",
+    "ar": "أنشئ كلمات مرور عشوائية قوية أو عبارات مرور لا تُنسى باستخدام قواعد واضحة وتقدير للإنتروبيا ونطاق زمني صادق للاختراق. استبعاد الأحرف المتشابهة، وطلب حرف واحد من كل مجموعة محددة، ونسخ النتيجة، وإخفائها. لا يتم تخزين أو إرسال أي شيء؛ تختفي القيمة عند إغلاق التطبيق. يعمل حاليا بشكل كامل."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -48,7 +84,16 @@
     "collectsData": false,
     "summary": {
       "en": "Passwords are generated on this device and never stored or sent. Only your settings are remembered.",
-      "ko": "비밀번호는 이 기기에서 만들고 저장하거나 보내지 않아요. 설정만 기억해요."
+      "ko": "비밀번호는 이 기기에서 만들고 저장하거나 보내지 않아요. 설정만 기억해요.",
+      "ja": "パスワードはこのデバイスで生成され、保存または送信されることはありません。設定だけが記憶されます。",
+      "zh-Hans": "密码在此设备上生成，并且从不存储或发送。仅记住您的设置。",
+      "zh-Hant": "密碼在此裝置上生成，並且從不儲存或發送。僅記住您的設定。",
+      "fr": "Les mots de passe sont générés sur cet appareil et ne sont jamais stockés ni envoyés. Seuls vos paramètres sont mémorisés.",
+      "es": "Las contraseñas se generan en este dispositivo y nunca se almacenan ni envían. Sólo se recuerdan sus configuraciones.",
+      "pt-BR": "As senhas são geradas neste dispositivo e nunca são armazenadas ou enviadas. Apenas suas configurações são lembradas.",
+      "ru": "Пароли генерируются на этом устройстве и никогда не сохраняются и не отправляются. Запоминаются только ваши настройки.",
+      "nl": "Wachtwoorden worden op dit apparaat gegenereerd en nooit opgeslagen of verzonden. Alleen uw instellingen worden onthouden.",
+      "ar": "يتم إنشاء كلمات المرور على هذا الجهاز ولا يتم تخزينها أو إرسالها مطلقًا. يتم تذكر الإعدادات الخاصة بك فقط."
     }
   },
   "status": "published"

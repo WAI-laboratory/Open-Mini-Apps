@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.seabattle",
   "slug": "sea-battle",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": {
     "en": "Fleet Hunt",
-    "ko": "함대 추적"
+    "ko": "함대 추적",
+    "ja": "フリートハント",
+    "zh-Hans": "舰队狩猎",
+    "zh-Hant": "艦隊狩獵",
+    "fr": "Chasse à la flotte",
+    "es": "Caza de flota",
+    "pt-BR": "Caça à Frota",
+    "ru": "Охота на флот",
+    "nl": "Vlootjacht",
+    "ar": "مطاردة الأسطول"
   },
   "subtitle": {
     "en": "Find and sink the hidden fleet in a grid game",
-    "ko": "격자에서 숨은 함대를 찾아 침몰시키는 해전 게임"
+    "ko": "격자에서 숨은 함대를 찾아 침몰시키는 해전 게임",
+    "ja": "グリッド ゲームで隠れた艦隊を見つけて沈めましょう",
+    "zh-Hans": "在网格游戏中找到并击沉隐藏的舰队",
+    "zh-Hant": "在網格遊戲中找到並擊沉隱藏的艦隊",
+    "fr": "Trouvez et coulez la flotte cachée dans un jeu de grille",
+    "es": "Encuentra y hunde la flota oculta en un juego de cuadrícula.",
+    "pt-BR": "Encontre e afunde a frota escondida em um jogo de grade",
+    "ru": "Найдите и потопите спрятанный флот в сетевой игре.",
+    "nl": "Vind en breng de verborgen vloot tot zinken in een rasterspel",
+    "ar": "ابحث عن الأسطول المخفي وأغرقه في لعبة شبكية"
   },
   "description": {
     "en": "The pencil-and-paper fleet game for one player. Place five ships on a 10 × 10 grid, then take turns firing at the computer's hidden fleet. On Hard, the computer works out where your ships are most likely to be from every hit and miss, so you need to play well to win. Easy is good for kids. It keeps your wins, accuracy and best game, saves a game in progress, and works offline with no ads. Computer targeting is adapted from Battleboat by Bill Mei (MIT License).",
-    "ko": "혼자 하는 종이 해전 게임이에요. 10×10 격자에 배 다섯 척을 놓고, 컴퓨터의 숨은 함대와 번갈아 포를 쏘세요. 어려움 모드의 컴퓨터는 명중과 빗나감을 모두 계산해서 내 배가 있을 확률이 가장 높은 곳을 노려요. 쉬움 모드는 아이와 하기 좋아요. 승률, 명중률, 최고 기록을 남기고, 진행 중인 게임을 저장하며, 광고 없이 오프라인으로 동작해요. 컴퓨터의 조준 방식은 Bill Mei의 Battleboat(MIT 라이선스)를 바탕으로 했어요."
+    "ko": "혼자 하는 종이 해전 게임이에요. 10×10 격자에 배 다섯 척을 놓고, 컴퓨터의 숨은 함대와 번갈아 포를 쏘세요. 어려움 모드의 컴퓨터는 명중과 빗나감을 모두 계산해서 내 배가 있을 확률이 가장 높은 곳을 노려요. 쉬움 모드는 아이와 하기 좋아요. 승률, 명중률, 최고 기록을 남기고, 진행 중인 게임을 저장하며, 광고 없이 오프라인으로 동작해요. 컴퓨터의 조준 방식은 Bill Mei의 Battleboat(MIT 라이선스)를 바탕으로 했어요.",
+    "ja": "1 人用の紙と鉛筆の艦隊ゲーム。 10 × 10 のグリッド上に 5 隻の船を配置し、コンピューターの隠された艦隊に交代で砲撃します。ハードでは、コンピュータはあらゆる当たり外れからあなたの船がどこにいる可能性が最も高いかを計算するため、勝つためには良いプレイをする必要があります。簡単なことは子供にとって良いことです。勝利、精度、最高のゲームを維持し、進行中のゲームを保存し、広告なしでオフラインで動作します。コンピューターのターゲット設定は、Bill Mei (MIT License) による Battleboat から採用されています。",
+    "zh-Hans": "适合一名玩家的纸笔舰队游戏。将五艘船放在 10 × 10 网格上，然后轮流向计算机的隐藏舰队开火。在困难模式中，计算机会根据每次命中和失误计算出你的飞船最有可能位于的位置，因此你需要发挥出色才能获胜。简单对孩子来说有好处。它可以保留您的胜利、准确性和最佳游戏，保存正在进行的游戏，并且可以离线运行，没有广告。计算机瞄准改编自 Bill Mei 的 Battleboat（麻省理工学院许可）。",
+    "zh-Hant": "適合一名玩家的紙筆艦隊遊戲。將五艘船放在 10 × 10 網格上，然後輪流向電腦的隱藏艦隊開火。在困難模式中，計算機會根據每次命中和失誤計算出你的飛船最有可能位於的位置，因此你需要發揮出色才能獲勝。簡單對孩子有好處。它可以保留您的勝利、準確性和最佳遊戲，保存正在進行的遊戲，並且可以離線運行，沒有廣告。電腦瞄準改編自 Bill Mei 的 Battleboat（麻省理工學院許可）。",
+    "fr": "Le jeu de flotte crayon et papier pour un joueur. Placez cinq navires sur une grille 10 × 10, puis tirez à tour de rôle sur la flotte cachée de l'ordinateur. En mode Difficile, l'ordinateur détermine où vos vaisseaux sont le plus susceptibles de se trouver à chaque coup et échec, vous devez donc bien jouer pour gagner. Facile, c'est bon pour les enfants. Il conserve vos gains, votre précision et votre meilleur jeu, enregistre une partie en cours et fonctionne hors ligne sans publicité. Le ciblage informatique est adapté de Battleboat de Bill Mei (licence MIT).",
+    "es": "El juego de flota de lápiz y papel para un jugador. Coloque cinco barcos en una cuadrícula de 10 × 10 y luego, por turnos, dispare a la flota oculta de la computadora. En Difícil, la computadora determina dónde es más probable que estén tus barcos en cada acierto y error, por lo que debes jugar bien para ganar. Lo fácil es bueno para los niños. Mantiene tus victorias, tu precisión y tu mejor juego, guarda un juego en progreso y funciona sin conexión y sin anuncios. La orientación por computadora es una adaptación de Battleboat de Bill Mei (licencia MIT).",
+    "pt-BR": "O jogo de frota de lápis e papel para um jogador. Coloque cinco navios em uma grade 10 × 10 e, em seguida, revezem-se para disparar contra a frota oculta do computador. No Hard, o computador calcula onde é mais provável que seus navios estejam em cada acerto e erro, então você precisa jogar bem para vencer. Fácil é bom para crianças. Ele mantém suas vitórias, precisão e melhor jogo, salva um jogo em andamento e funciona offline sem anúncios. A segmentação por computador foi adaptada de Battleboat por Bill Mei (licença MIT).",
+    "ru": "Игра «Флот с карандашом и бумагой» для одного игрока. Разместите пять кораблей на сетке 10 × 10, а затем по очереди стреляйте по скрытому флоту компьютера. На сложном уровне компьютер определяет, где с наибольшей вероятностью будут находиться ваши корабли, исходя из каждого попадания и промаха, поэтому вам нужно хорошо играть, чтобы победить. Легкость хороша для детей. Он сохраняет ваши победы, точность и лучшую игру, сохраняет ход игры и работает в автономном режиме без рекламы. Компьютерный таргетинг адаптирован из книги Билла Мей «Battleboat» (лицензия MIT).",
+    "nl": "Het potlood-en-papier-vlootspel voor één speler. Plaats vijf schepen op een raster van 10 x 10 en schiet vervolgens om de beurt op de verborgen vloot van de computer. Op Hard berekent de computer waar de schepen zich waarschijnlijk zullen bevinden bij elke treffer, dus je moet goed spelen om te winnen. Makkelijk is goed voor kinderen. Het behoudt uw overwinningen, nauwkeurigheid en beste spel, slaat een spel dat aan de gang is op en werkt offline zonder advertenties. Computertargeting is een aangepaste versie van Battleboat door Bill Mei (MIT-licentie).",
+    "ar": "لعبة أسطول القلم والورق للاعب واحد. ضع خمس سفن على شبكة 10 × 10، ثم تناوب على إطلاق النار على أسطول الكمبيوتر المخفي. في الوضع الصعب، يحدد الكمبيوتر المكان الذي من المرجح أن تكون فيه سفنك من كل ضربة أو خطأ، لذلك عليك أن تلعب جيدًا لتفوز. سهل جيد للأطفال. إنه يحافظ على انتصاراتك ودقتك وأفضل لعبة، ويحفظ اللعبة قيد التقدم، ويعمل دون اتصال بالإنترنت بدون إعلانات. تم تكييف استهداف الكمبيوتر من Battleboat بواسطة Bill Mei (ترخيص معهد ماساتشوستس للتكنولوجيا)."
   },
   "releaseNotes": {
-    "en": "Ships now have one clear hull shape, misses ripple, hits burst, and sinking a ship reveals its outline and highlights the ships left. The battle screen keeps the enemy board in view and lets you fold your own fleet away.",
-    "ko": "배가 뱃머리와 선미가 있는 한 덩어리 배 모양으로 보이고, 빗나가면 물결이 퍼지고 명중하면 폭발하며, 격침된 배는 윤곽이 드러나고 남은 배 수가 강조돼요. 전투 화면에서는 적 보드가 한눈에 들어오고 내 함대는 접었다 펼 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -42,12 +78,12 @@
   "icon": {
     "symbol": "scope",
     "tint": "#0B5CAD",
-    "url": "apps/com.sobabear.seabattle/1.0.4/web/icon.svg"
+    "url": "apps/com.sobabear.seabattle/1.0.5/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.seabattle/1.0.4/screenshots/0-practice.webp",
-    "apps/com.sobabear.seabattle/1.0.4/screenshots/1-place.webp",
-    "apps/com.sobabear.seabattle/1.0.4/screenshots/2-battle.webp"
+    "apps/com.sobabear.seabattle/1.0.5/screenshots/0-practice.webp",
+    "apps/com.sobabear.seabattle/1.0.5/screenshots/1-place.webp",
+    "apps/com.sobabear.seabattle/1.0.5/screenshots/2-battle.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -61,17 +97,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your game in progress and your record are stored only on this device. The app makes no network requests.",
-      "ko": "진행 중인 게임과 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "진행 중인 게임과 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "進行中のゲームと記録はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您正在进行的游戏和您的记录仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您正在進行的遊戲和您的記錄僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Votre partie en cours et votre record sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Tu juego en curso y tu registro se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seu jogo em andamento e seu registro são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваша игра и ваши записи хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je lopende game en je gegevens worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين لعبتك قيد التقدم وسجلك على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T14:54:25.175Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.seabattle/1.0.4/package.zip",
-    "size": 55414,
-    "sha256": "244339b8b06216ee046d658db66de4c740096afef7834c4bbbb0515922234780",
-    "unpackedSize": 118305,
+    "url": "apps/com.sobabear.seabattle/1.0.5/package.zip",
+    "size": 65579,
+    "sha256": "1a3856c5ce15b3086c38e419b877b05a7210c9372994495bcab24073a82f6cb3",
+    "unpackedSize": 152520,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.seabattle/1.0.4/web/index.html"
+  "webUrl": "apps/com.sobabear.seabattle/1.0.5/web/index.html"
 }

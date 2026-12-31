@@ -1,0 +1,94 @@
+:root {
+  --accent: #c2410c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #fb923c;
+    --on-accent: #2a0d00;
+  }
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 6px 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.highlight {
+  min-height: 64px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.highlight mark {
+  background: #fde68a;
+  color: #111;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+@media (prefers-color-scheme: dark) {
+  .highlight mark {
+    background: #a16207;
+    color: #fff;
+  }
+}
+
+.matches .mk-row-title {
+  font-weight: 600;
+}
+
+.cheat {
+  margin-top: 12px;
+}
+.cheat summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.cheat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+@media (min-width: 620px) {
+  .cheat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.cheat-token {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  text-align: start;
+}
+.cheat-token code {
+  font-family: var(--mono);
+  font-weight: 700;
+  min-width: 72px;
+}
+.cheat-token span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.warn {
+  color: #a16207;
+}
+@media (prefers-color-scheme: dark) {
+  .warn {
+    color: #fbbf24;
+  }
+}

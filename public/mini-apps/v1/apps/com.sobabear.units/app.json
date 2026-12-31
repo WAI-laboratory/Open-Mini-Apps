@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.units",
   "slug": "units",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "name": {
     "en": "Units",
-    "ko": "단위 변환"
+    "ko": "단위 변환",
+    "ja": "単位",
+    "zh-Hans": "单位",
+    "zh-Hant": "單位",
+    "fr": "Unités",
+    "es": "Unidades",
+    "pt-BR": "Unidades",
+    "ru": "Единицы",
+    "nl": "Eenheden",
+    "ar": "الوحدات"
   },
   "subtitle": {
     "en": "Length, weight, temperature, currency",
-    "ko": "길이, 무게, 온도, 환율"
+    "ko": "길이, 무게, 온도, 환율",
+    "ja": "長さ、重さ、温度、通貨",
+    "zh-Hans": "长度、重量、温度、货币",
+    "zh-Hant": "長度、重量、溫度、貨幣",
+    "fr": "Longueur, poids, température, devise",
+    "es": "Longitud, peso, temperatura, moneda.",
+    "pt-BR": "Comprimento, peso, temperatura, moeda",
+    "ru": "Длина, вес, температура, валюта",
+    "nl": "Lengte, gewicht, temperatuur, valuta",
+    "ar": "الطول، الوزن، درجة الحرارة، العملة"
   },
   "description": {
     "en": "Convert between US and metric units without a connection: inches and centimeters, feet and meters, pounds and kilograms, °F and °C, gallons and liters, mph and km/h, mpg and L/100 km, plus area, data, pressure, energy, power, time and angles. Currency uses the European Central Bank's reference rates and keeps the last rates for offline use. Save the pairs you use most, and tap any result to copy it.",
-    "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다."
+    "ko": "13가지 종류, 95개 단위를 인터넷 없이 변환합니다. 길이, 넓이(평 포함), 부피, 무게(돈·근 포함), 온도, 속도, 시간, 데이터, 압력, 에너지, 일률, 연비, 각도를 지원해요. 환율은 유럽중앙은행이 공시하는 30여 개 통화를 쓰고, 마지막 환율을 저장해 오프라인에서도 쓸 수 있어요. 자주 쓰는 조합을 저장하고, 결과를 탭하면 복사됩니다.",
+    "ja": "接続なしで米国単位とメートル単位を変換します: インチとセンチメートル、フィートとメートル、ポンドとキログラム、°F と °C、ガロンとリットル、mph と km/h、mpg と L/100 km、さらに面積、データ、圧力、エネルギー、電力、時間、角度。通貨は欧州中央銀行の参照レートを使用し、オフラインで使用できるように最新のレートを保持します。よく使うペアを保存し、結果をタップしてコピーします。",
+    "zh-Hans": "无需连接即可在美制和公制单位之间进行转换：英寸和厘米、英尺和米、磅和千克、°F 和°C、加仑和升、英里/小时和公里/小时、英里/加仑和 L/100 公里，以及面积、数据、压力、能量、功率、时间和角度。货币使用欧洲央行的参考汇率并保留最新汇率供离线使用。保存您最常用的对，然后点击任意结果进行复制。",
+    "zh-Hant": "無需連接即可在美製和公制單位之間進行轉換：英寸和厘米、英尺和米、磅和公斤、°F 和°C、加侖和升、英里/小時和公里/小時、英里/加侖和 L/100 公里，以及面積、數據、壓力、能量、功率、時間和角度。貨幣使用歐洲央行的參考匯率並保留最新匯率供離線使用。儲存您最常用的對，然後點擊任意結果進行複製。",
+    "fr": "Convertissez entre les unités américaines et métriques sans connexion : pouces et centimètres, pieds et mètres, livres et kilogrammes, °F et °C, gallons et litres, mph et km/h, mpg et L/100 km, plus superficie, données, pression, énergie, puissance, temps et angles. Currency utilise les taux de référence de la Banque centrale européenne et conserve les derniers taux pour une utilisation hors ligne. Enregistrez les paires que vous utilisez le plus et appuyez sur n'importe quel résultat pour le copier.",
+    "es": "Convierta entre unidades estadounidenses y métricas sin conexión: pulgadas y centímetros, pies y metros, libras y kilogramos, °F y °C, galones y litros, mph y km/h, mpg y L/100 km, además de área, datos, presión, energía, potencia, tiempo y ángulos. La moneda utiliza los tipos de referencia del Banco Central Europeo y mantiene los últimos tipos para su uso fuera de línea. Guarde los pares que utiliza con más frecuencia y toque cualquier resultado para copiarlo.",
+    "pt-BR": "Converta entre unidades americanas e métricas sem conexão: polegadas e centímetros, pés e metros, libras e quilogramas, °F e °C, galões e litros, mph e km/h, mpg e L/100 km, além de área, dados, pressão, energia, potência, tempo e ângulos. A moeda utiliza as taxas de referência do Banco Central Europeu e mantém as últimas taxas para uso offline. Salve os pares que você mais usa e toque em qualquer resultado para copiá-lo.",
+    "ru": "Преобразование между американскими и метрическими единицами без подключения: дюймы и сантиметры, футы и метры, фунты и килограммы, °F и °C, галлоны и литры, мили в час и км/ч, мили на галлон и л/100 км, а также площадь, данные, давление, энергия, мощность, время и углы. Валюта использует справочные курсы Европейского центрального банка и сохраняет последние курсы для автономного использования. Сохраните пары, которые вы используете чаще всего, и коснитесь любого результата, чтобы скопировать его.",
+    "nl": "Converteer tussen Amerikaanse en metrische eenheden zonder verbinding: inches en centimeters, voeten en meters, ponden en kilogrammen, °F en °C, gallons en liters, mph en km/u, mpg en l/100 km, plus oppervlakte, gegevens, druk, energie, kracht, tijd en hoeken. Valuta maakt gebruik van de referentiekoersen van de Europese Centrale Bank en bewaart de laatste koersen voor offline gebruik. Sla de paren op die u het meest gebruikt en tik op een resultaat om het te kopiëren.",
+    "ar": "التحويل بين الوحدات الأمريكية والمترية دون اتصال: البوصة والسنتيمتر، القدم والمتر، الجنيه والكيلوجرام، درجة فهرنهايت ودرجة مئوية، جالون وليتر، ميل في الساعة وكم/ساعة، ميلا في الغالون وL/100 كم، بالإضافة إلى المساحة والبيانات والضغط والطاقة والطاقة والوقت والزوايا. تستخدم العملة الأسعار المرجعية للبنك المركزي الأوروبي وتحتفظ بآخر الأسعار للاستخدام دون اتصال بالإنترنت. احفظ الأزواج التي تستخدمها كثيرًا، وانقر على أي نتيجة لنسخها."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -35,11 +71,11 @@
   "icon": {
     "symbol": "ruler",
     "tint": "#0F8A7A",
-    "url": "apps/com.sobabear.units/1.1.2/web/icon.svg"
+    "url": "apps/com.sobabear.units/1.1.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.units/1.1.2/screenshots/1-length.webp",
-    "apps/com.sobabear.units/1.1.2/screenshots/2-temperature.webp"
+    "apps/com.sobabear.units/1.1.3/screenshots/1-length.webp",
+    "apps/com.sobabear.units/1.1.3/screenshots/2-temperature.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -55,17 +91,26 @@
     "collectsData": false,
     "summary": {
       "en": "Saved pairs stay on this device. Currency downloads public exchange rates from sobabear.com; no personal data is sent.",
-      "ko": "저장한 조합은 이 기기에만 있어요. 환율 변환은 sobabear.com에서 공개 환율만 내려받으며 개인 정보는 보내지 않아요."
+      "ko": "저장한 조합은 이 기기에만 있어요. 환율 변환은 sobabear.com에서 공개 환율만 내려받으며 개인 정보는 보내지 않아요.",
+      "ja": "保存されたペアはこのデバイスに残ります。通貨は、sababear.com から公開為替レートをダウンロードします。個人データは送信されません。",
+      "zh-Hans": "保存的对保留在此设备上。货币从sobabear.com下载公开汇率；不会发送任何个人数据。",
+      "zh-Hant": "保存的對保留在此設備上。貨幣從sobabear.com下載公開匯率；不會發送任何個人資料。",
+      "fr": "Les paires enregistrées restent sur cet appareil. La devise télécharge les taux de change publics depuis sobabear.com ; aucune donnée personnelle n'est envoyée.",
+      "es": "Los pares guardados permanecen en este dispositivo. Descargas de divisas tipos de cambio públicos desde sobabear.com; no se envían datos personales.",
+      "pt-BR": "Os pares salvos permanecem neste dispositivo. A moeda baixa taxas de câmbio públicas de sobabear.com; nenhum dado pessoal é enviado.",
+      "ru": "Сохраненные пары остаются на этом устройстве. Валюта загружает публичные курсы обмена с сайта sobabear.com; никакие персональные данные не отправляются.",
+      "nl": "Opgeslagen paren blijven op dit apparaat staan. Valuta downloadt openbare wisselkoersen van sobabear.com; er worden geen persoonsgegevens verzonden.",
+      "ar": "تبقى الأزواج المحفوظة على هذا الجهاز. تنزيل العملات أسعار الصرف العامة من sobabear.com؛ لا يتم إرسال أي بيانات شخصية."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T10:42:53.216Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.units/1.1.2/package.zip",
-    "size": 39983,
-    "sha256": "c7039d3e7ab4742ca1399645ab404fbfd29d8de59039a8c15d43af46e092d704",
-    "unpackedSize": 81595,
+    "url": "apps/com.sobabear.units/1.1.3/package.zip",
+    "size": 44267,
+    "sha256": "0d14dd57c0e28e61d03e200601362a6de95d5135871957cd734c6c0deb960707",
+    "unpackedSize": 94601,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.units/1.1.2/web/index.html"
+  "webUrl": "apps/com.sobabear.units/1.1.3/web/index.html"
 }

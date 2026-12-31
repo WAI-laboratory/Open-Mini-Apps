@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.underrun",
   "slug": "underrun",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Underrun",
-    "ko": "언더런"
+    "ko": "언더런",
+    "ja": "アンダーラン",
+    "zh-Hans": "Underrun",
+    "zh-Hant": "Underrun",
+    "fr": "Underrun",
+    "es": "Underrun",
+    "pt-BR": "Underrun",
+    "ru": "Underrun",
+    "nl": "Underrun",
+    "ar": "Underrun"
   },
   "subtitle": {
     "en": "Twin-stick rescue shooter in three sectors",
-    "ko": "세 구역을 누비는 트윈스틱 구조 슈터"
+    "ko": "세 구역을 누비는 트윈스틱 구조 슈터",
+    "ja": "3 つのセクターのツインスティック レスキュー シューター",
+    "zh-Hans": "三个区域的双摇杆救援射击游戏",
+    "zh-Hant": "三個區域的雙搖桿救援射擊遊戲",
+    "fr": "Tireur de sauvetage à double stick dans trois secteurs",
+    "es": "Tirador de rescate con doble palo en tres sectores",
+    "pt-BR": "Atirador de resgate com bastão duplo em três setores",
+    "ru": "Спасательный шутер с двумя джойстиками в трех секторах",
+    "nl": "Twin-stick reddingsschieter in drie sectoren",
+    "ar": "مطلق النار الإنقاذ ثنائي العصا في ثلاثة قطاعات"
   },
   "description": {
     "en": "Reboot every offline system core across three sectors in this touch-ready port of Dominic Szablewski's MIT-licensed js13k classic. Move with the left thumb and aim and fire with the right, or use WASD/arrows and a mouse; dodge swarm units, destroy sentries, collect hull patches, and beat your best time and score. Everything runs offline on the device with no accounts or ads. The original game and music by Andreas Lösch are credited in the app.",
-    "ko": "Dominic Szablewski의 MIT 라이선스 js13k 고전을 터치 조작에 맞게 다시 만든 게임이에요. 세 구역에 걸친 오프라인 시스템 코어를 모두 재부팅하세요. 왼쪽 엄지로 이동하고 오른쪽 엄지로 조준·발사하거나 WASD/방향키와 마우스를 쓸 수 있어요. 군체를 피하고 센트리를 파괴하며 선체 수리 부품을 모아 최고 시간과 점수에 도전하세요. 계정이나 광고 없이 기기에서 오프라인으로 동작하며, 원작과 Andreas Lösch의 음악은 앱 안에 출처를 밝혀 두었어요."
+    "ko": "Dominic Szablewski의 MIT 라이선스 js13k 고전을 터치 조작에 맞게 다시 만든 게임이에요. 세 구역에 걸친 오프라인 시스템 코어를 모두 재부팅하세요. 왼쪽 엄지로 이동하고 오른쪽 엄지로 조준·발사하거나 WASD/방향키와 마우스를 쓸 수 있어요. 군체를 피하고 센트리를 파괴하며 선체 수리 부품을 모아 최고 시간과 점수에 도전하세요. 계정이나 광고 없이 기기에서 오프라인으로 동작하며, 원작과 Andreas Lösch의 음악은 앱 안에 출처를 밝혀 두었어요.",
+    "ja": "Dominic Szablewski の MIT ライセンスの js13k クラシックのタッチ対応ポートで、3 つのセクターにわたるすべてのオフライン システム コアを再起動します。左手の親指で移動し、右手で照準を合わせて発射するか、WASD/矢印とマウスを使用します。群れのユニットを避け、歩哨を破壊し、船体のパッチを収集し、ベストタイムとスコアを更新してください。アカウントや広告なしで、すべてがデバイス上でオフラインで実行されます。オリジナルのゲームと Andreas Lösch による音楽がアプリにクレジットされています。",
+    "zh-Hans": "在 Dominic Szablewski 的 MIT 许可的 js13k 经典游戏的触摸就绪移植版中，重新启动三个扇区中的每个离线系统核心。用左拇指移动，用右手瞄准并开火，或者使用 WASD/箭头和鼠标；躲避蜂群单位，摧毁哨兵，收集船体补丁，并打破你的最佳时间和得分。一切都在设备上离线运行，没有帐户或广告。应用程序中注明了 Andreas Lösch 的原创游戏和音乐。",
+    "zh-Hant": "在 Dominic Szablewski 的 MIT 許可的 js13k 經典遊戲的觸控就緒移植版中，重新啟動三個扇區中的每個離線系統核心。用左拇指移動，用右手瞄準並開火，或使用 WASD/箭頭和滑鼠；躲避蜂群單位，摧毀哨兵，收集船體補丁，並打破你的最佳時間和得分。一切都在設備上離線運行，沒有帳戶或廣告。應用程式中註明了 Andreas Lösch 的原創遊戲和音樂。",
+    "fr": "Redémarrez chaque cœur du système hors ligne sur trois secteurs dans ce portage tactile du classique js13k sous licence MIT de Dominic Szablewski. Déplacez-vous avec le pouce gauche et visez et tirez avec le droit, ou utilisez WASD/flèches et une souris ; évitez les unités en essaim, détruisez les sentinelles, récupérez des patchs de coque et battez votre meilleur temps et votre meilleur score. Tout fonctionne hors ligne sur l'appareil, sans compte ni publicité. Le jeu original et la musique d'Andreas Lösch sont crédités dans l'application.",
+    "es": "Reinicie cada núcleo del sistema fuera de línea en tres sectores en esta versión táctil del clásico js13k con licencia del MIT de Dominic Szablewski. Muévete con el pulgar izquierdo y apunta y dispara con el derecho, o usa WASD/flechas y un mouse; Esquiva unidades de enjambre, destruye centinelas, recoge parches de casco y supera tu mejor tiempo y puntuación. Todo se ejecuta sin conexión en el dispositivo, sin cuentas ni anuncios. En la aplicación se acreditan el juego original y la música de Andreas Lösch.",
+    "pt-BR": "Reinicie todos os núcleos do sistema offline em três setores nesta versão pronta para toque do clássico js13k licenciado pelo MIT de Dominic Szablewski. Mova-se com o polegar esquerdo e mire e atire com o direito, ou use WASD/setas e um mouse; desvie de unidades de enxame, destrua sentinelas, colete patches de casco e bata seu melhor tempo e pontuação. Tudo funciona offline no dispositivo, sem contas ou anúncios. O jogo original e a música de Andreas Lösch são creditados no aplicativo.",
+    "ru": "Перезагрузите каждое ядро ​​автономной системы в трех секторах в этом сенсорном порте классической версии js13k Доминика Шаблевски, лицензированной MIT. Двигайтесь левым большим пальцем, цельтесь и стреляйте правым или используйте WASD/стрелки и мышь; уклоняйтесь от отрядов роя, уничтожайте часовых, собирайте нашивки на корпусе и побивайте свое лучшее время и набирайте очки. На устройстве все работает в автономном режиме, без учетных записей и рекламы. В приложении указаны оригинальная игра и музыка Андреаса Лёша.",
+    "nl": "Start elke offline systeemkern in drie sectoren opnieuw op in deze aanraakklare port van Dominic Szablewski's MIT-gelicentieerde js13k-klassieker. Beweeg met de linkerduim en richt en vuur met de rechterduim, of gebruik WASD/pijlen en een muis; ontwijk zwermeenheden, vernietig schildwachten, verzamel romppatches en versla je beste tijd en score. Alles draait offline op het apparaat zonder accounts of advertenties. Het originele spel en de muziek van Andreas Lösch worden in de app vermeld.",
+    "ar": "أعد تشغيل كل نظام أساسي غير متصل بالإنترنت عبر ثلاثة قطاعات في هذا المنفذ الجاهز للمس من الإصدار js13k الكلاسيكي المرخص من معهد ماساتشوستس للتكنولوجيا (MIT). تحرك بالإبهام الأيسر وصوب وأطلق النار بالإبهام الأيمن، أو استخدم WASD/الأسهم والماوس؛ دودج وحدات السرب، ودمر الحراس، واجمع بقع الهيكل، وتغلب على أفضل وقت لديك وسجل. كل شيء يعمل دون اتصال بالإنترنت على الجهاز بدون حسابات أو إعلانات. يتم إضافة اللعبة الأصلية وموسيقى Andreas Lösch إلى التطبيق."
   },
   "releaseNotes": {
-    "en": "Portrait play now fills much more of the screen, with bigger, easier-to-read text and thumb sticks that sit below the action instead of covering it. Aim lines up with your touch, the field terminal is a single status line, the legend moved to the title and pause screens, and rotating your phone keeps your sector, score and time.",
-    "ko": "세로 화면에서 게임 영역이 훨씬 넓어지고 글씨가 더 크고 읽기 쉬워졌어요. 스틱은 플레이 화면을 가리지 않고 아래에 놓였고, 조준이 손가락 방향과 정확히 맞아요. 현장 터미널은 한 줄 상태 표시로 줄이고 범례는 타이틀과 일시정지 화면으로 옮겼으며, 화면을 회전해도 구역과 점수, 시간이 유지돼요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -48,7 +84,10 @@
     "터치 게임",
     "최고 기록"
   ],
-  "icon": { "symbol": "scope", "tint": "#F08A24" },
+  "icon": {
+    "symbol": "scope",
+    "tint": "#F08A24"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -61,7 +100,16 @@
     "collectsData": false,
     "summary": {
       "en": "Best score and time, checkpoint and sound preference are stored only on this device. The game makes no network requests and has no accounts, ads or tracking.",
-      "ko": "최고 점수와 시간, 체크포인트, 소리 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고, 추적도 없어요."
+      "ko": "최고 점수와 시간, 체크포인트, 소리 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고, 추적도 없어요.",
+      "ja": "ベストスコアとタイム、チェックポイント、サウンド設定はこのデバイスにのみ保存されます。ゲームはネットワーク リクエストを行わず、アカウント、広告、追跡もありません。",
+      "zh-Hans": "最佳成绩和时间、检查点和声音偏好仅存储在此设备上。该游戏不发出网络请求，也没有帐户、广告或跟踪。",
+      "zh-Hant": "最佳成績和時間、檢查點和聲音偏好僅儲存在此裝置上。該遊戲不發出網路請求，也沒有帳戶、廣告或追蹤。",
+      "fr": "Le meilleur score et le meilleur temps, le point de contrôle et les préférences sonores sont stockés uniquement sur cet appareil. Le jeu ne fait aucune demande de réseau et n'a aucun compte, publicité ou suivi.",
+      "es": "La mejor puntuación y tiempo, el punto de control y la preferencia de sonido se almacenan únicamente en este dispositivo. El juego no realiza solicitudes de red y no tiene cuentas, anuncios ni seguimiento.",
+      "pt-BR": "Melhor pontuação e tempo, ponto de verificação e preferência de som são armazenados apenas neste dispositivo. O jogo não faz solicitações de rede e não possui contas, anúncios ou rastreamento.",
+      "ru": "Лучший результат и время, контрольная точка и настройки звука сохраняются только на этом устройстве. Игра не отправляет сетевые запросы, не имеет учетных записей, рекламы и отслеживания.",
+      "nl": "Beste score en tijd, checkpoint en geluidsvoorkeur worden alleen op dit apparaat opgeslagen. De game doet geen netwerkverzoeken en heeft geen accounts, advertenties of tracking.",
+      "ar": "يتم تخزين أفضل النتائج والوقت ونقطة التفتيش وتفضيل الصوت على هذا الجهاز فقط. لا تقدم اللعبة أي طلبات للشبكة ولا تحتوي على حسابات أو إعلانات أو تتبع."
     }
   },
   "status": "published"

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.markdown",
+  "version": "1.0.1",
+  "entry": "index.html",
+  "runtime": 4,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "files.export"
+  ],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0",
+    "snapnote-ios": "8.14.2"
+  }
+}

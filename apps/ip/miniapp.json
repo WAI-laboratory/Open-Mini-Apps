@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.ip",
   "slug": "ip",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "IP & Subnet",
-    "ko": "IP·서브넷"
+    "ko": "IP·서브넷",
+    "ja": "IPとサブネット",
+    "zh-Hans": "IP & 子网",
+    "zh-Hant": "IP & 子網路",
+    "fr": "IP et sous-réseau",
+    "es": "IP y subred",
+    "pt-BR": "IP e sub-rede",
+    "ru": "IP и подсеть",
+    "nl": "IP & subnet",
+    "ar": "IP والشبكة الفرعية"
   },
   "subtitle": {
     "en": "IPv4, IPv6, CIDR and subnets",
-    "ko": "IPv4, IPv6, CIDR, 서브넷"
+    "ko": "IPv4, IPv6, CIDR, 서브넷",
+    "ja": "IPv4、IPv6、CIDR、およびサブネット",
+    "zh-Hans": "IPv4、IPv6、CIDR 和子网",
+    "zh-Hant": "IPv4、IPv6、CIDR 和子網路",
+    "fr": "IPv4, IPv6, CIDR et sous-réseaux",
+    "es": "IPv4, IPv6, CIDR y subredes",
+    "pt-BR": "IPv4, IPv6, CIDR e sub-redes",
+    "ru": "IPv4, IPv6, CIDR и подсети",
+    "nl": "IPv4, IPv6, CIDR en subnetten",
+    "ar": "IPv4، IPv6، CIDR والشبكات الفرعية"
   },
   "description": {
     "en": "Parse IPv4 and IPv6 addresses, compute networks, broadcast, usable ranges and host counts, split an IPv4 network into subnets, expand IPv6 forms, and generate a random /48 ULA prefix. No lookup or network request; everything works offline.",
-    "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요."
+    "ko": "IPv4·IPv6 주소를 분석해 네트워크, 브로드캐스트, 사용 가능 범위, 호스트 수를 계산하세요. IPv4 네트워크를 서브넷으로 나누고, IPv6 표기를 확장하며, 무작위 /48 ULA 프리픽스를 만들 수 있어요. 조회나 네트워크 요청 없이 오프라인에서 동작해요.",
+    "ja": "IPv4 および IPv6 アドレスを解析し、ネットワーク、ブロードキャスト、使用可能な範囲とホスト数を計算し、IPv4 ネットワークをサブネットに分割し、IPv6 形式を拡張し、ランダムな /48 ULA プレフィックスを生成します。ルックアップやネットワーク要求はありません。すべてがオフラインで動作します。",
+    "zh-Hans": "解析 IPv4 和 IPv6 地址、计算网络、广播、可用范围和主机计数，将 IPv4 网络拆分为子网，扩展 IPv6 形式，并生成随机 /48 ULA 前缀。没有查找或网络请求；一切都可以离线进行。",
+    "zh-Hant": "解析 IPv4 和 IPv6 位址、運算網路、廣播、可用範圍和主機計數，將 IPv4 網路拆分為子網，擴展 IPv6 形式，並產生隨機 /48 ULA 前綴。沒有查找或網路請求；一切都可以離線進行。",
+    "fr": "Analysez les adresses IPv4 et IPv6, calculez les réseaux, la diffusion, les plages utilisables et le nombre d'hôtes, divisez un réseau IPv4 en sous-réseaux, développez les formulaires IPv6 et générez un préfixe ULA /48 aléatoire. Aucune recherche ou demande de réseau ; tout fonctionne hors ligne.",
+    "es": "Analice direcciones IPv4 e IPv6, redes informáticas, transmisiones, rangos utilizables y recuentos de hosts, divida una red IPv4 en subredes, expanda formularios IPv6 y genere un prefijo ULA /48 aleatorio. Sin búsqueda ni solicitud de red; todo funciona sin conexión.",
+    "pt-BR": "Analise endereços IPv4 e IPv6, redes de computação, transmissão, intervalos utilizáveis ​​e contagens de hosts, divida uma rede IPv4 em sub-redes, expanda formulários IPv6 e gere um prefixo ULA /48 aleatório. Nenhuma pesquisa ou solicitação de rede; tudo funciona off-line.",
+    "ru": "Анализируйте адреса IPv4 и IPv6, вычислительные сети, широковещательную рассылку, используемые диапазоны и количество хостов, разделяйте сеть IPv4 на подсети, расширяйте формы IPv6 и генерируйте случайный префикс /48 ULA. Никакого поиска или сетевого запроса; все работает оффлайн.",
+    "nl": "IPv4- en IPv6-adressen parseren, netwerken berekenen, uitzenden, bruikbare bereiken en hostaantallen, een IPv4-netwerk opsplitsen in subnetten, IPv6-formulieren uitbreiden en een willekeurig /48 ULA-voorvoegsel genereren. Geen opzoek- of netwerkverzoek; alles werkt offline.",
+    "ar": "تحليل عناوين IPv4 وIPv6، وحساب الشبكات، والبث، والنطاقات القابلة للاستخدام، وعدد المضيفين، وتقسيم شبكة IPv4 إلى شبكات فرعية، وتوسيع نماذج IPv6، وإنشاء بادئة ULA /48 عشوائية. لا يوجد بحث أو طلب الشبكة؛ كل شيء يعمل دون اتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "A new illustrated icon for the web catalog.",
-    "ko": "웹 카탈로그 아이콘을 새로 디자인했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -48,7 +84,16 @@
     "collectsData": false,
     "summary": {
       "en": "Addresses stay on this device. No lookup, scan or network request is made.",
-      "ko": "주소는 이 기기에만 있어요. 조회·스캔·네트워크 요청을 하지 않아요."
+      "ko": "주소는 이 기기에만 있어요. 조회·스캔·네트워크 요청을 하지 않아요.",
+      "ja": "アドレスはこのデバイス上に残ります。ルックアップ、スキャン、ネットワーク要求は行われません。",
+      "zh-Hans": "地址保留在此设备上。不进行任何查找、扫描或网络请求。",
+      "zh-Hant": "地址保留在此設備上。不進行任何查找、掃描或網路請求。",
+      "fr": "Les adresses restent sur cet appareil. Aucune recherche, analyse ou demande de réseau n'est effectuée.",
+      "es": "Las direcciones permanecen en este dispositivo. No se realiza ninguna búsqueda, escaneo o solicitud de red.",
+      "pt-BR": "Os endereços permanecem neste dispositivo. Nenhuma pesquisa, varredura ou solicitação de rede é feita.",
+      "ru": "Адреса остаются на этом устройстве. Никакой поиск, сканирование или сетевой запрос не выполняются.",
+      "nl": "Adressen blijven op dit apparaat staan. Er wordt geen opzoek-, scan- of netwerkverzoek gedaan.",
+      "ar": "تبقى العناوين على هذا الجهاز. لم يتم إجراء أي بحث أو مسح أو طلب شبكة."
     }
   },
   "status": "published"

@@ -2,19 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.seedcity",
   "slug": "seed-city",
-  "version": "1.0.2",
-  "name": { "en": "Seed City", "ko": "시드 시티" },
+  "version": "1.0.3",
+  "name": {
+    "en": "Seed City",
+    "ko": "시드 시티",
+    "ja": "シードシティ",
+    "zh-Hans": "种子城",
+    "zh-Hant": "種子城",
+    "fr": "Seed City",
+    "es": "Seed City",
+    "pt-BR": "Seed City",
+    "ru": "Сид-Сити",
+    "nl": "Seed City",
+    "ar": "Seed City"
+  },
   "subtitle": {
     "en": "Any word grows a tiny 3D city",
-    "ko": "단어 하나로 자라나는 작은 3D 도시"
+    "ko": "단어 하나로 자라나는 작은 3D 도시",
+    "ja": "あらゆる言葉が小さな 3D 都市を成長させます",
+    "zh-Hans": "任何词语都会生长出一座微型 3D 城市",
+    "zh-Hant": "任何字詞都會生長出微型 3D 城市",
+    "fr": "N'importe quel mot fait grandir une petite ville en 3D",
+    "es": "Cualquier palabra hace crecer una pequeña ciudad en 3D.",
+    "pt-BR": "Qualquer palavra faz crescer uma pequena cidade em 3D",
+    "ru": "Из любого слова вырастает крошечный 3D-город.",
+    "nl": "Met elk woord ontstaat een kleine 3D-stad",
+    "ar": "أي كلمة تنمو مدينة صغيرة ثلاثية الأبعاد"
   },
   "description": {
     "en": "Type any word and watch a tiny procedural city rise from it. The word picks the sky, the river, the park blocks, the skyline and a landmark tower, all drawn in real time with a small built-in 3D renderer. Drag to orbit, pinch or scroll to zoom, tap Today for the shared daily city, or Shuffle for a surprise. Share the seed as a link so a friend opens the exact same city, or save a photo of it. Works fully offline on this device with no account, ads or tracking.",
-    "ko": "아무 단어나 입력하면 그 단어에서 작은 도시가 자라나요. 단어가 하늘과 강, 공원 블록, 스카이라인, 랜드마크 타워까지 모두 정해 주고, 내장된 작은 3D 렌더러가 실시간으로 그려요. 드래그해 둘러보고 핀치나 스크롤로 확대·축소하며, 오늘의 도시를 열거나 섞기로 새로운 도시를 만나 보세요. 시드를 링크로 공유하면 친구도 똑같은 도시를 열 수 있고, 사진으로 저장할 수도 있어요. 계정과 광고, 추적 없이 이 기기에서 완전히 오프라인으로 동작해요."
+    "ko": "아무 단어나 입력하면 그 단어에서 작은 도시가 자라나요. 단어가 하늘과 강, 공원 블록, 스카이라인, 랜드마크 타워까지 모두 정해 주고, 내장된 작은 3D 렌더러가 실시간으로 그려요. 드래그해 둘러보고 핀치나 스크롤로 확대·축소하며, 오늘의 도시를 열거나 섞기로 새로운 도시를 만나 보세요. 시드를 링크로 공유하면 친구도 똑같은 도시를 열 수 있고, 사진으로 저장할 수도 있어요. 계정과 광고, 추적 없이 이 기기에서 완전히 오프라인으로 동작해요.",
+    "ja": "任意の単語を入力すると、そこから小さな手続き型の都市が立ち上がるのを観察します。この単語は、空、川、公園ブロック、地平線、ランドマーク タワーを選択し、これらはすべて小型の内蔵 3D レンダラーでリアルタイムに描画されます。ドラッグして周回させたり、ピンチまたはスクロールしてズームしたり、「今日」をタップして毎日の都市を共有したり、シャッフルしてサプライズをしたりできます。シードをリンクとして共有すると、友人がまったく同じ都市を開いたり、写真を保存したりできます。このデバイスではアカウント、広告、追跡なしで完全にオフラインで動作します。",
+    "zh-Hans": "输入任何单词，然后观看一座小型程序城市从中升起。这个词选取了天空、河流、公园街区、天际线和地标塔，所有这些都是通过小型内置 3D 渲染器实时绘制的。拖动进行轨道旋转、捏合或滚动进行缩放、点按“今天”以共享每日城市，或者点按“随机播放”以获取惊喜。将种子作为链接分享，以便朋友打开完全相同的城市，或保存它的照片。在此设备上完全离线工作，没有帐户、广告或跟踪。",
+    "zh-Hant": "輸入任何單字，然後觀看一座小型程式城市從中升起。這個詞選取了天空、河流、公園街區、天際線和地標塔，所有這些都是透過小型內建 3D 渲染器即時繪製的。拖曳進行軌道旋轉、捏合或滾動進行縮放、點擊「今天」以共享每日城市，或點擊「隨機播放」以獲取驚喜。將種子作為連結分享，以便朋友打開完全相同的城市，或保存它的照片。在此設備上完全離線工作，沒有帳戶、廣告或追蹤。",
+    "fr": "Tapez n’importe quel mot et regardez une petite ville procédurale en sortir. Le mot désigne le ciel, la rivière, les pâtés de maisons du parc, la ligne d'horizon et une tour emblématique, le tout dessiné en temps réel avec un petit moteur de rendu 3D intégré. Faites glisser pour orbiter, pincez ou faites défiler pour zoomer, appuyez sur Aujourd'hui pour la ville quotidienne partagée ou sur Mélanger pour une surprise. Partagez la graine sous forme de lien pour qu'un ami ouvre exactement la même ville, ou enregistrez-en une photo. Fonctionne entièrement hors ligne sur cet appareil, sans compte, sans publicité ni suivi.",
+    "es": "Escriba cualquier palabra y observe cómo surge de ella una pequeña ciudad procesal. La palabra elige el cielo, el río, los bloques del parque, el horizonte y una torre emblemática, todo ello dibujado en tiempo real con un pequeño renderizador 3D incorporado. Arrastra para orbitar, pellizca o desplázate para hacer zoom, toca Hoy para ver la ciudad diaria compartida o Mezclar para ver una sorpresa. Comparte la semilla como un enlace para que un amigo abra exactamente la misma ciudad o guarda una foto de ella. Funciona completamente sin conexión en este dispositivo sin cuenta, anuncios ni seguimiento.",
+    "pt-BR": "Digite qualquer palavra e observe uma pequena cidade processual surgir dela. A palavra escolhe o céu, o rio, os quarteirões do parque, o horizonte e uma torre de referência, todos desenhados em tempo real com um pequeno renderizador 3D integrado. Arraste para orbitar, aperte ou role para ampliar, toque em Hoje para a cidade diária compartilhada ou em Aleatório para uma surpresa. Compartilhe a semente como um link para que um amigo abra exatamente a mesma cidade ou salve uma foto dela. Funciona totalmente offline neste dispositivo, sem conta, anúncios ou rastreamento.",
+    "ru": "Введите любое слово и наблюдайте, как из него вырастает крошечный процедурный город. Слово выбирает небо, реку, парковые кварталы, линию горизонта и башню, нарисованную в реальном времени с помощью небольшого встроенного 3D-рендерера. Перетащите на орбиту, сведите пальцы или прокрутите, чтобы увеличить масштаб, нажмите «Сегодня», чтобы просмотреть общий город дня, или «Перемешать», чтобы увидеть сюрприз. Поделитесь исходным кодом в виде ссылки, чтобы друг открыл тот же город, или сохраните его фотографию. На этом устройстве работает полностью в автономном режиме, без учетной записи, рекламы и отслеживания.",
+    "nl": "Typ een willekeurig woord en zie hoe een kleine procedurele stad eruit oprijst. Het woord kiest de lucht, de rivier, de parkblokken, de skyline en een monumentale toren, allemaal in realtime getekend met een kleine ingebouwde 3D-renderer. Sleep in een baan om de aarde, knijp of scroll om te zoomen, tik op Vandaag voor de gedeelde dagelijkse stad of op Shuffle voor een verrassing. Deel het zaad als link zodat een vriend exact dezelfde stad opent, of sla er een foto van op. Werkt volledig offline op dit apparaat zonder account, advertenties of tracking.",
+    "ar": "اكتب أي كلمة وشاهد مدينة إجرائية صغيرة تنهض منها. تختار الكلمة السماء، والنهر، ومباني المنتزه، والأفق، والبرج التاريخي، وكلها مرسومة في الوقت الفعلي باستخدام جهاز عرض ثلاثي الأبعاد صغير مدمج. اسحب إلى المدار، أو قم بضم إصبعيك أو قم بالتمرير للتكبير/التصغير، ثم اضغط على اليوم لعرض المدينة اليومية المشتركة، أو قم بالتبديل العشوائي للحصول على مفاجأة. شارك البذرة كرابط حتى يفتح أحد الأصدقاء نفس المدينة بالضبط، أو احفظ صورة لها. يعمل بشكل كامل دون اتصال بالإنترنت على هذا الجهاز بدون أي حساب أو إعلانات أو تتبع."
   },
   "releaseNotes": {
-    "en": "Added a visible seed-word label and an auto-rotate pause/resume control that stops on focus, restored pinch zoom, busy states for share and save, 3-second toasts and a compact landscape layout.",
-    "ko": "보이는 시드 단어 라벨과 포커스 시 멈추는 자동 회전 일시정지/재개 버튼, 핀치 줌 허용, 공유·저장 처리 상태, 3초 토스트, 가로 화면용 컴팩트 레이아웃을 적용했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -45,22 +84,44 @@
     "오프라인",
     "광고 없음"
   ],
-  "icon": { "symbol": "building.2.fill", "tint": "#0EA5A4" },
+  "icon": {
+    "symbol": "building.2.fill",
+    "tint": "#0EA5A4"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
   "runtime": 6,
-  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
   "minimumHostVersion": "8.16.0",
-  "hostVersions": { "openminiapp-android": "1.5.0" },
+  "hostVersions": {
+    "openminiapp-android": "1.5.0"
+  },
   "network": [],
-  "permissions": ["launch.context", "share.appLink", "share.compose", "files.export"],
+  "permissions": [
+    "launch.context",
+    "share.appLink",
+    "share.compose",
+    "files.export"
+  ],
   "ageRating": "4+",
   "privacy": {
     "collectsData": false,
     "summary": {
       "en": "City seeds, photos and shared links are generated on this device. A shared link contains only the public seed word you chose to share and opens the system share sheet or save dialog first; nothing is uploaded. The app makes no network requests and has no accounts, tracking or ads.",
-      "ko": "도시 시드와 사진, 공유 링크는 모두 이 기기에서 만들어져요. 공유 링크에는 직접 공유하기로 한 공개 시드 단어만 담기고, 시스템 공유 시트나 저장 창을 거쳐요. 어디로도 업로드되지 않으며 네트워크 요청, 계정, 추적, 광고가 없어요."
+      "ko": "도시 시드와 사진, 공유 링크는 모두 이 기기에서 만들어져요. 공유 링크에는 직접 공유하기로 한 공개 시드 단어만 담기고, 시스템 공유 시트나 저장 창을 거쳐요. 어디로도 업로드되지 않으며 네트워크 요청, 계정, 추적, 광고가 없어요.",
+      "ja": "都市のシード、写真、共有リンクはこのデバイス上で生成されます。共有リンクには、共有することを選択したパブリック シード ワードのみが含まれており、最初にシステム共有シートまたは保存ダイアログが開きます。何もアップロードされていません。このアプリはネットワーク リクエストを行わず、アカウント、追跡、広告もありません。",
+      "zh-Hans": "城市种子、照片和共享链接均在此设备上生成。共享链接仅包含您选择共享的公共种子词，并首先打开系统共享表或保存对话框；没有上传任何内容。该应用程序不发出网络请求，也没有帐户、跟踪或广告。",
+      "zh-Hant": "城市種子、照片和共享連結均在此裝置上產生。共享連結僅包含您選擇共享的公共種子詞，並首先開啟系統共享表或儲存對話方塊；沒有上傳任何內容。該應用程式不發出網路請求，也沒有帳戶、追蹤或廣告。",
+      "fr": "Des graines de ville, des photos et des liens partagés sont générés sur cet appareil. Un lien partagé contient uniquement le mot de départ public que vous avez choisi de partager et ouvre d'abord la feuille de partage système ou la boîte de dialogue d'enregistrement ; rien n'est téléchargé. L'application ne fait aucune demande de réseau et n'a aucun compte, suivi ou publicité.",
+      "es": "En este dispositivo se generan semillas de ciudades, fotos y enlaces compartidos. Un enlace compartido contiene solo la palabra inicial pública que eligió compartir y abre primero la hoja para compartir del sistema o el cuadro de diálogo para guardar; no se sube nada. La aplicación no realiza solicitudes de red y no tiene cuentas, seguimiento ni anuncios.",
+      "pt-BR": "Sementes de cidades, fotos e links compartilhados são gerados neste dispositivo. Um link compartilhado contém apenas a palavra inicial pública que você escolheu compartilhar e abre primeiro a planilha de compartilhamento do sistema ou salva a caixa de diálogo; nada é carregado. O aplicativo não faz solicitações de rede e não possui contas, rastreamento ou anúncios.",
+      "ru": "На этом устройстве генерируются семена городов, фотографии и общие ссылки. Общая ссылка содержит только общедоступное исходное слово, которое вы выбрали для совместного использования, и сначала открывает системный лист общего доступа или диалоговое окно сохранения; ничего не загружается. Приложение не отправляет сетевые запросы и не имеет учетных записей, отслеживания или рекламы.",
+      "nl": "Op dit apparaat worden stadszaden, foto's en gedeelde links gegenereerd. Een gedeelde link bevat alleen het openbare startwoord dat u wilt delen en opent eerst het systeemdeelblad of de opslagdialoog; er wordt niets geüpload. De app doet geen netwerkverzoeken en heeft geen accounts, tracking of advertenties.",
+      "ar": "يتم إنشاء بذور المدينة والصور والروابط المشتركة على هذا الجهاز. يحتوي الرابط المشترك فقط على الكلمة الأولية العامة التي اخترت مشاركتها ويفتح ورقة مشاركة النظام أو مربع حوار الحفظ أولاً؛ لم يتم تحميل أي شيء. لا يقدم التطبيق أي طلبات للشبكة ولا يحتوي على حسابات أو تتبع أو إعلانات."
     }
   },
   "status": "published"

@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.pocketbeat",
   "slug": "pocket-beat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Pocket Beat",
-    "ko": "포켓 비트"
+    "ko": "포켓 비트",
+    "ja": "ポケットビート",
+    "zh-Hans": "口袋节拍",
+    "zh-Hant": "口袋節拍",
+    "fr": "Pocket Beat",
+    "es": "Ritmo de bolsillo",
+    "pt-BR": "Ritmo de bolso",
+    "ru": "Карманный бит",
+    "nl": "Pocket Beat",
+    "ar": "Pocket Beat"
   },
   "subtitle": {
     "en": "A 16-step drum machine in your pocket",
-    "ko": "주머니 속 16스텝 드럼 머신"
+    "ko": "주머니 속 16스텝 드럼 머신",
+    "ja": "16 ステップのドラムマシンをポケットに",
+    "zh-Hans": "口袋里的 16 步鼓机",
+    "zh-Hant": "口袋裡的 16 步鼓機",
+    "fr": "Une boîte à rythmes en 16 étapes dans votre poche",
+    "es": "Una caja de ritmos de 16 pasos en tu bolsillo",
+    "pt-BR": "Uma bateria eletrônica de 16 passos no seu bolso",
+    "ru": "16-ступенчатая драм-машина в вашем кармане",
+    "nl": "Een 16-staps drummachine in je zak",
+    "ar": "آلة طبول ذات 16 خطوة في جيبك"
   },
   "description": {
     "en": "A tiny beat maker for anyone who taps on tables: switch on a kick, snare, hi-hat and bleep arpeggio, tap steps to build a loop, nudge the tempo and swing, and roll for a surprise pattern. Every sound is synthesized on the device, so it works offline with no samples, ads or account, and the screen stays awake while your loop plays.",
-    "ko": "책상을 두드리며 리듬을 타는 사람을 위한 작은 비트 메이커입니다. 킥·스네어·하이햇·블립 아르페지오를 켜고 스텝을 눌러 루프를 만들고, 템포와 스윙을 조절하고, 랜덤 버튼으로 뜻밖의 패턴을 뽑아 보세요. 모든 소리는 기기에서 합성되므로 샘플·광고·계정 없이 오프라인으로 동작하고, 루프가 도는 동안 화면이 꺼지지 않습니다."
+    "ko": "책상을 두드리며 리듬을 타는 사람을 위한 작은 비트 메이커입니다. 킥·스네어·하이햇·블립 아르페지오를 켜고 스텝을 눌러 루프를 만들고, 템포와 스윙을 조절하고, 랜덤 버튼으로 뜻밖의 패턴을 뽑아 보세요. 모든 소리는 기기에서 합성되므로 샘플·광고·계정 없이 오프라인으로 동작하고, 루프가 도는 동안 화면이 꺼지지 않습니다.",
+    "ja": "テーブルをタップする人なら誰でも使える小さなビート メーカーです。キック、スネア、ハイハット、ブザー音のアルペジオをオンにし、ステップをタップしてループを構築し、テンポとスウィングを調整し、ロールして驚きのパターンを作ります。すべてのサウンドはデバイス上で合成されるため、サンプル、広告、アカウントなしでオフラインで動作し、ループの再生中も画面は起動したままになります。",
+    "zh-Hans": "一款适合敲击桌子的人的小型节拍制作器：打开底鼓、军鼓、踩镲和哔声琶音，敲击音阶来构建循环，微调节奏和摇摆，然后滚动以获得令人惊讶的模式。每个声音都是在设备上合成的，因此它可以离线工作，没有样本、广告或帐户，并且在循环播放时屏幕保持唤醒状态。",
+    "zh-Hant": "適合敲擊桌子的人的小型節拍製作器：打開底鼓、軍鼓、踩鈸和嗶聲琶音，敲擊音階來構建循環，微調節奏和搖擺，然後滾動以獲得令人驚訝的模式。每個聲音都是在設備上合成的，因此它可以離線工作，沒有樣本、廣告或帳戶，並且在循環播放時螢幕保持喚醒狀態。",
+    "fr": "Un petit créateur de rythmes pour tous ceux qui tapent sur les tables : activez un arpège de grosse caisse, de caisse claire, de charleston et de bip, appuyez sur des pas pour créer une boucle, poussez le tempo et le swing, et roulez pour un motif surprise. Chaque son est synthétisé sur l'appareil, il fonctionne donc hors ligne, sans échantillons, publicités ou compte, et l'écran reste éveillé pendant la lecture de votre boucle.",
+    "es": "Un pequeño creador de ritmos para cualquiera que toque las mesas: active un arpegio de bombo, caja, charles y pitidos, toque pasos para crear un bucle, impulse el tempo y el swing, y avance para obtener un patrón sorpresa. Cada sonido se sintetiza en el dispositivo, por lo que funciona sin conexión, sin muestras, anuncios ni cuentas, y la pantalla permanece activa mientras se reproduce el bucle.",
+    "pt-BR": "Um pequeno criador de batidas para quem toca nas mesas: ative um bumbo, uma caixa, um chimbal e um arpejo de bipe, toque em etapas para criar um loop, ajuste o andamento e o swing e role para obter um padrão surpresa. Cada som é sintetizado no dispositivo, por isso funciona offline sem amostras, anúncios ou conta, e a tela permanece ativa enquanto o loop é reproduzido.",
+    "ru": "Крошечный бит-мейкер для всех, кто стучит по столам: включите бочку, малый барабан, хай-хэт и звуковой сигнал арпеджио, нажимайте шаги, чтобы создать петлю, подталкивайте темп и качайте, а также катайтесь, чтобы получить неожиданный рисунок. Каждый звук синтезируется на устройстве, поэтому он работает в автономном режиме, без семплов, рекламы и учетной записи, а экран не активен во время воспроизведения вашего цикла.",
+    "nl": "Een kleine beatmaker voor iedereen die op tafels tikt: schakel een kick-, snare-, hi-hat- en pieparpeggio in, tik op stappen om een ​​loop te bouwen, verhoog het tempo en de swing, en rol voor een verrassingspatroon. Elk geluid wordt op het apparaat gesynthetiseerd, dus het werkt offline zonder samples, advertenties of account, en het scherm blijft wakker terwijl je loop wordt afgespeeld.",
+    "ar": "صانع إيقاعات صغير لأي شخص ينقر على الطاولات: قم بتشغيل الركلة، والفخ، والهاي هات، والصوت التتابعي، وانقر على الخطوات لبناء حلقة، ودفع الإيقاع والتأرجح، والتدحرج للحصول على نمط مفاجئ. يتم تركيب كل صوت على الجهاز، بحيث يعمل دون الاتصال بالإنترنت بدون عينات أو إعلانات أو حساب، وتظل الشاشة نشطة أثناء تشغيل الحلقة."
   },
   "releaseNotes": {
-    "en": "Usability pass: undo for pattern edits, a clearer beat-grouped grid with larger steps, a hint when Play is pressed on an empty pattern, labeled tempo and swing controls, and a layout that fits small phones and desktop screens.",
-    "ko": "사용성 개선: 패턴 편집을 되돌릴 수 있고, 박마다 묶인 더 큰 스텝 격자와 빈 패턴에서 재생을 누를 때의 안내, 템포·스윙 라벨을 갖췄어요. 작은 폰과 넓은 화면에서도 한 화면에 들어오게 다듬었어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -64,7 +100,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your pattern and settings stay on this device. The app makes no network requests.",
-      "ko": "패턴과 설정은 이 기기에만 저장됩니다. 앱은 네트워크를 쓰지 않아요."
+      "ko": "패턴과 설정은 이 기기에만 저장됩니다. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "パターンと設定はこのデバイスに残ります。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的图案和设置保留在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您的圖案和設定保留在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Votre modèle et vos paramètres restent sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Tu patrón y configuración permanecen en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seu padrão e configurações permanecem neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваш рисунок и настройки останутся на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je patroon en instellingen blijven op dit apparaat staan. De app doet geen netwerkverzoeken.",
+      "ar": "يبقى النمط والإعدادات الخاصة بك على هذا الجهاز. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published"

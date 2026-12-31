@@ -96,15 +96,35 @@ if (typeof document !== 'undefined' && host.inSnapnote) {
 }
 
 /**
- * Picks the closest locale in `tables` (exact, then language, then English)
- * and returns t(key, vars). Missing keys fall back to English, then the key.
+ * Picks the closest locale in `tables` (exact, then language/script, then
+ * English) and returns t(key, vars). Missing keys fall back to English, then
+ * the key. Chinese keeps its script (Simplified vs Traditional) and any
+ * Portuguese locale uses the Brazilian table.
  * @param {Record<string, Record<string, string>>} tables
  * @param {string} [locale]
  */
 export function createI18n(tables, locale = host.locale) {
-  const wanted = String(locale || 'en');
-  const language = wanted.split(/[-_]/)[0];
-  const code = tables[wanted] ? wanted : Object.keys(tables).find((key) => key.split('-')[0] === language) || 'en';
+  const wanted = String(locale || 'en').replace(/_/g, '-');
+  const lower = wanted.toLowerCase();
+  const keys = Object.keys(tables || {});
+  const exact = keys.find((key) => key.toLowerCase() === lower);
+  let code = exact;
+  if (!code) {
+    const parts = lower.split('-');
+    const language = parts[0];
+    if (language === 'zh') {
+      const hant = parts.some((part) => part === 'hant' || part === 'tw' || part === 'hk' || part === 'mo');
+      code = keys.find((key) => key.toLowerCase() === (hant ? 'zh-hant' : 'zh-hans'));
+    } else if (language === 'pt') {
+      code = keys.find((key) => key.toLowerCase() === 'pt-br');
+    }
+    if (!code) code = keys.find((key) => key.split('-')[0].toLowerCase() === language);
+    if (!code) {
+      const script = parts.find((part) => /^[a-z]{4}$/.test(part));
+      if (script) code = keys.find((key) => key.toLowerCase().split('-').includes(script));
+    }
+  }
+  code = code || (tables && tables.en ? 'en' : keys[0]) || 'en';
   const table = tables[code] || {};
   const fallback = tables.en || {};
   const t = (key, vars) => {
@@ -112,8 +132,13 @@ export function createI18n(tables, locale = host.locale) {
     if (!vars) return template;
     return template.replace(/\{(\w+)\}/g, (_, name) => (vars[name] === undefined ? `{${name}}` : String(vars[name])));
   };
-  t.locale = code === 'en' && language !== 'en' ? 'en' : code;
-  t.dir = ['ar', 'he', 'fa', 'ur'].includes(language) && code === language ? 'rtl' : 'ltr';
+  const language = code.split('-')[0].toLowerCase();
+  t.locale = code;
+  t.dir = ['ar', 'he', 'fa', 'ur'].includes(language) ? 'rtl' : 'ltr';
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = t.locale;
+    document.documentElement.dir = t.dir;
+  }
   return t;
 }
 

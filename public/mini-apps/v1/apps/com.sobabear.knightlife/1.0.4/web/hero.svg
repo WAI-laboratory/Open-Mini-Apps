@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+  <style>
+    .gear { display:none }
+    .gear:target { display:inline }
+  </style>
+  <ellipse cx="56" cy="129" rx="46" ry="7" fill="#202637" opacity=".52"/>
+  <g stroke="#302336" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#a23c37" d="M51 67Q30 91 12 89l7 9-15 14 22-1 9 6 22-10z"/>
+    <path fill="#543641" d="m39 99-3 25-5 5h22l3-19h7l1 19h23l-7-7-3-23z"/>
+    <path fill="#b16b45" d="m44 67-13 37 16 5 9-4 17 4 11-5-11-36z"/>
+    <path fill="#f8b679" d="m42 41 40-9v22q0 18-23 18L38 61z"/>
+    <path fill="#603643" d="M34 61Q18 48 29 29l-5-6 16-2 2-9 10 4 19-7-1 8q23-1 20 21l-11-3-4 5-12-7-5 10-3-5-11 12v12z"/>
+    <path stroke="#a6583f" stroke-width="4" fill="none" d="M34 36q7-11 16-11m7-3 9-1"/>
+    <path d="M58 49v5m17-7v5" stroke-width="5"/>
+    <path d="M62 61q5 2 8-1" stroke-width="2" fill="none"/>
+    <path fill="#ffc07e" d="M41 60q-13-1-9-10 4-6 10 0"/>
+    <path fill="#653b34" d="m35 89 45 2v8l-48-3z"/>
+    <path fill="#ffce66" d="M56 89h10v10H56z"/>
+    <path fill="#e94a39" d="M38 60q18 12 41 5l-4 11-17 6-21-9z"/>
+    <path fill="#7d4937" d="M38 72Q21 78 25 95l13 3 7-17"/>
+    <path fill="#fcbd7a" d="M26 94q-5 11 8 11l4-8zM77 78l10 1q11-5 10 6l-19 5z"/>
+    <g class="gear" id="road">
+      <path fill="#896048" d="m88 85 1-15 14-5 7 6-4 14z"/>
+      <path fill="#edaa48" d="M81 77h33l-6 11H88z"/>
+      <path fill="#ffdc6a" d="M96 53a7 7 0 1 0 .1 0"/>
+      <path fill="#f9cd7d" d="m41 83 8 2-1 6-9-2z"/>
+    </g>
+    <g class="gear" id="work">
+      <path fill="#f1bf55" d="m13 38 18-8 7-12 34-1 10 11 19 4-7 7-58 5z"/>
+      <path fill="#b95032" d="m31 30 50-4 2 6-53 5z"/>
+      <path d="m92 115 11-86" stroke="#683f27" stroke-width="6"/>
+      <path fill="#c7d4db" d="m89 22 25 2-2 14-25-2z"/>
+      <path fill="#ad623d" d="M87 78h13v11H87z"/>
+    </g>
+    <g class="gear" id="guard">
+      <path fill="#d63239" d="M52 19Q39-7 12 13l3 5-10 10q26-8 38-1z"/>
+      <path fill="#9eb4ce" d="M29 50Q19 15 54 14q35-2 37 25l-47 5v17H30z"/>
+      <path fill="#e8f2ff" d="M48 44q-5-18 6-30h8l3 28z"/>
+      <path fill="#ffd469" d="m75 24 5 7-3 5-6-5z"/>
+      <path fill="#a5bad2" d="M48 77l13 5 15-7 5 24-21 8-16-8z"/>
+      <path fill="#d0ebfa" d="m92 80 6-44 10-9 5 12-14 42z"/>
+      <path fill="#ffc449" d="m82 71 29 5-3 6-27-4z"/>
+      <path fill="#2464a0" stroke="#ffd276" stroke-width="5" d="m12 81 22-8 19 10-3 22-18 15-17-16z"/>
+      <path fill="#ffe38c" stroke="none" d="m32 82 4 10 10 4-10 4-4 11-4-11-10-4 10-4z"/>
+    </g>
+    <g class="gear" id="mage">
+      <path fill="#7749b5" d="M8 42 30 31 44 5l29 7-12 4 19 11 20 9zM41 78l12 1-3 35-27-3z"/>
+      <path stroke="#ffc669" stroke-width="6" d="m97 116 4-64"/>
+      <path fill="#76ffff" d="m101 28 12 14-12 15-10-15z"/>
+    </g>
+  </g>
+</svg>

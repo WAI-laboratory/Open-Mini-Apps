@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Atlantis">
+  <defs>
+    <linearGradient id="at-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f5fb8"/>
+      <stop offset="1" stop-color="#63c9e8"/>
+    </linearGradient>
+    <radialGradient id="at-glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#e8fcff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#e8fcff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="27" fill="url(#at-sky)"/>
+  <circle cx="88" cy="30" r="10" fill="#fff3c4" opacity=".9"/>
+  <circle cx="60" cy="58" r="36" fill="url(#at-glow)"/>
+  <ellipse cx="60" cy="88" rx="46" ry="15" fill="#1a9fb6"/>
+  <ellipse cx="60" cy="88" rx="33" ry="10" fill="#7fe2dc"/>
+  <ellipse cx="60" cy="88" rx="21" ry="6.2" fill="#f2ead6"/>
+  <g>
+    <path d="M38 86 Q51 77 56 64 Q46 74 38 86 Z" fill="#e6fffb"/>
+    <path d="M82 86 Q69 77 64 64 Q74 74 82 86 Z" fill="#e6fffb"/>
+    <path d="M60 36 L69 58 L60 80 L51 58 Z" fill="#c9f6fa"/>
+    <path d="M60 36 L60 80 L51 58 Z" fill="#7fdfee"/>
+    <path d="M60 36 L69 58 L60 80 Z" fill="#f2feff" opacity=".65"/>
+  </g>
+  <circle cx="57" cy="50" r="2.2" fill="#ffffff"/>
+</svg>

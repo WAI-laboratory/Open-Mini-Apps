@@ -2,19 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.huolong",
   "slug": "huolong",
-  "version": "1.0.0",
-  "name": { "en": "Huolong", "ko": "화룡" },
+  "version": "1.0.1",
+  "name": {
+    "en": "Huolong",
+    "ko": "화룡",
+    "ja": "火龍",
+    "zh-Hans": "火龙",
+    "zh-Hant": "火龍",
+    "fr": "Huolong",
+    "es": "huolong",
+    "pt-BR": "Huolong",
+    "ru": "Хуолун",
+    "nl": "Huolong",
+    "ar": "هوولونغ"
+  },
   "subtitle": {
     "en": "Ink becomes watercolor under a fire dragon",
-    "ko": "먹을 그리면 불용이 수채화로 물들여요"
+    "ko": "먹을 그리면 불용이 수채화로 물들여요",
+    "ja": "火竜の下ではインクが水彩になる",
+    "zh-Hans": "水墨在火龙下变成水彩",
+    "zh-Hant": "水墨在火龍下變成水彩",
+    "fr": "L'encre devient aquarelle sous un dragon de feu",
+    "es": "La tinta se convierte en acuarela bajo un dragón de fuego",
+    "pt-BR": "A tinta vira aquarela sob um dragão de fogo",
+    "ru": "Чернила становятся акварелью под огненным драконом",
+    "nl": "Inkt wordt aquarel onder een vuurdraak",
+    "ar": "يصبح الحبر ألوانًا مائية تحت تنين النار"
   },
   "description": {
     "en": "A quiet ink-and-watercolor toy: drag a finger to paint black brush strokes on warm rice paper, then watch a small fire dragon sweep across the page. Where it passes, the ink dissolves into spreading watercolor blooms that dry into soft washes. Pick a color mood (Ember, Blossom, Tide or Autumn), call the dragon with Summon, or wipe the paper with Clear. Everything is drawn live on this device with no assets, accounts, ads or network.",
-    "ko": "조용한 먹과 수채화 놀이입니다. 손가락으로 따뜻한 화선지 위에 검은 먹 선을 그리면 작은 불용이 페이지를 가로질러 날아와요. 용이 지나간 자리에서 먹이 풀리며 번지는 수채화 물감으로 바뀌고, 천천히 마르며 부드러운 색면으로 남습니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기를 고르고, 부르기로 용을 재촉하거나 지우기로 종이를 비울 수 있어요. 에셋·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다."
+    "ko": "조용한 먹과 수채화 놀이입니다. 손가락으로 따뜻한 화선지 위에 검은 먹 선을 그리면 작은 불용이 페이지를 가로질러 날아와요. 용이 지나간 자리에서 먹이 풀리며 번지는 수채화 물감으로 바뀌고, 천천히 마르며 부드러운 색면으로 남습니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기를 고르고, 부르기로 용을 재촉하거나 지우기로 종이를 비울 수 있어요. 에셋·계정·광고·네트워크 없이 이 기기에서 실시간으로 그려집니다.",
+    "ja": "静かなインクと水彩のおもちゃ: 指をドラッグして温かいライスペーパーに黒いブラシ ストロークを描き、小さな火のドラゴンがページを横切るのを眺めます。インクが通過すると、インクが溶けて水彩の花が広がり、乾燥すると柔らかいウォッシュになります。色の気分（エンバー、ブロッサム、タイド、オータム）を選択し、召喚でドラゴンを呼び出すか、クリアで紙を拭きます。アセット、アカウント、広告、ネットワークを使用せずに、すべてがこのデバイス上でライブで描画されます。",
+    "zh-Hans": "安静的水墨玩具：拖动手指在温暖的宣纸上画出黑色的笔触，然后看着一条小火龙扫过页面。在它经过的地方，墨水溶解成蔓延的水彩花朵，干燥后变成柔软的水洗。选择一种颜色心情（余烬、花朵、潮汐或秋天），用召唤召唤龙，或用透明擦拭纸。一切都是在该设备上实时绘制的，没有资产、帐户、广告或网络。",
+    "zh-Hant": "安靜的水墨玩具：拖曳手指在溫暖的宣紙上畫出黑色的筆觸，然後看著一條小火龍掃過頁面。在它經過的地方，墨水溶解成蔓延的水彩花朵，乾燥後變成柔軟的水洗。選擇一種顏色心情（餘燼、花朵、潮汐或秋天），用召喚召喚龍，或用透明擦拭紙。一切都是在該裝置上即時繪製的，沒有資產、帳戶、廣告或網路。",
+    "fr": "Un jouet silencieux à l'encre et à l'aquarelle : faites glisser un doigt pour peindre des coups de pinceau noirs sur du papier de riz chaud, puis regardez un petit dragon de feu balayer la page. Là où elle passe, l’encre se dissout en fleurs d’aquarelle qui sèchent en lavis doux. Choisissez une ambiance de couleur (Ember, Blossom, Tide ou Autumn), appelez le dragon avec Summon ou essuyez le papier avec Clear. Tout est dessiné en direct sur cet appareil, sans actifs, comptes, publicités ou réseau.",
+    "es": "Un juguete silencioso de tinta y acuarela: arrastra un dedo para pintar pinceladas negras sobre papel de arroz tibio y luego observa cómo un pequeño dragón de fuego recorre la página. Por donde pasa, la tinta se disuelve formando flores de acuarela que se secan formando suaves lavados. Elige un color (ascua, flor, marea u otoño), llama al dragón con Summon o limpia el papel con Clear. Todo se muestra en vivo en este dispositivo sin activos, cuentas, anuncios ni red.",
+    "pt-BR": "Um brinquedo silencioso de tinta e aquarela: arraste um dedo para pintar pinceladas pretas em papel de arroz quente e observe um pequeno dragão de fogo varrer a página. Por onde passa, a tinta se dissolve em flores de aquarela que secam em lavagens suaves. Escolha uma cor (Ember, Blossom, Tide ou Autumn), chame o dragão com Summon ou limpe o papel com Clear. Tudo é desenhado ao vivo neste dispositivo, sem ativos, contas, anúncios ou rede.",
+    "ru": "Тихая игрушка, написанная тушью и акварелью: проведите пальцем, чтобы нарисовать черные мазки на теплой рисовой бумаге, а затем наблюдайте, как по странице проносится маленький огненный дракон. Там, где они проходят, чернила растворяются, образуя растекающиеся акварельные цветы, которые, высыхая, превращаются в мягкую смазку. Выберите цветовое настроение («Уголь», «Цветение», «Прилив» или «Осень»), призовите дракона с помощью «Призыва» или протрите бумагу с помощью «Очистить». На этом устройстве все нарисовано вживую, без каких-либо активов, учетных записей, рекламы или сети.",
+    "nl": "Een stil speeltje met inkt en aquarel: sleep met je vinger om zwarte penseelstreken te tekenen op warm rijstpapier en kijk hoe een kleine vuurdraak over de pagina veegt. Waar het passeert, lost de inkt op in verspreidende aquarelbloemen die opdrogen tot zachte wassingen. Kies een kleurstemming (Ember, Blossom, Tide of Autumn), roep de draak met Summon of veeg het papier schoon met Clear. Alles wordt live getekend op dit apparaat zonder activa, accounts, advertenties of netwerk.",
+    "ar": "لعبة هادئة بالحبر والألوان المائية: اسحب إصبعك لترسم ضربات فرشاة سوداء على ورق أرز دافئ، ثم شاهد تنينًا ناريًا صغيرًا يكتسح الصفحة. أينما يمر، يذوب الحبر في أزهار مائية منتشرة تجف في غسالات ناعمة. اختر مزاج اللون (Ember أو Blossom أو Tide أو الخريف)، أو اتصل بالتنين باستدعاء، أو امسح الورقة باستخدام Clear. يتم رسم كل شيء مباشرة على هذا الجهاز بدون أصول أو حسابات أو إعلانات أو شبكة."
   },
   "releaseNotes": {
-    "en": "First release: draw ink on rice paper and a fire dragon sweeps by to turn every stroke into spreading watercolor. Four color moods (Ember, Blossom, Tide, Autumn), Summon, one-tap Undo after Clear, and reduced-motion support.",
-    "ko": "첫 출시: 화선지에 먹을 그리면 불용이 날아와 먹을 번지는 수채화로 바꿔 줍니다. 화염·봄꽃·바다·가을의 네 가지 색 분위기, 부르기, 지우기 후 한 번에 되돌리기, 모션 감소 설정을 지원해요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -37,7 +76,10 @@
     "아트",
     "힐링"
   ],
-  "icon": { "symbol": "flame.fill", "tint": "#D9531E" },
+  "icon": {
+    "symbol": "flame.fill",
+    "tint": "#D9531E"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -49,7 +91,16 @@
     "collectsData": false,
     "summary": {
       "en": "Your drawing stays in this app's memory while it is open and is never uploaded. There are no accounts, analytics, ads or network requests.",
-      "ko": "그림은 앱이 열려 있는 동안 이 기기의 메모리에만 남으며 어디로도 전송되지 않습니다. 계정, 분석, 광고, 네트워크 요청이 없습니다."
+      "ko": "그림은 앱이 열려 있는 동안 이 기기의 메모리에만 남으며 어디로도 전송되지 않습니다. 계정, 분석, 광고, 네트워크 요청이 없습니다.",
+      "ja": "描画は、アプリが開いている間はアプリのメモリに残り、アップロードされることはありません。アカウント、分析、広告、ネットワーク リクエストはありません。",
+      "zh-Hans": "当应用程序打开时，您的绘图将保留在该应用程序的内存中，并且永远不会上传。没有帐户、分析、广告或网络请求。",
+      "zh-Hant": "當應用程式開啟時，您的繪圖將保留在該應用程式的記憶體中，並且永遠不會上傳。沒有帳戶、分析、廣告或網路請求。",
+      "fr": "Votre dessin reste dans la mémoire de cette application lorsqu'elle est ouverte et n'est jamais téléchargé. Il n'y a pas de comptes, d'analyses, d'annonces ou de demandes de réseau.",
+      "es": "Su dibujo permanece en la memoria de esta aplicación mientras está abierta y nunca se carga. No hay cuentas, análisis, anuncios ni solicitudes de red.",
+      "pt-BR": "Seu desenho permanece na memória deste aplicativo enquanto ele está aberto e nunca é carregado. Não há contas, análises, anúncios ou solicitações de rede.",
+      "ru": "Ваш рисунок остается в памяти этого приложения, пока оно открыто, и никогда не загружается. Никаких аккаунтов, аналитики, рекламы и сетевых запросов.",
+      "nl": "Je tekening blijft in het geheugen van deze app zolang deze geopend is en wordt nooit geüpload. Er zijn geen accounts, analyses, advertenties of netwerkverzoeken.",
+      "ar": "يظل الرسم الخاص بك في ذاكرة هذا التطبيق عندما يكون مفتوحًا ولا يتم تحميله مطلقًا. لا توجد حسابات أو تحليلات أو إعلانات أو طلبات الشبكة."
     }
   },
   "status": "published"

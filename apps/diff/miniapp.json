@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.diff",
   "slug": "diff",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Diff & Compare",
-    "ko": "텍스트 비교"
+    "ko": "텍스트 비교",
+    "ja": "テキスト比較",
+    "zh-Hans": "文本对比",
+    "zh-Hant": "文字比對",
+    "fr": "Comparer du texte",
+    "es": "Comparar texto",
+    "pt-BR": "Comparar texto",
+    "ru": "Сравнение текста",
+    "nl": "Tekst vergelijken",
+    "ar": "مقارنة النصوص"
   },
   "subtitle": {
     "en": "See exactly what changed",
-    "ko": "두 텍스트의 차이를 한눈에"
+    "ko": "두 텍스트의 차이를 한눈에",
+    "ja": "何が変わったのかを正確に確認する",
+    "zh-Hans": "准确查看发生了什么变化",
+    "zh-Hant": "準確查看發生了什麼變化",
+    "fr": "Voyez exactement ce qui a changé",
+    "es": "Vea exactamente lo que cambió",
+    "pt-BR": "Veja exatamente o que mudou",
+    "ru": "Посмотрите, что именно изменилось",
+    "nl": "Bekijk precies wat er is veranderd",
+    "ar": "انظر بالضبط ما الذي تغير"
   },
   "description": {
     "en": "Compare two texts line by line or word by word. See added and removed lines, inline word changes, counts and a copyable unified diff. Ignore whitespace or case, swap sides, and keep both texts on this device. Works fully offline.",
-    "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요."
+    "ko": "두 텍스트를 줄 단위 또는 단어 단위로 비교하세요. 추가·삭제된 줄, 단어 변경, 변경 개수, 복사할 수 있는 통합 diff를 보여 줘요. 공백이나 대소문자를 무시하고, 원본과 변경본을 바꿀 수 있으며, 두 텍스트는 이 기기에만 남아요. 인터넷 없이 동작해요.",
+    "ja": "2 つのテキストを行ごと、または単語ごとに比較します。追加および削除された行、インライン単語の変更、カウント、およびコピー可能な統合差分を確認します。空白や大文字小文字を無視し、表裏を入れ替えて、両方のテキストをこのデバイスに保持します。完全にオフラインで動作します。",
+    "zh-Hans": "逐行或逐字比较两个文本。查看添加和删除的行、内联单词更改、计数和可复制的统一差异。忽略空格或大小写，交换两侧，并将两个文本保留在此设备上。完全离线工作。",
+    "zh-Hant": "逐行或逐字比較兩個文本。查看新增和刪除的行、內聯單字變更、計數和可複製的統一差異。忽略空格或大小寫，交換兩側，並將兩個文字保留在此裝置上。完全離線工作。",
+    "fr": "Comparez deux textes ligne par ligne ou mot par mot. Consultez les lignes ajoutées et supprimées, les modifications de mots en ligne, les décomptes et une différence unifiée copiable. Ignorez les espaces ou la casse, échangez les côtés et conservez les deux textes sur cet appareil. Fonctionne entièrement hors ligne.",
+    "es": "Compara dos textos línea por línea o palabra por palabra. Vea líneas agregadas y eliminadas, cambios de palabras en línea, recuentos y una diferencia unificada copiable. Ignore los espacios en blanco o las mayúsculas y minúsculas, intercambie los lados y mantenga ambos textos en este dispositivo. Funciona completamente sin conexión.",
+    "pt-BR": "Compare dois textos linha por linha ou palavra por palavra. Veja linhas adicionadas e removidas, alterações de palavras embutidas, contagens e uma comparação unificada copiável. Ignore espaços em branco ou maiúsculas e minúsculas, troque de lado e mantenha ambos os textos neste dispositivo. Funciona totalmente offline.",
+    "ru": "Сравните два текста построчно или слово за словом. Просматривайте добавленные и удаленные строки, изменения в строках слов, счетчики и копируемые унифицированные различия. Игнорируйте пробелы или регистр, поменяйте стороны и сохраните оба текста на этом устройстве. Работает полностью в автономном режиме.",
+    "nl": "Vergelijk twee teksten regel voor regel of woord voor woord. Bekijk toegevoegde en verwijderde regels, inline woordwijzigingen, tellingen en een kopieerbare uniforme diff. Negeer spaties of hoofdletters, wissel van kant en bewaar beide teksten op dit apparaat. Werkt volledig offline.",
+    "ar": "قارن بين نصين سطرًا بسطر أو كلمة بكلمة. راجع الأسطر المضافة والمحذوفة وتغييرات الكلمات المضمنة والأعداد والفرق الموحد القابل للنسخ. تجاهل المسافة البيضاء أو حالة الأحرف، وقم بتبديل الجوانب، واحتفظ بالنصين على هذا الجهاز. يعمل حاليا بشكل كامل."
   },
   "releaseNotes": {
-    "en": "Copy the current unified diff after comparing. Editing the text clears the previous result.",
-    "ko": "비교한 결과를 통합 diff로 복사할 수 있어요. 텍스트를 편집하면 이전 결과를 지워요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -47,7 +83,16 @@
     "collectsData": false,
     "summary": {
       "en": "Both texts stay on this device. Nothing is uploaded, saved or sent.",
-      "ko": "두 텍스트는 이 기기에만 있어요. 업로드하거나 저장하거나 보내지 않아요."
+      "ko": "두 텍스트는 이 기기에만 있어요. 업로드하거나 저장하거나 보내지 않아요.",
+      "ja": "どちらのテキストもこのデバイスに残ります。何もアップロード、保存、送信されません。",
+      "zh-Hans": "两个文本均保留在此设备上。没有上传、保存或发送任何内容。",
+      "zh-Hant": "兩個文字均保留在此裝置上。沒有上傳、儲存或發送任何內容。",
+      "fr": "Les deux textes restent sur cet appareil. Rien n'est téléchargé, enregistré ou envoyé.",
+      "es": "Ambos textos permanecen en este dispositivo. No se carga, guarda ni envía nada.",
+      "pt-BR": "Ambos os textos permanecem neste dispositivo. Nada é carregado, salvo ou enviado.",
+      "ru": "Оба текста останутся на этом устройстве. Ничего не загружается, не сохраняется и не отправляется.",
+      "nl": "Beide teksten blijven op dit apparaat staan. Er wordt niets geüpload, opgeslagen of verzonden.",
+      "ar": "يبقى كلا النصين على هذا الجهاز. لا يتم تحميل أي شيء أو حفظه أو إرساله."
     }
   },
   "status": "published"

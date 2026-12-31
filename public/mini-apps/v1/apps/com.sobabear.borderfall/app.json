@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.borderfall",
   "slug": "borderfall",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "name": {
     "en": "Borderfall: Conquest",
-    "ko": "보더폴: 영토 전쟁"
+    "ko": "보더폴: 영토 전쟁",
+    "ja": "ボーダーフォール: コンクエスト",
+    "zh-Hans": "边境陷落：征服",
+    "zh-Hant": "邊境陷落：征服",
+    "fr": "Borderfall : Conquête",
+    "es": "Caída fronteriza: conquista",
+    "pt-BR": "Fronteira: Conquista",
+    "ru": "Бордерфолл: Завоевание",
+    "nl": "Borderfall: verovering",
+    "ar": "الحد: الفتح"
   },
   "subtitle": {
     "en": "Offline territory conquest against up to eight rivals",
-    "ko": "최대 8개 세력과 겨루는 오프라인 영토 정복 전략 게임"
+    "ko": "최대 8개 세력과 겨루는 오프라인 영토 정복 전략 게임",
+    "ja": "最大8人のライバルとオフラインで領土を征服",
+    "zh-Hans": "离线领土征服最多八个对手",
+    "zh-Hant": "離線領土征服最多八個對手",
+    "fr": "Conquête de territoire hors ligne contre jusqu'à huit rivaux",
+    "es": "Conquista de territorio offline contra hasta ocho rivales",
+    "pt-BR": "Conquista de território offline contra até oito rivais",
+    "ru": "Завоевание территорий в автономном режиме против восьми соперников",
+    "nl": "Offline territoriumverovering tegen maximaal acht rivalen",
+    "ar": "غزو ​​الأراضي غير المتصلة بالإنترنت ضد ما يصل إلى ثمانية منافسين"
   },
   "description": {
     "en": "Take the land, hold the line. Borderfall: Conquest is a single-player territorial conquest game on a procedurally generated world: choose a capital, spread across neutral ground, and fight up to eight AI realms for the map. Grow troops and gold, build cities, ports, factories, defense posts and missile silos, run trade routes, launch naval landings and nukes, and use five-minute alliances before someone betrays you. Quick Play, a full Custom setup, four historical campaigns (Mongol Empire, Roman Empire, Medieval Europe, World Conquest) and a sandbox are included. Every match runs entirely on the device, saves automatically, works offline with no account or ads, and fits the same screen in portrait and landscape. Its rules are inspired by OpenFront.io; the code, maps and art here are original and unaffiliated.",
-    "ko": "땅을 차지하고, 선을 지켜라. 보더폴: 영토 전쟁은 절차적으로 생성되는 세계에서 벌어지는 1인 영토 정복 전략 게임이에요. 수도를 고르고 중립 땅으로 퍼진 뒤, 최대 여덟 개의 AI 세력과 지도를 두고 싸우세요. 병력과 금화를 키우고 도시, 항구, 공장, 방어 초소, 미사일 사일로를 지으며 교역로와 해상 상륙, 핵무기, 5분 동맹과 배신을 활용할 수 있어요. 빠른 시작, 사용자 설정, 네 개의 역사 캠페인(몽골 제국, 로마 제국, 중세 유럽, 세계 정복), 샌드박스가 들어 있어요. 모든 게임은 기기 안에서만 돌아가고 자동 저장되며, 계정이나 광고 없이 오프라인으로 동작하고 세로와 가로 화면에 맞춰져요. 규칙은 OpenFront.io에서 영감을 받았고 코드와 지도, 그림은 이 앱을 위해 새로 만들었으며 OpenFront와 제휴하지 않았어요."
+    "ko": "땅을 차지하고, 선을 지켜라. 보더폴: 영토 전쟁은 절차적으로 생성되는 세계에서 벌어지는 1인 영토 정복 전략 게임이에요. 수도를 고르고 중립 땅으로 퍼진 뒤, 최대 여덟 개의 AI 세력과 지도를 두고 싸우세요. 병력과 금화를 키우고 도시, 항구, 공장, 방어 초소, 미사일 사일로를 지으며 교역로와 해상 상륙, 핵무기, 5분 동맹과 배신을 활용할 수 있어요. 빠른 시작, 사용자 설정, 네 개의 역사 캠페인(몽골 제국, 로마 제국, 중세 유럽, 세계 정복), 샌드박스가 들어 있어요. 모든 게임은 기기 안에서만 돌아가고 자동 저장되며, 계정이나 광고 없이 오프라인으로 동작하고 세로와 가로 화면에 맞춰져요. 규칙은 OpenFront.io에서 영감을 받았고 코드와 지도, 그림은 이 앱을 위해 새로 만들었으며 OpenFront와 제휴하지 않았어요.",
+    "ja": "土地を奪い、戦線を守りましょう。 Borderfall: Conquest は、手続き的に生成された世界を舞台としたシングルプレイヤーの領土征服ゲームです。首都を選択し、中立地帯に広がり、マップ上で最大 8 つの AI 領域と戦います。軍隊と金を増やし、都市、港、工場、防衛拠点、ミサイルサイロを建設し、貿易ルートを運営し、海軍の上陸と核兵器を発射し、誰かが裏切る前に5分間の同盟を結びましょう。クイック プレイ、完全なカスタム セットアップ、4 つの歴史的キャンペーン (モンゴル帝国、ローマ帝国、中世ヨーロッパ、世界征服)、およびサンドボックスが含まれています。すべての試合は完全にデバイス上で実行され、自動的に保存され、アカウントや広告なしでオフラインで動作し、縦向きと横向きで同じ画面に収まります。そのルールは OpenFront.io からインスピレーションを得ています。ここにあるコード、マップ、アートはオリジナルであり、関連性はありません。",
+    "zh-Hans": "占领土地，坚守阵地。 《Borderfall: Conquest》是一款单人领土征服游戏，游戏发生在程序生成的世界中：选择一个首都，分布在中立地区，并与最多 8 个 AI 领域争夺地图。发展军队和黄金，建造城市、港口、工厂、防御哨所和导弹发射井，经营贸易路线，发动海军登陆和核武器，并在有人背叛你之前使用五分钟联盟。包括快速游戏、完整的自定义设置、四个历史战役（蒙古帝国、罗马帝国、中世纪欧洲、世界征服）和沙盒。每场比赛都完全在设备上运行，自动保存，离线工作，没有帐户或广告，并且适合纵向和横向的同一屏幕。它的规则受到 OpenFront.io 的启发；这里的代码、地图和艺术都是原创且无关联的。",
+    "zh-Hant": "佔領土地，堅守陣地。 《Borderfall: Conquest》是一款單人領土征服遊戲，遊戲發生在程式生成的世界中：選擇一個首都，分佈在中立地區，並與最多 8 個 AI 領域爭奪地圖。發展軍隊和黃金，建造城市、港口、工廠、防禦哨所和飛彈發射井，經營貿易路線，發動海軍登陸和核武器，並在有人背叛你之前使用五分鐘聯盟。包括快速遊戲、完整的自訂設定、四個歷史戰役（蒙古帝國、羅馬帝國、中世紀歐洲、世界征服）和沙盒。每場比賽都完全在設備上運行，自動保存，離線工作，沒有帳戶或廣告，並且適合縱向和橫向的同一螢幕。它的規則受到 OpenFront.io 的啟發；這裡的程式碼、地圖和藝術都是原創且無關聯的。",
+    "fr": "Prenez le terrain, tenez la ligne. Borderfall : Conquest est un jeu de conquête territoriale solo dans un monde généré de manière procédurale : choisissez une capitale, réparties sur un terrain neutre et combattez jusqu'à huit royaumes IA pour la carte. Développez des troupes et de l'or, construisez des villes, des ports, des usines, des postes de défense et des silos de missiles, gérez des routes commerciales, lancez des débarquements navals et des armes nucléaires, et utilisez des alliances de cinq minutes avant que quelqu'un ne vous trahisse. Quick Play, une configuration personnalisée complète, quatre campagnes historiques (Empire mongol, Empire romain, Europe médiévale, Conquête mondiale) et un bac à sable sont inclus. Chaque match s'exécute entièrement sur l'appareil, est enregistré automatiquement, fonctionne hors ligne sans compte ni publicité et s'adapte au même écran en mode portrait et paysage. Ses règles sont inspirées d'OpenFront.io ; le code, les cartes et les illustrations ici sont originaux et non affiliés.",
+    "es": "Toma la tierra, mantén la línea. Borderfall: Conquest es un juego de conquista territorial para un jugador en un mundo generado por procedimientos: elige una capital, recorre un terreno neutral y lucha contra hasta ocho reinos de IA por el mapa. Haz crecer tropas y oro, construye ciudades, puertos, fábricas, puestos de defensa y silos de misiles, recorre rutas comerciales, lanza desembarcos navales y armas nucleares, y utiliza alianzas de cinco minutos antes de que alguien te traicione. Se incluyen Quick Play, una configuración personalizada completa, cuatro campañas históricas (Imperio mongol, Imperio romano, Europa medieval, Conquista mundial) y un sandbox. Cada partido se ejecuta completamente en el dispositivo, se guarda automáticamente, funciona sin conexión, sin cuenta ni anuncios, y se ajusta a la misma pantalla en vertical y horizontal. Sus reglas están inspiradas en OpenFront.io; El código, los mapas y el arte aquí son originales y no están afiliados.",
+    "pt-BR": "Tome a terra, mantenha a linha. Borderfall: Conquest é um jogo de conquista territorial para um jogador em um mundo gerado processualmente: escolha uma capital, espalhe-se por terreno neutro e lute contra até oito reinos de IA pelo mapa. Cultive tropas e ouro, construa cidades, portos, fábricas, postos de defesa e silos de mísseis, administre rotas comerciais, lance desembarques navais e armas nucleares e use alianças de cinco minutos antes que alguém o traia. Quick Play, uma configuração personalizada completa, quatro campanhas históricas (Império Mongol, Império Romano, Europa Medieval, Conquista Mundial) e um sandbox estão incluídos. Cada partida é executada inteiramente no dispositivo, salva automaticamente, funciona off-line, sem conta ou anúncios, e cabe na mesma tela em modo retrato e paisagem. Suas regras são inspiradas no OpenFront.io; o código, os mapas e a arte aqui são originais e não afiliados.",
+    "ru": "Возьмите землю, держите линию. Borderfall: Conquest — это однопользовательская игра о завоевании территории в процедурно генерируемом мире: выбирайте столицу, рассредоточьтесь по нейтральной территории и сражайтесь за карту с восемью королевствами ИИ. Наращивайте войска и золото, стройте города, порты, фабрики, оборонительные посты и ракетные шахты, управляйте торговыми маршрутами, высаживайте морские десанты и наносите ядерное оружие, а также заключайте пятиминутные союзы, прежде чем кто-нибудь вас предаст. В комплект входят быстрая игра, полная пользовательская настройка, четыре исторические кампании (Монгольская империя, Римская империя, Средневековая Европа, Завоевание мира) и песочница. Каждое совпадение полностью запускается на устройстве, автоматически сохраняется, работает в автономном режиме без учетной записи и рекламы и помещается на один и тот же экран в книжной и альбомной ориентации. Его правила вдохновлены OpenFront.io; код, карты и изображения здесь являются оригинальными и не связаны с другими организациями.",
+    "nl": "Neem het land, houd de lijn vast. Borderfall: Conquest is een territoriaal veroveringsspel voor één speler op een procedureel gegenereerde wereld: kies een hoofdstad, verspreid over neutraal terrein en vecht tegen maximaal acht AI-rijken voor de kaart. Laat troepen en goud groeien, bouw steden, havens, fabrieken, verdedigingsposten en raketsilo's, beheer handelsroutes, lanceer marinelandingen en kernwapens, en gebruik allianties van vijf minuten voordat iemand je verraadt. Quick Play, een volledige aangepaste configuratie, vier historische campagnes (Mongoolse rijk, Romeinse rijk, middeleeuws Europa, wereldverovering) en een sandbox zijn inbegrepen. Elke match draait volledig op het apparaat, wordt automatisch opgeslagen, werkt offline zonder account of advertenties en past zowel in portret als landschap op hetzelfde scherm. De regels zijn geïnspireerd door OpenFront.io; de code, kaarten en kunst hier zijn origineel en niet-gelieerd.",
+    "ar": "خذ الأرض، أمسك الخط. Borderfall: Conquest هي لعبة غزو إقليمي للاعب واحد في عالم تم إنشاؤه من الناحية الإجرائية: اختر عاصمة، وانتشر عبر أرض محايدة، وقاتل ما يصل إلى ثمانية عوالم الذكاء الاصطناعي للحصول على الخريطة. قم ببناء القوات والذهب، وبناء المدن والموانئ والمصانع ومواقع الدفاع وصوامع الصواريخ، وإدارة طرق التجارة، وإطلاق عمليات الإنزال البحري والأسلحة النووية، واستخدام تحالفات مدتها خمس دقائق قبل أن يخونك شخص ما. يتم تضمين التشغيل السريع والإعداد المخصص الكامل وأربع حملات تاريخية (الإمبراطورية المغولية والإمبراطورية الرومانية وأوروبا في العصور الوسطى والغزو العالمي) ووضع الحماية. يتم تشغيل كل مباراة بالكامل على الجهاز، ويتم حفظها تلقائيًا، وتعمل في وضع عدم الاتصال بدون أي حساب أو إعلانات، وتناسب نفس الشاشة في الوضع الرأسي والأفقي. قواعدها مستوحاة من OpenFront.io؛ الكود والخرائط والفن هنا أصلية وغير تابعة."
   },
   "releaseNotes": {
-    "en": "Smoother coastlines, shaded hills and clearer territory colors make the map easier to read, while the HUD labels are bigger and the pause, speed, minimap and menu controls are easier to tap.",
-    "ko": "해안선과 언덕 음영, 영토 색이 또렷해져 지도를 읽기 쉬워졌어요. 상단 글씨를 키우고 일시정지·속도·미니맵·메뉴 버튼을 누르기 편하게 넓혔어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -52,15 +88,15 @@
   "icon": {
     "symbol": "map.fill",
     "tint": "#1F6F78",
-    "url": "apps/com.sobabear.borderfall/1.1.8/web/icon.svg"
+    "url": "apps/com.sobabear.borderfall/1.1.9/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/1-home.webp",
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/2-setup.webp",
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/3-spawn.webp",
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/4-match.webp",
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/5-army.webp",
-    "apps/com.sobabear.borderfall/1.1.8/screenshots/6-build.webp"
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/1-home.webp",
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/2-setup.webp",
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/3-spawn.webp",
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/4-match.webp",
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/5-army.webp",
+    "apps/com.sobabear.borderfall/1.1.9/screenshots/6-build.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -74,17 +110,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your match, settings and record are stored only on this device. The game makes no network requests and has no accounts or ads.",
-      "ko": "게임 진행, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고도 없어요."
+      "ko": "게임 진행, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않고 계정이나 광고도 없어요.",
+      "ja": "試合、設定、記録はこのデバイスにのみ保存されます。ゲームはネットワーク リクエストを行わず、アカウントや広告もありません。",
+      "zh-Hans": "您的比赛、设置和记录仅存储在此设备上。该游戏不发出任何网络请求，也没有帐户或广告。",
+      "zh-Hant": "您的比賽、設定和記錄僅儲存在此裝置上。該遊戲不發出任何網路請求，也沒有帳戶或廣告。",
+      "fr": "Votre match, vos paramètres et votre enregistrement sont stockés uniquement sur cet appareil. Le jeu ne fait aucune demande de réseau et n'a aucun compte ni publicité.",
+      "es": "Su partido, configuración y registro se almacenan únicamente en este dispositivo. El juego no realiza solicitudes de red y no tiene cuentas ni anuncios.",
+      "pt-BR": "Sua partida, configurações e registro são armazenados apenas neste dispositivo. O jogo não faz solicitações de rede e não possui contas ou anúncios.",
+      "ru": "Ваш матч, настройки и рекорд хранятся только на этом устройстве. Игра не отправляет сетевые запросы, не имеет учетных записей и рекламы.",
+      "nl": "Je wedstrijd, instellingen en record worden alleen op dit apparaat opgeslagen. De game doet geen netwerkverzoeken en heeft geen accounts of advertenties.",
+      "ar": "يتم تخزين المطابقة والإعدادات والسجل الخاص بك على هذا الجهاز فقط. لا تقدم اللعبة أي طلبات للشبكة ولا تحتوي على حسابات أو إعلانات."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-24T14:53:59.299Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.borderfall/1.1.8/package.zip",
-    "size": 116463,
-    "sha256": "62a92e217b9ead183976fd1e2ef170f6a21079b2835be8ce547043727243b658",
-    "unpackedSize": 390030,
+    "url": "apps/com.sobabear.borderfall/1.1.9/package.zip",
+    "size": 161902,
+    "sha256": "4aec270731aff0291ff849d5696954f0186058c3c576ae14d9b4e979bd1fcd45",
+    "unpackedSize": 553628,
     "files": 16
   },
-  "webUrl": "apps/com.sobabear.borderfall/1.1.8/web/index.html"
+  "webUrl": "apps/com.sobabear.borderfall/1.1.9/web/index.html"
 }

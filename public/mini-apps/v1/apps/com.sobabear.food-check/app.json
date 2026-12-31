@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.food-check",
   "slug": "food-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Food Check",
-    "ko": "푸드 체크"
+    "ko": "푸드 체크",
+    "ja": "フードチェック",
+    "zh-Hans": "食品检查",
+    "zh-Hant": "食品檢查",
+    "fr": "Chèque alimentaire",
+    "es": "Cheque de alimentos",
+    "pt-BR": "Verificação alimentar",
+    "ru": "Проверка еды",
+    "nl": "Voedselcontrole",
+    "ar": "فحص الغذاء"
   },
   "subtitle": {
     "en": "Scan a barcode for Nutri-Score, NOVA and additives",
-    "ko": "바코드로 영양등급·가공도·첨가물 확인"
+    "ko": "바코드로 영양등급·가공도·첨가물 확인",
+    "ja": "Nutri-Score、NOVA、添加剤のバーコードをスキャンします",
+    "zh-Hans": "扫描 Nutri-Score、NOVA 和添加剂的条形码",
+    "zh-Hant": "掃描 Nutri-Score、NOVA 和添加劑的條碼",
+    "fr": "Scannez un code-barres pour Nutri-Score, NOVA et les additifs",
+    "es": "Escanee un código de barras para Nutri-Score, NOVA y aditivos",
+    "pt-BR": "Digitalize um código de barras para Nutri-Score, NOVA e aditivos",
+    "ru": "Сканируйте штрих-код, чтобы найти Nutri-Score, NOVA и добавки.",
+    "nl": "Scan een barcode voor Nutri-Score, NOVA en additieven",
+    "ar": "قم بمسح الباركود بحثًا عن Nutri-Score وNOVA والمواد المضافة"
   },
   "description": {
     "en": "For shoppers who want to know what is in a packaged food before buying it: scan a barcode or type the number to see the product's Nutri-Score, NOVA processing group, additives, allergens, ingredients and nutrition per 100 g. Products you check stay on this device so you can read them again offline. Data comes from Open Food Facts and may be incomplete; always check the package label, especially for allergies.",
-    "ko": "포장 식품을 사기 전에 성분을 확인하고 싶은 사람을 위한 앱입니다. 바코드를 스캔하거나 번호를 입력해 뉴트리 스코어, NOVA 가공 등급, 첨가물, 알레르기 유발 물질, 원재료, 100g당 영양정보를 확인하세요. 최근 확인한 제품은 이 기기에 저장되어 오프라인에서도 다시 볼 수 있어요. 정보는 Open Food Facts에서 가져오며 일부 빠져 있을 수 있으니, 특히 알레르기는 포장지 표시를 꼭 확인하세요."
+    "ko": "포장 식품을 사기 전에 성분을 확인하고 싶은 사람을 위한 앱입니다. 바코드를 스캔하거나 번호를 입력해 뉴트리 스코어, NOVA 가공 등급, 첨가물, 알레르기 유발 물질, 원재료, 100g당 영양정보를 확인하세요. 최근 확인한 제품은 이 기기에 저장되어 오프라인에서도 다시 볼 수 있어요. 정보는 Open Food Facts에서 가져오며 일부 빠져 있을 수 있으니, 특히 알레르기는 포장지 표시를 꼭 확인하세요.",
+    "ja": "購入する前に包装食品に何が入っているのか知りたい買い物客の場合: バーコードをスキャンするか番号を入力すると、製品のニュートリスコア、NOVA 加工グループ、添加物、アレルゲン、成分、100 g あたりの栄養成分が表示されます。チェックした商品はこのデバイスに保存されるため、オフラインでも再度読むことができます。データは Open Food Facts から取得したものであり、不完全である可能性があります。特にアレルギーについては、必ずパッケージのラベルを確認してください。",
+    "zh-Hans": "对于想要在购买前了解包装食品中含有什么成分的购物者：扫描条形码或输入数字即可查看产品的 Nutri-Score、NOVA 加工组、添加剂、过敏原、成分和每 100 克的营养成分。您查看的产品会保留在此设备上，以便您可以离线再次阅读。数据来自 Open Food Facts，可能不完整；请务必检查包装标签，尤其是过敏情况。",
+    "zh-Hant": "對於想要在購買前了解包裝食品中含有什麼成分的購物者：掃描條碼或輸入數字即可查看產品的 Nutri-Score、NOVA 加工組、添加劑、過敏原、成分和每 100 克的營養成分。您查看的產品會保留在此裝置上，以便您可以離線再次閱讀。數據來自 Open Food Facts，可能不完整；請務必檢查包裝標籤，尤其是過敏。",
+    "fr": "Pour les acheteurs qui souhaitent savoir ce que contient un aliment emballé avant de l'acheter : scannez un code-barres ou tapez le numéro pour voir le Nutri-Score, le groupe de transformation NOVA, les additifs, les allergènes, les ingrédients et la nutrition du produit pour 100 g. Les produits que vous consultez restent sur cet appareil afin que vous puissiez les relire hors ligne. Les données proviennent d’Open Food Facts et peuvent être incomplètes ; vérifiez toujours l’étiquette de l’emballage, en particulier pour les allergies.",
+    "es": "Para los compradores que desean saber qué hay en un alimento envasado antes de comprarlo: escanee un código de barras o escriba el número para ver el Nutri-Score del producto, el grupo de procesamiento NOVA, los aditivos, los alérgenos, los ingredientes y la nutrición por 100 g. Los productos que verificas permanecen en este dispositivo para que puedas leerlos nuevamente sin conexión. Los datos provienen de Open Food Facts y pueden estar incompletos; Siempre revise la etiqueta del paquete, especialmente para detectar alergias.",
+    "pt-BR": "Para compradores que desejam saber o que contém um alimento embalado antes de comprá-lo: escaneie um código de barras ou digite o número para ver o Nutri-Score do produto, grupo de processamento NOVA, aditivos, alérgenos, ingredientes e nutrição por 100 g. Os produtos que você verifica permanecem neste dispositivo para que você possa lê-los novamente off-line. Os dados provêm do Open Food Facts e podem estar incompletos; verifique sempre o rótulo da embalagem, principalmente para alergias.",
+    "ru": "Для покупателей, которые хотят знать, что находится в упакованном продукте, прежде чем покупать его: отсканируйте штрих-код или введите номер, чтобы увидеть Nutri-Score продукта, группу обработки NOVA, добавки, аллергены, ингредиенты и питательную ценность на 100 г. Продукты, которые вы проверяете, остаются на этом устройстве, и вы можете снова прочитать их в автономном режиме. Данные взяты из Open Food Facts и могут быть неполными; всегда проверяйте этикетку на упаковке, особенно на предмет аллергии.",
+    "nl": "Voor shoppers die willen weten wat er in een verpakt voedingsmiddel zit voordat ze het kopen: scan een barcode of typ het nummer om de Nutri-Score, NOVA-verwerkingsgroep, additieven, allergenen, ingrediënten en voedingswaarde van het product per 100 g te zien. Producten die u controleert, blijven op dit apparaat staan, zodat u ze offline opnieuw kunt lezen. Gegevens zijn afkomstig van Open Food Facts en zijn mogelijk onvolledig; Controleer altijd het pakketlabel, vooral op allergieën.",
+    "ar": "للمتسوقين الذين يرغبون في معرفة محتويات المواد الغذائية المعبأة قبل شرائها: قم بمسح الباركود ضوئيًا أو اكتب الرقم لرؤية Nutri-Score للمنتج ومجموعة معالجة NOVA والمواد المضافة والمواد المسببة للحساسية والمكونات والتغذية لكل 100 جرام. تبقى المنتجات التي تتحقق منها على هذا الجهاز حتى تتمكن من قراءتها مرة أخرى دون الاتصال بالإنترنت. تأتي البيانات من Open Food Facts وقد تكون غير كاملة؛ تحقق دائمًا من ملصق العبوة، خاصة فيما يتعلق بالحساسية."
   },
   "releaseNotes": {
-    "en": "First release: scan or enter a barcode to see Nutri-Score, NOVA group, additives, allergens, ingredients and nutrition, with an offline copy of recent checks.",
-    "ko": "첫 버전: 바코드를 스캔하거나 입력해 뉴트리 스코어, NOVA 등급, 첨가물, 알레르기, 원재료, 영양정보를 확인하고 최근 본 제품은 오프라인에서도 볼 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -46,14 +82,14 @@
   "icon": {
     "symbol": "barcode.viewfinder",
     "tint": "#115638",
-    "url": "apps/com.sobabear.food-check/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.food-check/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.food-check/1.0.0/screenshots/1-home-light.webp",
-    "apps/com.sobabear.food-check/1.0.0/screenshots/2-product-light.webp",
-    "apps/com.sobabear.food-check/1.0.0/screenshots/3-details-light.webp",
-    "apps/com.sobabear.food-check/1.0.0/screenshots/4-home-recent-dark.webp",
-    "apps/com.sobabear.food-check/1.0.0/screenshots/5-product-dark.webp"
+    "apps/com.sobabear.food-check/1.0.1/screenshots/1-home-light.webp",
+    "apps/com.sobabear.food-check/1.0.1/screenshots/2-product-light.webp",
+    "apps/com.sobabear.food-check/1.0.1/screenshots/3-details-light.webp",
+    "apps/com.sobabear.food-check/1.0.1/screenshots/4-home-recent-dark.webp",
+    "apps/com.sobabear.food-check/1.0.1/screenshots/5-product-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -75,17 +111,26 @@
     "collectsData": false,
     "summary": {
       "en": "No account, ads or tracking. The barcode you check is sent to Open Food Facts to fetch product data, and product photos come from Open Food Facts. Recent products are saved on this device so they work offline. The camera scanner runs in the host's system scanner; the app receives only the code you choose to scan. In a browser, a photo you pick is decoded on the device.",
-      "ko": "계정, 광고, 추적 기능이 없습니다. 확인하는 바코드는 제품 정보를 가져오기 위해 Open Food Facts로 전송되고, 제품 사진도 Open Food Facts에서 받습니다. 최근 확인한 제품은 오프라인에서도 보이도록 이 기기에 저장됩니다. 카메라 스캔은 호스트의 시스템 스캐너에서 실행되며, 앱은 직접 스캔한 코드만 받습니다. 브라우저에서는 고른 사진을 기기 안에서 읽습니다."
+      "ko": "계정, 광고, 추적 기능이 없습니다. 확인하는 바코드는 제품 정보를 가져오기 위해 Open Food Facts로 전송되고, 제품 사진도 Open Food Facts에서 받습니다. 최근 확인한 제품은 오프라인에서도 보이도록 이 기기에 저장됩니다. 카메라 스캔은 호스트의 시스템 스캐너에서 실행되며, 앱은 직접 스캔한 코드만 받습니다. 브라우저에서는 고른 사진을 기기 안에서 읽습니다.",
+      "ja": "アカウント、広告、追跡はありません。チェックしたバーコードは Open Food Facts に送信されて製品データが取得され、製品の写真は Open Food Facts から取得されます。最近の製品はこのデバイスに保存されるため、オフラインでも動作します。カメラ スキャナはホストのシステム スキャナで実行されます。アプリは、スキャンすることを選択したコードのみを受け取ります。ブラウザーでは、選択した写真がデバイス上でデコードされます。",
+      "zh-Hans": "没有帐户、广告或跟踪。您检查的条形码将发送到 Open Food Facts 以获取产品数据，产品照片来自 Open Food Facts。最近的产品保存在此设备上，以便它们可以离线使用。摄像头扫描仪运行在主机的系统扫描仪中；该应用程序仅接收您选择扫描的代码。在浏览器中，您选择的照片会在设备上进行解码。",
+      "zh-Hant": "沒有帳戶、廣告或追蹤。您檢查的條碼將發送到 Open Food Facts 以獲取產品數據，產品照片來自 Open Food Facts。最近的產品保存在此設備上，以便它們可以離線使用。攝影機掃描器運行在主機的系統掃描器中；該應用程式僅接收您選擇掃描的代碼。在瀏覽器中，您選擇的照片會在裝置上解碼。",
+      "fr": "Pas de compte, de publicité ou de suivi. Le code-barres que vous vérifiez est envoyé à Open Food Facts pour récupérer les données sur les produits, et les photos des produits proviennent d'Open Food Facts. Les produits récents sont enregistrés sur cet appareil afin qu'ils fonctionnent hors ligne. Le scanner de la caméra s'exécute dans le scanner système de l'hôte ; l'application reçoit uniquement le code que vous choisissez de scanner. Dans un navigateur, une photo que vous choisissez est décodée sur l'appareil.",
+      "es": "Sin cuenta, anuncios ni seguimiento. El código de barras que verifica se envía a Open Food Facts para obtener datos del producto, y las fotos del producto provienen de Open Food Facts. Los productos recientes se guardan en este dispositivo para que funcionen sin conexión. El escáner de la cámara se ejecuta en el escáner del sistema del host; la aplicación recibe solo el código que eliges escanear. En un navegador, la foto que elijas se decodifica en el dispositivo.",
+      "pt-BR": "Nenhuma conta, anúncios ou rastreamento. O código de barras que você verifica é enviado ao Open Food Facts para buscar dados do produto, e as fotos do produto vêm do Open Food Facts. Os produtos recentes são salvos neste dispositivo para que funcionem off-line. O scanner da câmera é executado no scanner do sistema do host; o aplicativo recebe apenas o código que você escolhe digitalizar. Em um navegador, a foto escolhida é decodificada no dispositivo.",
+      "ru": "Никакой учетной записи, рекламы или отслеживания. Проверяемый вами штрих-код отправляется в Open Food Facts для получения данных о продукте, а фотографии продуктов поступают из Open Food Facts. Последние продукты сохраняются на этом устройстве, поэтому они работают в автономном режиме. Сканер камеры работает в системном сканере хоста; приложение получает только тот код, который вы выбираете для сканирования. В браузере выбранная вами фотография декодируется на устройстве.",
+      "nl": "Geen account, advertenties of tracking. De streepjescode die u controleert, wordt naar Open Food Facts gestuurd om productgegevens op te halen, en productfoto's komen van Open Food Facts. Recente producten worden op dit apparaat opgeslagen, zodat ze offline werken. De camerascanner draait in de systeemscanner van de host; de app ontvangt alleen de code die u wilt scannen. In een browser wordt een door u gekozen foto op het apparaat gedecodeerd.",
+      "ar": "لا يوجد حساب أو إعلانات أو تتبع. يتم إرسال الرمز الشريطي الذي تتحقق منه إلى Open Food Facts لجلب بيانات المنتج، وتأتي صور المنتج من Open Food Facts. يتم حفظ المنتجات الحديثة على هذا الجهاز حتى تعمل دون اتصال بالإنترنت. يعمل الماسح الضوئي للكاميرا في الماسح الضوئي لنظام المضيف؛ يتلقى التطبيق فقط الرمز الذي اخترت مسحه ضوئيًا. في المتصفح، يتم فك تشفير الصورة التي تختارها على الجهاز."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-31T06:47:43.950Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.food-check/1.0.0/package.zip",
-    "size": 39194,
-    "sha256": "f323cf524d5aaa5589e7f7958623ac065e565f892bad715d837a5d5d009ecdea",
-    "unpackedSize": 134227,
+    "url": "apps/com.sobabear.food-check/1.0.1/package.zip",
+    "size": 52503,
+    "sha256": "b3ca857246d7259c1af690982e24806b8e19725766fd11e5096b0d768556d038",
+    "unpackedSize": 187611,
     "files": 14
   },
-  "webUrl": "apps/com.sobabear.food-check/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.food-check/1.0.1/web/index.html"
 }

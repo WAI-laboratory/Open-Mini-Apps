@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.fx-board",
   "slug": "fx-board",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "FX Board",
-    "ko": "FX 보드"
+    "ko": "FX 보드",
+    "ja": "為替ボード",
+    "zh-Hans": "汇率看板",
+    "zh-Hant": "匯率看板",
+    "fr": "Tableau des devises",
+    "es": "Panel de divisas",
+    "pt-BR": "Painel de Câmbio",
+    "ru": "Валютная панель",
+    "nl": "Valutapaneel",
+    "ar": "لوحة العملات"
   },
   "subtitle": {
     "en": "Multi-currency converter with charts",
-    "ko": "여러 통화 환율과 차트"
+    "ko": "여러 통화 환율과 차트",
+    "ja": "チャート付きの多通貨コンバーター",
+    "zh-Hans": "带图表的多货币转换器",
+    "zh-Hant": "帶圖表的多貨幣轉換器",
+    "fr": "Convertisseur multi-devises avec graphiques",
+    "es": "Conversor multidivisa con gráficos",
+    "pt-BR": "Conversor multimoedas com gráficos",
+    "ru": "Мультивалютный конвертер с графиками",
+    "nl": "Multi-valutaconverter met grafieken",
+    "ar": "محول متعدد العملات مع الرسوم البيانية"
   },
   "description": {
     "en": "For travelers, freelancers, and anyone comparing prices across currencies: follow up to eight currencies at once, type an amount in any of them, and see the others update. Check reference-rate history, convert on a past date, estimate a markup, and keep the last rates offline. Rates are daily reference rates from Frankfurter and central banks, not live market or card rates.",
-    "ko": "여행자, 프리랜서, 여러 통화로 가격을 비교하는 사람을 위한 앱입니다. 최대 8개 통화를 한 화면에서 보고, 아무 통화에나 금액을 입력하면 나머지가 함께 바뀝니다. 환율 차트와 과거 날짜 변환, 수수료 추정을 제공하고 마지막 환율을 오프라인에 보관합니다. 실시간 시장 환율이나 카드사 환율이 아닌 일별 기준 환율입니다."
+    "ko": "여행자, 프리랜서, 여러 통화로 가격을 비교하는 사람을 위한 앱입니다. 최대 8개 통화를 한 화면에서 보고, 아무 통화에나 금액을 입력하면 나머지가 함께 바뀝니다. 환율 차트와 과거 날짜 변환, 수수료 추정을 제공하고 마지막 환율을 오프라인에 보관합니다. 실시간 시장 환율이나 카드사 환율이 아닌 일별 기준 환율입니다.",
+    "ja": "旅行者、フリーランサー、その他の通貨間で価格を比較している人向け: 一度に最大 8 つの通貨をフォローし、いずれかの通貨に金額を入力すると、他の通貨の更新を確認できます。参照レートの履歴を確認し、過去の日付で換算し、マークアップを推定し、最後のレートをオフラインに保ちます。レートはフランクフルター銀行および中央銀行からの毎日の参考レートであり、実際の市場レートやカードレートではありません。",
+    "zh-Hans": "对于旅行者、自由职业者和任何比较不同货币价格的人：一次最多跟踪八种货币，在其中任何一种中输入金额，然后查看其他货币的更新。检查参考汇率历史记录，根据过去的日期进行转换，估计加价，并将最新汇率保持离线状态。汇率是来自法兰克福和中央银行的每日参考汇率，而不是实时市场或银行卡汇率。",
+    "zh-Hant": "對於旅行者、自由工作者和任何比較不同貨幣價格的人：一次最多追蹤八種貨幣，在其中任何一種中輸入金額，然後查看其他貨幣的更新。檢查參考匯率歷史記錄，根據過去的日期進行轉換，估計加價，並將最新匯率保持離線狀態。匯率是來自法蘭克福和中央銀行的每日參考匯率，而不是即時市場或銀行卡匯率。",
+    "fr": "Pour les voyageurs, les indépendants et toute personne comparant les prix dans plusieurs devises : suivez jusqu'à huit devises à la fois, saisissez un montant dans l'une d'elles et voyez les autres mises à jour. Vérifiez l'historique des taux de référence, convertissez sur une date passée, estimez une majoration et conservez les derniers taux hors ligne. Les tarifs sont les taux de référence quotidiens de Francfort et des banques centrales, et non les taux du marché en direct ou des cartes.",
+    "es": "Para viajeros, autónomos y cualquiera que compare precios entre monedas: realice un seguimiento de hasta ocho monedas a la vez, escriba una cantidad en cualquiera de ellas y vea cómo se actualizan las demás. Verifique el historial de tasas de referencia, realice conversiones en una fecha anterior, calcule un margen de beneficio y mantenga las últimas tasas fuera de línea. Las tasas son tasas de referencia diarias de Frankfurt y de los bancos centrales, no tasas reales del mercado o de tarjetas.",
+    "pt-BR": "Para viajantes, freelancers e qualquer pessoa que compare preços entre moedas: acompanhe até oito moedas de uma vez, digite um valor em qualquer uma delas e veja as outras serem atualizadas. Verifique o histórico da taxa de referência, converta em uma data anterior, estime uma margem de lucro e mantenha as últimas taxas off-line. As taxas são taxas de referência diárias de Frankfurter e dos bancos centrais, e não taxas de mercado ou de cartão em tempo real.",
+    "ru": "Для путешественников, фрилансеров и всех, кто сравнивает цены в разных валютах: отслеживайте до восьми валют одновременно, введите сумму в любой из них и просмотрите обновления остальных. Проверяйте историю базовых курсов, конвертируйте на прошлую дату, оценивайте наценку и сохраняйте последние курсы в автономном режиме. Ставки представляют собой ежедневные справочные ставки Франкфуртера и центральных банков, а не текущие рыночные ставки или ставки по картам.",
+    "nl": "Voor reizigers, freelancers en iedereen die prijzen in verschillende valuta's vergelijkt: volg maximaal acht valuta's tegelijk, typ een bedrag in een van de valuta's en zie hoe de andere worden bijgewerkt. Controleer de referentiekoersgeschiedenis, converteer op een datum uit het verleden, schat een toeslag en houd de laatste koersen offline. De tarieven zijn dagelijkse referentietarieven van Frankfurter en centrale banken, geen live markt- of kaarttarieven.",
+    "ar": "للمسافرين والمستقلين وأي شخص يقارن الأسعار عبر العملات: تابع ما يصل إلى ثماني عملات في وقت واحد، واكتب مبلغًا في أي منها، وشاهد تحديث العملات الأخرى. تحقق من سجل المعدل المرجعي، وقم بالتحويل في تاريخ سابق، وقم بتقدير الترميز، واحتفظ بآخر الأسعار دون الاتصال بالإنترنت. الأسعار هي أسعار مرجعية يومية من فرانكفورتر والبنوك المركزية، وليست أسعار السوق المباشرة أو أسعار البطاقات."
   },
   "releaseNotes": {
-    "en": "First release.",
-    "ko": "첫 버전입니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "finance",
   "tags": [
@@ -36,13 +72,13 @@
   "icon": {
     "symbol": "chart.line.uptrend.xyaxis",
     "tint": "#1F6FEB",
-    "url": "apps/com.sobabear.fx-board/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.fx-board/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.fx-board/1.0.0/screenshots/1-board-light.webp",
-    "apps/com.sobabear.fx-board/1.0.0/screenshots/2-chart-dark.webp",
-    "apps/com.sobabear.fx-board/1.0.0/screenshots/3-date-light.webp",
-    "apps/com.sobabear.fx-board/1.0.0/screenshots/4-picker-dark.webp"
+    "apps/com.sobabear.fx-board/1.0.1/screenshots/1-board-light.webp",
+    "apps/com.sobabear.fx-board/1.0.1/screenshots/2-chart-dark.webp",
+    "apps/com.sobabear.fx-board/1.0.1/screenshots/3-date-light.webp",
+    "apps/com.sobabear.fx-board/1.0.1/screenshots/4-picker-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -62,17 +98,26 @@
     "collectsData": false,
     "summary": {
       "en": "Selected currencies, favorites and cached rates stay on this device. Public reference rates are downloaded from sobabear.com or Frankfurter; no personal data is sent.",
-      "ko": "선택한 통화, 즐겨찾기, 저장한 환율은 이 기기에만 있어요. 공개 기준 환율만 sobabear.com 또는 Frankfurter에서 내려받으며 개인 정보는 보내지 않아요."
+      "ko": "선택한 통화, 즐겨찾기, 저장한 환율은 이 기기에만 있어요. 공개 기준 환율만 sobabear.com 또는 Frankfurter에서 내려받으며 개인 정보는 보내지 않아요.",
+      "ja": "選択した通貨、お気に入り、キャッシュされたレートはこのデバイスに残ります。公開参照レートは、sababear.com または Frankfurter からダウンロードされます。個人データは送信されません。",
+      "zh-Hans": "选定的货币、收藏夹和缓存的汇率保留在此设备上。公共参考汇率可从sobabear.com 或Frankfurter 下载；不会发送任何个人数据。",
+      "zh-Hant": "選定的貨幣、收藏夾和快取的匯率保留在此裝置上。公共參考匯率可從sobabear.com 或Frankfurter 下載；不會傳送任何個人資料。",
+      "fr": "Les devises sélectionnées, les favoris et les taux mis en cache restent sur cet appareil. Les tarifs de référence publics sont téléchargés depuis sobabear.com ou Frankfurter ; aucune donnée personnelle n'est envoyée.",
+      "es": "Las monedas seleccionadas, los favoritos y los tipos de cambio almacenados en caché permanecen en este dispositivo. Las tarifas públicas de referencia se descargan de sobabear.com o Frankfurter; no se envían datos personales.",
+      "pt-BR": "As moedas selecionadas, os favoritos e as taxas em cache permanecem neste dispositivo. As taxas de referência públicas são baixadas de sobabear.com ou Frankfurter; nenhum dado pessoal é enviado.",
+      "ru": "Выбранные валюты, избранные и кэшированные курсы остаются на этом устройстве. Публичные справочные курсы загружаются с сайта sobabear.com или Frankfurter; никакие персональные данные не отправляются.",
+      "nl": "Geselecteerde valuta's, favorieten en in de cache opgeslagen koersen blijven op dit apparaat staan. Openbare referentietarieven kunnen worden gedownload van sobabear.com of Frankfurter; er worden geen persoonsgegevens verzonden.",
+      "ar": "تظل العملات المحددة والمفضلات والأسعار المخزنة مؤقتًا على هذا الجهاز. يتم تنزيل الأسعار المرجعية العامة من موقع sobabear.com أو موقع فرانكفورتر؛ لا يتم إرسال أي بيانات شخصية."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-13T15:38:16.836Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.fx-board/1.0.0/package.zip",
-    "size": 59820,
-    "sha256": "acf59716f3cd2399e4c2d8b32546f61dec3b2a59b1dd0d2d88b60d8feb404403",
-    "unpackedSize": 153460,
+    "url": "apps/com.sobabear.fx-board/1.0.1/package.zip",
+    "size": 71555,
+    "sha256": "caf0f7d4c92d82ef12c30c3be8670e3db26c1a36d3bb42e61ddc0fc95f95bde4",
+    "unpackedSize": 199883,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.fx-board/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.fx-board/1.0.1/web/index.html"
 }

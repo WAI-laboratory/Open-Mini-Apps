@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Golden Hour">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B2A6B"/>
+      <stop offset="0.55" stop-color="#C2552D"/>
+      <stop offset="1" stop-color="#F2A93B"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="27" fill="url(#sky)"/>
+  <circle cx="60" cy="78" r="20" fill="#FFE08A"/>
+  <path d="M22 78a38 38 0 0 1 76 0" fill="none" stroke="#FFF4D6" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <rect x="14" y="78" width="92" height="28" fill="#2A1B3D" opacity="0.85"/>
+  <path d="M14 78h92" stroke="#FFF4D6" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

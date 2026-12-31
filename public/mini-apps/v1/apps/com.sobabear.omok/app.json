@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.omok",
   "slug": "omok",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Omok",
-    "ko": "오목"
+    "ko": "오목",
+    "ja": "五目並べ",
+    "zh-Hans": "五子棋",
+    "zh-Hant": "五子棋",
+    "fr": "Omok",
+    "es": "Omok",
+    "pt-BR": "Omok",
+    "ru": "Гомоку",
+    "nl": "Omok",
+    "ar": "خمسة في صف"
   },
   "subtitle": {
     "en": "Five in a row against the computer or a friend",
-    "ko": "컴퓨터나 친구와 두는 오목"
+    "ko": "컴퓨터나 친구와 두는 오목",
+    "ja": "五目並べ：コンピューターか友達と対戦",
+    "zh-Hans": "五子连珠：与电脑或朋友对弈",
+    "zh-Hant": "五子連珠：與電腦或朋友對弈",
+    "fr": "Cinq d'affilée contre l'ordinateur ou un ami",
+    "es": "Cinco seguidos contra el ordenador o un amigo",
+    "pt-BR": "Cinco seguidas contra o computador ou um amigo",
+    "ru": "Гомоку: играйте с компьютером или другом",
+    "nl": "Vijf op een rij tegen de computer of een vriend",
+    "ar": "خمسة في صف ضد الكمبيوتر أو صديق"
   },
   "description": {
     "en": "A classic 15 × 15 Omok board for anyone who wants a quick five-in-a-row game against the computer or a friend on one phone. Play freestyle or renju, where Black cannot make an overline, double-three, or double-four. Tap a point once to preview a stone and again to place it, take back a mistake, and copy the result. It saves your game and record on the device and works fully offline with no ads or accounts.",
-    "ko": "컴퓨터나 친구와 한 휴대폰으로 빠르게 오목 한 판을 두고 싶은 사람을 위한 15×15 오목판이에요. 자유 오목과 렌주를 지원하며, 렌주에서는 흑이 장목(6목 이상), 쌍삼(3-3), 쌍사(4-4)를 만들 수 없어요. 교차점을 한 번 탭하면 미리 보기가 뜨고 다시 탭하면 돌을 놓으며, 수를 무르고 결과를 복사할 수 있어요. 진행 중인 게임과 전적은 기기에 저장되고 광고나 계정 없이 오프라인으로 동작해요."
+    "ko": "컴퓨터나 친구와 한 휴대폰으로 빠르게 오목 한 판을 두고 싶은 사람을 위한 15×15 오목판이에요. 자유 오목과 렌주를 지원하며, 렌주에서는 흑이 장목(6목 이상), 쌍삼(3-3), 쌍사(4-4)를 만들 수 없어요. 교차점을 한 번 탭하면 미리 보기가 뜨고 다시 탭하면 돌을 놓으며, 수를 무르고 결과를 복사할 수 있어요. 진행 중인 게임과 전적은 기기에 저장되고 광고나 계정 없이 오프라인으로 동작해요.",
+    "ja": "古典的な 15 × 15 Omok ボードは、1 台の携帯電話でコンピュータまたは友人との 5 連続ゲームを簡単に楽しみたい人に最適です。黒がオーバーライン、ダブルスリー、ダブルフォーを作ることができないフリースタイルまたは連珠をプレイします。ポイントを 1 回タップして石をプレビューし、もう一度タップして石を配置し、間違いを取り消し、結果をコピーします。ゲームと記録をデバイスに保存し、広告やアカウントなしで完全にオフラインで動作します。",
+    "zh-Hans": "一款经典的 15 × 15 Omok 棋盘，适合任何想要在一部手机上与电脑或朋友进行快速五连胜游戏的人。玩自由式或连珠时，黑方不能形成上线、双三或双四。点击一个点一次预览石头，再次点击放置它，收回错误并复制结果。它将您的游戏和记录保存在设备上，并且完全离线工作，没有广告或帐户。",
+    "zh-Hant": "一款經典的 15 × 15 Omok 棋盤，適合任何想要在一部手機上與電腦或朋友進行快速五連勝遊戲的人。玩自由式或連珠時，黑方不能形成上線、雙三或雙四。點擊一個點一次預覽石頭，再次點擊放置它，收回錯誤並複製結果。它將您的遊戲和記錄保存在設備上，並且完全離線工作，沒有廣告或帳戶。",
+    "fr": "Un plateau Omok 15 × 15 classique pour tous ceux qui souhaitent jouer cinq fois de suite rapidement contre l'ordinateur ou un ami sur un seul téléphone. Jouez en freestyle ou en renju, où les Noirs ne peuvent pas faire d'overline, de double-trois ou de double-quatre. Appuyez une fois sur un point pour prévisualiser une pierre et encore une fois pour la placer, annuler une erreur et copier le résultat. Il enregistre votre jeu et votre enregistrement sur l'appareil et fonctionne entièrement hors ligne, sans publicité ni compte.",
+    "es": "Un tablero Omok clásico de 15 × 15 para cualquiera que quiera un juego rápido de cinco en raya contra la computadora o un amigo en un teléfono. Juega estilo libre o renju, donde las negras no pueden hacer una línea superior, un doble tres o un doble cuatro. Toque un punto una vez para obtener una vista previa de una piedra y nuevamente para colocarla, corregir un error y copiar el resultado. Guarda tu juego y graba en el dispositivo y funciona completamente sin conexión, sin anuncios ni cuentas.",
+    "pt-BR": "Um clássico tabuleiro Omok 15 × 15 para quem quer um jogo rápido de cinco em linha contra o computador ou um amigo em um telefone. Jogue estilo livre ou renju, onde as pretas não podem fazer overline, duplo-três ou duplo-quatro. Toque em um ponto uma vez para visualizar uma pedra e novamente para posicioná-la, corrigir um erro e copiar o resultado. Ele salva seu jogo e grava no dispositivo e funciona totalmente offline, sem anúncios ou contas.",
+    "ru": "Классическая доска «Омок» 15×15 для всех, кто хочет быстро сыграть пять в ряд против компьютера или друга на одном телефоне. Играйте вольным стилем или рэндзю, где черные не могут сделать оверлайн, дабл-тройку или дабл-четыре. Коснитесь точки один раз, чтобы просмотреть камень, и еще раз, чтобы разместить его, исправить ошибку и скопировать результат. Он сохраняет вашу игру и запись на устройстве и работает полностью в автономном режиме, без рекламы и учетных записей.",
+    "nl": "Een klassiek 15×15 Omok-bord voor iedereen die een snel vijf-op-een-rij-spel wil tegen de computer of een vriend op één telefoon. Speel freestyle of renju, waarbij zwart geen overline, dubbel-drie of dubbel-vier kan maken. Tik één keer op een punt om een ​​voorbeeld van een steen te bekijken en nogmaals om deze te plaatsen, een fout ongedaan te maken en het resultaat te kopiëren. Het slaat je game en record op het apparaat op en werkt volledig offline zonder advertenties of accounts.",
+    "ar": "لوحة Omok كلاسيكية مقاس 15 × 15 لأي شخص يريد لعبة سريعة خماسية متتالية ضد الكمبيوتر أو صديق على هاتف واحد. العب بأسلوب حر أو renju، حيث لا يستطيع الأسود عمل خط علوي أو مزدوج ثلاثة أو مزدوج أربعة. اضغط على نقطة مرة واحدة لمعاينة الحجر، ومرة ​​أخرى لوضعه، واستعادة الخطأ، ونسخ النتيجة. فهو يحفظ لعبتك ويسجلها على الجهاز ويعمل بشكل كامل دون اتصال بالإنترنت بدون إعلانات أو حسابات."
   },
   "releaseNotes": {
-    "en": "First release: freestyle and renju on a 15 × 15 board, three computer levels or two players on one phone, take back, and a saved record.",
-    "ko": "첫 출시: 15 × 15 판의 자유룰과 렌주룰, 컴퓨터 세 단계 또는 한 폰으로 두 사람 대전, 무르기, 전적 저장."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -34,11 +70,11 @@
   "icon": {
     "symbol": "circle.lefthalf.filled",
     "tint": "#8A5A24",
-    "url": "apps/com.sobabear.omok/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.omok/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.omok/1.0.0/screenshots/1-play.webp",
-    "apps/com.sobabear.omok/1.0.0/screenshots/2-win.webp"
+    "apps/com.sobabear.omok/1.0.1/screenshots/1-play.webp",
+    "apps/com.sobabear.omok/1.0.1/screenshots/2-win.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -52,17 +88,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your game in progress, settings and record are stored only on this device. The app makes no network requests.",
-      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "진행 중인 게임, 설정, 전적은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "進行中のゲーム、設定、記録はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您正在进行的游戏、设置和记录仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您正在進行的遊戲、設定和記錄僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Votre partie en cours, vos paramètres et votre enregistrement sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "El juego en curso, la configuración y el registro se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seu jogo em andamento, configurações e registros são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваша игра, настройки и запись хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je lopende game, instellingen en gegevens worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين لعبتك قيد التقدم والإعدادات والسجل على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-25T07:04:36.790Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.omok/1.0.0/package.zip",
-    "size": 22658,
-    "sha256": "55d9e0ae062ecb1f6d11560dfcee51e152dd4860c463824358d6a97dde3be16d",
-    "unpackedSize": 61519,
+    "url": "apps/com.sobabear.omok/1.0.1/package.zip",
+    "size": 28730,
+    "sha256": "e171b1e009c15ee4e635d485d640aa841fd1fc5354236641e49c08a057eb0b51",
+    "unpackedSize": 84003,
     "files": 12
   },
-  "webUrl": "apps/com.sobabear.omok/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.omok/1.0.1/web/index.html"
 }

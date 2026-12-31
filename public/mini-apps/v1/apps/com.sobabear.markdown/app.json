@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.markdown",
   "slug": "markdown",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "name": {
     "en": "Markdown Editor",
-    "ko": "마크다운 편집기"
+    "ko": "마크다운 편집기",
+    "ja": "Markdown エディター",
+    "zh-Hans": "Markdown 编辑器",
+    "zh-Hant": "Markdown 編輯器",
+    "fr": "Éditeur Markdown",
+    "es": "Editor Markdown",
+    "pt-BR": "Editor Markdown",
+    "ru": "Редактор Markdown",
+    "nl": "Markdown-editor",
+    "ar": "محرر Markdown"
   },
   "subtitle": {
     "en": "Write Markdown with live preview and tables",
-    "ko": "마크다운을 쓰고 미리 보고 표를 만들어요"
+    "ko": "마크다운을 쓰고 미리 보고 표를 만들어요",
+    "ja": "ライブ プレビューとテーブルを使用して Markdown を作成する",
+    "zh-Hans": "使用实时预览和表格编写 Markdown",
+    "zh-Hant": "使用即時預覽和表格編寫 Markdown",
+    "fr": "Écrivez Markdown avec aperçu en direct et tableaux",
+    "es": "Escribe Markdown con vista previa en vivo y tablas",
+    "pt-BR": "Escreva Markdown com visualização ao vivo e tabelas",
+    "ru": "Напишите Markdown с предварительным просмотром в реальном времени и таблицами.",
+    "nl": "Schrijf Markdown met live preview en tabellen",
+    "ar": "اكتب Markdown مع المعاينة المباشرة والجداول"
   },
   "description": {
     "en": "Write Markdown notes, README files and drafts in a simple editor with live preview. Formatting buttons add headings, bold, italic, code, quotes, lists, tasks and links; a table builder inserts a ready-to-fill grid. See word, character and line counts as you type, keep one draft on this device, copy the Markdown or rendered HTML, and export a .md file. Works offline and shows raw HTML as text.",
-    "ko": "마크다운 메모, README, 초안을 실시간 미리보기와 함께 쓰는 간단한 편집기입니다. 서식 버튼으로 제목·굵게·기울임·코드·인용·목록·할 일·링크를 넣고, 표 만들기로 바로 채울 수 있는 표를 넣을 수 있어요. 입력하는 동안 단어·글자·줄 수를 보여 주고, 초안 하나를 이 기기에 저장하며, 마크다운이나 렌더링된 HTML을 복사하고 .md 파일로 내보냅니다. 오프라인으로 동작하고 원본 HTML은 글자 그대로 표시합니다."
+    "ko": "마크다운 메모, README, 초안을 실시간 미리보기와 함께 쓰는 간단한 편집기입니다. 서식 버튼으로 제목·굵게·기울임·코드·인용·목록·할 일·링크를 넣고, 표 만들기로 바로 채울 수 있는 표를 넣을 수 있어요. 입력하는 동안 단어·글자·줄 수를 보여 주고, 초안 하나를 이 기기에 저장하며, 마크다운이나 렌더링된 HTML을 복사하고 .md 파일로 내보냅니다. 오프라인으로 동작하고 원본 HTML은 글자 그대로 표시합니다.",
+    "ja": "ライブ プレビューを備えたシンプルなエディターで、Markdown ノート、README ファイル、およびドラフトを作成します。書式設定ボタンは、見出し、太字、斜体、コード、引用符、リスト、タスク、リンクを追加します。テーブル ビルダーは、すぐに入力できるグリッドを挿入します。入力時に単語、文字、行数を確認し、このデバイスに 1 つの下書きを保存し、Markdown またはレンダリングされた HTML をコピーし、.md ファイルをエクスポートします。オフラインで動作し、生の HTML をテキストとして表示します。",
+    "zh-Hans": "在具有实时预览功能的简单编辑器中编写 Markdown 笔记、自述文件和草稿。格式按钮添加标题、粗体、斜体、代码、引号、列表、任务和链接；表格构建器插入一个准备填充的网格。在键入时查看字数、字符数和行数，在此设备上保留一份草稿，复制 Markdown 或渲染的 HTML，以及导出 .md 文件。离线工作并将原始 HTML 显示为文本。",
+    "zh-Hant": "在具有即時預覽功能的簡單編輯器中編寫 Markdown 筆記、自述文件和草稿。格式按鈕新增標題、粗體、斜體、程式碼、引號、清單、任務和連結；表格建構器插入一個準備填滿的網格。在鍵入時查看字數、字元數和行數，在此裝置上保留一份草稿，複製 Markdown 或渲染的 HTML，以及匯出 .md 檔案。離線工作並將原始 HTML 顯示為文字。",
+    "fr": "Écrivez des notes Markdown, des fichiers README et des brouillons dans un éditeur simple avec aperçu en direct. Les boutons de formatage ajoutent des titres, des caractères gras, italiques, du code, des citations, des listes, des tâches et des liens ; un constructeur de table insère une grille prête à remplir. Consultez le nombre de mots, de caractères et de lignes au fur et à mesure que vous tapez, conservez un brouillon sur cet appareil, copiez le Markdown ou le HTML rendu et exportez un fichier .md. Fonctionne hors ligne et affiche le HTML brut sous forme de texte.",
+    "es": "Escriba notas de Markdown, archivos README y borradores en un editor sencillo con vista previa en vivo. Los botones de formato añaden títulos, negrita, cursiva, código, citas, listas, tareas y enlaces; un constructor de tablas inserta una cuadrícula lista para llenar. Vea el recuento de palabras, caracteres y líneas mientras escribe, guarde un borrador en este dispositivo, copie Markdown o HTML renderizado y exporte un archivo .md. Funciona sin conexión y muestra HTML sin formato como texto.",
+    "pt-BR": "Escreva notas Markdown, arquivos README e rascunhos em um editor simples com visualização ao vivo. Os botões de formatação adicionam títulos, negrito, itálico, código, aspas, listas, tarefas e links; um construtor de tabela insere uma grade pronta para preencher. Veja a contagem de palavras, caracteres e linhas enquanto você digita, mantenha um rascunho neste dispositivo, copie o Markdown ou HTML renderizado e exporte um arquivo .md. Funciona offline e mostra HTML bruto como texto.",
+    "ru": "Создавайте заметки Markdown, файлы README и черновики в простом редакторе с предварительным просмотром в реальном времени. Кнопки форматирования добавляют заголовки, жирный шрифт, курсив, код, кавычки, списки, задачи и ссылки; построитель таблиц вставляет готовую к заполнению сетку. Просматривайте количество слов, символов и строк во время ввода, сохраняйте один черновик на этом устройстве, копируйте Markdown или визуализированный HTML-код и экспортируйте файл .md. Работает в автономном режиме и показывает необработанный HTML в виде текста.",
+    "nl": "Schrijf Markdown-notities, README-bestanden en concepten in een eenvoudige editor met live preview. Opmaakknoppen voegen koppen, vet, cursief, code, aanhalingstekens, lijsten, taken en links toe; een tafelbouwer voegt een kant-en-klaar raster in. Bekijk het aantal woorden, tekens en regels terwijl u typt, bewaar één concept op dit apparaat, kopieer de Markdown of weergegeven HTML en exporteer een .md-bestand. Werkt offline en toont onbewerkte HTML als tekst.",
+    "ar": "اكتب ملاحظات Markdown وملفات README والمسودات في محرر بسيط مع معاينة مباشرة. تضيف أزرار التنسيق العناوين والخط العريض والمائل والتعليمات البرمجية وعلامات الاقتباس والقوائم والمهام والروابط؛ يقوم منشئ الجدول بإدراج شبكة جاهزة للملء. اطلع على عدد الكلمات والأحرف والسطور أثناء الكتابة، واحتفظ بمسودة واحدة على هذا الجهاز، وانسخ Markdown أو HTML المعروض، وقم بتصدير ملف .md. يعمل دون اتصال بالإنترنت ويظهر HTML الخام كنص."
   },
   "releaseNotes": {
-    "en": "First release: live Markdown preview, a formatting toolbar, a table builder, word and character counts, an on-device draft, copy as Markdown or HTML, and .md export.",
-    "ko": "첫 출시: 실시간 마크다운 미리보기, 서식 도구 모음, 표 만들기, 단어·글자 수 세기, 기기 내 초안 저장, 마크다운·HTML 복사, .md 내보내기."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "productivity",
   "tags": [
@@ -38,13 +74,13 @@
   "icon": {
     "symbol": "doc.richtext",
     "tint": "#7C3AED",
-    "url": "apps/com.sobabear.markdown/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.markdown/1.0.2/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.markdown/1.0.0/screenshots/1-split-light.webp",
-    "apps/com.sobabear.markdown/1.0.0/screenshots/2-preview-dark.webp",
-    "apps/com.sobabear.markdown/1.0.0/screenshots/3-table-ko.webp",
-    "apps/com.sobabear.markdown/1.0.0/screenshots/4-preview-ko.webp"
+    "apps/com.sobabear.markdown/1.0.2/screenshots/1-split-light.webp",
+    "apps/com.sobabear.markdown/1.0.2/screenshots/2-preview-dark.webp",
+    "apps/com.sobabear.markdown/1.0.2/screenshots/3-table-ko.webp",
+    "apps/com.sobabear.markdown/1.0.2/screenshots/4-preview-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -68,17 +104,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your draft stays on this device. Files leave the app only when you export them.",
-      "ko": "초안은 이 기기에만 저장됩니다. 직접 내보낼 때만 파일이 앱 밖으로 전달됩니다."
+      "ko": "초안은 이 기기에만 저장됩니다. 직접 내보낼 때만 파일이 앱 밖으로 전달됩니다.",
+      "ja": "下書きはこのデバイスに残ります。ファイルはエクスポートする場合にのみアプリから削除されます。",
+      "zh-Hans": "您的草稿保留在此设备上。仅当您导出文件时，文件才会离开应用程序。",
+      "zh-Hant": "您的草稿保留在此裝置上。只有當您匯出檔案時，檔案才會離開應用程式。",
+      "fr": "Votre brouillon reste sur cet appareil. Les fichiers quittent l'application uniquement lorsque vous les exportez.",
+      "es": "Tu borrador permanece en este dispositivo. Los archivos salen de la aplicación solo cuando los exportas.",
+      "pt-BR": "Seu rascunho permanece neste dispositivo. Os arquivos saem do aplicativo somente quando você os exporta.",
+      "ru": "Ваш черновик останется на этом устройстве. Файлы покидают приложение только тогда, когда вы их экспортируете.",
+      "nl": "Je concept blijft op dit apparaat staan. Bestanden verlaten de app alleen wanneer u ze exporteert.",
+      "ar": "تبقى مسودتك على هذا الجهاز. لا تترك الملفات التطبيق إلا عند تصديرها."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T08:09:00.397Z",
+  "publishedAt": "2026-12-31T07:33:58.050Z",
   "package": {
-    "url": "apps/com.sobabear.markdown/1.0.0/package.zip",
-    "size": 20868,
-    "sha256": "07ecb9835f8db7933ba71bcb0953032b0c1fcfe3e67ec143b9513b8a7c2bbe5d",
-    "unpackedSize": 59734,
+    "url": "apps/com.sobabear.markdown/1.0.2/package.zip",
+    "size": 25225,
+    "sha256": "7bf5a979f6ea210db79b10bcecfa248aa35b72952f8696449604a53416e13f00",
+    "unpackedSize": 77666,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.markdown/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.markdown/1.0.2/web/index.html"
 }

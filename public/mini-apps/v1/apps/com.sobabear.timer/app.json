@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.timer",
   "slug": "timer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Timer",
-    "ko": "타이머"
+    "ko": "타이머",
+    "ja": "タイマー",
+    "zh-Hans": "计时器",
+    "zh-Hant": "計時器",
+    "fr": "Minuteur",
+    "es": "Minutero",
+    "pt-BR": "Temporizador",
+    "ru": "Таймер",
+    "nl": "Timer",
+    "ar": "الموقت"
   },
   "subtitle": {
     "en": "Countdown, stopwatch and Pomodoro",
-    "ko": "카운트다운·스톱워치·뽀모도로"
+    "ko": "카운트다운·스톱워치·뽀모도로",
+    "ja": "カウントダウン、ストップウォッチ、ポモドーロ",
+    "zh-Hans": "倒计时、秒表和番茄钟",
+    "zh-Hant": "倒數計時、秒錶和番茄鐘",
+    "fr": "Compte à rebours, chronomètre et Pomodoro",
+    "es": "Cuenta atrás, cronómetro y Pomodoro",
+    "pt-BR": "Contagem regressiva, cronômetro e Pomodoro",
+    "ru": "Обратный отсчет, секундомер и Помодоро",
+    "nl": "Aftellen, stopwatch en Pomodoro",
+    "ar": "العد التنازلي وساعة التوقيت وبومودورو"
   },
   "description": {
     "en": "A small timer that works offline: start a countdown from quick presets or your own hours, minutes and seconds, time laps with the stopwatch, and work in Pomodoro focus and break sessions. The countdown keeps running when the tab is in the background, keeps the screen on while it runs, and shows the time left in the tab title. Everything stays on this device.",
-    "ko": "오프라인에서 쓰는 타이머입니다. 빠른 시작 버튼이나 직접 입력한 시·분·초로 카운트다운을 시작하고, 스톱워치로 랩을 재고, 뽀모도로 집중·휴식 세션으로 일할 수 있어요. 다른 탭을 보고 있어도 시간은 계속 흐르고, 작동 중에는 화면을 켜 두며, 남은 시간이 탭 제목에 표시됩니다. 모든 설정은 이 기기에만 저장됩니다."
+    "ko": "오프라인에서 쓰는 타이머입니다. 빠른 시작 버튼이나 직접 입력한 시·분·초로 카운트다운을 시작하고, 스톱워치로 랩을 재고, 뽀모도로 집중·휴식 세션으로 일할 수 있어요. 다른 탭을 보고 있어도 시간은 계속 흐르고, 작동 중에는 화면을 켜 두며, 남은 시간이 탭 제목에 표시됩니다. 모든 설정은 이 기기에만 저장됩니다.",
+    "ja": "オフラインで動作する小さなタイマー: クイックプリセットまたは独自の時間、分、秒からカウントダウンを開始し、ストップウォッチでタイムラップを計測し、ポモドーロの集中セッションと休憩セッションで作業します。タブがバックグラウンドにあるときもカウントダウンは実行され続け、実行中は画面がオンのままになり、タブのタイトルに残り時間が表示されます。すべてがこのデバイス上に残ります。",
+    "zh-Hans": "离线工作的小型计时器：从快速预设或您自己的小时、分钟和秒开始倒计时，用秒表计时，并在番茄工作法焦点和休息时段中工作。当选项卡在后台时，倒计时持续运行，运行时保持屏幕打开，并在选项卡标题中显示剩余时间。一切都保留在该设备上。",
+    "zh-Hant": "離線工作的小型計時器：從快速預設或您自己的小時、分鐘和秒開始倒數計時，用秒錶計時，並在番茄工作法焦點和休息時段中工作。當選項卡在背景時，倒數計時持續運行，運行時保持螢幕打開，並在選項卡標題中顯示剩餘時間。一切都保留在該設備上。",
+    "fr": "Un petit minuteur qui fonctionne hors ligne : démarrez un compte à rebours à partir de préréglages rapides ou de vos propres heures, minutes et secondes, des tours de temps avec le chronomètre et travaillez dans des sessions de concentration et de pause Pomodoro. Le compte à rebours continue de fonctionner lorsque l'onglet est en arrière-plan, maintient l'écran allumé pendant son exécution et affiche le temps restant dans le titre de l'onglet. Tout reste sur cet appareil.",
+    "es": "Un pequeño temporizador que funciona sin conexión: inicia una cuenta regresiva a partir de ajustes preestablecidos rápidos o de tus propias horas, minutos y segundos, realiza lapsos de tiempo con el cronómetro y trabaja en sesiones de descanso y concentración de Pomodoro. La cuenta regresiva sigue funcionando cuando la pestaña está en segundo plano, mantiene la pantalla encendida mientras se ejecuta y muestra el tiempo restante en el título de la pestaña. Todo queda en este dispositivo.",
+    "pt-BR": "Um pequeno cronômetro que funciona offline: inicie uma contagem regressiva a partir de predefinições rápidas ou de suas próprias horas, minutos e segundos, lapsos de tempo com o cronômetro e trabalhe nas sessões de foco e intervalo do Pomodoro. A contagem regressiva continua em execução quando a guia está em segundo plano, mantém a tela ligada enquanto ela é executada e mostra o tempo restante no título da guia. Tudo fica neste dispositivo.",
+    "ru": "Небольшой таймер, работающий в автономном режиме: начните обратный отсчет с быстрых настроек или собственных часов, минут и секунд, временных интервалов с помощью секундомера и работайте в сеансах фокусировки и перерывов Pomodoro. Обратный отсчет продолжается, когда вкладка находится в фоновом режиме, экран остается включенным во время работы и показывает оставшееся время в заголовке вкладки. Все остается на этом устройстве.",
+    "nl": "Een kleine timer die offline werkt: start het aftellen vanuit snelle presets of je eigen uren, minuten en seconden, time laps met de stopwatch en werk in Pomodoro focus- en pauzesessies. Het aftellen blijft lopen wanneer het tabblad op de achtergrond staat, houdt het scherm ingeschakeld terwijl het actief is en toont de resterende tijd in de titel van het tabblad. Alles blijft op dit apparaat.",
+    "ar": "مؤقت صغير يعمل دون الاتصال بالإنترنت: ابدأ العد التنازلي من الإعدادات المسبقة السريعة أو الساعات والدقائق والثواني الخاصة بك، والفترات الزمنية باستخدام ساعة الإيقاف، واعمل في جلسات التركيز والاستراحة في بومودورو. يستمر العد التنازلي في العمل عندما تكون علامة التبويب في الخلفية، ويبقي الشاشة قيد التشغيل أثناء تشغيلها، ويعرض الوقت المتبقي في عنوان علامة التبويب. كل شيء يبقى على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "First release: countdown timers with quick presets and +1 minute, a stopwatch with laps, and Pomodoro sessions with adjustable lengths and auto-start.",
-    "ko": "첫 출시: 빠른 시작과 +1분을 지원하는 카운트다운, 랩이 있는 스톱워치, 길이를 조절할 수 있는 뽀모도로 세션."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "productivity",
   "tags": [
@@ -37,14 +73,14 @@
   "icon": {
     "symbol": "timer",
     "tint": "#0284C7",
-    "url": "apps/com.sobabear.timer/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.timer/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.timer/1.0.0/screenshots/1-countdown-light.webp",
-    "apps/com.sobabear.timer/1.0.0/screenshots/2-countdown-dark.webp",
-    "apps/com.sobabear.timer/1.0.0/screenshots/3-stopwatch-light.webp",
-    "apps/com.sobabear.timer/1.0.0/screenshots/4-pomodoro-dark.webp",
-    "apps/com.sobabear.timer/1.0.0/screenshots/5-countdown-ko.webp"
+    "apps/com.sobabear.timer/1.0.1/screenshots/1-countdown-light.webp",
+    "apps/com.sobabear.timer/1.0.1/screenshots/2-countdown-dark.webp",
+    "apps/com.sobabear.timer/1.0.1/screenshots/3-stopwatch-light.webp",
+    "apps/com.sobabear.timer/1.0.1/screenshots/4-pomodoro-dark.webp",
+    "apps/com.sobabear.timer/1.0.1/screenshots/5-countdown-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -68,17 +104,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your timers, laps and Pomodoro settings are stored only on this device. The app makes no network requests.",
-      "ko": "타이머·랩·뽀모도로 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "타이머·랩·뽀모도로 설정은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "タイマー、ラップ、ポモドーロ設定はこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您的计时器、圈数和番茄钟设置仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您的計時器、圈數和番茄鐘設定僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Vos chronomètres, tours et paramètres Pomodoro sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Sus cronómetros, vueltas y configuraciones de Pomodoro se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seus cronômetros, voltas e configurações do Pomodoro são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Ваши таймеры, круги и настройки Pomodoro хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Uw timers, ronden en Pomodoro-instellingen worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "يتم تخزين الموقتات والجولات وإعدادات بومودورو على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T08:09:00.397Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.timer/1.0.0/package.zip",
-    "size": 20784,
-    "sha256": "77dbc8a78cdf90a1da75caf77e1f901207ec76b3e892cfb14d4db8cba79dedff",
-    "unpackedSize": 62337,
+    "url": "apps/com.sobabear.timer/1.0.1/package.zip",
+    "size": 25061,
+    "sha256": "2d98d861d81a5207c77681d7a17a0471cb060522c82027b176ce97e769240607",
+    "unpackedSize": 79269,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.timer/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.timer/1.0.1/web/index.html"
 }

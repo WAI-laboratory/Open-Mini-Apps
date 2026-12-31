@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.chemistry",
   "slug": "chemistry",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Periodic Table & Chemistry",
-    "ko": "주기율표·화학"
+    "ko": "주기율표·화학",
+    "ja": "周期表と化学",
+    "zh-Hans": "元素周期表与化学",
+    "zh-Hant": "元素週期表與化學",
+    "fr": "Tableau périodique et chimie",
+    "es": "Tabla periódica y química",
+    "pt-BR": "Tabela Periódica e Química",
+    "ru": "Таблица Менделеева и химия",
+    "nl": "Periodiek systeem",
+    "ar": "الجدول الدوري والكيمياء"
   },
   "subtitle": {
     "en": "Elements, molar mass, solutions, pH, gas",
-    "ko": "원소, 몰질량, 용액, pH, 기체"
+    "ko": "원소, 몰질량, 용액, pH, 기체",
+    "ja": "元素、モル質量、溶液、pH、ガス",
+    "zh-Hans": "元素、摩尔质量、溶液、pH、气体",
+    "zh-Hant": "元素、摩爾質量、溶液、pH、氣體",
+    "fr": "Éléments, masse molaire, solutions, pH, gaz",
+    "es": "Elementos, masa molar, soluciones, pH, gas.",
+    "pt-BR": "Elementos, massa molar, soluções, pH, gás",
+    "ru": "Элементы, молярная масса, растворы, pH, газ",
+    "nl": "Elementen, molaire massa, oplossingen, pH, gas",
+    "ar": "العناصر، الكتلة المولية، المحاليل، الرقم الهيدروجيني، الغاز"
   },
   "description": {
     "en": "Explore all 118 elements, compute molar mass from a chemical formula (including parentheses and hydrates), solve dilution and molarity, calculate pH/pOH and buffer pH, and use the ideal gas law. Data and calculations stay on this device; works offline. For education, not lab safety or medical advice.",
-    "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요."
+    "ko": "118개 원소를 살펴보고, 화학식(괄호·수화물 포함)으로 몰질량을 계산하세요. 희석·몰농도, pH/pOH·완충 용액 pH, 이상 기체 법칙도 지원해요. 데이터와 계산은 이 기기에만 남고 오프라인에서 동작해요. 교육용이며 실험실 안전이나 의학적 조언이 아니에요.",
+    "ja": "118 個すべての元素を調べ、化学式 (括弧と水和物を含む) からモル質量を計算し、希釈とモル濃度を解き、pH/pOH と緩衝液の pH を計算し、理想気体の法則を使用します。データと計算はこのデバイスに残ります。オフラインでも動作します。研究室の安全や医学的アドバイスではなく、教育のためです。",
+    "zh-Hans": "探索所有 118 种元素，根据化学式（包括括号和水合物）计算摩尔质量，求解稀释度和摩尔浓度，计算 pH/pOH 和缓冲液 pH 值，并使用理想气体定律。数据和计算保留在此设备上；离线工作。用于教育，而不是实验室安全或医疗建议。",
+    "zh-Hant": "探索所有 118 個元素，根據化學式（包括括號和水合物）計算摩爾質量，求解稀釋度和摩爾濃度，計算 pH/pOH 和緩衝液 pH 值，並使用理想氣體定律。數據和計算保留在此設備上；離線工作。用於教育，而不是實驗室安全或醫療建議。",
+    "fr": "Explorez les 118 éléments, calculez la masse molaire à partir d'une formule chimique (y compris les parenthèses et les hydrates), résolvez la dilution et la molarité, calculez le pH/pOH et le pH tampon et utilisez la loi des gaz parfaits. Les données et les calculs restent sur cet appareil ; fonctionne hors ligne. Pour l’éducation, pas pour la sécurité en laboratoire ou pour des conseils médicaux.",
+    "es": "Explore los 118 elementos, calcule la masa molar a partir de una fórmula química (incluidos paréntesis e hidratos), resuelva la dilución y la molaridad, calcule el pH/pOH y el pH del tampón y utilice la ley de los gases ideales. Los datos y cálculos permanecen en este dispositivo; funciona sin conexión. Para educación, no para seguridad de laboratorio o asesoramiento médico.",
+    "pt-BR": "Explore todos os 118 elementos, calcule a massa molar a partir de uma fórmula química (incluindo parênteses e hidratos), resolva diluição e molaridade, calcule pH/pOH e pH tampão e use a lei dos gases ideais. Os dados e cálculos permanecem neste dispositivo; funciona off-line. Para educação, não para segurança de laboratório ou aconselhamento médico.",
+    "ru": "Изучите все 118 элементов, вычислите молярную массу по химической формуле (включая скобки и гидраты), определите разбавление и молярность, рассчитайте pH/pOH и pH буфера и используйте закон идеального газа. Данные и расчеты остаются на этом устройстве; работает в автономном режиме. Для образования, а не для лабораторной безопасности или медицинских консультаций.",
+    "nl": "Onderzoek alle 118 elementen, bereken de molmassa op basis van een chemische formule (inclusief haakjes en hydraten), los de verdunning en molariteit op, bereken de pH/pOH en buffer-pH en gebruik de ideale gaswet. Gegevens en berekeningen blijven op dit apparaat; werkt offline. Voor onderwijs, niet voor laboratoriumveiligheid of medisch advies.",
+    "ar": "استكشف جميع العناصر البالغ عددها 118 عنصرًا، واحسب الكتلة المولية من الصيغة الكيميائية (بما في ذلك الأقواس والهيدرات)، وحل التخفيف والمولارية، واحسب الرقم الهيدروجيني/pOH والرقم الهيدروجيني المنظم، واستخدم قانون الغاز المثالي. تبقى البيانات والحسابات على هذا الجهاز؛ يعمل حاليا. من أجل التعليم، وليس سلامة المختبر أو المشورة الطبية."
   },
   "releaseNotes": {
-    "en": "Try examples for dilution and the ideal gas law. The calculators now highlight the solved value and help you fix invalid entries.",
-    "ko": "희석과 이상 기체 법칙을 예제로 시작할 수 있어요. 계산한 값을 강조하고 잘못된 입력의 수정 방법을 안내해요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "education",
   "tags": [
@@ -35,11 +71,11 @@
   "icon": {
     "symbol": "atom",
     "tint": "#0E7490",
-    "url": "apps/com.sobabear.chemistry/1.0.3/web/icon.svg"
+    "url": "apps/com.sobabear.chemistry/1.0.4/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.chemistry/1.0.3/screenshots/1-light.webp",
-    "apps/com.sobabear.chemistry/1.0.3/screenshots/2-dark.webp"
+    "apps/com.sobabear.chemistry/1.0.4/screenshots/1-light.webp",
+    "apps/com.sobabear.chemistry/1.0.4/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -53,17 +89,26 @@
     "collectsData": false,
     "summary": {
       "en": "All data and calculations stay on this device. Nothing is uploaded or sent.",
-      "ko": "모든 데이터와 계산은 이 기기에만 있어요. 업로드하거나 보내지 않아요."
+      "ko": "모든 데이터와 계산은 이 기기에만 있어요. 업로드하거나 보내지 않아요.",
+      "ja": "すべてのデータと計算はこのデバイスに保存されます。何もアップロードまたは送信されません。",
+      "zh-Hans": "所有数据和计算都保留在该设备上。没有上传或发送任何内容。",
+      "zh-Hant": "所有數據和計算都保留在該設備上。沒有上傳或發送任何內容。",
+      "fr": "Toutes les données et calculs restent sur cet appareil. Rien n'est téléchargé ou envoyé.",
+      "es": "Todos los datos y cálculos permanecen en este dispositivo. No se carga ni envía nada.",
+      "pt-BR": "Todos os dados e cálculos permanecem neste dispositivo. Nada é carregado ou enviado.",
+      "ru": "Все данные и расчеты остаются на этом устройстве. Ничего не загружается и не отправляется.",
+      "nl": "Alle gegevens en berekeningen blijven op dit apparaat. Er wordt niets geüpload of verzonden.",
+      "ar": "تبقى جميع البيانات والحسابات على هذا الجهاز. لا يتم تحميل أو إرسال أي شيء."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T10:53:43.489Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.chemistry/1.0.3/package.zip",
-    "size": 45742,
-    "sha256": "7b11eafab86a6cd892f150ea54bf5ab6388e3001cf155381326b7925dc013832",
-    "unpackedSize": 116199,
+    "url": "apps/com.sobabear.chemistry/1.0.4/package.zip",
+    "size": 53330,
+    "sha256": "204ef8f3b2b420b73c83e5d5763717e196ec95fe54bd6d2df892b8dd7c7b72b2",
+    "unpackedSize": 145210,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.chemistry/1.0.3/web/index.html"
+  "webUrl": "apps/com.sobabear.chemistry/1.0.4/web/index.html"
 }

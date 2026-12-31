@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.signallamp",
   "slug": "signal-lamp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Signal Lamp",
-    "ko": "시그널 램프"
+    "ko": "시그널 램프",
+    "ja": "信号灯",
+    "zh-Hans": "信号灯",
+    "zh-Hant": "號誌燈",
+    "fr": "Lampe de signalisation",
+    "es": "Lámpara de señal",
+    "pt-BR": "Lâmpada de sinalização",
+    "ru": "Сигнальная лампа",
+    "nl": "Signaallamp",
+    "ar": "مصباح إشارة"
   },
   "subtitle": {
     "en": "Send Morse code with your flashlight",
-    "ko": "손전등으로 모스 부호 보내기"
+    "ko": "손전등으로 모스 부호 보내기",
+    "ja": "懐中電灯でモールス信号を送信する",
+    "zh-Hans": "使用手电筒发送莫尔斯电码",
+    "zh-Hant": "使用手電筒發送摩斯電碼",
+    "fr": "Envoyez du code Morse avec votre lampe de poche",
+    "es": "Envía código Morse con tu linterna",
+    "pt-BR": "Envie código Morse com sua lanterna",
+    "ru": "Отправьте код Морзе с помощью фонарика",
+    "nl": "Stuur morsecode met je zaklamp",
+    "ar": "أرسل رمز مورس باستخدام مصباحك اليدوي"
   },
   "description": {
     "en": "Turn anything you type into blinking Morse code. Signal Lamp flashes your phone's flashlight in exact dot-and-dash timing while playing a tone and tapping out the rhythm on your wrist, with an on-screen lamp that shows each letter as it goes. Pick a speed from 5 to 20 WPM, copy the plain Morse, check the built-in chart, or send SOS in one tap. Works fully offline, keeps your draft on this device, and falls back to the on-screen lamp and tone in a browser.",
-    "ko": "입력한 문장을 깜빡이는 모스 부호로 바꿔 보내요. 시그널 램프는 손전등을 정확한 점·선 박자로 깜빡이면서 소리와 진동을 함께 울리고, 화면 속 램프에 지금 보내는 글자를 보여 줘요. 속도는 5~20 WPM 중에 고를 수 있고, 모스 부호 복사와 내장 부호표, 한 번에 보내는 SOS 버튼도 있어요. 완전 오프라인으로 동작하고 초안은 이 기기에만 저장되며, 브라우저에서는 화면 램프와 소리로 대신 재생돼요."
+    "ko": "입력한 문장을 깜빡이는 모스 부호로 바꿔 보내요. 시그널 램프는 손전등을 정확한 점·선 박자로 깜빡이면서 소리와 진동을 함께 울리고, 화면 속 램프에 지금 보내는 글자를 보여 줘요. 속도는 5~20 WPM 중에 고를 수 있고, 모스 부호 복사와 내장 부호표, 한 번에 보내는 SOS 버튼도 있어요. 완전 오프라인으로 동작하고 초안은 이 기기에만 저장되며, 브라우저에서는 화면 램프와 소리로 대신 재생돼요.",
+    "ja": "入力した内容を点滅するモールス信号に変換します。 Signal Lamp は、トーンを再生して手首でリズムを叩きながら、正確な点とダッシュのタイミングで携帯電話の懐中電灯を点滅させ、画面上のランプに各文字が表示されます。 5 ～ 20 WPM の速度を選択し、普通のモールス信号をコピーしたり、内蔵のチャートを確認したり、ワンタップで SOS を送信したりできます。完全にオフラインで動作し、下書きをこのデバイスに保存し、ブラウザーの画面上のランプとトーンに戻ります。",
+    "zh-Hans": "将您输入的任何内容转换为闪烁的摩尔斯电码。信号灯会以精确的点划时间闪烁手机的手电筒，同时播放音调并敲击手腕上的节奏，屏幕上的灯会显示每个字母。选择 5 到 20 WPM 的速度、复制普通莫尔斯电码、检查内置图表或一键发送 SOS。完全离线工作，将草稿保留在此设备上，然后返回到浏览器中的屏幕指示灯和提示音。",
+    "zh-Hant": "將您輸入的任何內容轉換為閃爍的摩斯電碼。信號燈會以精確的點劃時間閃爍手機的手電筒，同時播放音調並敲擊手腕上的節奏，螢幕上的燈會顯示每個字母。選擇 5 到 20 WPM 的速度、複製普通莫爾斯電碼、檢查內建圖表或一鍵發送 SOS。完全離線工作，將草稿保留在此裝置上，然後返回瀏覽器中的螢幕指示燈和提示音。",
+    "fr": "Transformez tout ce que vous tapez en code Morse clignotant. La lampe de signalisation fait clignoter la lampe de poche de votre téléphone selon un timing précis tout en émettant une tonalité et en tapant le rythme sur votre poignet, avec une lampe à l'écran qui affiche chaque lettre au fur et à mesure. Choisissez une vitesse de 5 à 20 WPM, copiez le Morse simple, vérifiez le tableau intégré ou envoyez un SOS en un seul clic. Fonctionne entièrement hors ligne, conserve votre brouillon sur cet appareil et revient au voyant et à la tonalité à l'écran dans un navigateur.",
+    "es": "Convierte todo lo que escribas en código Morse parpadeante. La lámpara de señal hace parpadear la linterna de tu teléfono con una sincronización exacta de puntos y rayas mientras reproduce un tono y marca el ritmo en tu muñeca, con una lámpara en pantalla que muestra cada letra a medida que avanza. Elija una velocidad de 5 a 20 palabras por minuto, copie el código Morse simple, consulte el gráfico integrado o envíe SOS con un solo toque. Funciona completamente sin conexión, mantiene su borrador en este dispositivo y vuelve a la lámpara y al tono en pantalla en un navegador.",
+    "pt-BR": "Transforme tudo o que você digita em código Morse piscante. A lâmpada de sinal pisca a lanterna do seu telefone no tempo exato de ponto e traço enquanto reproduz um tom e marca o ritmo em seu pulso, com uma lâmpada na tela que mostra cada letra conforme ela avança. Escolha uma velocidade de 5 a 20 WPM, copie o Morse simples, verifique o gráfico integrado ou envie SOS com um toque. Funciona totalmente off-line, mantém seu rascunho neste dispositivo e recorre à lâmpada e ao tom da tela em um navegador.",
+    "ru": "Превратите все, что вы вводите, в мигающую азбуку Морзе. Сигнальная лампа мигает фонариком вашего телефона в точное время, воспроизводя мелодию и отбивая ритм на запястье, а экранная лампа показывает каждую букву по мере ее появления. Выберите скорость от 5 до 20 слов в минуту, скопируйте простую азбуку Морзе, проверьте встроенную диаграмму или отправьте SOS одним нажатием. Работает полностью в автономном режиме, сохраняет черновик на этом устройстве и переключается на экранную лампочку и звуковой сигнал в браузере.",
+    "nl": "Verander alles wat u typt in knipperende morsecode. Signaallamp laat de zaklamp van je telefoon met exacte punt-en-streepjes-timing knipperen terwijl je een toon speelt en het ritme op je pols tikt, met een lamp op het scherm die elke letter laat zien terwijl deze loopt. Kies een snelheid van 5 tot 20 WPM, kopieer de gewone Morse, bekijk de ingebouwde kaart of stuur SOS met één tik. Werkt volledig offline, bewaart uw concept op dit apparaat en valt terug op de schermlamp en -toon in een browser.",
+    "ar": "قم بتحويل أي شيء تكتبه إلى رمز مورس الوامض. يعمل مصباح الإشارة على وميض مصباح هاتفك في التوقيت الدقيق للنقطة والشرطة أثناء تشغيل نغمة والنقر على الإيقاع على معصمك، باستخدام مصباح على الشاشة يُظهر كل حرف أثناء انتقاله. اختر سرعة من 5 إلى 20 WPM، أو انسخ Morse العادي، أو تحقق من المخطط المدمج، أو أرسل SOS بنقرة واحدة. يعمل بشكل كامل دون اتصال بالإنترنت، ويحتفظ بمسودتك على هذا الجهاز، ويعود إلى المصباح الذي يظهر على الشاشة والنغمة في المتصفح."
   },
   "releaseNotes": {
-    "en": "Wider 8 pt spacing between speed controls, added hover, pointer and disabled cues, and a 100dvh layout.",
-    "ko": "속도 버튼 간격을 8pt로 넓히고, 호버·포인터·비활성 표시와 100dvh 레이아웃을 적용했어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -42,12 +78,12 @@
   "icon": {
     "symbol": "flashlight.on.fill",
     "tint": "#F5A524",
-    "url": "apps/com.sobabear.signallamp/1.0.2/web/icon.svg"
+    "url": "apps/com.sobabear.signallamp/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.signallamp/1.0.2/screenshots/1-ready.webp",
-    "apps/com.sobabear.signallamp/1.0.2/screenshots/2-playing.webp",
-    "apps/com.sobabear.signallamp/1.0.2/screenshots/3-reference.webp"
+    "apps/com.sobabear.signallamp/1.0.3/screenshots/1-ready.webp",
+    "apps/com.sobabear.signallamp/1.0.3/screenshots/2-playing.webp",
+    "apps/com.sobabear.signallamp/1.0.3/screenshots/3-reference.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -72,17 +108,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your draft message and speed stay only on this device. The flashlight, vibration and screen wake lock run only while a signal is playing and the app is on screen. The app makes no network requests and has no accounts, tracking or ads.",
-      "ko": "작성 중인 메시지와 속도 설정은 이 기기에만 저장돼요. 손전등과 진동, 화면 켜짐 유지는 신호를 보내는 동안 앱이 화면에 떠 있을 때만 동작해요. 앱은 네트워크 요청을 하지 않고 계정, 추적, 광고가 없어요."
+      "ko": "작성 중인 메시지와 속도 설정은 이 기기에만 저장돼요. 손전등과 진동, 화면 켜짐 유지는 신호를 보내는 동안 앱이 화면에 떠 있을 때만 동작해요. 앱은 네트워크 요청을 하지 않고 계정, 추적, 광고가 없어요.",
+      "ja": "下書きメッセージと速度はこのデバイスにのみ保存されます。懐中電灯、振動、画面ウェイクロックは、信号が再生されアプリが画面に表示されている間のみ実行されます。このアプリはネットワーク リクエストを行わず、アカウント、追跡、広告もありません。",
+      "zh-Hans": "您的草稿消息和速度仅保留在此设备上。手电筒、振动和屏幕唤醒锁仅在播放信号且应用程序显示在屏幕上时运行。该应用程序不发出网络请求，也没有帐户、跟踪或广告。",
+      "zh-Hant": "您的草稿訊息和速度僅保留在此裝置上。手電筒、震動和螢幕喚醒鎖定僅在播放訊號且應用程式顯示在螢幕上時運作。該應用程式不發出網路請求，也沒有帳戶、追蹤或廣告。",
+      "fr": "Votre brouillon de message et votre vitesse restent uniquement sur cet appareil. La lampe de poche, les vibrations et le verrouillage de l'écran ne fonctionnent que lorsqu'un signal est émis et que l'application est à l'écran. L'application ne fait aucune demande de réseau et n'a aucun compte, suivi ou publicité.",
+      "es": "El borrador del mensaje y la velocidad permanecen solo en este dispositivo. La linterna, la vibración y el bloqueo de activación de la pantalla se ejecutan solo mientras se reproduce una señal y la aplicación está en la pantalla. La aplicación no realiza solicitudes de red y no tiene cuentas, seguimiento ni anuncios.",
+      "pt-BR": "O rascunho da mensagem e a velocidade permanecem apenas neste dispositivo. A lanterna, a vibração e o bloqueio de ativação da tela são executados apenas enquanto um sinal está sendo reproduzido e o aplicativo está na tela. O aplicativo não faz solicitações de rede e não possui contas, rastreamento ou anúncios.",
+      "ru": "Черновик сообщения и скорость останутся только на этом устройстве. Фонарик, вибрация и блокировка пробуждения экрана работают только во время воспроизведения сигнала и приложения на экране. Приложение не отправляет сетевые запросы и не имеет учетных записей, отслеживания или рекламы.",
+      "nl": "Uw conceptbericht en snelheid blijven alleen op dit apparaat staan. De zaklamp, trillingen en schermwakelock werken alleen als er een signaal wordt afgespeeld en de app op het scherm staat. De app doet geen netwerkverzoeken en heeft geen accounts, tracking of advertenties.",
+      "ar": "تبقى مسودة رسالتك وسرعتك على هذا الجهاز فقط. يعمل المصباح اليدوي والاهتزاز وقفل تنشيط الشاشة فقط أثناء تشغيل الإشارة ويكون التطبيق على الشاشة. لا يقدم التطبيق أي طلبات للشبكة ولا يحتوي على حسابات أو تتبع أو إعلانات."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T13:22:43.645Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.signallamp/1.0.2/package.zip",
-    "size": 19694,
-    "sha256": "d9c50900ee8eafd0a9fb41507c45a4792b5c049f3cec1c8645f83b80805137d8",
-    "unpackedSize": 54698,
+    "url": "apps/com.sobabear.signallamp/1.0.3/package.zip",
+    "size": 24310,
+    "sha256": "edbbd74f94ef99f187ee7976514e428b5e7ca981ed61621b86e0f776bc8e2eed",
+    "unpackedSize": 69889,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.signallamp/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.signallamp/1.0.3/web/index.html"
 }

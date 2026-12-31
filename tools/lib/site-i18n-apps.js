@@ -12,7 +12,7 @@
 
 module.exports = {
   'com.sobabear.chemistry': {
-    version: '1.0.2',
+    version: '1.0.4',
     ja: {
       name: '周期表と化学',
       subtitle: '元素、モル質量、溶液、pH、気体',
@@ -48,7 +48,7 @@ module.exports = {
   },
 
   'com.sobabear.chess': {
-    version: '1.0.2',
+    version: '1.0.6',
     ja: {
       name: 'チェス',
       subtitle: 'コンピューターか友達と、オフラインで',
@@ -84,7 +84,7 @@ module.exports = {
   },
 
   'com.sobabear.collider': {
-    version: '1.0.1',
+    version: '1.0.3',
     ja: {
       name: 'コライダー・タイクーン',
       subtitle: '本物の素粒子物理学をテーマにした放置ゲーム',
@@ -122,7 +122,7 @@ module.exports = {
   },
 
   'com.sobabear.color': {
-    version: '1.0.2',
+    version: '1.0.4',
     ja: {
       name: '色とコントラスト',
       subtitle: '変換、コントラスト確認、パレット作成',
@@ -158,7 +158,7 @@ module.exports = {
   },
 
   'com.sobabear.countdowns': {
-    version: '1.2.2',
+    version: '1.2.4',
     ja: {
       name: 'カウントダウン',
       subtitle: 'あと何日、何日経過、日付計算',
@@ -194,7 +194,7 @@ module.exports = {
   },
 
   'com.sobabear.devtools': {
-    version: '1.0.3',
+    version: '1.0.6',
     ja: {
       name: '開発ツール',
       subtitle: 'JSON、Base64、ハッシュ、JWT、時刻',
@@ -232,7 +232,7 @@ module.exports = {
   },
 
   'com.sobabear.diff': {
-    version: '1.0.2',
+    version: '1.0.4',
     ja: {
       name: '差分と比較',
       subtitle: '変更点を正確に確認',
@@ -268,7 +268,7 @@ module.exports = {
   },
 
   'com.sobabear.earth-live': {
-    version: '1.0.1',
+    version: '1.0.2',
     ja: {
       name: 'Earth Live',
       subtitle: '世界の自然現象モニター',
@@ -308,7 +308,7 @@ module.exports = {
   },
 
   'com.sobabear.electronics': {
-    version: '1.0.2',
+    version: '1.0.3',
     ja: {
       name: '電子工作と工学',
       subtitle: 'オームの法則、抵抗コード、LED、分圧',
@@ -344,7 +344,7 @@ module.exports = {
   },
 
   'com.sobabear.ip': {
-    version: '1.0.2',
+    version: '1.0.3',
     ja: {
       name: 'IP とサブネット',
       subtitle: 'IPv4、IPv6、CIDR、サブネット',
@@ -380,7 +380,7 @@ module.exports = {
   },
 
   'com.sobabear.knightlife': {
-    version: '1.0.1',
+    version: '1.0.4',
     ja: {
       name: '無一文から騎士へ',
       subtitle: '乞食から伝説へ、放置ライフシミュレーション',
@@ -416,7 +416,7 @@ module.exports = {
   },
 
   'com.sobabear.numbermerge': {
-    version: '1.0.2',
+    version: '1.0.4',
     ja: {
       name: '2048',
       subtitle: 'タイルをスライドして同じ数字を合体',
@@ -452,7 +452,7 @@ module.exports = {
   },
 
   'com.sobabear.password': {
-    version: '1.0.2',
+    version: '1.0.3',
     ja: {
       name: 'パスワード生成',
       subtitle: '強力なパスワードとパスフレーズ',
@@ -488,7 +488,7 @@ module.exports = {
   },
 
   'com.sobabear.photonlab': {
-    version: '1.0.1',
+    version: '1.0.4',
     ja: {
       name: '光の迷路',
       subtitle: '量子の光をテーマにしたパズルゲーム',
@@ -524,7 +524,7 @@ module.exports = {
   },
 
   'com.sobabear.pick': {
-    version: '1.1.2',
+    version: '1.1.3',
     ja: {
       name: 'ピック',
       subtitle: 'コイン、サイコロ、数字、リスト、チーム分け',
@@ -560,7 +560,7 @@ module.exports = {
   },
 
   'com.sobabear.regex': {
-    version: '1.0.2',
+    version: '1.0.4',
     ja: {
       name: 'Regex Lab',
       subtitle: 'パターン、マッチ、置換をテスト',
@@ -596,7 +596,7 @@ module.exports = {
   },
 
   'com.sobabear.seabattle': {
-    version: '1.0.1',
+    version: '1.0.5',
     ja: {
       name: '艦隊を追え',
       subtitle: '鋭いコンピューターと戦う定番グリッドゲーム',
@@ -632,7 +632,7 @@ module.exports = {
   },
 
   'com.sobabear.split': {
-    version: '1.1.2',
+    version: '1.1.4',
     ja: {
       name: '割り勘',
       subtitle: '均等にも品目ごとにも分割',
@@ -668,7 +668,7 @@ module.exports = {
   },
 
   'com.sobabear.tally': {
-    version: '1.1.1',
+    version: '1.1.3',
     ja: {
       name: 'タリー',
       subtitle: 'タップ式カウンターと2チームのスコアボード',
@@ -704,7 +704,7 @@ module.exports = {
   },
 
   'com.sobabear.units': {
-    version: '1.1.2',
+    version: '1.1.3',
     ja: {
       name: '単位変換',
       subtitle: '長さ、重さ、温度、通貨',

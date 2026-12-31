@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.coin-board",
   "slug": "coin-board",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Coin Board",
-    "ko": "코인 보드"
+    "ko": "코인 보드",
+    "ja": "コインボード",
+    "zh-Hans": "硬币板",
+    "zh-Hant": "硬幣板",
+    "fr": "Tableau de pièces de monnaie",
+    "es": "Tablero de monedas",
+    "pt-BR": "Tabuleiro de Moedas",
+    "ru": "Монетная доска",
+    "nl": "Muntbord",
+    "ar": "لوحة العملة"
   },
   "subtitle": {
     "en": "Live crypto prices and fiat–coin converter",
-    "ko": "실시간 코인 시세와 환율·코인 환산"
+    "ko": "실시간 코인 시세와 환율·코인 환산",
+    "ja": "仮想通貨のライブ価格と法定通貨コンバータ",
+    "zh-Hans": "实时加密货币价格和法定货币转换器",
+    "zh-Hant": "即時加密貨幣價格和法定貨幣轉換器",
+    "fr": "Prix ​​​​de crypto en direct et convertisseur fiat-pièce",
+    "es": "Precios de criptomonedas en vivo y conversor de monedas fiduciarias",
+    "pt-BR": "Preços de criptografia ao vivo e conversor de moeda fiduciária",
+    "ru": "Текущие цены на криптовалюту и конвертер фиатных монет",
+    "nl": "Live cryptoprijzen en fiat-muntconverter",
+    "ar": "أسعار التشفير الحية ومحول العملات الورقية"
   },
   "description": {
     "en": "For anyone checking crypto prices and converting between coins and everyday currencies: follow up to twelve coins with live USD market prices, 24-hour change and range, switch the quote currency among common fiats, and convert any amount between coins and fiat currencies. Saved prices and rates keep the board and converter useful offline. Prices come from Kraken public market data and fiat reference rates from Frankfurter; this is an information tool, not a trading service or investment advice.",
-    "ko": "코인 시세를 확인하고 코인과 법정 통화 사이를 환산하려는 사람을 위한 앱입니다. 최대 12개 코인의 실시간 USD 시세·24시간 변동·범위를 보고, 표시 통화를 주요 법정 통화로 바꾸며, 코인과 법정 통화 사이의 금액을 환산할 수 있어요. 저장된 시세와 환율로 오프라인에서도 보드와 환산을 사용할 수 있습니다. 시세는 Kraken 공개 시장 데이터, 법정 통화 기준 환율은 Frankfurter 자료이며, 거래 서비스나 투자 자문이 아닌 정보 제공 도구입니다."
+    "ko": "코인 시세를 확인하고 코인과 법정 통화 사이를 환산하려는 사람을 위한 앱입니다. 최대 12개 코인의 실시간 USD 시세·24시간 변동·범위를 보고, 표시 통화를 주요 법정 통화로 바꾸며, 코인과 법정 통화 사이의 금액을 환산할 수 있어요. 저장된 시세와 환율로 오프라인에서도 보드와 환산을 사용할 수 있습니다. 시세는 Kraken 공개 시장 데이터, 법정 통화 기준 환율은 Frankfurter 자료이며, 거래 서비스나 투자 자문이 아닌 정보 제공 도구입니다.",
+    "ja": "暗号通貨の価格をチェックし、コインと日常通貨の間で換算する人向け: 最大 12 個のコインをリアルタイムの米ドル市場価格、24 時間の変更と範囲で追跡し、相場通貨を一般的な法定通貨間で切り替え、コインと法定通貨間で任意の金額を換算できます。保存された価格とレートにより、ボードとコンバータはオフラインでも役立ちます。価格はクラーケンの公開市場データとフランクフルターの法定基準レートに基づいています。これは情報ツールであり、取引サービスや投資アドバイスではありません。",
+    "zh-Hans": "对于任何检查加密货币价格以及硬币和日常货币之间转换的人：跟踪最多 12 种硬币的实时美元市场价格、24 小时变化和范围、在常见法定货币之间切换报价货币，以及在硬币和法定货币之间转换任何金额。保存的价格和费率使电路板和转换器可以离线使用。价格来自Kraken公开市场数据和法兰克福法币参考汇率；这是一种信息工具，而不是交易服务或投资建议。",
+    "zh-Hant": "對於任何檢查加密貨幣價格以及硬幣和日常貨幣之間轉換的人：追蹤最多 12 種硬幣的即時美元市場價格、24 小時變化和範圍、在常見法定貨幣之間切換報價貨幣，以及在硬幣和法定貨幣之間轉換任何金額。保存的價格和費率使電路板和轉換器可以離線使用。價格來自Kraken公開市場數據和法蘭克福法幣參考匯率；這是一種資訊工具，而不是交易服務或投資建議。",
+    "fr": "Pour tous ceux qui vérifient les prix des cryptomonnaies et effectuent des conversions entre les pièces et les devises quotidiennes : suivez jusqu'à douze pièces avec les prix du marché en USD en direct, les variations et les fourchettes sur 24 heures, changez la devise de cotation entre les monnaies fiduciaires courantes et convertissez n'importe quel montant entre les pièces et les monnaies fiduciaires. Les prix et tarifs enregistrés maintiennent la carte et le convertisseur utiles hors ligne. Les prix proviennent des données du marché public Kraken et des taux de référence fiduciaires de Francfort ; il s'agit d'un outil d'information et non d'un service de trading ou de conseils en investissement.",
+    "es": "Para cualquiera que consulte los precios de las criptomonedas y realice conversiones entre monedas y monedas cotidianas: haga un seguimiento de hasta doce monedas con precios de mercado en USD en vivo, cambio y rango las 24 horas, cambie la moneda cotizada entre monedas fiduciarias comunes y convierta cualquier cantidad entre monedas y monedas fiduciarias. Los precios y tarifas guardados mantienen la placa y el convertidor útiles sin conexión. Los precios provienen de datos del mercado público de Kraken y tasas de referencia fiduciarias de Frankfurter; Esta es una herramienta de información, no un servicio comercial o asesoramiento de inversión.",
+    "pt-BR": "Para qualquer pessoa que verifique preços de criptografia e converta entre moedas e moedas do dia a dia: acompanhe até doze moedas com preços de mercado em dólares americanos ao vivo, variação e intervalo de 24 horas, troque a moeda de cotação entre moedas fiduciárias comuns e converta qualquer valor entre moedas e moedas fiduciárias. Preços e taxas salvos mantêm a placa e o conversor úteis off-line. Os preços vêm dos dados do mercado público da Kraken e das taxas de referência fiduciárias da Frankfurter; esta é uma ferramenta de informação, não um serviço de negociação ou consultoria de investimento.",
+    "ru": "Для тех, кто проверяет цены на криптовалюту и конвертирует монеты в повседневные валюты: отслеживайте до двенадцати монет с актуальными рыночными ценами в долларах США, 24-часовыми изменениями и диапазоном, переключайте котируемую валюту между обычными бумажными валютами и конвертируйте любую сумму между монетами и бумажными валютами. Сохраненные цены и тарифы позволяют использовать плату и конвертер в автономном режиме. Цены взяты из данных публичного рынка Kraken и базовых ставок от Frankfurter; это информационный инструмент, а не торговая услуга или инвестиционный совет.",
+    "nl": "Voor iedereen die cryptoprijzen controleert en wisselt tussen munten en alledaagse valuta: volg maximaal twaalf munten met live USD-marktprijzen, 24-uurs verandering en bereik, wissel de quote-valuta tussen gewone fiats en converteer elk bedrag tussen munten en fiat-valuta's. Opgeslagen prijzen en tarieven houden het bord en de converter offline bruikbaar. Prijzen zijn afkomstig van openbare marktgegevens van Kraken en fiat-referentietarieven van Frankfurter; dit is een informatie-instrument, geen handelsdienst of beleggingsadvies.",
+    "ar": "لأي شخص يتحقق من أسعار العملات المشفرة والتحويل بين العملات المعدنية والعملات اليومية: تابع ما يصل إلى اثنتي عشرة عملة معدنية مع أسعار سوق الدولار الأمريكي الحية، والتغيير والنطاق على مدار 24 ساعة، وقم بتبديل عملة الاقتباس بين العملات الورقية الشائعة، وقم بتحويل أي مبلغ بين العملات المعدنية والعملات الورقية. الأسعار والأسعار المحفوظة تجعل اللوحة والمحول مفيدًا في وضع عدم الاتصال. الأسعار تأتي من بيانات السوق العامة في Kraken والأسعار المرجعية الورقية من فرانكفورتر؛ هذه أداة معلومات، وليست خدمة تداول أو نصيحة استثمارية."
   },
   "releaseNotes": {
-    "en": "First release with a live coin board, quote currency switch, and fiat–coin converter.",
-    "ko": "실시간 코인 시세 보드, 표시 통화 전환, 법정 통화·코인 환산을 제공하는 첫 버전입니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "finance",
   "tags": [
@@ -43,13 +79,13 @@
   "icon": {
     "symbol": "bitcoinsign.circle.fill",
     "tint": "#C2410C",
-    "url": "apps/com.sobabear.coin-board/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.coin-board/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.coin-board/1.0.0/screenshots/1-board-light.webp",
-    "apps/com.sobabear.coin-board/1.0.0/screenshots/2-board-dark.webp",
-    "apps/com.sobabear.coin-board/1.0.0/screenshots/3-convert-light.webp",
-    "apps/com.sobabear.coin-board/1.0.0/screenshots/4-picker-dark.webp"
+    "apps/com.sobabear.coin-board/1.0.1/screenshots/1-board-light.webp",
+    "apps/com.sobabear.coin-board/1.0.1/screenshots/2-board-dark.webp",
+    "apps/com.sobabear.coin-board/1.0.1/screenshots/3-convert-light.webp",
+    "apps/com.sobabear.coin-board/1.0.1/screenshots/4-picker-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -70,17 +106,26 @@
     "collectsData": false,
     "summary": {
       "en": "Selected coins, quote currency, converter pair and cached prices stay on this device. Anonymous market-data requests go to sobabear.com, Kraken and Frankfurter; no account or personal data is involved.",
-      "ko": "선택한 코인, 표시 통화, 환산 조합과 저장한 시세는 이 기기에만 있어요. 공개 시세 요청은 sobabear.com, Kraken, Frankfurter로만 전송되며 계정이나 개인 정보는 보내지 않아요."
+      "ko": "선택한 코인, 표시 통화, 환산 조합과 저장한 시세는 이 기기에만 있어요. 공개 시세 요청은 sobabear.com, Kraken, Frankfurter로만 전송되며 계정이나 개인 정보는 보내지 않아요.",
+      "ja": "選択したコイン、相場通貨、コンバーターペア、キャッシュされた価格はこのデバイスに残ります。匿名の市場データのリクエストは、sababear.com、Kraken、Frankfurter に送信されます。アカウントや個人データは関与しません。",
+      "zh-Hans": "选定的货币、报价货币、转换器对和缓存的价格保留在此设备上。匿名市场数据请求可发送至sobabear.com、Kraken 和Frankfurter；不涉及帐户或个人数据。",
+      "zh-Hant": "選定的貨幣、報價貨幣、轉換器對和快取的價格保留在此裝置上。匿名市場資料請求可發送至sobabear.com、Kraken 和Frankfurter；不涉及帳戶或個人資料。",
+      "fr": "Les pièces sélectionnées, la devise de cotation, la paire de convertisseurs et les prix mis en cache restent sur cet appareil. Les demandes anonymes de données de marché sont adressées à sobabear.com, Kraken et Frankfurter ; aucun compte ni aucune donnée personnelle n’est impliqué.",
+      "es": "Las monedas seleccionadas, la moneda cotizada, el par de convertidores y los precios almacenados en caché permanecen en este dispositivo. Las solicitudes anónimas de datos de mercado van a sobabear.com, Kraken y Frankfurter; no hay cuenta ni datos personales involucrados.",
+      "pt-BR": "Moedas selecionadas, moeda de cotação, par de conversores e preços em cache permanecem neste dispositivo. Solicitações anônimas de dados de mercado vão para sobabear.com, Kraken e Frankfurter; nenhuma conta ou dados pessoais estão envolvidos.",
+      "ru": "Выбранные монеты, котируемая валюта, конвертерная пара и кэшированные цены остаются на этом устройстве. Анонимные запросы рыночных данных направляются на sobabear.com, Kraken и Frankfurter; никакие учетные записи или личные данные не задействованы.",
+      "nl": "Geselecteerde munten, quote-valuta, converterpaar en in de cache opgeslagen prijzen blijven op dit apparaat. Anonieme verzoeken om marktgegevens gaan naar sobabear.com, Kraken en Frankfurter; er zijn geen account- of persoonlijke gegevens bij betrokken.",
+      "ar": "تبقى العملات المعدنية المحددة وعملة التسعير وزوج المحول والأسعار المخزنة مؤقتًا على هذا الجهاز. تذهب طلبات بيانات السوق المجهولة إلى sobabear.com وKraken وFrankfurter؛ لا يوجد حساب أو بيانات شخصية."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-16T12:46:15.986Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.coin-board/1.0.0/package.zip",
-    "size": 30666,
-    "sha256": "a3354ccd57ecfd8b52d5a40d8775c26d878ba80e5e5b305e851cc90f8c91cd13",
-    "unpackedSize": 94835,
+    "url": "apps/com.sobabear.coin-board/1.0.1/package.zip",
+    "size": 39490,
+    "sha256": "7c3817fa3f63a344d3b56cc9a9884f502f1732974549a5d1742fec89f2eb7d0d",
+    "unpackedSize": 125905,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.coin-board/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.coin-board/1.0.1/web/index.html"
 }

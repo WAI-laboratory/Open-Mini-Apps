@@ -46,7 +46,7 @@ Rules that are enforced or reviewed (the build fails on the first block):
   `CATEGORIES`. `tags` feed search: add the words people would type, in English and Korean;
 - durable data via `openStore({ keys: [...] })` (IndexedDB), never only localStorage; list every key the app
   stores in `keys`, and write migrations that are safe to run twice;
-- call `host.ready()` after first render; strings in `strings.js` with `en` and `ko`;
+- call `host.ready()` after first render; strings in `strings.js` with `en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `fr`, `es`, `pt-BR`, `ru`, `nl` and `ar`, and matching localized fields in `miniapp.json`;
 - US first: US spelling and US examples in English; defaults from `host.measurementSystem`,
   `host.temperatureUnit` and `host.region`; Korean-only conventions only for Korean devices;
 - pure logic in its own module (no DOM) so it can be unit-tested.

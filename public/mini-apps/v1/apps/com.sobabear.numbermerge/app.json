@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.numbermerge",
   "slug": "number-merge",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "2048",
-    "ko": "2048"
+    "ko": "2048",
+    "ja": "2048",
+    "zh-Hans": "2048",
+    "zh-Hant": "2048",
+    "fr": "2048",
+    "es": "2048",
+    "pt-BR": "2048",
+    "ru": "2048",
+    "nl": "2048",
+    "ar": "2048"
   },
   "subtitle": {
     "en": "Slide and merge matching numbers",
-    "ko": "같은 숫자를 밀어서 합치는 퍼즐"
+    "ko": "같은 숫자를 밀어서 합치는 퍼즐",
+    "ja": "一致する数字をスライドして結合します",
+    "zh-Hans": "滑动并合并匹配的数字",
+    "zh-Hant": "滑動並合併匹配的數字",
+    "fr": "Faites glisser et fusionnez les numéros correspondants",
+    "es": "Desliza y fusiona números coincidentes",
+    "pt-BR": "Deslize e mescle números correspondentes",
+    "ru": "Сдвигайте и объединяйте совпадающие числа",
+    "nl": "Verschuif en voeg overeenkomende nummers samen",
+    "ar": "قم بتمرير ودمج الأرقام المطابقة"
   },
   "description": {
     "en": "A quick sliding-tile puzzle for spare minutes. Swipe to move every tile at once; two equal numbers that meet merge into their sum, and a new tile appears after each move. Keep the board from filling up and build the biggest tile you can. Play on 4 × 4, a roomier 5 × 5 or 6 × 6, undo a slip, and beat your best score for each size. It saves your game, and works offline with no ads or accounts.",
-    "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요."
+    "ko": "잠깐 남는 시간에 하기 좋은 타일 밀기 퍼즐이에요. 밀면 모든 타일이 한꺼번에 움직이고, 같은 숫자가 만나면 더해져 하나가 돼요. 움직일 때마다 새 타일이 생기니 판이 가득 차지 않게 하면서 가장 큰 타일을 만들어 보세요. 4×4, 여유로운 5×5와 6×6 판이 있고, 실수는 한 번 되돌릴 수 있으며, 판 크기마다 최고 점수를 남겨요. 진행 중인 게임을 저장하고, 광고나 계정 없이 오프라인으로 동작해요.",
+    "ja": "空き時間に簡単にできるスライディング タイル パズル。スワイプしてすべてのタイルを一度に移動します。一致する 2 つの等しい数字がそれらの合計にマージされ、各移動の後に新しいタイルが表示されます。ボードが埋まらないようにして、できるだけ大きなタイルを構築してください。 4 × 4、より広々とした 5 × 5 または 6 × 6 でプレイし、スリップを元に戻し、各サイズのベストスコアを更新します。ゲームを保存し、広告やアカウントなしでオフラインで動作します。",
+    "zh-Hans": "一个快速的滑动拼图游戏，可让您在闲暇时间里度过。滑动即可一次移动每个方块；两个相等的数字相遇合并为它们的总和，每次移动后都会出现一个新的图块。防止木板被填满，并尽可能建造最大的瓷砖。玩 4 × 4、更宽敞的 5 × 5 或 6 × 6，纠正失误，并打破每种尺寸的最高分。它可以保存您的游戏，并且可以离线运行，没有广告或帐户。",
+    "zh-Hant": "一個快速的滑動拼圖遊戲，可讓您在閒暇時間裡度過。滑動即可一次移動每個方塊；兩個相等的數字相遇合併為它們的總和，每次移動後都會出現一個新的圖塊。防止木板被填滿，並盡可能建造最大的瓷磚。玩 4 × 4、更寬敞的 5 × 5 或 6 × 6，修正失誤，並打破每種尺寸的最高分。它可以保存您的遊戲，並且可以離線運行，沒有廣告或帳戶。",
+    "fr": "Un puzzle rapide à tuiles coulissantes pour des minutes libres. Faites glisser votre doigt pour déplacer chaque tuile à la fois ; deux nombres égaux qui se rencontrent fusionnent dans leur somme et une nouvelle tuile apparaît après chaque mouvement. Empêchez le plateau de se remplir et construisez la plus grande tuile possible. Jouez sur du 4×4, un 5×5 ou un 6×6 plus spacieux, annulez un dérapage et battez votre meilleur score pour chaque taille. Il enregistre votre jeu et fonctionne hors ligne, sans publicité ni compte.",
+    "es": "Un rápido rompecabezas de fichas deslizantes para minutos libres. Desliza para mover cada mosaico a la vez; dos números iguales que se encuentran se fusionan en su suma y aparece una nueva ficha después de cada movimiento. Evita que el tablero se llene y construye la ficha más grande que puedas. Juega en 4 × 4, en un 5 × 5 o 6 × 6 más espacioso, deshace un deslizamiento y supera tu mejor puntuación para cada tamaño. Guarda tu juego y funciona sin conexión, sin anuncios ni cuentas.",
+    "pt-BR": "Um quebra-cabeça rápido de peças deslizantes para os minutos livres. Deslize para mover todas as peças de uma vez; dois números iguais que se encontram se fundem em sua soma e uma nova peça aparece após cada movimento. Evite que o tabuleiro fique cheio e construa o maior ladrilho que puder. Jogue em 4 × 4, um 5 × 5 ou 6 × 6 mais espaçoso, desfaça um deslize e bata sua melhor pontuação para cada tamanho. Ele salva seu jogo e funciona offline, sem anúncios ou contas.",
+    "ru": "Быстрая головоломка с раздвижными плитками для свободных минут. Проведите пальцем по экрану, чтобы переместить каждую плитку одновременно; встретившиеся два равных числа сливаются в свою сумму, и после каждого хода появляется новая плитка. Следите за тем, чтобы доска не заполнялась, и постройте как можно большую плитку. Играйте на 4 × 4, более просторных 5 × 5 или 6 × 6, отмените промах и побейте свой лучший результат для каждого размера. Он сохраняет вашу игру и работает в автономном режиме, без рекламы и учетных записей.",
+    "nl": "Een snelle schuiftegelpuzzel voor vrije minuten. Veeg om elke tegel in één keer te verplaatsen; twee gelijke getallen die samenkomen, worden samengevoegd tot hun som, en na elke zet verschijnt er een nieuwe tegel. Zorg ervoor dat het bord niet vol raakt en bouw een zo groot mogelijke tegel. Speel op 4×4, een ruimere 5×5 of 6×6, maak een slip ongedaan en verbeter je beste score voor elke maat. Het slaat je spel op en werkt offline zonder advertenties of accounts.",
+    "ar": "لغز البلاط المنزلق السريع لدقائق الغيار. اسحب لتحريك كل البلاط مرة واحدة؛ يندمج الرقمان المتساويان اللذان يلتقيان في مجموعهما، وتظهر قطعة جديدة بعد كل حركة. امنع اللوحة من الامتلاء وقم ببناء أكبر بلاطة ممكنة. العب على 4 × 4، أو 5 × 5 أو 6 × 6، وتراجع عن الانزلاق، وحقق أفضل نتيجة لكل حجم. فهو يحفظ لعبتك ويعمل دون اتصال بالإنترنت بدون إعلانات أو حسابات."
   },
   "releaseNotes": {
-    "en": "See how tiles merge and tap arrows to move without swiping.",
-    "ko": "타일 합치기 예시와 방향 버튼을 추가하고 숫자를 더 선명하게 표시해요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
   "tags": [
@@ -43,11 +79,11 @@
   "icon": {
     "symbol": "square.grid.3x3.fill",
     "tint": "#2479BD",
-    "url": "apps/com.sobabear.numbermerge/1.0.3/web/icon.svg"
+    "url": "apps/com.sobabear.numbermerge/1.0.4/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.numbermerge/1.0.3/screenshots/1-play.webp",
-    "apps/com.sobabear.numbermerge/1.0.3/screenshots/2-big-board.webp"
+    "apps/com.sobabear.numbermerge/1.0.4/screenshots/1-play.webp",
+    "apps/com.sobabear.numbermerge/1.0.4/screenshots/2-big-board.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -61,17 +97,26 @@
     "collectsData": false,
     "summary": {
       "en": "Your game in progress and best scores are stored only on this device. The app makes no network requests.",
-      "ko": "진행 중인 게임과 최고 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요."
+      "ko": "진행 중인 게임과 최고 기록은 이 기기에만 저장돼요. 앱은 네트워크를 쓰지 않아요.",
+      "ja": "進行中のゲームとベストスコアはこのデバイスにのみ保存されます。アプリはネットワーク要求を行いません。",
+      "zh-Hans": "您正在进行的游戏和最佳成绩仅存储在此设备上。该应用程序不发出网络请求。",
+      "zh-Hant": "您正在進行的遊戲和最佳成績僅儲存在此裝置上。該應用程式不發出網路請求。",
+      "fr": "Votre partie en cours et vos meilleurs scores sont stockés uniquement sur cet appareil. L'application ne fait aucune requête réseau.",
+      "es": "Tu juego en curso y tus mejores puntuaciones se almacenan únicamente en este dispositivo. La aplicación no realiza solicitudes de red.",
+      "pt-BR": "Seu jogo em andamento e melhores pontuações são armazenados apenas neste dispositivo. O aplicativo não faz solicitações de rede.",
+      "ru": "Текущая игра и лучшие результаты хранятся только на этом устройстве. Приложение не делает никаких сетевых запросов.",
+      "nl": "Je huidige spel en de beste scores worden alleen op dit apparaat opgeslagen. De app doet geen netwerkverzoeken.",
+      "ar": "لعبتك قيد التقدم وأفضل النتائج يتم تخزينها على هذا الجهاز فقط. التطبيق لا يقدم أي طلبات الشبكة."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-19T11:37:17.687Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.numbermerge/1.0.3/package.zip",
-    "size": 52933,
-    "sha256": "5f4e63734e16fae9883733233da19ea28b92c4a689352e50202056a0b8522501",
-    "unpackedSize": 96188,
+    "url": "apps/com.sobabear.numbermerge/1.0.4/package.zip",
+    "size": 57144,
+    "sha256": "08ce6ae676bbb0f3adc871e144030c5307d251788a940fe3d57d3de09ad35319",
+    "unpackedSize": 109030,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.numbermerge/1.0.3/web/index.html"
+  "webUrl": "apps/com.sobabear.numbermerge/1.0.4/web/index.html"
 }

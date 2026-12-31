@@ -2,20 +2,76 @@
   "schemaVersion": 1,
   "id": "com.sobabear.sudoku",
   "slug": "sudoku",
-  "version": "1.0.1",
-  "name": { "en": "Sudoku", "ko": "스도쿠" },
-  "subtitle": { "en": "Classic Sudoku with notes and hints", "ko": "메모와 힌트로 푸는 클래식 스도쿠" },
+  "version": "1.0.2",
+  "name": {
+    "en": "Sudoku",
+    "ko": "스도쿠",
+    "ja": "数独",
+    "zh-Hans": "数独",
+    "zh-Hant": "數獨",
+    "fr": "Sudoku",
+    "es": "Sudokus",
+    "pt-BR": "Sudoku",
+    "ru": "Судоку",
+    "nl": "Sudoku",
+    "ar": "سودوكو"
+  },
+  "subtitle": {
+    "en": "Classic Sudoku with notes and hints",
+    "ko": "메모와 힌트로 푸는 클래식 스도쿠",
+    "ja": "メモとヒント付きの古典的な数独",
+    "zh-Hans": "带有注释和提示的经典数独",
+    "zh-Hant": "帶有註釋和提示的經典數獨",
+    "fr": "Sudoku classique avec notes et astuces",
+    "es": "Sudoku clásico con notas y sugerencias.",
+    "pt-BR": "Sudoku clássico com notas e dicas",
+    "ru": "Классическое судоку с примечаниями и подсказками.",
+    "nl": "Klassieke Sudoku met aantekeningen en hints",
+    "ar": "سودوكو الكلاسيكية مع الملاحظات والتلميحات"
+  },
   "description": {
     "en": "Solve a 9 × 9 Sudoku in a quiet moment or come back to a harder puzzle later. Choose from three levels, pencil in candidates, undo moves, or reveal a cell when you’re stuck. Each puzzle has one solution. Your progress and best times stay on your device, so you can play offline.",
-    "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요."
+    "ko": "잠깐의 여유에 9×9 스도쿠를 풀거나, 어려운 퍼즐을 나중에 이어서 풀어 보세요. 세 가지 난이도를 고르고, 후보 숫자를 메모하고, 입력을 되돌리거나 막힌 칸에 힌트를 쓸 수 있어요. 퍼즐마다 정답은 하나이고, 진행 상황과 최고 기록은 기기에 저장되어 오프라인에서도 플레이할 수 있어요.",
+    "ja": "静かな時間に 9 × 9 の数独を解くか、後でさらに難しいパズルに戻ってください。 3 つのレベルから選択し、候補を鉛筆で記入したり、移動を元に戻したり、行き詰まったときにセルを表示したりできます。各パズルには 1 つの解決策があります。進行状況とベストタイムはデバイスに残るため、オフラインでプレイできます。",
+    "zh-Hans": "在安静的时刻解决 9 × 9 数独，或者稍后再回来解决更难的难题。从三个级别中进行选择，用铅笔画出候选人，撤消移动，或者在遇到困难时显示一个单元格。每个谜题都有一个解决方案。您的进度和最佳成绩会保留在您的设备上，以便您可以离线玩。",
+    "zh-Hant": "在安靜的時刻解決 9 × 9 數獨，或稍後再回來解決更難的難題。從三個級別中進行選擇，用鉛筆畫出候選人，撤消移動，或在遇到困難時顯示一個單元格。每個謎題都有一個解答。您的進度和最佳成績會保留在您的裝置上，以便您可以離線玩。",
+    "fr": "Résolvez un Sudoku 9 × 9 dans un moment calme ou revenez plus tard à un puzzle plus difficile. Choisissez parmi trois niveaux, dessinez des candidats, annulez des mouvements ou révélez une cellule lorsque vous êtes bloqué. Chaque puzzle a une solution. Votre progression et vos meilleurs temps restent sur votre appareil, vous pouvez donc jouer hors ligne.",
+    "es": "Resuelve un Sudoku de 9 × 9 en un momento de tranquilidad o vuelve a resolver un rompecabezas más difícil más tarde. Elige entre tres niveles, escribe candidatos, deshace movimientos o revela una celda cuando estés atascado. Cada rompecabezas tiene una solución. Tu progreso y tus mejores tiempos permanecen en tu dispositivo, para que puedas jugar sin conexión.",
+    "pt-BR": "Resolva um Sudoku 9 × 9 em um momento tranquilo ou volte para um quebra-cabeça mais difícil mais tarde. Escolha entre três níveis, marque candidatos, desfaça movimentos ou revele uma célula quando estiver preso. Cada quebra-cabeça tem uma solução. Seu progresso e melhores tempos permanecem no seu dispositivo, para que você possa jogar offline.",
+    "ru": "Решите судоку 9 × 9 в спокойной обстановке или вернитесь к более сложной головоломке позже. Выбирайте один из трех уровней, рисуйте кандидатов, отменяйте ходы или открывайте ячейку, когда вы застряли. Каждая головоломка имеет одно решение. Ваш прогресс и лучшие результаты сохраняются на вашем устройстве, поэтому вы можете играть в автономном режиме.",
+    "nl": "Los een 9×9 Sudoku op een rustig moment op of kom later terug op een moeilijkere puzzel. Kies uit drie niveaus, teken kandidaten in, maak zetten ongedaan of maak een cel zichtbaar als je vastzit. Elke puzzel heeft één oplossing. Je voortgang en beste tijden blijven op je apparaat staan, zodat je offline kunt spelen.",
+    "ar": "قم بحل لعبة سودوكو 9 × 9 في لحظة هادئة أو عد إلى اللغز الأصعب لاحقًا. اختر من بين ثلاثة مستويات، أو قم بتدوين المرشحين بالقلم الرصاص، أو التراجع عن الحركات، أو اكشف عن خلية عندما تكون عالقًا. كل لغز له حل واحد. يظل تقدمك وأفضل الأوقات على جهازك، حتى تتمكن من اللعب دون الاتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "See the 1–9 rule above the board and follow progress as you fill squares.",
-    "ko": "판 위에 숫자 규칙을 표시하고 채운 칸의 비율을 보여 줘요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "games",
-  "tags": ["sudoku", "number puzzle", "logic puzzle", "brain game", "offline game", "스도쿠", "수도쿠", "숫자 퍼즐", "논리 퍼즐", "오프라인 게임"],
-  "icon": { "symbol": "square.grid.3x3", "tint": "#23654F" },
+  "tags": [
+    "sudoku",
+    "number puzzle",
+    "logic puzzle",
+    "brain game",
+    "offline game",
+    "스도쿠",
+    "수도쿠",
+    "숫자 퍼즐",
+    "논리 퍼즐",
+    "오프라인 게임"
+  ],
+  "icon": {
+    "symbol": "square.grid.3x3",
+    "tint": "#23654F"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
@@ -28,7 +84,16 @@
     "collectsData": false,
     "summary": {
       "en": "Puzzle progress, notes, move history, and records are stored only on this device. The app sends no data.",
-      "ko": "퍼즐 진행 상황, 메모, 입력 내역, 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요."
+      "ko": "퍼즐 진행 상황, 메모, 입력 내역, 기록은 이 기기에만 저장돼요. 앱은 데이터를 전송하지 않아요.",
+      "ja": "パズルの進行状況、メモ、移動履歴、記録はこのデバイスにのみ保存されます。アプリはデータを送信しません。",
+      "zh-Hans": "拼图进度、注释、移动历史和记录仅存储在此设备上。该应用程序不发送数据。",
+      "zh-Hant": "拼圖進度、註釋、移動歷史和記錄僅儲存在此裝置上。該應用程式不發送資料。",
+      "fr": "La progression du puzzle, les notes, l'historique des mouvements et les enregistrements sont stockés uniquement sur cet appareil. L'application n'envoie aucune donnée.",
+      "es": "El progreso de los rompecabezas, las notas, el historial de movimientos y los registros se almacenan únicamente en este dispositivo. La aplicación no envía datos.",
+      "pt-BR": "O progresso do quebra-cabeça, notas, histórico de movimentos e registros são armazenados apenas neste dispositivo. O aplicativo não envia dados.",
+      "ru": "Ход выполнения головоломки, заметки, история ходов и записи хранятся только на этом устройстве. Приложение не отправляет данные.",
+      "nl": "Puzzelvoortgang, notities, verplaatsingsgeschiedenis en records worden alleen op dit apparaat opgeslagen. De app verzendt geen gegevens.",
+      "ar": "يتم تخزين تقدم اللغز والملاحظات وسجل النقل والسجلات على هذا الجهاز فقط. التطبيق لا يرسل أي بيانات."
     }
   },
   "status": "published"

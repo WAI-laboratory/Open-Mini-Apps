@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.soundfinder",
   "slug": "sound-finder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Sound Finder",
-    "ko": "효과음 찾기"
+    "ko": "효과음 찾기",
+    "ja": "サウンドファインダー",
+    "zh-Hans": "声音查找器",
+    "zh-Hant": "聲音查找器",
+    "fr": "Recherche de son",
+    "es": "Buscador de sonido",
+    "pt-BR": "Localizador de som",
+    "ru": "Поиск звука",
+    "nl": "Geluidzoeker",
+    "ar": "مكتشف الصوت"
   },
   "subtitle": {
     "en": "Find, preview, and credit sound effects",
-    "ko": "효과음 검색·미리듣기·출처 복사"
+    "ko": "효과음 검색·미리듣기·출처 복사",
+    "ja": "効果音の検索、プレビュー、クレジット表示",
+    "zh-Hans": "查找、预览和信用音效",
+    "zh-Hant": "尋找、預覽和信用音效",
+    "fr": "Rechercher, prévisualiser et créditer des effets sonores",
+    "es": "Busque, obtenga una vista previa y acredite efectos de sonido",
+    "pt-BR": "Encontre, visualize e dê crédito aos efeitos sonoros",
+    "ru": "Находите, просматривайте и приписывайте звуковые эффекты",
+    "nl": "Zoek, bekijk en crediteer geluidseffecten",
+    "ar": "ابحث عن المؤثرات الصوتية ومعاينتها وائتمانها"
   },
   "description": {
     "en": "For video editors, podcasters, game makers, and students who need a sound effect for a project. Search Freesound recordings through Openverse, filter by license, and listen before opening the source. Copy the title, creator, license, and source link together, and revisit recent results offline.",
-    "ko": "영상·팟캐스트·게임·발표에 넣을 효과음이 필요한 사람을 위한 앱입니다. Openverse로 Freesound 녹음 파일을 찾고, 라이선스로 걸러 원본 페이지를 열기 전에 미리 들어보세요. 제목, 제작자, 라이선스, 원본 링크를 한 번에 복사할 수 있고, 최근 검색 결과는 오프라인에서도 볼 수 있습니다."
+    "ko": "영상·팟캐스트·게임·발표에 넣을 효과음이 필요한 사람을 위한 앱입니다. Openverse로 Freesound 녹음 파일을 찾고, 라이선스로 걸러 원본 페이지를 열기 전에 미리 들어보세요. 제목, 제작자, 라이선스, 원본 링크를 한 번에 복사할 수 있고, 최근 검색 결과는 오프라인에서도 볼 수 있습니다.",
+    "ja": "プロジェクトに効果音を必要とするビデオ編集者、ポッドキャスター、ゲーム制作者、学生向け。 Openverse を通じて Freesound 録音を検索し、ライセンスでフィルターし、ソースを開く前に聞いてください。タイトル、作成者、ライセンス、ソース リンクをまとめてコピーし、最近の結果をオフラインで再確認します。",
+    "zh-Hans": "适合视频编辑、播客、游戏制作者和需要项目音效的学生。通过 Openverse 搜索 Freesound 录音，按许可证过滤，并在打开源之前收听。将标题、创建者、许可证和源链接复制在一起，然后离线重新访问最近的结果。",
+    "zh-Hant": "適合影片編輯、播客、遊戲製作者和需要專案音效的學生。透過 Openverse 搜尋 Freesound 錄音，按許可證過濾，並在開啟來源之前收聽。將標題、創建者、許可證和來源連結複製在一起，然後離線重新訪問最近的結果。",
+    "fr": "Pour les monteurs vidéo, les podcasteurs, les créateurs de jeux et les étudiants qui ont besoin d'un effet sonore pour un projet. Recherchez des enregistrements Freesound via Openverse, filtrez par licence et écoutez avant d'ouvrir la source. Copiez ensemble le titre, le créateur, la licence et le lien source, et consultez les résultats récents hors ligne.",
+    "es": "Para editores de vídeo, podcasters, creadores de juegos y estudiantes que necesitan un efecto de sonido para un proyecto. Busque grabaciones de Freesound a través de Openverse, filtre por licencia y escuche antes de abrir la fuente. Copie el título, el creador, la licencia y el enlace de la fuente juntos y vuelva a visitar los resultados recientes sin conexión.",
+    "pt-BR": "Para editores de vídeo, podcasters, criadores de jogos e estudantes que precisam de efeitos sonoros para um projeto. Pesquise gravações do Freesound através do Openverse, filtre por licença e ouça antes de abrir a fonte. Copie o título, o criador, a licença e o link da fonte e revise os resultados recentes off-line.",
+    "ru": "Для видеоредакторов, подкастеров, разработчиков игр и студентов, которым нужен звуковой эффект для проекта. Ищите записи Freesound через Openverse, фильтруйте по лицензии и слушайте, прежде чем открывать исходный код. Скопируйте вместе название, автора, лицензию и ссылку на источник и просмотрите последние результаты в автономном режиме.",
+    "nl": "Voor video-editors, podcasters, gamemakers en studenten die een geluidseffect nodig hebben voor een project. Zoek Freesound-opnames via Openverse, filter op licentie en luister voordat u de bron opent. Kopieer de titel, maker, licentie en bronlink samen en bekijk de recente resultaten offline.",
+    "ar": "لمحرري الفيديو، والبودكاست، وصانعي الألعاب، والطلاب الذين يحتاجون إلى تأثير صوتي لمشروع ما. ابحث عن تسجيلات Freesound من خلال Openverse، وقم بالتصفية حسب الترخيص، واستمع قبل فتح المصدر. انسخ العنوان والمنشئ والترخيص ورابط المصدر معًا، ثم عاود زيارة النتائج الأخيرة في وضع عدم الاتصال."
   },
   "releaseNotes": {
-    "en": "First release with license filters, audio previews, attribution copy, and offline recent results.",
-    "ko": "라이선스 필터, 미리듣기, 출처 복사, 최근 결과 오프라인 조회를 제공하는 첫 버전입니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -36,12 +72,12 @@
   "icon": {
     "symbol": "waveform",
     "tint": "#157664",
-    "url": "apps/com.sobabear.soundfinder/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.soundfinder/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.soundfinder/1.0.0/screenshots/1-search-light.webp",
-    "apps/com.sobabear.soundfinder/1.0.0/screenshots/2-results-dark.webp",
-    "apps/com.sobabear.soundfinder/1.0.0/screenshots/3-preview-light.webp"
+    "apps/com.sobabear.soundfinder/1.0.1/screenshots/1-search-light.webp",
+    "apps/com.sobabear.soundfinder/1.0.1/screenshots/2-results-dark.webp",
+    "apps/com.sobabear.soundfinder/1.0.1/screenshots/3-preview-light.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "partial",
@@ -61,17 +97,26 @@
     "collectsData": false,
     "summary": {
       "en": "Search terms and license filters go to Openverse when you search. Freesound serves previews when you play a sound. Recent search results are saved on this device. No accounts or tracking.",
-      "ko": "검색할 때 검색어와 라이선스 필터를 Openverse에 보냅니다. 미리듣기를 누르면 Freesound에서 소리를 가져옵니다. 최근 검색 결과는 기기에 저장합니다. 계정이나 추적 기능은 없습니다."
+      "ko": "검색할 때 검색어와 라이선스 필터를 Openverse에 보냅니다. 미리듣기를 누르면 Freesound에서 소리를 가져옵니다. 최근 검색 결과는 기기에 저장합니다. 계정이나 추적 기능은 없습니다.",
+      "ja": "検索すると、検索用語とライセンス フィルターが Openverse に移動します。 Freesound は、サウンドを再生するときにプレビューを提供します。最近の検索結果はこのデバイスに保存されます。アカウントも追跡もありません。",
+      "zh-Hans": "当您搜索时，搜索词和许可证过滤器会转到 Openverse。 Freesound 在您播放声音时提供预览。最近的搜索结果保存在此设备上。没有帐户或跟踪。",
+      "zh-Hant": "當您搜尋時，搜尋字詞和許可證過濾器會轉到 Openverse。 Freesound 在您播放聲音時提供預覽。最近的搜尋結果保存在此裝置上。沒有帳戶或追蹤。",
+      "fr": "Les termes de recherche et les filtres de licence accèdent à Openverse lorsque vous effectuez une recherche. Freesound diffuse des aperçus lorsque vous jouez un son. Les résultats de recherche récents sont enregistrés sur cet appareil. Pas de comptes ni de suivi.",
+      "es": "Los términos de búsqueda y los filtros de licencia van a Openverse cuando realiza una búsqueda. Freesound ofrece vistas previas cuando reproduces un sonido. Los resultados de búsqueda recientes se guardan en este dispositivo. Sin cuentas ni seguimiento.",
+      "pt-BR": "Os termos de pesquisa e filtros de licença vão para o Openverse quando você pesquisa. O Freesound oferece pré-visualizações quando você reproduz um som. Os resultados da pesquisa recente são salvos neste dispositivo. Sem contas ou rastreamento.",
+      "ru": "Условия поиска и фильтры лицензий передаются в Openverse при поиске. Freesound обеспечивает предварительный просмотр при воспроизведении звука. Результаты недавнего поиска сохраняются на этом устройстве. Никаких аккаунтов и отслеживания.",
+      "nl": "Zoektermen en licentiefilters gaan naar Openverse wanneer u zoekt. Freesound biedt previews wanneer u een geluid afspeelt. Recente zoekresultaten worden op dit apparaat opgeslagen. Geen accounts of tracking.",
+      "ar": "تنتقل مصطلحات البحث ومرشحات الترخيص إلى Openverse عند البحث. يقدم Freesound المعاينات عند تشغيل الصوت. يتم حفظ نتائج البحث الأخيرة على هذا الجهاز. لا حسابات أو تتبع."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-13T15:38:16.836Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.soundfinder/1.0.0/package.zip",
-    "size": 21343,
-    "sha256": "2fb8936bc30e43ad24aebab72c298cae7b9d9edf30c0157ae4e9163c98207536",
-    "unpackedSize": 59885,
+    "url": "apps/com.sobabear.soundfinder/1.0.1/package.zip",
+    "size": 28078,
+    "sha256": "6397e0dd00ed83f56359475390b6cf004a3f0772c360743b911244ce62097847",
+    "unpackedSize": 82776,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.soundfinder/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.soundfinder/1.0.1/web/index.html"
 }

@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.devtools",
   "slug": "devtools",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "name": {
     "en": "Dev Tools",
-    "ko": "개발 도구"
+    "ko": "개발 도구",
+    "ja": "開発ツール",
+    "zh-Hans": "开发工具",
+    "zh-Hant": "開發工具",
+    "fr": "Outils de développement",
+    "es": "Herramientas de desarrollo",
+    "pt-BR": "Ferramentas de desenvolvimento",
+    "ru": "Инструменты разработки",
+    "nl": "Ontwikkelaarstools",
+    "ar": "أدوات التطوير"
   },
   "subtitle": {
     "en": "JSON, Base64, hashes, JWT, hex",
-    "ko": "JSON, Base64, 해시, JWT, 16진수"
+    "ko": "JSON, Base64, 해시, JWT, 16진수",
+    "ja": "JSON、Base64、ハッシュ、JWT、16 進数",
+    "zh-Hans": "JSON、Base64、哈希、JWT、十六进制",
+    "zh-Hant": "JSON、Base64、哈希、JWT、十六進制",
+    "fr": "JSON, Base64, hachages, JWT, hexadécimal",
+    "es": "JSON, Base64, hashes, JWT, hexadecimal",
+    "pt-BR": "JSON, Base64, hashes, JWT, hexadecimal",
+    "ru": "JSON, Base64, хэши, JWT, шестнадцатеричный",
+    "nl": "JSON, Base64, hashes, JWT, hex",
+    "ar": "JSON، Base64، التجزئة، JWT، عرافة"
   },
   "description": {
     "en": "Eleven everyday developer tools that work offline: format and validate JSON, encode and decode Base64 and URLs, SHA-1/256/384/512 hashes, decode JWTs with their expiry, convert Unix timestamps, generate UUIDs, change text case and count characters, convert number bases of any size, convert text to and from hex, and encode or decode HTML entities and Unicode escapes. Nothing you paste is stored or sent anywhere.",
-    "ko": "오프라인에서 쓰는 개발 도구 열한 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환, 텍스트와 16진수 변환, HTML 엔티티와 Unicode 이스케이프 인코딩·디코딩. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요."
+    "ko": "오프라인에서 쓰는 개발 도구 열한 가지: JSON 정렬과 검증, Base64·URL 인코딩과 디코딩, SHA-1/256/384/512 해시, 만료 시간까지 보여 주는 JWT 디코더, Unix 타임스탬프 변환, UUID 생성, 대소문자 변환과 글자 수 세기, 크기 제한 없는 진법 변환, 텍스트와 16진수 변환, HTML 엔티티와 Unicode 이스케이프 인코딩·디코딩. 붙여 넣은 내용은 저장하거나 어디로도 보내지 않아요.",
+    "ja": "オフラインで動作する 11 の日常的な開発者ツール: JSON のフォーマットと検証、Base64 と URL のエンコードとデコード、SHA-1/256/384/512 ハッシュ、有効期限付きの JWT のデコード、Unix タイムスタンプの変換、UUID の生成、テキストの大文字と小文字の変更と文字数のカウント、任意のサイズの基数の変換、テキストと 16 進数間の変換、HTML エンティティと Unicode エスケープのエンコードまたはデコード。貼り付けた内容はどこにも保存されたり、送信されたりすることはありません。",
+    "zh-Hans": "11 个离线工作的日常开发工具：格式化和验证 JSON、编码和解码 Base64 和 URL、SHA-1/256/384/512 哈希、解码 JWT 及其过期时间、转换 Unix 时间戳、生成 UUID、更改文本大小写和计数字符、转换任意大小的数字基数、将文本与十六进制相互转换、以及对 HTML 实体和 Unicode 转义进行编码或解码。您粘贴的任何内容都不会存储或发送到任何地方。",
+    "zh-Hant": "11 個離線工作的日常開發工具：格式化和驗證 JSON、編碼和解碼 Base64 和 URL、SHA-1/256/384/512 雜湊、解碼 JWT 及其過期時間、轉換 Unix 時間戳記、產生 UUID、更改文字大小寫和計數字元、轉換文字大小的數字基數、將文字與十六進位程式編碼以及對 Unicode 進行編碼、識別您貼上的任何內容都不會儲存或發送到任何地方。",
+    "fr": "Onze outils de développement quotidiens qui fonctionnent hors ligne : formater et valider JSON, encoder et décoder les bases64 et les URL, les hachages SHA-1/256/384/512, décoder les JWT avec leur expiration, convertir les horodatages Unix, générer des UUID, modifier la casse du texte et compter les caractères, convertir les bases numériques de n'importe quelle taille, convertir le texte vers et depuis l'hexadécimal, et encoder ou décoder les entités HTML et les échappements Unicode. Rien de ce que vous collez n’est stocké ou envoyé nulle part.",
+    "es": "Once herramientas de desarrollo cotidianas que funcionan sin conexión: formatean y validan JSON, codifican y decodifican Base64 y URL, hashes SHA-1/256/384/512, decodifican JWT con su vencimiento, convierten marcas de tiempo Unix, generan UUID, cambian mayúsculas y minúsculas y cuentan caracteres, convierten bases numéricas de cualquier tamaño, convierten texto hacia y desde hexadecimal, y codifican o decodifican entidades HTML y escapes Unicode. Nada de lo que pegue se almacena ni se envía a ninguna parte.",
+    "pt-BR": "Onze ferramentas diárias de desenvolvedor que funcionam offline: formatar e validar JSON, codificar e decodificar Base64 e URLs, hashes SHA-1/256/384/512, decodificar JWTs com sua expiração, converter carimbos de data/hora Unix, gerar UUIDs, alterar maiúsculas e minúsculas de texto e contar caracteres, converter bases numéricas de qualquer tamanho, converter texto de e para hexadecimal e codificar ou decodificar entidades HTML e escapes Unicode. Nada que você cola é armazenado ou enviado para qualquer lugar.",
+    "ru": "Одиннадцать повседневных инструментов разработчика, которые работают в автономном режиме: форматирование и проверка JSON, кодирование и декодирование Base64 и URL-адресов, хэши SHA-1/256/384/512, декодирование JWT с истечением срока их действия, преобразование временных меток Unix, генерация UUID, изменение регистра текста и подсчет символов, преобразование систем счисления любого размера, преобразование текста в шестнадцатеричный формат и обратно, а также кодирование или декодирование объектов HTML и escape-символов Unicode. Ничего из того, что вы вставляете, никуда не сохраняется и не отправляется.",
+    "nl": "Elf dagelijkse ontwikkelaarstools die offline werken: formatteer en valideer JSON, codeer en decodeer Base64 en URL's, SHA-1/256/384/512 hashes, decodeer JWT's met hun vervaldatum, converteer Unix-tijdstempels, genereer UUID's, verander hoofdletters en tel tekens, converteer getallenbases van elke grootte, converteer tekst van en naar hex, en codeer of decodeer HTML-entiteiten en Unicode-escapes. Niets dat u plakt, wordt opgeslagen of ergens naartoe verzonden.",
+    "ar": "إحدى عشرة أداة مطورة يومية تعمل دون الاتصال بالإنترنت: تنسيق JSON والتحقق من صحته، وترميز وفك تشفير Base64 وعناوين URL، وتجزئة SHA-1/256/384/512، وفك تشفير JWTs مع انتهاء صلاحيتها، وتحويل الطوابع الزمنية لـ Unix، وإنشاء UUIDs، وتغيير حالة النص وعدد الأحرف، وتحويل قواعد الأرقام من أي حجم، وتحويل النص من وإلى ست عشري، وترميز أو فك تشفير كيانات HTML وهروب Unicode. لا يتم تخزين أي شيء تلصقه أو إرساله إلى أي مكان."
   },
   "releaseNotes": {
-    "en": "Add Hex and Escapes tabs: convert text to and from hex, HTML entities and Unicode escapes offline, with byte counts and clear errors on invalid input.",
-    "ko": "Hex와 Escapes 탭을 추가했어요: 텍스트와 16진수, HTML 엔티티, Unicode 이스케이프를 오프라인에서 양방향 변환하고 바이트 수와 잘못된 입력 오류를 보여 줍니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -39,13 +75,13 @@
   "icon": {
     "symbol": "curlybraces",
     "tint": "#2563EB",
-    "url": "apps/com.sobabear.devtools/1.0.5/web/icon.svg"
+    "url": "apps/com.sobabear.devtools/1.0.6/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.devtools/1.0.5/screenshots/1-json.webp",
-    "apps/com.sobabear.devtools/1.0.5/screenshots/2-jwt.webp",
-    "apps/com.sobabear.devtools/1.0.5/screenshots/3-hex.webp",
-    "apps/com.sobabear.devtools/1.0.5/screenshots/4-escapes.webp"
+    "apps/com.sobabear.devtools/1.0.6/screenshots/1-json.webp",
+    "apps/com.sobabear.devtools/1.0.6/screenshots/2-jwt.webp",
+    "apps/com.sobabear.devtools/1.0.6/screenshots/3-hex.webp",
+    "apps/com.sobabear.devtools/1.0.6/screenshots/4-escapes.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -59,17 +95,26 @@
     "collectsData": false,
     "summary": {
       "en": "Everything runs on this device. Only the last tool you opened is remembered; what you paste is never stored or sent.",
-      "ko": "모든 작업은 이 기기에서 처리돼요. 마지막으로 연 도구만 기억하고, 붙여 넣은 내용은 저장하거나 보내지 않아요."
+      "ko": "모든 작업은 이 기기에서 처리돼요. 마지막으로 연 도구만 기억하고, 붙여 넣은 내용은 저장하거나 보내지 않아요.",
+      "ja": "すべてがこのデバイス上で実行されます。最後に開いたツールのみが記憶されます。貼り付けた内容は保存されたり、送信されたりすることはありません。",
+      "zh-Hans": "一切都在这个设备上运行。仅记住您最后打开的工具；您粘贴的内容永远不会被存储或发送。",
+      "zh-Hant": "一切都在這個設備上運作。僅記住您最後打開的工具；您貼上的內容永遠不會被儲存或發送。",
+      "fr": "Tout fonctionne sur cet appareil. Seul le dernier outil que vous avez ouvert est mémorisé ; ce que vous collez n'est jamais stocké ni envoyé.",
+      "es": "Todo se ejecuta en este dispositivo. Sólo se recuerda la última herramienta que abrió; lo que pegas nunca se almacena ni se envía.",
+      "pt-BR": "Tudo funciona neste dispositivo. Apenas a última ferramenta aberta será lembrada; o que você cola nunca é armazenado ou enviado.",
+      "ru": "Все работает на этом устройстве. Запоминается только последний открытый вами инструмент; то, что вы вставляете, никогда не сохраняется и не отправляется.",
+      "nl": "Alles draait op dit apparaat. Alleen het laatste hulpmiddel dat u hebt geopend, wordt onthouden; wat u plakt, wordt nooit opgeslagen of verzonden.",
+      "ar": "كل شيء يعمل على هذا الجهاز. يتم تذكر الأداة الأخيرة التي قمت بفتحها فقط؛ ما تلصقه لا يتم تخزينه أو إرساله أبدًا."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-29T08:12:44.760Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.devtools/1.0.5/package.zip",
-    "size": 37223,
-    "sha256": "114bd11f04be0adfca156dc5f3a5c54f17a9ff1451728780055dd326fafdd3d9",
-    "unpackedSize": 84801,
+    "url": "apps/com.sobabear.devtools/1.0.6/package.zip",
+    "size": 45548,
+    "sha256": "58a4cf6933dd47088ad4592429060ec26e1479d7aa4141534817ec473ff1c3f3",
+    "unpackedSize": 116826,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.devtools/1.0.5/web/index.html"
+  "webUrl": "apps/com.sobabear.devtools/1.0.6/web/index.html"
 }

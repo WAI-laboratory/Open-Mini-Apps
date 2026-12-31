@@ -1,22 +1,58 @@
 {
   "id": "com.sobabear.voxelstudio",
   "slug": "voxel-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Voxel Studio",
-    "ko": "복셀 스튜디오"
+    "ko": "복셀 스튜디오",
+    "ja": "ボクセルスタジオ",
+    "zh-Hans": "体素工作室",
+    "zh-Hant": "體素工作室",
+    "fr": "Studio Voxel",
+    "es": "Estudio Vóxel",
+    "pt-BR": "Estúdio Voxel",
+    "ru": "Воксельная студия",
+    "nl": "Voxelstudio",
+    "ar": "ستوديو فوكسل"
   },
   "subtitle": {
     "en": "Build miniature worlds in 3D",
-    "ko": "작은 세상을 3D로 만들어요"
+    "ko": "작은 세상을 3D로 만들어요",
+    "ja": "3D でミニチュアの世界を構築",
+    "zh-Hans": "构建 3D 微型世界",
+    "zh-Hant": "建構 3D 微型世界",
+    "fr": "Construisez des mondes miniatures en 3D",
+    "es": "Construye mundos en miniatura en 3D",
+    "pt-BR": "Construa mundos em miniatura em 3D",
+    "ru": "Создавайте миниатюрные миры в 3D.",
+    "nl": "Bouw miniatuurwerelden in 3D",
+    "ar": "قم ببناء عوالم مصغرة ثلاثية الأبعاد"
   },
   "description": {
     "en": "Build and paint miniature 3D scenes on your phone, one voxel at a time. Voxel Studio is for pixel artists, diorama makers, and first-time 3D creators who want a touch-friendly workspace. Start on an empty grid or customize an original template, save projects locally, and take your work with you as a PNG or editable project file. Works entirely offline.",
-    "ko": "휴대폰에서 복셀을 하나씩 쌓고 칠해 작은 3D 세상을 만드세요. 픽셀 아티스트, 디오라마 제작자, 3D 창작이 처음인 분도 터치로 쉽게 편집할 수 있습니다. 빈 격자나 오리지널 템플릿에서 시작해 작품을 기기에 저장하고 PNG나 편집 가능한 프로젝트 파일로 내보내세요. 완전히 오프라인으로 동작합니다."
+    "ko": "휴대폰에서 복셀을 하나씩 쌓고 칠해 작은 3D 세상을 만드세요. 픽셀 아티스트, 디오라마 제작자, 3D 창작이 처음인 분도 터치로 쉽게 편집할 수 있습니다. 빈 격자나 오리지널 템플릿에서 시작해 작품을 기기에 저장하고 PNG나 편집 가능한 프로젝트 파일로 내보내세요. 완전히 오프라인으로 동작합니다.",
+    "ja": "携帯電話上でミニチュア 3D シーンを一度に 1 ボクセルずつ構築してペイントします。 Voxel Studio は、タッチ フレンドリーなワークスペースを求めるピクセル アーティスト、ジオラマ作成者、初めての 3D クリエイターを対象としています。空のグリッドから開始するか、オリジナルのテンプレートをカスタマイズして、プロジェクトをローカルに保存し、作業内容を PNG または編集可能なプロジェクト ファイルとして持ち歩きます。完全にオフラインで動作します。",
+    "zh-Hans": "在手机上构建并绘制微型 3D 场景，一次一个体素。 Voxel Studio 适合想要触摸友好工作空间的像素艺术家、立体模型制作者和首次 3D 创作者。从空网格开始或自定义原始模板，在本地保存项目，并将您的工作作为 PNG 或可编辑项目文件随身携带。完全离线工作。",
+    "zh-Hant": "在手機上建造並繪製微型 3D 場景，一次一個體素。 Voxel Studio 適合想要觸摸友善工作空間的像素藝術家、立體模型製作者和首次 3D 創作者。從空網格開始或自訂原始模板，在本地儲存項目，並將您的工作作為 PNG 或可編輯項目文件隨身攜帶。完全離線工作。",
+    "fr": "Créez et peignez des scènes 3D miniatures sur votre téléphone, un voxel à la fois. Voxel Studio est destiné aux artistes pixel, aux créateurs de dioramas et aux créateurs 3D débutants qui souhaitent un espace de travail tactile. Commencez sur une grille vide ou personnalisez un modèle original, enregistrez des projets localement et emportez votre travail avec vous sous forme de fichier de projet PNG ou modifiable. Fonctionne entièrement hors ligne.",
+    "es": "Construye y pinta escenas 3D en miniatura en tu teléfono, un vóxel a la vez. Voxel Studio es para artistas de píxeles, creadores de dioramas y creadores 3D primerizos que desean un espacio de trabajo táctil. Comience en una cuadrícula vacía o personalice una plantilla original, guarde proyectos localmente y lleve su trabajo con usted como un archivo PNG o de proyecto editable. Funciona completamente sin conexión.",
+    "pt-BR": "Crie e pinte cenas 3D em miniatura no seu telefone, um voxel de cada vez. O Voxel Studio é para artistas de pixel, criadores de dioramas e criadores 3D iniciantes que desejam um espaço de trabalho amigável ao toque. Comece em uma grade vazia ou personalize um modelo original, salve projetos localmente e leve seu trabalho com você como um PNG ou arquivo de projeto editável. Funciona totalmente offline.",
+    "ru": "Создавайте и рисуйте миниатюрные 3D-сцены на своем телефоне, по одному вокселю за раз. Voxel Studio предназначена для художников-пикселей, создателей диорам и начинающих создателей 3D-изображений, которым нужно рабочее пространство, удобное для сенсорного управления. Начните с пустой сетки или настройте исходный шаблон, сохраните проекты локально и возьмите свою работу с собой в виде PNG или редактируемого файла проекта. Работает полностью в автономном режиме.",
+    "nl": "Bouw en schilder miniatuur 3D-scènes op je telefoon, één voxel tegelijk. Voxel Studio is bedoeld voor pixelkunstenaars, dioramamakers en beginnende 3D-makers die een aanraakvriendelijke werkruimte willen. Begin met een leeg raster of pas een originele sjabloon aan, sla projecten lokaal op en neem uw werk mee als PNG- of bewerkbaar projectbestand. Werkt volledig offline.",
+    "ar": "قم ببناء ورسم مشاهد مصغرة ثلاثية الأبعاد على هاتفك، بمعدل فوكسل واحد في كل مرة. Voxel Studio مخصص لفناني البكسل وصانعي الديوراما والمبدعين ثلاثي الأبعاد لأول مرة الذين يريدون مساحة عمل سهلة اللمس. ابدأ على شبكة فارغة أو قم بتخصيص قالب أصلي، واحفظ المشاريع محليًا، واصطحب عملك معك كملف مشروع PNG أو قابل للتحرير. يعمل حاليا تماما."
   },
   "releaseNotes": {
-    "en": "Build and paint voxels, edit regions, generate terrain, and start with original templates. Save projects on your device, exchange editable JSON, and export artwork as PNG.",
-    "ko": "복셀 쌓기와 칠하기, 영역 편집, 지형 생성, 오리지널 템플릿을 지원합니다. 프로젝트를 기기에 저장하거나 편집 가능한 JSON과 작품 PNG로 내보낼 수 있습니다."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "lifestyle",
   "tags": [
@@ -38,11 +74,11 @@
   "icon": {
     "symbol": "cube",
     "tint": "#326855",
-    "url": "apps/com.sobabear.voxelstudio/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.voxelstudio/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.voxelstudio/1.0.0/screenshots/1-light.webp",
-    "apps/com.sobabear.voxelstudio/1.0.0/screenshots/2-dark.webp"
+    "apps/com.sobabear.voxelstudio/1.0.1/screenshots/1-light.webp",
+    "apps/com.sobabear.voxelstudio/1.0.1/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -66,17 +102,26 @@
     "collectsData": false,
     "summary": {
       "en": "Projects and settings are stored on this device. Files leave the app only when you export or share them.",
-      "ko": "프로젝트와 설정은 이 기기에 저장됩니다. 직접 내보내거나 공유할 때만 파일이 앱 밖으로 전달됩니다."
+      "ko": "프로젝트와 설정은 이 기기에 저장됩니다. 직접 내보내거나 공유할 때만 파일이 앱 밖으로 전달됩니다.",
+      "ja": "プロジェクトと設定はこのデバイスに保存されます。ファイルは、エクスポートまたは共有する場合にのみアプリから削除されます。",
+      "zh-Hans": "项目和设置存储在此设备上。仅当您导出或共享文件时，文件才会离开应用程序。",
+      "zh-Hant": "項目和設定儲存在此設備上。只有當您匯出或共用檔案時，檔案才會離開應用程式。",
+      "fr": "Les projets et les paramètres sont stockés sur cet appareil. Les fichiers quittent l'application uniquement lorsque vous les exportez ou les partagez.",
+      "es": "Los proyectos y la configuración se almacenan en este dispositivo. Los archivos salen de la aplicación solo cuando los exportas o los compartes.",
+      "pt-BR": "Projetos e configurações são armazenados neste dispositivo. Os arquivos saem do aplicativo somente quando você os exporta ou compartilha.",
+      "ru": "Проекты и настройки хранятся на этом устройстве. Файлы покидают приложение только тогда, когда вы экспортируете их или делитесь ими.",
+      "nl": "Op dit apparaat worden projecten en instellingen opgeslagen. Bestanden verlaten de app alleen wanneer u ze exporteert of deelt.",
+      "ar": "يتم تخزين المشاريع والإعدادات على هذا الجهاز. لا تخرج الملفات من التطبيق إلا عند تصديرها أو مشاركتها."
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-12T11:20:15.667Z",
+  "publishedAt": "2026-12-31T07:31:52.713Z",
   "package": {
-    "url": "apps/com.sobabear.voxelstudio/1.0.0/package.zip",
-    "size": 53209,
-    "sha256": "4f5d273b548ad551c3e8eecbde6f1211e78716abef4a1cae3f67a6733916422c",
-    "unpackedSize": 157827,
+    "url": "apps/com.sobabear.voxelstudio/1.0.1/package.zip",
+    "size": 69963,
+    "sha256": "14c83c3de84093c78c8d390a94b244167a08711481a342324b773cb402ebd3b8",
+    "unpackedSize": 220063,
     "files": 20
   },
-  "webUrl": "apps/com.sobabear.voxelstudio/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.voxelstudio/1.0.1/web/index.html"
 }

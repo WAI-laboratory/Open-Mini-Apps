@@ -2,16 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.metronome",
   "slug": "metronome",
-  "version": "1.0.0",
-  "name": { "en": "Metronome", "ko": "메트로놈" },
-  "subtitle": { "en": "Tap tempo, accents and subdivisions", "ko": "탭 템포, 강세, 박 쪼개기" },
+  "version": "1.0.1",
+  "name": {
+    "en": "Metronome",
+    "ko": "메트로놈",
+    "ja": "メトロノーム",
+    "zh-Hans": "节拍器",
+    "zh-Hant": "節拍器",
+    "fr": "Métronome",
+    "es": "Metrónomo",
+    "pt-BR": "Metrônomo",
+    "ru": "Метроном",
+    "nl": "Metronoom",
+    "ar": "المسرع"
+  },
+  "subtitle": {
+    "en": "Tap tempo, accents and subdivisions",
+    "ko": "탭 템포, 강세, 박 쪼개기",
+    "ja": "タップテンポ、アクセント、サブディビジョン",
+    "zh-Hans": "敲击速度、重音和细分",
+    "zh-Hant": "敲擊速度、重音和細分",
+    "fr": "Tap tempo, accents et subdivisions",
+    "es": "Tap tempo, acentos y subdivisiones",
+    "pt-BR": "Toque em andamento, acentos e subdivisões",
+    "ru": "Нажимайте темп, акценты и подразделения",
+    "nl": "Tap tempo, accenten en onderverdelingen",
+    "ar": "اضغط على الإيقاع واللهجات والأقسام الفرعية"
+  },
   "description": {
     "en": "For musicians and students practicing an instrument or singing: set a tempo from 30 to 300 BPM, tap along to find a song's tempo, accent or mute any beat, and add eighth-note, triplet or sixteenth-note clicks. Works offline with no ads or account, and keeps the screen on while it plays.",
-    "ko": "악기나 노래를 연습하는 사람을 위한 메트로놈입니다. 30–300 BPM으로 템포를 맞추고, 탭으로 곡의 템포를 찾고, 박마다 강세나 무음을 넣고, 8분음표·셋잇단·16분음표 클릭을 더할 수 있습니다. 오프라인에서 동작하고 광고와 계정이 없으며, 재생 중에는 화면을 켜 둡니다."
+    "ko": "악기나 노래를 연습하는 사람을 위한 메트로놈입니다. 30–300 BPM으로 템포를 맞추고, 탭으로 곡의 템포를 찾고, 박마다 강세나 무음을 넣고, 8분음표·셋잇단·16분음표 클릭을 더할 수 있습니다. 오프라인에서 동작하고 광고와 계정이 없으며, 재생 중에는 화면을 켜 둡니다.",
+    "ja": "楽器や歌を練習するミュージシャンや学生の場合: テンポを 30 ～ 300 BPM に設定し、タップして曲のテンポを見つけ、ビートをアクセントまたはミュートし、8 分音符、3 連符、または 16 分音符のクリックを追加します。広告やアカウントなしでオフラインで動作し、再生中は画面がオンのままです。",
+    "zh-Hans": "对于练习乐器或唱歌的音乐家和学生：将节奏设置为 30 至 300 BPM，轻按以找到歌曲的节奏，重音或静音任何节拍，并添加八分音符、三连音或十六分音符。离线工作，没有广告或帐户，并在播放时保持屏幕打开。",
+    "zh-Hant": "對於練習樂器或唱歌的音樂家和學生：將節奏設定為 30 至 300 BPM，輕按以找到歌曲的節奏，重音或靜音任何節拍，並添加八分音符、三連音或十六分音符。離線工作，沒有廣告或帳戶，並在播放時保持螢幕開啟。",
+    "fr": "Pour les musiciens et les étudiants pratiquant un instrument ou le chant : définissez un tempo de 30 à 300 BPM, appuyez pour trouver le tempo d'une chanson, accentuez ou coupez n'importe quel rythme et ajoutez des clics de croches, de triolets ou de doubles croches. Fonctionne hors ligne, sans publicité ni compte, et garde l'écran allumé pendant la lecture.",
+    "es": "Para músicos y estudiantes que practican un instrumento o cantan: establezca un tempo de 30 a 300 BPM, toque para encontrar el tempo de una canción, acentúe o silencie cualquier ritmo y agregue clics de corchea, tresillo o semicorchea. Funciona sin conexión, sin anuncios ni cuenta, y mantiene la pantalla encendida mientras se reproduce.",
+    "pt-BR": "Para músicos e estudantes praticando um instrumento ou cantando: defina um andamento de 30 a 300 BPM, toque para encontrar o andamento de uma música, acentue ou silencie qualquer batida e adicione cliques de colcheia, tercina ou semicolcheia. Funciona off-line, sem anúncios ou conta, e mantém a tela ligada enquanto é reproduzido.",
+    "ru": "Для музыкантов и студентов, играющих на инструменте или поющих: установите темп от 30 до 300 ударов в минуту, нажимайте, чтобы найти темп песни, акцентируйте или приглушайте любую долю, а также добавляйте щелчки восьмой, триоли или шестнадцатой ноты. Работает в автономном режиме, без рекламы и учетной записи, экран остается включенным во время воспроизведения.",
+    "nl": "Voor muzikanten en studenten die een instrument beoefenen of zingen: stel een tempo in van 30 tot 300 BPM, tik mee om het tempo van een nummer te vinden, accentueer of demp elke tel, en voeg klikken van achtste noten, triolen of zestiende noten toe. Werkt offline zonder advertenties of account en houdt het scherm ingeschakeld terwijl het wordt afgespeeld.",
+    "ar": "بالنسبة للموسيقيين والطلاب الذين يمارسون آلة موسيقية أو الغناء: اضبط إيقاعًا من 30 إلى 300 نبضة في الدقيقة، وانقر على طول للعثور على إيقاع الأغنية أو لهجة أو كتم أي إيقاع، وأضف نقرات النغمة الثامنة أو الثلاثية أو السادسة عشرة. يعمل دون اتصال بالإنترنت بدون إعلانات أو حساب، ويبقي الشاشة قيد التشغيل أثناء التشغيل."
   },
   "releaseNotes": {
-    "en": "First release: a metronome from 30 to 300 BPM with tap tempo, accented or muted beats, and eighth-note, triplet or sixteenth-note clicks.",
-    "ko": "첫 출시: 30–300 BPM 메트로놈. 탭 템포, 박마다 강세·무음, 8분음표·셋잇단·16분음표 클릭을 지원해요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "utilities",
   "tags": [
@@ -27,22 +69,42 @@
     "박자",
     "악기 연습"
   ],
-  "icon": { "symbol": "metronome.fill", "tint": "#D97706" },
+  "icon": {
+    "symbol": "metronome.fill",
+    "tint": "#D97706"
+  },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
   "runtime": 3,
-  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
   "minimumHostVersion": "8.14.1",
-  "hostVersions": { "snapnote-ios": "8.14.1", "openminiapp-android": "1.2.0" },
+  "hostVersions": {
+    "snapnote-ios": "8.14.1",
+    "openminiapp-android": "1.2.0"
+  },
   "network": [],
-  "permissions": ["screen.keepAwake"],
+  "permissions": [
+    "screen.keepAwake"
+  ],
   "ageRating": "4+",
   "privacy": {
     "collectsData": false,
     "summary": {
       "en": "Your tempo and beat settings stay on this device.",
-      "ko": "템포와 박 설정은 이 기기에만 저장됩니다."
+      "ko": "템포와 박 설정은 이 기기에만 저장됩니다.",
+      "ja": "テンポとビートの設定はこのデバイスに残ります。",
+      "zh-Hans": "您的节奏和节拍设置保留在此设备上。",
+      "zh-Hant": "您的節奏和節拍設定保留在此裝置上。",
+      "fr": "Vos paramètres de tempo et de rythme restent sur cet appareil.",
+      "es": "Tus ajustes de tempo y ritmo permanecen en este dispositivo.",
+      "pt-BR": "Suas configurações de andamento e batida permanecem neste dispositivo.",
+      "ru": "Настройки темпа и ритма останутся на этом устройстве.",
+      "nl": "Je tempo- en beatinstellingen blijven op dit apparaat staan.",
+      "ar": "تبقى إعدادات الإيقاع والإيقاع على هذا الجهاز."
     }
   },
   "status": "published"

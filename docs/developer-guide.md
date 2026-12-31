@@ -43,7 +43,7 @@ real hosts before anything is published, turn on developer mode in the host's Se
 - **Data** that matters goes through `kit/store.js` (IndexedDB; survives relaunches and updates). Use
   `prefs` (localStorage) only for things that are fine to lose. Schema changes: bump `schema` and add a
   migration (see `apps/countdowns/src/app.js`).
-- **Text**: put strings in `strings.js` with at least `en`; add `ko`. Use `t('key', { n })`.
+- **Text**: put strings in `strings.js` with all supported locales — `en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `fr`, `es`, `pt-BR`, `ru`, `nl`, `ar` (the same set as `miniapp.json` and the host UI: Chinese, Japanese, Korean and the main App Store download markets). Use `t('key', { n })`; keep the same keys and `{placeholders}` in every locale, and make `miniapp.json` localized fields complete for those locales too.
 - **US first**: Snapnote's main market is the US. English text uses US spelling and US examples, and
   defaults follow the device (`host.measurementSystem`, `host.temperatureUnit`, `host.region`). Korean
   conventions (평, D-12, 로또 6/45, ₩ rounding) appear only in Korean or on Korean-region devices.

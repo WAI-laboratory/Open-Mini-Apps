@@ -2,22 +2,58 @@
   "schemaVersion": 1,
   "id": "com.sobabear.color",
   "slug": "color",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Color & Contrast",
-    "ko": "색상·대비"
+    "ko": "색상·대비",
+    "ja": "色とコントラスト",
+    "zh-Hans": "颜色与对比度",
+    "zh-Hant": "色彩與對比度",
+    "fr": "Couleur et contraste",
+    "es": "Color y contraste",
+    "pt-BR": "Cor e Contraste",
+    "ru": "Цвет и контраст",
+    "nl": "Kleur en contrast",
+    "ar": "اللون والتباين"
   },
   "subtitle": {
     "en": "Convert, check contrast, build palettes",
-    "ko": "색상 변환·대비 확인·팔레트"
+    "ko": "색상 변환·대비 확인·팔레트",
+    "ja": "変換、コントラストの確認、パレットの構築",
+    "zh-Hans": "转换、检查对比度、构建调色板",
+    "zh-Hant": "轉換、檢查對比度、建立調色板",
+    "fr": "Convertir, vérifier le contraste, créer des palettes",
+    "es": "Convertir, comprobar el contraste, crear paletas",
+    "pt-BR": "Converta, verifique o contraste, crie paletas",
+    "ru": "Конвертируйте, проверяйте контрастность, создавайте палитры",
+    "nl": "Converteren, contrast controleren, paletten bouwen",
+    "ar": "تحويل، والتحقق من التباين، وبناء لوحات"
   },
   "description": {
     "en": "Convert between HEX, RGB, HSL and OKLCH, check WCAG AA/AAA contrast for text and UI, generate tints, shades and harmonies, copy CSS variables, and simulate common color-vision deficiencies. Everything runs on this device and works offline.",
-    "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요."
+    "ko": "HEX, RGB, HSL, OKLCH를 서로 변환하고, 텍스트와 UI의 WCAG AA/AAA 대비를 확인하세요. 밝은 색·어두운 색·조화 색을 만들고 CSS 변수로 복사할 수 있으며, 흔한 색각 이상을 시뮬레이션해 볼 수 있어요. 모든 작업은 이 기기에서 처리되고 인터넷 없이 동작해요.",
+    "ja": "HEX、RGB、HSL、OKLCH の間で変換し、テキストと UI の WCAG AA/AAA コントラストをチェックし、色合い、色合い、調和を生成し、CSS 変数をコピーし、一般的な色覚異常をシミュレートします。すべてがこのデバイス上で実行され、オフラインでも動作します。",
+    "zh-Hans": "在 HEX、RGB、HSL 和 OKLCH 之间进行转换，检查文本和 UI 的 WCAG AA/AAA 对比度，生成色调、阴影和和谐，复制 CSS 变量，并模拟常见的色觉缺陷。一切都在此设备上运行并离线工作。",
+    "zh-Hant": "在 HEX、RGB、HSL 和 OKLCH 之間進行轉換，檢查文字和 UI 的 WCAG AA/AAA 對比度，產生色調、陰影和和諧，複製 CSS 變量，並模擬常見的色覺缺陷。一切都在此設備上運行並離線工作。",
+    "fr": "Convertissez entre HEX, RVB, HSL et OKLCH, vérifiez le contraste WCAG AA/AAA pour le texte et l'interface utilisateur, générez des teintes, des nuances et des harmonies, copiez les variables CSS et simulez les déficiences courantes de vision des couleurs. Tout fonctionne sur cet appareil et fonctionne hors ligne.",
+    "es": "Convierta entre HEX, RGB, HSL y OKLCH, verifique el contraste WCAG AA/AAA para texto y UI, genere tintes, sombras y armonías, copie variables CSS y simule deficiencias comunes en la visión del color. Todo se ejecuta en este dispositivo y funciona sin conexión.",
+    "pt-BR": "Converta entre HEX, RGB, HSL e OKLCH, verifique o contraste WCAG AA/AAA para texto e UI, gere matizes, sombras e harmonias, copie variáveis ​​CSS e simule deficiências comuns de visão de cores. Tudo funciona neste dispositivo e funciona offline.",
+    "ru": "Преобразование между HEX, RGB, HSL и OKLCH, проверка контрастности WCAG AA/AAA для текста и пользовательского интерфейса, создание оттенков, теней и гармоний, копирование переменных CSS и имитация распространенных недостатков цветового зрения. Все работает на этом устройстве и работает в автономном режиме.",
+    "nl": "Converteer tussen HEX, RGB, HSL en OKLCH, controleer het WCAG AA/AAA-contrast voor tekst en gebruikersinterface, genereer tinten, schakeringen en harmonieën, kopieer CSS-variabelen en simuleer veelvoorkomende tekortkomingen in het kleurzicht. Alles draait op dit apparaat en werkt offline.",
+    "ar": "قم بالتحويل بين HEX وRGB وHSL وOKLCH، وتحقق من تباين WCAG AA/AAA للنص وواجهة المستخدم، وقم بإنشاء الصبغات والظلال والتناغمات، وانسخ متغيرات CSS، ومحاكاة أوجه القصور الشائعة في رؤية الألوان. كل شيء يعمل على هذا الجهاز ويعمل دون اتصال بالإنترنت."
   },
   "releaseNotes": {
-    "en": "Preview text in your chosen colors and check transparent backgrounds over white.",
-    "ko": "선택한 색으로 글자를 미리 보고, 투명한 배경은 흰색 위에 올려 대비를 확인할 수 있어요."
+    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
+    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
+    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
+    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
+    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
+    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
+    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
+    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
+    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
+    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
+    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
   },
   "category": "developer",
   "tags": [
@@ -50,7 +86,16 @@
     "collectsData": false,
     "summary": {
       "en": "Colors and settings stay on this device. Nothing is uploaded or sent.",
-      "ko": "색상과 설정은 이 기기에만 있어요. 업로드하거나 보내지 않아요."
+      "ko": "색상과 설정은 이 기기에만 있어요. 업로드하거나 보내지 않아요.",
+      "ja": "色と設定はこのデバイスに残ります。何もアップロードまたは送信されません。",
+      "zh-Hans": "颜色和设置保留在此设备上。没有上传或发送任何内容。",
+      "zh-Hant": "顏色和設定保留在此裝置上。沒有上傳或發送任何內容。",
+      "fr": "Les couleurs et les paramètres restent sur cet appareil. Rien n'est téléchargé ou envoyé.",
+      "es": "Los colores y la configuración permanecen en este dispositivo. No se carga ni envía nada.",
+      "pt-BR": "As cores e configurações permanecem neste dispositivo. Nada é carregado ou enviado.",
+      "ru": "Цвета и настройки остаются на этом устройстве. Ничего не загружается и не отправляется.",
+      "nl": "Kleuren en instellingen blijven op dit apparaat staan. Er wordt niets geüpload of verzonden.",
+      "ar": "تبقى الألوان والإعدادات على هذا الجهاز. لا يتم تحميل أو إرسال أي شيء."
     }
   },
   "status": "published"

@@ -1,0 +1,208 @@
+/*
+ * Night Street — full-bleed night walk with dark-glass HUD pills.
+ * Neon accent: pink #ff6fb1 on deep indigo.
+ */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #070711;
+}
+
+body {
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ns-app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+
+  --ns-panel: rgba(8, 8, 22, 0.72);
+  --ns-panel-border: rgba(255, 255, 255, 0.16);
+  --ns-control-border: rgba(255, 255, 255, 0.4);
+  --ns-muted: rgba(232, 234, 255, 0.82);
+  --ns-accent: #ff7ab8;
+
+  --fs-sm: 0.83rem;
+  --fs-base: 1rem;
+  --fs-title: 1.6rem;
+}
+
+.ns-app button:not(:disabled) {
+  cursor: pointer;
+}
+
+.ns-app button {
+  touch-action: manipulation;
+}
+
+.ns-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+.ns-canvas:active {
+  cursor: grabbing;
+}
+
+.ns-canvas:focus-visible {
+  outline: 3px solid var(--ns-accent);
+  outline-offset: -8px;
+  box-shadow: inset 0 0 0 14px rgba(8, 8, 22, 0.65);
+}
+
+.ns-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 4, 14, 0.42) 0%, rgba(4, 4, 14, 0) 20%, rgba(4, 4, 14, 0) 70%, rgba(4, 4, 14, 0.44) 100%);
+}
+
+.ns-top {
+  position: absolute;
+  left: 50%;
+  top: calc(12px + env(safe-area-inset-top));
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ns-brand {
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--ns-panel-border);
+  border-radius: 20px;
+  background: var(--ns-panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ns-kicker {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ns-accent);
+}
+
+.ns-title {
+  margin: 4px 0 2px;
+  font-size: var(--fs-title);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.ns-sub {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ns-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ns-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(calc(100% - 24px), 520px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ns-hint {
+  margin: 0;
+  padding: 6px 13px;
+  border: 1px solid var(--ns-panel-border);
+  border-radius: 999px;
+  background: var(--ns-panel);
+  color: var(--ns-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ns-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.ns-chip {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ns-control-border);
+  border-radius: 999px;
+  background: rgba(16, 16, 38, 0.8);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ns-chip-primary {
+  border-color: transparent;
+  background: var(--ns-accent);
+  color: #1c0a16;
+}
+
+.ns-chip:active {
+  filter: brightness(0.88);
+}
+
+.ns-chip:focus-visible {
+  outline: 3px solid #ffd94a;
+  outline-offset: 3px;
+}
+
+@media (max-height: 560px) {
+  .ns-top {
+    top: calc(8px + env(safe-area-inset-top));
+  }
+  .ns-brand {
+    padding: 8px 12px;
+  }
+  .ns-title {
+    font-size: 1.2rem;
+  }
+  .ns-sub {
+    display: none;
+  }
+}
