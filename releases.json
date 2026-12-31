@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 62,
-    "contentSha256": "22098c22147693150be78f42a476ad64324ff2a9be65afc4b95831f712c6d4fd"
+    "sequence": 63,
+    "contentSha256": "79386d3fc70657997c782dd4814cbbc0e1e92662fbf2533360936ee13de05aa4"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -7239,6 +7239,66 @@
             "strings.js": "c9c9a39ef3b1dc7515ee2a6df03cb3e350c590d4e838a4bac437e028f3360db8"
           },
           "icon": "apps/com.sobabear.circuitbench/1.1.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.food-check": {
+      "slug": "food-check",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-31T06:47:43.950Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.food-check",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "partial",
+            "network": [
+              "https://images.openfoodfacts.org",
+              "https://world.openfoodfacts.org"
+            ],
+            "permissions": [
+              "scanner.scanCode"
+            ],
+            "minimumHostVersion": "8.15.0"
+          },
+          "releaseNotes": {
+            "en": "First release: scan or enter a barcode to see Nutri-Score, NOVA group, additives, allergens, ingredients and nutrition, with an offline copy of recent checks.",
+            "ko": "첫 버전: 바코드를 스캔하거나 입력해 뉴트리 스코어, NOVA 등급, 첨가물, 알레르기, 원재료, 영양정보를 확인하고 최근 본 제품은 오프라인에서도 볼 수 있어요."
+          },
+          "screenshots": [
+            "apps/com.sobabear.food-check/1.0.0/screenshots/1-home-light.webp",
+            "apps/com.sobabear.food-check/1.0.0/screenshots/2-product-light.webp",
+            "apps/com.sobabear.food-check/1.0.0/screenshots/3-details-light.webp",
+            "apps/com.sobabear.food-check/1.0.0/screenshots/4-home-recent-dark.webp",
+            "apps/com.sobabear.food-check/1.0.0/screenshots/5-product-dark.webp"
+          ],
+          "package": {
+            "size": 39194,
+            "sha256": "f323cf524d5aaa5589e7f7958623ac065e565f892bad715d837a5d5d009ecdea",
+            "unpackedSize": 134227,
+            "files": 14
+          },
+          "fileHashes": {
+            "additives.js": "e70cb45c381b0bdb1863e2395d4ad960bed81087e5a7c0464df23490524867a6",
+            "api.js": "c4b97827c19b5e1ebf0f99cee5b83aed1953ba3f4d417f1b5644a70b86e789f2",
+            "app.css": "f051be015881cee3d78ec9cea502fd07f7626f4d0893adc94087cebe018253dd",
+            "app.js": "ec0cba40d248269e24a0d01c6cda96679192c7f1519a8f7c1890d631c1ec3aa5",
+            "food.js": "dc0ff6fe0c69c4eac9408e43ca9b57b71f2dc76a5c5024675cb2600bef725dd0",
+            "icon.svg": "4a639964f465f27a6708ff41befd99596b31aacaf19e99ad5178895ebdaee574",
+            "index.html": "0e5a3266d66a07c5f2676053849b23bc4fb6cbd57c327f5ebf41932e994e6d20",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "a6b5e7ac0dd9a7e4400d0151273d133349b704f7ca153aaeeb6a1b7cc48126a8",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "ee13dcf5e15ef27528eb3e2c6377353252ef7e1aa044944b3c6a49c008839b10",
+            "scanner.js": "05c7626080e0bfecefa99d28fc1347d0b9cc8b2b33154523eb40b2bf5dd37cdf",
+            "state.js": "4fc55e68f2740a33fcab271677d947958c1ca949821ac6fbf36a504411e95f9c",
+            "strings.js": "49f178a22fc362e9d8a464657a18651580e1b9e01cfcb6952b60b7d26509025d"
+          },
+          "icon": "apps/com.sobabear.food-check/1.0.0/web/icon.svg"
         }
       ]
     }

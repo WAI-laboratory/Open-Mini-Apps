@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.food-check",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 5,
+  "offline": "partial",
+  "network": [
+    "https://images.openfoodfacts.org",
+    "https://world.openfoodfacts.org"
+  ],
+  "permissions": [
+    "scanner.scanCode"
+  ],
+  "minimumHostVersion": "8.15.0"
+}

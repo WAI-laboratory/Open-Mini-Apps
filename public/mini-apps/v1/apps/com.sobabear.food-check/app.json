@@ -1,0 +1,91 @@
+{
+  "id": "com.sobabear.food-check",
+  "slug": "food-check",
+  "version": "1.0.0",
+  "name": {
+    "en": "Food Check",
+    "ko": "푸드 체크"
+  },
+  "subtitle": {
+    "en": "Scan a barcode for Nutri-Score, NOVA and additives",
+    "ko": "바코드로 영양등급·가공도·첨가물 확인"
+  },
+  "description": {
+    "en": "For shoppers who want to know what is in a packaged food before buying it: scan a barcode or type the number to see the product's Nutri-Score, NOVA processing group, additives, allergens, ingredients and nutrition per 100 g. Products you check stay on this device so you can read them again offline. Data comes from Open Food Facts and may be incomplete; always check the package label, especially for allergies.",
+    "ko": "포장 식품을 사기 전에 성분을 확인하고 싶은 사람을 위한 앱입니다. 바코드를 스캔하거나 번호를 입력해 뉴트리 스코어, NOVA 가공 등급, 첨가물, 알레르기 유발 물질, 원재료, 100g당 영양정보를 확인하세요. 최근 확인한 제품은 이 기기에 저장되어 오프라인에서도 다시 볼 수 있어요. 정보는 Open Food Facts에서 가져오며 일부 빠져 있을 수 있으니, 특히 알레르기는 포장지 표시를 꼭 확인하세요."
+  },
+  "releaseNotes": {
+    "en": "First release: scan or enter a barcode to see Nutri-Score, NOVA group, additives, allergens, ingredients and nutrition, with an offline copy of recent checks.",
+    "ko": "첫 버전: 바코드를 스캔하거나 입력해 뉴트리 스코어, NOVA 등급, 첨가물, 알레르기, 원재료, 영양정보를 확인하고 최근 본 제품은 오프라인에서도 볼 수 있어요."
+  },
+  "category": "utilities",
+  "tags": [
+    "barcode",
+    "food",
+    "scanner",
+    "Nutri-Score",
+    "NOVA",
+    "additives",
+    "allergens",
+    "nutrition",
+    "ingredients",
+    "Open Food Facts",
+    "grocery",
+    "shopping",
+    "바코드",
+    "식품",
+    "스캔",
+    "뉴트리 스코어",
+    "영양정보",
+    "첨가물",
+    "알레르기",
+    "원재료",
+    "성분",
+    "장보기"
+  ],
+  "icon": {
+    "symbol": "barcode.viewfinder",
+    "tint": "#115638",
+    "url": "apps/com.sobabear.food-check/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.food-check/1.0.0/screenshots/1-home-light.webp",
+    "apps/com.sobabear.food-check/1.0.0/screenshots/2-product-light.webp",
+    "apps/com.sobabear.food-check/1.0.0/screenshots/3-details-light.webp",
+    "apps/com.sobabear.food-check/1.0.0/screenshots/4-home-recent-dark.webp",
+    "apps/com.sobabear.food-check/1.0.0/screenshots/5-product-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "partial",
+  "runtime": 5,
+  "minimumHostVersion": "8.15.0",
+  "hosts": [
+    "snapnote-ios"
+  ],
+  "network": [
+    "https://images.openfoodfacts.org",
+    "https://world.openfoodfacts.org"
+  ],
+  "permissions": [
+    "scanner.scanCode"
+  ],
+  "canonicalUrl": "https://sobabear.com/mini-apps/food-check",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "No account, ads or tracking. The barcode you check is sent to Open Food Facts to fetch product data, and product photos come from Open Food Facts. Recent products are saved on this device so they work offline. The camera scanner runs in the host's system scanner; the app receives only the code you choose to scan. In a browser, a photo you pick is decoded on the device.",
+      "ko": "계정, 광고, 추적 기능이 없습니다. 확인하는 바코드는 제품 정보를 가져오기 위해 Open Food Facts로 전송되고, 제품 사진도 Open Food Facts에서 받습니다. 최근 확인한 제품은 오프라인에서도 보이도록 이 기기에 저장됩니다. 카메라 스캔은 호스트의 시스템 스캐너에서 실행되며, 앱은 직접 스캔한 코드만 받습니다. 브라우저에서는 고른 사진을 기기 안에서 읽습니다."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2026-12-31T06:47:43.950Z",
+  "package": {
+    "url": "apps/com.sobabear.food-check/1.0.0/package.zip",
+    "size": 39194,
+    "sha256": "f323cf524d5aaa5589e7f7958623ac065e565f892bad715d837a5d5d009ecdea",
+    "unpackedSize": 134227,
+    "files": 14
+  },
+  "webUrl": "apps/com.sobabear.food-check/1.0.0/web/index.html"
+}
