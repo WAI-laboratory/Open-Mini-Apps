@@ -89,7 +89,7 @@ describe('Board Lab parts and pins', () => {
     const motor = createPart('motor', [{ id: 'led1', type: 'led', pin: 9, color: 'red', resistor: 220 }]);
     expect(motor.ok).toBe(true);
     if (motor.ok) expect(motor.part).toMatchObject({ type: 'motor', pin: 6 });
-    expect(BOARD_PART_TYPES).toHaveLength(13);
+    expect(BOARD_PART_TYPES).toHaveLength(22);
   });
 
   test('RGB LED needs three free PWM pins', () => {
@@ -549,7 +549,7 @@ void loop() {
 
 describe('Board Lab presets', () => {
   test('every preset has valid pins, compiles, and runs for three seconds without warnings', () => {
-    expect(BOARD_PRESET_IDS).toEqual(['blink', 'button', 'fade', 'night-light', 'knob-servo', 'melody', 'rgb-mixer', 'temp-alarm', 'distance', 'weather', 'rainbow', 'serial-led', 'blank']);
+    expect(BOARD_PRESET_IDS).toEqual(['blink', 'button', 'fade', 'night-light', 'knob-servo', 'melody', 'rgb-mixer', 'temp-alarm', 'distance', 'weather', 'rainbow', 'serial-led', 'plant-alarm', 'motion-alarm', 'seven-counter', 'stepper-sweep', 'blank']);
     expect(DEFAULT_BOARD_PRESET).toBe('blink');
     for (const preset of BOARD_PRESETS) {
       expect(preset.parts.length).toBeLessThanOrEqual(BOARD_MAX_PARTS);

@@ -399,6 +399,150 @@ void loop() {
 `,
   },
   {
+    id: 'plant-alarm',
+    icon: 'soil',
+    nameKey: 'board.preset.plant-alarm.name',
+    chipKey: 'board.preset.plant-alarm.chip',
+    descKey: 'board.preset.plant-alarm.desc',
+    parts: [
+      { id: 'soil1', type: 'soil', pin: 14, moisture: 0.25 },
+      { id: 'rly1', type: 'relay', pin: 7 },
+    ],
+    code: `const int SOIL = A0;
+const int RELAY = 7;
+
+void setup() {
+  pinMode(RELAY, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int moisture = analogRead(SOIL);
+  bool dry = moisture < 350;
+  digitalWrite(RELAY, dry);
+  Serial.print("Moisture: ");
+  Serial.print(moisture);
+  Serial.print("  Pump: ");
+  Serial.println(dry ? "ON" : "OFF");
+  delay(400);
+}
+`,
+  },
+  {
+    id: 'motion-alarm',
+    icon: 'pir',
+    nameKey: 'board.preset.motion-alarm.name',
+    chipKey: 'board.preset.motion-alarm.chip',
+    descKey: 'board.preset.motion-alarm.desc',
+    parts: [
+      { id: 'pir1', type: 'pir', pin: 2 },
+      { id: 'buz1', type: 'buzzer', pin: 8 },
+      { id: 'led1', type: 'led', pin: 9, color: 'red', resistor: 220 },
+    ],
+    code: `const int PIR = 2;
+const int BUZZER = 8;
+const int LED = 9;
+bool last = false;
+
+void setup() {
+  pinMode(PIR, INPUT);
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  bool motion = digitalRead(PIR) == HIGH;
+  digitalWrite(LED, motion);
+  if (motion) {
+    tone(BUZZER, 880, 80);
+  } else {
+    noTone(BUZZER);
+  }
+  if (motion != last) {
+    Serial.println(motion ? "Motion!" : "Clear");
+    last = motion;
+  }
+  delay(100);
+}
+`,
+  },
+  {
+    id: 'seven-counter',
+    icon: 'seg7',
+    nameKey: 'board.preset.seven-counter.name',
+    chipKey: 'board.preset.seven-counter.chip',
+    descKey: 'board.preset.seven-counter.desc',
+    parts: [
+      { id: 'btn1', type: 'button', pin: 2 },
+      { id: 'seg1', type: 'seg7', pins: { data: 4, clock: 5, latch: 6 } },
+    ],
+    code: `const int BUTTON = 2;
+const int DATA = 4;
+const int CLOCK = 5;
+const int LATCH = 6;
+
+const byte DIGITS[10] = {
+  0x3F, 0x06, 0x5B, 0x4F, 0x66,
+  0x6D, 0x7D, 0x07, 0x7F, 0x6F
+};
+int count = 0;
+bool wasPressed = false;
+
+void showDigit(int value) {
+  digitalWrite(LATCH, LOW);
+  shiftOut(DATA, CLOCK, MSBFIRST, DIGITS[value]);
+  digitalWrite(LATCH, HIGH);
+}
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(DATA, OUTPUT);
+  pinMode(CLOCK, OUTPUT);
+  pinMode(LATCH, OUTPUT);
+  showDigit(0);
+}
+
+void loop() {
+  bool pressed = digitalRead(BUTTON) == LOW;
+  if (pressed && !wasPressed) {
+    count = (count + 1) % 10;
+    showDigit(count);
+  }
+  wasPressed = pressed;
+  delay(20);
+}
+`,
+  },
+  {
+    id: 'stepper-sweep',
+    icon: 'stepper',
+    nameKey: 'board.preset.stepper-sweep.name',
+    chipKey: 'board.preset.stepper-sweep.chip',
+    descKey: 'board.preset.stepper-sweep.desc',
+    parts: [
+      { id: 'stp1', type: 'stepper', pins: { in1: 8, in2: 9, in3: 10, in4: 11 } },
+    ],
+    code: `#include <Stepper.h>
+
+Stepper motor(2048, 8, 9, 10, 11);
+int turns = 0;
+
+void setup() {
+  motor.setSpeed(12);
+  Serial.begin(9600);
+  Serial.println("Stepper ready");
+}
+
+void loop() {
+  motor.step(512);
+  turns++;
+  Serial.print("Quarter turns: ");
+  Serial.println(turns);
+  delay(600);
+}
+`,
+  },
+  {
     id: 'blank',
     icon: 'blank',
     nameKey: 'board.preset.blank.name',

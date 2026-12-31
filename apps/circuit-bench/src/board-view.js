@@ -11,7 +11,6 @@ import {
   BUTTON_WIRINGS,
   DIGITAL_PINS,
   LED_RESISTORS,
-  PART_INPUTS,
   PIN_INPUT,
   PIN_INPUT_PULLUP,
   PIN_OUTPUT,
@@ -23,7 +22,8 @@ import {
   digitalLevel,
   freePins,
   inputValue,
-  isAnalogPart,
+  isAnalogSensorPart,
+  partInputs,
   partPins,
   pinLabel,
   pinIsPwm,
@@ -33,6 +33,19 @@ import {
   silenceRuntime,
   warningParams,
 } from './board.js';
+import {
+  CUSTOM_BEHAVIORS,
+  CUSTOM_BEHAVIOR_ORDER,
+  CUSTOM_COLORS,
+  CUSTOM_MAX,
+  CUSTOM_NAME_MAX,
+  cleanCustomName,
+  createCustomDef,
+  customHintKey,
+  customIconName,
+  sanitizeCustomDefs,
+  updateCustomDef,
+} from './custom-parts.js';
 import {
   BOARD_PRESETS,
   BOARD_PRESET_IDS,
@@ -54,12 +67,22 @@ import { parsePlot } from './serial-plot.js';
 import { LIBRARY_MAX, NAME_MAX, addSketch, cleanName, loadLibrary } from './sketch-library.js';
 
 /** Label key and display text for each adjustable input. */
+const percentText = (value) => `${Math.round(value * 100)}%`;
 const INPUT_VIEWS = {
-  position: { label: 'board.row.knob', format: (value) => `${Math.round(value * 100)}%` },
-  light: { label: 'board.row.light', format: (value) => `${Math.round(value * 100)}%` },
+  position: { label: 'board.row.knob', format: percentText },
+  light: { label: 'board.row.light', format: percentText },
   celsius: { label: 'board.row.temperature', format: (value) => `${value.toFixed(1)} °C` },
   distance: { label: 'board.row.distance', format: (value) => `${value} cm` },
   humidity: { label: 'board.row.humidity', format: (value) => `${value}%` },
+  moisture: { label: 'board.row.moisture', format: percentText },
+  gas: { label: 'board.row.gas', format: percentText },
+  flame: { label: 'board.row.flame', format: percentText },
+  force: { label: 'board.row.force', format: percentText },
+  value: { label: 'board.row.level', format: percentText },
+};
+const SEG7_DIGITS = {
+  0x3f: '0', 0x06: '1', 0x5b: '2', 0x4f: '3', 0x66: '4',
+  0x6d: '5', 0x7d: '6', 0x07: '7', 0x7f: '8', 0x6f: '9',
 };
 const PLOT_COLORS = ['#5EEAD4', '#FFC857', '#FF8A7A', '#A9B8FF'];
 
@@ -91,6 +114,13 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     sketches = added.sketches;
     saveSketches();
     return added.sketch;
+  }
+
+  let customPartDefs = sanitizeCustomDefs(boardMemory.partDefs);
+
+  function saveCustomPartDefs() {
+    boardMemory.partDefs = customPartDefs;
+    store.set('boardCustomParts', customPartDefs).catch(() => toast(t('board.saveFailed')));
   }
 
   const emptyRun = () => ({
@@ -148,6 +178,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   let serialInputEl;
   let serialSendBtn;
   let inspectorHost;
+  let trayHost;
   let canvasObserver = null;
 
   // Audio for buzzers.
@@ -160,6 +191,24 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
 
   function findPart(id) {
     return state.parts.find((part) => part.id === id) || null;
+  }
+
+  function partTitle(part) {
+    return part.type === 'custom' ? part.name : t(`board.part.${part.type}`);
+  }
+
+  function isMomentaryInput(part) {
+    return part.type === 'button' || (part.type === 'custom' && part.behavior === 'button');
+  }
+
+  function isToggleInput(part) {
+    return part.type === 'switch' || (part.type === 'custom' && part.behavior === 'switch');
+  }
+
+  function seg7Text(value) {
+    if (value === null || value === undefined || value === 0) return t('off');
+    if (Object.hasOwn(SEG7_DIGITS, value)) return SEG7_DIGITS[value];
+    return `0x${value.toString(16).toUpperCase().padStart(2, '0')}`;
   }
 
   function currentMeta() {
@@ -235,7 +284,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   function activeBuzzerFrequency() {
     if (!settings.boardSound || state.status !== 'running') return 0;
     for (const part of state.parts) {
-      if (part.type !== 'buzzer') continue;
+      if (part.type !== 'buzzer' && !(part.type === 'custom' && part.behavior === 'buzzer')) continue;
       const reading = state.readings[part.id];
       if (reading && reading.active) return reading.freq;
     }
@@ -439,8 +488,8 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     refreshAllUi();
   }
 
-  function addPart(type) {
-    const created = createPart(type, state.parts);
+  function addPart(type, customDef = null) {
+    const created = createPart(type, state.parts, customDef);
     if (!created.ok) {
       toast(t(created.error === 'full' ? 'board.trayFull' : 'board.noPins'));
       return;
@@ -466,7 +515,8 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   /** Pins this terminal can move to, including the one it uses now. */
   function pinOptionsFor(part, terminal) {
     const others = partPins(part).filter((entry) => entry.terminal !== terminal).map((entry) => entry.pin);
-    return freePins(state.parts, part.type, terminal, part.id).filter((pin) => !others.includes(pin));
+    return freePins(state.parts, part.type, terminal, part.id, part.type === 'custom' ? part.behavior : null)
+      .filter((pin) => !others.includes(pin));
   }
 
   function changePin(partId, terminal, pin) {
@@ -505,7 +555,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
 
   function setButtonPressed(partId, pressed) {
     const part = findPart(partId);
-    if (!part || part.type !== 'button') return;
+    if (!part || !(isMomentaryInput(part) || isToggleInput(part) || part.type === 'pir')) return;
     runtime.pressed[partId] = Boolean(pressed);
     refreshReadings();
     updateLiveDom();
@@ -549,12 +599,16 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     } catch {
       // Pointer capture is optional.
     }
-    if (part.type === 'button') {
+    if (isMomentaryInput(part)) {
       drag = { kind: 'button', pointerId: event.pointerId, partId: part.id };
       setButtonPressed(part.id, true);
       return;
     }
-    if (PART_INPUTS[part.type]) {
+    if (isToggleInput(part) || part.type === 'pir') {
+      setButtonPressed(part.id, !runtime.pressed[part.id]);
+      return;
+    }
+    if (partInputs(part).length) {
       drag = {
         kind: 'sensor',
         pointerId: event.pointerId,
@@ -578,7 +632,8 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     event.preventDefault();
     const fraction = sensorFractionAt(drag.rect, canvasPoint(event));
     drag.changed = true;
-    const [input] = PART_INPUTS[part.type];
+    const [input] = partInputs(part);
+    if (!input) return;
     setInput(part, input, input.min + fraction * (input.max - input.min));
   }
 
@@ -619,8 +674,19 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     }
     if (part.type === 'rgb') return `${t('board.part.rgb')} ${reading.lit ? reading.hex.toUpperCase() : t('off')}`;
     if (part.type === 'button') return `${t('board.part.button')} ${pinLabel(part.pin)} ${reading.pressed ? t('board.row.pressed') : t('board.row.released')}`;
+    if (part.type === 'switch') return `${t('board.part.switch')} ${pinLabel(part.pin)} ${reading.on ? t('on') : t('off')}`;
+    if (part.type === 'pir') return `${t('board.part.pir')} ${pinLabel(part.pin)} ${reading.motion ? t('board.row.motionDetected') : t('board.row.clear')}`;
+    if (part.type === 'relay') return `${t('board.part.relay')} ${pinLabel(part.pin)} ${reading.on ? t('on') : t('off')}`;
     if (part.type === 'pot') return `${t('board.part.pot')} ${pinLabel(part.pin)} ${Math.round(part.position * 100)}% ${reading.value}`;
     if (part.type === 'ldr') return `${t('board.part.ldr')} ${pinLabel(part.pin)} ${Math.round(part.light * 100)}% ${reading.value}`;
+    if (['soil', 'gas', 'flame', 'force'].includes(part.type)) {
+      const [input] = partInputs(part);
+      return `${t(`board.part.${part.type}`)} ${pinLabel(part.pin)} ${Math.round(part[input.key] * 100)}% ${reading.value}`;
+    }
+    if (part.type === 'seg7') return `${t('board.part.seg7')} ${reading.value === null ? t('off') : seg7Text(reading.value)}`;
+    if (part.type === 'stepper') {
+      return `${t('board.part.stepper')} ${partPins(part).map((entry) => pinLabel(entry.pin)).join(' ')} ${reading.attached ? `${Math.round(reading.angle)}°` : t('off')}`;
+    }
     if (part.type === 'sonar') return `${t('board.part.sonar')} ${part.distance} cm`;
     if (part.type === 'dht') return `${t('board.part.dht')} ${pinLabel(part.pin)} ${part.celsius.toFixed(1)} °C ${part.humidity}%`;
     if (part.type === 'pixels') return `${t('board.part.pixels')} ${pinLabel(part.pin)} ${t('board.row.lit', { count: reading.count })}`;
@@ -629,6 +695,18 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     if (part.type === 'buzzer') return `${t('board.part.buzzer')} ${pinLabel(part.pin)} ${reading.active ? `${Math.round(reading.freq)} Hz` : t('board.row.silent')}`;
     if (part.type === 'servo') return `${t('board.part.servo')} ${pinLabel(part.pin)} ${reading.attached ? `${Math.round(reading.angle)}°` : t('board.row.notAttached')}`;
     if (part.type === 'motor') return `${t('board.part.motor')} ${pinLabel(part.pin)} ${Math.round(reading.speed * 100)}%`;
+    if (part.type === 'custom') {
+      const name = part.name;
+      const pin = pinLabel(part.pin);
+      if (part.behavior === 'button') return `${name} ${pin} ${reading.pressed ? t('board.row.pressed') : t('board.row.released')}`;
+      if (part.behavior === 'switch') return `${name} ${pin} ${reading.on ? t('on') : t('off')}`;
+      if (part.behavior === 'analog') return `${name} ${pin} ${Math.round(part.value * 100)}% ${reading.value}`;
+      if (part.behavior === 'lamp') return `${name} ${pin} ${reading.lit ? `${t('on')} ${Math.round(reading.brightness * 100)}%` : t('off')}`;
+      if (part.behavior === 'relay') return `${name} ${pin} ${reading.on ? t('on') : t('off')}`;
+      if (part.behavior === 'motor') return `${name} ${pin} ${Math.round(reading.speed * 100)}%`;
+      if (part.behavior === 'buzzer') return `${name} ${pin} ${reading.active ? `${Math.round(reading.freq)} Hz` : t('board.row.silent')}`;
+      if (part.behavior === 'servo') return `${name} ${pin} ${reading.attached ? `${Math.round(reading.angle)}°` : t('board.row.notAttached')}`;
+    }
     return null;
   }
 
@@ -652,7 +730,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
     if (timeEl) timeEl.textContent = `${(state.simTime / 1000).toFixed(1)} s`;
     if (pressToggleEl) {
       const part = findPart(state.selectedPartId);
-      if (part && part.type === 'button') pressToggleEl.setAttribute('aria-pressed', runtime.pressed[part.id] ? 'true' : 'false');
+      if (part) pressToggleEl.setAttribute('aria-pressed', runtime.pressed[part.id] ? 'true' : 'false');
     }
     updateCanvasLabel();
   }
@@ -680,7 +758,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   }
 
   function analogValueText(pin) {
-    const sensor = state.parts.find((part) => isAnalogPart(part.type) && part.pin === pin);
+    const sensor = state.parts.find((part) => isAnalogSensorPart(part) && part.pin === pin);
     if (!sensor) return t('board.pinModeNone');
     const reading = state.readings[sensor.id];
     return reading ? String(reading.value ?? reading.raw ?? 0) : '0';
@@ -697,6 +775,198 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
       'aria-label': t('board.addPart', { part: label }),
       onclick: () => addPart(type),
     }, icon(type, 16), h('span', null, label));
+  }
+
+  function customTrayButton(def) {
+    return h('button', {
+      type: 'button',
+      class: 'cb-tray-btn cb-tray-custom',
+      'data-add-custom': def.id,
+      'aria-label': t('board.addPart', { part: def.name }),
+      onclick: () => addPart('custom', def),
+    }, icon(customIconName(def), 16), h('span', null, def.name));
+  }
+
+  function renderTray() {
+    if (!trayHost) return;
+    render(trayHost,
+      BOARD_PART_TYPES.map(trayButton),
+      customPartDefs.length ? h('span', { class: 'cb-tray-sep', 'aria-hidden': 'true' }) : null,
+      customPartDefs.map(customTrayButton),
+      h('span', { class: 'cb-tray-sep', 'aria-hidden': 'true' }),
+      h('button', {
+        type: 'button',
+        class: 'cb-tray-btn cb-tray-new',
+        'data-new-part': '',
+        'aria-label': t('board.custom.new'),
+        onclick: () => openPartBuilder(),
+      }, icon('plus', 16), h('span', null, t('board.custom.new'))),
+    );
+  }
+
+  function openPartBuilder(initialDef = null) {
+    let editing = initialDef || null;
+    let selectedBehavior = editing ? editing.behavior : 'button';
+    let selectedColor = editing ? editing.color : 'red';
+
+    const nameInput = h('input', {
+      class: 'mk-input',
+      type: 'text',
+      maxlength: String(CUSTOM_NAME_MAX),
+      value: editing ? editing.name : '',
+      placeholder: t('board.custom.namePlaceholder'),
+      'aria-label': t('board.custom.name'),
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+    });
+    const behaviorSelect = h('select', {
+      class: 'mk-select',
+      'aria-label': t('board.custom.behavior'),
+      onchange: (event) => {
+        selectedBehavior = event.target.value;
+        syncBuilder();
+      },
+    }, CUSTOM_BEHAVIOR_ORDER.map((id) => h('option', { value: id }, t(`board.custom.behavior.${id}`))));
+    behaviorSelect.value = selectedBehavior;
+    const behaviorHint = h('p', { class: 'mk-note cb-builder-hint' });
+    const errorEl = h('p', { class: 'mk-error cb-builder-error', role: 'alert' });
+    const modeEl = h('div', { class: 'cb-builder-mode' });
+    const colorsHost = h('div', { class: 'cb-editor cb-builder-colors' });
+    const listHost = h('div', { class: 'cb-builder-list' });
+    const swatches = new Map();
+    for (const color of CUSTOM_COLORS) {
+      const swatch = h('button', {
+        type: 'button',
+        class: 'cb-swatch',
+        'aria-pressed': color === selectedColor ? 'true' : 'false',
+        onclick: () => {
+          selectedColor = color;
+          syncBuilder();
+        },
+      }, h('span', { class: `cb-swatch-dot cb-led-${color}`, 'aria-hidden': 'true' }), h('span', null, t(`ledColor.${color}`)));
+      swatches.set(color, swatch);
+      colorsHost.append(swatch);
+    }
+
+    function syncBuilder() {
+      const info = CUSTOM_BEHAVIORS[selectedBehavior];
+      behaviorHint.textContent = `${info.pinKind === 'analog' ? t('board.custom.pinAnalog') : t('board.custom.pinDigital')} ${t('board.custom.templateNote')}`;
+      colorsHost.hidden = selectedBehavior !== 'lamp';
+      for (const [color, node] of swatches) node.setAttribute('aria-pressed', color === selectedColor ? 'true' : 'false');
+      if (editing) {
+        render(modeEl,
+          h('span', { class: 'cb-builder-editing' }, t('board.custom.editing', { name: editing.name })),
+          h('button', { type: 'button', class: 'cb-text-btn', onclick: resetToNew }, t('board.custom.newInstead')),
+        );
+      } else {
+        render(modeEl, h('span', { class: 'cb-builder-new' }, t('board.custom.new')));
+      }
+    }
+
+    function renderBuilderList() {
+      render(listHost,
+        customPartDefs.length
+          ? customPartDefs.map((def) => h('div', { class: 'cb-builder-row' },
+            icon(customIconName(def), 16),
+            h('span', { class: 'cb-builder-row-name' }, def.name),
+            h('button', { type: 'button', class: 'cb-text-btn', onclick: () => editExisting(def) }, t('board.custom.edit')),
+            h('button', { type: 'button', class: 'cb-text-btn cb-builder-delete', onclick: () => removeExisting(def) }, t('board.custom.delete')),
+          ))
+          : h('p', { class: 'mk-note cb-builder-empty' }, t('board.custom.empty')),
+      );
+    }
+
+    function resetToNew() {
+      editing = null;
+      nameInput.value = '';
+      selectedBehavior = 'button';
+      behaviorSelect.value = selectedBehavior;
+      selectedColor = 'red';
+      errorEl.textContent = '';
+      syncBuilder();
+      nameInput.focus();
+    }
+
+    function editExisting(def) {
+      editing = def;
+      nameInput.value = def.name;
+      selectedBehavior = def.behavior;
+      behaviorSelect.value = def.behavior;
+      selectedColor = def.color;
+      errorEl.textContent = '';
+      syncBuilder();
+      nameInput.focus();
+      const scroller = nameInput.closest('.cb-builder');
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function removeExisting(def) {
+      customPartDefs = customPartDefs.filter((item) => item.id !== def.id);
+      saveCustomPartDefs();
+      renderTray();
+      if (editing && editing.id === def.id) resetToNew();
+      renderBuilderList();
+      toast(t('board.custom.deleted', { name: def.name }));
+    }
+
+    const body = h('div', { class: 'cb-builder' },
+      modeEl,
+      h('label', { class: 'mk-field cb-builder-field' }, h('span', null, t('board.custom.name')), nameInput),
+      h('label', { class: 'mk-field cb-builder-field' }, h('span', null, t('board.custom.behavior')), behaviorSelect),
+      behaviorHint,
+      colorsHost,
+      errorEl,
+      h('p', { class: 'mk-note cb-builder-note' }, t('board.custom.note')),
+      h('section', { class: 'cb-builder-existing' },
+        h('h3', null, t('board.custom.manage')),
+        listHost,
+      ),
+    );
+    renderBuilderList();
+    syncBuilder();
+    openSheet({
+      title: t('board.custom.title'),
+      cancel: t('board.cancel'),
+      confirm: t('board.save'),
+      body,
+      onConfirm: () => {
+        errorEl.textContent = '';
+        const name = cleanCustomName(nameInput.value);
+        if (!name) {
+          errorEl.textContent = t('board.custom.nameRequired');
+          nameInput.focus();
+          return false;
+        }
+        const fields = { name, behavior: selectedBehavior, color: selectedColor };
+        if (editing) {
+          const updated = updateCustomDef(editing, fields);
+          if (!updated) {
+            errorEl.textContent = t('board.custom.invalid');
+            return false;
+          }
+          customPartDefs = customPartDefs.map((def) => (def.id === updated.id ? updated : def));
+          saveCustomPartDefs();
+          renderTray();
+          toast(t('board.custom.updated', { name }));
+          return true;
+        }
+        if (customPartDefs.length >= CUSTOM_MAX) {
+          errorEl.textContent = t('board.custom.full', { count: CUSTOM_MAX });
+          return false;
+        }
+        const created = createCustomDef(fields, customPartDefs);
+        if (!created) {
+          errorEl.textContent = t('board.custom.invalid');
+          return false;
+        }
+        customPartDefs = [...customPartDefs, created];
+        saveCustomPartDefs();
+        renderTray();
+        toast(t('board.custom.saved', { name }));
+        return true;
+      },
+    });
   }
 
   function buildShell() {
@@ -773,7 +1043,8 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
 
     inspectorHost = h('div', { class: 'cb-inspector-host' });
 
-    const trayHost = h('div', { class: 'cb-tray', role: 'group', 'aria-label': t('board.trayLabel') }, BOARD_PART_TYPES.map(trayButton));
+    trayHost = h('div', { class: 'cb-tray', role: 'group', 'aria-label': t('board.trayLabel') });
+    renderTray();
     hintEl = h('p', { class: 'cb-hint cb-board-hint', role: 'status', 'aria-live': 'polite' }, '');
 
     const about = h('details', { class: 'mk-card cb-about cb-board-about' },
@@ -1058,9 +1329,10 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   function pinSelect(part, terminal, visibleLabel) {
     const options = pinOptionsFor(part, terminal);
     const current = part.pins ? part.pins[terminal] : part.pin;
+    const partLabel = partTitle(part);
     const aria = part.pins
-      ? t('board.channelAria', { part: t(`board.part.${part.type}`), channel: visibleLabel })
-      : t('board.pinSelectAria', { part: t(`board.part.${part.type}`) });
+      ? t('board.channelAria', { part: partLabel, channel: visibleLabel })
+      : t('board.pinSelectAria', { part: partLabel });
     return h('label', { class: 'mk-field cb-pin-field' },
       h('span', null, visibleLabel),
       h('select', {
@@ -1148,10 +1420,20 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
   }
 
   function partInspector(part) {
-    const title = t(`board.part.${part.type}`);
+    const title = partTitle(part);
+    const panelIcon = part.type === 'custom' ? customIconName(part) : part.type;
     const controls = [];
     const rows = [];
     const readingOf = () => state.readings[part.id];
+    const addToggle = (iconName, label) => {
+      pressToggleEl = h('button', {
+        type: 'button',
+        class: 'cb-hold-btn',
+        'aria-pressed': runtime.pressed[part.id] ? 'true' : 'false',
+        onclick: () => setButtonPressed(part.id, !runtime.pressed[part.id]),
+      }, icon(iconName, 16), h('span', null, label));
+      controls.push(h('div', { class: 'cb-editor' }, pressToggleEl));
+    };
 
     if (part.type === 'led') {
       controls.push(h('div', { class: 'cb-editor' }, h('span', { class: 'cb-mini-label' }, t('ledColorLabel')), ledSwatches(part)));
@@ -1173,28 +1455,102 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
       controls.push(h('p', { class: 'cb-note' }, t('board.rgbHint')));
     } else if (part.type === 'button') {
       controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
-      pressToggleEl = h('button', {
-        type: 'button',
-        class: 'cb-hold-btn',
-        'aria-pressed': runtime.pressed[part.id] ? 'true' : 'false',
-        onclick: () => setButtonPressed(part.id, !runtime.pressed[part.id]),
-      }, icon('button', 16), h('span', null, t('board.buttonHold')));
       controls.push(h('div', { class: 'cb-editor' }, h('span', { class: 'cb-mini-label' }, t('board.wiringLabel')), wiringChips(part)));
-      controls.push(h('div', { class: 'cb-editor' }, pressToggleEl));
+      addToggle('button', t('board.buttonHold'));
       rows.push(readoutRow(t('state'), liveSpan(() => (runtime.pressed[part.id] ? t('board.row.pressed') : t('board.row.released')))));
       rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
       controls.push(h('p', { class: 'cb-note' }, t(part.wiring === '5v' ? 'board.buttonHint5v' : 'board.buttonHint')));
-    } else if (PART_INPUTS[part.type]) {
+    } else if (part.type === 'switch') {
+      controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+      controls.push(h('div', { class: 'cb-editor' }, h('span', { class: 'cb-mini-label' }, t('board.wiringLabel')), wiringChips(part)));
+      addToggle('switch', t('board.switchToggle'));
+      rows.push(readoutRow(t('state'), liveSpan(() => (runtime.pressed[part.id] ? t('on') : t('off')))));
+      rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+      controls.push(h('p', { class: 'cb-note' }, t(part.wiring === '5v' ? 'board.switchHint5v' : 'board.switchHint')));
+    } else if (part.type === 'pir') {
+      controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+      addToggle('pir', t('board.pirToggle'));
+      rows.push(readoutRow(t('state'), liveSpan(() => (runtime.pressed[part.id] ? t('board.row.motionDetected') : t('board.row.clear')))));
+      rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+      controls.push(h('p', { class: 'cb-note' }, t('board.hintPart.pir')));
+    } else if (part.type === 'relay') {
+      controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+      rows.push(readoutRow(t('state'), liveSpan(() => { const r = readingOf(); return r && r.on ? t('on') : t('off'); })));
+      rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+      controls.push(h('p', { class: 'cb-note' }, t('board.hintPart.relay')));
+    } else if (part.type === 'seg7') {
+      controls.push(pinSelect(part, 'data', t('board.seg7Data')));
+      controls.push(pinSelect(part, 'clock', t('board.seg7Clock')));
+      controls.push(pinSelect(part, 'latch', t('board.seg7Latch')));
+      rows.push(readoutRow(t('state'), liveSpan(() => seg7Text(readingOf() ? readingOf().value : null))));
+      rows.push(readoutRow(t('board.row.mode'), liveSpan(() => {
+        const p = findPart(part.id);
+        return p && p.pins ? [p.pins.data, p.pins.clock, p.pins.latch].map((pin) => modeText(pin)).join(' · ') : '—';
+      })));
+      controls.push(h('p', { class: 'cb-note' }, t('board.hintPart.seg7')));
+    } else if (part.type === 'stepper') {
+      controls.push(pinSelect(part, 'in1', 'IN1'));
+      controls.push(pinSelect(part, 'in2', 'IN2'));
+      controls.push(pinSelect(part, 'in3', 'IN3'));
+      controls.push(pinSelect(part, 'in4', 'IN4'));
+      rows.push(readoutRow(t('board.row.angle'), liveSpan(() => { const r = readingOf(); return r && r.attached ? `${Math.round(r.angle)}°` : t('board.row.notAttached'); })));
+      rows.push(readoutRow(t('board.row.mode'), liveSpan(() => {
+        const p = findPart(part.id);
+        return p && p.pins ? [p.pins.in1, p.pins.in2, p.pins.in3, p.pins.in4].map((pin) => modeText(pin)).join(' · ') : '—';
+      })));
+      controls.push(h('p', { class: 'cb-note' }, t('board.hintPart.stepper')));
+    } else if (part.type === 'custom') {
+      const behavior = part.behavior;
+      if (behavior === 'analog') {
+        controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+        for (const input of partInputs(part)) {
+          controls.push(inputSlider(part, input));
+          rows.push(readoutRow(t(INPUT_VIEWS[input.key].label), liveSpan(() => INPUT_VIEWS[input.key].format(part[input.key]))));
+        }
+        rows.push(readoutRow(t('board.row.analogValue'), liveSpan(() => analogValueText(part.pin))));
+      } else if (behavior === 'button' || behavior === 'switch') {
+        controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+        controls.push(h('div', { class: 'cb-editor' }, h('span', { class: 'cb-mini-label' }, t('board.wiringLabel')), wiringChips(part)));
+        addToggle(behavior === 'button' ? 'button' : 'switch', t(behavior === 'button' ? 'board.buttonHold' : 'board.switchToggle'));
+        rows.push(readoutRow(t('state'), liveSpan(() => (
+          behavior === 'button'
+            ? (runtime.pressed[part.id] ? t('board.row.pressed') : t('board.row.released'))
+            : (runtime.pressed[part.id] ? t('on') : t('off'))
+        ))));
+        rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+      } else {
+        controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
+        if (behavior === 'lamp') {
+          rows.push(readoutRow(t('state'), liveSpan(() => { const r = readingOf(); return r && r.lit ? t('on') : t('off'); })));
+          rows.push(readoutRow(t('brightness'), liveSpan(() => `${Math.round(((readingOf() && readingOf().brightness) || 0) * 100)}%`)));
+          rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+        } else if (behavior === 'relay') {
+          rows.push(readoutRow(t('state'), liveSpan(() => { const r = readingOf(); return r && r.on ? t('on') : t('off'); })));
+          rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+        } else if (behavior === 'motor') {
+          rows.push(readoutRow(t('board.row.speed'), liveSpan(() => `${Math.round(((readingOf() && readingOf().speed) || 0) * 100)}%`)));
+          rows.push(readoutRow(t('board.row.pwm'), liveSpan(() => `${Math.round((readingOf() && readingOf().duty) || 0)} / 255`)));
+          rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+        } else if (behavior === 'buzzer') {
+          rows.push(readoutRow(t('state'), liveSpan(() => { const r = readingOf(); return r && r.active ? `${Math.round(r.freq)} Hz` : t('board.row.silent'); })));
+          rows.push(readoutRow(t('board.row.mode'), liveSpan(() => modeText(part.pin))));
+        } else if (behavior === 'servo') {
+          rows.push(readoutRow(t('board.row.angle'), liveSpan(() => { const r = readingOf(); return r && r.attached ? `${Math.round(r.angle)}°` : t('board.row.notAttached'); })));
+          rows.push(readoutRow(t('board.pinLabel'), pinLabel(part.pin)));
+        }
+      }
+      controls.push(h('p', { class: 'cb-note' }, t(customHintKey(behavior))));
+    } else if (partInputs(part).length) {
       if (part.type === 'sonar') {
         controls.push(pinSelect(part, 'trig', 'TRIG'));
         controls.push(pinSelect(part, 'echo', 'ECHO'));
       } else controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
-      for (const input of PART_INPUTS[part.type]) {
+      for (const input of partInputs(part)) {
         controls.push(inputSlider(part, input));
         rows.push(readoutRow(t(INPUT_VIEWS[input.key].label), liveSpan(() => INPUT_VIEWS[input.key].format(part[input.key]))));
       }
       if (part.type === 'temp') rows.push(readoutRow(t('board.row.sensorVoltage'), liveSpan(() => `${((readingOf() && readingOf().voltage) || 0.5).toFixed(2)} V`)));
-      if (isAnalogPart(part.type)) rows.push(readoutRow(t('board.row.analogValue'), liveSpan(() => analogValueText(part.pin))));
+      if (isAnalogSensorPart(part)) rows.push(readoutRow(t('board.row.analogValue'), liveSpan(() => analogValueText(part.pin))));
       controls.push(h('p', { class: 'cb-note' }, t(`board.hintPart.${part.type}`)));
     } else if (part.type === 'pixels') {
       controls.push(pinSelect(part, 'pin', t('board.pinLabel')));
@@ -1225,7 +1581,7 @@ export function createBoardLab({ container, t, store, settings, persistSettings,
 
     return h('section', { class: 'mk-card cb-panel cb-part-panel', 'aria-label': title },
       h('div', { class: 'cb-panel-head' },
-        h('div', { class: 'cb-panel-title' }, icon(part.type, 18), h('h2', null, title)),
+        h('div', { class: 'cb-panel-title' }, icon(panelIcon, 18), h('h2', null, title)),
         h('button', { type: 'button', class: 'cb-icon-btn', 'aria-label': t('clearSelection'), title: t('clearSelection'), onclick: clearSelection }, icon('close', 18)),
       ),
       ...controls,

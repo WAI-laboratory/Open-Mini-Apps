@@ -3,7 +3,7 @@
  * eight part slots and live part visuals. Drawing only; it never mutates state.
  */
 import { LED_COLORS, formatSI } from './circuit.js';
-import { ANALOG_PINS, BOARD_MAX_PARTS, DIGITAL_PINS, PART_INPUTS, isAnalogPart, partPins, pinLabel } from './board.js';
+import { ANALOG_PINS, BOARD_MAX_PARTS, DIGITAL_PINS, isAnalogSensorPart, partInputs, partPins, pinLabel } from './board.js';
 
 export const BOARD_VIEW_W = 360;
 export const BOARD_VIEW_H = 516;
@@ -114,17 +114,25 @@ function pinActivity(pin, parts, runtime, readings, builtin) {
   if (pin >= 14) {
     const lcd = parts.find((part) => part.type === 'lcd' && partPins(part).some((entry) => entry.pin === pin));
     if (lcd) return readings[lcd.id] && readings[lcd.id].backlight ? 0.6 : 0;
-    const sensor = parts.find((part) => part.pin === pin && isAnalogPart(part.type));
+    const sensor = parts.find((part) => part.pin === pin && isAnalogSensorPart(part));
     if (!sensor) return 0;
     const reading = readings[sensor.id];
     return reading ? Math.min(1, (reading.value ?? reading.raw ?? 0) / 1023) : 0;
   }
   const mode = runtime.modes[pin];
   if (mode === 1) return Math.min(1, (runtime.outputs[pin] || 0) / 255);
-  const button = parts.find((part) => part.type === 'button' && part.pin === pin);
+  const button = parts.find((part) => (
+    part.type === 'button'
+    || part.type === 'switch'
+    || (part.type === 'custom' && (part.behavior === 'button' || part.behavior === 'switch'))
+  ) && part.pin === pin);
   if (button && runtime.pressed[button.id]) return 0.8;
-  const buzzer = parts.find((part) => part.type === 'buzzer' && part.pin === pin);
+  const pir = parts.find((part) => part.type === 'pir' && part.pin === pin);
+  if (pir && runtime.pressed[pir.id]) return 0.8;
+  const buzzer = parts.find((part) => (part.type === 'buzzer' || (part.type === 'custom' && part.behavior === 'buzzer')) && part.pin === pin);
   if (buzzer && readings[buzzer.id] && readings[buzzer.id].active) return 1;
+  const relay = parts.find((part) => part.type === 'relay' && part.pin === pin);
+  if (relay && readings[relay.id] && readings[relay.id].on) return 0.8;
   return 0;
 }
 
@@ -269,8 +277,8 @@ function wireDestination(part, terminalIndex, terminalCount, rect) {
 
 function wireColor(part, terminal) {
   if (part.type === 'rgb') return terminal === 'r' ? '#FF7A6E' : terminal === 'g' ? '#5EE07A' : '#6AA9FF';
-  if (PART_INPUTS[part.type]) return '#6FD9C8';
-  if (part.type === 'servo' || part.type === 'motor' || part.type === 'pixels') return '#FFB020';
+  if (partInputs(part).length) return '#6FD9C8';
+  if (part.type === 'servo' || part.type === 'motor' || part.type === 'pixels' || part.type === 'stepper') return '#FFB020';
   return '#E7C36B';
 }
 
@@ -288,13 +296,20 @@ function drawWires(ctx, model) {
       const sy = 136;
       const dest = wireDestination(part, terminalIndex, terminals.length, rect);
       let activity = pinActivity(entry.pin, parts, runtime, readings, builtin);
-      if (part.type === 'rgb') activity = readings[part.id] ? readings[part.id][terminalIndex === 0 ? 'red' : terminalIndex === 1 ? 'green' : 'blue'] : 0;
-      if (part.type === 'led') activity = readings[part.id] ? readings[part.id].brightness : 0;
-      if (part.type === 'motor') activity = readings[part.id] ? readings[part.id].speed : 0;
-      if (part.type === 'buzzer') activity = readings[part.id] && readings[part.id].active ? 1 : 0;
-      if (part.type === 'pixels') activity = readings[part.id] ? readings[part.id].count / 8 : 0;
+      const reading = readings[part.id];
+      if (part.type === 'rgb') activity = reading ? reading[terminalIndex === 0 ? 'red' : terminalIndex === 1 ? 'green' : 'blue'] : 0;
+      if (part.type === 'led' || (part.type === 'custom' && part.behavior === 'lamp')) activity = reading ? reading.brightness : 0;
+      if (part.type === 'motor' || (part.type === 'custom' && part.behavior === 'motor')) activity = reading ? reading.speed : 0;
+      if (part.type === 'buzzer' || (part.type === 'custom' && part.behavior === 'buzzer')) activity = reading && reading.active ? 1 : 0;
+      if (part.type === 'pixels') activity = reading ? reading.count / 8 : 0;
       if (part.type === 'sonar' || part.type === 'dht') activity = 0.4;
-      if (part.type === 'servo') activity = readings[part.id] && readings[part.id].attached ? 0.55 : 0;
+      if (part.type === 'servo' || (part.type === 'custom' && part.behavior === 'servo')) activity = reading && reading.attached ? 0.55 : 0;
+      if (part.type === 'relay') activity = reading && reading.on ? 1 : 0;
+      if (part.type === 'button' || (part.type === 'custom' && part.behavior === 'button')) activity = reading && reading.pressed ? 0.8 : 0;
+      if (part.type === 'switch' || (part.type === 'custom' && part.behavior === 'switch')) activity = reading && reading.on ? 0.8 : 0;
+      if (part.type === 'pir') activity = reading && reading.motion ? 1 : 0;
+      if (part.type === 'seg7') activity = reading && reading.lit ? 0.55 : 0.08;
+      if (part.type === 'stepper') activity = reading && reading.attached ? 0.45 : 0;
       const color = wireColor(part, entry.terminal);
       const alpha = 0.36 + Math.min(1, activity) * 0.46;
       ctx.strokeStyle = hexToRgba(color, alpha);
@@ -472,8 +487,16 @@ function drawLdrGraphic(ctx, part, gx, gy) {
 }
 
 function inputFraction(part) {
-  const [input] = PART_INPUTS[part.type];
+  const [input] = partInputs(part);
   return (part[input.key] - input.min) / (input.max - input.min);
+}
+
+function fitText(ctx, value, maxWidth) {
+  const label = String(value);
+  if (ctx.measureText(label).width <= maxWidth) return label;
+  let cut = label;
+  while (cut.length > 1 && ctx.measureText(`${cut}…`).width > maxWidth) cut = cut.slice(0, -1);
+  return `${cut}…`;
 }
 
 function drawTempGraphic(ctx, part, gx, gy) {
@@ -604,6 +627,297 @@ function drawMotorGraphic(ctx, reading, gx, gy, time, reduceMotion) {
   ctx.fill();
 }
 
+function drawRelayGraphic(ctx, reading, gx, gy) {
+  const on = Boolean(reading && reading.on);
+  if (on) drawGlow(ctx, gx + 2, gy, 25, '#6AA9FF', 0.4);
+  fillRound(ctx, gx - 20, gy - 13, 40, 28, 5, '#173a61', on ? '#6AA9FF' : 'rgba(220,231,234,0.45)', 1.4);
+  ctx.beginPath();
+  ctx.arc(gx - 12, gy - 6, 3, 0, TAU);
+  ctx.fillStyle = on ? '#FF6B5E' : '#4b2224';
+  ctx.fill();
+  if (on) drawGlow(ctx, gx - 12, gy - 6, 11, '#FF6B5E', 0.8);
+  ctx.strokeStyle = on ? '#FFD27A' : 'rgba(220,231,234,0.5)';
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 3; i += 1) {
+    ctx.beginPath();
+    ctx.arc(gx - 13 + i * 4, gy + 5, 2.2, 0, Math.PI * 1.5);
+    ctx.stroke();
+  }
+  const x1 = gx + 3;
+  const x2 = gx + 16;
+  ctx.beginPath();
+  ctx.moveTo(x1, gy - 9);
+  ctx.lineTo(x1, gy + 8);
+  ctx.moveTo(x2, gy - 9);
+  ctx.lineTo(x2, gy + 8);
+  ctx.stroke();
+  ctx.strokeStyle = on ? '#FFD27A' : '#C9D6DB';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x1, gy - 7);
+  ctx.lineTo(x2, on ? gy - 7 : gy - 15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x1, gy - 7, 2, 0, TAU);
+  ctx.arc(x2, gy - 7, 2, 0, TAU);
+  ctx.fillStyle = '#E8F2F4';
+  ctx.fill();
+}
+
+function drawSwitchGraphic(ctx, reading, gx, gy) {
+  const on = Boolean(reading && reading.on);
+  fillRound(ctx, gx - 18, gy - 8, 36, 24, 5, '#1a2c34', 'rgba(220,231,234,0.55)', 1.5);
+  fillRound(ctx, gx - 13, gy + 5, 26, 4, 2, '#0c1a20', null);
+  const knobX = gx + (on ? 8 : -8);
+  if (on) drawGlow(ctx, knobX, gy + 2, 17, '#FFB020', 0.5);
+  fillRound(ctx, knobX - 6.5, gy - 6, 13, 19, 3.5, on ? '#FFB020' : '#5A6E78', on ? '#FFE1A6' : 'rgba(220,231,234,0.5)', 1.4);
+}
+
+function drawPirGraphic(ctx, reading, gx, gy) {
+  const motion = Boolean(reading && reading.motion);
+  if (motion) drawGlow(ctx, gx, gy, 26, '#FFB020', 0.5);
+  fillRound(ctx, gx - 16, gy - 12, 32, 27, 8, '#e8eef0', motion ? '#FFB020' : 'rgba(220,231,234,0.6)', 1.4);
+  ctx.strokeStyle = 'rgba(90,110,120,0.55)';
+  ctx.lineWidth = 1;
+  for (let i = -1; i <= 1; i += 1) {
+    ctx.beginPath();
+    ctx.moveTo(gx - 8 + i * 4, gy - 8);
+    ctx.lineTo(gx - 8 + i * 4, gy - 2);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(gx, gy + 5, 6, 0, TAU);
+  ctx.fillStyle = '#22343c';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(gx, gy + 5, 2, 0, TAU);
+  ctx.fillStyle = motion ? '#FFD27A' : '#6b7f88';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(gx + 11, gy - 8, 2, 0, TAU);
+  ctx.fillStyle = '#FF6B5E';
+  ctx.fill();
+  if (motion) {
+    ctx.strokeStyle = '#FFD27A';
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 2; i += 1) {
+      ctx.globalAlpha = 0.85 - i * 0.3;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(gx + 12, gy + 3, 8 + i * 4.5, -0.6, 0.6);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+function drawSoilGraphic(ctx, part, gx, gy) {
+  const fraction = Math.min(1, Math.max(0, part.moisture));
+  drawGlow(ctx, gx, gy + 3, 24, '#6FD9C8', 0.15 + fraction * 0.35);
+  fillRound(ctx, gx - 15, gy - 18, 30, 15, 3, '#1d4f7a', 'rgba(220,231,234,0.45)', 1.2);
+  fillRound(ctx, gx - 11, gy - 13, 22, 5, 2.5, 'rgba(220,231,234,0.16)', null);
+  fillRound(ctx, gx - 11, gy - 13, Math.max(3, 22 * fraction), 5, 2.5, '#6FD9C8', null);
+  ctx.strokeStyle = '#c3cdd1';
+  ctx.lineWidth = 2.4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(gx - 7, gy - 3);
+  ctx.lineTo(gx - 7, gy + 17);
+  ctx.moveTo(gx + 7, gy - 3);
+  ctx.lineTo(gx + 7, gy + 17);
+  ctx.stroke();
+}
+
+function drawGasGraphic(ctx, part, gx, gy) {
+  const fraction = Math.min(1, Math.max(0, part.gas));
+  const color = fraction > 0.5 ? '#FF8A5B' : '#6FD9C8';
+  drawGlow(ctx, gx, gy, 25, color, 0.15 + fraction * 0.45);
+  fillRound(ctx, gx - 16, gy - 16, 32, 34, 6, '#1c3a46', fraction > 0.5 ? '#FF8A5B' : 'rgba(220,231,234,0.45)', 1.3);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(gx - 2, gy, 11, 0, TAU);
+  ctx.clip();
+  ctx.fillStyle = '#0e222b';
+  ctx.fillRect(gx - 14, gy - 12, 24, 24);
+  ctx.strokeStyle = rgba(color, 0.55);
+  ctx.lineWidth = 0.9;
+  for (let i = -8; i <= 8; i += 4) {
+    ctx.beginPath();
+    ctx.moveTo(gx - 2 + i, gy - 11);
+    ctx.lineTo(gx - 2 + i, gy + 11);
+    ctx.moveTo(gx - 13, gy + i);
+    ctx.lineTo(gx + 9, gy + i);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(gx - 2, gy, 11, 0, TAU);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.3;
+  ctx.stroke();
+  ctx.fillStyle = '#c3cdd1';
+  for (let i = 0; i < 3; i += 1) ctx.fillRect(gx + 4, gy - 8 + i * 7, 4, 2);
+}
+
+function drawFlameGraphic(ctx, part, gx, gy) {
+  const fraction = Math.min(1, Math.max(0, part.flame));
+  if (fraction > 0.05) drawGlow(ctx, gx, gy - 4, 27, '#FF8A5B', 0.2 + fraction * 0.55);
+  fillRound(ctx, gx - 13, gy + 11, 26, 9, 3, '#1a2c34', 'rgba(220,231,234,0.45)', 1.2);
+  ctx.beginPath();
+  ctx.moveTo(gx, gy - 20);
+  ctx.bezierCurveTo(gx + 10, gy - 8, gx + 13, gy + 2, gx + 5, gy + 8);
+  ctx.bezierCurveTo(gx - 6, gy + 12, gx - 14, gy + 2, gx - 8, gy - 8);
+  ctx.bezierCurveTo(gx - 4, gy - 12, gx - 2, gy - 16, gx, gy - 20);
+  ctx.closePath();
+  ctx.fillStyle = fraction > 0.05 ? rgba('#FF8A5B', 0.25 + fraction * 0.65) : 'rgba(220,231,234,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = fraction > 0.05 ? '#FFD27A' : 'rgba(220,231,234,0.55)';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  if (fraction > 0.05) {
+    ctx.beginPath();
+    ctx.moveTo(gx, gy - 6);
+    ctx.bezierCurveTo(gx + 5, gy, gx + 4, gy + 6, gx, gy + 7);
+    ctx.bezierCurveTo(gx - 5, gy + 5, gx - 4, gy, gx, gy - 6);
+    ctx.fillStyle = 'rgba(255,230,150,0.8)';
+    ctx.fill();
+  }
+  ctx.beginPath();
+  ctx.arc(gx, gy + 15, 2.2, 0, TAU);
+  ctx.fillStyle = fraction > 0.2 ? '#FFD27A' : '#26333b';
+  ctx.fill();
+}
+
+function drawForceGraphic(ctx, part, gx, gy) {
+  const fraction = Math.min(1, Math.max(0, part.force));
+  drawGlow(ctx, gx, gy, 24, '#FFB020', 0.15 + fraction * 0.45);
+  ctx.beginPath();
+  ctx.arc(gx, gy, 15, 0, TAU);
+  ctx.fillStyle = '#1a2c34';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(220,231,234,0.6)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  const radius = 4 + fraction * 8;
+  ctx.beginPath();
+  ctx.arc(gx, gy, radius, 0, TAU);
+  ctx.fillStyle = fraction > 0.05 ? rgba('#FFB020', 0.35 + fraction * 0.55) : '#32444d';
+  ctx.fill();
+  ctx.strokeStyle = '#FFD27A';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(220,231,234,0.45)';
+  ctx.lineWidth = 1.1;
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i * Math.PI) / 2;
+    ctx.beginPath();
+    ctx.moveTo(gx + Math.cos(a) * 18, gy + Math.sin(a) * 18);
+    ctx.lineTo(gx + Math.cos(a) * 21, gy + Math.sin(a) * 21);
+    ctx.stroke();
+  }
+}
+
+function drawSeg7Graphic(ctx, reading, gx, gy) {
+  fillRound(ctx, gx - 19, gy - 19, 38, 40, 4, '#140d10', 'rgba(220,231,234,0.3)', 1);
+  const value = reading ? reading.value : null;
+  const on = (bit) => value !== null && value !== undefined && (value & bit) !== 0;
+  if (value) drawGlow(ctx, gx, gy - 2, 25, '#FF6B5E', 0.3);
+  const x0 = gx - 10;
+  const x1 = gx + 10;
+  const yT = gy - 12;
+  const yM = gy + 1;
+  const yB = gy + 14;
+  const seg = (ax, ay, bx, by, lit) => {
+    ctx.strokeStyle = lit ? '#FF6B5E' : 'rgba(255,107,94,0.14)';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+  };
+  seg(x0 + 2, yT, x1 - 2, yT, on(1));
+  seg(x1, yT + 2, x1, yM - 2, on(2));
+  seg(x1, yM + 2, x1, yB - 2, on(4));
+  seg(x0 + 2, yB, x1 - 2, yB, on(8));
+  seg(x0, yM + 2, x0, yB - 2, on(16));
+  seg(x0, yT + 2, x0, yM - 2, on(32));
+  seg(x0 + 2, yM, x1 - 2, yM, on(64));
+}
+
+function drawStepperGraphic(ctx, reading, gx, gy) {
+  const attached = Boolean(reading && reading.attached);
+  const angle = attached ? reading.angle : 0;
+  if (attached) drawGlow(ctx, gx, gy, 25, '#FFB020', 0.25);
+  ctx.beginPath();
+  ctx.arc(gx, gy, 15, 0, TAU);
+  ctx.fillStyle = '#15262e';
+  ctx.fill();
+  ctx.strokeStyle = attached ? '#FFB020' : 'rgba(220,231,234,0.8)';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    ctx.beginPath();
+    ctx.arc(gx + Math.cos(a) * 12, gy + Math.sin(a) * 12, 2, 0, TAU);
+    ctx.fillStyle = attached ? 'rgba(255,210,122,0.8)' : 'rgba(220,231,234,0.3)';
+    ctx.fill();
+  }
+  const rad = (angle * Math.PI) / 180;
+  ctx.strokeStyle = attached ? '#FFD27A' : 'rgba(220,231,234,0.35)';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i += 1) {
+    const a = rad + (i * Math.PI) / 2;
+    ctx.beginPath();
+    ctx.moveTo(gx + Math.cos(a) * 3, gy + Math.sin(a) * 3);
+    ctx.lineTo(gx + Math.cos(a) * 9.5, gy + Math.sin(a) * 9.5);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(gx, gy, 3, 0, TAU);
+  ctx.fillStyle = attached ? '#FFB020' : 'rgba(220,231,234,0.4)';
+  ctx.fill();
+}
+
+function drawAnalogGaugeGraphic(ctx, part, gx, gy) {
+  const fraction = Math.min(1, Math.max(0, part.value));
+  drawGlow(ctx, gx, gy, 24, '#6FD9C8', 0.12 + fraction * 0.35);
+  const start = Math.PI * 0.8;
+  const angle = start + fraction * Math.PI * 1.4;
+  ctx.strokeStyle = 'rgba(220,231,234,0.25)';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(gx, gy + 2, 15, start, Math.PI * 2.2);
+  ctx.stroke();
+  ctx.strokeStyle = '#6FD9C8';
+  ctx.beginPath();
+  ctx.arc(gx, gy + 2, 15, start, angle);
+  ctx.stroke();
+  ctx.strokeStyle = '#D8FFF7';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(gx, gy + 2);
+  ctx.lineTo(gx + Math.cos(angle) * 12, gy + 2 + Math.sin(angle) * 12);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(gx, gy + 2, 2.4, 0, TAU);
+  ctx.fillStyle = '#6FD9C8';
+  ctx.fill();
+}
+
+function drawCustomGraphic(ctx, part, reading, gx, gy, time, reduceMotion) {
+  if (part.behavior === 'button') drawButtonGraphic(ctx, reading, gx, gy);
+  else if (part.behavior === 'switch') drawSwitchGraphic(ctx, reading, gx, gy);
+  else if (part.behavior === 'analog') drawAnalogGaugeGraphic(ctx, part, gx, gy);
+  else if (part.behavior === 'lamp') drawLedGraphic(ctx, { color: part.color }, reading, gx, gy);
+  else if (part.behavior === 'relay') drawRelayGraphic(ctx, reading, gx, gy);
+  else if (part.behavior === 'motor') drawMotorGraphic(ctx, reading, gx, gy, time, reduceMotion);
+  else if (part.behavior === 'buzzer') drawBuzzerGraphic(ctx, reading, gx, gy, time);
+  else if (part.behavior === 'servo') drawServoGraphic(ctx, reading, gx, gy);
+}
+
 function drawSonarGraphic(ctx, gx, gy) {
   fillRound(ctx, gx - 23, gy - 12, 46, 24, 4, '#1d4f7a', 'rgba(220, 231, 234, 0.5)', 1.2);
   for (const x of [gx - 12, gx + 12]) {
@@ -657,6 +971,17 @@ function drawLcdGraphic(ctx, reading, rect) {
   });
 }
 
+const SEG7_DIGITS = {
+  0x3f: '0', 0x06: '1', 0x5b: '2', 0x4f: '3', 0x66: '4',
+  0x6d: '5', 0x7d: '6', 0x07: '7', 0x7f: '8', 0x6f: '9',
+};
+
+function seg7Text(value) {
+  if (value === null || value === undefined || value === 0) return '—';
+  if (Object.hasOwn(SEG7_DIGITS, value)) return SEG7_DIGITS[value];
+  return `0x${value.toString(16).toUpperCase().padStart(2, '0')}`;
+}
+
 function partLines(part, reading, t) {
   if (part.type === 'led') {
     const resistor = Number(part.resistor) > 0 ? formatSI(part.resistor, 'Ω') : t('board.noResistor');
@@ -670,11 +995,30 @@ function partLines(part, reading, t) {
   if (part.type === 'button') {
     return [pinLabel(part.pin), reading && reading.pressed ? t('board.row.pressed') : t('board.row.released')];
   }
+  if (part.type === 'switch') {
+    return [pinLabel(part.pin), reading && reading.on ? t('on') : t('off')];
+  }
+  if (part.type === 'pir') {
+    return [pinLabel(part.pin), reading && reading.motion ? t('board.row.motionDetected') : t('board.row.clear')];
+  }
+  if (part.type === 'relay') {
+    return [pinLabel(part.pin), reading && reading.on ? t('on') : t('off')];
+  }
   if (part.type === 'pot') {
     return [pinLabel(part.pin), `${Math.round(part.position * 100)}% · ${reading ? reading.value : 0}`];
   }
   if (part.type === 'ldr') {
     return [pinLabel(part.pin), `${Math.round(part.light * 100)}% · ${reading ? reading.value : 0}`];
+  }
+  if (['soil', 'gas', 'flame', 'force'].includes(part.type)) {
+    const [input] = partInputs(part);
+    return [pinLabel(part.pin), `${Math.round(part[input.key] * 100)}% · ${reading ? reading.value : 0}`];
+  }
+  if (part.type === 'seg7') {
+    return [partPins(part).map((entry) => pinLabel(entry.pin)).join('·'), seg7Text(reading ? reading.value : null)];
+  }
+  if (part.type === 'stepper') {
+    return [partPins(part).map((entry) => pinLabel(entry.pin)).join('·'), reading && reading.attached ? `${Math.round(reading.angle)}°` : t('off')];
   }
   if (part.type === 'sonar') return [`T ${pinLabel(part.pins.trig)} · E ${pinLabel(part.pins.echo)}`, `${part.distance} cm`];
   if (part.type === 'dht') return [pinLabel(part.pin), `${part.celsius.toFixed(1)} °C · ${part.humidity}%`];
@@ -690,6 +1034,17 @@ function partLines(part, reading, t) {
   }
   if (part.type === 'motor') {
     return [pinLabel(part.pin), reading && reading.speed > 0.01 ? `${Math.round(reading.speed * 100)}%` : t('off')];
+  }
+  if (part.type === 'custom') {
+    const pin = pinLabel(part.pin);
+    if (part.behavior === 'button') return [pin, reading && reading.pressed ? t('board.row.pressed') : t('board.row.released')];
+    if (part.behavior === 'switch') return [pin, reading && reading.on ? t('on') : t('off')];
+    if (part.behavior === 'analog') return [pin, `${Math.round(part.value * 100)}% · ${reading ? reading.value : 0}`];
+    if (part.behavior === 'lamp') return [pin, reading && reading.lit ? `${Math.round(reading.brightness * 100)}%` : t('off')];
+    if (part.behavior === 'relay') return [pin, reading && reading.on ? t('on') : t('off')];
+    if (part.behavior === 'motor') return [pin, reading && reading.speed > 0.01 ? `${Math.round(reading.speed * 100)}%` : t('off')];
+    if (part.behavior === 'buzzer') return [pin, reading && reading.active ? `${Math.round(reading.freq)} Hz` : t('board.row.silent')];
+    if (part.behavior === 'servo') return [pin, reading && reading.attached ? `${Math.round(reading.angle)}°` : t('board.row.notAttached')];
   }
   return [pinLabel(part.pin), ''];
 }
@@ -719,6 +1074,15 @@ function drawPartSlot(ctx, model, part, index) {
   if (part.type === 'led') drawLedGraphic(ctx, part, reading, gx, gy);
   else if (part.type === 'rgb') drawRgbGraphic(ctx, reading, gx, gy);
   else if (part.type === 'button') drawButtonGraphic(ctx, reading, gx, gy);
+  else if (part.type === 'switch') drawSwitchGraphic(ctx, reading, gx, gy);
+  else if (part.type === 'pir') drawPirGraphic(ctx, reading, gx, gy);
+  else if (part.type === 'relay') drawRelayGraphic(ctx, reading, gx, gy);
+  else if (part.type === 'soil') drawSoilGraphic(ctx, part, gx, gy);
+  else if (part.type === 'gas') drawGasGraphic(ctx, part, gx, gy);
+  else if (part.type === 'flame') drawFlameGraphic(ctx, part, gx, gy);
+  else if (part.type === 'force') drawForceGraphic(ctx, part, gx, gy);
+  else if (part.type === 'seg7') drawSeg7Graphic(ctx, reading, gx, gy);
+  else if (part.type === 'stepper') drawStepperGraphic(ctx, reading, gx, gy);
   else if (part.type === 'pot') drawPotGraphic(ctx, part, gx, gy, '#6FD9C8');
   else if (part.type === 'ldr') drawLdrGraphic(ctx, part, gx, gy);
   else if (part.type === 'temp') drawTempGraphic(ctx, part, gx, gy);
@@ -727,14 +1091,23 @@ function drawPartSlot(ctx, model, part, index) {
   else if (part.type === 'buzzer') drawBuzzerGraphic(ctx, reading, gx, gy, time);
   else if (part.type === 'servo') drawServoGraphic(ctx, reading, gx, gy);
   else if (part.type === 'motor') drawMotorGraphic(ctx, reading, gx, gy, time, reduceMotion);
+  else if (part.type === 'custom') drawCustomGraphic(ctx, part, reading, gx, gy, time, reduceMotion);
 
   const [line1, line2] = partLines(part, reading, t);
-  text(ctx, t(`board.part.${part.type}`), rect.x + 62, rect.y + 20, `700 10px ${SANS}`, selected ? '#FFE2AC' : '#F2F7F8');
+  const inputs = partInputs(part);
+  const title = part.type === 'custom' ? part.name : t(`board.part.${part.type}`);
+  ctx.font = `700 10px ${SANS}`;
+  text(ctx, fitText(ctx, title, rect.w - 72), rect.x + 62, rect.y + 20, `700 10px ${SANS}`, selected ? '#FFE2AC' : '#F2F7F8');
   text(ctx, line1, rect.x + 62, rect.y + 37, `600 8.2px ${MONO}`, '#9DB4BD');
-  const active = Boolean(reading && (reading.lit || reading.pressed || reading.active || (reading.attached && part.type === 'servo') || (reading.speed > 0.01) || PART_INPUTS[part.type]));
+  const active = Boolean(reading && (
+    reading.lit || reading.pressed || reading.on || reading.motion || reading.active
+    || (reading.attached && part.type !== 'stepper')
+    || reading.speed > 0.01
+    || inputs.length
+  ));
   text(ctx, line2, rect.x + 62, rect.y + 53, `700 8.4px ${MONO}`, active ? '#FFD27A' : '#C9D8DD');
 
-  if (PART_INPUTS[part.type]) {
+  if (inputs.length) {
     const fraction = inputFraction(part);
     const barX = rect.x + 62;
     const barY = rect.y + 64;

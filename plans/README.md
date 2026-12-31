@@ -12,6 +12,7 @@
 | 4 | [색상·대비](004-color-contrast-preview.md) | 색을 설정한 미리보기에는 글자가 없고 예문은 앱의 회색을 쓴다. 실제 조합의 글자를 표시한다. [미리보기](../apps/color/src/app.js#L163) | S–M | 낮음 | 높음 | DONE |
 | 5 | [함대 추적](005-fleet-hunt-resume-placement.md) | 저장된 배치를 열면 이미 놓은 배가 선택된다. 다음에 놓을 함선과 진행 척수를 표시한다. [저장 불러오기](../apps/sea-battle/src/app.js#L40), [배치 처리](../apps/sea-battle/src/app.js#L167) | S | 낮음 | 높음 | DONE |
 | 6 | [회로 실험대](006-circuit-bench-arduino.md) | 흔한 아두이노 예제가 에러로 멈추거나 틀린 값을 낸다. 정수 연산, 문법, 시간, 핀과 모듈을 실제 Uno에 맞춘다. [인터프리터](../apps/circuit-bench/src/sketch.js#L646) | L | 중간 | 높음 | DONE |
+| 7 | [회로 실험대 부품](007-circuit-bench-parts.md) | 보드 실험실 부품이 13개뿐이라 흔한 키트 부품을 실습할 수 없다. Wokwi·Tinkercad·입문 키트를 조사해 9개를 추가하고, 안전한 템플릿으로 커스텀 부품을 만들게 한다. [부품 모델](../apps/circuit-bench/src/board.js), [커스텀 부품](../apps/circuit-bench/src/custom-parts.js) | M | 중간 | 높음 | DONE (1.2.0 게시 대기) |
 
 1–5번 계획은 서로 독립적이고, 6번은 네 단계를 순서대로 진행한다. 앱 단위로 검증하며, 브라우저 회귀 테스트는 각 계획에 적힌 명령으로 추가 실행한다. 공수 S는 몇 시간, M은 하루 안팎이다. 상태는 TODO, IN PROGRESS, DONE, BLOCKED, REJECTED를 사용한다. 앱별 발행은 버전 증가와 검증 후 오너 서명으로 진행한다. [기여 방식](../CONTRIBUTING.md#before-you-open-a-pull-request), [발행 흐름](../docs/publishing.md#releasing-a-new-app-or-version)
 

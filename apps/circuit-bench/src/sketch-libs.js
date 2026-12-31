@@ -2,13 +2,14 @@
  * Serial and the Arduino libraries the board can simulate. These are original models of each
  * library's public methods; hardware effects go through the io callbacks from board.js.
  */
-import { CharValue, FloatValue, SketchRuntimeError, coerce, formatWith, isText, toInt, toText, truthy } from './sketch-values.js';
+import { CharValue, FloatValue, SketchRuntimeError, coerce, formatWith, isText, toInt, toNumber, toText, truthy } from './sketch-values.js';
 
-export const LIBRARY_TYPES = ['Servo', 'DHT', 'Adafruit_NeoPixel', 'LiquidCrystal_I2C'];
+export const LIBRARY_TYPES = ['Servo', 'DHT', 'Adafruit_NeoPixel', 'LiquidCrystal_I2C', 'Stepper'];
 
 export const LIBRARY_CONSTANTS = {
   DHT11: 11, DHT22: 22, AM2302: 22,
   NEO_GRB: 82, NEO_RGB: 6, NEO_GRBW: 210, NEO_KHZ800: 0, NEO_KHZ400: 256,
+  MSBFIRST: 1, LSBFIRST: 0,
 };
 
 const byte = (value) => coerce('byte', value);
@@ -193,17 +194,37 @@ function lcd(args, io) {
   };
 }
 
+function stepper(args, io, line) {
+  const stepsPerRev = Math.max(1, toInt(args[0]));
+  const pins = args.slice(1).map((value) => toInt(value));
+  if (pins.length < 4) {
+    throw new SketchRuntimeError('Stepper needs 4 control pins: Stepper(steps, in1, in2, in3, in4).', line);
+  }
+  const [in1, in2, in3, in4] = pins;
+  let speed = 60;
+  io.stepperSetup({ in1, in2, in3, in4 }, stepsPerRev);
+  return {
+    setSpeed: [1, (values) => { speed = toNumber(values[0]); return 0; }],
+    step: [1, (values) => {
+      io.stepperStep(in1, toInt(values[0]));
+      return 0;
+    }],
+    speed: [0, () => speed],
+  };
+}
+
 const FACTORIES = {
   Servo: [0, servo],
   DHT: [2, dht],
   Adafruit_NeoPixel: [2, neoPixel],
   LiquidCrystal_I2C: [3, lcd],
+  Stepper: [1, stepper],
 };
 
 export function createLibraryObject(type, args, io, line) {
   const [count, factory] = FACTORIES[type];
   if (args.length < count) throw new SketchRuntimeError(`${type} needs ${count} values when you create it.`, line);
-  return { name: type, methods: factory(args, io) };
+  return { name: type, methods: factory(args, io, line) };
 }
 
 export const WIRE = { name: 'Wire', methods: { begin: [0, () => 0], setClock: [1, () => 0] } };

@@ -156,5 +156,71 @@ module.exports = {
         await scrollTo(page, '.cb-serial-card', 12);
       },
     },
+    {
+      name: '10-board-pir-alarm-dark',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await openBoard(page);
+        await clickBoardPreset(page, 'motion-alarm');
+        await page.evaluate(() => {
+          const canvas = document.querySelector('.cb-board-canvas');
+          const rect = canvas.getBoundingClientRect();
+          const at = { pointerId: 1, bubbles: true, pointerType: 'touch', clientX: rect.left + (94 / 360) * rect.width, clientY: rect.top + (214 / 516) * rect.height };
+          canvas.dispatchEvent(new PointerEvent('pointerdown', at));
+          canvas.dispatchEvent(new PointerEvent('pointerup', at));
+        });
+        await wait(250);
+        await scrollBoardWorkbench(page);
+      },
+    },
+    {
+      name: '11-board-seven-segment-light',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await openBoard(page);
+        await clickBoardPreset(page, 'seven-counter');
+        for (let i = 0; i < 3; i += 1) {
+          await page.evaluate(() => {
+            const canvas = document.querySelector('.cb-board-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const at = { pointerId: 1, bubbles: true, pointerType: 'touch', clientX: rect.left + (94 / 360) * rect.width, clientY: rect.top + (214 / 516) * rect.height };
+            canvas.dispatchEvent(new PointerEvent('pointerdown', at));
+          });
+          await wait(55);
+          await page.evaluate(() => {
+            const canvas = document.querySelector('.cb-board-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const at = { pointerId: 1, bubbles: true, pointerType: 'touch', clientX: rect.left + (94 / 360) * rect.width, clientY: rect.top + (214 / 516) * rect.height };
+            canvas.dispatchEvent(new PointerEvent('pointerup', at));
+          });
+          await wait(55);
+        }
+        await scrollBoardWorkbench(page);
+      },
+    },
+    {
+      name: '12-board-custom-builder-dark',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await openBoard(page);
+        await clickBoardPreset(page, 'blank');
+        await page.evaluate(() => document.querySelector('[data-new-part]').click());
+        await page.waitForSelector('.cb-builder');
+        await page.type('.cb-builder input.mk-input', 'Water probe');
+        await page.select('.cb-builder select', 'analog');
+        await page.evaluate(() => document.querySelector('.mk-sheet-header button.confirm').click());
+        await page.waitForFunction(() => !document.querySelector('.cb-builder'));
+        await page.evaluate(() => document.querySelector('[data-new-part]').click());
+        await page.waitForSelector('.cb-builder-row');
+        await page.evaluate(() => {
+          const row = document.querySelector('.cb-builder-row');
+          [...row.querySelectorAll('button')].find((node) => node.textContent.trim() === 'Edit').click();
+        });
+        await wait(200);
+      },
+    },
   ],
 };

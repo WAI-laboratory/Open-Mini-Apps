@@ -42,6 +42,15 @@ const ICONS = {
   dht: '<rect x="6" y="3" width="12" height="14" rx="2"/><path d="M9 7h6M9 10h6M9 13h6M9 17v4M12 17v4M15 17v4"/>',
   pixels: '<rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/>',
   lcd: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h3M11 10h3M16 10h2M6 14h2M10 14h4"/>',
+  relay: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h4M13 9v6M17 9v6M13 12l4-3"/>',
+  pir: '<path d="M5 13a7 7 0 0 1 14 0"/><path d="M8.5 13a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="13" r="1.8"/><path d="M4 17h16"/>',
+  soil: '<path d="M7 4v16M17 4v16"/><rect x="8.5" y="6" width="7" height="5" rx="1"/><path d="M4 19c2-1.6 4 1.6 6 0s4 1.6 6 0 4 1.6 4 0"/>',
+  gas: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="4.2"/><path d="M12 7.8v8.4M7.8 12h8.4"/>',
+  flame: '<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/><path d="M12 16c-1.4-1.4-1-3.4 0-4.6 1 1.2 1.4 3.2 0 4.6z"/>',
+  force: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',
+  seg7: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6l1 1v2l-1 1H9l-1-1V8zM9 13h6l1 1v2l-1 1H9l-1-1v-2z"/>',
+  stepper: '<circle cx="12" cy="12" r="6"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>',
+  sensor: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.5"/><path d="M4 16h16"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
 };
 

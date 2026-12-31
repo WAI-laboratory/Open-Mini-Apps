@@ -75,7 +75,7 @@ const PURE = {
 };
 const BIT_WRITERS = { bitSet: 2, bitClear: 2, bitWrite: 3 };
 const BOARD_CALLS = [
-  'pinMode', 'digitalWrite', 'digitalRead', 'analogRead', 'analogWrite', 'delay', 'delayMicroseconds',
+  'pinMode', 'digitalWrite', 'digitalRead', 'analogRead', 'analogWrite', 'shiftOut', 'delay', 'delayMicroseconds',
   'millis', 'micros', 'tone', 'noTone', 'pulseIn', 'attachInterrupt', 'detachInterrupt',
 ];
 const BUILTINS = new Set([...Object.keys(PURE), ...Object.keys(BIT_WRITERS), ...BOARD_CALLS]);
@@ -393,6 +393,10 @@ export function createSketchMachine(program, io) {
       case 'analogWrite':
         need(name, args, 2, line);
         io.analogWrite(toInt(args[0]), toInt(args[1]));
+        return 0;
+      case 'shiftOut':
+        need(name, args, 4, line);
+        io.shiftOut(toInt(args[0]), toInt(args[1]), toInt(args[2]) === 0 ? 0 : 1, toInt(args[3]));
         return 0;
       case 'delay':
         need(name, args, 1, line);
