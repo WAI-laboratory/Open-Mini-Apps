@@ -555,4 +555,216 @@ run('Value & Grid Studio in a browser', () => {
       await retry.context.close();
     }
   });
+
+  test('grid tab plans the grid, validates dimensions and converts units', async () => {
+    const { context, page, errors } = await openPage(browser, url);
+    try {
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+      await page.click('.mk-segments button:nth-child(2)');
+      await page.waitForSelector('.grid-canvas');
+
+      expect(
+        await page.$eval('.grid-canvas', (node: HTMLCanvasElement) => ({
+          width: node.width,
+          height: node.height,
+          role: node.getAttribute('role'),
+          label: node.getAttribute('aria-label'),
+        })),
+      ).toEqual({ width: 1200, height: 900, role: 'img', label: 'Canvas' });
+
+      expect(
+        await page.$eval('[data-control="canvas-width"]', (input: HTMLInputElement) => ({
+          type: input.type,
+          inputmode: input.getAttribute('inputmode'),
+          dir: input.getAttribute('dir'),
+          value: input.value,
+        })),
+      ).toEqual({ type: 'text', inputmode: 'decimal', dir: 'ltr', value: '8' });
+      expect(
+        await page.$eval('[data-control="canvas-height"]', (input: HTMLInputElement) => ({
+          type: input.type,
+          inputmode: input.getAttribute('inputmode'),
+          dir: input.getAttribute('dir'),
+          value: input.value,
+        })),
+      ).toEqual({ type: 'text', inputmode: 'decimal', dir: 'ltr', value: '10' });
+      expect(
+        await page.$eval('[data-control="columns"]', (input: HTMLInputElement) => ({
+          type: input.type,
+          min: input.min,
+          max: input.max,
+          step: input.step,
+          value: input.value,
+        })),
+      ).toEqual({ type: 'range', min: '2', max: '12', step: '1', value: '4' });
+      expect(await page.$eval('.columns-value', (node: Element) => (node.textContent || '').trim())).toBe(
+        '4 columns',
+      );
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        '4 × 5 grid · 2 × 2 in cells',
+      );
+      expect(await page.$eval('.grid-note', (node: Element) => (node.textContent || '').trim())).toBe(
+        'The photo is divided into the same rows and columns as your canvas.',
+      );
+      expect(
+        await page.$eval('.dimension-error', (node: Element) => ({
+          role: node.getAttribute('role'),
+          text: (node.textContent || '').trim(),
+        })),
+      ).toEqual({ role: 'alert', text: '' });
+      expect(
+        await page.$eval('[data-unit="in"]', (node: Element) => node.getAttribute('aria-pressed')),
+      ).toBe('true');
+      expect(
+        await page.$eval('[data-unit="cm"]', (node: Element) => node.getAttribute('aria-pressed')),
+      ).toBe('false');
+
+      const signature = () =>
+        page.$eval('.grid-canvas', (canvas: HTMLCanvasElement) => {
+          const ctx = canvas.getContext('2d')!;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let hash = 0;
+          for (let i = 0; i < data.length; i += 4 * 509) {
+            hash = (hash * 31 + data[i] + data[i + 1] * 3 + data[i + 2] * 7) % 2147483647;
+          }
+          return String(hash);
+        });
+      const initialSignature = await signature();
+
+      await setRange(page, '[data-control="columns"]', 6);
+      await page.waitForFunction(() => /6 × 8 grid/.test(document.querySelector('.grid-summary')?.textContent || ''));
+      expect(await page.$eval('.columns-value', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 columns',
+      );
+      const afterColumnsSignature = await signature();
+      expect(afterColumnsSignature).not.toBe(initialSignature);
+      const sixColumnSummary = await page.$eval(
+        '.grid-summary',
+        (node: Element) => (node.textContent || '').trim(),
+      );
+      expect(sixColumnSummary).toMatch(/^6 × 8 grid · /);
+
+      const setText = (selector: string, value: string) =>
+        page.$eval(
+          selector,
+          (input: HTMLInputElement, next: string) => {
+            input.value = next;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+          },
+          value,
+        );
+
+      await setText('[data-control="canvas-width"]', 'abc');
+      await page.waitForFunction(
+        () => (document.querySelector('.dimension-error')?.textContent || '').trim().length > 0,
+      );
+      expect(await page.$eval('.dimension-error', (node: Element) => (node.textContent || '').trim())).toBe(
+        'Enter a value from 2 to 200 in.',
+      );
+      expect(
+        await page.$eval('[data-control="canvas-width"]', (node: Element) => node.getAttribute('aria-invalid')),
+      ).toBe('true');
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        sixColumnSummary,
+      );
+      expect(await signature()).toBe(afterColumnsSignature);
+
+      await setText('[data-control="canvas-width"]', '20');
+      await page.waitForFunction(
+        () => (document.querySelector('.dimension-error')?.textContent || '').trim() === '',
+      );
+      expect(
+        await page.$eval('[data-control="canvas-width"]', (node: Element) => node.hasAttribute('aria-invalid')),
+      ).toBe(false);
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 × 3 grid · 3.33 × 3.33 in cells',
+      );
+      expect(await signature()).not.toBe(afterColumnsSignature);
+
+      await page.click('[data-unit="cm"]');
+      await page.waitForFunction(
+        () => (document.querySelector('.grid-summary')?.textContent || '').trim().endsWith(' cm cells'),
+      );
+      expect(await page.$eval('[data-control="canvas-width"]', (input: HTMLInputElement) => input.value)).toBe('50.8');
+      expect(await page.$eval('[data-control="canvas-height"]', (input: HTMLInputElement) => input.value)).toBe(
+        '25.4',
+      );
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 × 3 grid · 8.47 × 8.47 cm cells',
+      );
+      expect(
+        await page.$eval('[data-unit="cm"]', (node: Element) => node.getAttribute('aria-pressed')),
+      ).toBe('true');
+      expect(
+        await page.$eval('[data-unit="in"]', (node: Element) => node.getAttribute('aria-pressed')),
+      ).toBe('false');
+      expect(await page.$eval('.dimension-error', (node: Element) => (node.textContent || '').trim())).toBe('');
+
+      await page.click('[data-unit="in"]');
+      await page.waitForFunction(
+        () => (document.querySelector('.grid-summary')?.textContent || '').trim().endsWith(' in cells'),
+      );
+      expect(await page.$eval('[data-control="canvas-width"]', (input: HTMLInputElement) => input.value)).toBe('20');
+      expect(await page.$eval('[data-control="canvas-height"]', (input: HTMLInputElement) => input.value)).toBe('10');
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 × 3 grid · 3.33 × 3.33 in cells',
+      );
+
+      await wait(300);
+      await page.reload({ waitUntil: 'networkidle0' });
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.grid-canvas');
+      expect(
+        await page.$eval('.mk-segments button:nth-child(2)', (node: Element) => node.getAttribute('aria-selected')),
+      ).toBe('true');
+      expect(await page.$eval('.tab-panel', (node: Element) => node.getAttribute('data-tab'))).toBe('grid');
+      expect(await page.$eval('[data-control="canvas-width"]', (input: HTMLInputElement) => input.value)).toBe('20');
+      expect(await page.$eval('[data-control="canvas-height"]', (input: HTMLInputElement) => input.value)).toBe('10');
+      expect(await page.$eval('[data-control="columns"]', (input: HTMLInputElement) => input.value)).toBe('6');
+      expect(await page.$eval('.columns-value', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 columns',
+      );
+      expect(await page.$eval('.grid-summary', (node: Element) => (node.textContent || '').trim())).toBe(
+        '6 × 3 grid · 3.33 × 3.33 in cells',
+      );
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('grid save exports a PNG through the bridge', async () => {
+    const { context, page, errors } = await openPage(browser, url, { bridge: { mode: 'ok' } });
+    try {
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+      await page.click('.mk-segments button:nth-child(2)');
+      await page.waitForSelector('.grid-canvas');
+      expect(
+        await page.$eval('.save-button', (node: Element) => ({
+          action: node.getAttribute('data-action'),
+          text: (node.textContent || '').trim(),
+        })),
+      ).toEqual({ action: 'save', text: 'Save gridded photo' });
+
+      await page.click('.save-button');
+      await page.waitForFunction(() =>
+        (window as any).__calls.some((call: { op?: string }) => call.op === 'export'),
+      );
+      const exportCall = (await calls(page)).find((call) => call.op === 'export');
+      expect(exportCall).toMatchObject({ name: 'grid-study.png', mimeType: 'image/png' });
+      expect(String(exportCall?.data || '').startsWith('iVBORw0KGgo')).toBe(true);
+      await page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === 'Saved grid-study.png',
+      );
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 });

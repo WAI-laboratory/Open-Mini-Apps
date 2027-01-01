@@ -279,3 +279,113 @@
 .values-actions .save-button {
   flex: 1 1 auto;
 }
+
+/* Grid tab */
+
+.grid-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid-card {
+  padding: 10px 10px 8px;
+}
+
+.grid-stage {
+  display: flex;
+  justify-content: center;
+  padding: 2px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+}
+
+.grid-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 56vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+}
+
+.grid-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dimension-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dimension-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dimension-input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.unit-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.unit-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.dimension-error:empty {
+  display: none;
+}
+
+.dimension-error {
+  margin: 0;
+}
+
+.grid-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.grid-summary {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.grid-note {
+  margin: 0;
+}
+
+.grid-actions {
+  display: flex;
+}
+
+.grid-actions .save-button {
+  flex: 1 1 auto;
+}
