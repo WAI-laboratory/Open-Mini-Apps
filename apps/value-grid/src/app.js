@@ -121,13 +121,14 @@ async function openBrowserFile(file) {
   }
 }
 
-function pickErrorText(response) {
+function isUnavailableResult(response) {
   const status = String(response?.status || '');
   const code = String(response?.code || '');
-  if (status === 'unsupported' || status === 'unavailable' || /unsupported|unavailable|not[_-]?supported/i.test(code)) {
-    return t('pickUnsupported');
-  }
-  return t('pickFailed');
+  return status === 'unsupported' || status === 'unavailable' || code === 'unsupported' || code === 'unavailable';
+}
+
+function pickErrorText(response) {
+  return isUnavailableResult(response) ? t('pickUnsupported') : t('pickFailed');
 }
 
 /**
@@ -353,7 +354,6 @@ function valuesViewNode() {
     height: photo.height,
   });
   canvas.addEventListener('pointerdown', handleCanvasTap);
-  canvas.addEventListener('click', handleCanvasTap);
 
   const bands = h('ol', { class: 'value-bands', 'aria-label': t('valueShareLabel') });
   const readout = h('p', { class: 'value-readout', 'aria-live': 'polite', dir: 'ltr' }, readoutText());
@@ -937,12 +937,7 @@ function downloadBlob(blob, filename) {
 }
 
 function exportFailureMessage(response) {
-  const status = String(response?.status || '');
-  const code = String(response?.code || '');
-  if (status === 'unsupported' || status === 'unavailable' || /unsupported|unavailable|not[_-]?supported/i.test(code)) {
-    return t('saveUnsupported');
-  }
-  return t('saveFailed');
+  return isUnavailableResult(response) ? t('saveUnsupported') : t('saveFailed');
 }
 
 async function savePng(canvas, filename) {

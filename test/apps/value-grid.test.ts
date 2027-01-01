@@ -76,11 +76,14 @@ test('labels and dimensions', () => {
   expect(parseDimension('1', 'in')).toBeNull();
   expect(parseDimension('501', 'cm')).toBeNull();
   expect(parseDimension('abc', 'cm')).toBeNull();
+  expect(parseDimension('20', 'toString')).toBeNull();
+  expect(parseDimension('20', 'constructor')).toBeNull();
   expect(DIMENSION_LIMITS.cm.max).toBe(500);
   expect(convertDimension(8, 'in', 'cm')).toBe(20.32);
   expect(convertDimension(20.32, 'cm', 'in')).toBe(8);
   expect(convertDimension(200, 'in', 'cm')).toBe(500);
   expect(convertDimension(500, 'cm', 'in')).toBe(196.85);
+  expect(convertDimension(10, 'cm', 'toString')).toBe(10);
   expect(formatCompact(2.0)).toBe('2');
   expect(formatCompact(2.5)).toBe('2.5');
   expect(formatCompact(1.3333)).toBe('1.33');

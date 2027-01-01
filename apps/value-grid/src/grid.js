@@ -43,8 +43,8 @@ export function cellLabel(column, row) {
 }
 
 export function parseDimension(raw, unit) {
+  if (!Object.hasOwn(DIMENSION_LIMITS, unit)) return null;
   const limits = DIMENSION_LIMITS[unit];
-  if (!limits) return null;
   const text = String(raw ?? '').trim().replace(',', '.');
   if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
   const value = Number(text);
@@ -53,8 +53,8 @@ export function parseDimension(raw, unit) {
 }
 
 export function convertDimension(value, from, to) {
+  if (!Object.hasOwn(DIMENSION_LIMITS, to)) return value;
   const target = DIMENSION_LIMITS[to];
-  if (!target) return value;
   let converted = value;
   if (from !== to) converted = from === 'in' ? value * CM_PER_INCH : value / CM_PER_INCH;
   const rounded = Math.round(converted * 100) / 100;

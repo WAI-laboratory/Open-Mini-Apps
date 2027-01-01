@@ -11,7 +11,16 @@ const TEST_PNG_BASE64 =
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 type BridgeOptions = {
-  mode?: 'ok' | 'cancelled' | 'error' | 'read-error' | 'read-invalid';
+  mode?:
+    | 'ok'
+    | 'cancelled'
+    | 'error'
+    | 'read-error'
+    | 'read-format-error'
+    | 'read-unsupported'
+    | 'read-invalid'
+    | 'export-format-error'
+    | 'export-unsupported';
   exportName?: string;
 };
 
@@ -72,6 +81,8 @@ async function openPage(
                 quality: value?.quality,
               });
               if (mode === 'read-error') return { status: 'error', code: 'read_failed' };
+              if (mode === 'read-format-error') return { status: 'error', code: 'unsupported_format' };
+              if (mode === 'read-unsupported') return { status: 'unsupported' };
               if (mode === 'read-invalid') {
                 return { status: 'ok', value: { mimeType: 'image/png', data: 'bm90LWFuLWltYWdl' } };
               }
@@ -85,6 +96,8 @@ async function openPage(
           files: {
             async export(value: any) {
               calls.push({ op: 'export', name: value?.name, mimeType: value?.mimeType, data: value?.data });
+              if (mode === 'export-format-error') return { status: 'error', code: 'unsupported_format' };
+              if (mode === 'export-unsupported') return { status: 'error', code: 'unsupported' };
               return { status: 'ok', value: { name: config.exportName || value?.name } };
             },
           },
@@ -329,6 +342,53 @@ run('Value & Grid Studio in a browser', () => {
       expect(blank.errors).toEqual([]);
     } finally {
       await blank.context.close();
+    }
+  });
+
+  test('unsupported_format errors show generic copy; unavailable capabilities keep their message', async () => {
+    const { context, page, errors } = await openPage(browser, url, { bridge: { mode: 'read-format-error' } });
+    try {
+      await page.waitForSelector('[data-action="pick"]');
+      await page.click('[data-action="pick"]');
+      await page.waitForFunction(() => (document.querySelector('.photo-error')?.textContent || '').trim().length > 0);
+      expect(await errorText(page)).toBe("Couldn't open that photo. Try another one.");
+      expect(await page.$('.photo-bar')).toBeNull();
+
+      await setBridgeMode(page, 'read-unsupported');
+      await page.click('[data-action="pick"]');
+      await page.waitForFunction(
+        () => (document.querySelector('.photo-error')?.textContent || '').trim() === "Choosing a photo isn't available here.",
+      );
+      expect(await errorText(page)).toBe("Choosing a photo isn't available here.");
+
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.photo-bar');
+      const changeHeight = await page.$eval(
+        '[data-action="change-photo"]',
+        (node: Element) => node.getBoundingClientRect().height,
+      );
+      expect(changeHeight).toBeGreaterThanOrEqual(44);
+
+      await setBridgeMode(page, 'export-format-error');
+      await page.click('.save-button');
+      await page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === "Couldn't save the PNG.",
+      );
+      expect(await page.$eval('.mk-toast', (node: Element) => (node.textContent || '').trim())).toBe(
+        "Couldn't save the PNG.",
+      );
+
+      await setBridgeMode(page, 'export-unsupported');
+      await page.click('.save-button');
+      await page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === "Saving isn't available here.",
+      );
+      expect(await page.$eval('.mk-toast', (node: Element) => (node.textContent || '').trim())).toBe(
+        "Saving isn't available here.",
+      );
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
     }
   });
 
