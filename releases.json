@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 73,
-    "contentSha256": "7299aa62b5d1c2588a7e4842960e05de2aeed153a10b91ea4cf2b7ed6b6f8bbb"
+    "sequence": 74,
+    "contentSha256": "55d4d812cc18e71c70efa8a357f5abe38c8bcd9d59a2ef0212dcfd4f39ae9bec"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11352,6 +11352,63 @@
             "strings.js": "a89bcc7ee231307e129ef9f0f384ec04dffa85ccc9c666f71f89ef8f9a5c258a"
           },
           "icon": "apps/com.sobabear.cron/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.gitrescue": {
+      "slug": "git-rescue",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-01T15:06:56.487Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.gitrescue",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: 12 offline Git rescue guides with search, category filters, cautions and one-tap command copy.",
+            "ko": "첫 출시: 검색, 카테고리 필터, 주의 안내, 한 번에 명령어 복사를 갖춘 오프라인 Git 구조대 가이드 12개.",
+            "ja": "初回リリース: 検索、カテゴリ、注意表示、ワンタップのコマンドコピーを備えたオフライン Git レスキューガイド 12 件。",
+            "zh-Hans": "首次发布：12 篇离线 Git 救援指南，支持搜索、分类、注意事项和一键复制命令。",
+            "zh-Hant": "首次發布：12 篇離線 Git 救援指南，支援搜尋、分類、注意事項和一鍵複製指令。",
+            "fr": "Première version : 12 guides de sauvetage Git hors ligne avec recherche, catégories, avertissements et copie des commandes en un geste.",
+            "es": "Primera versión: 12 guías de rescate de Git sin conexión con búsqueda, categorías, avisos y copia de comandos con un toque.",
+            "pt-BR": "Primeira versão: 12 guias de resgate do Git off-line com busca, categorias, avisos e cópia de comandos com um toque.",
+            "ru": "Первый выпуск: 12 офлайн-руководств по спасению Git с поиском, категориями, предупреждениями и копированием команд одним касанием.",
+            "nl": "Eerste release: 12 offline Git-reddingsgidsen met zoeken, categorieën, waarschuwingen en commando's kopiëren met één tik.",
+            "ar": "الإصدار الأول: 12 دليل إنقاذ Git دون اتصال مع البحث والفئات والتنبيهات ونسخ الأوامر بلمسة واحدة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.gitrescue/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.gitrescue/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 29597,
+            "sha256": "0ebec7e1ba12c5b17dc21c8c7b7ff3bbe90c87696b4038f37423d125beaaddbd",
+            "unpackedSize": 88662,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "d8adcf260197fdd8030c2a3df373ccb8ef2d73cd3f25ffe1bec518cf7c329201",
+            "app.js": "b90a1507b5daf5d2bc4d28976268715938807f36f33175359aba7ee11c2d7661",
+            "icon.svg": "5a3733c905fa91c145f4d0b564e9c9479fa20832021abeb6281d7094fcad3877",
+            "index.html": "07de4cb7a025405ad38bdbde42e2ba73069453444b3c99e12128aaf7e039f198",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "cfc6698c3d4e4bad2c4fbc26ff66de710e01f2bcbb79bdaa2f98b3723b7c8d7b",
+            "scenarios.js": "634b8b67b89c73f42274ff341049c56b1238d340138a40bc41522d5d0a9e52ab",
+            "strings.js": "3b8fd201a72441fad071f292580e47c267c916bf891e430f5a61158e41f10e8e"
+          },
+          "icon": "apps/com.sobabear.gitrescue/1.0.0/web/icon.svg"
         }
       ]
     }

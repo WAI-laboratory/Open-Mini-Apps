@@ -1,0 +1,115 @@
+{
+  "id": "com.sobabear.gitrescue",
+  "slug": "git-rescue",
+  "version": "1.0.0",
+  "name": {
+    "en": "Git Rescue",
+    "ko": "Git 구조대",
+    "ja": "Git レスキュー",
+    "zh-Hans": "Git 救援",
+    "zh-Hant": "Git 救援",
+    "fr": "Sauvetage Git",
+    "es": "Rescate Git",
+    "pt-BR": "Resgate Git",
+    "ru": "Спасение Git",
+    "nl": "Git-redding",
+    "ar": "إنقاذ Git"
+  },
+  "subtitle": {
+    "en": "Fix common Git mistakes offline",
+    "ko": "흔한 Git 실수를 오프라인에서 해결",
+    "ja": "よくある Git のミスをオフラインで修正",
+    "zh-Hans": "离线修复常见 Git 错误",
+    "zh-Hant": "離線修正常見 Git 錯誤",
+    "fr": "Corriger les erreurs Git hors ligne",
+    "es": "Corrige errores de Git sin conexión",
+    "pt-BR": "Corrija erros do Git off-line",
+    "ru": "Исправление ошибок Git офлайн",
+    "nl": "Los Git-fouten offline op",
+    "ar": "أصلح أخطاء Git دون اتصال"
+  },
+  "description": {
+    "en": "For developers who need to fix a Git mistake from their phone: browse 12 common rescue scenarios like fixing the last commit, undoing a pushed change, moving a commit off main, or recovering a deleted branch, and copy the exact commands. Each guide explains when to use it and warns before history-rewriting or destructive steps. Everything works offline on this device, faster than digging through long threads while on call.",
+    "ko": "이동 중이나 장애 대응 때 휴대폰으로 Git 실수를 고쳐야 하는 개발자를 위한 도구예요. 최근 커밋 수정, push한 커밋 되돌리기, main에 커밋한 내용을 브랜치로 옮기기, 삭제한 브랜치 복구 같은 12가지 상황을 찾아 정확한 명령어를 복사할 수 있어요. 각 가이드는 언제 쓰는지 설명하고 히스토리를 다시 쓰거나 작업을 버릴 수 있는 단계 앞에서 주의를 알려 줘요. 모든 기능이 오프라인으로 동작해서 긴 글을 뒤지는 것보다 빠르게 해결할 수 있어요.",
+    "ja": "移動中やオンコール時にスマートフォンで Git のミスを直す開発者向けです。直前のコミット修正、push 済みコミットの取消、main のコミットをブランチへ移動、削除したブランチの復旧など 12 の状況を検索し、正確なコマンドをコピーできます。各ガイドは使う場面を説明し、履歴を書き換える操作や破壊的な手順の前に注意を表示します。すべてオフラインで動くので、長い記事を探すより速く解決できます。",
+    "zh-Hans": "为需要在手机上修复 Git 失误的开发者准备。浏览 12 个常见救援场景，例如修改最近提交、撤销已 push 的提交、把 main 上的提交移到分支、恢复已删除的分支，并复制准确命令。每篇指南都会说明适用场景，并在改写历史或可能丢弃修改的步骤前给出提醒。全部离线运行，比在长帖中搜索更快。",
+    "zh-Hant": "給需要在手機上修正 Git 失誤的開發者。瀏覽 12 個常見救援情境，例如修改最近提交、取消已 push 的提交、把 main 上的提交移到分支、救援已刪除的分支，並複製準確指令。每篇指南都會說明適用時機，並在改寫歷史或可能捨棄變更的步驟前提醒。全部離線運作，比翻找長篇討論更快。",
+    "fr": "Pour les développeurs qui doivent corriger une erreur Git depuis leur téléphone : parcourez 12 scénarios courants comme corriger le dernier commit, annuler un commit poussé, déplacer un commit de main vers une branche ou récupérer une branche supprimée, et copiez les commandes exactes. Chaque guide explique quand l'utiliser et avertit avant les étapes destructrices ou qui réécrivent l'historique. Tout fonctionne hors ligne, plus vite que de chercher dans de longs fils de discussion.",
+    "es": "Para desarrolladores que necesitan corregir un error de Git desde el teléfono: explora 12 situaciones habituales como corregir el último commit, deshacer un commit ya subido, mover un commit de main a una rama o recuperar una rama eliminada, y copia los comandos exactos. Cada guía explica cuándo usarla y avisa antes de pasos destructivos o que reescriben el historial. Todo funciona sin conexión, más rápido que buscar en hilos largos.",
+    "pt-BR": "Para desenvolvedores que precisam corrigir um erro do Git pelo celular: navegue por 12 situações comuns como corrigir o último commit, desfazer um commit já enviado, mover um commit de main para uma branch ou recuperar uma branch apagada, e copie os comandos exatos. Cada guia explica quando usar e avisa antes de passos destrutivos ou que reescrevem o histórico. Tudo funciona off-line, mais rápido do que procurar em conversas longas.",
+    "ru": "Для разработчиков, которым нужно исправить ошибку Git с телефона: 12 частых ситуаций — исправить последний коммит, отменить отправленный коммит, перенести коммит из main в ветку или восстановить удалённую ветку — с точными командами для копирования. Каждое руководство объясняет, когда оно нужно, и предупреждает о переписывании истории и разрушительных шагах. Всё работает офлайн и быстрее, чем искать в длинных обсуждениях.",
+    "nl": "Voor ontwikkelaars die een Git-fout vanaf hun telefoon willen herstellen: blader door 12 veelvoorkomende reddingsscenario's zoals de laatste commit aanpassen, een gepushte commit ongedaan maken, een commit van main naar een branch verplaatsen of een verwijderde branch herstellen, en kopieer de exacte commando's. Elke gids legt uit wanneer je hem gebruikt en waarschuwt vóór destructieve stappen of stappen die geschiedenis herschrijven. Alles werkt offline, sneller dan lange discussies doorzoeken.",
+    "ar": "للمطورين الذين يحتاجون إلى إصلاح خطأ في Git من الهاتف: تصفّح 12 حالة شائعة مثل تصحيح آخر commit، أو التراجع عن commit مرفوع، أو نقل commit من main إلى فرع، أو استعادة فرع محذوف، وانسخ الأوامر الدقيقة. يشرح كل دليل متى تستخدمه وينبّه قبل الخطوات المدمرة أو التي تعيد كتابة السجل. يعمل كل شيء دون اتصال، وأسرع من البحث في نقاشات طويلة."
+  },
+  "releaseNotes": {
+    "en": "First release: 12 offline Git rescue guides with search, category filters, cautions and one-tap command copy.",
+    "ko": "첫 출시: 검색, 카테고리 필터, 주의 안내, 한 번에 명령어 복사를 갖춘 오프라인 Git 구조대 가이드 12개.",
+    "ja": "初回リリース: 検索、カテゴリ、注意表示、ワンタップのコマンドコピーを備えたオフライン Git レスキューガイド 12 件。",
+    "zh-Hans": "首次发布：12 篇离线 Git 救援指南，支持搜索、分类、注意事项和一键复制命令。",
+    "zh-Hant": "首次發布：12 篇離線 Git 救援指南，支援搜尋、分類、注意事項和一鍵複製指令。",
+    "fr": "Première version : 12 guides de sauvetage Git hors ligne avec recherche, catégories, avertissements et copie des commandes en un geste.",
+    "es": "Primera versión: 12 guías de rescate de Git sin conexión con búsqueda, categorías, avisos y copia de comandos con un toque.",
+    "pt-BR": "Primeira versão: 12 guias de resgate do Git off-line com busca, categorias, avisos e cópia de comandos com um toque.",
+    "ru": "Первый выпуск: 12 офлайн-руководств по спасению Git с поиском, категориями, предупреждениями и копированием команд одним касанием.",
+    "nl": "Eerste release: 12 offline Git-reddingsgidsen met zoeken, categorieën, waarschuwingen en commando's kopiëren met één tik.",
+    "ar": "الإصدار الأول: 12 دليل إنقاذ Git دون اتصال مع البحث والفئات والتنبيهات ونسخ الأوامر بلمسة واحدة."
+  },
+  "category": "developer",
+  "tags": [
+    "git",
+    "git rescue",
+    "git undo",
+    "git revert",
+    "git reflog",
+    "git reset",
+    "git flight rules",
+    "developer",
+    "깃",
+    "깃 구조대",
+    "깃 되돌리기",
+    "개발자"
+  ],
+  "icon": {
+    "symbol": "arrow.triangle.branch",
+    "tint": "#BE123C",
+    "url": "apps/com.sobabear.gitrescue/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.gitrescue/1.0.0/screenshots/1-light.webp",
+    "apps/com.sobabear.gitrescue/1.0.0/screenshots/2-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/git-rescue",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Guides and searches stay on this device. Nothing is stored or sent.",
+      "ko": "가이드와 검색 내용은 이 기기에서만 처리돼요. 저장하거나 보내지 않아요.",
+      "ja": "ガイドと検索内容はこの端末内で処理されます。保存も送信もされません。",
+      "zh-Hans": "指南和搜索内容都留在此设备上。不会保存或发送任何内容。",
+      "zh-Hant": "指南與搜尋內容都留在此裝置上。不會儲存或傳送任何內容。",
+      "fr": "Les guides et les recherches restent sur cet appareil. Rien n'est enregistré ni envoyé.",
+      "es": "Las guías y búsquedas se quedan en este dispositivo. No se guarda ni se envía nada.",
+      "pt-BR": "Guias e buscas ficam neste dispositivo. Nada é salvo ou enviado.",
+      "ru": "Руководства и поиск остаются на этом устройстве. Ничего не сохраняется и не отправляется.",
+      "nl": "Gidsen en zoekopdrachten blijven op dit apparaat. Er wordt niets opgeslagen of verstuurd.",
+      "ar": "تبقى الأدلة وعمليات البحث على هذا الجهاز. لا يُحفظ أو يُرسل أي شيء."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2027-01-01T15:06:56.487Z",
+  "package": {
+    "url": "apps/com.sobabear.gitrescue/1.0.0/package.zip",
+    "size": 29597,
+    "sha256": "0ebec7e1ba12c5b17dc21c8c7b7ff3bbe90c87696b4038f37423d125beaaddbd",
+    "unpackedSize": 88662,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.gitrescue/1.0.0/web/index.html"
+}
