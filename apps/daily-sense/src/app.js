@@ -3,6 +3,7 @@ import { openStore } from './kit/store.js';
 import { challengeIcon } from './icons.js';
 import {
   MAX_TOTAL,
+  angleScore,
   cleanHistory,
   cleanSettings,
   colorScore,
@@ -11,7 +12,11 @@ import {
   dailyPlan,
   formatShareCard,
   halfScore,
+  lengthScore,
   nextReminderAt,
+  patternMatches,
+  patternScore,
+  reactionScore,
   recordResult,
   streakInfo,
   tierFor,
@@ -20,11 +25,34 @@ import {
 } from './daily.js';
 import { STRINGS } from './strings.js';
 
-const CH_KEYS = { time: 'chTime', half: 'chHalf', color: 'chColor', count: 'chCount' };
-const HINT_KEYS = { time: 'chTimeHint', half: 'chHalfHint', color: 'chColorHint', count: 'chCountHint' };
+const CH_KEYS = {
+  time: 'chTime',
+  half: 'chHalf',
+  color: 'chColor',
+  count: 'chCount',
+  angle: 'chAngle',
+  length: 'chLength',
+  pattern: 'chPattern',
+  reaction: 'chReaction',
+};
+const HINT_KEYS = {
+  time: 'chTimeHint',
+  half: 'chHalfHint',
+  color: 'chColorHint',
+  count: 'chCountHint',
+  angle: 'chAngleHint',
+  length: 'chLengthHint',
+  pattern: 'chPatternHint',
+  reaction: 'chReactionHint',
+};
 const REMINDER_ID = 'daily-sense-reminder';
 const COLOR_MEMORIZE_MS = 2300;
 const DOTS_MEMORIZE_MS = 1600;
+const ANGLE_MEMORIZE_MS = 1700;
+const LENGTH_MEMORIZE_MS = 1600;
+const PATTERN_LEAD_MS = 260;
+const PATTERN_FLASH_MS = 280;
+const PATTERN_GAP_MS = 170;
 
 const t = createI18n(STRINGS);
 document.documentElement.lang = t.locale;
@@ -253,7 +281,7 @@ function drawHome() {
 }
 
 function startAttempt() {
-  attempt = { index: 0, scores: {}, phase: 'ready', detail: '', reveal: null, startedAt: 0, guess: null };
+  attempt = { index: 0, scores: {}, phase: 'ready', detail: '', reveal: null, startedAt: 0, guess: null, signalAt: 0 };
   view = 'play';
   draw();
 }
@@ -343,6 +371,18 @@ function buildStage(stage, challenge, submit) {
     case 'count':
       buildCount(stage, challenge, submit);
       break;
+    case 'angle':
+      buildAngle(stage, challenge, submit);
+      break;
+    case 'length':
+      buildLength(stage, challenge, submit);
+      break;
+    case 'pattern':
+      buildPattern(stage, challenge, submit);
+      break;
+    case 'reaction':
+      buildReaction(stage, challenge, submit);
+      break;
     default:
       break;
   }
@@ -415,8 +455,8 @@ function buildHalf(stage, challenge, submit) {
   );
 }
 
-function sliderRow({ label, key, min, max, step = 1, value, cls = '', onInput }) {
-  const valueNode = h('span', { class: 'ds-slider-value' }, String(value));
+function sliderRow({ label, key, min, max, step = 1, value, cls = '', format = (next) => String(next), onInput }) {
+  const valueNode = h('span', { class: 'ds-slider-value' }, format(value));
   const input = h('input', {
     type: 'range',
     class: `ds-range ${cls}`,
@@ -427,7 +467,7 @@ function sliderRow({ label, key, min, max, step = 1, value, cls = '', onInput })
     'aria-label': label,
     oninput: (event) => {
       const next = Number(event.target.value);
-      valueNode.textContent = String(next);
+      valueNode.textContent = format(next);
       onInput(next);
     },
   });
@@ -584,6 +624,318 @@ function buildCount(stage, challenge, submit) {
   );
 }
 
+function angleFigure(deg) {
+  const value = Math.max(0, Math.min(180, Number(deg) || 0));
+  return h(
+    'div',
+    { class: 'ds-angle-figure', 'aria-hidden': 'true' },
+    h('span', { class: 'ds-angle-base' }),
+    h('span', { class: 'ds-angle-arm', style: `transform:rotate(-${value}deg)` }),
+    h('span', { class: 'ds-angle-vertex' }),
+  );
+}
+
+function buildAngle(stage, challenge, submit) {
+  if (attempt.phase === 'ready') {
+    stage.append(
+      h('p', { class: 'ds-stage-note' }, t('angleMemorize')),
+      h('div', { class: 'ds-angle-box' }, angleFigure(challenge.targetDeg)),
+      h('div', { class: 'ds-timer', 'aria-hidden': 'true' }, h('span', { style: `animation-duration:${ANGLE_MEMORIZE_MS}ms` })),
+    );
+    later(() => {
+      if (attempt && attempt.phase === 'ready' && plan[attempt.index]?.id === 'angle') {
+        attempt.phase = 'input';
+        attempt.guess = challenge.startDeg;
+        drawPlay();
+      }
+    }, ANGLE_MEMORIZE_MS);
+    return;
+  }
+
+  if (!Number.isFinite(attempt.guess)) attempt.guess = challenge.startDeg;
+  let guess = attempt.guess;
+  const preview = h('div', { class: 'ds-angle-box' }, angleFigure(guess));
+  const paint = () => {
+    const arm = preview.querySelector('.ds-angle-arm');
+    if (arm) arm.style.transform = `rotate(-${Math.max(0, Math.min(180, guess))}deg)`;
+  };
+  const angleRow = sliderRow({
+    label: t('angleLabel'),
+    key: 'angle',
+    min: 0,
+    max: 180,
+    value: guess,
+    cls: 'ds-angle-range',
+    format: (value) => `${value}°`,
+    onInput: (value) => {
+      guess = value;
+      attempt.guess = value;
+      paint();
+    },
+  });
+  stage.append(
+    preview,
+    angleRow.row,
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'mk-button block ds-primary',
+        onclick: () => {
+          const chosen = guess;
+          const reveal = h(
+            'div',
+            { class: 'ds-color-reveal' },
+            h(
+              'div',
+              { class: 'ds-reveal-col' },
+              h('span', null, t('colorTarget')),
+              h('div', { class: 'ds-angle-box ds-angle-small' }, angleFigure(challenge.targetDeg)),
+            ),
+            h(
+              'div',
+              { class: 'ds-reveal-col' },
+              h('span', null, t('colorGuess')),
+              h('div', { class: 'ds-angle-box ds-angle-small' }, angleFigure(chosen)),
+            ),
+          );
+          submit(angleScore(chosen, challenge.targetDeg), t('angleResult', { target: challenge.targetDeg, guess: chosen }), reveal);
+        },
+      },
+      t('angleLock'),
+    ),
+  );
+}
+
+function lengthTrack(value) {
+  const percent = Math.max(0, Math.min(1, value)) * 100;
+  return h('div', { class: 'ds-length-track' }, h('span', { class: 'ds-length-bar', style: `width:${percent.toFixed(2)}%` }));
+}
+
+function buildLength(stage, challenge, submit) {
+  if (attempt.phase === 'ready') {
+    stage.append(
+      h('p', { class: 'ds-stage-note' }, t('lengthMemorize')),
+      h('div', { class: 'ds-length-stage' }, lengthTrack(challenge.target)),
+      h('div', { class: 'ds-timer', 'aria-hidden': 'true' }, h('span', { style: `animation-duration:${LENGTH_MEMORIZE_MS}ms` })),
+    );
+    later(() => {
+      if (attempt && attempt.phase === 'ready' && plan[attempt.index]?.id === 'length') {
+        attempt.phase = 'input';
+        attempt.guess = challenge.start;
+        drawPlay();
+      }
+    }, LENGTH_MEMORIZE_MS);
+    return;
+  }
+
+  if (!Number.isFinite(attempt.guess)) attempt.guess = challenge.start;
+  let guess = attempt.guess;
+  const preview = h('div', { class: 'ds-length-stage' }, lengthTrack(guess));
+  const paint = () => {
+    const bar = preview.querySelector('.ds-length-bar');
+    if (bar) bar.style.width = `${(Math.max(0, Math.min(1, guess)) * 100).toFixed(2)}%`;
+  };
+  const lengthRow = sliderRow({
+    label: t('lengthLabel'),
+    key: 'length',
+    min: 0,
+    max: 1000,
+    value: Math.round(guess * 1000),
+    cls: 'ds-length-range',
+    format: (value) => `${(value / 10).toFixed(1)}%`,
+    onInput: (value) => {
+      guess = value / 1000;
+      attempt.guess = guess;
+      paint();
+    },
+  });
+  stage.append(
+    preview,
+    lengthRow.row,
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'mk-button block ds-primary',
+        onclick: () => {
+          const chosen = guess;
+          const reveal = h(
+            'div',
+            { class: 'ds-color-reveal' },
+            h(
+              'div',
+              { class: 'ds-reveal-col' },
+              h('span', null, t('colorTarget')),
+              h('div', { class: 'ds-length-stage ds-length-reveal-stage' }, lengthTrack(challenge.target)),
+            ),
+            h(
+              'div',
+              { class: 'ds-reveal-col' },
+              h('span', null, t('colorGuess')),
+              h('div', { class: 'ds-length-stage ds-length-reveal-stage' }, lengthTrack(chosen)),
+            ),
+          );
+          submit(
+            lengthScore(chosen, challenge.target),
+            t('lengthResult', { target: (challenge.target * 100).toFixed(1), guess: (chosen * 100).toFixed(1) }),
+            reveal,
+          );
+        },
+      },
+      t('lengthLock'),
+    ),
+  );
+}
+
+function patternPads(challenge, onTap = null) {
+  const count = challenge.pads ?? 4;
+  return h(
+    'div',
+    { class: 'ds-pads' },
+    Array.from({ length: count }, (_, index) =>
+      onTap
+        ? h(
+            'button',
+            {
+              type: 'button',
+              class: `ds-pad pad-${index}`,
+              'aria-label': t('patternPad', { n: index + 1 }),
+              onclick: () => onTap(index),
+            },
+            String(index + 1),
+          )
+        : h('div', { class: `ds-pad pad-${index}`, 'aria-hidden': 'true' }, String(index + 1)),
+    ),
+  );
+}
+
+function patternProgress(length, filled) {
+  return h(
+    'div',
+    { class: 'ds-pattern-progress', 'aria-hidden': 'true' },
+    Array.from({ length }, (_, index) => h('span', { class: `ds-pattern-dot${index < filled ? ' done' : ''}` })),
+  );
+}
+
+function buildPattern(stage, challenge, submit) {
+  if (attempt.phase === 'ready') {
+    stage.append(
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'mk-button block ds-primary',
+          onclick: () => {
+            attempt.phase = 'memorize';
+            attempt.guess = [];
+            drawPlay();
+          },
+        },
+        t('patternShow'),
+      ),
+    );
+    return;
+  }
+
+  const sequence = challenge.sequence;
+  if (attempt.phase === 'memorize') {
+    const step = PATTERN_FLASH_MS + PATTERN_GAP_MS;
+    const total = PATTERN_LEAD_MS + sequence.length * step + 120;
+    const pads = patternPads(challenge);
+    stage.append(
+      h('p', { class: 'ds-stage-note' }, t('patternWatch')),
+      pads,
+      patternProgress(sequence.length, 0),
+      h('div', { class: 'ds-timer', 'aria-hidden': 'true' }, h('span', { style: `animation-duration:${total}ms` })),
+    );
+    const nodes = pads.querySelectorAll('.ds-pad');
+    sequence.forEach((padIndex, position) => {
+      const at = PATTERN_LEAD_MS + position * step;
+      later(() => {
+        nodes[padIndex]?.classList.add('lit');
+      }, at);
+      later(() => {
+        nodes[padIndex]?.classList.remove('lit');
+      }, at + PATTERN_FLASH_MS);
+    });
+    later(() => {
+      if (attempt && attempt.phase === 'memorize' && plan[attempt.index]?.id === 'pattern') {
+        attempt.phase = 'input';
+        drawPlay();
+      }
+    }, total);
+    return;
+  }
+
+  if (!Array.isArray(attempt.guess)) attempt.guess = [];
+  const guess = attempt.guess;
+  const tap = (index) => {
+    if (!attempt || attempt.phase !== 'input' || plan[attempt.index]?.id !== 'pattern') return;
+    if (attempt.guess.length >= sequence.length) return;
+    attempt.guess.push(index);
+    if (attempt.guess.length === sequence.length) {
+      const chosen = [...attempt.guess];
+      const correct = patternMatches(chosen, sequence);
+      submit(patternScore(chosen, sequence), t('patternResult', { correct, total: sequence.length }));
+      return;
+    }
+    drawPlay();
+  };
+  stage.append(
+    h('p', { class: 'ds-stage-note' }, t('patternInput')),
+    patternPads(challenge, tap),
+    patternProgress(sequence.length, guess.length),
+  );
+}
+
+function buildReaction(stage, challenge, submit) {
+  if (attempt.phase === 'ready') {
+    stage.append(
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'ds-big-btn ds-reaction-start',
+          onclick: () => {
+            attempt.phase = 'wait';
+            drawPlay();
+          },
+        },
+        t('reactionStart'),
+      ),
+    );
+    return;
+  }
+
+  if (attempt.phase === 'wait') {
+    stage.append(h('div', { class: 'ds-reaction-wait', role: 'status' }, t('reactionWait')));
+    later(() => {
+      if (attempt && attempt.phase === 'wait' && plan[attempt.index]?.id === 'reaction') {
+        attempt.signalAt = performance.now();
+        attempt.phase = 'flash';
+        drawPlay();
+      }
+    }, challenge.delayMs);
+    return;
+  }
+
+  stage.append(
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'ds-big-btn ds-reaction-btn',
+        onclick: () => {
+          const elapsed = Math.max(0, performance.now() - attempt.signalAt);
+          submit(reactionScore(elapsed), t('reactionResult', { ms: Math.round(elapsed) }));
+        },
+      },
+      t('reactionTap'),
+    ),
+  );
+}
+
 function drawResult(stage, challenge) {
   const score = attempt.scores[challenge.id] ?? 0;
   const tier = tierFor(score);
@@ -612,6 +964,7 @@ function drawResult(stage, challenge) {
             attempt.reveal = null;
             attempt.startedAt = 0;
             attempt.guess = null;
+            attempt.signalAt = 0;
             drawPlay();
           },
         },

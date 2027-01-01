@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 70,
-    "contentSha256": "e5fbba419ab4003a66e323238f007a9c5f66d40a146e2209435cd413f008a3a1"
+    "sequence": 71,
+    "contentSha256": "74e6fe0f1cde5ffdede71f8f960818b9fdec783aad9c1c10d04a4bfecaac8e9a"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -9846,6 +9846,80 @@
             "widget.js": "11e93efc21428bd8cecd083461c823dce057a8778e7dd960aac02d7a3dc7254f"
           },
           "icon": "apps/com.sobabear.dailysense/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2027-01-01T10:16:53.594Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.dailysense",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 5,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "haptics.play",
+              "notifications.schedule",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.15.0",
+            "hostVersions": {
+              "openminiapp-android": "1.4.0"
+            },
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "Four new challenges join the rotation: remember the angle, remember the length, repeat the pattern and catch the flash. Each day still brings three of eight seeded challenges.",
+            "ko": "네 가지 새 도전이 로테이션에 합류했어요. 각도 기억하기, 길이 기억하기, 순서 기억하기, 반응 속도입니다. 매일 여덟 종목 중 세 가지가 주어져요.",
+            "ja": "角度を覚える、長さを覚える、順番を覚える、反射神経の 4 つの新しい課題が加わりました。毎日 8 種類の中から 3 つが出題されます。",
+            "zh-Hans": "新增四个挑战：记住角度、记住长度、重复顺序和捕捉闪光。每天仍从八种挑战中轮换三种。",
+            "zh-Hant": "新增四項挑戰：記住角度、記住長度、重複順序和捕捉閃光。每天仍從八種挑戰中輪換三種。",
+            "fr": "Quatre nouveaux défis rejoignent la rotation : mémoriser l'angle, mémoriser la longueur, répéter le motif et attraper l'éclair. Chaque jour propose toujours trois défis sur huit.",
+            "es": "Cuatro desafíos nuevos se suman a la rotación: recuerda el ángulo, recuerda la longitud, repite el patrón y atrapa el destello. Cada día sigue trayendo tres de ocho desafíos.",
+            "pt-BR": "Quatro novos desafios entram na rotação: lembre o ângulo, lembre o comprimento, repita o padrão e pegue o clarão. Cada dia continua trazendo três de oito desafios.",
+            "ru": "В ротацию добавлены четыре задания: запомните угол, запомните длину, повторите узор и поймайте вспышку. Каждый день по-прежнему даёт три задания из восьми.",
+            "nl": "Vier nieuwe uitdagingen in de roulatie: onthoud de hoek, onthoud de lengte, herhaal het patroon en vang de flits. Elke dag geeft nog steeds drie van de acht uitdagingen.",
+            "ar": "أربعة تحديات جديدة انضمت إلى الدورة: تذكر الزاوية، تذكر الطول، كرر النمط، والتقط الوميض. لا يزال كل يوم يقدم ثلاثة من أصل ثمانية تحديات."
+          },
+          "screenshots": [
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/1-home.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/2-time.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/3-half.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/4-color.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/5-done.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/6-angle.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/7-length.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/8-pattern.webp",
+            "apps/com.sobabear.dailysense/1.1.0/screenshots/9-reaction.webp"
+          ],
+          "package": {
+            "size": 44973,
+            "sha256": "35b11baee90cc00a6851430b136c4deb6b109680a1e2cbab4c277ce0168f1a9a",
+            "unpackedSize": 153887,
+            "files": 14
+          },
+          "fileHashes": {
+            "app.css": "b7d125c9a01c18519021442bcfd29b78fc76c297dd1af0b37d6beb5a0abeb4fb",
+            "app.js": "d5573a1f9d4c886e077b38874b3a3d45dd835d97bae2bd5f967045bfcd3a2e49",
+            "daily.js": "a8523564d03642b4fdbf0cbce363e15b144230a939115b3e027ef28c3dcadc01",
+            "icon.svg": "8ca51fd1bb531e088f5c77c78f4c2b8443689e2ad38706b52961a8892af85307",
+            "icons.js": "c0d422e4fcf7a6e6443244b60b7ce26be30c999a93fe627408f5b0da7d073fef",
+            "index.html": "19314394eed6fc986ed5b94ffacc38692ccb81d0dce19acce0cac5fcf3ffe5b6",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "e211ee1cd74255c5b22096dbd1e8f5d725ee9ed0bf7b2c2f002da64014b5e928",
+            "strings.js": "7b5a4e40f52bf065886fba930182210443fbbcd1f5e94d0c9063b4e795bc1846",
+            "widget.css": "2c6792ab2a013674cb6109aa579e670d959a4526d10ef842a4ff5133cc6b64b6",
+            "widget.html": "b81a4dfc4d8c2756767f4925b63a865122213be9c3652b16bf5f42043b1b819f",
+            "widget.js": "11e93efc21428bd8cecd083461c823dce057a8778e7dd960aac02d7a3dc7254f"
+          },
+          "icon": "apps/com.sobabear.dailysense/1.1.0/web/icon.svg"
         }
       ]
     },

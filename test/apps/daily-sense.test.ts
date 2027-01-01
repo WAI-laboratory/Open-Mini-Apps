@@ -2,6 +2,7 @@ import {
   CHALLENGE_EMOJI,
   CHALLENGE_IDS,
   MAX_TOTAL,
+  angleScore,
   cleanHistory,
   cleanSettings,
   colorScore,
@@ -15,8 +16,12 @@ import {
   hashString,
   hslToRgb,
   isDateKey,
+  lengthScore,
   mulberry32,
   nextReminderAt,
+  patternMatches,
+  patternScore,
+  reactionScore,
   recordResult,
   shiftDateKey,
   streakInfo,
@@ -66,13 +71,14 @@ describe('Daily Sense plans', () => {
     for (const item of first) expect(CHALLENGE_IDS).toContain(item.id);
   });
 
-  test('four consecutive days rotate through every challenge type', () => {
+  test('eight consecutive days rotate through every challenge type', () => {
     const seen = new Set<string>();
-    for (let offset = 0; offset < 4; offset += 1) {
+    for (let offset = 0; offset < CHALLENGE_IDS.length; offset += 1) {
       const dateKey = shiftDateKey('2026-12-29', offset);
       for (const challenge of dailyPlan(dateKey)) seen.add(challenge.id);
     }
     expect(seen.size).toBe(CHALLENGE_IDS.length);
+    expect(CHALLENGE_IDS).toHaveLength(8);
   });
 
   test('challenge parameters stay inside their ranges', () => {
@@ -110,6 +116,36 @@ describe('Daily Sense plans', () => {
             cells.add(`${Math.floor(dot.x * challenge.cols)}:${Math.floor(dot.y * challenge.rows)}`);
           }
           expect(cells.size).toBe(challenge.actual);
+        }
+        if (challenge.id === 'angle') {
+          expect(challenge.targetDeg).toBeGreaterThanOrEqual(20);
+          expect(challenge.targetDeg).toBeLessThanOrEqual(160);
+          expect(challenge.startDeg).toBeGreaterThanOrEqual(15);
+          expect(challenge.startDeg).toBeLessThanOrEqual(165);
+          expect(Number.isInteger(challenge.targetDeg)).toBe(true);
+          expect(Number.isInteger(challenge.startDeg)).toBe(true);
+        }
+        if (challenge.id === 'length') {
+          expect(challenge.target).toBeGreaterThanOrEqual(0.25);
+          expect(challenge.target).toBeLessThanOrEqual(0.75);
+          expect(challenge.start).toBeGreaterThanOrEqual(0.2);
+          expect(challenge.start).toBeLessThanOrEqual(0.8);
+          expect(Number(challenge.target.toFixed(4))).toBe(challenge.target);
+          expect(Number(challenge.start.toFixed(4))).toBe(challenge.start);
+        }
+        if (challenge.id === 'pattern') {
+          expect(challenge.pads).toBe(4);
+          expect(challenge.sequence.length).toBeGreaterThanOrEqual(4);
+          expect(challenge.sequence.length).toBeLessThanOrEqual(6);
+          for (let i = 0; i < challenge.sequence.length; i += 1) {
+            expect(Number.isInteger(challenge.sequence[i])).toBe(true);
+            expect(challenge.sequence[i]).toBeGreaterThanOrEqual(0);
+            expect(challenge.sequence[i]).toBeLessThan(challenge.pads);
+            if (i > 0) expect(challenge.sequence[i]).not.toBe(challenge.sequence[i - 1]);
+          }
+        }
+        if (challenge.id === 'reaction') {
+          expect([1000, 1400, 1800, 2200, 2600]).toContain(challenge.delayMs);
         }
       }
     }
@@ -166,6 +202,50 @@ describe('Daily Sense scoring', () => {
     expect(countScore(39, 60)).toBe(0);
     expect(countScore(10, 0)).toBe(0);
     expect(countScore(Number.NaN, 60)).toBe(0);
+  });
+
+  test('angle scores: exact is 100, 45 degrees off is 0', () => {
+    expect(angleScore(90, 90)).toBe(100);
+    expect(angleScore(98, 90)).toBe(82);
+    expect(angleScore(82, 90)).toBe(82);
+    expect(angleScore(135, 90)).toBe(0);
+    expect(angleScore(45, 90)).toBe(0);
+    expect(angleScore(Number.NaN, 90)).toBe(0);
+    expect(angleScore(90, Number.NaN)).toBe(0);
+  });
+
+  test('length scores: exact is 100, 15% of the bar off is 0', () => {
+    expect(lengthScore(0.5, 0.5)).toBe(100);
+    expect(lengthScore(0.6, 0.5)).toBe(33);
+    expect(lengthScore(0.4, 0.5)).toBe(33);
+    expect(lengthScore(0.65, 0.5)).toBe(0);
+    expect(lengthScore(0.35, 0.5)).toBe(0);
+    expect(lengthScore(Number.NaN, 0.5)).toBe(0);
+    expect(lengthScore(0.5, Number.NaN)).toBe(0);
+  });
+
+  test('pattern scores: matched positions out of the sequence length', () => {
+    expect(patternMatches([0, 1, 2, 3], [0, 1, 2, 3])).toBe(4);
+    expect(patternMatches([0, 2, 2, 1], [0, 1, 2, 3])).toBe(2);
+    expect(patternMatches([0, 1], [0, 1, 2, 3])).toBe(2);
+    expect(patternMatches([0, 1, 2, 3, 1], [0, 1, 2, 3])).toBe(4);
+    expect(patternMatches(null, [0])).toBe(0);
+    expect(patternMatches([], [])).toBe(0);
+    expect(patternScore([0, 1, 2, 3], [0, 1, 2, 3])).toBe(100);
+    expect(patternScore([0, 2, 2, 1], [0, 1, 2, 3])).toBe(50);
+    expect(patternScore([3, 3, 3], [0, 1, 2])).toBe(0);
+    expect(patternScore('nope', [0, 1])).toBe(0);
+    expect(patternScore([0, 1], [])).toBe(0);
+  });
+
+  test('reaction scores: 250 ms or faster is 100, 800 ms or slower is 0', () => {
+    expect(reactionScore(0)).toBe(100);
+    expect(reactionScore(250)).toBe(100);
+    expect(reactionScore(525)).toBe(50);
+    expect(reactionScore(800)).toBe(0);
+    expect(reactionScore(1200)).toBe(0);
+    expect(reactionScore(-5)).toBe(0);
+    expect(reactionScore(Number.NaN)).toBe(0);
   });
 
   test('tiers map scores to emoji and feedback keys', () => {

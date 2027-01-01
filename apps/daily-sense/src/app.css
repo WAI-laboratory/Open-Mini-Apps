@@ -83,7 +83,8 @@ button:disabled {
   }
   .ds-switch[aria-pressed='false']:hover,
   .ds-exit:hover,
-  .ds-step-btn:hover {
+  .ds-step-btn:hover,
+  button.ds-pad:hover {
     background: var(--ds-soft);
   }
   .ds-actions .mk-button.secondary:hover {
@@ -724,6 +725,175 @@ button:disabled {
 
 .ds-step-btn:active {
   background: var(--ds-soft-2);
+}
+
+.ds-angle-box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 192px;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.ds-angle-small {
+  height: 112px;
+}
+
+.ds-angle-small .ds-angle-figure {
+  transform: scale(0.55);
+}
+
+.ds-angle-figure {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  flex: none;
+}
+
+.ds-angle-base,
+.ds-angle-arm {
+  position: absolute;
+  left: 110px;
+  bottom: 34px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.ds-angle-base {
+  width: 96px;
+}
+
+.ds-angle-arm {
+  width: 96px;
+  background: var(--ds-btn);
+  transition: transform 0.12s linear;
+}
+
+.ds-angle-vertex {
+  position: absolute;
+  left: 102px;
+  bottom: 28px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ds-btn);
+  box-shadow: 0 0 0 3px var(--surface-2);
+}
+
+.ds-angle-range,
+.ds-length-range {
+  background: linear-gradient(90deg, var(--ds-soft), var(--ds-soft-2)) center / 100% 12px no-repeat;
+}
+
+.ds-length-stage {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 140px;
+  padding: 0 var(--sp-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+}
+
+.ds-length-reveal-stage {
+  height: 72px;
+  padding: 0 var(--sp-3);
+}
+
+.ds-length-track {
+  width: 100%;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.ds-length-bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--ds-btn);
+  transition: width 0.08s linear;
+}
+
+.ds-pads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  width: min(100%, 280px);
+  margin: var(--sp-1) auto;
+}
+
+.ds-pad {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: 0;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+  touch-action: manipulation;
+}
+
+button.ds-pad:active {
+  transform: scale(0.98);
+  background: var(--ds-soft-2);
+}
+
+.ds-pad.lit {
+  background: var(--ds-btn);
+  border-color: var(--ds-btn);
+  color: var(--ds-btn-ink);
+  transform: scale(1.03);
+}
+
+.ds-pattern-progress {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.ds-pattern-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.ds-pattern-dot.done {
+  background: var(--ds-btn);
+}
+
+.ds-reaction-wait {
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  margin: var(--sp-2) auto;
+  padding: var(--sp-4);
+  box-sizing: border-box;
+  border: 1px dashed var(--control-line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ds-reaction-btn {
+  animation: ds-appear 0.15s ease both;
 }
 
 .ds-result {

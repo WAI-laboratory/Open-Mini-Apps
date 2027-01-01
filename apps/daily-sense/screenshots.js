@@ -10,6 +10,27 @@ function rules() {
   return rulesPromise;
 }
 
+const HOME_DATE = '2026-12-29';
+
+async function pinDate(page, dateKey) {
+  const fixed = Date.parse(`${dateKey}T12:00:00Z`);
+  await page.evaluateOnNewDocument((dateMs) => {
+    const NativeDate = Date;
+    function FakeDate(...args) {
+      if (!new.target) return new NativeDate(dateMs).toString();
+      return args.length === 0 ? new NativeDate(dateMs) : new NativeDate(...args);
+    }
+    FakeDate.prototype = NativeDate.prototype;
+    Object.setPrototypeOf(FakeDate, NativeDate);
+    FakeDate.now = () => dateMs;
+    FakeDate.parse = NativeDate.parse;
+    FakeDate.UTC = NativeDate.UTC;
+    Object.defineProperty(window, 'Date', { configurable: true, writable: true, value: FakeDate });
+  }, fixed);
+  await page.reload({ waitUntil: 'networkidle0' });
+  await page.waitForSelector('.ds-hero');
+}
+
 async function seedHistory(page, entries) {
   const names = await page.evaluate(async () => (indexedDB.databases ? (await indexedDB.databases()).map((db) => db.name) : []));
   const name = names.find((item) => item && item.startsWith('miniapp:'));
@@ -41,7 +62,7 @@ async function seedHistory(page, entries) {
 
 async function buildHistory() {
   const mod = await rules();
-  const today = mod.utcDateKey();
+  const today = HOME_DATE;
   const history = {};
   const seeds = [
     [1, [84, 72, 61]],
@@ -94,7 +115,7 @@ module.exports = {
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
-        await page.waitForSelector('.ds-hero');
+        await pinDate(page, HOME_DATE);
         const { history } = await buildHistory();
         await seedHistory(page, history);
         await page.waitForSelector('.ds-hero');
@@ -106,7 +127,7 @@ module.exports = {
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
-        await page.waitForSelector('.ds-primary');
+        await pinDate(page, HOME_DATE);
         await startToday(page);
         await page.click('.ds-time-btn');
         await wait(900);
@@ -117,7 +138,7 @@ module.exports = {
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
-        await page.waitForSelector('.ds-primary');
+        await pinDate(page, HOME_DATE);
         await startToday(page);
         await page.click('.ds-time-btn');
         await wait(1300);
@@ -133,7 +154,7 @@ module.exports = {
       scheme: 'light',
       locale: 'en-US',
       before: async (page) => {
-        await page.waitForSelector('.ds-primary');
+        await pinDate(page, HOME_DATE);
         await startToday(page);
         await page.click('.ds-time-btn');
         await wait(1000);
@@ -159,13 +180,12 @@ module.exports = {
       scheme: 'dark',
       locale: 'en-US',
       before: async (page) => {
+        await pinDate(page, HOME_DATE);
         const mod = await rules();
-        const today = mod.utcDateKey();
-        const plan = mod.dailyPlan(today);
+        const plan = mod.dailyPlan(HOME_DATE);
         const time = plan.find((challenge) => challenge.id === 'time');
         const color = plan.find((challenge) => challenge.id === 'color');
 
-        await page.waitForSelector('.ds-primary');
         await startToday(page);
         // 1: time
         await page.click('.ds-time-btn');
@@ -190,6 +210,59 @@ module.exports = {
         await nextChallenge(page);
         await page.waitForSelector('.ds-done', { timeout: 4000 });
         await wait(350);
+      },
+    },
+    {
+      name: '6-angle',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await pinDate(page, '2027-01-02');
+        await startToday(page);
+        await page.waitForSelector('.ds-angle-range', { timeout: 5000 });
+        await setRange(page, '.ds-angle-range', 120);
+        await wait(220);
+      },
+    },
+    {
+      name: '7-length',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await pinDate(page, '2027-01-03');
+        await startToday(page);
+        await page.waitForSelector('.ds-length-range', { timeout: 5000 });
+        await setRange(page, '.ds-length-range', 680);
+        await wait(220);
+      },
+    },
+    {
+      name: '8-pattern',
+      scheme: 'light',
+      locale: 'en-US',
+      before: async (page) => {
+        await pinDate(page, '2027-01-04');
+        const mod = await rules();
+        const sequence = mod.dailyPlan('2027-01-04')[0].sequence;
+        await startToday(page);
+        await page.waitForSelector('.ds-stage .ds-primary');
+        await page.click('.ds-stage .ds-primary');
+        await page.waitForFunction(() => document.querySelectorAll('button.ds-pad').length === 4, { timeout: 6000 });
+        await page.click(`.ds-pad.pad-${sequence[0]}`);
+        await wait(200);
+      },
+    },
+    {
+      name: '9-reaction',
+      scheme: 'dark',
+      locale: 'en-US',
+      before: async (page) => {
+        await pinDate(page, '2027-01-05');
+        await startToday(page);
+        await page.waitForSelector('.ds-reaction-start');
+        await page.click('.ds-reaction-start');
+        await page.waitForSelector('.ds-reaction-btn', { timeout: 5000 });
+        await wait(120);
       },
     },
   ],

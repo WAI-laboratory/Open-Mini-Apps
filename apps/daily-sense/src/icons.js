@@ -32,6 +32,25 @@ const SHAPES = {
     ['circle', { cx: 12, cy: 16.5, r: 1.4, fill: 'currentColor', stroke: 'none' }],
     ['circle', { cx: 16.5, cy: 16.5, r: 1.4, fill: 'currentColor', stroke: 'none' }],
   ],
+  angle: [
+    ['path', { d: 'M4 19h16' }],
+    ['path', { d: 'M4 19 16.5 7.5' }],
+    ['path', { d: 'M11.5 19a7.5 7.5 0 0 0-1.7-4.7' }],
+  ],
+  length: [
+    ['path', { d: 'M4 12h16' }],
+    ['path', { d: 'M4 8v8M20 8v8' }],
+    ['path', { d: 'M8 10v4M12 10v4M16 10v4' }],
+  ],
+  pattern: [
+    ['rect', { x: 3, y: 3, width: 7, height: 7, rx: 2 }],
+    ['rect', { x: 14, y: 3, width: 7, height: 7, rx: 2 }],
+    ['rect', { x: 3, y: 14, width: 7, height: 7, rx: 2 }],
+    ['rect', { x: 14, y: 14, width: 7, height: 7, rx: 2 }],
+  ],
+  reaction: [
+    ['path', { d: 'M13 2 5 13h5l-1 9 8-11h-5l1-9z' }],
+  ],
 };
 
 export function challengeIcon(id, { size = 18 } = {}) {

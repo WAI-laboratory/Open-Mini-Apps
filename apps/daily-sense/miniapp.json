@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.dailysense",
   "slug": "daily-sense",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "name": {
     "en": "Daily Sense",
     "ko": "데일리 센스",
@@ -43,17 +43,17 @@
     "ar": "لعبة معايرة يومية صغيرة لأي شخص يحب استراحة سريعة للدماغ. يجلب كل يوم من أيام UTC نفس التحديات الثلاثة المصنفة: إيقاف ساعة مخفية على الهدف، أو تقسيم الشريط إلى نصفين بالضبط، أو إعادة بناء لون من الذاكرة، أو تقدير وميض النقاط. يسجل كل تحدٍ علامة من 100 بإجمالي يومي من 300، مع خط وبطاقة نتائج على شكل Wordle للمشاركة وتذكير يومي يمكنك تشغيله. كل شيء يعمل دون اتصال بالإنترنت على هذا الجهاز بدون حساب أو ضغط مؤقت أو إعلانات."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "Four new challenges join the rotation: remember the angle, remember the length, repeat the pattern and catch the flash. Each day still brings three of eight seeded challenges.",
+    "ko": "네 가지 새 도전이 로테이션에 합류했어요. 각도 기억하기, 길이 기억하기, 순서 기억하기, 반응 속도입니다. 매일 여덟 종목 중 세 가지가 주어져요.",
+    "ja": "角度を覚える、長さを覚える、順番を覚える、反射神経の 4 つの新しい課題が加わりました。毎日 8 種類の中から 3 つが出題されます。",
+    "zh-Hans": "新增四个挑战：记住角度、记住长度、重复顺序和捕捉闪光。每天仍从八种挑战中轮换三种。",
+    "zh-Hant": "新增四項挑戰：記住角度、記住長度、重複順序和捕捉閃光。每天仍從八種挑戰中輪換三種。",
+    "fr": "Quatre nouveaux défis rejoignent la rotation : mémoriser l'angle, mémoriser la longueur, répéter le motif et attraper l'éclair. Chaque jour propose toujours trois défis sur huit.",
+    "es": "Cuatro desafíos nuevos se suman a la rotación: recuerda el ángulo, recuerda la longitud, repite el patrón y atrapa el destello. Cada día sigue trayendo tres de ocho desafíos.",
+    "pt-BR": "Quatro novos desafios entram na rotação: lembre o ângulo, lembre o comprimento, repita o padrão e pegue o clarão. Cada dia continua trazendo três de oito desafios.",
+    "ru": "В ротацию добавлены четыре задания: запомните угол, запомните длину, повторите узор и поймайте вспышку. Каждый день по-прежнему даёт три задания из восьми.",
+    "nl": "Vier nieuwe uitdagingen in de roulatie: onthoud de hoek, onthoud de lengte, herhaal het patroon en vang de flits. Elke dag geeft nog steeds drie van de acht uitdagingen.",
+    "ar": "أربعة تحديات جديدة انضمت إلى الدورة: تذكر الزاوية، تذكر الطول، كرر النمط، والتقط الوميض. لا يزال كل يوم يقدم ثلاثة من أصل ثمانية تحديات."
   },
   "category": "games",
   "tags": [

@@ -6,9 +6,19 @@
  * builds the same day without a server.
  */
 
-export const CHALLENGE_IDS = ['time', 'half', 'color', 'count'];
+export const CHALLENGE_IDS = ['time', 'half', 'color', 'count', 'angle', 'length', 'pattern', 'reaction'];
 export const CHALLENGES_PER_DAY = 3;
-export const CHALLENGE_EMOJI = { time: '⏱️', half: '📏', color: '🎨', count: '🔵' };
+export const CHALLENGE_EMOJI = {
+  time: '⏱️',
+  half: '📏',
+  color: '🎨',
+  count: '🔵',
+  angle: '📐',
+  length: '🧵',
+  pattern: '🧩',
+  reaction: '⚡',
+};
+export const PATTERN_PADS = 4;
 export const MAX_TOTAL = 100 * CHALLENGES_PER_DAY;
 
 const DATE_KEY = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -113,6 +123,33 @@ function paramsFor(id, rng) {
       });
       return { actual, dots, cols, rows };
     }
+    case 'angle': {
+      const targetDeg = 20 + Math.floor(rng() * 141);
+      let startDeg = 15 + Math.floor(rng() * 151);
+      if (startDeg === targetDeg) startDeg = targetDeg + 30 <= 165 ? targetDeg + 30 : targetDeg - 30;
+      return { targetDeg, startDeg };
+    }
+    case 'length': {
+      const target = Number((0.25 + rng() * 0.5).toFixed(4));
+      const start = Number((0.2 + rng() * 0.6).toFixed(4));
+      return { target, start };
+    }
+    case 'pattern': {
+      const size = 4 + Math.floor(rng() * 3);
+      const sequence = [];
+      for (let i = 0; i < size; i += 1) {
+        let pad = Math.floor(rng() * PATTERN_PADS);
+        if (i > 0 && pad === sequence[i - 1]) {
+          pad = (pad + 1 + Math.floor(rng() * (PATTERN_PADS - 1))) % PATTERN_PADS;
+        }
+        sequence.push(pad);
+      }
+      return { sequence, pads: PATTERN_PADS };
+    }
+    case 'reaction': {
+      const delayMs = 1000 + Math.floor(rng() * 5) * 400;
+      return { delayMs };
+    }
     default:
       throw new Error(`Unknown challenge: ${id}`);
   }
@@ -190,6 +227,40 @@ export function colorScore(a, b) {
 export function countScore(guess, actual) {
   if (!(actual > 0) || !Number.isFinite(guess)) return 0;
   return clampScore(100 * (1 - Math.abs(guess - actual) / (actual * 0.35)));
+}
+
+/** Remember the angle: being off by 45° scores zero. */
+export function angleScore(guessDeg, targetDeg) {
+  if (!Number.isFinite(guessDeg) || !Number.isFinite(targetDeg)) return 0;
+  return clampScore(100 * (1 - Math.abs(guessDeg - targetDeg) / 45));
+}
+
+/** Remember the length: being off by 15% of the bar scores zero. */
+export function lengthScore(guess, target) {
+  if (!Number.isFinite(guess) || !Number.isFinite(target)) return 0;
+  return clampScore(100 * (1 - Math.abs(guess - target) / 0.15));
+}
+
+/** Repeat the pattern: how many pads matched in their position. */
+export function patternMatches(input, sequence) {
+  if (!Array.isArray(input) || !Array.isArray(sequence) || sequence.length === 0) return 0;
+  let matches = 0;
+  for (let i = 0; i < sequence.length; i += 1) {
+    if (input[i] === sequence[i]) matches += 1;
+  }
+  return matches;
+}
+
+export function patternScore(input, sequence) {
+  if (!Array.isArray(input) || !Array.isArray(sequence) || sequence.length === 0) return 0;
+  return clampScore((100 * patternMatches(input, sequence)) / sequence.length);
+}
+
+/** Catch the flash: 250 ms or faster is 100, 800 ms or slower is zero. */
+export function reactionScore(elapsedMs) {
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 0) return 0;
+  if (elapsedMs <= 250) return 100;
+  return clampScore(100 * (1 - (elapsedMs - 250) / 550));
 }
 
 export const TIERS = [
