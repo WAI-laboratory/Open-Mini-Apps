@@ -6,9 +6,9 @@ export const STRINGS = {
     "place": "After Rain",
     "seedLine": "Street: {seed}",
     "hint": "Drag to look around · the street never ends",
-    "pause": "Pause",
-    "walk": "Walk",
-    "fresh": "New street",
+    "pause": "Pause walk",
+    "walk": "Resume walk",
+    "fresh": "Start new street",
     "canvasLabel": "An endless neon-lit street at night, drawn live from code"
   },
   "ko": {
@@ -17,9 +17,9 @@ export const STRINGS = {
     "place": "비 온 뒤 밤거리",
     "seedLine": "거리: {seed}",
     "hint": "드래그로 둘러보기 · 거리는 끝없이 이어져요",
-    "pause": "멈추기",
-    "walk": "걷기",
-    "fresh": "새 거리",
+    "pause": "산책 멈추기",
+    "walk": "산책 시작하기",
+    "fresh": "새 거리 시작하기",
     "canvasLabel": "코드로 실시간에 그려지는 끝없는 네온 밤거리"
   },
   "ja": {
@@ -28,9 +28,9 @@ export const STRINGS = {
     "place": "雨上がり",
     "seedLine": "通り: {seed}",
     "hint": "ドラッグして周囲を見回します · 道は終わりがありません",
-    "pause": "一時停止",
-    "walk": "歩く",
-    "fresh": "新しい通り",
+    "pause": "散歩を止める",
+    "walk": "散歩を始める",
+    "fresh": "通りを変える",
     "canvasLabel": "コードからライブで描画された、ネオンが輝く夜の街路"
   },
   "zh-Hans": {
@@ -39,9 +39,9 @@ export const STRINGS = {
     "place": "雨后",
     "seedLine": "街道：{seed}",
     "hint": "拖动环顾四周·街道永无止境",
-    "pause": "暂停",
-    "walk": "步行",
-    "fresh": "新街道",
+    "pause": "暂停散步",
+    "walk": "开始散步",
+    "fresh": "开启新街道",
     "canvasLabel": "夜晚无尽的霓虹灯街道，由代码实时绘制"
   },
   "zh-Hant": {
@@ -50,9 +50,9 @@ export const STRINGS = {
     "place": "雨後",
     "seedLine": "街道：{seed}",
     "hint": "拖曳環顧四周·街道永無止境",
-    "pause": "暫停",
-    "walk": "步行",
-    "fresh": "新街道",
+    "pause": "暫停散步",
+    "walk": "開始散步",
+    "fresh": "開啟新街道",
     "canvasLabel": "夜晚無盡的霓虹燈街道，由程式碼即時繪製"
   },
   "fr": {
@@ -61,9 +61,9 @@ export const STRINGS = {
     "place": "Après la pluie",
     "seedLine": "Rue : {seed}",
     "hint": "faites glisser pour regarder autour de vous · la rue ne finit jamais",
-    "pause": "Pause",
-    "walk": "Marcher",
-    "fresh": "Nouvelle rue",
+    "pause": "Arrêter la marche",
+    "walk": "Reprendre la marche",
+    "fresh": "Changer de rue",
     "canvasLabel": "Une rue sans fin éclairée au néon la nuit, dessinée en direct à partir du code"
   },
   "es": {
@@ -72,9 +72,9 @@ export const STRINGS = {
     "place": "Después de la lluvia",
     "seedLine": "Calle: {seed}",
     "hint": "Arrastra para mirar alrededor · la calle nunca termina",
-    "pause": "Pausa",
-    "walk": "Caminar",
-    "fresh": "Nueva calle",
+    "pause": "Pausar caminata",
+    "walk": "Reanudar caminata",
+    "fresh": "Cambiar de calle",
     "canvasLabel": "una interminable calle nocturna iluminada con luces de neón, dibujada en vivo a partir de un código"
   },
   "pt-BR": {
@@ -83,9 +83,9 @@ export const STRINGS = {
     "place": "Depois da Chuva",
     "seedLine": "Rua: {seed}",
     "hint": "Arraste para olhar ao redor · a rua nunca acaba",
-    "pause": "Pausa",
-    "walk": "Caminhar",
-    "fresh": "Nova rua",
+    "pause": "Pausar caminhada",
+    "walk": "Retomar caminhada",
+    "fresh": "Trocar de rua",
     "canvasLabel": "Uma interminável rua iluminada por neon à noite, extraída ao vivo do código"
   },
   "ru": {
@@ -94,9 +94,9 @@ export const STRINGS = {
     "place": "После дождя",
     "seedLine": "Улица: {seed}",
     "hint": "перетащите, чтобы осмотреться · улица никогда не кончается",
-    "pause": "Пауза",
-    "walk": "Ходьба",
-    "fresh": "Новая улица",
+    "pause": "Остановить прогулку",
+    "walk": "Продолжить прогулку",
+    "fresh": "Сменить улицу",
     "canvasLabel": "бесконечная освещенная неоном улица ночью, нарисованная вживую из кода"
   },
   "nl": {
@@ -105,9 +105,9 @@ export const STRINGS = {
     "place": "Na regen",
     "seedLine": "Straat: {seed}",
     "hint": "Sleep om rond te kijken · de straat houdt nooit op",
-    "pause": "Pauze",
-    "walk": "Lopen",
-    "fresh": "Nieuwe straat",
+    "pause": "Wandeling pauzeren",
+    "walk": "Wandeling hervatten",
+    "fresh": "Straat wisselen",
     "canvasLabel": "Een eindeloze neonverlichte straat 's nachts, live getekend vanuit code"
   },
   "ar": {
@@ -116,9 +116,9 @@ export const STRINGS = {
     "place": "بعد المطر",
     "seedLine": "الشارع: {seed}",
     "hint": "اسحب لتنظر حولك · الشارع لا ينتهي أبدًا",
-    "pause": "إيقاف مؤقت",
-    "walk": "المشي",
-    "fresh": "الشارع الجديد",
+    "pause": "أوقف المشي",
+    "walk": "تابع المشي",
+    "fresh": "غيّر الشارع",
     "canvasLabel": "شارع لا نهاية له مضاء بالنيون ليلاً، مرسوم مباشرة من الكود"
   }
 };

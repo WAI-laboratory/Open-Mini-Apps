@@ -66,7 +66,7 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-export function createNightRenderer(canvas) {
+export function create2dRenderer(canvas) {
   const ctx = canvas.getContext('2d');
   let width = 0;
   let height = 0;
@@ -735,5 +735,8 @@ export function createNightRenderer(canvas) {
     drawRain(live);
   }
 
-  return { render };
+  return { kind: 'canvas2d', render };
 }
+
+/** Backwards-compatible alias for the legacy 2D renderer. */
+export const createNightRenderer = create2dRenderer;

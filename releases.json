@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 68,
-    "contentSha256": "7e3da3bd2c4ba9596221b0687cf8204877e7b40ba8e4d5461233fd0237319cb7"
+    "sequence": 69,
+    "contentSha256": "1ec3c2b5a65b13cf40a8cdc6db26d46ac08c729b1f156c620742486f11af2c28"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -10354,6 +10354,66 @@
             "strings.js": "090038f42e0fdd0696860948e5accbc8da446e47797a782b5c0e16221f6cf1e2"
           },
           "icon": "apps/com.sobabear.nightstreet/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.1.3",
+          "publishedAt": "2027-01-01T07:06:11.047Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.nightstreet",
+            "version": "1.1.3",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "A cinematic WebGL2 renderer: bloom, street fog, wet-road puddle reflections with roughness, lamp light cones, rain ripples, richer neon flicker, overhead wires, AC units and fire escapes. New camera bob and inertia, plus a compact HUD that hides while you walk. Devices without WebGL2 keep the classic 2D renderer.",
+            "ko": "시네마틱 WebGL2 렌더러를 적용했습니다. 블룸, 거리 안개, 웅덩이·러프니스 기반 젖은 노면 반사, 가로등 빛 원뿔, 빗방울 파문, 다채로운 네온 flicker, 전선·에어컨 실외기·외부 계단을 추가했습니다. 카메라 보브와 관성, 걷는 동안 자동으로 숨는 작은 HUD도 새로워졌습니다. WebGL2를 쓸 수 없는 기기에서는 기존 2D 렌더러로 자동 전환됩니다.",
+            "ja": "シネマティックな WebGL2 レンダラーを導入しました。ブルーム、街の霧、水たまりマスクとラフネスによる濡れた路面の反射、街灯の光の円錐、雨粒の波紋、多彩なネオンのちらつき、電線・エアコン室外機・外階段を追加。カメラの上下動と慣性、歩行中に自動で隠れる小型 HUD も新しくなりました。WebGL2 が使えない端末では従来の 2D レンダラーに自動で切り替わります。",
+            "zh-Hans": "全新电影感 WebGL2 渲染器：泛光、街道雾效、基于水洼遮罩与粗糙度的湿路面反射、路灯光锥、雨滴涟漪、更丰富的霓虹闪烁，以及电线、空调外机和室外楼梯。新增镜头起伏与惯性，以及行走时自动隐藏的紧凑 HUD。无法使用 WebGL2 的设备会自动回退到经典 2D 渲染器。",
+            "zh-Hant": "全新電影感 WebGL2 渲染器：泛光、街道霧效、以水窪遮罩與粗糙度呈現的濕路面反射、路燈光錐、雨滴漣漪、更豐富的霓虹閃爍，以及電線、空調室外機與室外樓梯。新增鏡頭起伏與慣性，以及行走時自動隱藏的精簡 HUD。無法使用 WebGL2 的裝置會自動退回經典 2D 渲染器。",
+            "fr": "Un rendu WebGL2 cinématographique : bloom, brume de rue, reflets sur chaussée mouillée (masque de flaques et rugosité), cônes de lumière des lampadaires, ondulations de pluie, clignotements néon variés, câbles aériens, climatiseurs et escaliers extérieurs. Nouveau balancement de caméra avec inertie et HUD compact qui s'efface pendant la marche. Les appareils sans WebGL2 conservent le rendu 2D classique.",
+            "es": "Un renderizador WebGL2 cinematográfico: bloom, niebla callejera, reflejos en asfalto mojado con máscara de charcos y rugosidad, conos de luz de farolas, ondas de lluvia, parpadeo neón variado, cables aéreos, aires acondicionados y escaleras exteriores. Nuevo balanceo de cámara con inercia y un HUD compacto que se oculta al caminar. Los dispositivos sin WebGL2 conservan el renderizador 2D clásico.",
+            "pt-BR": "Um renderizador WebGL2 cinematográfico: bloom, névoa de rua, reflexos no asfalto molhado com máscara de poças e rugosidade, cones de luz dos postes, ondulações de chuva, cintilação neon variada, fios aéreos, ar-condicionados e escadas externas. Novo balanço de câmera com inércia e HUD compacto que se esconde ao caminhar. Aparelhos sem WebGL2 mantêm o renderizador 2D clássico.",
+            "ru": "Кинематографичный рендерер WebGL2: bloom, уличный туман, отражения на мокром асфальте с маской луж и шероховатостью, световые конусы фонарей, круги от дождя, разнообразное мерцание неона, воздушные провода, кондиционеры и наружные лестницы. Добавлены покачивание камеры с инерцией и компактный HUD, скрывающийся при ходьбе. На устройствах без WebGL2 остаётся классический 2D-рендерер.",
+            "nl": "Een cinematische WebGL2-renderer: bloom, straatmist, reflecties op nat asfalt met plasmasker en ruwheid, lichtkegels van lantaarnpalen, regenrimpels, gevarieerd neonknipperen, bovengrondse kabels, airco's en buitentrappen. Nieuwe camerabeweging met traagheid en een compacte HUD die verbergt tijdens het lopen. Toestellen zonder WebGL2 houden de klassieke 2D-renderer.",
+            "ar": "مُصيّر WebGL2 سينمائي: توهج Bloom، ضباب الشارع، انعكاسات على الأسفلت المبلل بقناع للبِرَك وخشونة، أقماع ضوء المصابيح، تموجات المطر، وميض نيون متنوع، أسلاك هوائية، مكيفات خارجية وأدراج خارجية. حركة كاميرا جديدة بقصور ذاتي وواجهة HUD مدمجة تختفي أثناء المشي. الأجهزة التي لا تدعم WebGL2 تحتفظ بمُصيّر 2D الكلاسيكي."
+          },
+          "screenshots": [
+            "apps/com.sobabear.nightstreet/1.1.3/screenshots/1-after-rain.webp",
+            "apps/com.sobabear.nightstreet/1.1.3/screenshots/2-neon-look.webp",
+            "apps/com.sobabear.nightstreet/1.1.3/screenshots/3-harbor-ko.webp",
+            "apps/com.sobabear.nightstreet/1.1.3/screenshots/4-puddle-mirror.webp"
+          ],
+          "package": {
+            "size": 61745,
+            "sha256": "ca23ae72ca31f9a43d88125acb7b94792d2fa4db3f21993d81a64b287b8f6441",
+            "unpackedSize": 205174,
+            "files": 17
+          },
+          "fileHashes": {
+            "app.css": "1c9774da967d3be392a7222caf97d0c0238595a61484f5c3f4b55d9246c45ca6",
+            "app.js": "859da24dfcce32050d0fe052ff930e2c44768529bcb9ee90abe865ec3d9a16f5",
+            "camera.js": "d210c6930685f8453d1eaed08f7fb1fbbb21876d792938cc1ae81f5a6a06e9f8",
+            "gl-shaders.js": "7217b1abc095023d48980f7f08f05456981f934181aa735ac4b854aeb99283d5",
+            "gl-util.js": "5883eb27ec5feb9f9eb19d64f7f74e444912f77c8787ef90b03bc0132dfd061c",
+            "icon.svg": "19ce32bc5bff18616291a4d67ea0f3f82da81bc25c4a2ee57a9720b5a29ce122",
+            "index.html": "c23d9298642df508e374076acd5ba4307d4b41d4268accf16c22becc24a54f5a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "lighting.js": "d551e9763e2dc5ff932c3af1a8364944375b0588bca0c4e4ab338049c692ded4",
+            "miniapp.json": "93fac11d51b708f1ab361e91dbbcf73fe70d169fa08b4d5d70a6fae45f795bf4",
+            "render-gl.js": "08043c69f0d8b5c9cec4752257cfb2404a38b253c3e72428478e01a9db15cb45",
+            "render.js": "69eff9b77be21eb3959d6da6f474033501bd1f7992a1a93c364b5299add06350",
+            "sign-atlas.js": "0925d7ded4902a80ef1dbad7e40438a60b768ec100dc2d48567c7c76a34a65ab",
+            "street.js": "2f193376b59093f137c1370fa672d62cc6dbf38d178071cd7b5551e79e099939",
+            "strings.js": "d0f03a5db86c2b066aecbd574be01ee3d696af6e9c287149c1da3dafb761de0e"
+          },
+          "icon": "apps/com.sobabear.nightstreet/1.1.3/web/icon.svg"
         }
       ]
     },

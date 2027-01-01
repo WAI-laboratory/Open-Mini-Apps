@@ -32,6 +32,27 @@ import {
   viewMetrics,
   windowRect,
 } from '../../apps/night-street/src/street.js';
+import {
+  FLICKER_TYPES,
+  createPuddleField,
+  flickerLevel,
+  makeFlicker,
+  moodForSeed,
+  nextRenderScale,
+  pickFlickerType,
+  puddleCoverage,
+  recoverRenderScale,
+} from '../../apps/night-street/src/lighting.js';
+import {
+  advanceCamera,
+  beginCameraDrag,
+  createWalkCamera,
+  dragCamera,
+  endCameraDrag,
+  nudgeCamera,
+  setCameraYaw,
+} from '../../apps/night-street/src/camera.js';
+import { STRINGS } from '../../apps/night-street/src/strings.js';
 
 describe('Night Street generation', () => {
   test('seeds normalize and fall back to rain', () => {
@@ -245,5 +266,304 @@ describe('Night Street rain and colour helpers', () => {
     expect(shadeHex('#808080', 2)).toBe('#ffffff');
     expect(rgba('#336699', 0.5)).toBe('rgba(51,102,153,0.500)');
     expect(ROAD_HALF).toBeLessThan(STREET_HALF);
+  });
+});
+
+describe('Night Street WebGL extensions', () => {
+  test('every seed has a cohesive palette with valid neon leads', () => {
+    const hex = /^#[0-9a-f]{6}$/i;
+    const primaries = new Set<string>();
+    const fogs = new Set<string>();
+    for (const seed of SEEDS) {
+      const mood = moodForSeed(seed);
+      expect(mood).toEqual(moodForSeed(seed));
+      for (const key of ['skyTop', 'skyMid', 'horizon', 'glow', 'fog', 'primary', 'secondary'] as const) {
+        expect(mood[key]).toMatch(hex);
+      }
+      expect(NEON_COLORS).toContain(mood.primary);
+      expect(NEON_COLORS).toContain(mood.secondary);
+      expect(mood.fogDensity).toBeGreaterThan(0.008);
+      expect(mood.fogDensity).toBeLessThan(0.03);
+      primaries.add(mood.primary);
+      fogs.add(mood.fog);
+    }
+    expect(primaries.size).toBeGreaterThanOrEqual(3);
+    expect(fogs.size).toBeGreaterThanOrEqual(3);
+    expect(moodForSeed('custom-street')).toEqual(moodForSeed('custom-street'));
+  });
+
+  test('chunks add deterministic wires, utility poles, AC units, stairs and pipes', () => {
+    let wires = 0;
+    let poles = 0;
+    let acUnits = 0;
+    let stairs = 0;
+    let pipes = 0;
+    for (const seed of ['rain', 'harbor', 'neon']) {
+      for (let index = -2; index < 24; index += 1) {
+        const chunk = generateChunk(seed, index);
+        expect(chunk).toEqual(generateChunk(seed, index));
+        expect(Array.isArray(chunk.wires)).toBe(true);
+        expect(chunk.wires.length).toBeGreaterThanOrEqual(2);
+        expect(chunk.wires.length).toBeLessThanOrEqual(5);
+        for (const wire of chunk.wires) {
+          expect(wire.z).toBeGreaterThan(index * CHUNK);
+          expect(wire.z).toBeLessThan((index + 1) * CHUNK);
+          expect(wire.yLeft).toBeGreaterThan(4.6);
+          expect(wire.yRight).toBeLessThan(9.5);
+          expect(wire.sag).toBeGreaterThan(0.2);
+          expect(wire.sag).toBeLessThan(0.9);
+          wires += 1;
+        }
+        if (chunk.utilityPole) {
+          poles += 1;
+          expect([-1, 1]).toContain(chunk.utilityPole.side);
+          expect(chunk.utilityPole.z).toBeGreaterThan(index * CHUNK);
+          expect(chunk.utilityPole.z).toBeLessThan((index + 1) * CHUNK);
+          expect(chunk.utilityPole.height).toBeGreaterThan(7);
+        }
+        for (const spec of [chunk.left, chunk.right]) {
+          expect(spec.acUnits.length).toBeLessThanOrEqual(3);
+          acUnits += spec.acUnits.length;
+          for (const unit of spec.acUnits) {
+            expect(unit.z).toBeGreaterThan(spec.z0);
+            expect(unit.z).toBeLessThan(spec.z1);
+            expect(unit.y).toBeGreaterThan(3.1);
+            expect(unit.y).toBeLessThan(spec.height);
+          }
+          if (spec.stairs) {
+            stairs += 1;
+            expect(spec.stairs.z0).toBeGreaterThan(spec.z0);
+            expect(spec.stairs.z1).toBeLessThan(spec.z1);
+            expect(spec.stairs.y).toBeGreaterThan(3.2);
+          }
+          if (spec.pipe) {
+            pipes += 1;
+            expect(spec.pipe.z).toBeGreaterThanOrEqual(spec.z0);
+            expect(spec.pipe.z).toBeLessThanOrEqual(spec.z1);
+            expect(spec.pipe.y0).toBeLessThan(0.6);
+            expect(spec.pipe.y1).toBeGreaterThan(3);
+          }
+        }
+        for (const side of [chunk.left, chunk.right]) {
+          for (const sign of side.signs) {
+            expect(FLICKER_TYPES).toContain(sign.flicker.type);
+            expect(sign.flicker.phase).toBeGreaterThanOrEqual(0);
+            expect(sign.flicker.phase).toBeLessThan(Math.PI * 2);
+            expect(typeof sign.blade).toBe('boolean');
+          }
+        }
+      }
+    }
+    expect(wires).toBeGreaterThan(120);
+    expect(poles).toBeGreaterThan(10);
+    expect(acUnits).toBeGreaterThan(40);
+    expect(stairs).toBeGreaterThan(15);
+    expect(pipes).toBeGreaterThan(25);
+  });
+
+  test('sign flicker profiles vary across a street', () => {
+    const seen = new Set<string>();
+    for (let index = 0; index < 120; index += 1) {
+      const chunk = generateChunk('rain', index);
+      for (const spec of [chunk.left, chunk.right]) {
+        for (const sign of spec.signs) seen.add(sign.flicker.type);
+      }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(4);
+    expect(seen.has('steady')).toBe(true);
+    const sampled = new Set<string>();
+    const rng = mulberry32(42);
+    for (let i = 0; i < 240; i += 1) sampled.add(pickFlickerType(rng));
+    expect([...sampled].sort()).toEqual([...FLICKER_TYPES].sort());
+  });
+
+  test('flicker levels are bounded, deterministic and distinct per profile', () => {
+    const profiles = FLICKER_TYPES.map((type, index) => ({
+      type,
+      phase: index * 0.7,
+      seed: 100 + index * 17,
+      speed: 0.8 + index * 0.05,
+    }));
+    for (const profile of profiles) {
+      let min = Infinity;
+      let max = -Infinity;
+      let calmMin = Infinity;
+      let calmMax = -Infinity;
+      let previous = flickerLevel(profile, 0, false);
+      let maxStep = 0;
+      for (let i = 0; i < 600; i += 1) {
+        const t = i * 0.02;
+        const value = flickerLevel(profile, t, false);
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(1);
+        expect(value).toBe(flickerLevel(profile, t, false));
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+        maxStep = Math.max(maxStep, Math.abs(value - previous));
+        previous = value;
+        const calm = flickerLevel(profile, t, true);
+        expect(calm).toBeGreaterThan(0.55);
+        expect(calm).toBeLessThanOrEqual(1);
+        calmMin = Math.min(calmMin, calm);
+        calmMax = Math.max(calmMax, calm);
+      }
+      if (profile.type === 'steady') {
+        expect(max - min).toBeLessThan(0.25);
+      }
+      if (profile.type === 'breathe' || profile.type === 'pulse') {
+        expect(max - min).toBeGreaterThan(0.15);
+      }
+      if (profile.type === 'buzz') {
+        expect(maxStep).toBeGreaterThan(0.08);
+      }
+      if (profile.type === 'dying') {
+        expect(min).toBeLessThan(0.25);
+        expect(max).toBeGreaterThan(0.8);
+      }
+      if (profile.type === 'stutter') {
+        expect(min).toBeLessThan(0.45);
+        expect(max).toBeGreaterThan(0.8);
+      }
+      expect(calmMax - calmMin).toBeLessThanOrEqual((max - min) + 0.001);
+    }
+    const profile = profiles[0];
+    const rng = mulberry32(9);
+    expect(makeFlicker(rng)).toEqual(makeFlicker(mulberry32(9)));
+  });
+
+  test('quality governor drops faster on very slow frames and caps at 0.67', () => {
+    expect(nextRenderScale(1, 12)).toBe(1);
+    expect(nextRenderScale(1, 20)).toBeCloseTo(0.94, 5);
+    expect(nextRenderScale(1, 28)).toBeCloseTo(0.88, 5);
+    expect(nextRenderScale(1, 60)).toBeCloseTo(0.8, 5);
+    expect(nextRenderScale(0.72, 60)).toBeCloseTo(0.67, 5);
+    expect(nextRenderScale(0.67, 200)).toBe(0.67);
+    expect(nextRenderScale(0.84, 18.5)).toBe(0.84);
+    expect(recoverRenderScale(0.67, 10)).toBeCloseTo(0.72, 5);
+    expect(recoverRenderScale(0.97, 10)).toBe(1);
+    expect(recoverRenderScale(0.8, 16)).toBe(0.8);
+    expect(recoverRenderScale(1, 8)).toBe(1);
+  });
+
+  test('puddle fields are seamless-seeded, varied and cover a sensible area', () => {
+    const field = createPuddleField('rain', 48);
+    const same = createPuddleField('  RAIN ', 48);
+    const other = createPuddleField('harbor', 48);
+    expect(field.size).toBe(48);
+    expect(field.data.length).toBe(48 * 48 * 4);
+    expect(Array.from(field.data)).toEqual(Array.from(same.data));
+    expect(Array.from(field.data)).not.toEqual(Array.from(other.data));
+
+    const coverage = puddleCoverage(field, 0.56);
+    expect(coverage).toBeGreaterThan(0.12);
+    expect(coverage).toBeLessThan(0.56);
+
+    let roughSum = 0;
+    let roughSq = 0;
+    let normalDeviation = 0;
+    const pixels = 48 * 48;
+    for (let i = 0; i < field.data.length; i += 4) {
+      roughSum += field.data[i + 1];
+      roughSq += field.data[i + 1] * field.data[i + 1];
+      normalDeviation += Math.abs(field.data[i + 2] - 128) + Math.abs(field.data[i + 3] - 128);
+    }
+    const mean = roughSum / pixels;
+    const variance = roughSq / pixels - mean * mean;
+    expect(Math.sqrt(variance)).toBeGreaterThan(8);
+    expect(normalDeviation / pixels).toBeGreaterThan(4);
+    expect(createPuddleField('rain', 96).size).toBe(96);
+  });
+});
+
+describe('Night Street walking camera', () => {
+  test('drag inertia carries the view after release, clamps and recenters', () => {
+    const state = createWalkCamera();
+    beginCameraDrag(state);
+    dragCamera(state, 60);
+    expect(state.yawTarget).toBeGreaterThan(0.2);
+    expect(state.yawTarget).toBeLessThanOrEqual(MAX_LOOK);
+    for (let i = 0; i < 4; i += 1) advanceCamera(state, 0.016, { dragging: true, walking: true });
+    const beforeRelease = state.yaw;
+    endCameraDrag(state);
+    advanceCamera(state, 0.016, { dragging: false, walking: true });
+    expect(state.yaw).toBeGreaterThan(beforeRelease);
+    expect(state.hold).toBeGreaterThan(1);
+    for (let i = 0; i < 360; i += 1) advanceCamera(state, 0.016, { dragging: false, walking: true });
+    expect(Math.abs(state.yawTarget)).toBeLessThan(0.05);
+    expect(Math.abs(state.yaw)).toBeLessThan(0.06);
+
+    const clamped = createWalkCamera();
+    beginCameraDrag(clamped);
+    dragCamera(clamped, 5000);
+    expect(clamped.yawTarget).toBe(MAX_LOOK);
+    dragCamera(clamped, -10000);
+    expect(clamped.yawTarget).toBe(-MAX_LOOK);
+  });
+
+  test('keyboard nudges add momentum and hold infinity keeps a view', () => {
+    const state = createWalkCamera();
+    nudgeCamera(state, 0.4);
+    expect(state.hold).toBeGreaterThan(1);
+    for (let i = 0; i < 30; i += 1) advanceCamera(state, 0.016, { dragging: false, walking: false });
+    expect(state.yaw).toBeGreaterThan(0.2);
+
+    const held = createWalkCamera();
+    setCameraYaw(held, 0.5, true);
+    for (let i = 0; i < 200; i += 1) advanceCamera(held, 0.016, { dragging: false, walking: false });
+    expect(held.yaw).toBeCloseTo(0.5, 2);
+    expect(held.yawTarget).toBeCloseTo(0.5, 5);
+  });
+
+  test('walking adds subtle head bob that fades when paused or reduced', () => {
+    const state = createWalkCamera();
+    for (let i = 0; i < 120; i += 1) advanceCamera(state, 0.016, { dragging: false, walking: true });
+    expect(state.bobAmp).toBeGreaterThan(0.85);
+    expect(Math.abs(state.bobY)).toBeGreaterThan(0.004);
+    expect(Math.abs(state.bobX)).toBeLessThan(0.02);
+    expect(Math.abs(state.bobY)).toBeLessThan(0.023);
+    expect(Math.abs(state.roll)).toBeLessThan(0.005);
+
+    for (let i = 0; i < 120; i += 1) advanceCamera(state, 0.016, { dragging: false, walking: false });
+    expect(state.bobAmp).toBeLessThan(0.02);
+    expect(Math.abs(state.bobY)).toBeLessThan(0.001);
+
+    const calm = createWalkCamera();
+    for (let i = 0; i < 120; i += 1) {
+      advanceCamera(calm, 0.016, { dragging: false, walking: true, reduceMotion: true });
+      expect(Math.abs(calm.bobX)).toBeLessThan(0.002);
+      expect(Math.abs(calm.bobY)).toBeLessThan(0.002);
+      expect(calm.roll).toBe(0);
+    }
+    expect(calm.bobAmp).toBeLessThan(0.01);
+  });
+
+  test('cameraAt stays backwards compatible and layers motion when supplied', () => {
+    const base = cameraAt(12, 0.2);
+    const bobbed = cameraAt(12, 0.2, { bobX: 0.02, bobY: -0.03, pitch: 0.01, roll: -0.004 });
+    expect(bobbed.x - base.x).toBeCloseTo(0.02, 6);
+    expect(bobbed.eye - base.eye).toBeCloseTo(-0.03, 6);
+    expect(bobbed.pitch).toBeCloseTo(0.01, 6);
+    expect(bobbed.roll).toBeCloseTo(-0.004, 6);
+    expect(base.pitch).toBe(0);
+    expect(base.roll).toBe(0);
+  });
+});
+
+describe('Night Street localization', () => {
+  test('all eleven locales keep the same keys and placeholders', () => {
+    const locales = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
+    expect(Object.keys(STRINGS).sort()).toEqual([...locales].sort());
+    const baseKeys = Object.keys((STRINGS as Record<string, Record<string, string>>).en).sort();
+    for (const locale of locales) {
+      const table = (STRINGS as Record<string, Record<string, string>>)[locale];
+      expect(Object.keys(table).sort()).toEqual(baseKeys);
+      for (const key of baseKeys) {
+        expect(typeof table[key]).toBe('string');
+        expect(table[key].length).toBeGreaterThan(0);
+        for (const placeholder of (STRINGS as Record<string, Record<string, string>>).en[key].match(/\{[a-zA-Z]+\}/g) || []) {
+          expect(table[key]).toContain(placeholder);
+        }
+      }
+    }
   });
 });

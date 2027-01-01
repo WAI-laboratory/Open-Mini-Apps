@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.nightstreet",
   "slug": "night-street",
-  "version": "1.0.1",
+  "version": "1.1.3",
   "name": {
     "en": "Night Street",
     "ko": "밤거리",
@@ -42,17 +42,17 @@
     "ar": "نزهة بطيئة من منظور الشخص الأول في شارع نيون لا نهاية له بعد المطر، مبنية بالكامل من الكود. يتم إنشاء كل كتلة يبلغ طولها 16 مترًا من البذور: واجهات المتاجر، والنوافذ المضاءة، واللافتات المتوهجة، ومصابيح الشوارع، وسلاسل الفوانيس، وآلات البيع، وممرات المشاة، والطريق الرطب مع مسحات ضوئية، والسيارات المارة، والرذاذ المتساقط. اسحب لتنظر حولك أثناء استمرار المشي، أو توقف مؤقتًا وقتما تشاء، أو قم بالتبديل إلى شارع جديد. لا توجد تنزيلات أو صور أو حسابات أو إعلانات أو شبكة؛ يتم رسم كل شيء مباشرة على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A cinematic WebGL2 renderer: bloom, street fog, wet-road puddle reflections with roughness, lamp light cones, rain ripples, richer neon flicker, overhead wires, AC units and fire escapes. New camera bob and inertia, plus a compact HUD that hides while you walk. Devices without WebGL2 keep the classic 2D renderer.",
+    "ko": "시네마틱 WebGL2 렌더러를 적용했습니다. 블룸, 거리 안개, 웅덩이·러프니스 기반 젖은 노면 반사, 가로등 빛 원뿔, 빗방울 파문, 다채로운 네온 flicker, 전선·에어컨 실외기·외부 계단을 추가했습니다. 카메라 보브와 관성, 걷는 동안 자동으로 숨는 작은 HUD도 새로워졌습니다. WebGL2를 쓸 수 없는 기기에서는 기존 2D 렌더러로 자동 전환됩니다.",
+    "ja": "シネマティックな WebGL2 レンダラーを導入しました。ブルーム、街の霧、水たまりマスクとラフネスによる濡れた路面の反射、街灯の光の円錐、雨粒の波紋、多彩なネオンのちらつき、電線・エアコン室外機・外階段を追加。カメラの上下動と慣性、歩行中に自動で隠れる小型 HUD も新しくなりました。WebGL2 が使えない端末では従来の 2D レンダラーに自動で切り替わります。",
+    "zh-Hans": "全新电影感 WebGL2 渲染器：泛光、街道雾效、基于水洼遮罩与粗糙度的湿路面反射、路灯光锥、雨滴涟漪、更丰富的霓虹闪烁，以及电线、空调外机和室外楼梯。新增镜头起伏与惯性，以及行走时自动隐藏的紧凑 HUD。无法使用 WebGL2 的设备会自动回退到经典 2D 渲染器。",
+    "zh-Hant": "全新電影感 WebGL2 渲染器：泛光、街道霧效、以水窪遮罩與粗糙度呈現的濕路面反射、路燈光錐、雨滴漣漪、更豐富的霓虹閃爍，以及電線、空調室外機與室外樓梯。新增鏡頭起伏與慣性，以及行走時自動隱藏的精簡 HUD。無法使用 WebGL2 的裝置會自動退回經典 2D 渲染器。",
+    "fr": "Un rendu WebGL2 cinématographique : bloom, brume de rue, reflets sur chaussée mouillée (masque de flaques et rugosité), cônes de lumière des lampadaires, ondulations de pluie, clignotements néon variés, câbles aériens, climatiseurs et escaliers extérieurs. Nouveau balancement de caméra avec inertie et HUD compact qui s'efface pendant la marche. Les appareils sans WebGL2 conservent le rendu 2D classique.",
+    "es": "Un renderizador WebGL2 cinematográfico: bloom, niebla callejera, reflejos en asfalto mojado con máscara de charcos y rugosidad, conos de luz de farolas, ondas de lluvia, parpadeo neón variado, cables aéreos, aires acondicionados y escaleras exteriores. Nuevo balanceo de cámara con inercia y un HUD compacto que se oculta al caminar. Los dispositivos sin WebGL2 conservan el renderizador 2D clásico.",
+    "pt-BR": "Um renderizador WebGL2 cinematográfico: bloom, névoa de rua, reflexos no asfalto molhado com máscara de poças e rugosidade, cones de luz dos postes, ondulações de chuva, cintilação neon variada, fios aéreos, ar-condicionados e escadas externas. Novo balanço de câmera com inércia e HUD compacto que se esconde ao caminhar. Aparelhos sem WebGL2 mantêm o renderizador 2D clássico.",
+    "ru": "Кинематографичный рендерер WebGL2: bloom, уличный туман, отражения на мокром асфальте с маской луж и шероховатостью, световые конусы фонарей, круги от дождя, разнообразное мерцание неона, воздушные провода, кондиционеры и наружные лестницы. Добавлены покачивание камеры с инерцией и компактный HUD, скрывающийся при ходьбе. На устройствах без WebGL2 остаётся классический 2D-рендерер.",
+    "nl": "Een cinematische WebGL2-renderer: bloom, straatmist, reflecties op nat asfalt met plasmasker en ruwheid, lichtkegels van lantaarnpalen, regenrimpels, gevarieerd neonknipperen, bovengrondse kabels, airco's en buitentrappen. Nieuwe camerabeweging met traagheid en een compacte HUD die verbergt tijdens het lopen. Toestellen zonder WebGL2 houden de klassieke 2D-renderer.",
+    "ar": "مُصيّر WebGL2 سينمائي: توهج Bloom، ضباب الشارع، انعكاسات على الأسفلت المبلل بقناع للبِرَك وخشونة، أقماع ضوء المصابيح، تموجات المطر، وميض نيون متنوع، أسلاك هوائية، مكيفات خارجية وأدراج خارجية. حركة كاميرا جديدة بقصور ذاتي وواجهة HUD مدمجة تختفي أثناء المشي. الأجهزة التي لا تدعم WebGL2 تحتفظ بمُصيّر 2D الكلاسيكي."
   },
   "category": "lifestyle",
   "tags": [
@@ -80,12 +80,13 @@
   "icon": {
     "symbol": "moon.stars.fill",
     "tint": "#3B2A7A",
-    "url": "apps/com.sobabear.nightstreet/1.0.1/web/icon.svg"
+    "url": "apps/com.sobabear.nightstreet/1.1.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.nightstreet/1.0.1/screenshots/1-after-rain.webp",
-    "apps/com.sobabear.nightstreet/1.0.1/screenshots/2-neon-look.webp",
-    "apps/com.sobabear.nightstreet/1.0.1/screenshots/3-harbor-ko.webp"
+    "apps/com.sobabear.nightstreet/1.1.3/screenshots/1-after-rain.webp",
+    "apps/com.sobabear.nightstreet/1.1.3/screenshots/2-neon-look.webp",
+    "apps/com.sobabear.nightstreet/1.1.3/screenshots/3-harbor-ko.webp",
+    "apps/com.sobabear.nightstreet/1.1.3/screenshots/4-puddle-mirror.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -111,13 +112,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-31T07:31:52.713Z",
+  "publishedAt": "2027-01-01T07:06:11.047Z",
   "package": {
-    "url": "apps/com.sobabear.nightstreet/1.0.1/package.zip",
-    "size": 26841,
-    "sha256": "dc3dffb8647e49a7ea5dfdc85df51b003939f9e91b5191c9efba3b13ce78ff6b",
-    "unpackedSize": 78459,
-    "files": 11
+    "url": "apps/com.sobabear.nightstreet/1.1.3/package.zip",
+    "size": 61745,
+    "sha256": "ca23ae72ca31f9a43d88125acb7b94792d2fa4db3f21993d81a64b287b8f6441",
+    "unpackedSize": 205174,
+    "files": 17
   },
-  "webUrl": "apps/com.sobabear.nightstreet/1.0.1/web/index.html"
+  "webUrl": "apps/com.sobabear.nightstreet/1.1.3/web/index.html"
 }

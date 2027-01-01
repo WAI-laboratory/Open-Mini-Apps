@@ -16,18 +16,18 @@
     <main id="app" class="ns-app">
       <canvas id="ns-canvas" class="ns-canvas" role="img" tabindex="0" aria-describedby="ns-hint"></canvas>
       <div class="ns-vignette" aria-hidden="true"></div>
-      <header class="ns-top">
-        <div class="ns-brand">
-          <span class="ns-kicker" id="ns-kicker">NIGHT STREET</span>
-          <h1 class="ns-title" id="ns-title">After Rain</h1>
-          <p class="ns-sub" id="ns-sub" role="status" aria-live="polite"></p>
-        </div>
+      <header class="ns-hud" id="ns-hud" data-visible="true">
+        <span class="ns-hud-dot" aria-hidden="true"></span>
+        <h1 class="ns-title ns-sr-only" id="ns-title">After Rain</h1>
+        <span class="ns-kicker" id="ns-kicker">NIGHT STREET</span>
+        <span class="ns-hud-sep" aria-hidden="true"></span>
+        <p class="ns-sub" id="ns-sub" role="status" aria-live="polite"></p>
       </header>
       <footer class="ns-bottom">
         <p class="ns-hint" id="ns-hint"></p>
         <div class="ns-actions">
-          <button class="ns-chip ns-chip-primary" id="ns-walk" type="button">Pause</button>
           <button class="ns-chip" id="ns-fresh" type="button">New street</button>
+          <button class="ns-chip ns-chip-primary" id="ns-walk" type="button">Pause</button>
         </div>
       </footer>
     </main>

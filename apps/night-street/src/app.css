@@ -1,6 +1,7 @@
 /*
- * Night Street — full-bleed night walk with dark-glass HUD pills.
- * Neon accent: pink #ff6fb1 on deep indigo.
+ * Night Street — full-bleed night walk with a small auto-hiding route HUD.
+ * UI chrome is flat, legible and token-driven; the cinematic neon lives in the
+ * WebGL scene behind it, never in decorative glass or glow on the controls.
  */
 * {
   box-sizing: border-box;
@@ -17,11 +18,11 @@ body {
   padding: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: #070711;
+  background: #05060f;
 }
 
 body {
-  color: #ffffff;
+  color: #f4f5ff;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -30,19 +31,56 @@ body {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  color: #ffffff;
+  color: var(--ns-text);
   user-select: none;
   -webkit-user-select: none;
+  font-family: var(--ns-font-ui);
 
-  --ns-panel: rgba(8, 8, 22, 0.72);
-  --ns-panel-border: rgba(255, 255, 255, 0.16);
-  --ns-control-border: rgba(255, 255, 255, 0.4);
-  --ns-muted: rgba(232, 234, 255, 0.82);
+  /* Typography: one 1.125 modular scale (12.75 / 14.34 / 16.14px at the 17px kit root). */
+  --ns-font-ui: -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  --ns-text-xs: 0.75rem;
+  --ns-text-sm: 0.84375rem;
+  --ns-text-md: 0.9492rem;
+
+  /* Nine hand-tuned tinted ink neutrals. */
+  --ns-ink-950: #05060f;
+  --ns-ink-900: #080916;
+  --ns-ink-850: #0c0d1e;
+  --ns-ink-800: #111326;
+  --ns-ink-700: #1b1d36;
+  --ns-ink-600: #2a2c4a;
+  --ns-ink-500: #62658f;
+  --ns-ink-300: #9a9cbd;
+  --ns-ink-100: #e8eaff;
+
+  /* Semantic tokens by function. */
+  --ns-surface: var(--ns-ink-900);
+  --ns-surface-raised: var(--ns-ink-850);
+  --ns-border: var(--ns-ink-700);
+  --ns-border-strong: var(--ns-ink-500);
+  --ns-text: #f4f5ff;
+  --ns-text-muted: #c2c5e2;
+  --ns-focus: #ffd94a;
   --ns-accent: #ff7ab8;
+  --ns-accent-ink: #1c0a16;
 
-  --fs-sm: 0.83rem;
-  --fs-base: 1rem;
-  --fs-title: 1.6rem;
+  /* 4px spacing scale. */
+  --ns-space-1: 4px;
+  --ns-space-2: 8px;
+  --ns-space-3: 12px;
+  --ns-space-4: 16px;
+  --ns-space-5: 20px;
+  --ns-space-6: 24px;
+  --ns-space-8: 32px;
+  --ns-control-height: 44px;
+  --ns-control-height-primary: 48px;
+
+  /* Intentional radius roles: readout badge, pill actions, status dot. */
+  --ns-radius-md: 12px;
+  --ns-radius-pill: 999px;
+  --ns-radius-full: 50%;
+  --ns-hud-height: 36px;
+  --ns-hud-height-compact: 32px;
 }
 
 .ns-app button:not(:disabled) {
@@ -62,6 +100,7 @@ body {
   touch-action: none;
   cursor: grab;
   outline: none;
+  background: var(--ns-ink-950);
 }
 
 .ns-canvas:active {
@@ -69,140 +108,187 @@ body {
 }
 
 .ns-canvas:focus-visible {
-  outline: 3px solid var(--ns-accent);
-  outline-offset: -8px;
-  box-shadow: inset 0 0 0 14px rgba(8, 8, 22, 0.65);
+  outline: 3px solid var(--ns-focus);
+  outline-offset: calc(var(--ns-space-2) * -1);
+  box-shadow: inset 0 0 0 14px var(--ns-ink-900);
 }
 
+/* Functional scrim for HUD legibility; the shader owns the optical vignette. */
 .ns-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(4, 4, 14, 0.42) 0%, rgba(4, 4, 14, 0) 20%, rgba(4, 4, 14, 0) 70%, rgba(4, 4, 14, 0.44) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 5, 14, 0.32) 0%,
+    rgba(4, 5, 14, 0) 15%,
+    rgba(4, 5, 14, 0) 76%,
+    rgba(4, 5, 14, 0.42) 100%
+  );
 }
 
-.ns-top {
+.ns-app[data-renderer="webgl2"] .ns-vignette {
+  opacity: 0.55;
+}
+
+/* Compact route badge, top inline-start, auto-hides while walking. */
+.ns-hud {
   position: absolute;
-  left: 50%;
-  top: calc(12px + env(safe-area-inset-top));
-  z-index: 2;
-  display: flex;
-  justify-content: flex-start;
-  width: min(calc(100% - 24px), 520px);
-  transform: translateX(-50%);
+  inset-inline-start: calc(var(--ns-space-3) + env(safe-area-inset-left));
+  top: calc(var(--ns-space-3) + env(safe-area-inset-top));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ns-space-2);
+  max-width: calc(100% - var(--ns-space-6) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  height: var(--ns-hud-height);
+  padding: 0 var(--ns-space-3);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-surface);
   pointer-events: none;
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 360ms cubic-bezier(0.2, 0, 0, 1), transform 360ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.ns-brand {
-  max-width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--ns-panel-border);
-  border-radius: 20px;
-  background: var(--ns-panel);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.ns-hud[data-visible="false"] {
+  opacity: 0;
+  transform: translateY(calc(var(--ns-space-1) * -1));
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.ns-hud-dot {
+  flex: none;
+  width: var(--ns-space-2);
+  height: var(--ns-space-2);
+  border-radius: var(--ns-radius-full);
+  background: var(--ns-accent);
 }
 
 .ns-kicker {
-  display: block;
-  font-size: var(--fs-sm);
+  flex: none;
+  font-size: var(--ns-text-xs);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ns-accent);
+  color: var(--ns-text);
 }
 
-.ns-title {
-  margin: 4px 0 2px;
-  font-size: var(--fs-title);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+.ns-hud-sep {
+  flex: none;
+  width: 1px;
+  height: var(--ns-space-3);
+  background: var(--ns-border-strong);
 }
 
 .ns-sub {
   margin: 0;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  color: var(--ns-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--ns-text-xs);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--ns-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.ns-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .ns-bottom {
   position: absolute;
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  z-index: 2;
+  bottom: calc(var(--ns-space-4) + env(safe-area-inset-bottom));
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: min(calc(100% - 24px), 520px);
+  gap: var(--ns-space-2);
+  width: min(calc(100% - var(--ns-space-6)), 520px);
   transform: translateX(-50%);
   pointer-events: none;
 }
 
 .ns-hint {
   margin: 0;
-  padding: 6px 13px;
-  border: 1px solid var(--ns-panel-border);
-  border-radius: 999px;
-  background: var(--ns-panel);
-  color: var(--ns-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.35;
+  padding: var(--ns-space-1) var(--ns-space-3);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-surface);
+  color: var(--ns-text-muted);
+  font-size: var(--ns-text-sm);
+  font-weight: 400;
+  line-height: 1.4;
   text-align: center;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .ns-actions {
   display: flex;
-  gap: 8px;
+  align-items: flex-end;
+  gap: var(--ns-space-2);
   pointer-events: auto;
 }
 
 .ns-chip {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--ns-control-border);
-  border-radius: 999px;
-  background: rgba(16, 16, 38, 0.8);
-  color: #ffffff;
-  font-size: 0.95rem;
+  min-height: var(--ns-control-height);
+  padding: 0 var(--ns-space-4);
+  border: 1px solid var(--ns-border-strong);
+  border-radius: var(--ns-radius-pill);
+  background: var(--ns-surface-raised);
+  color: var(--ns-text);
+  font-family: inherit;
+  font-size: var(--ns-text-md);
   font-weight: 700;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  line-height: 1.2;
 }
 
 .ns-chip-primary {
+  min-height: var(--ns-control-height-primary);
+  padding: 0 var(--ns-space-5);
   border-color: transparent;
   background: var(--ns-accent);
-  color: #1c0a16;
+  color: var(--ns-accent-ink);
 }
 
 .ns-chip:active {
-  filter: brightness(0.88);
+  filter: brightness(0.9);
 }
 
 .ns-chip:focus-visible {
-  outline: 3px solid #ffd94a;
-  outline-offset: 3px;
+  outline: 3px solid var(--ns-focus);
+  outline-offset: var(--ns-space-1);
 }
 
 @media (max-height: 560px) {
-  .ns-top {
-    top: calc(8px + env(safe-area-inset-top));
+  .ns-hud {
+    top: calc(var(--ns-space-2) + env(safe-area-inset-top));
+    height: var(--ns-hud-height-compact);
   }
-  .ns-brand {
-    padding: 8px 12px;
-  }
-  .ns-title {
-    font-size: 1.2rem;
-  }
-  .ns-sub {
+  .ns-hint {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-hud,
+  .ns-hud[data-visible="false"] {
+    transition: none;
   }
 }

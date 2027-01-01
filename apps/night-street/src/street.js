@@ -6,6 +6,7 @@
  * its index into two buildings, a lamp, a vending machine, overhead lanterns
  * and occasional crosswalks. The same seed always rebuilds the same walk.
  */
+import { makeFlicker, moodForSeed } from './lighting.js';
 
 export const CHUNK = 16;
 export const ROAD_HALF = 3.3;
@@ -126,20 +127,62 @@ function generateBuilding(seed, index, side) {
 
   const signRoll = rng();
   const signCount = signRoll < 0.5 ? 2 : signRoll < 0.88 ? 1 : 0;
+  const mood = moodForSeed(seed);
+  const leadColors = [mood.primary, mood.primary, mood.secondary, mood.secondary, ...NEON_COLORS];
   const signs = [];
   for (let i = 0; i < signCount; i += 1) {
+    const vertical = rng() < 0.5;
+    const blade = vertical ? true : rng() < 0.5;
     signs.push({
       text: pick(NEON_WORDS, rng),
-      color: pick(NEON_COLORS, rng),
-      vertical: rng() < 0.5,
-      y: 3.6 + rng() * Math.max(0.6, Math.min(6.5, height - 5)),
-      z: z0 + 2.2 + rng() * Math.max(0.4, length - 4.4),
+      color: pick(leadColors, rng),
+      vertical,
+      blade,
+      y: 3.9 + rng() * Math.max(0.4, Math.min(4.0, height - 6.2)),
+      z: z0 + 1.4 + rng() * Math.max(0.4, length - 2.8),
+      flicker: makeFlicker(rng),
     });
   }
 
   const roofBox = rng() < 0.4 ? { w: 1.5 + rng() * 1.6, h: 0.9 + rng() * 1.3, z: z0 + 1.5 + rng() * Math.max(0.4, length - 3) } : null;
 
-  return { side, index, z0, z1, length, height, facade, cols, rows, windows, shopColor, awning, signs, roofBox };
+  const spec = { side, index, z0, z1, length, height, facade, cols, rows, windows, shopColor, awning, signs, roofBox };
+
+  // Wall-mounted air-conditioning units below selected windows.
+  const acUnits = [];
+  if (rng() < 0.92) {
+    for (const win of windows) {
+      if (acUnits.length >= 3) break;
+      if (rng() > 0.17) continue;
+      const rect = windowRect(spec, win.c, win.r);
+      const y = rect.y - rect.h / 2 - 0.37;
+      if (y > 3.1 && y < height - 0.6) acUnits.push({ z: rect.z, y, r: win.r, c: win.c });
+    }
+  }
+  spec.acUnits = acUnits;
+
+  // Exterior fire-escape stairs on some taller facades.
+  let stairs = null;
+  if (height > 9.4 && length > 9.5 && rng() < 0.44) {
+    const stairLen = 3.1 + rng() * 0.9;
+    const minStart = z0 + 1.1;
+    const maxStart = z1 - stairLen - 1.1;
+    if (maxStart > minStart) {
+      const start = minStart + rng() * (maxStart - minStart);
+      stairs = {
+        z0: start,
+        z1: start + stairLen,
+        y: 3.95,
+        rows: height > 14.6 ? 2 : 1,
+      };
+    }
+  }
+  spec.stairs = stairs;
+
+  const pipe = rng() < 0.72 ? { z: rng() < 0.5 ? z0 + 0.24 : z1 - 0.24, y0: 0, y1: Math.max(3.2, height - 0.25) } : null;
+  spec.pipe = pipe;
+
+  return spec;
 }
 
 export function windowRect(spec, c, r) {
@@ -163,7 +206,24 @@ export function generateChunk(seed, index) {
   const lanterns = mod(index, 3) === 1;
   const crosswalk = mod(index, 4) === 0;
   const vending = rng() < 0.32 ? { side: rng() < 0.5 ? -1 : 1, z: index * CHUNK + 2 + rng() * (CHUNK - 4), color: rng() < 0.5 ? '#4fe0ff' : '#ff7ab3' } : null;
-  return { index, left, right, lamp, lanterns, crosswalk, vending };
+
+  // Overhead power lines: 2-4 sagging bundles crossing the street per chunk.
+  const wires = [];
+  const wireCount = 2 + Math.floor(rng() * 3);
+  for (let i = 0; i < wireCount; i += 1) {
+    wires.push({
+      z: index * CHUNK + 1.4 + rng() * (CHUNK - 2.8),
+      yLeft: 5.3 + rng() * 2.5,
+      yRight: 5.3 + rng() * 2.5,
+      sag: 0.28 + rng() * 0.42,
+      thick: 0.02 + rng() * 0.012,
+    });
+  }
+  const utilityPole = rng() < 0.42
+    ? { side: rng() < 0.5 ? -1 : 1, z: index * CHUNK + 1.5 + rng() * (CHUNK - 3), height: 7.4 + rng() * 1.5 }
+    : null;
+
+  return { index, left, right, lamp, lanterns, crosswalk, vending, wires, utilityPole };
 }
 
 export function chunkRange(camZ) {
@@ -175,12 +235,16 @@ export function chunkRange(camZ) {
 
 // ------------------------------------------------------------ camera and projection
 
-export function cameraAt(z, yaw = 0) {
+export function cameraAt(z, yaw = 0, motion = null) {
+  const bobX = motion && motion.bobX ? motion.bobX : 0;
+  const bobY = motion && motion.bobY ? motion.bobY : 0;
   return {
-    x: Math.sin(z * 0.045) * 0.45,
-    eye: EYE + Math.sin(z * 1.9) * 0.035,
+    x: Math.sin(z * 0.045) * 0.45 + bobX,
+    eye: EYE + Math.sin(z * 1.9) * 0.035 + bobY,
     z,
     yaw,
+    pitch: motion && motion.pitch ? motion.pitch : 0,
+    roll: motion && motion.roll ? motion.roll : 0,
   };
 }
 
