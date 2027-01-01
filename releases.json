@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 71,
-    "contentSha256": "74e6fe0f1cde5ffdede71f8f960818b9fdec783aad9c1c10d04a4bfecaac8e9a"
+    "sequence": 72,
+    "contentSha256": "c42ca1c861263c4c216c31c1fd9d4829d85554ada3fce293d1c728751f7b5217"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11238,6 +11238,63 @@
             "strings.js": "48467f17cf0185429759b5fdc0bd2a2574ab32dedb9182d1815979419dc38c28"
           },
           "icon": "apps/com.sobabear.food-check/1.0.1/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.easing": {
+      "slug": "easing",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-01T13:43:39.255Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.easing",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Cubic-bezier curve editor with presets, live motion preview, a spring bounce mode with sampled linear() output, and copyable CSS.",
+            "ko": "프리셋과 실시간 모션 미리보기를 갖춘 큐빅 베지어 곡선 에디터이자, 샘플링한 linear() 출력이 있는 스프링 바운스 모드와 복사 가능한 CSS를 제공합니다.",
+            "ja": "プリセットとライブプレビューを備えた cubic-bezier カーブエディター。サンプリングした linear() を出力するスプリングバウンスモードと、コピーできる CSS を搭載しています。",
+            "zh-Hans": "带预设和实时动效预览的 cubic-bezier 曲线编辑器，另有可输出采样 linear() 的弹簧弹跳模式和可复制的 CSS。",
+            "zh-Hant": "附預設與即時動效預覽的 cubic-bezier 曲線編輯器，另有可輸出取樣 linear() 的彈簧彈跳模式與可複製的 CSS。",
+            "fr": "Éditeur de courbes cubic-bezier avec préréglages, aperçu animé en direct, un mode ressort avec sortie linear() échantillonnée et du CSS prêt à copier.",
+            "es": "Editor de curvas cubic-bezier con preajustes, vista previa animada en vivo, un modo resorte con salida linear() muestreada y CSS listo para copiar.",
+            "pt-BR": "Editor de curvas cubic-bezier com predefinições, prévia animada ao vivo, um modo mola com saída linear() amostrada e CSS pronto para copiar.",
+            "ru": "Редактор кривых cubic-bezier с пресетами, живым предпросмотром движения, режимом пружины с сэмплированной кривой linear() и готовым для копирования CSS.",
+            "nl": "Cubic-bezier-curve-editor met voorinstellingen, live bewegingsvoorbeeld, een veermodus met gesamplede linear()-uitvoer en kopieerbare CSS.",
+            "ar": "محرر منحنيات cubic-bezier مع إعدادات مسبقة ومعاينة حية للحركة ووضع نابض بمخرج linear() مُعيّن العينات وCSS جاهز للنسخ."
+          },
+          "screenshots": [
+            "apps/com.sobabear.easing/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.easing/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 24515,
+            "sha256": "cade663072a06659509c3ac2dcea3884b108ba2f35f40a71e05dfd8e8da535fa",
+            "unpackedSize": 75727,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5468e9d8289251512f8a36243c2710a292680254279f5ca8907706885f063fc5",
+            "app.js": "5c984f16794678b9a511ce0d5ae428d0d77762387faeb59b3bd65065c9fe6532",
+            "easing.js": "0ae607726048182f1918573025dc24e60fdd63aaecbf1b679ca66965362116ae",
+            "icon.svg": "d2142f6855ab68bc926a9a379f0b11463ca3a357c916a23d39819880a2d75799",
+            "index.html": "86d814690bb184cd0dd4546986af842b0d7fbb8f0a950e4e866f4e817255e708",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "fa207e72095e9d7c15b7a8053fcf57b10589618b1487e0bcc266c108585f90b0",
+            "strings.js": "dcba874bdcf21e54be3dbbaa5d1a5d4871eff8551e8102d061ddb10fd0043f41"
+          },
+          "icon": "apps/com.sobabear.easing/1.0.0/web/icon.svg"
         }
       ]
     }
