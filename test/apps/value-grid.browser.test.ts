@@ -10,7 +10,10 @@ const TEST_PNG_BASE64 =
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-type BridgeOptions = { mode?: 'ok' | 'cancelled' | 'error' | 'read-error' | 'read-invalid' };
+type BridgeOptions = {
+  mode?: 'ok' | 'cancelled' | 'error' | 'read-error' | 'read-invalid';
+  exportName?: string;
+};
 
 async function openPage(
   browser: Browser,
@@ -82,12 +85,12 @@ async function openPage(
           files: {
             async export(value: any) {
               calls.push({ op: 'export', name: value?.name, mimeType: value?.mimeType, data: value?.data });
-              return { status: 'ok', name: value?.name };
+              return { status: 'ok', value: { name: config.exportName || value?.name } };
             },
           },
         };
       },
-      { mode: options.bridge.mode || 'ok', locale, png: TEST_PNG_BASE64 },
+      { mode: options.bridge.mode || 'ok', exportName: options.bridge.exportName || null, locale, png: TEST_PNG_BASE64 },
     );
   }
   await page.setViewport({
@@ -146,6 +149,18 @@ async function pickFile(page: Page, bytes: Uint8Array, name: string, type: strin
 }
 
 const TEST_PNG_BYTES = Array.from(Buffer.from(TEST_PNG_BASE64, 'base64'));
+
+async function setRange(page: Page, selector: string, value: number) {
+  await page.$eval(
+    selector,
+    (input: HTMLInputElement, next: number) => {
+      input.value = String(next);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+    value,
+  );
+}
 
 run('Value & Grid Studio in a browser', () => {
   jest.setTimeout(60_000);
@@ -314,6 +329,230 @@ run('Value & Grid Studio in a browser', () => {
       expect(blank.errors).toEqual([]);
     } finally {
       await blank.context.close();
+    }
+  });
+
+  test('values tab posterizes, changes steps/squint, toggles original and reads L*', async () => {
+    const { context, page, errors } = await openPage(browser, url);
+    try {
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+
+      expect(
+        await page.$eval('.values-canvas', (node: HTMLCanvasElement) => ({
+          width: node.width,
+          height: node.height,
+          role: node.getAttribute('role'),
+          label: node.getAttribute('aria-label'),
+        })),
+      ).toEqual({ width: 1200, height: 900, role: 'img', label: 'Canvas' });
+      expect(await page.$$('.value-band')).toHaveLength(4);
+
+      const percentSum = () =>
+        page.$$eval('.value-band', (nodes) =>
+          nodes.reduce((sum, node) => {
+            const match = (node.textContent || '').match(/(\d+)%/);
+            return sum + (match ? Number(match[1]) : 0);
+          }, 0),
+        );
+      const allGray = () =>
+        page.$eval('.values-canvas', (canvas: HTMLCanvasElement) => {
+          const ctx = canvas.getContext('2d')!;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          for (let i = 0; i < data.length; i += 4 * 997) {
+            if (data[i] !== data[i + 1] || data[i + 1] !== data[i + 2]) return false;
+          }
+          return true;
+        });
+      const hasColor = () =>
+        page.$eval('.values-canvas', (canvas: HTMLCanvasElement) => {
+          const ctx = canvas.getContext('2d')!;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          for (let i = 0; i < data.length; i += 4 * 997) {
+            if (data[i] !== data[i + 1] || data[i + 1] !== data[i + 2]) return true;
+          }
+          return false;
+        });
+      const canvasSignature = () =>
+        page.$eval('.values-canvas', (canvas: HTMLCanvasElement) => {
+          const ctx = canvas.getContext('2d')!;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let hash = 0;
+          for (let i = 0; i < data.length; i += 4 * 509) {
+            hash = (hash * 31 + data[i] + data[i + 1] * 3 + data[i + 2] * 7) % 2147483647;
+          }
+          return String(hash);
+        });
+
+      expect(await percentSum()).toBe(100);
+      expect(await allGray()).toBe(true);
+      expect(await page.$eval('[data-control="steps"]', (input: HTMLInputElement) => input.value)).toBe('4');
+      expect(await page.$eval('[data-control="squint"]', (input: HTMLInputElement) => input.value)).toBe('0');
+      expect(await page.$eval('.steps-value', (node: Element) => (node.textContent || '').trim())).toBe('4 values');
+
+      await page.focus('[data-control="steps"]');
+      await setRange(page, '[data-control="steps"]', 2);
+      await page.waitForFunction(() => document.querySelectorAll('.value-band').length === 2);
+      expect(await page.$eval('.steps-value', (node: Element) => (node.textContent || '').trim())).toBe('2 values');
+      expect(await percentSum()).toBe(100);
+      expect(await page.evaluate(() => document.activeElement?.getAttribute('data-control'))).toBe('steps');
+
+      await setRange(page, '[data-control="steps"]', 8);
+      await page.waitForFunction(() => document.querySelectorAll('.value-band').length === 8);
+      expect(await page.$eval('.steps-value', (node: Element) => (node.textContent || '').trim())).toBe('8 values');
+      expect(await percentSum()).toBe(100);
+
+      const toggle = '[data-action="toggle-original"]';
+      expect(await page.$eval(toggle, (node: Element) => node.getAttribute('aria-pressed'))).toBe('false');
+      await page.click(toggle);
+      await page.waitForFunction(
+        () => document.querySelector('[data-action="toggle-original"]')?.getAttribute('aria-pressed') === 'true',
+      );
+      expect(await hasColor()).toBe(true);
+      await page.click(toggle);
+      await page.waitForFunction(
+        () => document.querySelector('[data-action="toggle-original"]')?.getAttribute('aria-pressed') === 'false',
+      );
+      expect(await allGray()).toBe(true);
+
+      expect(await page.$eval('.value-readout', (node: Element) => node.getAttribute('aria-live'))).toBe('polite');
+      expect(await page.$eval('.value-readout', (node: Element) => (node.textContent || '').trim())).toBe(
+        'Tap the image to read a value.',
+      );
+      await page.click('.values-canvas');
+      await page.waitForFunction(() =>
+        /L\* \d+ · step \d+ of \d+/.test(document.querySelector('.value-readout')?.textContent || ''),
+      );
+      expect(await page.$eval('.value-readout', (node: Element) => (node.textContent || '').trim())).toMatch(
+        /^L\* \d+ · step \d+ of 8$/,
+      );
+
+      const beforeSignature = await canvasSignature();
+      await setRange(page, '[data-control="squint"]', 10);
+      await page.waitForFunction(
+        (previous) => {
+          const canvas = document.querySelector('.values-canvas') as HTMLCanvasElement | null;
+          if (!canvas) return false;
+          const ctx = canvas.getContext('2d')!;
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let hash = 0;
+          for (let i = 0; i < data.length; i += 4 * 509) {
+            hash = (hash * 31 + data[i] + data[i + 1] * 3 + data[i + 2] * 7) % 2147483647;
+          }
+          return String(hash) !== previous;
+        },
+        {},
+        beforeSignature,
+      );
+      expect(await page.$eval('[data-control="squint"]', (input: HTMLInputElement) => input.value)).toBe('10');
+      expect(await page.$$('.value-band')).toHaveLength(8);
+      expect(await percentSum()).toBe(100);
+
+      await wait(300);
+      await page.reload({ waitUntil: 'networkidle0' });
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+      expect(await page.$eval('.tab-panel', (node: Element) => node.getAttribute('data-tab'))).toBe('values');
+      expect(await page.$eval('[data-control="steps"]', (input: HTMLInputElement) => input.value)).toBe('8');
+      expect(await page.$eval('[data-control="squint"]', (input: HTMLInputElement) => input.value)).toBe('10');
+      expect(await page.$$('.value-band')).toHaveLength(8);
+      expect(await page.$eval('.value-readout', (node: Element) => (node.textContent || '').trim())).toBe(
+        'Tap the image to read a value.',
+      );
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('values save PNG uses files.export or browser download with retry over 9 MiB', async () => {
+    const bridged = await openPage(browser, url, { bridge: { mode: 'ok', exportName: 'my-value-study.png' } });
+    try {
+      await bridged.page.waitForSelector('[data-action="sample"]');
+      await bridged.page.click('[data-action="sample"]');
+      await bridged.page.waitForSelector('.values-canvas');
+      expect(
+        await bridged.page.$eval('.save-button', (node: Element) => ({
+          action: node.getAttribute('data-action'),
+          text: (node.textContent || '').trim(),
+        })),
+      ).toEqual({ action: 'save', text: 'Save value study' });
+      await bridged.page.click('.save-button');
+      await bridged.page.waitForFunction(() =>
+        (window as any).__calls.some((call: { op?: string }) => call.op === 'export'),
+      );
+      const exportCall = (await calls(bridged.page)).find((call) => call.op === 'export');
+      expect(exportCall).toMatchObject({ name: 'value-study.png', mimeType: 'image/png' });
+      expect(String(exportCall?.data || '').startsWith('iVBORw0KGgo')).toBe(true);
+      await bridged.page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === 'Saved my-value-study.png',
+      );
+      expect(bridged.errors).toEqual([]);
+    } finally {
+      await bridged.context.close();
+    }
+
+    const plain = await openPage(browser, url);
+    try {
+      await plain.page.waitForSelector('[data-action="sample"]');
+      await plain.page.click('[data-action="sample"]');
+      await plain.page.waitForSelector('.values-canvas');
+      await plain.page.evaluate(() => {
+        HTMLAnchorElement.prototype.click = function recordDownload(this: HTMLAnchorElement) {
+          document.documentElement.dataset.downloaded = this.getAttribute('download') || '';
+        };
+      });
+      await plain.page.click('.save-button');
+      await plain.page.waitForFunction(() => document.documentElement.dataset.downloaded === 'value-study.png');
+      expect(await plain.page.$eval('html', (node: HTMLElement) => node.dataset.downloaded)).toBe('value-study.png');
+      expect(plain.errors).toEqual([]);
+    } finally {
+      await plain.context.close();
+    }
+
+    const retry = await openPage(browser, url, { bridge: { mode: 'ok' } });
+    try {
+      await retry.page.waitForSelector('[data-action="sample"]');
+      await retry.page.click('[data-action="sample"]');
+      await retry.page.waitForSelector('.values-canvas');
+      await retry.page.evaluate(() => {
+        const original = HTMLCanvasElement.prototype.toBlob;
+        let count = 0;
+        (window as any).__toBlobCalls = () => count;
+        HTMLCanvasElement.prototype.toBlob = function patched(
+          this: HTMLCanvasElement,
+          callback: BlobCallback,
+          type?: string,
+          quality?: any,
+        ) {
+          count += 1;
+          if (count === 1) {
+            const big = new Blob([new Uint8Array(9 * 1024 * 1024 + 1)], { type: 'image/png' });
+            setTimeout(() => callback(big), 0);
+            return;
+          }
+          original.call(this, callback, type, quality);
+        };
+      });
+      await retry.page.click('.save-button');
+      await retry.page.waitForFunction(() =>
+        (window as any).__calls.some((call: { op?: string }) => call.op === 'export'),
+      );
+      await retry.page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === 'Saved value-study.png',
+      );
+      expect(await retry.page.evaluate(() => (window as any).__toBlobCalls())).toBe(2);
+      const exportCalls = (await calls(retry.page)).filter((call) => call.op === 'export');
+      expect(exportCalls).toHaveLength(1);
+      expect(String(exportCalls[0].data || '').startsWith('iVBORw0KGgo')).toBe(true);
+      expect(await retry.page.$eval('#app', (node: Element) => node.textContent || '')).not.toContain(
+        "Couldn't save the PNG.",
+      );
+      expect(retry.errors).toEqual([]);
+    } finally {
+      await retry.context.close();
     }
   });
 });

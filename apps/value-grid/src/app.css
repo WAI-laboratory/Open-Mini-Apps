@@ -121,3 +121,161 @@
   border: 1px solid var(--line);
   border-radius: 6px;
 }
+
+/* Values tab */
+
+.values-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.values-card {
+  padding: 10px 10px 8px;
+}
+
+.values-stage {
+  display: flex;
+  justify-content: center;
+  padding: 2px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+}
+
+.values-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 56vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.value-readout {
+  min-height: 1.4em;
+  margin: 10px 4px 2px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.values-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.value-control {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.control-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.control-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.steps-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.value-slider {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.values-toggle-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.values-toggle {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.values-share {
+  min-width: 0;
+}
+
+.share-title {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.value-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value-band {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.band-swatch {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.band-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.band-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.band-percent {
+  flex: 0 0 auto;
+  min-width: 3.2em;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.values-actions {
+  display: flex;
+}
+
+.values-actions .save-button {
+  flex: 1 1 auto;
+}
