@@ -1,11 +1,11 @@
 /* Drawn inside the host's rounded card: transparent background, no scrolling. */
 :root {
-  --accent: #4338ca;
+  --accent: #2c5d46;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #a5b4fc;
+    --accent: #8ec7a6;
   }
 }
 html,

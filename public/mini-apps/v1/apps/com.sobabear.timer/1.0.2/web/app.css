@@ -1,0 +1,397 @@
+:root {
+  --accent: #b2431d;
+  --on-accent: #fffaf3;
+  --break: #2f6b4f;
+  --canvas: #f2eee5;
+  --surface: #fbf9f4;
+  --surface-2: #ece6da;
+  --ink: #211e19;
+  --muted: #6d6559;
+  --line: rgba(66, 55, 38, 0.16);
+  --control-line: rgba(66, 55, 38, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f08a5b;
+    --on-accent: #2a130a;
+    --break: #8ecfaa;
+    --canvas: #131210;
+    --surface: #1f1c18;
+    --surface-2: #2a2620;
+    --ink: #f4eee3;
+    --muted: #ada393;
+    --line: rgba(226, 210, 184, 0.16);
+    --control-line: rgba(226, 210, 184, 0.3);
+  }
+}
+
+/* Quiet desk-instrument type scale on top of the kit: labels 0.72–0.78rem,
+   controls 0.9rem, display clamp(2.3rem, 12.5vw, 3.35rem). 4px spacing grid. */
+
+body {
+  background-image: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--surface) 55%, transparent), transparent 72%);
+  background-attachment: fixed;
+}
+
+.tm-app {
+  max-width: 450px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.tm-app .mk-header {
+  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-bottom: 8px;
+}
+
+.tm-app .mk-header h1 {
+  font-size: 1.55rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.tm-app .mk-header p {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* Segmented control */
+.tm-app .mk-segments {
+  margin: 10px 0 14px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgba(60, 45, 25, 0.08);
+}
+
+.tm-app .mk-segments button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tm-app .mk-segments button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 3px rgba(30, 22, 10, 0.14),
+    0 0 0 1px rgba(30, 22, 10, 0.03);
+}
+
+/* Cards and sections */
+.tm-app .mk-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(40, 30, 15, 0.04);
+}
+
+.tm-app .mk-section {
+  margin: 18px 0 0;
+}
+
+.tm-app .mk-section > h2 {
+  margin: 0 0 8px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt-BR), :lang(nl)) .tm-app .mk-section > h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+/* Dial */
+.tm-app .clock-card {
+  margin-top: 2px;
+  padding: 20px 16px 16px;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow:
+    0 1px 2px rgba(40, 30, 15, 0.05),
+    0 20px 44px -30px rgba(40, 30, 15, 0.4);
+}
+
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(66vw, 244px);
+  aspect-ratio: 1;
+  margin: 2px auto 10px;
+}
+
+.dial-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.dial-track {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 7;
+}
+
+.dial-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.18s linear;
+}
+
+.clock {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.3rem, 12.5vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock.clock-small {
+  font-size: clamp(1.75rem, 9.4vw, 2.55rem);
+  letter-spacing: -0.035em;
+}
+
+.state-line {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Actions */
+.tm-app .mk-button {
+  border-radius: 999px;
+}
+
+.tm-app .mk-actions.center {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  align-items: stretch;
+}
+
+.tm-app .mk-button.wide {
+  grid-column: 1 / -1;
+  min-height: 54px;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.tm-app .mk-actions.center .mk-button.secondary {
+  min-height: 46px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.92rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tm-app .mk-card > .mk-actions .mk-button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+/* Presets */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preset {
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.preset:active {
+  transform: translateY(1px);
+  background: color-mix(in srgb, var(--surface-2) 78%, var(--ink) 8%);
+}
+
+/* Fields */
+.fields {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.fields.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fields.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fields .mk-field {
+  margin: 0;
+}
+
+.fields .mk-field > span {
+  margin: 0 0 5px 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt-BR), :lang(nl)) .fields .mk-field > span {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fields .mk-input {
+  min-height: 50px;
+  padding: 8px;
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.fields .mk-input:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.tm-app .mk-toggle {
+  min-height: 48px;
+  padding: 4px 2px 0;
+  font-size: 0.92rem;
+}
+
+.tm-app .mk-toggle input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+}
+
+/* Pomodoro phase */
+.phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt-BR), :lang(nl)) .phase-badge {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.phase-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.phase-badge.phase-focus {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent);
+}
+
+.phase-badge.phase-short,
+.phase-badge.phase-long {
+  background: color-mix(in srgb, var(--break) 14%, var(--surface));
+  color: var(--break);
+}
+
+/* Laps */
+.tm-app .lap-list {
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.lap-row {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.lap-index {
+  width: 4.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lap-split {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lap-total {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+}
+
+.tm-app .mk-note {
+  margin: 4px 2px;
+  line-height: 1.45;
+}
+
+.notice {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .tm-app .mk-actions.center .mk-button.secondary:hover {
+    background: color-mix(in srgb, var(--surface-2) 78%, var(--ink) 6%);
+  }
+
+  .preset:hover {
+    background: color-mix(in srgb, var(--surface-2) 86%, var(--ink) 5%);
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.flipbook",
   "slug": "flipbook",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Flipbook",
     "ko": "플립북",
@@ -42,17 +42,17 @@
     "ar": "كتاب صور متحركة للجيب لرسامي رسومات الشعار المبتكرة ومحبي ملاحظات رسومات الشعار المبتكرة: ارسم إطارًا بإصبعك، وأضف الإطار التالي، واترك قشر البصل يظهر الإطار قبل أن يظهر بشكل خافت في الأسفل بينما تقوم بضبط الحركة. اضغط على \"تشغيل\" لتكرار التسلسل، واحتفظ بالصفحات على جهازك، وشارك دفتر الصور المتحركة على شكل ورقة متحركة PNG. يعمل بشكل كامل بدون اتصال بالإنترنت بدون حساب أو إعلانات."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A warm sketchbook redesign with a blue-pencil onion skin, clearer transport controls, refined speed and frame strip, and a refreshed icon.",
+    "ko": "따뜻한 스케치북 디자인, 파란 연필 느낌의 어니언 스킨, 더 명확한 재생 조작부와 속도·프레임 스트립, 새 아이콘.",
+    "ja": "温かなスケッチブック風デザイン、青鉛筆のオニオンスキン、分かりやすい再生操作とスピード・フレームストリップ、新しいアイコン。",
+    "zh-Hans": "温暖的速写本风格重设计，蓝色铅笔洋葱皮效果，更清晰播放控制、速度和帧条，以及新图标。",
+    "zh-Hant": "溫暖的速寫本風格重新設計，藍色鉛筆洋蔥皮效果，更清晰的播放控制、速度與影格列，以及新圖示。",
+    "fr": "Une refonte façon carnet de croquis chaleureux avec pelure d'oignon au crayon bleu, commandes de lecture plus claires, vitesse et pellicule raffinées, nouvelle icône.",
+    "es": "Un rediseño cálido de cuaderno de bocetos con papel cebolla a lápiz azul, controles de reproducción más claros, velocidad y tira de fotogramas refinadas y nuevo icono.",
+    "pt-BR": "Um visual acolhedor de caderno de esboços com papel-cebola a lápis azul, controles de reprodução mais claros, velocidade e tira de quadros refinadas e novo ícone.",
+    "ru": "Тёплый дизайн в духе блокнота для набросков, синий карандашный «лук-скин», более понятные элементы управления, скорость и лента кадров, новая иконка.",
+    "nl": "Een warme schetsboekmake-over met blauw-potlood-onion skin, duidelijkere afspeelknoppen, verfijnde snelheid en framestrip en een nieuw icoon.",
+    "ar": "تصميم دافئ بدفتر رسم مع طبقة بصلية بقلم رصاص أزرق، وعناصر تحكم تشغيل أوضح، وشريط سرعة وإطارات محسّن، وأيقونة جديدة."
   },
   "category": "lifestyle",
   "tags": [
@@ -76,14 +76,14 @@
   ],
   "icon": {
     "symbol": "square.stack.fill",
-    "tint": "#7C3AED",
-    "url": "apps/com.sobabear.flipbook/1.0.2/web/icon.svg"
+    "tint": "#2C5D8A",
+    "url": "apps/com.sobabear.flipbook/1.0.3/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.flipbook/1.0.2/screenshots/1-bounce-light.webp",
-    "apps/com.sobabear.flipbook/1.0.2/screenshots/2-flower-dark.webp",
-    "apps/com.sobabear.flipbook/1.0.2/screenshots/3-walk-light-ko.webp",
-    "apps/com.sobabear.flipbook/1.0.2/screenshots/4-rocket-dark-ko.webp"
+    "apps/com.sobabear.flipbook/1.0.3/screenshots/1-bounce-light.webp",
+    "apps/com.sobabear.flipbook/1.0.3/screenshots/2-flower-dark.webp",
+    "apps/com.sobabear.flipbook/1.0.3/screenshots/3-walk-light-ko.webp",
+    "apps/com.sobabear.flipbook/1.0.3/screenshots/4-rocket-dark-ko.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -120,13 +120,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-31T07:31:52.713Z",
+  "publishedAt": "2027-01-01T07:19:11.893Z",
   "package": {
-    "url": "apps/com.sobabear.flipbook/1.0.2/package.zip",
-    "size": 23920,
-    "sha256": "8abde85f7c82fb31482a037111b892ce2692b51ff9c17dae6cd8dfd777c85367",
-    "unpackedSize": 69305,
+    "url": "apps/com.sobabear.flipbook/1.0.3/package.zip",
+    "size": 24846,
+    "sha256": "b8f37326af88d357095fad6ea647077ddef6f5004c4df8bcbddea0371fb97d69",
+    "unpackedSize": 73267,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.flipbook/1.0.2/web/index.html"
+  "webUrl": "apps/com.sobabear.flipbook/1.0.3/web/index.html"
 }

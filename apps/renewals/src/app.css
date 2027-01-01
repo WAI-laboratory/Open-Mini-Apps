@@ -1,12 +1,30 @@
 :root {
-  --accent: #4338ca;
-  --warning: #b45309;
+  --accent: #2c5d46;
+  --on-accent: #fffdf7;
+  --warning: #8f5a12;
+  --danger: #b23a2e;
+  --canvas: #f2eee5;
+  --surface: #fcfaf4;
+  --surface-2: #ede6d9;
+  --ink: #221f1a;
+  --muted: #6b6254;
+  --line: rgba(70, 55, 35, 0.16);
+  --control-line: rgba(70, 55, 35, 0.3);
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #a5b4fc;
-    --on-accent: #1e1b4b;
-    --warning: #fbbf24;
+    --accent: #8ec7a6;
+    --on-accent: #10281c;
+    --warning: #e6b567;
+    --danger: #ff8a80;
+    --canvas: #13110d;
+    --surface: #1f1c16;
+    --surface-2: #2a261e;
+    --ink: #f2ecdf;
+    --muted: #b0a58f;
+    --line: rgba(215, 195, 160, 0.17);
+    --control-line: rgba(215, 195, 160, 0.3);
   }
 }
 
@@ -16,6 +34,102 @@
 
 .center {
   text-align: center;
+}
+
+.rn-app {
+  max-width: 460px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.rn-app .mk-header {
+  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-bottom: 8px;
+}
+
+.rn-app .mk-header h1 {
+  font-size: 1.55rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.rn-app .mk-header p {
+  margin-top: 3px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.rn-app .mk-segments {
+  margin: 10px 0 14px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgba(60, 45, 25, 0.08);
+}
+
+.rn-app .mk-segments button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.rn-app .mk-segments button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 3px rgba(30, 22, 10, 0.14),
+    0 0 0 1px rgba(30, 22, 10, 0.03);
+}
+
+.rn-app .mk-section {
+  margin: 18px 0 0;
+}
+
+.rn-app .mk-section > h2 {
+  margin: 0 0 8px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt-BR), :lang(nl)) .rn-app .mk-section > h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+.rn-app .mk-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(40, 30, 15, 0.04);
+}
+
+.rn-app .mk-list {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.rn-app .mk-row {
+  padding: 12px 16px;
+}
+
+.rn-app .mk-row-title {
+  font-weight: 600;
+}
+
+.rn-app .mk-row-value {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rn-app .mk-row-detail {
+  line-height: 1.4;
 }
 
 /* Badges */
@@ -32,15 +146,15 @@
   white-space: nowrap;
 }
 .badge.trial {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: var(--accent);
 }
 .badge.overdue {
-  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
   color: var(--danger);
 }
 .badge.review {
-  background: color-mix(in srgb, var(--warning) 18%, transparent);
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
   color: var(--warning);
 }
 .badge.cancelled {
@@ -58,7 +172,7 @@
 }
 
 /* Empty state */
-.empty-card {
+.rn-app .mk-card.empty-card {
   text-align: center;
   padding: 28px 20px;
   margin-top: 8px;
@@ -72,49 +186,62 @@
   margin: 0 0 16px;
   color: var(--muted);
   font-size: 0.9rem;
+  line-height: 1.45;
 }
 .empty-card .mk-actions {
   margin-bottom: 0;
 }
 
-/* Overview summary */
-.summary-card {
+/* Overview summary: a paper statement with a green ledger rule */
+.rn-app .mk-card.summary-card {
+  position: relative;
   margin-top: 4px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 13%, var(--surface)), var(--surface));
+  padding: 18px 18px 16px;
+  border-top: 3px solid var(--accent);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(40, 30, 15, 0.05),
+    0 16px 36px -28px rgba(40, 30, 15, 0.4);
 }
 .summary-label {
   margin: 0;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
+}
+html:is(:lang(en), :lang(fr), :lang(es), :lang(pt-BR), :lang(nl)) .summary-label {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
 }
 .summary-amount {
-  margin: 2px 0 10px;
+  margin: 4px 0 12px;
   color: var(--accent);
-  font-size: 2.35rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: 2.45rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .summary-unit {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0;
 }
 .summary-rows {
   display: grid;
-  gap: 6px;
-  padding-top: 10px;
-  border-top: 0.5px solid var(--line);
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 .summary-row {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 .summary-row span {
@@ -122,6 +249,7 @@
 }
 .summary-note {
   margin: 10px 0 0;
+  line-height: 1.45;
 }
 
 /* Alerts */
@@ -130,9 +258,11 @@
 }
 .alert-row.overdue {
   border-inline-start: 3px solid var(--danger);
+  background: color-mix(in srgb, var(--danger) 4%, var(--surface));
 }
 .alert-row.trial {
   border-inline-start: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
 }
 
 .section-total {
@@ -143,23 +273,26 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.remaining-card {
-  padding: 12px 0 0;
+.rn-app .mk-card.remaining-card {
+  padding: 14px 0 0;
 }
 .mk-list.flat {
-  background: transparent;
+  border: 0;
   border-radius: 0;
+  background: transparent;
 }
 .mk-list.flat .mk-row {
   padding-inline: 16px;
 }
 .empty-note {
   margin: 0 4px;
+  line-height: 1.45;
 }
 
 /* Month calendar */
 .calendar-hint {
   margin: 0 4px 8px;
+  line-height: 1.45;
 }
 .month-grid {
   display: grid;
@@ -172,21 +305,23 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 62px;
+  min-height: 66px;
   padding: 8px 4px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
   background: var(--surface);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(40, 30, 15, 0.03);
 }
 .month-tile.selected {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  background: var(--accent);
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .month-name {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
 }
 .month-amount {
@@ -197,7 +332,7 @@
 }
 .month-tile.selected .month-name,
 .month-tile.selected .month-amount {
-  color: var(--accent);
+  color: var(--on-accent);
 }
 .month-detail {
   margin-top: 12px;
@@ -266,6 +401,15 @@
   padding: 8px 10px;
   border-radius: var(--radius-small);
   background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.rn-app .mk-input,
+.rn-app .mk-select {
+  border-radius: 12px;
+}
+
+.rn-app .mk-sheet-header button {
+  font-weight: 600;
 }
 
 /* Detail sheet */
@@ -344,11 +488,17 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.status-chips .mk-chip {
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 600;
+}
 .detail-actions {
   margin-top: 12px;
 }
 .detail-actions .mk-button {
   flex: 1 1 auto;
+  border-radius: 12px;
 }
 .detail-actions .mk-button.block {
   flex-basis: 100%;
@@ -363,6 +513,7 @@
 }
 .export-card .mk-button {
   flex: 1 1 150px;
+  border-radius: 12px;
 }
 .file-button {
   position: relative;
@@ -406,6 +557,7 @@
 .privacy-card p {
   margin: 0 0 8px;
   font-size: 0.9rem;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .privacy-card p:last-child {
@@ -417,4 +569,10 @@ html[dir='rtl'] .mk-select {
   padding-right: 14px;
   padding-left: 36px;
   background-position: 20px 50%, 15px 50%;
+}
+
+@media (hover: hover) {
+  .month-tile:hover:not(.selected) {
+    background: var(--surface-2);
+  }
 }

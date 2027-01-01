@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.huolong",
   "slug": "huolong",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Huolong",
     "ko": "화룡",
@@ -43,17 +43,17 @@
     "ar": "لعبة هادئة بالحبر والألوان المائية: اسحب إصبعك لترسم ضربات فرشاة سوداء على ورق أرز دافئ، ثم شاهد تنينًا ناريًا صغيرًا يكتسح الصفحة. أينما يمر، يذوب الحبر في أزهار مائية منتشرة تجف في غسالات ناعمة. اختر مزاج اللون (Ember أو Blossom أو Tide أو الخريف)، أو اتصل بالتنين باستدعاء، أو امسح الورقة باستخدام Clear. يتم رسم كل شيء مباشرة على هذا الجهاز بدون أصول أو حسابات أو إعلانات أو شبكة."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A redrawn fire dragon with a flowing body, flame crest and antlers, organic watercolor blooms, layered ink strokes and a tidier header with the mood palette.",
+    "ko": "흐르는 몸체·불꽃 갈기·뿔을 갖춘 불용 재작화, 유기적인 수채화 번짐, 겹친 먹 선, 색 팔레트를 정리한 헤더.",
+    "ja": "流れる体と炎のたてがみ・角を備えた火のドラゴンを描き直し、有機的な水彩のにじみ、重ねた墨線、色パレットを整理したヘッダー。",
+    "zh-Hans": "重绘的火龙拥有流畅身躯、火焰鬃毛和龙角，更自然的水彩晕染、层次分明的墨线，以及整理后的配色与页头。",
+    "zh-Hant": "重繪的火龍擁有流暢身軀、火焰鬃毛與龍角，更自然的水彩暈染、層次分明的墨線，以及整理後的配色與頁首。",
+    "fr": "Un dragon de feu redessiné avec un corps fluide, une crête de flammes et des bois, des fleurs d'aquarelle organiques, des traits d'encre superposés et un en-tête plus net avec la palette.",
+    "es": "Un dragón de fuego redibujado con cuerpo fluido, cresta de llamas y astas, flores de acuarela orgánicas, trazos de tinta en capas y una cabecera más ordenada con la paleta.",
+    "pt-BR": "Um dragão de fogo redesenhado com corpo fluido, crista de chamas e chifres, manchas de aquarela orgânicas, traços de tinta em camadas e um cabeçalho mais limpo com a paleta.",
+    "ru": "Огненный дракон перерисован: плавное тело, пламенный гребень и рога, органичные акварельные разводы, многослойные чернильные штрихи и аккуратная шапка с палитрой.",
+    "nl": "Een opnieuw getekende vuurdraak met vloeiend lijf, vlammenkam en geweien, organische aquarelvlekken, gelaagde inktlijnen en een nettere kop met het kleurenpalet.",
+    "ar": "إعادة رسم التنين الناري بجسم انسيابي وعرف لهب وقرون، وبقع ألوان مائية عضوية، وخطوط حبر متعددة الطبقات، وترويسة أنظف مع لوحة الألوان."
   },
   "category": "lifestyle",
   "tags": [

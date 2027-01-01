@@ -186,7 +186,7 @@ export function step(state) {
           if (y > 0 && water[i - w] < WET_EPS) rim += 1;
           if (y < h - 1 && water[i + w] < WET_EPS) rim += 1;
           const dryness = 1 - Math.min(1, next / 0.28);
-          settleCell(state, i, SETTLE + dryness * 0.03 + rim * 0.05);
+          settleCell(state, i, SETTLE + dryness * 0.04 + rim * 0.11);
           active = true;
         }
       } else {
@@ -336,8 +336,9 @@ export function render(state, out) {
     const wi = water[i];
     const wetFilm = wi > 0.02 ? wi * 0.045 : 0;
     const filmShade = wi > 0.02 ? 1 - 0.05 * Math.min(1, wi) : 1;
-    const tooth = 1 + 0.03 * g;
-    const speck = g > 0 ? 0.08 * g : 0;
+    const tooth = 1 + 0.05 * g;
+    const speck = g > 0 ? 0.14 * g : 0;
+    const granulation = 1 + 0.42 * g;
     const o = i * 4;
     for (let channel = 0; channel < 3; channel += 1) {
       const absorb = ABSORB[channel];
@@ -345,7 +346,7 @@ export function render(state, out) {
       for (let p = 0; p < PIGMENT_COUNT; p += 1) {
         density += (dry[p][i] + wet[p][i]) * absorb[p];
       }
-      density *= 1 + 0.15 * g;
+      density *= granulation;
       let index = (density * inv) | 0;
       if (index > maxIndex) index = maxIndex;
       const reflectance = EXP_LUT[index];

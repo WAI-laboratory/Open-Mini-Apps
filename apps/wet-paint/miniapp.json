@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.wetpaint",
   "slug": "wet-paint",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": {
     "en": "Wet Paint",
     "ko": "수채화 물감",
@@ -43,17 +43,17 @@
     "ar": "لعبة ألوان مائية بطيئة لأي شخص يريد استراحة إبداعية هادئة: اختر صبغة، واسحبها عبر ورق مزخرف، وشاهد الطلاء ينزف إلى الجيران المبلل، وامزج الألوان الجديدة، ثم جفف إلى حواف ناعمة. امسحها بالماء لرفع اللون المجفف، واضغط على \"تجفيف\" عند الانتهاء، وشارك الصفحة النهائية كصورة بطاقة بريدية. كل شيء يعمل على الجهاز، بدون حساب أو إعلانات أو شبكة."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A warmer studio look with a redesigned paint tray, sharper controls, richer paper texture, stronger watercolor edges and granulation.",
+    "ko": "따뜻한 작업실 분위기의 새 팔레트 트레이와 더 또렷해진 조작부, 풍부해진 종이 질감, 살아난 수채화 번짐과 가장자리 농도.",
+    "ja": "温かみのあるアトリエ風のデザイン、刷新したパレットトレイと操作部、豊かな紙の質感、より自然な水彩の縁と粒状感。",
+    "zh-Hans": "更温暖的画室风格，重新设计的调色盘托盘与控件，更丰富的纸张质感，以及更自然的水彩边缘和颗粒感。",
+    "zh-Hant": "更溫暖的畫室風格，重新設計的調色盤托盤與控制項，更豐富的紙張質感，以及更自然的水彩邊緣與顆粒感。",
+    "fr": "Un look d'atelier plus chaleureux, palette et contrôles repensés, papier plus riche, bords et grain d'aquarelle plus naturels.",
+    "es": "Un aire de taller más cálido, bandeja y controles rediseñados, papel más rico y bordes y granulación de acuarela más naturales.",
+    "pt-BR": "Um visual de ateliê mais acolhedor, bandeja e controles redesenhados, papel mais rico e bordas e granulação de aquarela mais naturais.",
+    "ru": "Более тёплый вид мастерской, обновлённая палитра и элементы управления, более фактурная бумага и естественные края и зернистость акварели.",
+    "nl": "Een warmere atelierlook, vernieuwde verfpalen en bediening, rijkere papiertextuur en natuurlijkere aquarelranden en korrel.",
+    "ar": "مظهر استوديو أكثر دفئًا مع لوحة ألوان وعناصر تحكم معاد تصميمها، وملمس ورق أغنى، وحواف وتدرّج حبيبي أكثر طبيعية للألوان المائية."
   },
   "category": "lifestyle",
   "tags": [

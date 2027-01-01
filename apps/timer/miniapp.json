@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "com.sobabear.timer",
   "slug": "timer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": {
     "en": "Timer",
     "ko": "타이머",
@@ -43,17 +43,17 @@
     "ar": "مؤقت صغير يعمل دون الاتصال بالإنترنت: ابدأ العد التنازلي من الإعدادات المسبقة السريعة أو الساعات والدقائق والثواني الخاصة بك، والفترات الزمنية باستخدام ساعة الإيقاف، واعمل في جلسات التركيز والاستراحة في بومودورو. يستمر العد التنازلي في العمل عندما تكون علامة التبويب في الخلفية، ويبقي الشاشة قيد التشغيل أثناء تشغيلها، ويعرض الوقت المتبقي في عنوان علامة التبويب. كل شيء يبقى على هذا الجهاز."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A warm, quiet desk-timer look: circular progress dial, crisp tabular numerals, refined presets, fields, switches and lap list.",
+    "ko": "따뜻하고 차분한 탁상용 타이머 디자인. 원형 진행 다이얼, 또렷한 숫자, 정돈된 프리셋·입력란·스위치·랩 목록.",
+    "ja": "温かく静かな卓上タイマーのデザイン。円形の進行ダイヤル、読みやすい数字、洗練されたプリセットや入力欄、スイッチ、ラップ一覧。",
+    "zh-Hans": "温暖安静的桌面计时器外观：环形进度表盘、清晰的等宽数字，以及经过整理的预设、输入框、开关和计次列表。",
+    "zh-Hant": "溫暖安靜的桌面計時器外觀：環形進度錶盤、清晰的等寬數字，以及經過整理的預設、輸入框、開關與計次列表。",
+    "fr": "Un look de minuteur de bureau chaleureux et sobre : cadran circulaire, chiffres nets, préréglages, champs, interrupteurs et tours raffinés.",
+    "es": "Un aspecto cálido y sereno de temporizador de escritorio: esfera circular, cifras nítidas y preajustes, campos, interruptores y vueltas refinados.",
+    "pt-BR": "Um visual calmo e acolhedor de timer de mesa: mostrador circular, números nítidos e predefinições, campos, interruptores e voltas refinados.",
+    "ru": "Тёплый и спокойный вид настольного таймера: круговая шкала прогресса, чёткие цифры, обновлённые пресеты, поля, переключатели и список кругов.",
+    "nl": "Een warme, rustige keukentimerlook: ronde voortgangsring, scherpe cijfers en verfijnde presets, velden, schakelaars en rondelijst.",
+    "ar": "مظهر دافئ وهادئ لمؤقت المكتب: قرص تقدّم دائري، وأرقام واضحة، وإعدادات وحقول ومفاتيح وقائمة لفات محسّنة."
   },
   "category": "productivity",
   "tags": [

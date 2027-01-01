@@ -122,6 +122,10 @@ let awake = false;
 let wakeLock = null;
 let clockNode = null;
 let progressNode = null;
+let dialNode = null;
+
+const RING_RADIUS = 46;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 function saveState() {
   store
@@ -424,18 +428,38 @@ function updatePomodoroSettings() {
 
 // MARK: - Rendering
 
+function svgEl(tag, attrs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attrs || {})) node.setAttribute(name, String(value));
+  return node;
+}
+
 function field(label, control) {
   return h('label', { class: 'mk-field' }, h('span', {}, t(label)), control);
 }
 
 function clockCard({ status, progress, actions, extra }) {
+  const ring = svgEl('svg', { class: 'dial-ring', viewBox: '0 0 120 120', 'aria-hidden': 'true' });
+  const fraction = progress === null || progress === undefined ? 0 : Math.max(0, Math.min(100, progress)) / 100;
+  ring.append(
+    svgEl('circle', { class: 'dial-track', cx: 60, cy: 60, r: RING_RADIUS }),
+    svgEl('circle', {
+      class: 'dial-progress',
+      cx: 60,
+      cy: 60,
+      r: RING_RADIUS,
+      'data-progress': '',
+      'stroke-dasharray': RING_CIRCUMFERENCE.toFixed(2),
+      'stroke-dashoffset': (RING_CIRCUMFERENCE * (1 - fraction)).toFixed(2),
+    }),
+  );
+  const dialAttrs =
+    progress === null || progress === undefined
+      ? {}
+      : { role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': progress };
   return h('section', { class: 'mk-card clock-card' },
     extra || null,
-    h('div', { class: 'clock', 'data-clock': '' }, ''),
-    progress === null || progress === undefined
-      ? null
-      : h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': progress },
-          h('span', { 'data-progress': '', style: `width:${progress}%` })),
+    h('div', { class: 'dial', 'data-dial': '', ...dialAttrs }, ring, h('div', { class: 'clock', 'data-clock': '' }, '')),
     h('p', { class: 'state-line' }, status),
     h('div', { class: 'mk-actions center' }, actions));
 }
@@ -552,30 +576,40 @@ function pomodoroView() {
   ];
 }
 
-function paintCountdownNode(now) {
+function setClockText(text) {
   if (!clockNode) return;
+  if (clockNode.textContent !== text) clockNode.textContent = text;
+  const small = text.length > 5;
+  if (clockNode.classList.contains('clock-small') !== small) clockNode.classList.toggle('clock-small', small);
+}
+
+function setDialProgress(fraction) {
+  if (!progressNode) return;
+  const clamped = Math.max(0, Math.min(1, Number.isFinite(fraction) ? fraction : 0));
+  progressNode.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+  if (dialNode && dialNode.getAttribute('role') === 'progressbar') {
+    dialNode.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+  }
+}
+
+function paintCountdownNode(now) {
   const c = state.countdown;
   const remaining = c.running ? countdownRemaining(c.endAt, now) : c.remainingMs;
-  const text = formatClock(remaining);
-  if (clockNode.textContent !== text) clockNode.textContent = text;
-  if (progressNode) progressNode.style.width = `${Math.round(elapsedFraction(remaining, c.durationMs) * 100)}%`;
+  setClockText(formatClock(remaining));
+  setDialProgress(elapsedFraction(remaining, c.durationMs));
 }
 
 function paintStopwatchNode(now) {
-  if (!clockNode) return;
-  const text = formatStopwatch(elapsedFrom(state.stopwatch, now));
-  if (clockNode.textContent !== text) clockNode.textContent = text;
+  const elapsed = elapsedFrom(state.stopwatch, now);
+  setClockText(formatStopwatch(elapsed));
+  setDialProgress((elapsed % MINUTE) / MINUTE);
 }
 
 function paintPomodoroNode(now) {
-  if (!clockNode) return;
   const p = state.pomodoro;
   const remaining = p.running ? countdownRemaining(p.endAt, now) : p.remainingMs;
-  const text = formatClock(remaining);
-  if (clockNode.textContent !== text) clockNode.textContent = text;
-  if (progressNode) {
-    progressNode.style.width = `${Math.round(elapsedFraction(remaining, phaseDurationMs(p.settings, p.phase)) * 100)}%`;
-  }
+  setClockText(formatClock(remaining));
+  setDialProgress(elapsedFraction(remaining, phaseDurationMs(p.settings, p.phase)));
 }
 
 function paintNow(now = Date.now()) {
@@ -597,6 +631,7 @@ function updateTitle(now = Date.now()) {
 function draw() {
   clockNode = null;
   progressNode = null;
+  dialNode = null;
   const tabs = segments(
     [
       { id: 'timer', label: t('tabTimer') },
@@ -623,6 +658,7 @@ function draw() {
   );
   clockNode = root.querySelector('[data-clock]');
   progressNode = root.querySelector('[data-progress]');
+  dialNode = root.querySelector('[data-dial]');
   syncWake();
   paintNow();
   updateTitle();

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 69,
-    "contentSha256": "1ec3c2b5a65b13cf40a8cdc6db26d46ac08c729b1f156c620742486f11af2c28"
+    "sequence": 70,
+    "contentSha256": "e5fbba419ab4003a66e323238f007a9c5f66d40a146e2209435cd413f008a3a1"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -3424,6 +3424,60 @@
             "strings.js": "1bfad525f94b6d09557d5b6b0b712a8d2b5e7315dfb2f0c2b19eb8836f80f30e"
           },
           "icon": "apps/com.sobabear.collider/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.0.4",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.collider",
+            "version": "1.0.4",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "A dark event-display detector with glowing particle tracks, a cleaner lab readout, refreshed rows and tabs, and a new app icon.",
+            "ko": "빛나는 입자 궤적을 담은 어두운 이벤트 디스플레이 검출기, 더 깔끔해진 연구소 수치와 목록·탭, 새 앱 아이콘.",
+            "ja": "光る粒子トラックを備えた暗いイベントディスプレイ型の検出器、見やすくなった研究値と行・タブ、新しいアプリアイコン。",
+            "zh-Hans": "深色事件显示风格的探测器与发光粒子轨迹，更清爽的研究读数、列表和标签页，以及全新应用图标。",
+            "zh-Hant": "深色事件顯示風格的偵測器與發光粒子軌跡，更清爽的研究讀數、列表與分頁，以及全新應用程式圖示。",
+            "fr": "Un détecteur sombre façon affichage d'événements avec des traces de particules lumineuses, un relevé de labo plus clair, des lignes et onglets raffinés et une nouvelle icône.",
+            "es": "Un detector oscuro estilo visor de eventos con trazos de partículas luminosos, lecturas de laboratorio más claras, filas y pestañas renovadas y un nuevo icono.",
+            "pt-BR": "Um detector escuro estilo visor de eventos com trilhas de partículas brilhantes, leituras de laboratório mais claras, linhas e abas renovadas e um novo ícone.",
+            "ru": "Тёмный детектор в стиле дисплея событий со светящимися треками частиц, более аккуратные показатели лаборатории, списки и вкладки и новая иконка.",
+            "nl": "Een donkere detector als eventdisplay met oplichtende deeltjessporen, een schonere labuitlezing, vernieuwde rijen en tabbladen en een nieuw app-icoon.",
+            "ar": "كاشف داكن بأسلوب عرض الأحداث مع مسارات جسيمات متوهجة، وقراءات مختبر أوضح، وصفوف وعلامات تبويب محدّثة، وأيقونة تطبيق جديدة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.collider/1.0.4/screenshots/1-research.webp",
+            "apps/com.sobabear.collider/1.0.4/screenshots/2-article.webp",
+            "apps/com.sobabear.collider/1.0.4/screenshots/3-hire.webp"
+          ],
+          "package": {
+            "size": 114815,
+            "sha256": "4be0debf18d08d8624068d06784950630acf7f5e050a35a6eb94241ae1ddb1c5",
+            "unpackedSize": 421700,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "cb1425d2640549c9bc29017c6948e3401ba72eed09efe0d1dba6e608cd27ded9",
+            "app.js": "2e15821209dcbadc01cf1a167757c5ead76157456cbd2b023306bdc53d962f26",
+            "collider.js": "db1121742154762f60fb75efe1b43603839b16e8fa5ecab3343376173a9a5b2c",
+            "detector.js": "aa58f5550412be65e2bb1d808946cadb1a432a85a50726d0477765022097ee8e",
+            "icon.svg": "07d485d5f22c683886bb5531e31ea75d8eddeebb403a2cfea83c2a099fa0f60f",
+            "index.html": "4c4e2e80c725ca5cc3a9b2b53169d10664beb7dc1ffac6b5b9b10106205a6f08",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "79c064ae0a9be640c8b43814ec686e2b6e177575b934f80e22f050bf1814676b",
+            "strings.js": "1bfad525f94b6d09557d5b6b0b712a8d2b5e7315dfb2f0c2b19eb8836f80f30e"
+          },
+          "icon": "apps/com.sobabear.collider/1.0.4/web/icon.svg"
         }
       ]
     },
@@ -7997,6 +8051,74 @@
             "widget.js": "5b8972f672504101a85159b22bb0401238c3dda30937af4b664ce216fed13e19"
           },
           "icon": "apps/com.sobabear.renewals/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.renewals",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0",
+            "widget": {
+              "entry": "widget.html",
+              "size": "small"
+            }
+          },
+          "releaseNotes": {
+            "en": "A calm paper-ledger look with a deep green accent, clearer monthly statement, refreshed month calendar, detail sheet and widget.",
+            "ko": "깊은 초록 액센트의 차분한 종이 가계부 디자인, 더 명확한 월 요약, 월 캘린더·상세 시트·위젯 개선.",
+            "ja": "深い緑のアクセントを使った落ち着いた紙の家計簿風デザイン、分かりやすい月次サマリー、月間カレンダー・詳細シート・ウィジェットを刷新。",
+            "zh-Hans": "沉稳的纸质账本风格与深绿色点缀，更清晰的月度账单、月历、详情页和小组件。",
+            "zh-Hant": "沉穩的紙本帳本風格與深綠色點綴，更清晰的月度帳單、月曆、詳細頁面與小工具。",
+            "fr": "Un aspect calme de carnet de comptes en papier avec un accent vert profond, relevé mensuel plus clair, calendrier, fiche de détail et widget raffinés.",
+            "es": "Un aire sereno de libro de cuentas en papel con acento verde profundo, resumen mensual más claro, calendario, ficha de detalle y widget renovados.",
+            "pt-BR": "Um visual calmo de livro-caixa em papel com destaque verde profundo, resumo mensal mais claro, calendário, ficha de detalhes e widget renovados.",
+            "ru": "Спокойный дизайн бумажной книги учёта с тёмно-зелёным акцентом, более ясная месячная сводка, обновлённые календарь, карточка и виджет.",
+            "nl": "Een rustige papieren huishoudboekjeslook met diepgroen accent, duidelijkere maandoverzicht, vernieuwde maandkalender, detailblad en widget.",
+            "ar": "مظهر هادئ لدفتر حسابات ورقي بلمسة خضراء داكنة، وملخص شهري أوضح، وتقويم شهري ولوحة تفاصيل وودجت محدّثة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.renewals/1.0.2/screenshots/1-overview.webp",
+            "apps/com.sobabear.renewals/1.0.2/screenshots/2-subscriptions.webp",
+            "apps/com.sobabear.renewals/1.0.2/screenshots/3-calendar.webp",
+            "apps/com.sobabear.renewals/1.0.2/screenshots/4-detail.webp",
+            "apps/com.sobabear.renewals/1.0.2/screenshots/5-add.webp"
+          ],
+          "package": {
+            "size": 59525,
+            "sha256": "8a935e3c43dc4b881199ddb2537f40fef31d164f3a02712f9d78db4130960a47",
+            "unpackedSize": 199623,
+            "files": 19
+          },
+          "fileHashes": {
+            "app.css": "ea6b83d9d64290e5809e4599cc79295ff01800cc122ee19fadf10f3d25f9380f",
+            "app.js": "ab7bc7128622edc33a64de948063db965162e543991a8245e734605cd6062ee4",
+            "backup.js": "f5c2d1aeddbbfd8cceb3a1c0770812f14394dd3ecbaa8220564f7f6ce62db89e",
+            "dates.js": "17272f8fe9a74d8e1c639a9747cc90be177b92b066a64441c10627df35c9656b",
+            "icon.svg": "82e4af7130fb6ab9bdab797551ac180fda28c390c7b419b634da62d60e573094",
+            "ics.js": "c5351be28c4cb538a7ff894ad26c97c580cc2db76a2f6865004724d6eb182705",
+            "index.html": "a18c533e4bbd4843a5697941b1d387f79506429fa97e92ea518de2620902e85a",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "locale.js": "4d5fbf1ba1d2555ae1b65280affa2df2e135eeb70501f9ba7078851211cd9ded",
+            "miniapp.json": "31011160584e8b8b2aa3b59feb8bb6552399c8bf30a2deca16177abc878b8868",
+            "money.js": "8d97c70af6b331e1483c43edea43313bda6f2aff30ea90e1f26b944ed89f2dd9",
+            "renewals.js": "906e686683861d25bfa1a2a549a7dc2cbdedf9ba9ec799590c2de78b7bb2b273",
+            "schedule.js": "01ed3e49c8df2724cb8a722232dcfec87e9f1a4f42e556e9729cefcf6a6057ce",
+            "strings.js": "1b4b038014e0f8f8f9152dd6f9e0436a8616c7d598abea9659fcb8e2231ff81b",
+            "widget.css": "e4a7f94c45024ca0e62f3b6bec2b6d2edf97f2719a308894f9f9c75542a255c7",
+            "widget.html": "7d40f8b4a68e47ef3eb53451288f2eb7395da15c4c1b7c4b8ff26c1778bd0196",
+            "widget.js": "5b8972f672504101a85159b22bb0401238c3dda30937af4b664ce216fed13e19"
+          },
+          "icon": "apps/com.sobabear.renewals/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -8925,6 +9047,68 @@
             "timer.js": "005d83d99ead5b08434333c9e6df2bf72b65b3c3c3d2aa08443e3c01f87a0d1a"
           },
           "icon": "apps/com.sobabear.timer/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.timer",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 3,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "screen.keepAwake"
+            ],
+            "minimumHostVersion": "8.14.1",
+            "hostVersions": {
+              "openminiapp-android": "1.2.0",
+              "snapnote-ios": "8.14.1"
+            }
+          },
+          "releaseNotes": {
+            "en": "A warm, quiet desk-timer look: circular progress dial, crisp tabular numerals, refined presets, fields, switches and lap list.",
+            "ko": "따뜻하고 차분한 탁상용 타이머 디자인. 원형 진행 다이얼, 또렷한 숫자, 정돈된 프리셋·입력란·스위치·랩 목록.",
+            "ja": "温かく静かな卓上タイマーのデザイン。円形の進行ダイヤル、読みやすい数字、洗練されたプリセットや入力欄、スイッチ、ラップ一覧。",
+            "zh-Hans": "温暖安静的桌面计时器外观：环形进度表盘、清晰的等宽数字，以及经过整理的预设、输入框、开关和计次列表。",
+            "zh-Hant": "溫暖安靜的桌面計時器外觀：環形進度錶盤、清晰的等寬數字，以及經過整理的預設、輸入框、開關與計次列表。",
+            "fr": "Un look de minuteur de bureau chaleureux et sobre : cadran circulaire, chiffres nets, préréglages, champs, interrupteurs et tours raffinés.",
+            "es": "Un aspecto cálido y sereno de temporizador de escritorio: esfera circular, cifras nítidas y preajustes, campos, interruptores y vueltas refinados.",
+            "pt-BR": "Um visual calmo e acolhedor de timer de mesa: mostrador circular, números nítidos e predefinições, campos, interruptores e voltas refinados.",
+            "ru": "Тёплый и спокойный вид настольного таймера: круговая шкала прогресса, чёткие цифры, обновлённые пресеты, поля, переключатели и список кругов.",
+            "nl": "Een warme, rustige keukentimerlook: ronde voortgangsring, scherpe cijfers en verfijnde presets, velden, schakelaars en rondelijst.",
+            "ar": "مظهر دافئ وهادئ لمؤقت المكتب: قرص تقدّم دائري، وأرقام واضحة، وإعدادات وحقول ومفاتيح وقائمة لفات محسّنة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.timer/1.0.2/screenshots/1-countdown-light.webp",
+            "apps/com.sobabear.timer/1.0.2/screenshots/2-countdown-dark.webp",
+            "apps/com.sobabear.timer/1.0.2/screenshots/3-stopwatch-light.webp",
+            "apps/com.sobabear.timer/1.0.2/screenshots/4-pomodoro-dark.webp",
+            "apps/com.sobabear.timer/1.0.2/screenshots/5-countdown-ko.webp"
+          ],
+          "package": {
+            "size": 26956,
+            "sha256": "d12fdb1cb232e96ea5d62acddbd70f50c660605927ac00fe65c85607197e3010",
+            "unpackedSize": 86149,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "3063777219d5f8d6d9cd06a9d43c0d978b328d6b699c850afcba1b0bc3352cf2",
+            "app.js": "5a8921e0828878351062c13253001820ae5f3f7c15c397b08f5e46d8b573bc2e",
+            "chime.js": "58420b7a869223645aac7aa18229ea4eddca40d8242f5ef8835be04b2eb1ab6d",
+            "icon.svg": "b70950791325dc6e8dde374bdcbe807bbc83f6611977b2bcd064306481483ad8",
+            "index.html": "7f1f547036c961fdaef2a95546f34010ab19dc040ac8efe65b8cee85d185ea06",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "9f0ef1c106c6ac11be47f9cb15b137e75dc5b3b515f9e192b9982044041734b9",
+            "strings.js": "de473950509c548912c83ccd654b4a68276cf2be94b8e4b39f216b9e1bcbd9c1",
+            "timer.js": "005d83d99ead5b08434333c9e6df2bf72b65b3c3c3d2aa08443e3c01f87a0d1a"
+          },
+          "icon": "apps/com.sobabear.timer/1.0.2/web/icon.svg"
         }
       ]
     },
@@ -9043,6 +9227,67 @@
             "strings.js": "bed99e6b164c121f2da434bd8fddbed546f31ceb5da68f0c689c40ac54f1f468"
           },
           "icon": "apps/com.sobabear.flipbook/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.flipbook",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "A warm sketchbook redesign with a blue-pencil onion skin, clearer transport controls, refined speed and frame strip, and a refreshed icon.",
+            "ko": "따뜻한 스케치북 디자인, 파란 연필 느낌의 어니언 스킨, 더 명확한 재생 조작부와 속도·프레임 스트립, 새 아이콘.",
+            "ja": "温かなスケッチブック風デザイン、青鉛筆のオニオンスキン、分かりやすい再生操作とスピード・フレームストリップ、新しいアイコン。",
+            "zh-Hans": "温暖的速写本风格重设计，蓝色铅笔洋葱皮效果，更清晰播放控制、速度和帧条，以及新图标。",
+            "zh-Hant": "溫暖的速寫本風格重新設計，藍色鉛筆洋蔥皮效果，更清晰的播放控制、速度與影格列，以及新圖示。",
+            "fr": "Une refonte façon carnet de croquis chaleureux avec pelure d'oignon au crayon bleu, commandes de lecture plus claires, vitesse et pellicule raffinées, nouvelle icône.",
+            "es": "Un rediseño cálido de cuaderno de bocetos con papel cebolla a lápiz azul, controles de reproducción más claros, velocidad y tira de fotogramas refinadas y nuevo icono.",
+            "pt-BR": "Um visual acolhedor de caderno de esboços com papel-cebola a lápis azul, controles de reprodução mais claros, velocidade e tira de quadros refinadas e novo ícone.",
+            "ru": "Тёплый дизайн в духе блокнота для набросков, синий карандашный «лук-скин», более понятные элементы управления, скорость и лента кадров, новая иконка.",
+            "nl": "Een warme schetsboekmake-over met blauw-potlood-onion skin, duidelijkere afspeelknoppen, verfijnde snelheid en framestrip en een nieuw icoon.",
+            "ar": "تصميم دافئ بدفتر رسم مع طبقة بصلية بقلم رصاص أزرق، وعناصر تحكم تشغيل أوضح، وشريط سرعة وإطارات محسّن، وأيقونة جديدة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.flipbook/1.0.3/screenshots/1-bounce-light.webp",
+            "apps/com.sobabear.flipbook/1.0.3/screenshots/2-flower-dark.webp",
+            "apps/com.sobabear.flipbook/1.0.3/screenshots/3-walk-light-ko.webp",
+            "apps/com.sobabear.flipbook/1.0.3/screenshots/4-rocket-dark-ko.webp"
+          ],
+          "package": {
+            "size": 24846,
+            "sha256": "b8f37326af88d357095fad6ea647077ddef6f5004c4df8bcbddea0371fb97d69",
+            "unpackedSize": 73267,
+            "files": 11
+          },
+          "fileHashes": {
+            "app.css": "39c016f03febd635b905de4299b3b1199507a6717f3b13344775666efb811c98",
+            "app.js": "085fcb7f2f457d27055a66d53092dfc9116cadf274971db6e66389b212dd5f49",
+            "export.js": "215958c47d737070e107512606163d9cd1fdea81340e03b39d3ea20d0e02197b",
+            "flipbook.js": "8ab0d3edc1b7d562e23cde5d333ff266769ba6a9bb0dbbd1371e85ce8da1c91c",
+            "icon.svg": "71c29b23f3b46d081bdddd12713b9feb939581798add2bb333d8a76e1fad8cbf",
+            "index.html": "00f86322a56db5db7a01f30aca47a5588ba7502062089082cb691ffd651fd088",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "18d1e5ce6d84f34beca20b2ac5b291e04438c4dd9ded067e460c23fdedaea371",
+            "strings.js": "bed99e6b164c121f2da434bd8fddbed546f31ceb5da68f0c689c40ac54f1f468"
+          },
+          "icon": "apps/com.sobabear.flipbook/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -9283,6 +9528,68 @@
             "strings.js": "aea6219de2d5a9c4697ead04b37455411317251d9679bc5faa49ca4037385fb8"
           },
           "icon": "apps/com.sobabear.wetpaint/1.0.2/web/icon.svg"
+        },
+        {
+          "version": "1.0.3",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.wetpaint",
+            "version": "1.0.3",
+            "entry": "index.html",
+            "runtime": 4,
+            "offline": "full",
+            "network": [],
+            "permissions": [
+              "files.export",
+              "share.compose"
+            ],
+            "minimumHostVersion": "8.14.2",
+            "hostVersions": {
+              "openminiapp-android": "1.3.0"
+            }
+          },
+          "releaseNotes": {
+            "en": "A warmer studio look with a redesigned paint tray, sharper controls, richer paper texture, stronger watercolor edges and granulation.",
+            "ko": "따뜻한 작업실 분위기의 새 팔레트 트레이와 더 또렷해진 조작부, 풍부해진 종이 질감, 살아난 수채화 번짐과 가장자리 농도.",
+            "ja": "温かみのあるアトリエ風のデザイン、刷新したパレットトレイと操作部、豊かな紙の質感、より自然な水彩の縁と粒状感。",
+            "zh-Hans": "更温暖的画室风格，重新设计的调色盘托盘与控件，更丰富的纸张质感，以及更自然的水彩边缘和颗粒感。",
+            "zh-Hant": "更溫暖的畫室風格，重新設計的調色盤托盤與控制項，更豐富的紙張質感，以及更自然的水彩邊緣與顆粒感。",
+            "fr": "Un look d'atelier plus chaleureux, palette et contrôles repensés, papier plus riche, bords et grain d'aquarelle plus naturels.",
+            "es": "Un aire de taller más cálido, bandeja y controles rediseñados, papel más rico y bordes y granulación de acuarela más naturales.",
+            "pt-BR": "Um visual de ateliê mais acolhedor, bandeja e controles redesenhados, papel mais rico e bordas e granulação de aquarela mais naturais.",
+            "ru": "Более тёплый вид мастерской, обновлённая палитра и элементы управления, более фактурная бумага и естественные края и зернистость акварели.",
+            "nl": "Een warmere atelierlook, vernieuwde verfpalen en bediening, rijkere papiertextuur en natuurlijkere aquarelranden en korrel.",
+            "ar": "مظهر استوديو أكثر دفئًا مع لوحة ألوان وعناصر تحكم معاد تصميمها، وملمس ورق أغنى، وحواف وتدرّج حبيبي أكثر طبيعية للألوان المائية."
+          },
+          "screenshots": [
+            "apps/com.sobabear.wetpaint/1.0.3/screenshots/1-sunset-light.webp",
+            "apps/com.sobabear.wetpaint/1.0.3/screenshots/2-meadow-dark.webp",
+            "apps/com.sobabear.wetpaint/1.0.3/screenshots/3-rainbow-light-ko.webp",
+            "apps/com.sobabear.wetpaint/1.0.3/screenshots/4-ink-mountains-dark-ko.webp"
+          ],
+          "package": {
+            "size": 28060,
+            "sha256": "ed6bd4933d48823f86a80542dfc0ced246df8f6499fe49ac5e278c7b653baff2",
+            "unpackedSize": 78819,
+            "files": 12
+          },
+          "fileHashes": {
+            "app.css": "be74e7c1a217621687a802f14608e9e94c16c3dd2fc2739c9563bac06ac0801c",
+            "app.js": "b1617e9566363304aaf24a2d545aa3c293bda5c4d7eb79eb162512277d92ea6a",
+            "export.js": "70454c6144953f3ddc3c3536bd70b79e7873117188e7a4f2ee343c53772e54a3",
+            "icon.svg": "6f8ff86602e864766bffa7ea2671961fd03418574bc998a050898e3fa7701a45",
+            "index.html": "956288e5284379cc249374d6121437c2a1cc5166144c42b290c9c9ed7949002c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2ebbd71296032674021f84517669fff86fa2d9873d3d296d83fae25dceed9876",
+            "pigment.js": "509710ea8f4bc3cff7d08728996629509b8128f0861f790cea25f828f62d2b75",
+            "sim.js": "94612f2dd24c7f0505da80adbb587d2d36002c4ab1fedc1d04cbd58e6b4acebf",
+            "strings.js": "aea6219de2d5a9c4697ead04b37455411317251d9679bc5faa49ca4037385fb8"
+          },
+          "icon": "apps/com.sobabear.wetpaint/1.0.3/web/icon.svg"
         }
       ]
     },
@@ -10252,6 +10559,58 @@
             "strings.js": "66b68fb3055b965d3f3832f0da0f5b968e895303233a4f3bc41d228bc4b68c5f"
           },
           "icon": "apps/com.sobabear.huolong/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.0.2",
+          "publishedAt": "2027-01-01T07:19:11.893Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.huolong",
+            "version": "1.0.2",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "A redrawn fire dragon with a flowing body, flame crest and antlers, organic watercolor blooms, layered ink strokes and a tidier header with the mood palette.",
+            "ko": "흐르는 몸체·불꽃 갈기·뿔을 갖춘 불용 재작화, 유기적인 수채화 번짐, 겹친 먹 선, 색 팔레트를 정리한 헤더.",
+            "ja": "流れる体と炎のたてがみ・角を備えた火のドラゴンを描き直し、有機的な水彩のにじみ、重ねた墨線、色パレットを整理したヘッダー。",
+            "zh-Hans": "重绘的火龙拥有流畅身躯、火焰鬃毛和龙角，更自然的水彩晕染、层次分明的墨线，以及整理后的配色与页头。",
+            "zh-Hant": "重繪的火龍擁有流暢身軀、火焰鬃毛與龍角，更自然的水彩暈染、層次分明的墨線，以及整理後的配色與頁首。",
+            "fr": "Un dragon de feu redessiné avec un corps fluide, une crête de flammes et des bois, des fleurs d'aquarelle organiques, des traits d'encre superposés et un en-tête plus net avec la palette.",
+            "es": "Un dragón de fuego redibujado con cuerpo fluido, cresta de llamas y astas, flores de acuarela orgánicas, trazos de tinta en capas y una cabecera más ordenada con la paleta.",
+            "pt-BR": "Um dragão de fogo redesenhado com corpo fluido, crista de chamas e chifres, manchas de aquarela orgânicas, traços de tinta em camadas e um cabeçalho mais limpo com a paleta.",
+            "ru": "Огненный дракон перерисован: плавное тело, пламенный гребень и рога, органичные акварельные разводы, многослойные чернильные штрихи и аккуратная шапка с палитрой.",
+            "nl": "Een opnieuw getekende vuurdraak met vloeiend lijf, vlammenkam en geweien, organische aquarelvlekken, gelaagde inktlijnen en een nettere kop met het kleurenpalet.",
+            "ar": "إعادة رسم التنين الناري بجسم انسيابي وعرف لهب وقرون، وبقع ألوان مائية عضوية، وخطوط حبر متعددة الطبقات، وترويسة أنظف مع لوحة الألوان."
+          },
+          "screenshots": [
+            "apps/com.sobabear.huolong/1.0.2/screenshots/1-first-bloom.webp",
+            "apps/com.sobabear.huolong/1.0.2/screenshots/2-blossom-garden.webp",
+            "apps/com.sobabear.huolong/1.0.2/screenshots/3-tide-ko.webp"
+          ],
+          "package": {
+            "size": 27710,
+            "sha256": "61888056f5a835d7c36515dd61d0e62d2a6ce4f10324ec392074bb208c6e56e3",
+            "unpackedSize": 80563,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "0677f5149ed11b4da8295bfb1cac37991d06a2fc7a6afc9491b8cca6c707e9e6",
+            "app.js": "90cbf24a256dded319d3a77645f15b735f61da6892faa4ef28e1a63f252faf63",
+            "dragon.js": "49764f89d980b42189b1f4579cfb476d84c935d4c3616d8573d93458c2a96127",
+            "icon.svg": "175eb0c7b385446a5fde0b55e7eba62bd3c931d8888276ea8499846c03cfa8cc",
+            "index.html": "6fa7f7432abe74e0af753c1a5053b9340288b8f2b212912630a9bf1495d72ea5",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "cb678fc3d12d4d7a7c9a2edde5fe3e60a5fc202c1f92961456b2b6e675afeb0c",
+            "strings.js": "66b68fb3055b965d3f3832f0da0f5b968e895303233a4f3bc41d228bc4b68c5f"
+          },
+          "icon": "apps/com.sobabear.huolong/1.0.2/web/icon.svg"
         }
       ]
     },

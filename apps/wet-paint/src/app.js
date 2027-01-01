@@ -67,7 +67,7 @@ const sheetFrame = sheetCtx.createImageData(SIM_W, SIM_H);
 
 let paperOverlay = null;
 
-/** Speckle and soft fibres drawn over the wash so the paper reads as paper. */
+/** Speckle, soft fibres and slow paper mottling so the sheet reads as cotton paper. */
 function makePaperOverlay(w, h, seed = 97531) {
   const layer = document.createElement('canvas');
   layer.width = w;
@@ -80,26 +80,49 @@ function makePaperOverlay(w, h, seed = 97531) {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;
   };
+  // Low-frequency absorbency map, sampled bilinearly: uneven pulp gives the
+  // sheet a soft warm blotchiness behind the speckle.
+  const cell = 22;
+  const gw = Math.ceil(w / cell) + 2;
+  const gh = Math.ceil(h / cell) + 2;
+  const grid = new Float32Array(gw * gh);
+  for (let i = 0; i < grid.length; i += 1) grid[i] = rnd();
+  const mottle = (x, y) => {
+    const gx = x / cell;
+    const gy = y / cell;
+    const xi = Math.floor(gx);
+    const yi = Math.floor(gy);
+    const fx = gx - xi;
+    const fy = gy - yi;
+    const a = grid[yi * gw + xi];
+    const b = grid[yi * gw + xi + 1];
+    const c = grid[(yi + 1) * gw + xi];
+    const d = grid[(yi + 1) * gw + xi + 1];
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  };
   const pixels = w * h;
-  for (let i = 0; i < pixels; i += 1) {
-    const n = rnd();
-    const alpha = n < 0.07 ? 10 + rnd() * 16 : rnd() * 5;
-    const o = i * 4;
-    data[o] = 96;
-    data[o + 1] = 78;
-    data[o + 2] = 54;
-    data[o + 3] = alpha;
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const i = y * w + x;
+      const n = rnd();
+      const alpha = (n < 0.07 ? 10 + rnd() * 16 : rnd() * 5) + mottle(x, y) * 7;
+      const o = i * 4;
+      data[o] = 104;
+      data[o + 1] = 84;
+      data[o + 2] = 58;
+      data[o + 3] = alpha;
+    }
   }
   ctx.putImageData(image, 0, 0);
   ctx.lineCap = 'round';
-  const fibers = Math.round((w * h) / 9000);
+  const fibers = Math.round((w * h) / 7000);
   for (let k = 0; k < fibers; k += 1) {
     const x = rnd() * w;
     const y = rnd() * h;
-    const len = 8 + rnd() * 26;
+    const len = 8 + rnd() * 28;
     const angle = rnd() * Math.PI;
-    ctx.strokeStyle = `rgba(122, 100, 70, ${(0.04 + rnd() * 0.05).toFixed(3)})`;
-    ctx.lineWidth = 0.6 + rnd() * 0.8;
+    ctx.strokeStyle = `rgba(122, 100, 70, ${(0.05 + rnd() * 0.06).toFixed(3)})`;
+    ctx.lineWidth = 0.6 + rnd() * 0.9;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.quadraticCurveTo(
@@ -126,6 +149,15 @@ function drawView() {
   vctx.fillRect(0, 0, VIEW_W, VIEW_H);
   vctx.drawImage(sheetCanvas, 0, 0, VIEW_W, VIEW_H);
   vctx.drawImage(paperOverlay, 0, 0);
+  // Soft turn of the sheet edge: very light, just enough to seat the paper.
+  const shade = vctx.createRadialGradient(
+    VIEW_W * 0.5, VIEW_H * 0.46, VIEW_W * 0.42,
+    VIEW_W * 0.5, VIEW_H * 0.46, VIEW_H * 0.78,
+  );
+  shade.addColorStop(0, 'rgba(80, 58, 30, 0)');
+  shade.addColorStop(1, 'rgba(80, 58, 30, 0.09)');
+  vctx.fillStyle = shade;
+  vctx.fillRect(0, 0, VIEW_W, VIEW_H);
 }
 
 function redraw() {

@@ -85,15 +85,17 @@ body {
 .hl-intro p {
   max-width: 300px;
   margin: 0;
-  padding: 16px 20px;
+  padding: 18px 22px;
   border: 1px solid var(--hl-hair);
-  border-radius: 20px;
-  background: rgba(251, 246, 236, 0.74);
-  color: rgba(44, 37, 32, 0.86);
+  border-top: 3px solid #b8472a;
+  border-radius: 18px;
+  background: rgba(251, 246, 236, 0.82);
+  color: rgba(44, 37, 32, 0.88);
   font-family: var(--hl-serif);
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   line-height: 1.5;
   text-align: center;
+  box-shadow: 0 14px 34px rgba(90, 60, 30, 0.12);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -104,48 +106,53 @@ body {
   top: calc(12px + env(safe-area-inset-top));
   z-index: 3;
   display: flex;
-  justify-content: flex-start;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   width: min(calc(100% - 24px), 520px);
   transform: translateX(-50%);
   pointer-events: none;
 }
 
 .hl-brand {
+  min-width: 0;
   max-width: 100%;
-  padding: 12px 16px;
+  padding: 10px 14px 11px;
   border: 1px solid var(--hl-hair);
-  border-radius: 20px;
+  border-radius: 16px;
   background: var(--hl-paper);
-  box-shadow: 0 8px 24px rgba(90, 60, 30, 0.14);
+  box-shadow: 0 8px 22px rgba(90, 60, 30, 0.12);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  /* Only the mood dots take pointer input, so drawing works under the panel. */
+  /* Only the mood dots take pointer input, so drawing works under the panels. */
   pointer-events: none;
-}
-
-.hl-brand-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2px 12px;
 }
 
 .hl-kicker {
   display: block;
-  font-size: var(--fs-sm);
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--hl-muted);
 }
 
 .hl-moods {
-  display: flex;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
   gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--hl-hair);
+  border-radius: 18px;
+  background: var(--hl-paper);
+  box-shadow: 0 8px 22px rgba(90, 60, 30, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
 }
 
-/* 44px touch target with a 30px swatch painted in the centre. */
+/* 44px touch target with a 28px swatch painted in the centre. */
 .hl-mood {
   position: relative;
   width: 44px;
@@ -160,15 +167,17 @@ body {
 .hl-mood::before {
   content: '';
   position: absolute;
-  inset: 7px;
-  border: 2px solid #2c2520;
+  inset: 8px;
+  border: 1.5px solid rgba(44, 37, 32, 0.78);
   border-radius: 50%;
-  background: var(--dot, #d2452f);
-  box-shadow: 0 2px 6px rgba(70, 45, 20, 0.18);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 50% 45%, var(--dot, #d2452f) 0%, var(--dot, #d2452f) 58%, rgba(70, 40, 20, 0.28) 130%);
+  box-shadow: 0 2px 5px rgba(70, 45, 20, 0.16);
 }
 
 .hl-mood[aria-pressed='true']::before {
-  box-shadow: 0 0 0 2px #fbf6ec, 0 0 0 4px #2c2520, 0 2px 6px rgba(70, 45, 20, 0.18);
+  box-shadow: 0 0 0 2px #fbf6ec, 0 0 0 3.5px #2c2520, 0 2px 5px rgba(70, 45, 20, 0.18);
 }
 
 .hl-mood:focus-visible {
@@ -177,9 +186,9 @@ body {
 }
 
 .hl-title {
-  margin: 4px 0 2px;
+  margin: 3px 0 2px;
   font-family: var(--hl-serif);
-  font-size: var(--fs-title);
+  font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -187,8 +196,8 @@ body {
 
 .hl-sub {
   margin: 0;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: var(--hl-muted);
 }
 
@@ -213,7 +222,7 @@ body {
   border-radius: 999px;
   background: var(--hl-paper);
   color: var(--hl-muted);
-  font-size: var(--fs-sm);
+  font-size: 0.78rem;
   line-height: 1.35;
   text-align: center;
   backdrop-filter: blur(10px);
@@ -227,21 +236,22 @@ body {
 }
 
 .hl-chip {
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 46px;
+  padding: 0 22px;
   border: 1px solid rgba(70, 48, 24, 32%);
   border-radius: 999px;
   background: var(--hl-paper-solid);
   color: var(--hl-ink);
   font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(90, 60, 30, 0.14);
+  box-shadow: 0 4px 14px rgba(90, 60, 30, 0.12);
 }
 
 .hl-chip-primary {
   border-color: transparent;
   background: var(--hl-ink);
   color: #fbf6ec;
+  box-shadow: 0 8px 20px rgba(44, 37, 32, 0.22);
 }
 
 .hl-chip:active {

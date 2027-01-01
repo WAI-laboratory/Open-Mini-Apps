@@ -248,10 +248,17 @@ undoBtn.addEventListener('click', undoClear);
 function inkSegment(from, to) {
   const dist = Math.hypot(to.x - from.x, to.y - from.y);
   const width = clamp(15 - dist * 0.9, 4.5, 13) * Math.min(unit, 1.25);
-  inkCtx.strokeStyle = 'rgba(28,24,32,0.88)';
-  inkCtx.lineWidth = width;
   inkCtx.lineCap = 'round';
   inkCtx.lineJoin = 'round';
+  // Soft bleed halo under a denser core reads like wet ink on rice paper.
+  inkCtx.strokeStyle = 'rgba(30,25,32,0.13)';
+  inkCtx.lineWidth = width * 1.85;
+  inkCtx.beginPath();
+  inkCtx.moveTo(from.x, from.y);
+  inkCtx.lineTo(to.x, to.y);
+  inkCtx.stroke();
+  inkCtx.strokeStyle = 'rgba(24,20,28,0.9)';
+  inkCtx.lineWidth = width;
   inkCtx.beginPath();
   inkCtx.moveTo(from.x, from.y);
   inkCtx.lineTo(to.x, to.y);
@@ -261,7 +268,11 @@ function inkSegment(from, to) {
 
 function inkDot(point) {
   const radius = 7 * Math.min(unit, 1.25);
-  inkCtx.fillStyle = 'rgba(28,24,32,0.88)';
+  inkCtx.fillStyle = 'rgba(30,25,32,0.13)';
+  inkCtx.beginPath();
+  inkCtx.arc(point.x, point.y, radius * 1.7, 0, Math.PI * 2);
+  inkCtx.fill();
+  inkCtx.fillStyle = 'rgba(24,20,28,0.9)';
   inkCtx.beginPath();
   inkCtx.arc(point.x, point.y, radius, 0, Math.PI * 2);
   inkCtx.fill();
@@ -332,12 +343,28 @@ function eraseInkAt(x, y, radius) {
   inkCtx.restore();
 }
 
+function blobParams(rand) {
+  return {
+    h1: 0.1 + rand() * 0.12,
+    h2: 0.05 + rand() * 0.08,
+    h3: 0.06 + rand() * 0.09,
+    p1: rand() * 6.283,
+    p2: rand() * 6.283,
+    p3: rand() * 6.283,
+    specks: Array.from({ length: 5 }, () => ({
+      a: rand() * 6.283,
+      d: 0.52 + rand() * 0.38,
+      s: 0.018 + rand() * 0.032,
+    })),
+  };
+}
+
 function spawnBloom(x, y) {
   const rand = seededRandom((bloomCounter + 1) * 7919 + 17);
   const color = colorFor(paletteId, bloomCounter);
   const count = bloomCounter;
   bloomCounter += 1;
-  const blobs = [{ ox: 0, oy: 0, s: 1, c: color }];
+  const blobs = [{ ox: 0, oy: 0, s: 1, c: color, ...blobParams(rand) }];
   const extra = 2 + Math.floor(rand() * 2);
   for (let i = 0; i < extra; i += 1) {
     blobs.push({
@@ -345,6 +372,7 @@ function spawnBloom(x, y) {
       oy: (rand() - 0.5) * 1.15,
       s: 0.48 + rand() * 0.42,
       c: colorFor(paletteId, count + i + (rand() < 0.5 ? 1 : 2)),
+      ...blobParams(rand),
     });
   }
   blooms.push({
@@ -364,28 +392,60 @@ function spawnBloom(x, y) {
   eraseInkAt(x, y, grid.cell * 0.74);
 }
 
+/** A closed organic wash outline: a circle pushed in and out by harmonics. */
+function blobPath(c, x, y, r, blob) {
+  const steps = 32;
+  const pts = [];
+  for (let i = 0; i < steps; i += 1) {
+    const a = (i / steps) * Math.PI * 2;
+    const rad =
+      r * (1 + blob.h1 * Math.sin(3 * a + blob.p1) + blob.h2 * Math.sin(5 * a + blob.p2) + blob.h3 * Math.sin(2 * a + blob.p3));
+    pts.push([x + Math.cos(a) * rad, y + Math.sin(a) * rad]);
+  }
+  c.beginPath();
+  const last = pts[steps - 1];
+  const first = pts[0];
+  c.moveTo((last[0] + first[0]) / 2, (last[1] + first[1]) / 2);
+  for (let i = 0; i < steps; i += 1) {
+    const cur = pts[i];
+    const next = pts[(i + 1) % steps];
+    c.quadraticCurveTo(cur[0], cur[1], (cur[0] + next[0]) / 2, (cur[1] + next[1]) / 2);
+  }
+  c.closePath();
+}
+
 function paintBloom(c, bloom, grow) {
   for (let i = 0; i < bloom.blobs.length; i += 1) {
     const blob = bloom.blobs[i];
     const r = (bloom.r0 + (bloom.rMax - bloom.r0) * grow) * blob.s;
+    if (r < 0.4) continue;
     const bx = bloom.x + blob.ox * bloom.rMax * (0.3 + 0.55 * grow);
     const by = bloom.y + blob.oy * bloom.rMax * (0.3 + 0.55 * grow);
-    const base = i === 0 ? 0.33 : 0.2;
-    const g = c.createRadialGradient(bx, by, r * 0.05, bx, by, r);
+    const base = i === 0 ? 0.36 : 0.22;
+    blobPath(c, bx, by, r, blob);
+    const g = c.createRadialGradient(bx - r * 0.16, by - r * 0.2, r * 0.05, bx, by, r * 1.08);
     g.addColorStop(0, rgba(blob.c, base));
-    g.addColorStop(0.55, rgba(blob.c, base * 0.72));
-    g.addColorStop(0.86, rgba(blob.c, base * 0.4));
-    g.addColorStop(1, rgba(blob.c, 0));
+    g.addColorStop(0.55, rgba(blob.c, base * 0.82));
+    g.addColorStop(0.86, rgba(blob.c, base * 0.52));
+    g.addColorStop(1, rgba(blob.c, base * 0.14));
     c.fillStyle = g;
-    c.beginPath();
-    c.arc(bx, by, r, 0, Math.PI * 2);
     c.fill();
+    // Pigment pools along the drying edge of the main wash.
     if (i === 0) {
-      c.strokeStyle = rgba(shadeHex(blob.c, 0.7), 0.1 * grow);
-      c.lineWidth = Math.max(1, r * 0.07);
-      c.beginPath();
-      c.arc(bx, by, r * 0.86, 0, Math.PI * 2);
+      c.strokeStyle = rgba(shadeHex(blob.c, 0.68), 0.13 * (0.35 + grow * 0.65));
+      c.lineWidth = Math.max(0.8, r * 0.05);
       c.stroke();
+    }
+    // Granulation flecks inside the main wash.
+    if (i === 0 && grow > 0.2) {
+      c.fillStyle = rgba(shadeHex(blob.c, 0.62), 0.15 * grow);
+      for (const speck of blob.specks) {
+        const sx = bx + Math.cos(speck.a) * speck.d * r;
+        const sy = by + Math.sin(speck.a) * speck.d * r;
+        c.beginPath();
+        c.arc(sx, sy, Math.max(0.5, r * speck.s), 0, Math.PI * 2);
+        c.fill();
+      }
     }
   }
 }
@@ -501,12 +561,9 @@ function drawDragon() {
   const n = points.length;
   const headR = 11.5 * unit;
   const head = points[0];
+  const tail = points[n - 1];
   const neck = points[2];
   const angle = Math.atan2(head.y - neck.y, head.x - neck.x);
-  const fwdX = Math.cos(angle);
-  const fwdY = Math.sin(angle);
-  const sideX = -fwdY;
-  const sideY = fwdX;
   const R = headR;
 
   // Warm halo: multiply keeps the paper light while tinting it like firelight.
@@ -514,8 +571,8 @@ function drawDragon() {
   ctx.globalCompositeOperation = 'multiply';
   const hr = headR * 6.5;
   const halo = ctx.createRadialGradient(head.x, head.y, headR * 0.5, head.x, head.y, hr);
-  halo.addColorStop(0, 'rgba(255,214,130,0.55)');
-  halo.addColorStop(0.5, 'rgba(255,190,110,0.22)');
+  halo.addColorStop(0, 'rgba(255,214,130,0.5)');
+  halo.addColorStop(0.5, 'rgba(255,190,110,0.2)');
   halo.addColorStop(1, 'rgba(255,190,110,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
@@ -523,100 +580,223 @@ function drawDragon() {
   ctx.fill();
   ctx.restore();
 
-  // Flame crest running down the spine.
-  for (let i = 2; i < n - 1; i += 3) {
-    const point = points[i];
-    const prev = points[i - 1];
-    const dx = point.x - prev.x;
-    const dy = point.y - prev.y;
+  // Spine frame: radii and both edges of a tapered ribbon.
+  const radii = [];
+  const left = [];
+  const right = [];
+  for (let i = 0; i < n; i += 1) {
+    const prev = points[Math.max(0, i - 1)];
+    const next = points[Math.min(n - 1, i + 1)];
+    const dx = next.x - prev.x;
+    const dy = next.y - prev.y;
     const len = Math.hypot(dx, dy) || 1;
     const nx = -dy / len;
     const ny = dx / len;
-    const r = bodyRadius(i, n, headR);
-    const flick = reduceMotion ? 0.65 : 0.55 + 0.45 * Math.sin(time * 10 - i * 0.6);
-    const tipX = point.x + nx * r * (1.45 + 1.15 * flick);
-    const tipY = point.y + ny * r * (1.45 + 1.15 * flick) - r * 0.3;
-    ctx.fillStyle = rgba(shadeHex(bodyColor(i / (n - 1)), 1.08), 0.82);
+    const pulse = reduceMotion ? 1 : 0.88 + 0.12 * Math.sin(time * 8.5 - i * 0.5);
+    const r = Math.max(0.8, bodyRadius(i, n, headR) * pulse);
+    radii.push(r);
+    left.push([points[i].x + nx * r, points[i].y + ny * r]);
+    right.push([points[i].x - nx * r, points[i].y - ny * r]);
+  }
+
+  // One continuous serpent body, tail to head, filled with the fire gradient.
+  ctx.beginPath();
+  ctx.moveTo(left[0][0], left[0][1]);
+  for (let i = 1; i < n; i += 1) ctx.lineTo(left[i][0], left[i][1]);
+  for (let i = n - 1; i >= 0; i -= 1) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.closePath();
+  const bodyFill = ctx.createLinearGradient(head.x, head.y, tail.x, tail.y);
+  for (const stop of [0, 0.3, 0.6, 0.85, 1]) bodyFill.addColorStop(stop, bodyColor(stop));
+  ctx.fillStyle = bodyFill;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(110, 32, 18, 0.28)';
+  ctx.lineWidth = Math.max(1, unit * 1.1);
+  ctx.stroke();
+
+  // Flowing flame crest along the outer curve of the back, swept tailward.
+  for (let i = 4; i < n - 3; i += 4) {
+    const prev = points[i - 1];
+    const next = points[i + 1];
+    const dx = next.x - prev.x;
+    const dy = next.y - prev.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const tx = dx / len;
+    const ty = dy / len;
+    const a = points[Math.max(0, i - 2)];
+    const b = points[i];
+    const c = points[Math.min(n - 1, i + 2)];
+    const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+    const side = cross >= 0 ? -1 : 1;
+    const nx = -ty * side;
+    const ny = tx * side;
+    const r = radii[i];
+    const flick = reduceMotion ? 0.6 : 0.5 + 0.5 * Math.sin(time * 9 - i * 0.7);
+    const baseX = points[i].x;
+    const baseY = points[i].y;
+    const bx1 = baseX - tx * r * 0.95 + nx * r * 0.2;
+    const by1 = baseY - ty * r * 0.95 + ny * r * 0.2;
+    const bx2 = baseX + tx * r * 0.95 + nx * r * 0.2;
+    const by2 = baseY + ty * r * 0.95 + ny * r * 0.2;
+    const tipX = baseX + nx * r * (1.55 + 1.0 * flick) + tx * r * (0.8 + 0.45 * flick);
+    const tipY = baseY + ny * r * (1.55 + 1.0 * flick) + ty * r * (0.8 + 0.45 * flick);
+    const ctrlX = baseX + nx * r * 1.05 - tx * r * 0.15;
+    const ctrlY = baseY + ny * r * 1.05 - ty * r * 0.15;
+    const backX = baseX + nx * r * 0.5 + tx * r * 0.45;
+    const backY = baseY + ny * r * 0.5 + ty * r * 0.45;
     ctx.beginPath();
-    ctx.moveTo(point.x + nx * r * 0.4 - (dx / len) * r * 0.8, point.y + ny * r * 0.4 - (dy / len) * r * 0.8);
-    ctx.lineTo(tipX, tipY);
-    ctx.lineTo(point.x + nx * r * 0.4 + (dx / len) * r * 0.8, point.y + ny * r * 0.4 + (dy / len) * r * 0.8);
+    ctx.moveTo(bx1, by1);
+    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+    ctx.quadraticCurveTo(backX, backY, bx2, by2);
     ctx.closePath();
+    ctx.fillStyle = rgba(shadeHex(bodyColor(i / (n - 1)), 1.08), 0.72);
     ctx.fill();
   }
 
-  // Connect the beads into one serpent body, tail to head.
+  // Soft sheen along the spine and a pale belly rim.
   ctx.lineCap = 'round';
-  for (let i = n - 1; i >= 1; i -= 1) {
-    const a = points[i];
-    const b = points[i - 1];
-    const pulse = reduceMotion ? 1 : 0.86 + 0.14 * Math.sin(time * 9 - i * 0.55);
-    const w = Math.max(2, (bodyRadius(i, n, headR) + bodyRadius(i - 1, n, headR)) * pulse);
-    ctx.strokeStyle = bodyColor((i - 0.5) / (n - 1));
-    ctx.lineWidth = w;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(255, 228, 166, 0.26)';
+  ctx.lineWidth = Math.max(1.2, headR * 0.26);
+  ctx.beginPath();
+  ctx.moveTo(points[2].x, points[2].y);
+  for (let i = 3; i < n - 4; i += 1) ctx.lineTo(points[i].x, points[i].y);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255, 214, 150, 0.32)';
+  ctx.lineWidth = Math.max(1, unit * 1.6);
+  ctx.beginPath();
+  ctx.moveTo(right[2][0], right[2][1]);
+  for (let i = 3; i < n - 2; i += 1) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.stroke();
+
+  // Tail wisp curling off the last joint.
+  const tailPrev = points[n - 3];
+  const tlen = Math.hypot(tail.x - tailPrev.x, tail.y - tailPrev.y) || 1;
+  const ttx = (tail.x - tailPrev.x) / tlen;
+  const tty = (tail.y - tailPrev.y) / tlen;
+  const tWave = reduceMotion ? 0.3 : Math.sin(time * 6) * 0.8;
+  for (const [reach, width, alpha] of [[2.8, 1.8, 0.68], [2.1, 3.2, 0.3]]) {
+    ctx.strokeStyle = rgba(bodyColor(0.92), alpha);
+    ctx.lineWidth = width * unit;
     ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
+    ctx.moveTo(tail.x, tail.y);
+    ctx.quadraticCurveTo(
+      tail.x + ttx * R * reach * 0.55 - tty * R * (0.55 + tWave * 0.3),
+      tail.y + tty * R * reach * 0.55 + ttx * R * (0.55 + tWave * 0.3),
+      tail.x + ttx * R * reach - tty * R * (0.15 + tWave),
+      tail.y + tty * R * reach + ttx * R * (0.15 + tWave),
+    );
     ctx.stroke();
   }
 
-  // Shaded beads over the spine.
-  for (let i = n - 1; i >= 0; i -= 1) {
-    const point = points[i];
-    const pulse = reduceMotion ? 1 : 0.86 + 0.14 * Math.sin(time * 9 - i * 0.55);
-    const r = Math.max(1.2, bodyRadius(i, n, headR) * pulse);
-    const color = bodyColor(i / (n - 1));
-    const g = ctx.createRadialGradient(point.x - r * 0.35, point.y - r * 0.38, r * 0.1, point.x, point.y, r * 1.05);
-    g.addColorStop(0, shadeHex(color, 1.32));
-    g.addColorStop(0.55, color);
-    g.addColorStop(1, shadeHex(color, 0.74));
-    ctx.fillStyle = g;
+  // Head, drawn in local coordinates with +x toward the snout.
+  ctx.save();
+  ctx.translate(head.x, head.y);
+  ctx.rotate(angle);
+
+  // Flame mane behind the skull.
+  for (const s of [-1, 1]) {
+    const flick = reduceMotion ? 0.6 : 0.55 + 0.45 * Math.sin(time * 9 + s * 1.4);
     ctx.beginPath();
-    ctx.arc(point.x, point.y, r, 0, Math.PI * 2);
+    ctx.moveTo(-R * 0.45, s * R * 0.56);
+    ctx.quadraticCurveTo(-R * 1.25, s * R * (0.95 + 0.5 * flick), -R * 2.05, s * R * (0.82 + 0.7 * flick));
+    ctx.quadraticCurveTo(-R * 1.35, s * R * 0.72, -R * 0.7, s * R * 0.25);
+    ctx.closePath();
+    ctx.fillStyle = rgba(bodyColor(0.55), 0.78);
     ctx.fill();
   }
-  // Horns sweeping back from the crown.
-  ctx.strokeStyle = '#8a2a1a';
-  ctx.lineWidth = 2.6 * unit;
+
+  // Antler horns sweeping back from the crown.
+  ctx.lineCap = 'round';
   for (const s of [-1, 1]) {
+    ctx.strokeStyle = '#8f2c1c';
+    ctx.lineWidth = 2.4 * unit;
     ctx.beginPath();
-    ctx.moveTo(head.x + sideX * s * R * 0.55 - fwdX * R * 0.2, head.y + sideY * s * R * 0.55 - fwdY * R * 0.2);
-    ctx.quadraticCurveTo(
-      head.x + sideX * s * R * 1.15 - fwdX * R * 0.8,
-      head.y + sideY * s * R * 1.15 - fwdY * R * 0.8,
-      head.x + sideX * s * R * 1.5 - fwdX * R * 1.75,
-      head.y + sideY * s * R * 1.5 - fwdY * R * 1.75,
-    );
+    ctx.moveTo(-R * 0.22, s * R * 0.6);
+    ctx.quadraticCurveTo(-R * 0.72, s * R * 1.35, -R * 1.62, s * R * 1.72);
+    ctx.stroke();
+    ctx.lineWidth = 1.7 * unit;
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.68, s * R * 1.14);
+    ctx.quadraticCurveTo(-R * 1.02, s * R * 1.46, -R * 0.92, s * R * 1.94);
     ctx.stroke();
   }
-  // Whiskers curling forward.
-  ctx.strokeStyle = '#d8571f';
-  ctx.lineWidth = 1.9 * unit;
+
+  // Skull and snout.
+  ctx.beginPath();
+  ctx.moveTo(-R * 1.05, -R * 0.9);
+  ctx.bezierCurveTo(-R * 0.25, -R * 1.16, R * 0.55, -R * 0.92, R * 1.12, -R * 0.48);
+  ctx.bezierCurveTo(R * 1.55, -R * 0.3, R * 1.95, -R * 0.12, R * 2.08, R * 0.02);
+  ctx.bezierCurveTo(R * 1.9, R * 0.3, R * 1.3, R * 0.42, R * 0.86, R * 0.54);
+  ctx.bezierCurveTo(R * 0.4, R * 0.86, -R * 0.38, R * 1.08, -R * 1.05, R * 0.9);
+  ctx.bezierCurveTo(-R * 1.38, R * 0.54, -R * 1.38, -R * 0.54, -R * 1.05, -R * 0.9);
+  ctx.closePath();
+  const headFill = ctx.createLinearGradient(-R * 1.2, 0, R * 2, 0);
+  headFill.addColorStop(0, '#c94622');
+  headFill.addColorStop(0.55, '#f07a2e');
+  headFill.addColorStop(1, '#ffc65c');
+  ctx.fillStyle = headFill;
+  ctx.fill();
+
+  // Jaw line and brow ridges.
+  ctx.strokeStyle = 'rgba(120, 34, 20, 0.5)';
+  ctx.lineWidth = 1.4 * unit;
+  ctx.beginPath();
+  ctx.moveTo(R * 1.92, R * 0.08);
+  ctx.quadraticCurveTo(R * 0.95, R * 0.38, -R * 0.42, R * 0.62);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(128, 38, 20, 0.42)';
+  ctx.lineWidth = 1.2 * unit;
   for (const s of [-1, 1]) {
-    const wave = Math.sin(time * 7 + s) * R * 0.35;
     ctx.beginPath();
-    ctx.moveTo(head.x + fwdX * R * 0.7 + sideX * s * R * 0.45, head.y + fwdY * R * 0.7 + sideY * s * R * 0.45);
-    ctx.quadraticCurveTo(
-      head.x + fwdX * R * 2.1 + sideX * s * (R * 1.15 + wave),
-      head.y + fwdY * R * 2.1 + sideY * s * (R * 1.15 + wave),
-      head.x + fwdX * R * 2.9 + sideX * s * (R * 0.9 - wave),
-      head.y + fwdY * R * 2.9 + sideY * s * (R * 0.9 - wave),
-    );
+    ctx.moveTo(R * 0.2, s * R * 0.58);
+    ctx.quadraticCurveTo(R * 0.62, s * R * 0.66, R * 0.98, s * R * 0.4);
     ctx.stroke();
   }
+
   // Bright eyes.
   for (const s of [-1, 1]) {
-    const ex = head.x + fwdX * R * 0.42 + sideX * s * R * 0.48;
-    const ey = head.y + fwdY * R * 0.42 + sideY * s * R * 0.48;
-    ctx.fillStyle = '#fff8e0';
+    ctx.save();
+    ctx.translate(R * 0.62, s * R * 0.42);
+    ctx.rotate(s * -0.2);
+    ctx.fillStyle = '#fff7df';
     ctx.beginPath();
-    ctx.arc(ex, ey, R * 0.2, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, R * 0.2, R * 0.12, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#3a1610';
+    ctx.fillStyle = '#3a140e';
     ctx.beginPath();
-    ctx.arc(ex + fwdX * R * 0.06, ey + fwdY * R * 0.06, R * 0.1, 0, Math.PI * 2);
+    ctx.arc(R * 0.06, 0, R * 0.075, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.beginPath();
+    ctx.arc(R * 0.085, -R * 0.03, R * 0.028, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Nostrils.
+  ctx.fillStyle = 'rgba(92, 28, 18, 0.6)';
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.arc(R * 1.78, s * R * 0.11, R * 0.045, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  // Whiskers curling out ahead of the snout.
+  ctx.strokeStyle = '#e26725';
+  ctx.lineWidth = 1.6 * unit;
+  for (const s of [-1, 1]) {
+    const wave = reduceMotion ? 0.2 : Math.sin(time * 6.5 + s) * R * 0.38;
+    ctx.beginPath();
+    ctx.moveTo(R * 1.55, s * R * 0.22);
+    ctx.bezierCurveTo(
+      R * 2.4, s * (R * 0.5 + wave * 0.4),
+      R * 2.8, s * (R * 1.05 + wave),
+      R * 2.3, s * (R * 1.5 + wave),
+    );
+    ctx.stroke();
+  }
+
+  ctx.restore();
 }
 
 // ------------------------------------------------------------ frame loop

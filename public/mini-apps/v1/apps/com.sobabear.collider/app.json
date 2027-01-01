@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.collider",
   "slug": "collider",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": {
     "en": "Collider Tycoon",
     "ko": "콜라이더 타이쿤",
@@ -42,17 +42,17 @@
     "ar": "اضغط على كاشف الجسيمات لجمع البيانات، ثم استخدمه لإعادة اكتشاف النموذج القياسي: انتهاك CP، وJ/ψ، والكوارك العلوي، وأخيرًا بوزون هيغز. تكسب الاكتشافات السمعة، والسمعة تجلب التمويل، ويوظف التمويل الطلاب وباحثي ما بعد الدكتوراه والحائزين على جائزة نوبل الذين يجمعون البيانات نيابةً عنك. يفتح كل اكتشاف مقالًا قصيرًا عن الفيزياء الحقيقية والأشخاص الذين يقفون وراءها، مع المزيد لقراءته أثناء إجراء المزيد من البحث. جيد للأطفال الفضوليين والطلاب وأي شخص يحب دروس الفيزياء. لا توجد إعلانات، ويعمل حاليا. استنادًا إلى Particle Clicker، الذي تم إجراؤه في CERN Webfest 2014 (ترخيص MIT)."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "A dark event-display detector with glowing particle tracks, a cleaner lab readout, refreshed rows and tabs, and a new app icon.",
+    "ko": "빛나는 입자 궤적을 담은 어두운 이벤트 디스플레이 검출기, 더 깔끔해진 연구소 수치와 목록·탭, 새 앱 아이콘.",
+    "ja": "光る粒子トラックを備えた暗いイベントディスプレイ型の検出器、見やすくなった研究値と行・タブ、新しいアプリアイコン。",
+    "zh-Hans": "深色事件显示风格的探测器与发光粒子轨迹，更清爽的研究读数、列表和标签页，以及全新应用图标。",
+    "zh-Hant": "深色事件顯示風格的偵測器與發光粒子軌跡，更清爽的研究讀數、列表與分頁，以及全新應用程式圖示。",
+    "fr": "Un détecteur sombre façon affichage d'événements avec des traces de particules lumineuses, un relevé de labo plus clair, des lignes et onglets raffinés et une nouvelle icône.",
+    "es": "Un detector oscuro estilo visor de eventos con trazos de partículas luminosos, lecturas de laboratorio más claras, filas y pestañas renovadas y un nuevo icono.",
+    "pt-BR": "Um detector escuro estilo visor de eventos com trilhas de partículas brilhantes, leituras de laboratório mais claras, linhas e abas renovadas e um novo ícone.",
+    "ru": "Тёмный детектор в стиле дисплея событий со светящимися треками частиц, более аккуратные показатели лаборатории, списки и вкладки и новая иконка.",
+    "nl": "Een donkere detector als eventdisplay met oplichtende deeltjessporen, een schonere labuitlezing, vernieuwde rijen en tabbladen en een nieuw app-icoon.",
+    "ar": "كاشف داكن بأسلوب عرض الأحداث مع مسارات جسيمات متوهجة، وقراءات مختبر أوضح، وصفوف وعلامات تبويب محدّثة، وأيقونة تطبيق جديدة."
   },
   "category": "games",
   "tags": [
@@ -84,13 +84,13 @@
   ],
   "icon": {
     "symbol": "burst.fill",
-    "tint": "#4F46E5",
-    "url": "apps/com.sobabear.collider/1.0.3/web/icon.svg"
+    "tint": "#1F4F9A",
+    "url": "apps/com.sobabear.collider/1.0.4/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.collider/1.0.3/screenshots/1-research.webp",
-    "apps/com.sobabear.collider/1.0.3/screenshots/2-article.webp",
-    "apps/com.sobabear.collider/1.0.3/screenshots/3-hire.webp"
+    "apps/com.sobabear.collider/1.0.4/screenshots/1-research.webp",
+    "apps/com.sobabear.collider/1.0.4/screenshots/2-article.webp",
+    "apps/com.sobabear.collider/1.0.4/screenshots/3-hire.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -117,13 +117,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-31T07:31:52.713Z",
+  "publishedAt": "2027-01-01T07:19:11.893Z",
   "package": {
-    "url": "apps/com.sobabear.collider/1.0.3/package.zip",
-    "size": 146257,
-    "sha256": "caff37dd01d97159f520b3b1b3b96e609868adc4f54c5fcb9bba150c27df4c29",
-    "unpackedSize": 456910,
+    "url": "apps/com.sobabear.collider/1.0.4/package.zip",
+    "size": 114815,
+    "sha256": "4be0debf18d08d8624068d06784950630acf7f5e050a35a6eb94241ae1ddb1c5",
+    "unpackedSize": 421700,
     "files": 11
   },
-  "webUrl": "apps/com.sobabear.collider/1.0.3/web/index.html"
+  "webUrl": "apps/com.sobabear.collider/1.0.4/web/index.html"
 }

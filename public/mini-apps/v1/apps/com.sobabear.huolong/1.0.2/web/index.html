@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f5eee0" />
+    <meta name="description" content="Draw ink with your finger and a fire dragon sweeps by to turn every stroke into watercolor. Runs fully offline with no accounts or network." />
+    <title>Huolong</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="kit/kit.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="app" class="hl-app">
+      <canvas id="hl-canvas" class="hl-canvas" role="img" aria-describedby="hl-intro-text hl-hint"></canvas>
+      <div class="hl-intro" id="hl-intro">
+        <p id="hl-intro-text"></p>
+      </div>
+      <header class="hl-top">
+        <div class="hl-brand">
+          <span class="hl-kicker" id="hl-kicker">HUOLONG</span>
+          <h1 class="hl-title" id="hl-title">Ink &amp; Flame</h1>
+          <p class="hl-sub" id="hl-sub"></p>
+        </div>
+        <div class="hl-moods" id="hl-moods" role="group"></div>
+      </header>
+      <footer class="hl-bottom">
+        <p class="hl-hint" id="hl-hint"></p>
+        <div class="hl-actions">
+          <button class="hl-chip hl-chip-primary" id="hl-summon" type="button">Summon</button>
+          <button class="hl-chip" id="hl-clear" type="button">Clear</button>
+          <button class="hl-chip" id="hl-undo" type="button" hidden>Undo</button>
+        </div>
+        <p class="hl-sr" id="hl-status" role="status" aria-live="polite"></p>
+      </footer>
+    </main>
+    <noscript>Huolong needs JavaScript.</noscript>
+  </body>
+</html>

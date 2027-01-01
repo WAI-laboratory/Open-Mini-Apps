@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Wet Paint">
+  <rect width="120" height="120" rx="27" fill="#0F766E"/>
+  <rect x="26" y="24" width="68" height="72" rx="8" fill="#FBF7EE"/>
+  <path d="M34 70c8-20 15-28 23-22 8 6 6 18 13 20 6 2 10-4 16-2v22H34Z" fill="#7CC7BC" opacity=".55"/>
+  <path d="M42 66c6-9 12-11 16-5 5 7 8 13 16 13 4 0 7-2 12-5v17H42Z" fill="#E7B21C" opacity=".85"/>
+  <circle cx="46" cy="42" r="8" fill="#C93A63" opacity=".9"/>
+  <circle cx="62" cy="38" r="6" fill="#2F58B5" opacity=".85"/>
+</svg>

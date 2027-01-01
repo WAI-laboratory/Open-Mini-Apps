@@ -77,6 +77,11 @@ const view = h('canvas', {
   'aria-label': t('canvasLabel'),
 });
 const vctx = view.getContext('2d');
+const onionLayer = document.createElement('canvas');
+onionLayer.width = PAGE_SIZE;
+onionLayer.height = PAGE_SIZE;
+const onionCtx = onionLayer.getContext('2d');
+const ONION_TINT = '#4a76a8';
 
 let hintNode = null;
 let badgeNode = null;
@@ -101,8 +106,16 @@ function composite(index, { layOnion = onion && !playing } = {}) {
   vctx.fillStyle = PAPER;
   vctx.fillRect(0, 0, PAGE_SIZE, PAGE_SIZE);
   if (layOnion && index > 0 && frames[index - 1]) {
-    vctx.globalAlpha = ONION_ALPHA;
-    vctx.drawImage(frames[index - 1], 0, 0);
+    // Tint the previous page blue pencil so it reads apart from the ink frame.
+    onionCtx.globalCompositeOperation = 'source-over';
+    onionCtx.clearRect(0, 0, PAGE_SIZE, PAGE_SIZE);
+    onionCtx.drawImage(frames[index - 1], 0, 0);
+    onionCtx.globalCompositeOperation = 'source-in';
+    onionCtx.fillStyle = ONION_TINT;
+    onionCtx.fillRect(0, 0, PAGE_SIZE, PAGE_SIZE);
+    onionCtx.globalCompositeOperation = 'source-over';
+    vctx.globalAlpha = Math.min(0.42, ONION_ALPHA * 1.4);
+    vctx.drawImage(onionLayer, 0, 0);
     vctx.globalAlpha = 1;
   }
   vctx.drawImage(frames[index], 0, 0);

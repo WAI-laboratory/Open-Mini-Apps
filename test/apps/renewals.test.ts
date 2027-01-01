@@ -746,7 +746,7 @@ describe('Renewals strings and manifest', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../apps/renewals/miniapp.json'), 'utf8'));
     expect(manifest.id).toBe('com.sobabear.renewals');
     expect(manifest.slug).toBe('renewals');
-    expect(manifest.version).toBe('1.0.1');
+    expect(manifest.version).toBe('1.0.2');
     expect(manifest.status).toBe('published');
     expect(manifest.runtime).toBe(1);
     expect(manifest.offline).toBe('full');

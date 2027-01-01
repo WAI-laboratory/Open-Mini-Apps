@@ -194,7 +194,8 @@ function detectorCard() {
     floats,
   );
   queueMicrotask(() => {
-    detector = createDetector(canvas, { surface: () => getComputedStyle(document.body).getPropertyValue('--surface').trim() || '#fff', reducedMotion });
+    const gap = getComputedStyle(document.documentElement).getPropertyValue('--detector-gap').trim() || '#0b1322';
+    detector = createDetector(canvas, { surface: () => gap, reducedMotion });
   });
   return h(
     'section',
@@ -331,7 +332,7 @@ function upgradeRow(u) {
   return h(
     'li',
     { class: 'row' },
-    h('span', { class: 'badge upgrade', 'aria-hidden': 'true' }, '⬆'),
+    h('span', { class: 'badge upgrade', 'aria-hidden': 'true' }),
     h(
       'div',
       { class: 'row-main' },
@@ -377,8 +378,12 @@ function awardsView() {
     h(
       'ul',
       { class: 'mk-list awards' },
-      upcoming.map((a) => h('li', { class: 'mk-row locked' }, h('span', { class: 'mk-row-main' }, `○ ${awardName(a)}`), h('span', { class: 'mk-row-detail' }, t('awardLocked')))),
-      earned.map((a) => h('li', { class: 'mk-row' }, h('span', { class: 'mk-row-main' }, `🏆 ${awardName(a)}`), h('span', { class: 'mk-row-detail' }, formatDuration(state.game.achievements[a.id])))),
+      upcoming.map((a) =>
+        h('li', { class: 'mk-row locked' }, h('span', { class: 'mk-row-main' }, h('span', { class: 'award-mark', 'aria-hidden': 'true' }), awardName(a)), h('span', { class: 'mk-row-detail' }, t('awardLocked'))),
+      ),
+      earned.map((a) =>
+        h('li', { class: 'mk-row' }, h('span', { class: 'mk-row-main' }, h('span', { class: 'award-mark', 'aria-hidden': 'true' }), awardName(a)), h('span', { class: 'mk-row-detail' }, formatDuration(state.game.achievements[a.id]))),
+      ),
     ),
   ];
 }
