@@ -36,7 +36,8 @@
   flex-direction: column;
   gap: 6px;
   margin-top: 4px;
-  padding: 10px 12px 10px 16px;
+  padding-block: 10px;
+  padding-inline: 16px 12px;
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -505,4 +506,12 @@
 
 .palette-actions .mk-button {
   flex: 1 1 auto;
+}
+
+/* Text that stays LTR (numbers, HEX) aligns to the inline start of the page in RTL. */
+html[dir='rtl'] .value-readout,
+html[dir='rtl'] .grid-summary,
+html[dir='rtl'] .palette-hex,
+html[dir='rtl'] .palette-meta {
+  text-align: right;
 }

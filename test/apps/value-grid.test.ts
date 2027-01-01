@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {
   bandForLstar, bandShares, fitWithin, lstarFromRgb, percentShares,
   posterizeRgba, rgbFromLstar, srgbToLinear, valueGray,
@@ -162,4 +164,38 @@ test('all 11 locales have the same keys and placeholders', () => {
       expect(ph(table[key])).toEqual(ph(STRINGS.en[key]));
     }
   }
+});
+test('manifest localizes every store field in all 11 locales', () => {
+  const locales = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(__dirname, '../../apps/value-grid/miniapp.json'), 'utf8'),
+  );
+  const expected = [...locales].sort();
+  for (const field of ['name', 'subtitle', 'description', 'releaseNotes']) {
+    expect(Object.keys(manifest[field]).sort()).toEqual(expected);
+    for (const locale of locales) {
+      expect(typeof manifest[field][locale]).toBe('string');
+      expect(manifest[field][locale].trim().length).toBeGreaterThan(0);
+    }
+  }
+  expect(Object.keys(manifest.privacy.summary).sort()).toEqual(expected);
+  for (const locale of locales) {
+    expect(typeof manifest.privacy.summary[locale]).toBe('string');
+    expect(manifest.privacy.summary[locale].trim().length).toBeGreaterThan(0);
+    expect(manifest.name[locale].length).toBeLessThanOrEqual(30);
+  }
+  expect(manifest.id).toBe('com.sobabear.value-grid');
+  expect(manifest.slug).toBe('value-grid');
+  expect(manifest.category).toBe('utilities');
+  expect(manifest.runtime).toBe(4);
+  expect(manifest.hosts).toEqual(['snapnote-ios', 'openminiapp-android']);
+  expect(manifest.minimumHostVersion).toBe('8.14.2');
+  expect(manifest.hostVersions).toEqual({ 'snapnote-ios': '8.14.2', 'openminiapp-android': '1.3.0' });
+  expect(manifest.permissions).toEqual(['media.pick', 'media.read', 'files.export']);
+  expect(manifest.network).toEqual([]);
+  expect(manifest.offline).toBe('full');
+  expect(manifest.ageRating).toBe('4+');
+  expect(manifest.icon).toEqual({ symbol: 'square.grid.2x2', tint: '#9A4A1E' });
+  expect(manifest.privacy.collectsData).toBe(false);
+  expect(manifest.status).toBe('draft');
 });

@@ -356,7 +356,7 @@ function valuesViewNode() {
   canvas.addEventListener('click', handleCanvasTap);
 
   const bands = h('ol', { class: 'value-bands', 'aria-label': t('valueShareLabel') });
-  const readout = h('p', { class: 'value-readout', 'aria-live': 'polite' }, readoutText());
+  const readout = h('p', { class: 'value-readout', 'aria-live': 'polite', dir: 'ltr' }, readoutText());
 
   const stepsControl = sliderControl({
     control: 'steps',
@@ -625,7 +625,7 @@ function gridViewNode() {
     width: photo.width,
     height: photo.height,
   });
-  const summary = h('p', { class: 'grid-summary', 'aria-live': 'polite' });
+  const summary = h('p', { class: 'grid-summary', 'aria-live': 'polite', dir: 'ltr' });
   const error = h('p', { class: 'dimension-error mk-error', role: 'alert' });
 
   const widthInput = h('input', {
@@ -827,11 +827,11 @@ function paletteViewNode() {
         'aria-label': t('copyHex', { hex: color.hex }),
       },
       h('span', { class: 'swatch palette-swatch', 'aria-hidden': 'true', style: `background: ${color.hex}` }),
-      h('span', { class: 'palette-hex' }, color.hex),
+      h('span', { class: 'palette-hex', dir: 'ltr' }, color.hex),
       h('span', { class: 'palette-share' }, t('shareValue', { percent: percents[index] ?? 0 })),
       h(
         'span',
-        { class: 'palette-meta' },
+        { class: 'palette-meta', dir: 'ltr' },
         t('paletteMeta', {
           lstar: Math.round(color.lstar),
           temperature: t(temperatureKey(color.temperature)),

@@ -846,4 +846,33 @@ run('Value & Grid Studio in a browser', () => {
       await context.close();
     }
   });
+
+  test.each([
+    { locale: 'en-US', width: 320 },
+    { locale: 'ko-KR', width: 390 },
+    { locale: 'ar', width: 320 },
+  ])('fits the viewport on every tab at $width px ($locale)', async ({ locale, width }) => {
+    const { context, page, errors } = await openPage(browser, url, { locale, width });
+    try {
+      await page.waitForSelector('[data-action="sample"]');
+      const overflow = () =>
+        page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(await overflow()).toBeLessThanOrEqual(1);
+
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+      expect(await overflow()).toBeLessThanOrEqual(1);
+
+      await page.click('.mk-segments button:nth-child(2)');
+      await page.waitForSelector('.grid-summary');
+      expect(await overflow()).toBeLessThanOrEqual(1);
+
+      await page.click('.mk-segments button:nth-child(3)');
+      await page.waitForSelector('.palette-row');
+      expect(await overflow()).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 });
