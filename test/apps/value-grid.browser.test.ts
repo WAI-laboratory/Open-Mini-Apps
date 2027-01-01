@@ -767,4 +767,83 @@ run('Value & Grid Studio in a browser', () => {
       await context.close();
     }
   });
+
+  test('palette tab extracts swatches, shows share/value/temperature and copies HEX', async () => {
+    const { context, page, errors } = await openPage(browser, url);
+    try {
+      await page.waitForSelector('[data-action="sample"]');
+      await page.click('[data-action="sample"]');
+      await page.waitForSelector('.values-canvas');
+      await page.click('.mk-segments button:nth-child(3)');
+      await page.waitForSelector('.palette-strip');
+
+      expect(await page.$eval('.tab-panel', (node: Element) => node.getAttribute('data-tab'))).toBe('palette');
+      expect(
+        await page.$eval('.palette-photo', (node: HTMLCanvasElement) => ({
+          width: node.width,
+          height: node.height,
+          role: node.getAttribute('role'),
+        })),
+      ).toEqual({ width: 1200, height: 900, role: 'img' });
+      expect(await page.$eval('.palette-note', (node: Element) => (node.textContent || '').trim())).toBe(
+        'Tap a color to copy its HEX.',
+      );
+
+      const rows = await page.$$('.palette-row');
+      expect(rows.length).toBeGreaterThanOrEqual(2);
+      expect(rows.length).toBeLessThanOrEqual(6);
+      const hexes = await page.$$eval('.palette-row', (nodes) =>
+        nodes.map((node) => node.getAttribute('data-hex') || ''),
+      );
+      for (const hex of hexes) {
+        expect(hex).toMatch(/^#[0-9a-f]{6}$/);
+      }
+      expect(
+        await page.$$eval('.palette-row', (nodes) => nodes.map((node) => node.getAttribute('aria-label') || '')),
+      ).toEqual(hexes.map((hex) => `Copy ${hex}`));
+
+      const percentSum = await page.$$eval('.palette-row', (nodes) =>
+        nodes.reduce((sum, node) => {
+          const match = (node.querySelector('.palette-share')?.textContent || '').match(/(\d+)%/);
+          return sum + (match ? Number(match[1]) : 0);
+        }, 0),
+      );
+      expect(percentSum).toBe(100);
+
+      const metas = await page.$$eval('.palette-meta', (nodes) =>
+        nodes.map((node) => (node.textContent || '').trim()),
+      );
+      expect(metas).toHaveLength(hexes.length);
+      for (const meta of metas) {
+        expect(meta).toMatch(/^L\* \d+ · (Warm|Cool|Neutral)$/);
+      }
+
+      const stripCount = await page.$$eval('.palette-strip > *', (nodes) => nodes.length);
+      expect(stripCount).toBe(rows.length);
+      expect(await page.$('.save-button')).toBeNull();
+
+      await page.click('.palette-row');
+      await page.waitForFunction(
+        (hex) => document.documentElement.dataset.copiedText === hex,
+        {},
+        hexes[0],
+      );
+      expect(await page.$eval('html', (node: HTMLElement) => node.dataset.copiedText)).toBe(hexes[0]);
+      await page.waitForFunction(
+        () => (document.querySelector('.mk-toast')?.textContent || '').trim() === 'Copied',
+      );
+
+      await page.click('[data-action="copy-all"]');
+      await page.waitForFunction(
+        (expected) => document.documentElement.dataset.copiedText === expected,
+        {},
+        hexes.join(', '),
+      );
+      expect(await page.$eval('html', (node: HTMLElement) => node.dataset.copiedText)).toBe(hexes.join(', '));
+      expect(await page.$eval('.mk-toast', (node: Element) => (node.textContent || '').trim())).toBe('Copied');
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 });

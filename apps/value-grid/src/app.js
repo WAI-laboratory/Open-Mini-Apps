@@ -1,4 +1,4 @@
-import { createI18n, h, header, host, render, segments, toast } from './kit/kit.js';
+import { copyText, createI18n, h, header, host, render, segments, toast } from './kit/kit.js';
 import { openStore } from './kit/store.js';
 import { STRINGS } from './strings.js';
 import { cleanSettings } from './settings.js';
@@ -11,6 +11,7 @@ import {
   parseDimension,
 } from './grid.js';
 import { bandForLstar, fitWithin, lstarFromRgb, percentShares, posterizeRgba, valueGray } from './values.js';
+import { extractPalette } from './palette.js';
 import { drawSample } from './sample.js';
 
 const t = createI18n(STRINGS);
@@ -40,6 +41,8 @@ let errorMessage = '';
 
 /** Cached posterized study: { photo, steps, squint, canvas, shares: number[] } or null. */
 let study = null;
+/** Cached palette for the current photo: { photo, colors, percents } or null. */
+let paletteCache = null;
 /** The mounted Values view while that tab is showing. */
 let valuesView = null;
 /** The mounted Grid view while that tab is showing. */
@@ -100,6 +103,7 @@ function setPhotoFromSource(source, sourceWidth, sourceHeight, kind) {
   // The source pixels feed posterize and palette sampling; a new photo starts fresh.
   photo = { canvas, width: size.width, height: size.height, kind, data: pixels.data };
   study = null;
+  paletteCache = null;
   showingOriginal = false;
   tappedLstar = null;
 }
@@ -753,6 +757,117 @@ function gridViewNode() {
   return node;
 }
 
+// --- Palette tab -----------------------------------------------------------
+
+/** Palette sampling downscales the source to this long edge before median cut. */
+const PALETTE_SAMPLE_EDGE = 96;
+
+function temperatureKey(temperature) {
+  if (temperature === 'warm') return 'warm';
+  if (temperature === 'cool') return 'cool';
+  return 'neutral';
+}
+
+function ensurePalette() {
+  if (!photo) return null;
+  if (paletteCache && paletteCache.photo === photo) return paletteCache;
+  const size = fitWithin(photo.width, photo.height, PALETTE_SAMPLE_EDGE);
+  if (!size) return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(photo.canvas, 0, 0, size.width, size.height);
+  const sampling = context.getImageData(0, 0, size.width, size.height);
+  const colors = extractPalette(sampling.data, 6);
+  paletteCache = { photo, colors, percents: percentShares(colors.map((color) => color.share)) };
+  return paletteCache;
+}
+
+async function copyWithToast(text) {
+  const ok = await copyText(text);
+  toast(t(ok ? 'copied' : 'copyFailed'));
+}
+
+function paletteViewNode() {
+  if (!photo) return null;
+  const palette = ensurePalette();
+  if (!palette) return null;
+  const { colors, percents } = palette;
+
+  const canvas = h('canvas', {
+    class: 'palette-photo',
+    role: 'img',
+    'aria-label': t('canvasLabel'),
+    width: photo.width,
+    height: photo.height,
+  });
+  const context = canvas.getContext('2d');
+  context.imageSmoothingEnabled = true;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(photo.canvas, 0, 0, photo.width, photo.height);
+
+  const strip = h('div', { class: 'palette-strip', 'aria-hidden': 'true' });
+  const rows = h('div', { class: 'palette-rows' });
+  colors.forEach((color, index) => {
+    strip.append(
+      h('span', {
+        class: 'palette-segment',
+        style: `flex: ${color.share} 1 0; background: ${color.hex}`,
+      }),
+    );
+    const row = h(
+      'button',
+      {
+        type: 'button',
+        class: 'palette-row',
+        'data-hex': color.hex,
+        'aria-label': t('copyHex', { hex: color.hex }),
+      },
+      h('span', { class: 'swatch palette-swatch', 'aria-hidden': 'true', style: `background: ${color.hex}` }),
+      h('span', { class: 'palette-hex' }, color.hex),
+      h('span', { class: 'palette-share' }, t('shareValue', { percent: percents[index] ?? 0 })),
+      h(
+        'span',
+        { class: 'palette-meta' },
+        t('paletteMeta', {
+          lstar: Math.round(color.lstar),
+          temperature: t(temperatureKey(color.temperature)),
+        }),
+      ),
+    );
+    row.addEventListener('click', () => {
+      copyWithToast(color.hex);
+    });
+    rows.append(row);
+  });
+
+  const copyAll = h(
+    'button',
+    { type: 'button', class: 'mk-button secondary block', 'data-action': 'copy-all' },
+    t('copyAll'),
+  );
+  copyAll.addEventListener('click', () => {
+    copyWithToast(colors.map((color) => color.hex).join(', '));
+  });
+
+  return h(
+    'div',
+    { class: 'palette-view' },
+    h(
+      'section',
+      { class: 'mk-card palette-card' },
+      h('div', { class: 'palette-stage' }, canvas),
+      strip,
+      rows,
+      h('p', { class: 'mk-note palette-note' }, t('paletteHint')),
+    ),
+    h('div', { class: 'palette-actions' }, copyAll),
+  );
+}
+
 // --- PNG export ------------------------------------------------------------
 
 /** Base64 for the bridge, in chunks that `String.fromCharCode` can take. */
@@ -992,11 +1107,7 @@ function tabPanel() {
   if (settings.tab === 'grid') {
     return h('section', { class: 'tab-panel', 'data-tab': 'grid', role: 'tabpanel' }, gridViewNode());
   }
-  return h(
-    'section',
-    { class: 'tab-panel', 'data-tab': 'palette', role: 'tabpanel' },
-    h('div', { class: 'mk-card tab-placeholder' }, h('p', { class: 'mk-note' }, t('tabPalette'))),
-  );
+  return h('section', { class: 'tab-panel', 'data-tab': 'palette', role: 'tabpanel' }, paletteViewNode());
 }
 
 function draw() {
