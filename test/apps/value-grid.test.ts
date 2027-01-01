@@ -5,6 +5,7 @@ import {
 import { DIMENSION_LIMITS, cellLabel, convertDimension, formatCompact, gridPlan, parseDimension } from '../../apps/value-grid/src/grid.js';
 import { cleanSettings, defaultSettings } from '../../apps/value-grid/src/settings.js';
 import { extractPalette, hexFromRgb, temperatureOf } from '../../apps/value-grid/src/palette.js';
+import { STRINGS } from '../../apps/value-grid/src/strings.js';
 
 test('L* endpoints and gray round trip', () => {
   expect(srgbToLinear(0)).toBe(0);
@@ -147,4 +148,18 @@ test('extractPalette handles solid, weighted, quadrants, limits and empties', ()
   expect(one).toHaveLength(1);
   expect(one[0].share).toBe(1);
   expect(Number.isFinite(one[0].lstar)).toBe(true);
+});
+test('all 11 locales have the same keys and placeholders', () => {
+  const locales = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
+  expect(Object.keys(STRINGS).sort()).toEqual([...locales].sort());
+  const keys = Object.keys(STRINGS.en).sort();
+  const ph = (s: string) => (s.match(/\{\w+\}/g) || []).sort();
+  for (const locale of locales) {
+    const table = (STRINGS as Record<string, Record<string, string>>)[locale];
+    expect(Object.keys(table).sort()).toEqual(keys);
+    for (const key of keys) {
+      expect(table[key].trim().length).toBeGreaterThan(0);
+      expect(ph(table[key])).toEqual(ph(STRINGS.en[key]));
+    }
+  }
 });

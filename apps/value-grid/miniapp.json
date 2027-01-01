@@ -4,23 +4,43 @@
   "slug": "value-grid",
   "version": "1.0.0",
   "name": { "en": "Value & Grid Studio" },
-  "subtitle": { "en": "One line that says what it does" },
-  "description": { "en": "Two or three sentences: the problem it solves, what you can do, and whether it works offline." },
-  "releaseNotes": { "en": "First release." },
+  "subtitle": { "en": "Value study, drawing grid and palette from one photo" },
+  "description": {
+    "en": "Turn one reference photo into a value study, a drawing grid scaled to your canvas, and a color palette. Load a photo or try the sample: posterize it into 2–8 values, add a grid with A1 labels for the canvas size you are painting, and copy the dominant HEX colors. Everything runs on your device, and the photo is never uploaded or saved."
+  },
+  "releaseNotes": { "en": "First release: value study, canvas-scaled drawing grid and palette from one photo." },
   "category": "utilities",
-  "tags": [],
-  "icon": { "symbol": "square.grid.2x2", "tint": "#2563EB" },
+  "tags": [
+    "value study",
+    "notan",
+    "grid",
+    "drawing",
+    "painting",
+    "illustrator",
+    "palette",
+    "art",
+    "밸류",
+    "그리드",
+    "드로잉",
+    "팔레트",
+    "미술"
+  ],
+  "icon": { "symbol": "square.grid.2x2", "tint": "#9A4A1E" },
   "executionMode": "packaged-web",
   "offline": "full",
   "entry": "index.html",
-  "runtime": 1,
-  "minimumHostVersion": "8.14.0",
+  "runtime": 4,
+  "hosts": ["snapnote-ios", "openminiapp-android"],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": { "snapnote-ios": "8.14.2", "openminiapp-android": "1.3.0" },
   "network": [],
-  "permissions": [],
+  "permissions": ["media.pick", "media.read", "files.export"],
   "ageRating": "4+",
   "privacy": {
     "collectsData": false,
-    "summary": { "en": "Everything stays on this device." }
+    "summary": {
+      "en": "The photo you choose is processed on your device and is never uploaded or saved. Only your settings stay on this device."
+    }
   },
   "status": "draft"
 }
