@@ -4,6 +4,7 @@ import {
 } from '../../apps/value-grid/src/values.js';
 import { DIMENSION_LIMITS, cellLabel, convertDimension, formatCompact, gridPlan, parseDimension } from '../../apps/value-grid/src/grid.js';
 import { cleanSettings, defaultSettings } from '../../apps/value-grid/src/settings.js';
+import { extractPalette, hexFromRgb, temperatureOf } from '../../apps/value-grid/src/palette.js';
 
 test('L* endpoints and gray round trip', () => {
   expect(srgbToLinear(0)).toBe(0);
@@ -98,4 +99,52 @@ test('settings defaults and repair', () => {
   expect(cleanSettings({ unit: 'cm' }, 'us')).toMatchObject({ unit: 'cm', canvasWidth: 30, canvasHeight: 40, gridColumns: 6 });
   expect(cleanSettings({ valueSteps: 1, squint: 12, gridColumns: 99 }, 'us')).toMatchObject({ valueSteps: 2, squint: 10, gridColumns: 12 });
   expect(cleanSettings({ unit: 'in', canvasWidth: 500 }, 'us')).toMatchObject({ canvasWidth: 8, canvasHeight: 10 });
+});
+const rgbaPixels = (list: Array<[number, number, number, number?]>) => {
+  const out = new Uint8ClampedArray(list.length * 4);
+  list.forEach(([r, g, b, a = 255], i) => out.set([r, g, b, a], i * 4));
+  return out;
+};
+test('hex and temperature classification', () => {
+  expect(hexFromRgb(217, 74, 43)).toBe('#d94a2b');
+  expect(hexFromRgb(0, 0, 0)).toBe('#000000');
+  expect(temperatureOf(217, 74, 43)).toBe('warm');
+  expect(temperatureOf(230, 162, 60)).toBe('warm');
+  expect(temperatureOf(43, 95, 217)).toBe('cool');
+  expect(temperatureOf(47, 163, 107)).toBe('cool');
+  expect(temperatureOf(128, 128, 128)).toBe('neutral');
+  expect(temperatureOf(138, 133, 127)).toBe('neutral');
+});
+test('extractPalette handles solid, weighted, quadrants, limits and empties', () => {
+  const solid = extractPalette(new Uint8ClampedArray(64).fill(255), 6);
+  expect(solid).toHaveLength(1);
+  expect(solid[0]).toMatchObject({ hex: '#ffffff', share: 1 });
+  expect(solid[0].lstar).toBeCloseTo(100, 3);
+
+  const weighted = extractPalette(rgbaPixels([
+    ...Array.from({ length: 3 }, () => [255, 0, 0] as [number, number, number]),
+    [0, 0, 255],
+  ]));
+  expect(weighted).toHaveLength(2);
+  expect(weighted.map((c) => c.hex)).toEqual(['#ff0000', '#0000ff']);
+  expect(weighted.map((c) => c.share)).toEqual([0.75, 0.25]);
+
+  const quad = rgbaPixels([
+    ...Array.from({ length: 25 }, () => [255, 0, 0] as [number, number, number]),
+    ...Array.from({ length: 25 }, () => [0, 255, 0] as [number, number, number]),
+    ...Array.from({ length: 25 }, () => [0, 0, 255] as [number, number, number]),
+    ...Array.from({ length: 25 }, () => [255, 255, 255] as [number, number, number]),
+  ]);
+  const four = extractPalette(quad);
+  expect(four).toHaveLength(4);
+  expect(four.every((c) => Math.abs(c.share - 0.25) < 1e-9)).toBe(true);
+  expect(extractPalette(quad, 2)).toHaveLength(2);
+  expect(extractPalette(quad, 2).reduce((sum, c) => sum + c.share, 0)).toBeCloseTo(1, 9);
+  expect(JSON.stringify(extractPalette(quad))).toBe(JSON.stringify(extractPalette(quad)));
+
+  expect(extractPalette(rgbaPixels([[255, 0, 0, 0], [0, 0, 0, 20]]))).toEqual([]);
+  const one = extractPalette(rgbaPixels([[12, 34, 56]]));
+  expect(one).toHaveLength(1);
+  expect(one[0].share).toBe(1);
+  expect(Number.isFinite(one[0].lstar)).toBe(true);
 });
