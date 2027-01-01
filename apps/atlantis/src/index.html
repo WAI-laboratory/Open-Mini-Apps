@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1a6cc4" />
-    <meta name="description" content="Fly through a procedural garden city of canals, towers and a crystal lotus. Everything is drawn live from code; no assets, no network." />
+    <meta name="theme-color" content="#1578cf" />
+    <meta name="description" content="Fly through a sunlit Mediterranean island diorama of canals, arch bridges, boats and a crystal lotus. Everything is drawn live from code; no assets, no network." />
     <title>Atlantis</title>
     <link rel="icon" href="icon.svg" />
     <link rel="stylesheet" href="kit/kit.css" />
@@ -14,18 +14,18 @@
   </head>
   <body>
     <main id="app" class="at-app">
-      <canvas id="at-canvas" class="at-canvas" role="img" tabindex="0" aria-describedby="at-hint"></canvas>
+      <div id="at-stage" class="at-stage">
+        <canvas id="at-canvas" class="at-canvas" role="img" tabindex="0" aria-describedby="at-hint"></canvas>
+      </div>
       <div class="at-vignette" aria-hidden="true"></div>
       <header class="at-top">
         <div class="at-brand">
-          <div class="at-brand-head">
-            <span class="at-kicker" id="at-kicker">ATLANTIS</span>
-            <button class="at-auto" id="at-auto" type="button" aria-pressed="true">Auto flight</button>
-          </div>
+          <span class="at-kicker" id="at-kicker">ATLANTIS</span>
           <h1 class="at-title" id="at-title">The Garden City</h1>
-          <p class="at-stats" id="at-stats"></p>
         </div>
+        <button class="at-auto" id="at-auto" type="button" aria-pressed="true">Auto flight</button>
       </header>
+      <p class="at-stats" id="at-stats" hidden></p>
       <footer class="at-bottom">
         <p class="at-hint" id="at-hint">Drag or arrow keys to take the controls</p>
       </footer>

@@ -1,7 +1,63 @@
 /*
- * Atlantis — full-bleed procedural flight over a sunlit garden city.
- * Panels are small dark-glass scrims so text holds on bright sky and water.
+ * Atlantis — full-bleed Mediterranean diorama with a deliberately tiny HUD.
+ *
+ * Design rationale (senior-designer audit):
+ * - One native UI family (system UI) matches the Snapnote/OpenMiniApp host chrome,
+ *   needs no network font, and keeps the only distinct "typeface" the diorama itself.
+ * - The UI uses one warm-paper accent (Auto pill) on a hand-tuned sea-tinted neutral
+ *   scale; state is encoded by shape + fill (solid dot vs ring), never hue alone.
+ * - The top scrim and opaque hint are functional contrast layers, not decorative
+ *   glass: they guarantee >= 4.5:1 text contrast over the brightest scene pixels.
+ * - Spacing uses a 4/8px scale, type uses a 12/14/16px scale, hit targets stay >= 44px.
  */
+:root {
+  /* Sea-tinted neutral scale (8 steps, hand-tuned, never pure gray). */
+  --at-n950: #051923;
+  --at-n900: #0a2738;
+  --at-n800: #11384d;
+  --at-n700: #1b4e64;
+  --at-n600: #2c6780;
+  --at-n400: #83a8b8;
+  --at-n200: #d6e4ea;
+  --at-n050: #f6fbfc;
+
+  /* Typography: 12 / 14 / 16px from one 1.15 ratio scale. */
+  --at-text-xs: 0.75rem;
+  --at-text-sm: 0.875rem;
+  --at-text-md: 1rem;
+
+  /* Spacing: 4px base grid. */
+  --at-space-1: 0.25rem;
+  --at-space-2: 0.5rem;
+  --at-space-3: 0.75rem;
+  --at-space-4: 1rem;
+  --at-space-6: 1.5rem;
+
+  /* Shape: pill for the primary action, softer radius for informational copy. */
+  --at-radius-action: 999px;
+  --at-radius-note: 1rem;
+
+  /* Motion tokens. */
+  --at-ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+  --at-fast: 200ms;
+  --at-note: 420ms;
+
+  /* Semantic colour roles. */
+  --at-paper: #fff7e6;
+  --at-on-paper: var(--at-n900);
+  --at-on-scrim: #fffaf2;
+  --at-on-scrim-muted: #fff6e8;
+  --at-state-on: #0b6552;
+  --at-state-on-ring: rgba(11, 101, 82, 0.2);
+  --at-state-off: #ffd08a;
+  --at-focus: #ffe08a;
+  --at-scrim-top: rgba(5, 25, 35, 0.68);
+  --at-scrim-top-soft: rgba(5, 25, 35, 0.62);
+  --at-surface-strong: rgba(10, 39, 56, 0.9);
+  --at-surface-edge: rgba(246, 251, 252, 0.22);
+  --at-shadow: 0 6px 20px rgba(5, 25, 35, 0.28);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -17,11 +73,12 @@ body {
   padding: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: #0a2a4a;
+  background: #0c4f78;
 }
 
 body {
-  color: #ffffff;
+  color: var(--at-on-scrim);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -30,18 +87,9 @@ body {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  color: #ffffff;
+  color: var(--at-on-scrim);
   user-select: none;
   -webkit-user-select: none;
-
-  --at-panel: rgba(6, 28, 52, 0.72);
-  --at-panel-border: rgba(255, 255, 255, 0.2);
-  --at-control-border: rgba(255, 255, 255, 0.45);
-  --at-muted: rgba(255, 255, 255, 0.86);
-
-  --fs-sm: 0.83rem;
-  --fs-base: 1rem;
-  --fs-title: 1.6rem;
 }
 
 .at-app button:not(:disabled) {
@@ -50,6 +98,13 @@ body {
 
 .at-app button {
   touch-action: manipulation;
+}
+
+.at-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0f6fa8;
 }
 
 .at-canvas {
@@ -68,110 +123,145 @@ body {
 }
 
 .at-canvas:focus-visible {
-  outline: 3px solid #ffffff;
+  outline: 3px solid var(--at-n050);
   outline-offset: -8px;
-  box-shadow: inset 0 0 0 14px rgba(6, 28, 52, 0.6);
+  box-shadow: inset 0 0 0 14px rgba(5, 25, 35, 0.72);
 }
 
+/* Functional scrims: the top one guarantees text contrast even over pure white
+   clouds and scales with viewport height so it never eats a landscape frame;
+   the bottom one only gently seats the canvas in the device frame. */
 .at-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(4, 22, 44, 0.32) 0%, rgba(4, 22, 44, 0) 22%, rgba(4, 22, 44, 0) 72%, rgba(4, 22, 44, 0.34) 100%);
+  background: linear-gradient(180deg, rgba(5, 25, 35, 0) 78%, rgba(5, 25, 35, 0.22) 100%);
+}
+
+.at-vignette::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(96px, 15vh, 132px);
+  background: linear-gradient(
+    180deg,
+    var(--at-scrim-top) 0,
+    var(--at-scrim-top-soft) 65%,
+    rgba(5, 25, 35, 0) 100%
+  );
 }
 
 .at-top {
   position: absolute;
-  left: 50%;
-  top: calc(12px + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  top: 0;
   z-index: 2;
   display: flex;
-  justify-content: flex-start;
-  width: min(calc(100% - 24px), 520px);
-  transform: translateX(-50%);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--at-space-3);
+  padding:
+    calc(var(--at-space-4) + env(safe-area-inset-top))
+    calc(var(--at-space-4) + env(safe-area-inset-right))
+    0
+    calc(var(--at-space-4) + env(safe-area-inset-left));
   pointer-events: none;
 }
 
 .at-brand {
-  max-width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--at-panel-border);
-  border-radius: 20px;
-  background: var(--at-panel);
-  box-shadow: 0 8px 24px rgba(0, 18, 40, 0.28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  min-width: 0;
+  padding-top: var(--at-space-1);
   pointer-events: none;
-}
-
-.at-brand-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
 }
 
 .at-kicker {
   display: block;
-  font-size: var(--fs-sm);
+  font-size: var(--at-text-xs);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   text-transform: uppercase;
-  color: var(--at-muted);
+  color: var(--at-on-scrim-muted);
+}
+
+.at-title {
+  margin: var(--at-space-1) 0 0;
+  font-size: var(--at-text-md);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--at-on-scrim);
 }
 
 .at-auto {
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--at-space-2);
   min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--at-control-border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: var(--fs-sm);
+  padding: 0 var(--at-space-4) 0 var(--at-space-3);
+  border: 1px solid var(--at-on-paper);
+  border-radius: var(--at-radius-action);
+  background: var(--at-paper);
+  color: var(--at-on-paper);
+  font: inherit;
+  font-size: var(--at-text-sm);
   font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   white-space: nowrap;
+  box-shadow: var(--at-shadow);
   pointer-events: auto;
+  transition:
+    background-color var(--at-fast) var(--at-ease),
+    color var(--at-fast) var(--at-ease),
+    border-color var(--at-fast) var(--at-ease),
+    transform var(--at-fast) var(--at-ease);
 }
 
-.at-auto[aria-pressed='true'] {
-  border-color: transparent;
-  background: #ffffff;
-  color: #0b2f52;
+/* Auto on: filled dot on warm paper. Auto off: hollow ring on opaque deep sea ink. */
+.at-auto::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--at-state-on);
+  box-shadow: 0 0 0 3px var(--at-state-on-ring);
+}
+
+.at-auto[aria-pressed='false'] {
+  border-color: var(--at-paper);
+  background: var(--at-n900);
+  color: var(--at-on-scrim);
+}
+
+.at-auto[aria-pressed='false']::before {
+  border: 2px solid var(--at-state-off);
+  background: transparent;
+  box-shadow: none;
 }
 
 .at-auto:focus-visible {
-  outline: 3px solid #ffe08a;
-  outline-offset: 3px;
+  outline: 2px solid var(--at-focus);
+  outline-offset: var(--at-space-1);
+  box-shadow: 0 0 0 var(--at-space-1) var(--at-n950), var(--at-shadow);
 }
 
 .at-auto:active {
-  filter: brightness(0.9);
-}
-
-.at-title {
-  margin: 4px 0 3px;
-  font-size: var(--fs-title);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
-.at-stats {
-  margin: 0;
-  font-size: var(--fs-sm);
-  line-height: 1.45;
-  color: var(--at-muted);
-  font-variant-numeric: tabular-nums;
+  transform: scale(0.97);
 }
 
 .at-bottom {
   position: absolute;
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
+  bottom: calc(var(--at-space-4) + env(safe-area-inset-bottom));
   z-index: 2;
-  width: min(calc(100% - 24px), 520px);
+  width: min(calc(100% - 32px), 420px);
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
@@ -180,35 +270,59 @@ body {
 
 .at-hint {
   margin: 0;
-  padding: 8px 14px;
-  border: 1px solid var(--at-panel-border);
-  border-radius: 999px;
-  background: var(--at-panel);
-  color: var(--at-muted);
-  font-size: var(--fs-sm);
-  line-height: 1.35;
+  padding: var(--at-space-2) var(--at-space-3);
+  border: 1px solid var(--at-surface-edge);
+  border-radius: var(--at-radius-note);
+  background: var(--at-surface-strong);
+  color: var(--at-on-scrim);
+  font-size: var(--at-text-sm);
+  line-height: 1.4;
   text-align: center;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  text-wrap: balance;
+  transition:
+    opacity var(--at-note) var(--at-ease),
+    transform var(--at-note) var(--at-ease);
 }
 
-@media (max-height: 520px) {
+.at-hint.is-hidden {
+  opacity: 0;
+  transform: translateY(var(--at-space-2));
+}
+
+/* Keep Korean/Japanese words intact; balance the two lines instead of splitting a word. */
+:lang(ko) .at-hint,
+:lang(ja) .at-hint {
+  word-break: keep-all;
+}
+
+@media (max-height: 540px) {
   .at-top {
-    top: calc(8px + env(safe-area-inset-top));
+    gap: var(--at-space-2);
+    padding-top: calc(var(--at-space-2) + env(safe-area-inset-top));
   }
-  .at-brand {
-    padding: 8px 12px;
+  .at-vignette::before {
+    height: 80px;
   }
-  .at-title {
-    font-size: 1.2rem;
+  .at-bottom {
+    bottom: calc(var(--at-space-3) + env(safe-area-inset-bottom));
   }
-  .at-stats {
-    display: none;
+}
+
+@media (max-width: 350px) {
+  .at-top {
+    gap: var(--at-space-2);
+    padding-left: calc(var(--at-space-3) + env(safe-area-inset-left));
+    padding-right: calc(var(--at-space-3) + env(safe-area-inset-right));
+  }
+  .at-auto {
+    padding: 0 var(--at-space-3);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .at-auto {
+  .at-auto,
+  .at-hint,
+  .at-hint.is-hidden {
     transition: none;
   }
 }

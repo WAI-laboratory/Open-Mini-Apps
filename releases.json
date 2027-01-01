@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 67,
-    "contentSha256": "887529430ec955c9ccc016e32442bd32daab45dc4906bf3f2a5bb2c1ae09c33f"
+    "sequence": 68,
+    "contentSha256": "7e3da3bd2c4ba9596221b0687cf8204877e7b40ba8e4d5461233fd0237319cb7"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -10093,6 +10093,65 @@
             "strings.js": "7274dd85029640af5e6e1a693c94c421ca63c10eb7a11d2038bdc6c55fe42b79"
           },
           "icon": "apps/com.sobabear.atlantis/1.0.1/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2027-01-01T06:55:34.982Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.atlantis",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": []
+          },
+          "releaseNotes": {
+            "en": "A sun-drenched Mediterranean island diorama rebuilt in WebGL2: sun shadows and ambient occlusion, caustic canals and glittering water, drifting cloud shadows, arched bridges, quay steps, boats, cypresses, palms, flags, laundry and lanterns. Auto flight now follows a scenic spline with gentle banking, the HUD is quieter, and a Canvas 2D fallback is included.",
+            "ko": "햇살 강한 지중해 섬 도시를 WebGL2 디오라마로 새로 만들었습니다. 태양 그림자와 앰비언트 오클루전, 코스틱이 흐르는 운하와 반짝이는 물, 구름 그림자, 아치 다리, 물가 계단, 배, 사이프러스와 야자, 깃발·빨랫줄·랜턴이 살아 움직입니다. 자동 비행은 부드럽게 기우는 스플라인 경로를 따르고 HUD는 더 조용해졌으며 Canvas 2D 폴백도 들어 있습니다.",
+            "ja": "太陽あふれる地中海の島のジオラマを WebGL2 で一新しました。太陽の影とアンビエントオクルージョン、コースティクスが揺れる運河ときらめく水面、流れる雲の影、アーチ橋、水辺の階段、船、イトスギとヤシ、旗・洗濯物・ランタンが息づきます。自動飛行は穏やかにバンクするスプラインコースへ、HUD はより静かになり、Canvas 2D フォールバックも備えています。",
+            "zh-Hans": "以 WebGL2 重新打造阳光明媚的地中海岛屿立体模型：太阳阴影与环境光遮蔽、流动焦散与波光粼粼的运河、漂移的云影、拱桥、水岸台阶、小船、柏树与棕榈、旗帜、晾衣绳和灯笼。自动飞行改为带柔和倾斜的观景样条路线，HUD 更简洁，并附带 Canvas 2D 回退方案。",
+            "zh-Hant": "以 WebGL2 重新打造陽光普照的地中海島嶼立體模型：太陽陰影與環境光遮蔽、流動焦散與波光粼粼的運河、飄移的雲影、拱橋、水岸階梯、小船、柏樹與棕櫚、旗幟、曬衣繩和燈籠。自動飛行改為帶柔和傾斜的觀景樣條路線，HUD 更簡潔，並附帶 Canvas 2D 後備方案。",
+            "fr": "Un diorama d'île méditerranéenne ensoleillée reconstruit en WebGL2 : ombres du soleil et occlusion ambiante, canaux à caustiques et eau scintillante, ombres des nuages, ponts en arche, escaliers de quai, bateaux, cyprès, palmiers, drapeaux, linge et lanternes. Le vol automatique suit désormais une spline panoramique avec un léger roulis, le HUD est plus discret et un rendu de secours Canvas 2D est inclus.",
+            "es": "Un diorama de isla mediterránea bañada por el sol reconstruido en WebGL2: sombras solares y oclusión ambiental, canales con cáusticas y agua reluciente, sombras de nubes, puentes en arco, escaleras de muelle, barcos, cipreses, palmeras, banderas, ropa tendida y faroles. El vuelo automático sigue ahora una spline panorámica con suave alabeo, el HUD es más discreto y se incluye un modo alternativo en Canvas 2D.",
+            "pt-BR": "Uma ilha mediterrânea ensolarada reconstruída em WebGL2 como diorama: sombras do sol e oclusão de ambiente, canais com cáusticas e água cintilante, sombras de nuvens, pontes em arco, escadas no cais, barcos, ciprestes, palmeiras, bandeiras, roupas no varal e lanternas. O voo automático agora segue uma spline cênica com inclinação suave, o HUD ficou mais discreto e há um modo alternativo em Canvas 2D.",
+            "ru": "Солнечный средиземноморский остров-диорама, перестроенный на WebGL2: солнечные тени и окружающее затенение, каналы с каустикой и сверкающей водой, плывущие облачные тени, арочные мосты, причальные ступени, лодки, кипарисы, пальмы, флаги, бельё и фонари. Автополёт теперь идёт по живописному сплайну с плавными кренами, HUD стал тише, а также добавлен резервный режим на Canvas 2D.",
+            "nl": "Een zonnig mediterraan eilanddiorama, opnieuw opgebouwd in WebGL2: zonsschaduwen en ambient occlusion, grachten met caustics en glinsterend water, voorbijdrijvende wolkschaduwen, boogbruggen, kadetrappen, boten, cipressen, palmen, vlaggen, wasgoed en lantaarns. Auto flight volgt nu een schilderachtige spline met zachte helling, de HUD is rustiger en er is een Canvas 2D-fallback inbegrepen.",
+            "ar": "ديوراما جزيرة متوسطية مشمسة أُعيد بناؤها بتقنية WebGL2: ظلال الشمس والاحتجاب المحيطي، وقنوات ذات انعكاسات ضوئية ومياه متلألئة، وظلال سحب عابرة، وجسور مقوسة، ودرجات أرصفة، وقوارب، وأشجار سرو ونخيل، وأعلام وملابس معلقة وفوانيس. أصبح الطيران التلقائي يتبع مسارًا منحنيًا بانحناء لطيف، وصار HUD أكثر هدوءًا، مع وضع احتياطي بتقنية Canvas 2D."
+          },
+          "screenshots": [
+            "apps/com.sobabear.atlantis/1.1.0/screenshots/1-harbor-life.webp",
+            "apps/com.sobabear.atlantis/1.1.0/screenshots/2-piazza-crystal.webp",
+            "apps/com.sobabear.atlantis/1.1.0/screenshots/3-campanile-bridge.webp",
+            "apps/com.sobabear.atlantis/1.1.0/screenshots/4-harbor-steering-ko.webp"
+          ],
+          "package": {
+            "size": 91867,
+            "sha256": "30043a4f0fd74f2b45a0e632a20981df35dbf2454742573230a38738c5e96465",
+            "unpackedSize": 318160,
+            "files": 16
+          },
+          "fileHashes": {
+            "app.css": "3a0824707185e549114189ad504abd630988019496891e8789a60b2486e8f2a2",
+            "app.js": "c74fa83e7087a466b55afecbf7228775b7e5a3df00ede45fc73dbb77d91cbac3",
+            "city.js": "2753fc4fc7b062194d5447c8b02fe72c681d0b714282283e07eb1c68fb7dfa2c",
+            "fallback2d.js": "1aa42db904d99d661820ebb91f15f9483e9857bbada471f6afee009db999cb82",
+            "gl-renderer.js": "721af8243f17f1b64be9f29fc7a7539f7681e583a8ea1dfaad83f3bb59ef1f62",
+            "icon.svg": "40b6d0ef6f33a4a3d53167b3700b3884897c2ccb2bbf09b0c189b32826eebfd1",
+            "index.html": "a5536025fdcae0858122885829ca008f4b2070aa4ecf0a550dec0ce892621859",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "math.js": "fbf89695055eaca06aec1a9ec6a08988e502dd8add713b07b944afdb8e0e7156",
+            "mesh.js": "b994974c92a7b7648e77cae3dfcd3414562ae38e376a22d0b7eab877511499ec",
+            "miniapp.json": "ca2986c2315d9a849fc0e05e5777a1f010ec30650b0c32028b5457652d764797",
+            "render.js": "8f4216f2d721c7e21333d651a314d2533406d793e82c1aba66643f48e824b98c",
+            "shaders.js": "7db56ae10ef46dcd095a41b198ba4882a261ec134e2b441c8f10c4ad120de5a0",
+            "strings.js": "7274dd85029640af5e6e1a693c94c421ca63c10eb7a11d2038bdc6c55fe42b79"
+          },
+          "icon": "apps/com.sobabear.atlantis/1.1.0/web/icon.svg"
         }
       ]
     },
