@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.cron",
+  "slug": "cron",
+  "version": "1.0.0",
+  "name": {
+    "en": "Cron Explainer",
+    "ko": "크론 해석기",
+    "ja": "Cron 解説",
+    "zh-Hans": "Cron 解释器",
+    "zh-Hant": "Cron 解說器",
+    "fr": "Explicateur Cron",
+    "es": "Explicador de Cron",
+    "pt-BR": "Explicador de Cron",
+    "ru": "Объяснение Cron",
+    "nl": "Cron-uitleg",
+    "ar": "شرح Cron"
+  },
+  "subtitle": {
+    "en": "Explain cron schedules and next runs",
+    "ko": "크론 표현식과 다음 실행 시각",
+    "ja": "Cron 式と次の実行時刻をわかりやすく",
+    "zh-Hans": "解释 Cron 表达式并预览接下来运行时间",
+    "zh-Hant": "解釋 Cron 表示式並預覽接下來執行時間",
+    "fr": "Expliquer les expressions cron et les prochaines exécutions",
+    "es": "Explica expresiones cron y muestra las próximas ejecuciones",
+    "pt-BR": "Explique expressões cron e veja as próximas execuções",
+    "ru": "Разбор выражений cron и следующие запуски",
+    "nl": "Cron-expressies uitleggen en volgende runs bekijken",
+    "ar": "اشرح تعبيرات Cron واعرض أوقات التشغيل التالية"
+  },
+  "description": {
+    "en": "For developers and ops who check a crontab before it ships: paste a standard 5-field cron expression or a shortcut such as @daily to see it in plain language and list the next 10 run times in any time zone. Check weekday and month names, step values, and the day-of-month/day-of-week rule, and get warnings for daylight-saving skips and repeated runs. Everything is computed offline on this device, so it answers faster than a web search with nothing sent anywhere.",
+    "ko": "서버·CI·자동화 작업을 걸기 전에 crontab을 확인하는 개발자와 운영자를 위한 도구예요. 표준 5필드 크론 표현식이나 @daily 같은 단축어를 붙여 넣으면 쉬운 말로 풀어 주고, 선택한 시간대 기준의 다음 실행 시각 10개를 보여 줘요. 요일·월 이름, 간격 값, 일·요일 규칙을 확인할 수 있고 서머타임으로 건너뛰거나 두 번 실행되는 경우도 알려 줘요. 네트워크 요청 없이 이 기기에서 바로 계산해요.",
+    "ja": "crontab を本番前に確認する開発者・運用者向けです。標準の 5 フィールド Cron 式や @daily などの省略形を貼り付けると、わかりやすい言葉で説明し、選んだタイムゾーンで次の 10 回の実行時刻を表示します。曜日・月の名前、間隔の値、日と曜日のルールを確認でき、夏時間でスキップされたり 2 回実行されたりする場合も警告します。すべてこの端末上でオフライン計算するので、何も送信せず Web 検索より速く答えを返します。",
+    "zh-Hans": "为上线前检查 crontab 的开发者和运维人员准备。粘贴标准 5 字段 Cron 表达式或 @daily 等快捷方式，就能看到通俗易懂的解释，并按所选时区列出接下来 10 次运行时间。可查看月份与星期名称、步长值和日/星期规则，还会提醒夏令时跳过或重复运行。全部在此设备上离线计算，不发送任何内容，比网页搜索更快。",
+    "zh-Hant": "給上線前檢查 crontab 的開發者與維運人員。貼上標準 5 欄位 Cron 表示式或 @daily 等快捷方式，就能看到白話解釋，並依所選時區列出接下來 10 次執行時間。可查看月份與星期名稱、步長值和日／星期規則，也會提醒夏令時間跳過或重複執行的情況。全部在此裝置上離線計算，不傳送任何內容，比網頁搜尋更快。",
+    "fr": "Pour les développeurs et ops qui vérifient un crontab avant de le livrer : collez une expression cron standard à 5 champs ou un raccourci comme @daily pour obtenir une explication claire et les 10 prochaines exécutions dans n'importe quel fuseau horaire. Vérifiez les noms de mois et de jours, les pas et la règle jour-du-mois/jour-de-semaine, avec des alertes pour les sauts et les doublons d'heure d'été. Tout est calculé hors ligne sur cet appareil, sans rien envoyer, plus vite qu'une recherche web.",
+    "es": "Para desarrolladores y operaciones que revisan un crontab antes de publicarlo: pega una expresión cron estándar de 5 campos o un atajo como @daily para verla en lenguaje claro y listar las próximas 10 ejecuciones en cualquier zona horaria. Revisa nombres de meses y días, pasos y la regla de día del mes/día de la semana, con avisos de saltos y repeticiones por horario de verano. Todo se calcula sin conexión en este dispositivo, sin enviar nada, más rápido que buscar en la web.",
+    "pt-BR": "Para desenvolvedores e operações que conferem um crontab antes de publicar: cole uma expressão cron padrão de 5 campos ou um atalho como @daily para ver a explicação em linguagem clara e listar as próximas 10 execuções em qualquer fuso horário. Confira nomes de meses e dias, passos e a regra de dia do mês/dia da semana, com avisos de saltos e repetições no horário de verão. Tudo é calculado off-line neste dispositivo, sem enviar nada, mais rápido que uma busca na web.",
+    "ru": "Для разработчиков и эксплуатации, которые проверяют crontab перед выпуском: вставьте стандартное 5-полевое выражение cron или сокращение вроде @daily, чтобы увидеть понятное объяснение и список следующих 10 запусков в любом часовом поясе. Проверьте названия месяцев и дней, шаги и правило дня месяца/дня недели, а также предупреждения о пропусках и повторах при переходе на летнее время. Всё считается офлайн на этом устройстве, ничего не отправляется, быстрее веб-поиска.",
+    "nl": "Voor ontwikkelaars en ops die een crontab controleren voordat die live gaat: plak een standaard cron-expressie met 5 velden of een snelkoppeling zoals @daily voor een duidelijke uitleg en de volgende 10 runs in elke tijdzone. Controleer maand- en weekdagnamen, stappen en de regel voor dag-van-maand/dag-van-week, met waarschuwingen voor zomertijd-skips en dubbele runs. Alles wordt offline op dit apparaat berekend, zonder iets te versturen, sneller dan een webzoekopdracht.",
+    "ar": "للمطورين وفرق التشغيل الذين يتحققون من crontab قبل الإطلاق: الصق تعبير Cron قياسيًا بخمسة حقول أو اختصارًا مثل @daily لتراه بلغة واضحة وتعرض أوقات التشغيل العشرة التالية في أي منطقة زمنية. راجع أسماء الأشهر والأيام والخطوات وقاعدة يوم الشهر/يوم الأسبوع، مع تنبيهات لتخطي التوقيت الصيفي وتكرار التشغيل. يُحسب كل شيء دون اتصال على هذا الجهاز دون إرسال أي شيء، وأسرع من البحث على الويب."
+  },
+  "releaseNotes": {
+    "en": "First release: explain cron expressions, preview the next runs in any time zone, and flag daylight-saving skips and repeated runs.",
+    "ko": "첫 출시: 크론 표현식을 풀어 쓰고 여러 시간대의 다음 실행 시각을 미리 보며, 서머타임으로 건너뛰거나 두 번 실행되는 경우를 알려 줘요.",
+    "ja": "初回リリース: Cron 式の解説、任意のタイムゾーンでの次の実行時刻、夏時間によるスキップと重複実行の警告に対応しました。",
+    "zh-Hans": "首次发布：解释 Cron 表达式，预览任意时区的接下来运行时间，并提示夏令时跳过与重复运行。",
+    "zh-Hant": "首次發布：解釋 Cron 表示式，預覽任意時區的接下來執行時間，並提示夏令時間略過與重複執行。",
+    "fr": "Première version : explication des expressions cron, aperçu des prochaines exécutions dans n'importe quel fuseau horaire et alertes pour les changements d'heure.",
+    "es": "Primera versión: explica expresiones cron, muestra las próximas ejecuciones en cualquier zona horaria y avisa de cambios por horario de verano.",
+    "pt-BR": "Primeira versão: explica expressões cron, mostra as próximas execuções em qualquer fuso horário e avisa sobre mudanças do horário de verão.",
+    "ru": "Первый выпуск: объяснение выражений cron, просмотр следующих запусков в любом часовом поясе и предупреждения о переходе на летнее время.",
+    "nl": "Eerste release: cron-expressies uitleggen, volgende runs in elke tijdzone bekijken en waarschuwingen voor zomertijd tonen.",
+    "ar": "الإصدار الأول: شرح تعبيرات Cron، ومعاينة أوقات التشغيل التالية في أي منطقة زمنية، والتنبيه عند تخطي أو تكرار التشغيل بسبب التوقيت الصيفي."
+  },
+  "category": "developer",
+  "tags": [
+    "cron",
+    "crontab",
+    "cron expression",
+    "cron generator",
+    "scheduler",
+    "schedule",
+    "job schedule",
+    "크론",
+    "크론탭",
+    "스케줄러",
+    "스케줄"
+  ],
+  "icon": {
+    "symbol": "clock.arrow.circlepath",
+    "tint": "#B45309"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Schedules and next runs stay on this device. Nothing is sent; only the time-zone choice is saved.",
+      "ko": "표현식과 다음 실행 시각은 이 기기에서만 계산돼요. 어디에도 보내지 않고, 시간대 선택만 저장해요.",
+      "ja": "式と次の実行時刻はこの端末に留まります。何も送信せず、保存するのはタイムゾーンの選択だけです。",
+      "zh-Hans": "表达式和接下来运行时间仅留在此设备。不会发送任何内容；只保存时区选择。",
+      "zh-Hant": "表示式與接下來執行時間只留在此裝置。不會傳送任何內容；只儲存時區選擇。",
+      "fr": "Les planifications et prochaines exécutions restent sur cet appareil. Rien n'est envoyé ; seul le fuseau horaire choisi est enregistré.",
+      "es": "Las programaciones y próximas ejecuciones se quedan en este dispositivo. No se envía nada; solo se guarda la zona horaria elegida.",
+      "pt-BR": "As programações e próximas execuções ficam neste dispositivo. Nada é enviado; só a escolha de fuso horário é salva.",
+      "ru": "Расписания и следующие запуски остаются на этом устройстве. Ничего не отправляется; сохраняется только выбор часового пояса.",
+      "nl": "Schema's en volgende runs blijven op dit apparaat. Er wordt niets verzonden; alleen de gekozen tijdzone wordt opgeslagen.",
+      "ar": "تبقى الجداول وأوقات التشغيل التالية على هذا الجهاز. لا يُرسل شيء، ويُحفظ اختيار المنطقة الزمنية فقط."
+    }
+  },
+  "status": "published"
+}

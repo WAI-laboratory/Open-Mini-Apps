@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 72,
-    "contentSha256": "c42ca1c861263c4c216c31c1fd9d4829d85554ada3fce293d1c728751f7b5217"
+    "sequence": 73,
+    "contentSha256": "7299aa62b5d1c2588a7e4842960e05de2aeed153a10b91ea4cf2b7ed6b6f8bbb"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11295,6 +11295,63 @@
             "strings.js": "dcba874bdcf21e54be3dbbaa5d1a5d4871eff8551e8102d061ddb10fd0043f41"
           },
           "icon": "apps/com.sobabear.easing/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.cron": {
+      "slug": "cron",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-01T13:52:10.907Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.cron",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: explain cron expressions, preview the next runs in any time zone, and flag daylight-saving skips and repeated runs.",
+            "ko": "첫 출시: 크론 표현식을 풀어 쓰고 여러 시간대의 다음 실행 시각을 미리 보며, 서머타임으로 건너뛰거나 두 번 실행되는 경우를 알려 줘요.",
+            "ja": "初回リリース: Cron 式の解説、任意のタイムゾーンでの次の実行時刻、夏時間によるスキップと重複実行の警告に対応しました。",
+            "zh-Hans": "首次发布：解释 Cron 表达式，预览任意时区的接下来运行时间，并提示夏令时跳过与重复运行。",
+            "zh-Hant": "首次發布：解釋 Cron 表示式，預覽任意時區的接下來執行時間，並提示夏令時間略過與重複執行。",
+            "fr": "Première version : explication des expressions cron, aperçu des prochaines exécutions dans n'importe quel fuseau horaire et alertes pour les changements d'heure.",
+            "es": "Primera versión: explica expresiones cron, muestra las próximas ejecuciones en cualquier zona horaria y avisa de cambios por horario de verano.",
+            "pt-BR": "Primeira versão: explica expressões cron, mostra as próximas execuções em qualquer fuso horário e avisa sobre mudanças do horário de verão.",
+            "ru": "Первый выпуск: объяснение выражений cron, просмотр следующих запусков в любом часовом поясе и предупреждения о переходе на летнее время.",
+            "nl": "Eerste release: cron-expressies uitleggen, volgende runs in elke tijdzone bekijken en waarschuwingen voor zomertijd tonen.",
+            "ar": "الإصدار الأول: شرح تعبيرات Cron، ومعاينة أوقات التشغيل التالية في أي منطقة زمنية، والتنبيه عند تخطي أو تكرار التشغيل بسبب التوقيت الصيفي."
+          },
+          "screenshots": [
+            "apps/com.sobabear.cron/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.cron/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 38695,
+            "sha256": "f8a56034bc3d2cdbef72b87186d42e4b925547da47db6a7075517b2899c4db97",
+            "unpackedSize": 132504,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "e09f7e153cbd245fc9decd0640443275d283ed146babb39056a1fe9aebacc01b",
+            "app.js": "2eca1353a3fc50347342b15db17df822db3227ba4db93f385fdd002b41b9f98a",
+            "cron.js": "29a5f9c1ed3699100f70de26fe35d803d29ef9df0b67743877cc0dedf5f39484",
+            "icon.svg": "a8d202cb2873b4c033560c5748143aa1e9a4cd056b6c44048b6d9f4b11ed736f",
+            "index.html": "fec1b0cbd311e3b05a792507e9121a3ceb608e83a84044bfc1a532a3dec2c734",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "2a38b6521ef3e51e7b68972804968254db07af9933bc39ee91f9e35ad91ac038",
+            "strings.js": "a89bcc7ee231307e129ef9f0f384ec04dffa85ccc9c666f71f89ef8f9a5c258a"
+          },
+          "icon": "apps/com.sobabear.cron/1.0.0/web/icon.svg"
         }
       ]
     }
