@@ -1,0 +1,257 @@
+/* Sequence Lab: a calm, teal, offline sequence converter. */
+:root {
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+  --warning: #9a6414;
+  --warning-soft: rgba(154, 100, 20, 0.12);
+  --card-border: rgba(60, 60, 67, 0.12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #2dd4bf;
+    --on-accent: #042f2e;
+    --warning: #e0a458;
+    --warning-soft: rgba(224, 164, 88, 0.16);
+    --card-border: rgba(84, 84, 88, 0.5);
+    --shadow: none;
+  }
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.input-section {
+  margin-top: 8px;
+}
+
+.sequence-field {
+  margin: 0;
+}
+
+.sequence-input {
+  min-height: 140px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.input-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.molecule-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.molecule-chips .mk-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+.example-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.status-line {
+  margin: 10px 4px 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.status-line[hidden] {
+  display: none;
+}
+
+.status-line.muted {
+  color: var(--muted);
+}
+
+.status-line.error {
+  color: var(--danger);
+}
+
+.status-line.warning {
+  margin-inline: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-small);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.mk-segments {
+  margin: 14px 0 12px;
+}
+
+.mk-segments button {
+  min-height: 44px;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.result-output {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.result-empty {
+  margin: 0;
+  padding: 12px 14px;
+  min-height: 48px;
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.result-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 9px 0;
+}
+
+.result-row + .result-row {
+  border-top: 0.5px solid var(--line);
+}
+
+.result-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.result-row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+
+.frame-field {
+  margin: 0;
+}
+
+.frame-field > span {
+  margin: 0 0 6px;
+}
+
+.frame-select {
+  width: 100%;
+  max-width: 180px;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copy-result {
+  min-height: 44px;
+}
+
+.tab-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tab-note.already-rna {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.privacy-note {
+  margin: 18px 4px 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .mk-app {
+    --gutter: 14px;
+  }
+
+  .result-card {
+    padding: 12px;
+  }
+
+  .result-output,
+  .result-empty {
+    padding: 10px 12px;
+  }
+
+  .input-controls {
+    align-items: stretch;
+  }
+
+  .molecule-chips {
+    width: 100%;
+  }
+
+  .molecule-chips .mk-chip {
+    flex: 1 1 auto;
+  }
+
+  .example-button {
+    width: 100%;
+  }
+
+  .mk-segments button {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}

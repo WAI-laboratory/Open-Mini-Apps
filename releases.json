@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 79,
-    "contentSha256": "9fd69b34dd56c8cb992bfe6c6c2757bce4369df36b36de2309d5d41679d0009c"
+    "sequence": 80,
+    "contentSha256": "4c3ca22f7a0b5b7de7f6ae95efc2f29899765e015fbbfbdc0d0b216c5f71b8dd"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11708,6 +11708,63 @@
             "strings.js": "cbcf144a7c09f4091e9353984ce83936ea85d61e59565393fd4a95fd482a86af"
           },
           "icon": "apps/com.sobabear.countfit/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.seqlab": {
+      "slug": "seq-lab",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T05:32:29.807Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.seqlab",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: clean DNA/RNA sequences and inspect reverse complement, transcription, translation and composition offline.",
+            "ko": "첫 출시: DNA/RNA 서열을 정리하고 역상보·전사·번역·조성을 오프라인에서 확인하세요.",
+            "ja": "初回リリース: DNA/RNA 配列を整理し、逆相補・転写・翻訳・組成をオフラインで確認。",
+            "zh-Hans": "首次发布：离线整理 DNA/RNA 序列并查看反向互补、转录、翻译与组成。",
+            "zh-Hant": "首次發布：離線整理 DNA/RNA 序列並查看反向互補、轉錄、轉譯與組成。",
+            "fr": "Première version : nettoyez des séquences ADN/ARN et consultez complément inverse, transcription, traduction et composition hors ligne.",
+            "es": "Primera versión: limpia secuencias de ADN/ARN y consulta complemento inverso, transcripción, traducción y composición sin conexión.",
+            "pt-BR": "Primeira versão: limpe sequências de DNA/RNA e veja complemento reverso, transcrição, tradução e composição off-line.",
+            "ru": "Первый выпуск: очистка последовательностей ДНК/РНК и просмотр обратного комплемента, транскрипции, трансляции и состава офлайн.",
+            "nl": "Eerste release: DNA/RNA-sequenties opschonen en reverse complement, transcriptie, vertaling en samenstelling offline bekijken.",
+            "ar": "الإصدار الأول: تنظيف تسلسلات DNA/RNA وعرض الشريط المكمل العكسي والنسخ والترجمة والتركيب دون اتصال."
+          },
+          "screenshots": [
+            "apps/com.sobabear.seqlab/1.0.0/screenshots/1-light.webp",
+            "apps/com.sobabear.seqlab/1.0.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 24830,
+            "sha256": "745899d3ec77d561c4aede18d77c6cd1e34da6a88b46fcaedbd6dd8751e138b0",
+            "unpackedSize": 69496,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "5ed728d037ec99a51ac1327fcb741b55945bbed5c3758fac640f54f83094357a",
+            "app.js": "8654e9277f181c626feb76861ea53412de1d1fc854d11deb4b37cd8624541a95",
+            "icon.svg": "38e1709f5bfb7de85286ba32a181f4e7d441f1ffb313c46e40b33a813f40ed8a",
+            "index.html": "103faaf328973e79f1f2e32c4d3b2dae2dd0b61ed429a44c34b8914753efed1c",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "0dd636f1e8c42deaeae6f30f97f4601ec26c409f1cda4683dc575497a159daeb",
+            "sequence.js": "33852b2cfed5901436b3e23cc30ec4d29e95d56d7e8186757ee46c963ea9e4db",
+            "strings.js": "5bf1771b3d5f8840fb3e67da5fdb4063152731adb46ed24147b7b55fdbdab4e1"
+          },
+          "icon": "apps/com.sobabear.seqlab/1.0.0/web/icon.svg"
         }
       ]
     }

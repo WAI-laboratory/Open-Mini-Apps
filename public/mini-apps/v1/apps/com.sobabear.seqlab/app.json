@@ -1,0 +1,116 @@
+{
+  "id": "com.sobabear.seqlab",
+  "slug": "seq-lab",
+  "version": "1.0.0",
+  "name": {
+    "en": "Sequence Lab",
+    "ko": "서열 연구소",
+    "ja": "シーケンスラボ",
+    "zh-Hans": "序列实验室",
+    "zh-Hant": "序列實驗室",
+    "fr": "Labo Séquence",
+    "es": "Laboratorio de Secuencias",
+    "pt-BR": "Laboratório de Sequências",
+    "ru": "Лаборатория ДНК/РНК",
+    "nl": "Sequentielab",
+    "ar": "مختبر التسلسل"
+  },
+  "subtitle": {
+    "en": "Reverse complement, translate and inspect DNA/RNA",
+    "ko": "DNA/RNA 역상보·번역·서열 분석",
+    "ja": "DNA/RNA の逆相補・翻訳・解析",
+    "zh-Hans": "DNA/RNA 反向互补、翻译与解析",
+    "zh-Hant": "DNA/RNA 反向互補、轉譯與解析",
+    "fr": "Complément inverse, traduction et analyse ADN/ARN",
+    "es": "Complemento inverso, traducción y análisis de ADN/ARN",
+    "pt-BR": "Complemento reverso, tradução e análise de DNA/RNA",
+    "ru": "Обратный комплемент, трансляция и анализ ДНК/РНК",
+    "nl": "Reverse complement, vertalen en DNA/RNA analyseren",
+    "ar": "الشريط المكمل العكسي والترجمة وتحليل DNA/RNA"
+  },
+  "description": {
+    "en": "For students, molecular-biology researchers and lab scientists who need a quick answer on a phone: paste a DNA or RNA sequence or single-record FASTA, then get its reverse complement, RNA transcription, standard-code translation in three reading frames, base composition, GC content and a rough Tm estimate. Invalid bases and mixed T/U are flagged, and sequences are never stored or sent. Works fully offline; estimates are for learning and quick checks, not clinical, diagnostic or primer-design use.",
+    "ko": "휴대폰에서 DNA/RNA 서열을 빠르게 확인하려는 학생, 분자생물학 연구자, 실험실 과학자를 위한 도구예요. DNA/RNA 서열이나 단일 레코드 FASTA를 붙여 넣으면 역상보, RNA 전사, 3개 reading frame의 표준 유전암호 번역, 염기 조성, GC 함량, 간단한 Tm 추정치를 바로 보여 줘요. 잘못된 염기와 T/U 혼합은 경고하고, 서열은 저장하거나 보내지 않아요. 완전 오프라인으로 동작하며, 결과는 학습·빠른 확인용이고 임상·진단·프라이머 설계용이 아니에요.",
+    "ja": "スマートフォンですぐ確認したい学生・分子生物学の研究者・実験科学者向けです。DNA/RNA 配列や単一レコードの FASTA を貼り付けると、逆相補、RNA 転写、3 つの読み枠での標準遺伝暗号翻訳、塩基組成、GC 含量、簡易 Tm 推定を表示します。不正な塩基や T/U の混在は警告し、配列は保存も送信もされません。オフライン動作で、学習・簡易確認用です（臨床・診断・プライマー設計用ではありません）。",
+    "zh-Hans": "为需要在手机上快速得到答案的学生、分子生物学研究者和实验科学家准备。粘贴 DNA/RNA 序列或单条 FASTA，即可查看反向互补、RNA 转录、三个阅读框的标准密码子翻译、碱基组成、GC 含量和粗略 Tm 估算。非法碱基和 T/U 混用会被标记，序列不会保存或发送。完全离线运行；结果仅供学习与快速参考，不用于临床、诊断或引物设计。",
+    "zh-Hant": "給需要在手機上快速確認的學生、分子生物學研究者與實驗科學家。貼上 DNA/RNA 序列或單筆 FASTA，即可查看反向互補、RNA 轉錄、三種讀框的標準密碼子轉譯、鹼基組成、GC 含量與粗略 Tm 估算。非法鹼基與 T/U 混用會被標示，序列不會被儲存或傳送。完全離線運作；結果僅供學習與快速參考，不用於臨床、診斷或引物設計。",
+    "fr": "Pour les étudiants, chercheurs en biologie moléculaire et scientifiques de laboratoire qui veulent une réponse rapide sur téléphone : collez une séquence ADN ou ARN ou un FASTA à enregistrement unique pour obtenir son complément inverse, sa transcription en ARN, sa traduction selon le code standard dans trois cadres de lecture, sa composition en bases, son taux de GC et une estimation approximative de Tm. Les bases invalides et le mélange T/U sont signalés ; les séquences ne sont jamais stockées ni envoyées. Fonctionne hors ligne ; estimations pour l'apprentissage et les vérifications rapides, pas pour le diagnostic, la clinique ou la conception d'amorces.",
+    "es": "Para estudiantes, investigadores de biología molecular y científicos de laboratorio que necesitan una respuesta rápida en el teléfono: pega una secuencia de ADN o ARN o un FASTA de un registro para ver su complemento inverso, transcripción a ARN, traducción con el código estándar en tres marcos de lectura, composición de bases, contenido GC y una estimación aproximada de Tm. Las bases no válidas y la mezcla T/U se señalan, y las secuencias nunca se guardan ni se envían. Funciona sin conexión; las estimaciones son para aprendizaje y comprobaciones rápidas, no para uso clínico, diagnóstico ni diseño de cebadores.",
+    "pt-BR": "Para estudantes, pesquisadores de biologia molecular e cientistas de laboratório que precisam de uma resposta rápida no celular: cole uma sequência de DNA ou RNA ou um FASTA de registro único para ver o complemento reverso, transcrição em RNA, tradução pelo código padrão em três fases de leitura, composição de bases, teor de GC e uma estimativa aproximada de Tm. Bases inválidas e mistura T/U são sinalizadas, e as sequências nunca são salvas nem enviadas. Funciona off-line; as estimativas são para aprendizado e verificações rápidas, não para uso clínico, diagnóstico ou desenho de primers.",
+    "ru": "Для студентов, исследователей в области молекулярной биологии и лабораторных учёных, которым нужен быстрый ответ на телефоне: вставьте последовательность ДНК или РНК либо однозаписочный FASTA, чтобы получить обратный комплемент, транскрипцию в РНК, трансляцию по стандартному коду в трёх рамках считывания, состав оснований, содержание GC и приблизительную оценку Tm. Недопустимые основания и смесь T/U отмечаются, а последовательности никогда не сохраняются и не отправляются. Работает офлайн; оценки предназначены для обучения и быстрой проверки, а не для клиники, диагностики или дизайна праймеров.",
+    "nl": "Voor studenten, moleculair-biologisch onderzoekers en laboratoriumwetenschappers die snel een antwoord op hun telefoon nodig hebben: plak een DNA- of RNA-sequentie of een FASTA met één record om de reverse complement, RNA-transcriptie, standaardcode-vertaling in drie leesramen, basensamenstelling, GC-gehalte en een ruwe Tm-schatting te zien. Ongeldige basen en gemengde T/U worden gemarkeerd; sequenties worden nooit opgeslagen of verstuurd. Werkt volledig offline; schattingen zijn voor leren en snelle controles, niet voor klinisch/diagnostisch gebruik of primerontwerp.",
+    "ar": "للطلاب والباحثين في البيولوجيا الجزيئية وعلماء المختبرات الذين يحتاجون إلى إجابة سريعة على الهاتف: الصق تسلسل DNA أو RNA أو ملف FASTA بسجل واحد لعرض الشريط المكمل العكسي والنسخ إلى RNA والترجمة وفق الشيفرة القياسية في ثلاثة إطارات قراءة وتركيب القواعد ونسبة GC وتقدير تقريبي لـ Tm. تُعلَّم القواعد غير الصالحة وخلط T/U، ولا تُخزَّن التسلسلات أو تُرسل أبدًا. يعمل دون اتصال؛ التقديرات للتعلم والفحص السريع وليست للاستخدام السريري أو التشخيصي أو تصميم البادئات."
+  },
+  "releaseNotes": {
+    "en": "First release: clean DNA/RNA sequences and inspect reverse complement, transcription, translation and composition offline.",
+    "ko": "첫 출시: DNA/RNA 서열을 정리하고 역상보·전사·번역·조성을 오프라인에서 확인하세요.",
+    "ja": "初回リリース: DNA/RNA 配列を整理し、逆相補・転写・翻訳・組成をオフラインで確認。",
+    "zh-Hans": "首次发布：离线整理 DNA/RNA 序列并查看反向互补、转录、翻译与组成。",
+    "zh-Hant": "首次發布：離線整理 DNA/RNA 序列並查看反向互補、轉錄、轉譯與組成。",
+    "fr": "Première version : nettoyez des séquences ADN/ARN et consultez complément inverse, transcription, traduction et composition hors ligne.",
+    "es": "Primera versión: limpia secuencias de ADN/ARN y consulta complemento inverso, transcripción, traducción y composición sin conexión.",
+    "pt-BR": "Primeira versão: limpe sequências de DNA/RNA e veja complemento reverso, transcrição, tradução e composição off-line.",
+    "ru": "Первый выпуск: очистка последовательностей ДНК/РНК и просмотр обратного комплемента, транскрипции, трансляции и состава офлайн.",
+    "nl": "Eerste release: DNA/RNA-sequenties opschonen en reverse complement, transcriptie, vertaling en samenstelling offline bekijken.",
+    "ar": "الإصدار الأول: تنظيف تسلسلات DNA/RNA وعرض الشريط المكمل العكسي والنسخ والترجمة والتركيب دون اتصال."
+  },
+  "category": "education",
+  "tags": [
+    "dna",
+    "rna",
+    "sequence",
+    "reverse complement",
+    "translation",
+    "gc content",
+    "tm",
+    "biology",
+    "bioinformatics",
+    "서열",
+    "역상보",
+    "번역",
+    "생물학"
+  ],
+  "icon": {
+    "symbol": "waveform.path",
+    "tint": "#0F766E",
+    "url": "apps/com.sobabear.seqlab/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.seqlab/1.0.0/screenshots/1-light.webp",
+    "apps/com.sobabear.seqlab/1.0.0/screenshots/2-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/seq-lab",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Sequences stay on this device and are never stored or sent. Only the selected tab is remembered.",
+      "ko": "서열은 이 기기에만 있으며 저장하거나 보내지 않아요. 선택한 탭만 기억해요.",
+      "ja": "配列はこの端末内に留まり、保存も送信もされません。選択したタブだけを記憶します。",
+      "zh-Hans": "序列只留在此设备上，不会被保存或发送。仅记住所选标签页。",
+      "zh-Hant": "序列只留在此裝置上，不會被儲存或傳送。僅記住所選分頁。",
+      "fr": "Les séquences restent sur cet appareil et ne sont jamais stockées ni envoyées. Seul l'onglet sélectionné est mémorisé.",
+      "es": "Las secuencias se quedan en este dispositivo y nunca se guardan ni se envían. Solo se recuerda la pestaña seleccionada.",
+      "pt-BR": "As sequências ficam neste dispositivo e nunca são salvas nem enviadas. Apenas a aba selecionada é lembrada.",
+      "ru": "Последовательности остаются на этом устройстве и никогда не сохраняются и не отправляются. Запоминается только выбранная вкладка.",
+      "nl": "Sequenties blijven op dit apparaat en worden nooit opgeslagen of verstuurd. Alleen het geselecteerde tabblad wordt onthouden.",
+      "ar": "تبقى التسلسلات على هذا الجهاز ولا تُخزَّن أو تُرسل أبدًا. يُحفظ التبويب المحدد فقط."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2027-01-02T05:32:29.807Z",
+  "package": {
+    "url": "apps/com.sobabear.seqlab/1.0.0/package.zip",
+    "size": 24830,
+    "sha256": "745899d3ec77d561c4aede18d77c6cd1e34da6a88b46fcaedbd6dd8751e138b0",
+    "unpackedSize": 69496,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.seqlab/1.0.0/web/index.html"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sequence Lab">
+  <rect width="120" height="120" rx="27" fill="#0f766e"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M42 24c30 12 30 24 0 36s-30 24 0 36" stroke-width="7"/>
+    <path d="M78 24c-30 12-30 24 0 36s30 24 0 36" stroke-width="7"/>
+    <path d="M44 42h32M38 60h44M44 78h32" stroke-width="5"/>
+  </g>
+</svg>
