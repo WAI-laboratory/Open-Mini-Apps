@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.seqlab",
   "slug": "seq-lab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": {
     "en": "Sequence Lab",
     "ko": "서열 연구소",
@@ -30,7 +30,7 @@
   },
   "description": {
     "en": "For students, molecular-biology researchers and lab scientists who need a quick answer on a phone: paste a DNA or RNA sequence or single-record FASTA, then get its reverse complement, RNA transcription, standard-code translation in three reading frames, base composition, GC content and a rough Tm estimate. Invalid bases and mixed T/U are flagged, and sequences are never stored or sent. Works fully offline; estimates are for learning and quick checks, not clinical, diagnostic or primer-design use.",
-    "ko": "휴대폰에서 DNA/RNA 서열을 빠르게 확인하려는 학생, 분자생물학 연구자, 실험실 과학자를 위한 도구예요. DNA/RNA 서열이나 단일 레코드 FASTA를 붙여 넣으면 역상보, RNA 전사, 3개 reading frame의 표준 유전암호 번역, 염기 조성, GC 함량, 간단한 Tm 추정치를 바로 보여 줘요. 잘못된 염기와 T/U 혼합은 경고하고, 서열은 저장하거나 보내지 않아요. 완전 오프라인으로 동작하며, 결과는 학습·빠른 확인용이고 임상·진단·프라이머 설계용이 아니에요.",
+    "ko": "휴대폰에서 DNA/RNA 서열을 빠르게 확인하려는 학생, 분자생물학 연구자, 실험실 과학자를 위한 도구예요. DNA/RNA 서열이나 단일 레코드 FASTA를 붙여 넣으면 역상보, RNA 전사, 3개 읽기 프레임의 표준 유전암호 번역, 염기 조성, GC 함량, 간단한 Tm 추정치를 바로 보여 줘요. 잘못된 염기와 T/U 혼합은 경고하고, 서열은 저장하거나 보내지 않아요. 완전 오프라인으로 동작하며, 결과는 학습·빠른 확인용이고 임상·진단·프라이머 설계용이 아니에요.",
     "ja": "スマートフォンですぐ確認したい学生・分子生物学の研究者・実験科学者向けです。DNA/RNA 配列や単一レコードの FASTA を貼り付けると、逆相補、RNA 転写、3 つの読み枠での標準遺伝暗号翻訳、塩基組成、GC 含量、簡易 Tm 推定を表示します。不正な塩基や T/U の混在は警告し、配列は保存も送信もされません。オフライン動作で、学習・簡易確認用です（臨床・診断・プライマー設計用ではありません）。",
     "zh-Hans": "为需要在手机上快速得到答案的学生、分子生物学研究者和实验科学家准备。粘贴 DNA/RNA 序列或单条 FASTA，即可查看反向互补、RNA 转录、三个阅读框的标准密码子翻译、碱基组成、GC 含量和粗略 Tm 估算。非法碱基和 T/U 混用会被标记，序列不会保存或发送。完全离线运行；结果仅供学习与快速参考，不用于临床、诊断或引物设计。",
     "zh-Hant": "給需要在手機上快速確認的學生、分子生物學研究者與實驗科學家。貼上 DNA/RNA 序列或單筆 FASTA，即可查看反向互補、RNA 轉錄、三種讀框的標準密碼子轉譯、鹼基組成、GC 含量與粗略 Tm 估算。非法鹼基與 T/U 混用會被標示，序列不會被儲存或傳送。完全離線運作；結果僅供學習與快速參考，不用於臨床、診斷或引物設計。",
@@ -73,11 +73,11 @@
   "icon": {
     "symbol": "waveform.path",
     "tint": "#0F766E",
-    "url": "apps/com.sobabear.seqlab/1.0.0/web/icon.svg"
+    "url": "apps/com.sobabear.seqlab/1.0.1/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.seqlab/1.0.0/screenshots/1-light.webp",
-    "apps/com.sobabear.seqlab/1.0.0/screenshots/2-dark.webp"
+    "apps/com.sobabear.seqlab/1.0.1/screenshots/1-light.webp",
+    "apps/com.sobabear.seqlab/1.0.1/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -104,13 +104,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2027-01-02T05:32:29.807Z",
+  "publishedAt": "2027-01-02T05:41:21.639Z",
   "package": {
-    "url": "apps/com.sobabear.seqlab/1.0.0/package.zip",
-    "size": 24830,
-    "sha256": "745899d3ec77d561c4aede18d77c6cd1e34da6a88b46fcaedbd6dd8751e138b0",
-    "unpackedSize": 69496,
+    "url": "apps/com.sobabear.seqlab/1.0.1/package.zip",
+    "size": 24940,
+    "sha256": "2a72df5a217c94dca822ba988e168cd024273758d6e8bab71dab348328aa1536",
+    "unpackedSize": 69852,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.seqlab/1.0.0/web/index.html"
+  "webUrl": "apps/com.sobabear.seqlab/1.0.1/web/index.html"
 }
