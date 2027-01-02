@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 82,
-    "contentSha256": "d4f6d1d635cdc3de2fbed96ac5c874310121c417baee3f2345dfc5337898511d"
+    "sequence": 83,
+    "contentSha256": "226b5c86ade4d2a39f4ceaa0f9f82abc035b46b0d14e4bf176cbecaf03e35019"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11876,6 +11876,72 @@
             "strings.js": "0b71e1b241ad0d227e304efae69c71f79567c4f5a69d2c321481814ca108bf57"
           },
           "icon": "apps/com.sobabear.screenplay/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "io.github.sobabear.pixelbroker": {
+      "slug": "pixel-broker",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T06:00:19.607Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "io.github.sobabear.pixelbroker",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: three trading desks, five fictional tickers, a code-drawn pixel town, Morning Wire news and rumors, dividends, chiptune sound effects and full offline play.",
+            "ko": "첫 출시: 세 개의 트레이딩 데스크, 다섯 개의 가상 종목, 코드로 그린 픽셀 마을, 모닝 와이어 속보와 루머, 배당, 칩튠 효과음, 완전 오프라인 플레이.",
+            "ja": "初回リリース: 3つのトレーディングデスク、架空の5銘柄、コードで描くピクセルの街、モーニング・ワイヤーの速報とうわさ、配当、チップチューン効果音、完全オフラインプレイ。",
+            "zh-Hans": "首次发布：三个交易台、五只虚构股票、代码绘制的像素小镇、晨间快讯与传闻、股息、芯片音乐音效以及完整离线游玩。",
+            "zh-Hant": "首次推出：三個交易台、五檔虛構股票、程式繪製的像素小鎮、晨間快訊與傳聞、股息、晶片音樂音效以及完整離線遊玩。",
+            "fr": "Première version : trois bureaux de trading, cinq tickers fictifs, une ville pixel dessinée en code, les infos et rumeurs du Fil du matin, des dividendes, des effets sonores chiptune et un jeu entièrement hors ligne.",
+            "es": "Primera versión: tres mesas de operaciones, cinco valores ficticios, un pueblo pixel dibujado por código, noticias y rumores del Cable Matinal, dividendos, efectos de sonido chiptune y juego totalmente sin conexión.",
+            "pt-BR": "Primeira versão: três mesas de operações, cinco ações fictícias, uma cidade pixel desenhada em código, notícias e boatos do Teletipo da Manhã, dividendos, efeitos sonoros chiptune e jogo totalmente offline.",
+            "ru": "Первый выпуск: три торговых стола, пять вымышленных тикеров, пиксельный город, нарисованный кодом, новости и слухи «Утренней сводки», дивиденды, чиптюн-звуки и полностью офлайн-игра.",
+            "nl": "Eerste release: drie handelsbureaus, vijf fictieve tickers, een met code getekende pixelstad, Ochtendticker-nieuws en geruchten, dividend, chiptune-geluidseffecten en volledig offline spelen.",
+            "ar": "الإصدار الأول: ثلاثة مكاتب تداول، وخمسة أسهم خيالية، وبلدة بكسل مرسومة بالكود، وأخبار وشائعات نشرة الصباح، وتوزيعات، ومؤثرات صوتية بأسلوب الشيب تيون، ولعب كامل دون اتصال."
+          },
+          "screenshots": [
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/1-home.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/2-game.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/3-chart.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/4-report.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/5-result.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.0/screenshots/6-home-progress.webp"
+          ],
+          "package": {
+            "size": 87300,
+            "sha256": "c0cbe6d067a6052f46d1946245c59020a4eeb333dd5014ce7c8698d405f82c59",
+            "unpackedSize": 314702,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "7b55cf56b084c9f60da29cfe0651e1314a5de4102abbc98994139c383dcd3328",
+            "app.js": "7e2fe8cf89b92ef1c8965444f57226c0cc05b900bd4ca919605f9d607ded95af",
+            "audio.js": "75a7e0a6ae2f9603db99e048d3aadeb939d7f0a73986a6005c76f864685a522b",
+            "config.js": "ccc71d1f6557052cbb767ee6b9d093d11b1551d7c9565ac76c28f75b8947a62e",
+            "game.js": "65c52019ae25479e4f585089a3f206c04ad04a2400e667c93c8ca05562fdc54a",
+            "icon.svg": "3c88986f7511e4ff1808f9f7adadfb9c7b42f135482fc2b7980a9c80fa3ebad6",
+            "index.html": "889d7d44db5b8c3dfe16bacddafe14b1627809c699cdb6083a16e23bdb09f6e3",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "market.js": "2e20e44cc6a9e6de12f855b5c4deb15181502db1448869d7fe7ed47efe1a6824",
+            "miniapp.json": "e4d282093aa76bc147b94319a47b7882f997b4037289b3ca0a5af780aef5735d",
+            "profile.js": "582e2ece1426612addcd4f25c0192b834d269e7e9fef2a7a6875cf68a9d91c25",
+            "render.js": "3232a604904a98d0a396a356af63264193b945bfc7e0c5396a08406a306350f9",
+            "strings.js": "6cc0043aacf5a46148c44f0c111a49647fcc314f3e5c20df7901a13d7a4365e7"
+          },
+          "icon": "apps/io.github.sobabear.pixelbroker/1.0.0/web/icon.svg"
         }
       ]
     }
