@@ -2,14 +2,14 @@
  * Pixel Broker — deterministic random numbers and the Morning Wire.
  *
  * News is generated at the start of each trading day and pays off at that
- * day's closing bell. Reliable wire stories carry a signed effect; rumors are
- * right about 70% of the time and carry a smaller move when they fizzle.
+ * day's closing bell. The wire covers company events (earnings, guidance,
+ * regulation, takeovers, cyberattacks), macro news (rates, jobs, inflation),
+ * geopolitics (war, ceasefire, tariffs), sector rotations and rumors.
  */
 
 import {
   NEWS_TEMPLATES,
   RUMOR_RELIABILITY,
-  SCENARIO_IDS,
   STOCK_BY_ID,
   STOCK_IDS,
   clamp,
@@ -59,28 +59,69 @@ export function randomSeed() {
   return ((Date.now() & 0xffffffff) ^ Math.floor(Math.random() * 0xffffffff)) >>> 0 || 1;
 }
 
-export function scenarioFor(state) {
-  return SCENARIO_IDS.includes(state.scenarioId) ? state.scenarioId : 'rookie';
-}
-
 const BASE_WEIGHTS = {
-  stockUp: 25,
-  stockDown: 23,
-  marketUp: 12,
-  marketDown: 12,
-  rotationDefensive: 7,
-  rotationRiskOn: 7,
+  stockUp: 10,
+  stockDown: 10,
+  earningsBeat: 8,
+  earningsMiss: 9,
+  guidanceCut: 7,
+  regulationRelief: 5,
+  regulationCrackdown: 7,
+  takeoverBid: 4,
+  cyberAttack: 4,
+  marketUp: 6,
+  jobsBoom: 5,
+  marketDown: 6,
+  inflationHot: 6,
+  warOutbreak: 5,
+  peaceDeal: 4,
+  tradeTariffs: 5,
+  rotationDefensive: 5,
+  rotationRiskOn: 5,
 };
 
 const CATEGORY_TEMPLATES = {
   stockUp: ['stockUp1', 'stockUp2', 'stockUp3'],
   stockDown: ['stockDown1', 'stockDown2', 'stockDown3'],
+  earningsBeat: ['earningsBeat'],
+  earningsMiss: ['earningsMiss'],
+  guidanceCut: ['guidanceCut'],
+  regulationRelief: ['regulationRelief'],
+  regulationCrackdown: ['regulationCrackdown'],
+  takeoverBid: ['takeoverBid'],
+  cyberAttack: ['cyberAttack'],
   marketUp: ['marketUp1', 'marketUp2'],
+  jobsBoom: ['jobsBoom'],
   marketDown: ['marketDown1', 'marketDown2'],
+  inflationHot: ['inflationHot'],
+  warOutbreak: ['warOutbreak'],
+  peaceDeal: ['peaceDeal'],
+  tradeTariffs: ['tradeTariffs'],
   rotationDefensive: ['rotationDefensive'],
   rotationRiskOn: ['rotationRiskOn'],
   rumorUp: ['rumorUp'],
   rumorDown: ['rumorDown'],
+};
+
+/** Company-specific event shapes: sign and strength range before eventStrength. */
+const STOCK_EVENTS = {
+  stockUp: { sign: 1, min: 0.055, span: 0.035 },
+  stockDown: { sign: -1, min: 0.055, span: 0.035 },
+  earningsBeat: { sign: 1, min: 0.075, span: 0.035 },
+  earningsMiss: { sign: -1, min: 0.075, span: 0.035 },
+  guidanceCut: { sign: -1, min: 0.065, span: 0.03 },
+  regulationRelief: { sign: 1, min: 0.05, span: 0.03 },
+  regulationCrackdown: { sign: -1, min: 0.05, span: 0.03 },
+  takeoverBid: { sign: 1, min: 0.085, span: 0.035 },
+  cyberAttack: { sign: -1, min: 0.05, span: 0.03 },
+};
+
+/** Market-wide events scale with each stock's beta. */
+const MARKET_EVENTS = {
+  marketUp: 1,
+  jobsBoom: 1,
+  marketDown: -1,
+  inflationHot: -1,
 };
 
 /** Category weights, tuned so all events appear and rumors stay spicy. */
@@ -125,6 +166,16 @@ function emptyEffects() {
   return Object.fromEntries(STOCK_IDS.map((id) => [id, 0]));
 }
 
+function sectorMap(state, category, strength) {
+  const scale = (0.85 + nextRandom(state) * 0.35) * strength;
+  const mix = {
+    warOutbreak: { BOLT: 0.055, GRID: 0.05, LUNA: 0.04, BREW: 0.012, PIXL: -0.04 },
+    peaceDeal: { PIXL: 0.045, BOLT: 0.035, LUNA: 0.03, BREW: -0.015, GRID: -0.02 },
+    tradeTariffs: { BOLT: -0.06, LUNA: -0.045, PIXL: -0.02, GRID: 0.015, BREW: 0.02 },
+  }[category];
+  return Object.fromEntries(STOCK_IDS.map((id) => [id, round4((mix?.[id] || 0) * scale)]));
+}
+
 /**
  * Build the news item for the current trading day and update the recent
  * history kept on `state`. Effects are decimal returns added at the close.
@@ -144,15 +195,14 @@ export function generateNews(state, scenario) {
   let target = null;
   let reliability = 1;
   let truth = null;
-  let tone = template.tone;
 
-  if (category === 'stockUp' || category === 'stockDown') {
+  if (STOCK_EVENTS[category]) {
+    const shape = STOCK_EVENTS[category];
     target = chooseTarget(state);
-    const sign = category === 'stockUp' ? 1 : -1;
-    const move = (0.055 + nextRandom(state) * 0.035) * strength;
-    effects[target] = round4(sign * move);
-  } else if (category === 'marketUp' || category === 'marketDown') {
-    const sign = category === 'marketUp' ? 1 : -1;
+    const move = (shape.min + nextRandom(state) * shape.span) * strength;
+    effects[target] = round4(shape.sign * move);
+  } else if (MARKET_EVENTS[category]) {
+    const sign = MARKET_EVENTS[category];
     const move = (0.022 + nextRandom(state) * 0.016) * strength;
     for (const id of STOCK_IDS) effects[id] = round4(sign * move * STOCK_BY_ID[id].beta);
   } else if (category === 'rotationDefensive') {
@@ -171,6 +221,8 @@ export function generateNews(state, scenario) {
     effects.LUNA = round4(riskOn * 0.7);
     effects.BREW = round4(-defense * 0.45);
     effects.GRID = round4(-defense * 0.6);
+  } else if (category === 'warOutbreak' || category === 'peaceDeal' || category === 'tradeTariffs') {
+    Object.assign(effects, sectorMap(state, category, strength));
   } else {
     target = chooseTarget(state);
     const sign = category === 'rumorUp' ? 1 : -1;
@@ -178,13 +230,12 @@ export function generateNews(state, scenario) {
     reliability = RUMOR_RELIABILITY;
     truth = nextRandom(state) < RUMOR_RELIABILITY;
     effects[target] = round4(truth ? sign * move : -sign * move * 0.25);
-    tone = template.tone;
   }
 
   const news = {
     templateId,
     kind: template.kind,
-    tone,
+    tone: category === 'warOutbreak' || category === 'peaceDeal' || category === 'tradeTariffs' ? 0 : template.tone,
     target,
     reliability,
     truth,

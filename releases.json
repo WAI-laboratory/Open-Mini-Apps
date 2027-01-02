@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 83,
-    "contentSha256": "226b5c86ade4d2a39f4ceaa0f9f82abc035b46b0d14e4bf176cbecaf03e35019"
+    "sequence": 84,
+    "contentSha256": "98c3b49c4d7f928bab57c6084029e332de0ebe7e912af179f3526eb1509e1f21"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11942,6 +11942,67 @@
             "strings.js": "6cc0043aacf5a46148c44f0c111a49647fcc314f3e5c20df7901a13d7a4365e7"
           },
           "icon": "apps/io.github.sobabear.pixelbroker/1.0.0/web/icon.svg"
+        },
+        {
+          "version": "1.0.1",
+          "publishedAt": "2027-01-02T15:05:00.951Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "io.github.sobabear.pixelbroker",
+            "version": "1.0.1",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Version 1.0.1: real-stock fundamentals (market cap, P/E, EPS, dividend yield, beta, volume, 52-week range), a \"Why it moved\" driver for every stock and close, and a bigger Morning Wire with earnings, guidance, regulation, takeovers, cyberattacks, jobs, inflation, war/ceasefire, tariffs and sector rotation. Existing saves upgrade automatically.",
+            "ko": "1.0.1 업데이트: 실제 주식 같은 펀더멘털(시가총액, PER, EPS, 배당수익률, 베타, 거래량, 52주 범위), 종목별 \"왜 움직였나\" 이유 표시, 실적·가이던스·규제·인수·사이버 공격·고용·물가·전쟁/휴전·관세·업종 순환매까지 확장된 모닝 와이어. 기존 저장 데이터는 자동으로 이어져요.",
+            "ja": "バージョン 1.0.1：時価総額・PER・EPS・配当利回り・ベータ・出来高・52週レンジなどの本格指標、銘柄ごとの「変動理由」表示、そして決算・業績見通し・規制・買収・サイバー攻撃・雇用・インフレ・戦争/停戦・関税・セクターローテーションまで広がったモーニング・ワイヤー。既存のセーブは自動で引き継がれます。",
+            "zh-Hans": "1.0.1 版本：真实股票式基本面（总市值、市盈率、每股收益、股息率、贝塔、成交量、52 周区间）、每只股票收盘后的“异动原因”，以及涵盖业绩、指引、监管、收购、网络攻击、就业、通胀、战争/停火、关税与板块轮动的晨间快讯。旧存档会自动升级。",
+            "zh-Hant": "1.0.1 版本：真實股票式基本面（總市值、本益比、每股盈餘、殖利率、貝他、成交量、52 週區間）、每檔股票收盤後的「異動原因」，以及涵蓋財報、財測、監管、收購、網路攻擊、就業、通膨、戰爭/停火、關稅與類股輪動的晨間快訊。舊存檔會自動升級。",
+            "fr": "Version 1.0.1 : fondamentaux dignes d'une vraie action (capitalisation, P/E, BPA, rendement, bêta, volume, plage 52 semaines), un motif « Pourquoi ça bouge » pour chaque titre et chaque clôture, et un Fil du matin élargi (résultats, prévisions, réglementation, rachats, cyberattaques, emploi, inflation, guerre/cessez-le-feu, droits de douane, rotation sectorielle). Les sauvegardes existantes sont migrées automatiquement.",
+            "es": "Versión 1.0.1: fundamentales de bolsa real (capitalización, PER, BPA, rentabilidad por dividendo, beta, volumen, rango de 52 semanas), un motivo \"Por qué se movió\" para cada valor y cierre, y un Cable Matinal ampliado con resultados, previsiones, regulación, compras, ciberataques, empleo, inflación, guerra/alto el fuego, aranceles y rotación sectorial. Las partidas guardadas se actualizan automáticamente.",
+            "pt-BR": "Versão 1.0.1: fundamentos de bolsa de verdade (valor de mercado, P/L, LPA, dividend yield, beta, volume, faixa de 52 semanas), um motivo \"Por que se moveu\" para cada ação e fechamento, e um Teletipo da Manhã ampliado com lucros, guidance, regulação, aquisições, ataques cibernéticos, emprego, inflação, guerra/cessar-fogo, tarifas e rotação setorial. Partidas salvas são atualizadas automaticamente.",
+            "ru": "Версия 1.0.1: настоящие биржевые показатели (капитализация, P/E, EPS, дивидендная доходность, бета, объём, диапазон за 52 недели), причина движения для каждой акции и каждого закрытия, а также расширенная «Утренняя сводка»: отчётность, прогнозы, регулирование, поглощения, кибератаки, занятость, инфляция, война/перемирие, пошлины и секторная ротация. Старые сохранения обновляются автоматически.",
+            "nl": "Versie 1.0.1: echte beursfundamenten (markwaarde, K/W, WPA, dividendrendement, bèta, volume, 52-weeks range), een \"Waarom bewoog het\"-reden voor elk aandeel en elke slotbel, en een uitgebreidere Ochtendticker met winstcijfers, prognoses, regulering, overnames, cyberaanvallen, banen, inflatie, oorlog/staakt-het-vuren, heffingen en sectorrotatie. Bestaande saves worden automatisch bijgewerkt.",
+            "ar": "الإصدار 1.0.1: أساسيات بأسلوب الأسهم الحقيقية (القيمة السوقية، مكرر الربحية، ربحية السهم، عائد التوزيعات، بيتا، حجم التداول، نطاق 52 أسبوعًا)، وسبب حركة لكل سهم وكل إغلاق، ونشرة صباحية موسعة تشمل الأرباح والتوقعات والتنظيم والاستحواذات والهجمات الإلكترونية والوظائف والتضخم والحرب/وقف إطلاق النار والرسوم وتدوير القطاعات. يتم ترقية الحفظ القديم تلقائيًا."
+          },
+          "screenshots": [
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/1-home.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/2-game.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/3-chart.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/4-report.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/5-result.webp",
+            "apps/io.github.sobabear.pixelbroker/1.0.1/screenshots/6-home-progress.webp"
+          ],
+          "package": {
+            "size": 104863,
+            "sha256": "e3f96450d6d06fd33a91299fd1a28869a5da5a6420a2fc5eb360e9ce3a86d88b",
+            "unpackedSize": 386905,
+            "files": 15
+          },
+          "fileHashes": {
+            "app.css": "74ece972f32b9c7be4e2ef765ba8f1e1d454e25a4fdcab23c3042334e9c1b595",
+            "app.js": "ef25b91f03e94f91da086de36c25e4bcdfea3477f67c81b4a6d8c6306e07a9e6",
+            "audio.js": "75a7e0a6ae2f9603db99e048d3aadeb939d7f0a73986a6005c76f864685a522b",
+            "config.js": "6e16de992e09be2ed772a64e563af852c1e73074e52fdc834494820f1934b388",
+            "game.js": "ac995d44768cc62c6e6667ca8c148545d8b6ae7b82689d9e54c9cbf370ee31b1",
+            "icon.svg": "3c88986f7511e4ff1808f9f7adadfb9c7b42f135482fc2b7980a9c80fa3ebad6",
+            "index.html": "889d7d44db5b8c3dfe16bacddafe14b1627809c699cdb6083a16e23bdb09f6e3",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "market.js": "0ea1695fec6c61691b5f07d311ff327201a6eac49c6dd64e53a2a2a2f2a11a11",
+            "miniapp.json": "41a00c5f87a3787e9118eda23ba88c0daeaaa339e882bbddb1fbb18f311a0b0c",
+            "profile.js": "582e2ece1426612addcd4f25c0192b834d269e7e9fef2a7a6875cf68a9d91c25",
+            "render.js": "3232a604904a98d0a396a356af63264193b945bfc7e0c5396a08406a306350f9",
+            "strings.js": "c625dd067f85482a441ef56298ad0469ec1a4873f510bce0e7eca9b6b280b8b9"
+          },
+          "icon": "apps/io.github.sobabear.pixelbroker/1.0.1/web/icon.svg"
         }
       ]
     }

@@ -20,6 +20,12 @@ export const STOCKS = [
     dividend: 0,
     building: 'arcade',
     risk: 'high',
+    sector: 'tech',
+    shares: 420_000_000,
+    eps: 1.85,
+    low52: 24.1,
+    high52: 49.8,
+    baseVolume: 18_400_000,
   },
   {
     id: 'BOLT',
@@ -34,6 +40,12 @@ export const STOCKS = [
     dividend: 0,
     building: 'factory',
     risk: 'high',
+    sector: 'industrial',
+    shares: 185_000_000,
+    eps: 2.45,
+    low52: 43.5,
+    high52: 94.2,
+    baseVolume: 9_600_000,
   },
   {
     id: 'BREW',
@@ -48,6 +60,12 @@ export const STOCKS = [
     dividend: 0.07,
     building: 'cafe',
     risk: 'low',
+    sector: 'consumer',
+    shares: 310_000_000,
+    eps: 0.92,
+    low52: 12.4,
+    high52: 21.8,
+    baseVolume: 6_400_000,
   },
   {
     id: 'LUNA',
@@ -62,6 +80,12 @@ export const STOCKS = [
     dividend: 0,
     building: 'observatory',
     risk: 'mid',
+    sector: 'materials',
+    shares: 240_000_000,
+    eps: 1.25,
+    low52: 17.6,
+    high52: 38.9,
+    baseVolume: 12_800_000,
   },
   {
     id: 'GRID',
@@ -76,11 +100,18 @@ export const STOCKS = [
     dividend: 0.28,
     building: 'power',
     risk: 'low',
+    sector: 'utilities',
+    shares: 520_000_000,
+    eps: 3.55,
+    low52: 41.8,
+    high52: 62.5,
+    baseVolume: 5_800_000,
   },
 ];
 
 export const STOCK_IDS = STOCKS.map((stock) => stock.id);
 export const STOCK_BY_ID = Object.fromEntries(STOCKS.map((stock) => [stock.id, stock]));
+export const SECTOR_IDS = [...new Set(STOCKS.map((stock) => stock.sector))];
 
 /** BREW and GRID pay shareholders every fifth close. */
 export const DIVIDEND_EVERY = 5;
@@ -129,29 +160,47 @@ export const STAR_THRESHOLDS = [1, 1.15, 1.35];
 
 /**
  * Headline templates. `kind` picks the badge, `tone` is the expected direction
- * and `target` says whether one ticker or the whole town is involved.
- * The strings live in strings.js under news_<id>_head / news_<id>_body.
+ * for simple templates and `reason` is the short "why it moved" label used in
+ * the closing report. The strings live in strings.js under
+ * news_<id>_head / news_<id>_body, and the reason under <reason>.
  */
 export const NEWS_TEMPLATES = {
-  stockUp1: { kind: 'stock', tone: 1, category: 'stockUp' },
-  stockUp2: { kind: 'stock', tone: 1, category: 'stockUp' },
-  stockUp3: { kind: 'stock', tone: 1, category: 'stockUp' },
-  stockDown1: { kind: 'stock', tone: -1, category: 'stockDown' },
-  stockDown2: { kind: 'stock', tone: -1, category: 'stockDown' },
-  stockDown3: { kind: 'stock', tone: -1, category: 'stockDown' },
-  marketUp1: { kind: 'market', tone: 1, category: 'marketUp' },
-  marketUp2: { kind: 'market', tone: 1, category: 'marketUp' },
-  marketDown1: { kind: 'market', tone: -1, category: 'marketDown' },
-  marketDown2: { kind: 'market', tone: -1, category: 'marketDown' },
-  rotationDefensive: { kind: 'market', tone: 0, category: 'rotationDefensive' },
-  rotationRiskOn: { kind: 'market', tone: 0, category: 'rotationRiskOn' },
-  rumorUp: { kind: 'rumor', tone: 1, category: 'rumorUp' },
-  rumorDown: { kind: 'rumor', tone: -1, category: 'rumorDown' },
+  stockUp1: { kind: 'stock', tone: 1, category: 'stockUp', reason: 'reasonContractWin' },
+  stockUp2: { kind: 'stock', tone: 1, category: 'stockUp', reason: 'reasonAnalystUpgrade' },
+  stockUp3: { kind: 'stock', tone: 1, category: 'stockUp', reason: 'reasonHype' },
+  stockDown1: { kind: 'stock', tone: -1, category: 'stockDown', reason: 'reasonSetback' },
+  stockDown2: { kind: 'stock', tone: -1, category: 'stockDown', reason: 'reasonCostCut' },
+  stockDown3: { kind: 'stock', tone: -1, category: 'stockDown', reason: 'reasonSupplyTrouble' },
+  earningsBeat: { kind: 'stock', tone: 1, category: 'earningsBeat', reason: 'reasonEarningsBeat' },
+  earningsMiss: { kind: 'stock', tone: -1, category: 'earningsMiss', reason: 'reasonEarningsMiss' },
+  guidanceCut: { kind: 'stock', tone: -1, category: 'guidanceCut', reason: 'reasonGuidanceCut' },
+  regulationRelief: { kind: 'stock', tone: 1, category: 'regulationRelief', reason: 'reasonRegulationRelief' },
+  regulationCrackdown: { kind: 'stock', tone: -1, category: 'regulationCrackdown', reason: 'reasonRegulationCrackdown' },
+  takeoverBid: { kind: 'stock', tone: 1, category: 'takeoverBid', reason: 'reasonTakeoverBid' },
+  cyberAttack: { kind: 'stock', tone: -1, category: 'cyberAttack', reason: 'reasonCyberAttack' },
+  marketUp1: { kind: 'market', tone: 1, category: 'marketUp', reason: 'reasonRateCut' },
+  marketUp2: { kind: 'market', tone: 1, category: 'marketUp', reason: 'reasonMarketJoy' },
+  jobsBoom: { kind: 'market', tone: 1, category: 'jobsBoom', reason: 'reasonJobsBoom' },
+  marketDown1: { kind: 'market', tone: -1, category: 'marketDown', reason: 'reasonRateHike' },
+  marketDown2: { kind: 'market', tone: -1, category: 'marketDown', reason: 'reasonGlobalJitters' },
+  inflationHot: { kind: 'market', tone: -1, category: 'inflationHot', reason: 'reasonInflationHot' },
+  warOutbreak: { kind: 'market', tone: 0, category: 'warOutbreak', reason: 'reasonWarOutbreak' },
+  peaceDeal: { kind: 'market', tone: 0, category: 'peaceDeal', reason: 'reasonPeaceDeal' },
+  tradeTariffs: { kind: 'market', tone: 0, category: 'tradeTariffs', reason: 'reasonTradeTariffs' },
+  rotationDefensive: { kind: 'market', tone: 0, category: 'rotationDefensive', reason: 'reasonRotationIn' },
+  rotationRiskOn: { kind: 'market', tone: 0, category: 'rotationRiskOn', reason: 'reasonRotationIn' },
+  rumorUp: { kind: 'rumor', tone: 1, category: 'rumorUp', reason: 'reasonRumorTrue' },
+  rumorDown: { kind: 'rumor', tone: -1, category: 'rumorDown', reason: 'reasonRumorTrue' },
 };
 
 export const NEWS_TEMPLATE_IDS = Object.keys(NEWS_TEMPLATES);
 
 export const RUMOR_RELIABILITY = 0.7;
+
+/** Annual dividend used for the dividend-yield statistic. */
+export function annualDividend(stock) {
+  return round2((Number(stock?.dividend) || 0) * 4);
+}
 
 export const COLORS = Object.freeze({
   bg: '#080b1a',

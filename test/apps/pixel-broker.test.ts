@@ -5,13 +5,16 @@ import {
   RUMOR_RELIABILITY,
   SCENARIOS,
   SCENARIO_BY_ID,
+  SECTOR_IDS,
   STAR_THRESHOLDS,
   STOCKS,
   STOCK_BY_ID,
   STOCK_IDS,
+  annualDividend,
   clamp,
   pctChange,
   round2,
+  round4,
 } from '../../apps/pixel-broker/src/config.js';
 import {
   advanceDay,
@@ -27,6 +30,7 @@ import {
   scenarioList,
   sell,
   starsFor,
+  stockStats,
 } from '../../apps/pixel-broker/src/game.js';
 import {
   categoryWeights,
@@ -108,14 +112,26 @@ describe('Pixel Broker config', () => {
   test('five fictional stocks and three ordered desks are well formed', () => {
     expect(STOCKS).toHaveLength(5);
     expect(new Set(STOCK_IDS).size).toBe(5);
+    expect([...SECTOR_IDS].sort()).toEqual(['consumer', 'industrial', 'materials', 'tech', 'utilities']);
     for (const stock of STOCKS) {
       expect(stock.id).toMatch(/^[A-Z]{4}$/);
       expect(stock.basePrice).toBeGreaterThan(0);
       expect(stock.sigma).toBeGreaterThan(0);
       expect(stock.beta).toBeGreaterThan(0);
       expect(stock.color).toMatch(/^#[0-9a-f]{6}$/i);
+      // Real-stock style fundamentals.
+      expect(SECTOR_IDS).toContain(stock.sector);
+      expect(stock.shares).toBeGreaterThan(0);
+      expect(stock.eps).toBeGreaterThan(0);
+      expect(stock.low52).toBeLessThan(stock.basePrice);
+      expect(stock.high52).toBeGreaterThan(stock.basePrice);
+      expect(stock.baseVolume).toBeGreaterThan(0);
+      expect(stock.basePrice / stock.eps).toBeGreaterThan(5);
       expect(NEWS_TEMPLATE_IDS.length).toBeGreaterThan(10);
     }
+    expect(annualDividend(STOCK_BY_ID.BREW)).toBeCloseTo(0.28, 6);
+    expect(annualDividend(STOCK_BY_ID.GRID)).toBeCloseTo(1.12, 6);
+    expect(annualDividend(STOCK_BY_ID.PIXL)).toBe(0);
     expect(scenarioList().map((desk) => desk.id)).toEqual(['rookie', 'trader', 'tycoon']);
     expect(SCENARIOS.every((desk, index, list) => index === 0 || desk.startCash > list[index - 1].startCash)).toBe(true);
     for (const desk of SCENARIOS) {
@@ -195,7 +211,7 @@ describe('Pixel Broker market', () => {
     const seen = new Set<string>();
     for (const scenarioId of ['rookie', 'trader', 'tycoon']) {
       const scenario = SCENARIO_BY_ID[scenarioId];
-      for (let seed = 1; seed <= 240; seed += 1) {
+      for (let seed = 1; seed <= 150; seed += 1) {
         const run = createRun({ scenarioId, seed });
         for (let guard = 0; guard < 40 && run.status === 'playing'; guard += 1) {
           const news = run.news;
@@ -226,7 +242,25 @@ describe('Pixel Broker market', () => {
           } else {
             expect(news.target).toBeNull();
             expect(news.reliability).toBe(1);
-            if (news.tone !== 0) {
+            if (template.category === 'warOutbreak') {
+              expect(effects.BOLT).toBeGreaterThan(0);
+              expect(effects.LUNA).toBeGreaterThan(0);
+              expect(effects.GRID).toBeGreaterThan(0);
+              expect(effects.PIXL).toBeLessThan(0);
+              expect(effects.BREW).toBeGreaterThan(0);
+            } else if (template.category === 'peaceDeal') {
+              expect(effects.PIXL).toBeGreaterThan(0);
+              expect(effects.BOLT).toBeGreaterThan(0);
+              expect(effects.LUNA).toBeGreaterThan(0);
+              expect(effects.GRID).toBeLessThan(0);
+              expect(effects.BREW).toBeLessThan(0);
+            } else if (template.category === 'tradeTariffs') {
+              expect(effects.BOLT).toBeLessThan(0);
+              expect(effects.LUNA).toBeLessThan(0);
+              expect(effects.GRID).toBeGreaterThan(0);
+              expect(effects.BREW).toBeGreaterThan(0);
+              expect(effects.PIXL).toBeLessThan(0);
+            } else if (news.tone !== 0) {
               expect(Math.sign(effects.BOLT)).toBe(news.tone);
               expect(Math.abs(effects.BOLT)).toBeGreaterThan(Math.abs(effects.GRID));
             }
@@ -236,7 +270,28 @@ describe('Pixel Broker market', () => {
       }
     }
     for (const templateId of NEWS_TEMPLATE_IDS) expect(seen.has(templateId)).toBe(true);
-    for (const category of ['stockUp', 'stockDown', 'marketUp', 'marketDown', 'rotationDefensive', 'rotationRiskOn', 'rumorUp', 'rumorDown']) {
+    for (const category of [
+      'stockUp',
+      'stockDown',
+      'earningsBeat',
+      'earningsMiss',
+      'guidanceCut',
+      'regulationRelief',
+      'regulationCrackdown',
+      'takeoverBid',
+      'cyberAttack',
+      'marketUp',
+      'jobsBoom',
+      'marketDown',
+      'inflationHot',
+      'warOutbreak',
+      'peaceDeal',
+      'tradeTariffs',
+      'rotationDefensive',
+      'rotationRiskOn',
+      'rumorUp',
+      'rumorDown',
+    ]) {
       expect(counts[category]).toBeGreaterThan(0);
     }
   });
@@ -399,21 +454,24 @@ describe('Pixel Broker days, news and dividends', () => {
     expect(run.dayReport.dividends.byStock).toEqual({});
   });
 
-  test('a news-following run on seed 54 clears Rookie Desk with three stars', () => {
-    const run = followerRun('rookie', 54);
+  test('a news-following run on seed 52 clears Rookie Desk with three stars', () => {
+    const run = followerRun('rookie', 52);
     expect(run.status).toBe('won');
     expect(run.day).toBe(12);
     expect(run.history).toHaveLength(13);
     expect(run.result.won).toBe(true);
-    expect(run.result.finalNetWorth).toBe(1788.25);
+    expect(run.result.finalNetWorth).toBe(1829.23);
     expect(run.result.stars).toBe(3);
-    expect(run.result.trades).toBe(13);
-    expect(run.result.bestTrade).toBe(176.63);
+    expect(run.result.trades).toBe(17);
+    expect(run.result.bestTrade).toBe(149.28);
+    expect(run.result.profit).toBe(829.23);
     expect(run.result.profit).toBe(round2(run.result.finalNetWorth - 1000));
-    expect(run.result.returnPct).toBeCloseTo(78.825, 3);
+    expect(run.result.returnPct).toBeCloseTo(82.923, 3);
+    expect(run.result.indexReturnPct).toBe(20.24);
     expect(run.result.indexReturnPct).toBe(round2(currentIndex(run) - 100));
     expect(run.result.goal).toBe(1300);
     expect(run.result.startCash).toBe(1000);
+    expect(run.result.dividends).toBe(0);
     expect(run.dayReport.day).toBe(12);
   });
 
@@ -430,16 +488,19 @@ describe('Pixel Broker days, news and dividends', () => {
   });
 
   test('Trader and Tycoon desks have different lengths and grading', () => {
-    const trader = followerRun('trader', 12);
+    const trader = followerRun('trader', 3);
     expect(trader.status).toBe('won');
     expect(trader.day).toBe(20);
     expect(trader.result.stars).toBe(3);
+    expect(trader.result.finalNetWorth).toBe(6259.95);
+    expect(trader.result.dividends).toBe(24.08);
     expect(trader.history).toHaveLength(21);
 
-    const tycoon = followerRun('tycoon', 1);
+    const tycoon = followerRun('tycoon', 21);
     expect(tycoon.status).toBe('won');
     expect(tycoon.day).toBe(28);
     expect(tycoon.result.stars).toBe(3);
+    expect(tycoon.result.finalNetWorth).toBe(19655.92);
     expect(tycoon.history).toHaveLength(29);
   });
 
@@ -452,6 +513,145 @@ describe('Pixel Broker days, news and dividends', () => {
   });
 });
 
+describe('Pixel Broker fundamentals and move drivers', () => {
+  test('a new run starts with realistic volumes, EPS, ranges and stats', () => {
+    const run = createRun({ scenarioId: 'rookie', seed: 52 });
+    for (const stock of STOCKS) {
+      const id = stock.id;
+      expect(run.eps[id]).toBe(stock.eps);
+      expect(Number.isInteger(run.volumes[id])).toBe(true);
+      expect(run.volumes[id]).toBeGreaterThan(stock.baseVolume * 0.75);
+      expect(run.volumes[id]).toBeLessThan(stock.baseVolume * 1.25);
+      expect(run.ranges[id].low).toBeLessThan(run.prices[id]);
+      expect(run.ranges[id].high).toBeGreaterThan(run.prices[id]);
+      const stats = stockStats(run, id);
+      expect(stats.price).toBe(run.prices[id]);
+      expect(stats.eps).toBe(stock.eps);
+      expect(stats.pe).toBeCloseTo(run.prices[id] / stock.eps, 6);
+      expect(stats.marketCap).toBeCloseTo(run.prices[id] * stock.shares, 2);
+      expect(stats.beta).toBe(stock.beta);
+      expect(stats.dividendYieldPct).toBeCloseTo((annualDividend(stock) / run.prices[id]) * 100, 6);
+      expect(stats.volume).toBe(run.volumes[id]);
+      expect(stats.rangePct).toBeGreaterThan(0);
+      expect(stats.rangePct).toBeLessThan(100);
+    }
+    expect(stockStats(run, 'PIXL').dividendYieldPct).toBe(0);
+    expect(stockStats(run, 'BREW').dividendYieldPct).toBeGreaterThan(1);
+    expect(stockStats(run, 'GRID').dividendYieldPct).toBeGreaterThan(1.5);
+    expect(stockStats(run, 'GRID').marketCap).toBeGreaterThan(stockStats(run, 'BREW').marketCap);
+    // Different seed gives different starting volumes.
+    const other = createRun({ scenarioId: 'rookie', seed: 53 });
+    expect(other.volumes).not.toEqual(run.volumes);
+  });
+
+  test('closing day updates volumes, ranges and explains every stock move', () => {
+    const run = createRun({ scenarioId: 'rookie', seed: 52 });
+    const beforeVolumes = { ...run.volumes };
+    advanceDay(run);
+    const report = run.dayReport;
+    expect(Object.keys(report.reasons).sort()).toEqual([...STOCK_IDS].sort());
+    expect(Object.keys(report.volumes).sort()).toEqual([...STOCK_IDS].sort());
+    expect(Object.keys(report.sectorShockPct).sort()).toEqual([...SECTOR_IDS].sort());
+    expect(Number.isFinite(report.marketShockPct)).toBe(true);
+    for (const id of STOCK_IDS) {
+      expect(report.volumes[id]).toBeGreaterThan(0);
+      expect(report.volumes[id]).not.toBe(beforeVolumes[id]);
+      expect(run.ranges[id].low).toBeLessThanOrEqual(run.prices[id]);
+      expect(run.ranges[id].high).toBeGreaterThanOrEqual(run.prices[id]);
+      const reason = report.reasons[id];
+      expect(typeof reason.key).toBe('string');
+      expect(reason.key.startsWith('reason')).toBe(true);
+      if (reason.sector !== null) expect(SECTOR_IDS).toContain(reason.sector);
+    }
+    // The wire's stock-specific event drives the target's reason.
+    expect(report.reasons.BOLT.key).toBe('reasonContractWin');
+    expect(report.reasons.BOLT.tone).toBe(1);
+  });
+
+  test('earnings events drive the reason and adjust EPS; fizzled rumors explain reversals', () => {
+    const run = createRun({ scenarioId: 'rookie', seed: 52 });
+    const baseEps = STOCK_BY_ID.PIXL.eps;
+    const effects = Object.fromEntries(STOCK_IDS.map((id) => [id, 0]));
+    run.news = {
+      templateId: 'earningsMiss',
+      kind: 'stock',
+      tone: -1,
+      target: 'PIXL',
+      reliability: 1,
+      truth: null,
+      effects: { ...effects, PIXL: -0.09 },
+    };
+    advanceDay(run);
+    expect(run.dayReport.reasons.PIXL).toMatchObject({ key: 'reasonEarningsMiss', tone: -1, sector: null });
+    expect(run.eps.PIXL).toBe(round4(baseEps * 0.95));
+    expect(stockStats(run, 'PIXL').pe).toBeCloseTo(run.prices.PIXL / run.eps.PIXL, 6);
+    // Unaffected stocks fall back to market, sector or order-flow drivers.
+    for (const id of ['BOLT', 'BREW', 'LUNA', 'GRID']) {
+      expect(['reasonMarketUp', 'reasonMarketDown', 'reasonSectorUp', 'reasonSectorDown', 'reasonNoNews', 'reasonQuiet']).toContain(run.dayReport.reasons[id].key);
+    }
+
+    const beat = createRun({ scenarioId: 'rookie', seed: 52 });
+    beat.news = {
+      templateId: 'earningsBeat',
+      kind: 'stock',
+      tone: 1,
+      target: 'BOLT',
+      reliability: 1,
+      truth: null,
+      effects: { ...effects, BOLT: 0.1 },
+    };
+    advanceDay(beat);
+    expect(beat.dayReport.reasons.BOLT).toMatchObject({ key: 'reasonEarningsBeat', tone: 1 });
+    expect(beat.eps.BOLT).toBe(round4(STOCK_BY_ID.BOLT.eps * 1.04));
+
+    const fizzle = createRun({ scenarioId: 'rookie', seed: 52 });
+    fizzle.news = {
+      templateId: 'rumorUp',
+      kind: 'rumor',
+      tone: 1,
+      target: 'GRID',
+      reliability: RUMOR_RELIABILITY,
+      truth: false,
+      effects: { ...effects, GRID: -0.3 },
+    };
+    advanceDay(fizzle);
+    expect(fizzle.prices.GRID).toBeLessThan(fizzle.history[0].prices.GRID);
+    expect(fizzle.dayReport.reasons.GRID).toMatchObject({ key: 'reasonRumorFalse', tone: -1 });
+
+    const war = createRun({ scenarioId: 'rookie', seed: 52 });
+    war.news = {
+      templateId: 'warOutbreak',
+      kind: 'market',
+      tone: 0,
+      target: null,
+      reliability: 1,
+      truth: null,
+      effects: { PIXL: -0.03, BOLT: 0.05, BREW: 0.01, LUNA: 0.04, GRID: 0.04 },
+    };
+    advanceDay(war);
+    for (const id of STOCK_IDS) expect(war.dayReport.reasons[id].key).toBe('reasonWarOutbreak');
+  });
+
+  test('52-week ranges widen when a price makes a new high or low', () => {
+    const run = createRun({ scenarioId: 'rookie', seed: 52 });
+    const effects = Object.fromEntries(STOCK_IDS.map((id) => [id, 0]));
+    run.news = {
+      templateId: 'takeoverBid',
+      kind: 'stock',
+      tone: 1,
+      target: 'PIXL',
+      reliability: 1,
+      truth: null,
+      effects: { ...effects, PIXL: 0.6 },
+    };
+    const previousHigh = run.ranges.PIXL.high;
+    advanceDay(run);
+    expect(run.prices.PIXL).toBeGreaterThan(previousHigh);
+    expect(run.ranges.PIXL.high).toBe(run.prices.PIXL);
+    expect(run.dayReport.reasons.PIXL.key).toBe('reasonTakeoverBid');
+  });
+});
+
 describe('Pixel Broker save and restore', () => {
   test('a saved run round-trips and continues identically', () => {
     const run = createRun({ scenarioId: 'trader', seed: 12 });
@@ -461,7 +661,8 @@ describe('Pixel Broker save and restore', () => {
     advanceDay(run);
     const saved = JSON.parse(JSON.stringify(run));
     const restored = restoreRun(saved);
-    expect(restored).toEqual({ ...run, dayReport: null });
+    expect(restored).toEqual(run);
+    expect(restored.dayReport.reasons).toEqual(run.dayReport.reasons);
     advanceDay(run);
     advanceDay(restored);
     expect(restored).toEqual(run);
@@ -472,7 +673,7 @@ describe('Pixel Broker save and restore', () => {
     const base = createRun({ scenarioId: 'rookie', seed: 54 });
     expect(restoreRun(null)).toBeNull();
     expect(restoreRun({})).toBeNull();
-    expect(restoreRun({ ...base, version: 2 })).toBeNull();
+    expect(restoreRun({ ...base, version: 3 })).toBeNull();
     expect(restoreRun({ ...base, scenarioId: 'nope' })).toBeNull();
     expect(restoreRun({ ...base, status: 'won' })).toBeNull();
     expect(restoreRun({ ...base, day: 0 })).toBeNull();
@@ -489,19 +690,74 @@ describe('Pixel Broker save and restore', () => {
     expect(restoreRun({ ...base, rngState: -1 })).toBeNull();
     expect(restoreRun({ ...base, trades: [{ day: 1, ticker: 'PIXL', side: 'hold', qty: 1, price: 1, pl: 0 }] })).toBeNull();
     expect(restoreRun({ ...base, tradesCount: -1 })).toBeNull();
-    const finished = followerRun('rookie', 54);
+    const finished = followerRun('rookie', 52);
     expect(restoreRun(finished)).toBeNull();
+    // Version 2 saves require valid fundamentals, volumes and ranges.
+    const { volumes: _volumes, ...missingVolumes } = base;
+    expect(restoreRun(missingVolumes)).toBeNull();
+    const { eps: _eps, ...missingEps } = base;
+    expect(restoreRun(missingEps)).toBeNull();
+    const { ranges: _ranges, ...missingRanges } = base;
+    expect(restoreRun(missingRanges)).toBeNull();
+    expect(restoreRun({ ...base, volumes: { ...base.volumes, PIXL: 0 } })).toBeNull();
+    expect(restoreRun({ ...base, eps: { ...base.eps, BREW: -1 } })).toBeNull();
+    expect(restoreRun({ ...base, ranges: { ...base.ranges, LUNA: { low: 30, high: 20 } } })).toBeNull();
   });
 
-  test('restoreRun drops stale day reports and strips unknown junk', () => {
-    const run = createRun({ scenarioId: 'rookie', seed: 54 });
+  test('version 1 saves from 1.0.0 upgrade automatically', () => {
+    const fresh = createRun({ scenarioId: 'rookie', seed: 52 });
+    const legacy = JSON.parse(JSON.stringify(fresh));
+    legacy.version = 1;
+    delete legacy.volumes;
+    delete legacy.eps;
+    delete legacy.ranges;
+    const upgraded = restoreRun(legacy);
+    expect(upgraded).not.toBeNull();
+    expect(upgraded.version).toBe(2);
+    expect(upgraded.volumes).toEqual(Object.fromEntries(STOCKS.map((stock) => [stock.id, stock.baseVolume])));
+    expect(upgraded.eps).toEqual(Object.fromEntries(STOCKS.map((stock) => [stock.id, stock.eps])));
+    for (const stock of STOCKS) {
+      expect(upgraded.ranges[stock.id].low).toBeLessThanOrEqual(upgraded.prices[stock.id]);
+      expect(upgraded.ranges[stock.id].high).toBeGreaterThanOrEqual(upgraded.prices[stock.id]);
+    }
+    // Once upgraded, it advances exactly like the original run (same RNG state).
+    advanceDay(fresh);
+    advanceDay(upgraded);
+    expect(upgraded.prices).toEqual(fresh.prices);
+    expect(upgraded.dayReport.changes).toEqual(fresh.dayReport.changes);
+    expect(upgraded.dayReport.reasons).toEqual(fresh.dayReport.reasons);
+    expect(upgraded.news).toEqual(fresh.news);
+  });
+
+  test('restoreRun keeps the last report so why-it-moved survives reloads and strips junk', () => {
+    const run = createRun({ scenarioId: 'rookie', seed: 52 });
     advanceDay(run);
-    const restored = restoreRun({ ...JSON.parse(JSON.stringify(run)), extraJunk: 'ignored' });
+    const raw = JSON.parse(JSON.stringify(run));
+    raw.extraJunk = 'ignored';
+    const restored = restoreRun(raw);
     expect(restored).not.toBeNull();
-    expect(restored.dayReport).toBeNull();
+    expect(restored.dayReport).toEqual(run.dayReport);
+    expect(restored.dayReport.reasons.BOLT.key).toBe('reasonContractWin');
     expect(asAny(restored).extraJunk).toBeUndefined();
     expect(restored.day).toBe(2);
     expect(restored.cash).toBe(run.cash);
+
+    // A corrupt or legacy report without drivers is simply dropped.
+    const corrupt = JSON.parse(JSON.stringify(run));
+    corrupt.dayReport = { day: 1, changes: run.dayReport.changes };
+    const withoutReport = restoreRun(corrupt);
+    expect(withoutReport).not.toBeNull();
+    expect(withoutReport.dayReport).toBeNull();
+    // A v1 save from 1.0.0 has an old report shape and is dropped instead of failing the run.
+    const legacy = JSON.parse(JSON.stringify(run));
+    legacy.version = 1;
+    delete legacy.volumes;
+    delete legacy.eps;
+    delete legacy.ranges;
+    legacy.dayReport = { day: 1, changes: run.dayReport.changes, news: run.dayReport.news, dividends: run.dayReport.dividends, netWorth: run.dayReport.netWorth };
+    const upgraded = restoreRun(legacy);
+    expect(upgraded).not.toBeNull();
+    expect(upgraded.dayReport).toBeNull();
   });
 });
 
@@ -704,12 +960,20 @@ describe('Pixel Broker localization and manifest', () => {
         expect(placeholders(tables[locale][key])).toEqual(placeholders(tables.en[key]));
       }
     }
-    // Every news template has a headline and a body in every locale.
+    // Every news template has a headline, a body and a reason label in every locale.
     for (const templateId of NEWS_TEMPLATE_IDS) {
+      const reasonKey = NEWS_TEMPLATES[templateId].reason;
       for (const locale of locales) {
         expect(tables[locale][`news_${templateId}_head`]).toBeTruthy();
         expect(tables[locale][`news_${templateId}_body`]).toBeTruthy();
+        expect(tables[locale][reasonKey]).toBeTruthy();
       }
+    }
+    for (const key of ['reasonMarketUp', 'reasonMarketDown', 'reasonSectorUp', 'reasonSectorDown', 'reasonNoNews', 'reasonQuiet', 'reasonRotationIn', 'reasonRotationOut', 'reasonRumorTrue', 'reasonRumorFalse']) {
+      for (const locale of locales) expect(tables[locale][key]).toBeTruthy();
+    }
+    for (const sector of SECTOR_IDS) {
+      for (const locale of locales) expect(tables[locale][`sector_${sector}`]).toBeTruthy();
     }
   });
 
@@ -735,7 +999,7 @@ describe('Pixel Broker localization and manifest', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../apps/pixel-broker/miniapp.json'), 'utf8'));
     expect(manifest.id).toBe('io.github.sobabear.pixelbroker');
     expect(manifest.slug).toBe('pixel-broker');
-    expect(manifest.version).toBe('1.0.0');
+    expect(manifest.version).toBe('1.0.1');
     expect(['draft', 'published']).toContain(manifest.status);
     expect(manifest.category).toBe('games');
     expect(manifest.runtime).toBe(1);

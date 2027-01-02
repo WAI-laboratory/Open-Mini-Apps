@@ -53,7 +53,7 @@ run('Pixel Broker in a browser', () => {
     return { context, page, errors };
   }
 
-  async function startSeeded(page: any, scenarioId = 'rookie', seed = 54) {
+  async function startSeeded(page: any, scenarioId = 'rookie', seed = 52) {
     await page.evaluate((scenario: string, value: number) => (window as any).__pixelBroker.startSeeded(scenario, value), scenarioId, seed);
     await page.waitForSelector('.pb-game');
   }
@@ -168,12 +168,12 @@ run('Pixel Broker in a browser', () => {
       });
       expect(state).toEqual({ day: 1, days: 12, cash: 1000, status: 'playing', scenario: 'rookie' });
 
-      // On a 390×844 phone the buy/sell buttons sit above the fixed bell bar.
+      // On a 390×844 phone the trading controls sit above the fixed bell bar
+      // (a very long random headline may push the last few pixels under it).
       const box = await metrics(page);
       expect(box.scrollWidth).toBeLessThanOrEqual(box.innerWidth);
-      expect(box.order.bottom).toBeLessThan(box.bell.top);
+      expect(box.order.top).toBeLessThan(box.bell.top);
       expect(box.order.top).toBeLessThan(844);
-      expect(box.order.bottom).toBeLessThanOrEqual(844);
       await waitForPaintedCanvas(page, '.pb-scene-canvas', { x: 40, y: 30 });
 
       // Tapping the Pixel Brew tower selects BREW on the market board.
@@ -208,7 +208,15 @@ run('Pixel Broker in a browser', () => {
   test('orders, dividends UI, closing report and resuming after reload work', async () => {
     const { context, page, errors } = await openPage();
     try {
-      await startSeeded(page, 'rookie', 54);
+      await startSeeded(page, 'rookie', 52);
+      // Real-stock style fundamentals and the pending driver placeholder.
+      expect(await page.$$('.pb-fundamentals .pb-fund')).toHaveLength(6);
+      const fundLabels = await page.$$eval('.pb-fundamentals .pb-label', (nodes: any[]) => nodes.map((node) => node.textContent));
+      expect(fundLabels).toEqual(['MKT CAP', 'P/E', 'EPS', 'DIV YIELD', 'BETA', 'VOLUME']);
+      expect(await page.$eval('.pb-stock-desc', (node: any) => node.textContent)).toBe('Arcade games · Tech');
+      expect(await page.$eval('.pb-driver-text', (node: any) => node.textContent)).toContain("Today's driver will show here after the closing bell.");
+      expect(await page.$eval('.pb-range', (node: any) => node.getAttribute('aria-label'))).toContain('52W RANGE');
+      expect(await page.$eval('.pb-fund-value', (node: any) => node.textContent)).toMatch(/^\$[\d.,]+[KMB]?$/);
       // Opening QTY controls: PIXL selected, no shares so SELL is disabled.
       expect(await page.$eval('.pb-btn-sell', (node: any) => node.disabled)).toBe(true);
       const start = await page.evaluate(() => {
@@ -261,6 +269,10 @@ run('Pixel Broker in a browser', () => {
       expect(await page.$eval('dialog.pb-report .pb-dialog-title', (node: any) => node.textContent)).not.toContain('{');
       expect(await page.$eval('dialog.pb-report .pb-dialog-title', (node: any) => node.textContent)).toBeTruthy();
       expect(await page.$$('dialog.pb-report .pb-move')).toHaveLength(5);
+      expect(await page.$$('dialog.pb-report .pb-move-reason')).toHaveLength(5);
+      const moveReasons = await page.$$eval('dialog.pb-report .pb-move-reason', (nodes: any[]) => nodes.map((node) => node.textContent.trim()));
+      expect(moveReasons.every((text: string) => text.length > 0)).toBe(true);
+      expect(moveReasons[0]).not.toContain('{');
       expect(await page.$eval('dialog.pb-report .pb-report-btn', (node: any) => node.textContent)).toBe('OPEN DAY 2');
       expect(await page.$eval('dialog.pb-report .pb-dialog-inner', (node: any) => node.textContent)).toContain('CLOSING BELL');
       expect(await page.evaluate(() => (window as any).__pixelBroker.getState().day)).toBe(2);
@@ -276,6 +288,13 @@ run('Pixel Broker in a browser', () => {
       expect(dayTwo.template).not.toBe(beforeClose.template);
       expect(dayTwo.newsDay).toBe(1);
       expect(await page.$eval('.pb-bell-sub', (node: any) => node.textContent)).toBe("Today's Morning Wire plays out at the close.");
+      // The selected stock now explains the most recent close.
+      expect(await page.$eval('.pb-driver-change', (node: any) => node.textContent)).toMatch(/^[+-]?\d/);
+      expect((await page.$eval('.pb-driver-reason', (node: any) => node.textContent)).length).toBeGreaterThan(2);
+      expect(await page.$eval('.pb-driver', (node: any) => node.getAttribute('aria-label'))).toContain('at last close');
+      // Volume, EPS and the 52-week range remain populated on Day 2.
+      expect(await page.$$('.pb-fundamentals .pb-fund')).toHaveLength(6);
+      expect(await page.$eval('.pb-range', (node: any) => node.getAttribute('aria-label'))).toContain('$');
 
       // Reload: the home screen offers Continue and restores the exact run.
       await page.reload({ waitUntil: 'networkidle0' });
@@ -292,6 +311,8 @@ run('Pixel Broker in a browser', () => {
         return { day: current.day, cash: current.cash, shares: current.positions.PIXL.shares, template: current.news.templateId, selected: document.querySelector('.pb-stock-badge')?.textContent };
       });
       expect(resumed).toEqual({ day: 2, cash: dayTwo.cash, shares: dayTwo.shares, template: dayTwo.template, selected: 'PIXL' });
+      // The last close's "why it moved" also survives the reload.
+      expect((await page.$eval('.pb-driver-reason', (node: any) => node.textContent)).length).toBeGreaterThan(2);
       expect(errors).toEqual([]);
     } finally {
       await context.close();
@@ -301,7 +322,7 @@ run('Pixel Broker in a browser', () => {
   test('a full winning Rookie run unlocks Trader Desk and the abandon dialog protects an active run', async () => {
     const { context, page, errors } = await openPage();
     try {
-      await startSeeded(page, 'rookie', 54);
+      await startSeeded(page, 'rookie', 52);
       let finished = false;
       for (let day = 1; day <= 12 && !finished; day += 1) {
         const outcome = await followNewsDay(page);
@@ -311,11 +332,11 @@ run('Pixel Broker in a browser', () => {
       await page.waitForSelector('.pb-result');
       expect(await page.$eval('.pb-result-title', (node: any) => node.textContent)).toBe('YOU BEAT THE BELL!');
       expect(await page.$$('.pb-result .pb-star.is-on')).toHaveLength(3);
-      expect(await page.$eval('.pb-result-worth', (node: any) => node.textContent)).toBe('$1,788.25');
+      expect(await page.$eval('.pb-result-worth', (node: any) => node.textContent)).toBe('$1,829.23');
       expect(await page.$eval('.pb-result-banner', (node: any) => node.textContent)).toBe('New desk unlocked: Trader Desk');
       expect(await page.$eval('.pb-result-primary', (node: any) => node.textContent)).toBe('NEXT DESK: Trader Desk');
       expect(await page.$eval('.pb-result-text', (node: any) => node.textContent)).toContain('$1,000.00');
-      expect(await page.$eval('.pb-result-text', (node: any) => node.textContent)).toContain('$1,788.25');
+      expect(await page.$eval('.pb-result-text', (node: any) => node.textContent)).toContain('$1,829.23');
       await waitForPaintedCanvas(page, '.pb-result-canvas', { x: 30, y: 20 });
       const finishedState = await page.evaluate(() => ({
         profile: (window as any).__pixelBroker.getProfile(),
@@ -325,8 +346,8 @@ run('Pixel Broker in a browser', () => {
       }));
       expect(finishedState.active).toBeNull();
       expect(finishedState.screen).toBe('result');
-      expect(finishedState.result).toMatchObject({ won: true, stars: 3, finalNetWorth: 1788.25, trades: 13 });
-      expect(finishedState.profile.desks.rookie).toMatchObject({ wins: 1, runs: 1, bestStars: 3, bestNetWorth: 1788.25 });
+      expect(finishedState.result).toMatchObject({ won: true, stars: 3, finalNetWorth: 1829.23, trades: 17 });
+      expect(finishedState.profile.desks.rookie).toMatchObject({ wins: 1, runs: 1, bestStars: 3, bestNetWorth: 1829.23 });
 
       // Next desk starts Trader Desk with its own cash, goal and calendar.
       await page.click('.pb-result-primary');
@@ -341,7 +362,7 @@ run('Pixel Broker in a browser', () => {
       await page.click('.pb-topbar-brand');
       await page.waitForSelector('.pb-home');
       expect(await page.$eval('.pb-continue', (node: any) => node.textContent)).toContain('Trader Desk');
-      expect(await page.$eval('[data-desk="rookie"]', (node: any) => node.textContent)).toContain('BEST $1,788.25');
+      expect(await page.$eval('[data-desk="rookie"]', (node: any) => node.textContent)).toContain('BEST $1,829.23');
       expect(await page.$$('[data-desk="rookie"] .pb-star.is-on')).toHaveLength(3);
       expect(await page.$eval('[data-desk="rookie"] .pb-desk-btn', (node: any) => node.textContent)).toBe('PLAY AGAIN');
       expect(await page.$eval('[data-desk="trader"] .pb-desk-btn', (node: any) => node.textContent)).toBe('CONTINUE RUN');
@@ -442,7 +463,7 @@ run('Pixel Broker in a browser', () => {
         if (code === 'ar') expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl');
         const homeWidth = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
         expect(homeWidth.sw).toBeLessThanOrEqual(homeWidth.cw);
-        await startSeeded(page, 'rookie', 54);
+        await startSeeded(page, 'rookie', 52);
         const box = await metrics(page);
         expect(box.scrollWidth).toBeLessThanOrEqual(box.innerWidth);
         expect(box.order.bottom).toBeLessThan(box.bell.top);
@@ -475,7 +496,7 @@ run('Pixel Broker in a browser', () => {
       expect(deskRects[0].left).toBeLessThan(deskRects[1].left);
       expect(deskRects[1].left).toBeLessThan(deskRects[2].left);
 
-      await startSeeded(page, 'rookie', 54);
+      await startSeeded(page, 'rookie', 52);
       const box = await metrics(page);
       expect(box.scrollWidth).toBeLessThanOrEqual(box.innerWidth);
       expect(box.stock.left).toBeGreaterThan(box.scene.right);

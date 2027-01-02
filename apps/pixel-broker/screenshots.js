@@ -14,7 +14,7 @@ async function waitForPainted(page, selector) {
   );
 }
 
-async function startSeeded(page, scenarioId = 'rookie', seed = 54) {
+async function startSeeded(page, scenarioId = 'rookie', seed = 52) {
   await page.evaluate((scenario, value) => window.__pixelBroker.startSeeded(scenario, value), scenarioId, seed);
   await page.waitForSelector('.pb-game');
   await wait(500);
@@ -58,7 +58,7 @@ async function followNewsDay(page, { keepReportOpen = false } = {}) {
 }
 
 async function playFullWin(page) {
-  await startSeeded(page, 'rookie', 54);
+  await startSeeded(page, 'rookie', 52);
   for (let day = 1; day <= 12; day += 1) {
     const finished = await page.evaluate(() => window.__pixelBroker.getState().status !== 'playing');
     if (finished) break;
@@ -85,7 +85,7 @@ module.exports = {
       scheme: 'dark',
       locale: 'en-US',
       before: async (page) => {
-        await startSeeded(page, 'rookie', 54);
+        await startSeeded(page, 'rookie', 52);
         // Seven closes bring the run to the morning of Day 8: sunset sky,
         // BOLT held overnight at a profit, and a fresh BREW wire tip.
         for (let day = 1; day <= 7; day += 1) await followNewsDay(page);
@@ -102,8 +102,8 @@ module.exports = {
         await continueRun(page);
         await page.evaluate(() => window.__pixelBroker.selectStock('BOLT'));
         await page.evaluate(() => {
-          const wire = document.querySelector('.pb-news-card');
-          if (wire) window.scrollBy(0, wire.getBoundingClientRect().top - 54);
+          const card = document.querySelector('.pb-stock-card');
+          if (card) window.scrollBy(0, card.getBoundingClientRect().top - 54);
         });
         await wait(600);
       },

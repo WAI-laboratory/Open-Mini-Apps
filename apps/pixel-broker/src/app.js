@@ -32,6 +32,7 @@ import {
   restoreRun,
   scenarioList,
   sell,
+  stockStats,
 } from './game.js';
 import {
   STORE_KEYS,
@@ -69,6 +70,10 @@ const priceFormat = makeNumberFormat({ minimumFractionDigits: 2, maximumFraction
 const plainFormat = makeNumberFormat({ maximumFractionDigits: 0 });
 const money0Format = makeNumberFormat({ maximumFractionDigits: 0 });
 const pctFormat = makeNumberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'never' });
+const compactMoneyFormat = makeNumberFormat({ notation: 'compact', maximumFractionDigits: 1 });
+const compactCountFormat = makeNumberFormat({ notation: 'compact', maximumFractionDigits: 1 });
+const oneDecimalFormat = makeNumberFormat({ minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'never' });
+const twoDecimalFormat = makeNumberFormat({ minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'never' });
 
 // Keep currency and percentages left-to-right inside RTL sentences.
 const isolateNumbers = t.dir === 'rtl';
@@ -98,6 +103,37 @@ function signedPct(value) {
   const number = Number(value) || 0;
   const sign = number > 0.0005 ? '+' : number < -0.0005 ? '-' : '';
   return isolate(`${sign}${pctFormat.format(Math.abs(number))}%`);
+}
+
+function compactMoney(value) {
+  const number = Number(value) || 0;
+  try {
+    return isolate(`$${compactMoneyFormat.format(number)}`);
+  } catch {
+    return money(number);
+  }
+}
+
+function compactCount(value) {
+  const number = Number(value) || 0;
+  try {
+    return isolate(compactCountFormat.format(number));
+  } catch {
+    return isolate(plainFormat.format(number));
+  }
+}
+
+function oneDecimal(value) {
+  return isolate(oneDecimalFormat.format(Number(value) || 0));
+}
+
+function twoDecimals(value) {
+  return isolate(twoDecimalFormat.format(Number(value) || 0));
+}
+
+function yieldText(value) {
+  if (!(Number(value) > 0.0001)) return '—';
+  return isolate(`${oneDecimalFormat.format(Number(value))}%`);
 }
 
 function changeClass(value) {
@@ -257,6 +293,11 @@ function orderError(reason) {
   return t('toastQty');
 }
 
+function reasonText(reason) {
+  if (!reason?.key) return '';
+  return t(reason.key, { sector: reason.sector ? t(`sector_${reason.sector}`) : '' });
+}
+
 // ---------------------------------------------------------------------------
 // Dialogs
 // ---------------------------------------------------------------------------
@@ -388,10 +429,12 @@ function openReportDialog(report, final, onContinue) {
   const isRumor = report.news?.kind === 'rumor';
   const moves = STOCKS.map((stock) => {
     const change = report.changes?.[stock.id] ?? 0;
+    const reason = report.reasons?.[stock.id];
     return h(
       'div',
       { class: 'pb-move' },
       h('span', { class: 'pb-move-ticker' }, stock.id),
+      h('span', { class: 'pb-move-reason' }, reason ? reasonText(reason) : ''),
       h('span', { class: `pb-move-change pb-num ${changeClass(change)}`, dir: 'ltr' }, signedPct(change)),
     );
   });
@@ -408,7 +451,7 @@ function openReportDialog(report, final, onContinue) {
         : null,
     ),
     h('p', { class: 'pb-label pb-report-moves-label' }, t('reportMoves')),
-    h('div', { class: 'pb-move-grid' }, moves),
+    h('div', { class: 'pb-move-list' }, moves),
   ];
   if (report.dividends?.total > 0) {
     body.push(h('p', { class: 'pb-report-dividend' }, t('reportDividends', { amount: money(report.dividends.total) })));
@@ -862,6 +905,9 @@ function buildStockPanel(els) {
     t('chartLegendIndex'),
   );
   const positionEl = h('div', { class: 'pb-position' });
+  const driverEl = h('div', { class: 'pb-driver' });
+  const fundamentalsEl = h('div', { class: 'pb-fundamentals' });
+  const rangeEl = h('div', { class: 'pb-range', role: 'img' });
 
   const qtyDecrease = h('button', {
     type: 'button',
@@ -927,6 +973,9 @@ function buildStockPanel(els) {
       qtyMeta,
       h('div', { class: 'pb-order-actions' }, buyBtn, sellBtn),
     ),
+    driverEl,
+    fundamentalsEl,
+    rangeEl,
   );
 
   Object.assign(els, {
@@ -941,6 +990,9 @@ function buildStockPanel(els) {
     chartCanvas,
     legendPriceEl,
     positionEl,
+    driverEl,
+    fundamentalsEl,
+    rangeEl,
     qtyValue,
     qtyDecrease,
     qtyIncrease,
@@ -1211,7 +1263,7 @@ function updateStockPanel() {
   els.stockPanel.style.setProperty('--stock-dark', stock.dark);
   els.stockBadge.textContent = stock.id;
   els.stockName.textContent = stock.name;
-  els.stockDesc.textContent = t(`stock_${stock.id.toLowerCase()}Desc`);
+  els.stockDesc.textContent = `${t(`stock_${stock.id.toLowerCase()}Desc`)} · ${t(`sector_${stock.sector}`)}`;
   els.stockPrice.textContent = money(price);
   els.stockChange.textContent = signedPct(change);
   els.stockChange.className = `pb-stock-change pb-num ${changeClass(change)}`;
@@ -1224,6 +1276,61 @@ function updateStockPanel() {
   els.legendPriceEl.replaceChildren(
     h('span', { class: 'pb-legend-line', style: `background:${stock.light}` }),
     `${stock.id} ${t('legendPrice')}`,
+  );
+
+  // Why the stock moved at the most recent close.
+  const lastReason = run.dayReport?.reasons?.[stock.id];
+  if (run.dayReport && lastReason) {
+    const lastChange = run.dayReport.changes?.[stock.id] ?? 0;
+    els.driverEl.setAttribute(
+      'aria-label',
+      `${t('whyMovedLabel')}: ${t('driverLine', { change: signedPct(lastChange), reason: reasonText(lastReason) })}`,
+    );
+    els.driverEl.replaceChildren(
+      h('span', { class: 'pb-label' }, t('whyMovedLabel')),
+      h(
+        'p',
+        { class: 'pb-driver-text' },
+        h('span', { class: `pb-driver-change pb-num ${changeClass(lastChange)}`, dir: 'ltr' }, signedPct(lastChange)),
+        h('span', { class: 'pb-driver-sep', 'aria-hidden': 'true' }, '·'),
+        h('span', { class: 'pb-driver-reason' }, reasonText(lastReason)),
+      ),
+    );
+  } else {
+    els.driverEl.removeAttribute('aria-label');
+    els.driverEl.replaceChildren(
+      h('span', { class: 'pb-label' }, t('whyMovedLabel')),
+      h('p', { class: 'pb-driver-text pb-driver-text--muted' }, t('driverPending')),
+    );
+  }
+
+  // Real-stock style fundamentals.
+  const stats = stockStats(run, stock.id);
+  const fundamentals = [
+    [t('statMarketCap'), compactMoney(stats.marketCap)],
+    [t('statPE'), oneDecimal(stats.pe)],
+    [t('statEPS'), priceText(stats.eps)],
+    [t('statYield'), yieldText(stats.dividendYieldPct)],
+    [t('statBeta'), twoDecimals(stats.beta)],
+    [t('statVolume'), compactCount(stats.volume)],
+  ];
+  els.fundamentalsEl.replaceChildren(
+    ...fundamentals.map(([label, value]) =>
+      h('div', { class: 'pb-fund' },
+        h('span', { class: 'pb-label' }, label),
+        h('strong', { class: 'pb-fund-value pb-num', dir: 'ltr' }, value),
+      ),
+    ),
+  );
+  els.rangeEl.setAttribute('aria-label', `${t('range52w')}: ${priceText(stats.low52)} – ${priceText(stats.high52)}`);
+  els.rangeEl.replaceChildren(
+    h('span', { class: 'pb-label pb-range-label' }, t('range52w')),
+    h('span', { class: 'pb-range-val pb-num', dir: 'ltr' }, priceText(stats.low52)),
+    h('span', { class: 'pb-range-bar', 'aria-hidden': 'true' },
+      h('span', { class: 'pb-range-fill', style: `width:${stats.rangePct}%` }),
+      h('span', { class: 'pb-range-marker', style: `inset-inline-start:${stats.rangePct}%` }),
+    ),
+    h('span', { class: 'pb-range-val pb-num', dir: 'ltr' }, priceText(stats.high52)),
   );
 
   if (snap.shares === 0) {
