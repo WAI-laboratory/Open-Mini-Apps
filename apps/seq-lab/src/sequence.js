@@ -59,3 +59,33 @@ export function normalizeSequence(input, { maxLength = 20000 } = {}) {
 export function resolveMolecule(mode, detected) {
   return mode === 'dna' || mode === 'rna' ? mode : detected;
 }
+
+const AMBIGUOUS_COMPLEMENT = {
+  R: 'Y',
+  Y: 'R',
+  S: 'S',
+  W: 'W',
+  K: 'M',
+  M: 'K',
+  B: 'V',
+  V: 'B',
+  D: 'H',
+  H: 'D',
+  N: 'N',
+};
+
+const DNA_COMPLEMENT = { A: 'T', T: 'A', C: 'G', G: 'C', U: 'A', ...AMBIGUOUS_COMPLEMENT };
+const RNA_COMPLEMENT = { A: 'U', U: 'A', T: 'A', C: 'G', G: 'C', ...AMBIGUOUS_COMPLEMENT };
+
+export function reverseComplement(sequence, molecule) {
+  const table = molecule === 'rna' ? RNA_COMPLEMENT : DNA_COMPLEMENT;
+  let result = '';
+  for (let index = sequence.length - 1; index >= 0; index -= 1) {
+    result += table[sequence[index]] ?? sequence[index];
+  }
+  return result;
+}
+
+export function transcribe(sequence, molecule = 'dna') {
+  return molecule === 'rna' ? sequence : sequence.replace(/T/g, 'U');
+}

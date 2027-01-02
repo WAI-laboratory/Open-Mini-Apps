@@ -1,4 +1,9 @@
-import { normalizeSequence, resolveMolecule } from '../../apps/seq-lab/src/sequence.js';
+import {
+  normalizeSequence,
+  resolveMolecule,
+  reverseComplement,
+  transcribe,
+} from '../../apps/seq-lab/src/sequence.js';
 
 describe('Sequence Lab normalization', () => {
   test('normalizes FASTA, whitespace, digits and lowercase', () => {
@@ -28,5 +33,23 @@ describe('Sequence Lab normalization', () => {
     expect(resolveMolecule('auto', 'rna')).toBe('rna');
     expect(resolveMolecule('dna', 'rna')).toBe('dna');
     expect(resolveMolecule('rna', 'dna')).toBe('rna');
+  });
+});
+
+describe('Sequence Lab reverse complement and transcription', () => {
+  test('reverse complements DNA and RNA', () => {
+    expect(reverseComplement('ATGC', 'dna')).toBe('GCAT');
+    expect(reverseComplement('AUGC', 'rna')).toBe('GCAU');
+    expect(reverseComplement('ACGTMRWSYKVHDBN', 'dna')).toBe('NVHDBMRSWYKACGT');
+  });
+
+  test('handles forced mixed T/U strands', () => {
+    expect(reverseComplement('ATU', 'dna')).toBe('AAT');
+    expect(reverseComplement('ATU', 'rna')).toBe('AAU');
+  });
+
+  test('transcribes DNA to RNA and leaves RNA unchanged', () => {
+    expect(transcribe('ATGC', 'dna')).toBe('AUGC');
+    expect(transcribe('AUGC', 'rna')).toBe('AUGC');
   });
 });
