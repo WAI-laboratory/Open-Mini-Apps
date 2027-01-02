@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.screenplay",
+  "slug": "screenplay",
+  "version": "1.0.0",
+  "name": {
+    "en": "Screenplay",
+    "ko": "시나리오",
+    "ja": "脚本",
+    "zh-Hans": "剧本",
+    "zh-Hant": "劇本",
+    "fr": "Scénario",
+    "es": "Guion",
+    "pt-BR": "Roteiro",
+    "ru": "Сценарий",
+    "nl": "Scenario",
+    "ar": "السيناريو"
+  },
+  "subtitle": {
+    "en": "Write Fountain scripts with live screenplay layout, stats and timing—offline.",
+    "ko": "Fountain 시나리오를 쓰고 레이아웃, 통계, 상영 시간을 오프라인에서 확인하세요.",
+    "ja": "Fountain 脚本を書き、レイアウト・統計・上映時間をオフラインで確認します。",
+    "zh-Hans": "离线编写 Fountain 剧本，查看专业排版预览、统计和时长。",
+    "zh-Hant": "離線編寫 Fountain 劇本，查看專業排版預覽、統計與時長。",
+    "fr": "Écrivez des scénarios Fountain avec mise en page, statistiques et durée, hors ligne.",
+    "es": "Escribe guiones Fountain con vista de página, estadísticas y duración sin conexión.",
+    "pt-BR": "Escreva roteiros Fountain com prévia de página, estatísticas e duração offline.",
+    "ru": "Пишите сценарии Fountain с вёрсткой, статистикой и хронометражем офлайн.",
+    "nl": "Schrijf Fountain-scenario's met live opmaak, statistieken en speelduur, offline.",
+    "ar": "اكتب سيناريوهات Fountain مع معاينة الصفحة والإحصاءات والمدة دون اتصال."
+  },
+  "description": {
+    "en": "For screenwriters and video creators writing in Fountain: write or open a .fountain script and see a live screenplay page preview with title page, scene headings, action, character cues, parentheticals, dialogue and transitions. Get scene count, cast dialogue word totals, estimated pages and approximate screen time. Works fully offline and never saves or sends your script.",
+    "ko": "Fountain으로 시나리오를 쓰는 작가와 영상 크리에이터를 위한 도구입니다. .fountain 대본을 쓰거나 열어 제목 페이지, 장면 제목, 액션, 인물 이름, 지문, 대사, 전환이 포함된 시나리오 페이지 미리보기를 실시간으로 확인하세요. 장면 수, 인물별 대사 단어 수, 예상 페이지, 대략적인 상영 시간을 보여 줍니다. 완전히 오프라인으로 동작하고 대본을 저장하거나 보내지 않습니다.",
+    "ja": "Fountain で脚本を書く脚本家や映像クリエイター向けのツールです。.fountain 脚本を書くか開くと、タイトルページ、シーン見出し、アクション、人物名、ト書き、台詞、トランジションを含む脚本ページのプレビューをリアルタイムで表示します。シーン数、人物ごとの台詞の語数、推定ページ数、おおよその上映時間を確認できます。完全にオフラインで動作し、脚本を保存も送信もしません。",
+    "zh-Hans": "面向用 Fountain 写作的编剧和视频创作者。编写或打开 .fountain 剧本，实时查看包含标题页、场景标题、动作、人物名、括号提示、对白和转场的剧本页面预览。获取场景数、人物对白词数、预计页数和大致时长。完全离线工作，不保存也不发送你的剧本。",
+    "zh-Hant": "適合以 Fountain 寫作的編劇與影片創作者。編寫或開啟 .fountain 劇本，即時查看包含標題頁、場景標題、動作、人物名、括號提示、對白與轉場的劇本頁面預覽。取得場景數、人物對白詞數、預計頁數與大致時長。完全離線運作，不儲存也不傳送你的劇本。",
+    "fr": "Pour les scénaristes et créateurs vidéo qui écrivent en Fountain : écrivez ou ouvrez un scénario .fountain et voyez un aperçu de page avec page de titre, en-têtes de scène, action, noms de personnages, didascalies, dialogue et transitions. Obtenez le nombre de scènes, les mots de dialogue par personnage, les pages estimées et la durée approximative. Fonctionne entièrement hors ligne et n'enregistre ni n'envoie votre scénario.",
+    "es": "Para guionistas y creadores de video que escriben en Fountain: escribe o abre un guion .fountain y ve una vista previa de página con portada, encabezados de escena, acción, personajes, acotaciones, diálogo y transiciones. Consulta escenas, palabras de diálogo por personaje, páginas estimadas y duración aproximada. Funciona completamente sin conexión y nunca guarda ni envía tu guion.",
+    "pt-BR": "Para roteiristas e criadores de vídeo que escrevem em Fountain: escreva ou abra um roteiro .fountain e veja uma prévia de página com folha de rosto, cabeçalhos de cena, ação, personagens, rubricas, diálogo e transições. Veja cenas, palavras de diálogo por personagem, páginas estimadas e duração aproximada. Funciona totalmente offline e nunca salva nem envia seu roteiro.",
+    "ru": "Для сценаристов и видеокреаторов, пишущих в Fountain: напишите или откройте сценарий .fountain и увидите предпросмотр страницы с титульным листом, заголовками сцен, действием, именами героев, ремарками, диалогами и переходами. Смотрите число сцен, слова диалогов по персонажам, оценку страниц и примерный хронометраж. Работает полностью офлайн и никогда не сохраняет и не отправляет сценарий.",
+    "nl": "Voor scenarioschrijvers en videomakers die in Fountain schrijven: schrijf of open een .fountain-scenario en bekijk live een pagina met titelpagina, scènekoppen, actie, personages, regieaanwijzingen, dialoog en overgangen. Zie scènes, dialoogwoorden per personage, geschatte pagina's en speelduur. Werkt volledig offline en slaat je scenario nooit op en verstuurt het nooit.",
+    "ar": "لكتاب السيناريو وصناع الفيديو الذين يكتبون بصيغة Fountain: اكتب أو افتح سيناريو .fountain وشاهد معاينة صفحة تتضمن صفحة العنوان وعناوين المشاهد والحركة وأسماء الشخصيات والملاحظات والحوار والانتقالات. اطّلع على عدد المشاهد وكلمات الحوار لكل شخصية والصفحات التقديرية والمدة التقريبية. يعمل دون اتصال بالكامل ولا يحفظ سيناريوك أو يرسله أبدًا."
+  },
+  "releaseNotes": {
+    "en": "First release: Fountain screenplay parsing and live page preview with title page, scenes, action, characters, dialogue and transitions, plus cast word totals, estimated pages and screen time.",
+    "ko": "첫 출시: Fountain 시나리오 파싱과 제목 페이지, 장면, 액션, 인물, 대사, 전환이 포함된 실시간 페이지 미리보기, 인물별 대사 단어 수, 예상 페이지와 상영 시간을 제공합니다.",
+    "ja": "初回リリース：Fountain 脚本の解析と、タイトルページ・シーン・アクション・人物・台詞・トランジションを含むライブページプレビュー、人物ごとの台詞語数、推定ページ数と上映時間。",
+    "zh-Hans": "首次发布：解析 Fountain 剧本并实时预览标题页、场景、动作、人物、对白和转场，同时显示人物对白词数、预计页数和时长。",
+    "zh-Hant": "首次發佈：解析 Fountain 劇本並即時預覽標題頁、場景、動作、人物、對白與轉場，同時顯示人物對白詞數、預計頁數與時長。",
+    "fr": "Première version : analyse de scénarios Fountain et aperçu de page en direct (page de titre, scènes, action, personnages, dialogue, transitions), avec mots de dialogue par personnage, pages estimées et durée.",
+    "es": "Primera versión: análisis de guiones Fountain y vista previa de página en vivo con portada, escenas, acción, personajes, diálogo y transiciones, además de palabras por personaje, páginas estimadas y duración.",
+    "pt-BR": "Primeira versão: análise de roteiros Fountain e prévia de página ao vivo com folha de rosto, cenas, ação, personagens, diálogo e transições, além de palavras por personagem, páginas estimadas e duração.",
+    "ru": "Первый выпуск: разбор сценариев Fountain и живой предпросмотр страницы с титульным листом, сценами, действием, персонажами, диалогами и переходами, а также слова по персонажам, оценка страниц и хронометраж.",
+    "nl": "Eerste versie: Fountain-scenario's parseren en live paginavoorbeeld met titelpagina, scènes, actie, personages, dialoog en overgangen, plus dialoogwoorden per personage, geschatte pagina's en speelduur.",
+    "ar": "الإصدار الأول: تحليل سيناريوهات Fountain ومعاينة صفحة مباشرة تتضمن صفحة العنوان والمشاهد والحركة والشخصيات والحوار والانتقالات، مع كلمات الحوار لكل شخصية والصفحات والمدة التقديرية."
+  },
+  "category": "productivity",
+  "tags": [
+    "screenplay",
+    "script",
+    "fountain",
+    "screenwriting",
+    "film",
+    "video",
+    "story",
+    "시나리오",
+    "대본",
+    "각본",
+    "영화",
+    "영상"
+  ],
+  "icon": {
+    "symbol": "film",
+    "tint": "#9A3412"
+  },
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "entry": "index.html",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your script is processed on this device and is not saved or sent.",
+      "ko": "시나리오는 이 기기에서만 처리하고 저장하거나 보내지 않아요.",
+      "ja": "脚本はこの端末だけで処理され、保存も送信もされません。",
+      "zh-Hans": "剧本仅在此设备上处理，不会保存或发送。",
+      "zh-Hant": "劇本只在此裝置上處理，不會儲存或傳送。",
+      "fr": "Votre scénario est traité sur cet appareil, sans être enregistré ni envoyé.",
+      "es": "El guion se procesa en este dispositivo y no se guarda ni se envía.",
+      "pt-BR": "O roteiro é processado neste dispositivo e não é salvo nem enviado.",
+      "ru": "Сценарий обрабатывается на этом устройстве и не сохраняется и не отправляется.",
+      "nl": "Je scenario wordt op dit apparaat verwerkt en niet opgeslagen of verzonden.",
+      "ar": "تتم معالجة السيناريو على هذا الجهاز فقط ولا يُحفظ أو يُرسل."
+    }
+  },
+  "status": "published"
+}

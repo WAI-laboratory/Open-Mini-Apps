@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 80,
-    "contentSha256": "4c3ca22f7a0b5b7de7f6ae95efc2f29899765e015fbbfbdc0d0b216c5f71b8dd"
+    "sequence": 81,
+    "contentSha256": "e5195fe6238709707f1d80d8c0187f78e67b58ce0762457244448413dce5cfa4"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11765,6 +11765,65 @@
             "strings.js": "5bf1771b3d5f8840fb3e67da5fdb4063152731adb46ed24147b7b55fdbdab4e1"
           },
           "icon": "apps/com.sobabear.seqlab/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.screenplay": {
+      "slug": "screenplay",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T05:37:44.843Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.screenplay",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: Fountain screenplay parsing and live page preview with title page, scenes, action, characters, dialogue and transitions, plus cast word totals, estimated pages and screen time.",
+            "ko": "첫 출시: Fountain 시나리오 파싱과 제목 페이지, 장면, 액션, 인물, 대사, 전환이 포함된 실시간 페이지 미리보기, 인물별 대사 단어 수, 예상 페이지와 상영 시간을 제공합니다.",
+            "ja": "初回リリース：Fountain 脚本の解析と、タイトルページ・シーン・アクション・人物・台詞・トランジションを含むライブページプレビュー、人物ごとの台詞語数、推定ページ数と上映時間。",
+            "zh-Hans": "首次发布：解析 Fountain 剧本并实时预览标题页、场景、动作、人物、对白和转场，同时显示人物对白词数、预计页数和时长。",
+            "zh-Hant": "首次發佈：解析 Fountain 劇本並即時預覽標題頁、場景、動作、人物、對白與轉場，同時顯示人物對白詞數、預計頁數與時長。",
+            "fr": "Première version : analyse de scénarios Fountain et aperçu de page en direct (page de titre, scènes, action, personnages, dialogue, transitions), avec mots de dialogue par personnage, pages estimées et durée.",
+            "es": "Primera versión: análisis de guiones Fountain y vista previa de página en vivo con portada, escenas, acción, personajes, diálogo y transiciones, además de palabras por personaje, páginas estimadas y duración.",
+            "pt-BR": "Primeira versão: análise de roteiros Fountain e prévia de página ao vivo com folha de rosto, cenas, ação, personagens, diálogo e transições, além de palavras por personagem, páginas estimadas e duração.",
+            "ru": "Первый выпуск: разбор сценариев Fountain и живой предпросмотр страницы с титульным листом, сценами, действием, персонажами, диалогами и переходами, а также слова по персонажам, оценка страниц и хронометраж.",
+            "nl": "Eerste versie: Fountain-scenario's parseren en live paginavoorbeeld met titelpagina, scènes, actie, personages, dialoog en overgangen, plus dialoogwoorden per personage, geschatte pagina's en speelduur.",
+            "ar": "الإصدار الأول: تحليل سيناريوهات Fountain ومعاينة صفحة مباشرة تتضمن صفحة العنوان والمشاهد والحركة والشخصيات والحوار والانتقالات، مع كلمات الحوار لكل شخصية والصفحات والمدة التقديرية."
+          },
+          "screenshots": [
+            "apps/com.sobabear.screenplay/1.0.0/screenshots/1-sample-light.webp",
+            "apps/com.sobabear.screenplay/1.0.0/screenshots/2-summary-dark.webp",
+            "apps/com.sobabear.screenplay/1.0.0/screenshots/3-korean-light.webp",
+            "apps/com.sobabear.screenplay/1.0.0/screenshots/4-preview-dark.webp"
+          ],
+          "package": {
+            "size": 22901,
+            "sha256": "72f0d6abd302e4591b50305343f82cb6786fec0a86316fa03dd2d51e2d214dbb",
+            "unpackedSize": 65071,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "a63c6c71074abac1d4ff4611488776e2ec5b3cc4af9781842be4bae2dc7d830e",
+            "app.js": "0993b05e87a7dff2a40fd2fb699956bc88001cf09de4495e2cd30574bb54f145",
+            "fountain.js": "274f062773efdd9cf7be3d2c233b97840acfdae92633654ab2ea8f6b97485b72",
+            "icon.svg": "8105484b55017273da7b32f03290f9bd31389e7243550ccd0a09bc196218b484",
+            "index.html": "d03910e82232764230ec820ea8be13d295134dab990ad1b038564c1e2f34fbdd",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "3b54f4e03bf6a7aecd53474f34caf970207b3695186972ae68e016068c603c2b",
+            "strings.js": "0b71e1b241ad0d227e304efae69c71f79567c4f5a69d2c321481814ca108bf57"
+          },
+          "icon": "apps/com.sobabear.screenplay/1.0.0/web/icon.svg"
         }
       ]
     }
