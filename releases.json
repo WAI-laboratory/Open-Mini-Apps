@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 77,
-    "contentSha256": "79a80c1e19d24a60cc28772acb90dc52726c54dda2aee923b3c00fa5ca5aa76d"
+    "sequence": 78,
+    "contentSha256": "1b534f02042033ffbf84bf45bee600e12d85ae57c3af03e8e4dd01221cc691f3"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11590,6 +11590,65 @@
             "subtitle.js": "c14b58d5ef9961723138e463588037281280af8b0be3e96771e85496bb934403"
           },
           "icon": "apps/com.sobabear.subtitlefix/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.proselint": {
+      "slug": "prose-lint",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T05:19:01.105Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.proselint",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: offline English prose checks for passive voice, adverbs, vague words, wordy phrases, clichés, AI-sounding phrases, repetition and long sentences, plus readability and reading time.",
+            "ko": "첫 출시: 수동태, 부사, 애매한 표현, 군더더기, 상투어, AI가 쓴 듯한 표현, 반복 단어, 긴 문장을 오프라인에서 검사하고 가독성과 읽는 시간을 보여 줍니다.",
+            "ja": "初回リリース：受動態、副詞、曖昧な表現、冗長な表現、常套句、AIっぽい表現、繰り返し、長い文をオフラインでチェックし、読みやすさと読む時間を示します。",
+            "zh-Hans": "首次发布：离线检查被动语态、副词、模糊表达、冗余表达、陈词滥调、AI 腔表达、重复用词和长句，并显示可读性与阅读时间。",
+            "zh-Hant": "首次發佈：離線檢查被動語態、副詞、模糊表達、冗長表達、陳腔濫調、AI 腔表達、重複用詞與長句，並顯示可讀性與閱讀時間。",
+            "fr": "Première version : contrôles hors ligne de la prose anglaise (voix passive, adverbes, mots vagues, formules verbeuses, clichés, tournures évoquant l’IA, répétitions et phrases longues), avec lisibilité et temps de lecture.",
+            "es": "Primera versión: comprobaciones sin conexión de prosa en inglés (voz pasiva, adverbios, palabras vagas, frases recargadas, clichés, expresiones que suenan a IA, repeticiones y oraciones largas), con legibilidad y tiempo de lectura.",
+            "pt-BR": "Primeira versão: verificações offline de prosa em inglês (voz passiva, advérbios, palavras vagas, frases prolixas, clichês, expressões que soam como IA, repetições e frases longas), com legibilidade e tempo de leitura.",
+            "ru": "Первый выпуск: офлайн-проверка английской прозы (пассивный залог, наречия, расплывчатые слова, многословные фразы, клише, обороты в стиле ИИ, повторы и длинные предложения), а также удобочитаемость и время чтения.",
+            "nl": "Eerste versie: offline controles van Engelse tekst (lijdende vorm, bijwoorden, vage woorden, omslachtige formules, clichés, AI-achtige formuleringen, herhalingen en lange zinnen), plus leesbaarheid en leestijd.",
+            "ar": "الإصدار الأول: فحوص دون اتصال للنثر الإنجليزي (المبني للمجهول والظروف والكلمات الغامضة والعبارات المطولة والعبارات المستهلكة والصياغات التي تبدو من ذكاء اصطناعي والتكرار والجمل الطويلة)، مع سهولة القراءة ووقت القراءة."
+          },
+          "screenshots": [
+            "apps/com.sobabear.proselint/1.0.0/screenshots/1-sample-light.webp",
+            "apps/com.sobabear.proselint/1.0.0/screenshots/2-suggestions-dark.webp",
+            "apps/com.sobabear.proselint/1.0.0/screenshots/3-style-korean-light.webp",
+            "apps/com.sobabear.proselint/1.0.0/screenshots/4-clean-dark.webp"
+          ],
+          "package": {
+            "size": 28261,
+            "sha256": "db0f7630843d69b08f599189fa2159b92af57145d33e8fb454e13d07c9674aff",
+            "unpackedSize": 82758,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "cd448fd840bf727bcb826e509c433d861e0a4a4ce99e323ecfe10827d03040e9",
+            "app.js": "f374f1e74b41ec36dca2dd2dc9cbfa211cd3077e5223b992fae59399f482a0c4",
+            "icon.svg": "896894c5aa0c9d9aec5378712c4192d54b0a499f644b74a53c3d69e67eee54c0",
+            "index.html": "8fc17c4ef83230bb500d40868fe2bb207e7584b2976fe4fc803e43ff1840fd48",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "7d206479fd0f82874022de663c155040c59febd4e3b6e61c62c84c00e18b9902",
+            "prose.js": "08e2ce093e722424da4f6fb8902a77a9245d2e8961ba0345551fc5dc6406eddd",
+            "strings.js": "fa843ef06a3b6b18728d16961131fcbdd9bbd3a6b07269eb506d1cc8e0f32f12"
+          },
+          "icon": "apps/com.sobabear.proselint/1.0.0/web/icon.svg"
         }
       ]
     }
