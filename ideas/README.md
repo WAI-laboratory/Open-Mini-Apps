@@ -24,7 +24,7 @@
 | # | 아이디어 | 판정 | 점수 | 렌즈 | 공수 | 상태 | 문서 |
 |---|---|---|---|---|---|---|---|
 | 1 | Subtitle Fix — SRT/VTT 자막 검수·보정 (CPS·줄 길이·겹침·간격) | Advance | 10/10 | both | S–M | DONE (published 1.0.0, `apps/subtitle-fix`) | [스파이크 브리프](006-subtitle-fix.md) |
-| 2 | Prose Lint — 영문 원고 수동태·군더더기·AI 말투·가독성 검사 | Advance | 10/10 | both | S–M | DEFERRED | — |
+| 2 | Prose Lint — 영문 원고 수동태·군더더기·AI 말투·가독성 검사 | Advance | 10/10 | both | S–M | DONE (published 1.0.0, `apps/prose-lint`) | [스파이크 브리프](007-prose-lint.md) |
 | 3 | Count & Fit — 플랫폼별 글자수·NEIS 바이트·원고지·CJK 읽기/말하기 시간 | Advance | 8/10 | both | S | DEFERRED | — |
 | 4 | Screenplay (Fountain) — 시나리오 레이아웃 미리보기·장면 통계·상영 시간 | Advance | 8/10 | both | M | DEFERRED | — |
 | 5 | Teleprompter — WPM 자동 스크롤·미러·화면 켜짐 유지 | Validate | 8/10 | both | S–M | DEFERRED | — |
