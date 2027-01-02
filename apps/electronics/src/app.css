@@ -85,3 +85,51 @@
   font-family: var(--mono);
   font-size: 0.82rem;
 }
+
+.mk-button.small {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+}
+
+.warning-note {
+  color: #a16207;
+}
+@media (prefers-color-scheme: dark) {
+  .warning-note {
+    color: #fbbf24;
+  }
+}
+
+.load-states {
+  margin-top: 4px;
+}
+.load-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: end;
+}
+.load-row .mk-field {
+  min-width: 0;
+}
+.remove-state {
+  width: 44px;
+  height: 48px;
+  margin-bottom: 12px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--danger);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.remove-state:disabled {
+  opacity: 0.35;
+}
+.load-total {
+  margin-top: 2px;
+}
+.add-state {
+  margin-top: 0;
+}

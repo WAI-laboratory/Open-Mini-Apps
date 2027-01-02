@@ -1,7 +1,7 @@
 {
   "id": "com.sobabear.electronics",
   "slug": "electronics",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "name": {
     "en": "Electronics & Engineering",
     "ko": "전자·공학 계산기",
@@ -16,43 +16,43 @@
     "ar": "الالكترونيات والهندسة"
   },
   "subtitle": {
-    "en": "Ohm, resistor codes, LEDs, dividers",
-    "ko": "옴의 법칙, 저항 코드, LED, 분압",
-    "ja": "オーム、抵抗コード、LED、分圧器",
-    "zh-Hans": "欧姆、电阻代码、LED、分压器",
-    "zh-Hant": "歐姆、電阻代碼、LED、分壓器",
-    "fr": "Ohm, codes de résistance, LED, diviseurs",
-    "es": "Ohm, códigos de resistencia, LED, divisores.",
-    "pt-BR": "Ohm, códigos de resistores, LEDs, divisores",
-    "ru": "Ом, коды резисторов, светодиоды, делители",
-    "nl": "Ohm, weerstandscodes, LED's, verdelers",
-    "ar": "أوم، رموز المقاومات، المصابيح، المقسمات"
+    "en": "Ohm’s law, PCB traces, battery, wire, RF",
+    "ko": "옴의 법칙, PCB, 배터리, 배선, RF",
+    "ja": "オーム則、PCB、電池、配線、RF",
+    "zh-Hans": "欧姆定律、PCB、电池、线缆、RF",
+    "zh-Hant": "歐姆定律、PCB、電池、線材、RF",
+    "fr": "Loi d'Ohm, PCB, batterie, câbles, RF",
+    "es": "Ley de Ohm, PCB, batería, cable, RF",
+    "pt-BR": "Lei de Ohm, PCB, bateria, cabo, RF",
+    "ru": "Закон Ома, PCB, батарея, провод, RF",
+    "nl": "Ohm, PCB, batterij, draad, RF",
+    "ar": "أوم، PCB، بطارية، أسلاك، RF"
   },
   "description": {
-    "en": "Solve Ohm's law, decode 4/5/6-band resistor colors, pick an LED series resistor, calculate a voltage divider, estimate battery life and frequency/wavelength, and convert torque, power and energy. Supports SI prefixes and shows formulas and assumptions. Works offline; estimates only, not a safety certification.",
-    "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요.",
-    "ja": "オームの法則を解き、4/5/6 バンド抵抗の色をデコードし、LED 直列抵抗を選択し、分圧器を計算し、バッテリー寿命と周波数/波長を推定し、トルク、電力、エネルギーを変換します。 SI プレフィックスをサポートし、式と仮定を表示します。オフラインでも動作します。推定のみであり、安全性の認証ではありません。",
-    "zh-Hans": "求解欧姆定律、解码 4/5/6 环电阻器颜色、选择 LED 串联电阻器、计算分压器、估计电池寿命和频率/波长，以及转换扭矩、功率和能量。支持 SI 前缀并显示公式和假设。离线工作；仅是估计，不是安全认证。",
-    "zh-Hant": "求解歐姆定律、解碼 4/5/6 環電阻器顏色、選擇 LED 串聯電阻器、計算分壓器、估計電池壽命和頻率/波長，以及轉換扭力、功率和能量。支援 SI 前綴並顯示公式和假設。離線工作；僅是估計，不是安全認證。",
-    "fr": "Résolvez la loi d'Ohm, décodez les couleurs des résistances à 4/5/6 bandes, choisissez une résistance de série LED, calculez un diviseur de tension, estimez la durée de vie de la batterie et la fréquence/longueur d'onde, et convertissez le couple, la puissance et l'énergie. Prend en charge les préfixes SI et affiche les formules et les hypothèses. Fonctionne hors ligne ; uniquement des estimations, pas une certification de sécurité.",
-    "es": "Resuelva la ley de Ohm, decodifique colores de resistencias de 4/5/6 bandas, elija una resistencia en serie de LED, calcule un divisor de voltaje, calcule la duración de la batería y la frecuencia/longitud de onda, y convierta el par, la potencia y la energía. Admite prefijos SI y muestra fórmulas y suposiciones. Funciona sin conexión; Sólo estimaciones, no una certificación de seguridad.",
-    "pt-BR": "Resolva a lei de Ohm, decodifique as cores do resistor de 4/5/6 bandas, escolha um resistor da série LED, calcule um divisor de tensão, estime a vida útil da bateria e a frequência/comprimento de onda e converta torque, potência e energia. Suporta prefixos SI e mostra fórmulas e suposições. Funciona off-line; apenas estimativas, não uma certificação de segurança.",
-    "ru": "Решите закон Ома, декодируйте цвета 4/5/6-полосных резисторов, выберите резистор серии светодиодов, рассчитайте делитель напряжения, оцените срок службы батареи и частоту/длину волны, а также преобразуйте крутящий момент, мощность и энергию. Поддерживает префиксы SI и показывает формулы и предположения. Работает в автономном режиме; только оценки, а не сертификат безопасности.",
-    "nl": "Los de wet van Ohm op, decodeer de kleuren van de 4/5/6-band weerstand, kies een LED-serieweerstand, bereken een spanningsdeler, schat de levensduur van de batterij en de frequentie/golflengte, en converteer koppel, vermogen en energie. Ondersteunt SI-voorvoegsels en toont formules en aannames. Werkt offline; alleen schattingen, geen veiligheidscertificering.",
-    "ar": "حل قانون أوم، وفك تشفير ألوان المقاومات ذات النطاق 4/5/6، واختيار مقاوم سلسلة LED، وحساب مقسم الجهد، وتقدير عمر البطارية والتردد/الطول الموجي، وتحويل عزم الدوران والطاقة والطاقة. يدعم بادئات SI ويظهر الصيغ والافتراضات. يعمل حاليا. تقديرات فقط، وليس شهادة السلامة."
+    "en": "Solve Ohm's law, decode 4/5/6-band resistor colors, pick an LED series resistor, calculate a voltage divider, estimate battery life and frequency/wavelength, and convert torque, power and energy. Supports SI prefixes and shows formulas and assumptions. Works offline; estimates only, not a safety certification. Also computes IPC-2221 PCB trace width, battery life from a daily load profile, AWG voltage drop and dBm/SWR conversions.",
+    "ko": "옴의 법칙을 계산하고, 4·5·6색띠 저항을 읽고, LED 직렬 저항을 고르고, 분압·배터리 수명·주파수/파장을 계산하세요. 토크·전력·에너지 변환도 지원해요. SI 접두사를 지원하고 공식과 가정을 함께 보여 줘요. 오프라인에서 동작하며, 안전 인증이 아닌 학습·빠른 확인용 추정치예요. IPC-2221 PCB 트레이스 폭, 부하 프로파일 기반 배터리 수명, AWG 전압 강하, dBm/SWR 변환도 계산해요.",
+    "ja": "オームの法則を解き、4/5/6 バンド抵抗の色をデコードし、LED 直列抵抗を選択し、分圧器を計算し、バッテリー寿命と周波数/波長を推定し、トルク、電力、エネルギーを変換します。 SI プレフィックスをサポートし、式と仮定を表示します。オフラインでも動作します。推定のみであり、安全性の認証ではありません。 IPC-2221 の PCB トレース幅、負荷プロファイルからの電池寿命、AWG の電圧降下、dBm/SWR 変換も計算できます。",
+    "zh-Hans": "求解欧姆定律、解码 4/5/6 环电阻器颜色、选择 LED 串联电阻器、计算分压器、估计电池寿命和频率/波长，以及转换扭矩、功率和能量。支持 SI 前缀并显示公式和假设。离线工作；仅是估计，不是安全认证。还可计算 IPC-2221 PCB 走线宽度、基于负载曲线的电池寿命、AWG 电压降以及 dBm/SWR 转换。",
+    "zh-Hant": "求解歐姆定律、解碼 4/5/6 環電阻器顏色、選擇 LED 串聯電阻器、計算分壓器、估計電池壽命和頻率/波長，以及轉換扭力、功率和能量。支援 SI 前綴並顯示公式和假設。離線工作；僅是估計，不是安全認證。也可計算 IPC-2221 PCB 走線寬度、依負載曲線估算的電池壽命、AWG 電壓降以及 dBm/SWR 轉換。",
+    "fr": "Résolvez la loi d'Ohm, décodez les couleurs des résistances à 4/5/6 bandes, choisissez une résistance de série LED, calculez un diviseur de tension, estimez la durée de vie de la batterie et la fréquence/longueur d'onde, et convertissez le couple, la puissance et l'énergie. Prend en charge les préfixes SI et affiche les formules et les hypothèses. Fonctionne hors ligne ; uniquement des estimations, pas une certification de sécurité. Calcule aussi la largeur de piste PCB IPC-2221, la durée de vie de batterie selon un profil de charge, la chute de tension AWG et les conversions dBm/SWR.",
+    "es": "Resuelva la ley de Ohm, decodifique colores de resistencias de 4/5/6 bandas, elija una resistencia en serie de LED, calcule un divisor de voltaje, calcule la duración de la batería y la frecuencia/longitud de onda, y convierta el par, la potencia y la energía. Admite prefijos SI y muestra fórmulas y suposiciones. Funciona sin conexión; Sólo estimaciones, no una certificación de seguridad. También calcula el ancho de pista PCB IPC-2221, la duración de batería según un perfil de carga, la caída de tensión AWG y las conversiones dBm/SWR.",
+    "pt-BR": "Resolva a lei de Ohm, decodifique as cores do resistor de 4/5/6 bandas, escolha um resistor da série LED, calcule um divisor de tensão, estime a vida útil da bateria e a frequência/comprimento de onda e converta torque, potência e energia. Suporta prefixos SI e mostra fórmulas e suposições. Funciona off-line; apenas estimativas, não uma certificação de segurança. Também calcula a largura de trilha PCB IPC-2221, a vida útil da bateria por perfil de carga, a queda de tensão AWG e as conversões dBm/SWR.",
+    "ru": "Решите закон Ома, декодируйте цвета 4/5/6-полосных резисторов, выберите резистор серии светодиодов, рассчитайте делитель напряжения, оцените срок службы батареи и частоту/длину волны, а также преобразуйте крутящий момент, мощность и энергию. Поддерживает префиксы SI и показывает формулы и предположения. Работает в автономном режиме; только оценки, а не сертификат безопасности. Также рассчитывает ширину дорожки PCB по IPC-2221, срок службы батареи по профилю нагрузки, падение напряжения для AWG и преобразования dBm/SWR.",
+    "nl": "Los de wet van Ohm op, decodeer de kleuren van de 4/5/6-band weerstand, kies een LED-serieweerstand, bereken een spanningsdeler, schat de levensduur van de batterij en de frequentie/golflengte, en converteer koppel, vermogen en energie. Ondersteunt SI-voorvoegsels en toont formules en aannames. Werkt offline; alleen schattingen, geen veiligheidscertificering. Berekent ook PCB-spoorbreedte volgens IPC-2221, batterijduur op basis van een belastingsprofiel, spanningsval voor AWG en dBm/SWR-conversies.",
+    "ar": "حل قانون أوم، وفك تشفير ألوان المقاومات ذات النطاق 4/5/6، واختيار مقاوم سلسلة LED، وحساب مقسم الجهد، وتقدير عمر البطارية والتردد/الطول الموجي، وتحويل عزم الدوران والطاقة والطاقة. يدعم بادئات SI ويظهر الصيغ والافتراضات. يعمل حاليا. تقديرات فقط، وليس شهادة السلامة. كما يحسب عرض مسار PCB وفق IPC-2221، وعمر البطارية من ملف تعريف الحمل، وهبوط الجهد حسب AWG، وتحويلات dBm/SWR."
   },
   "releaseNotes": {
-    "en": "Interface and store listing translations for Chinese, Japanese, French, Spanish, Portuguese, Russian, Dutch and Arabic.",
-    "ko": "중국어, 일본어, 프랑스어, 스페인어, 포르투갈어, 러시아어, 네덜란드어, 아랍어로 인터페이스 및 스토어 목록 번역이 제공됩니다.",
-    "ja": "中国語、日本語、フランス語、スペイン語、ポルトガル語、ロシア語、オランダ語、アラビア語のインターフェースとストア掲載情報の翻訳。",
-    "zh-Hans": "界面和商品详情翻译为中文、日语、法语、西班牙语、葡萄牙语、俄语、荷兰语和阿拉伯语。",
-    "zh-Hant": "介面和商品詳情翻譯為中文、日語、法語、西班牙語、葡萄牙語、俄語、荷蘭語和阿拉伯語。",
-    "fr": "Traductions d'interfaces et de fiches magasins pour le chinois, le japonais, le français, l'espagnol, le portugais, le russe, le néerlandais et l'arabe.",
-    "es": "Traducciones de interfaces y listas de Play Store para chino, japonés, francés, español, portugués, ruso, holandés y árabe.",
-    "pt-BR": "Traduções de interface e listas de lojas para chinês, japonês, francês, espanhol, português, russo, holandês e árabe.",
-    "ru": "Переводы интерфейса и списка магазинов для китайского, японского, французского, испанского, португальского, русского, голландского и арабского языков.",
-    "nl": "Interface- en winkelvermeldingsvertalingen voor het Chinees, Japans, Frans, Spaans, Portugees, Russisch, Nederlands en Arabisch.",
-    "ar": "ترجمة الواجهة وقائمة المتجر إلى اللغات الصينية واليابانية والفرنسية والإسبانية والبرتغالية والروسية والهولندية والعربية."
+    "en": "Adds IPC-2221 PCB trace width, battery life from a load profile, AWG voltage drop with a suggested gauge, and dBm/SWR conversions.",
+    "ko": "IPC-2221 PCB 트레이스 폭, 부하 프로파일 기반 배터리 수명, 권장 AWG를 포함한 전압 강하, dBm/SWR 변환을 추가했어요.",
+    "ja": "IPC-2221 の PCB トレース幅、負荷プロファイルからの電池寿命、推奨 AWG 付きの電圧降下、dBm/SWR 変換を追加しました。",
+    "zh-Hans": "新增 IPC-2221 PCB 走线宽度、基于负载曲线的电池寿命、带推荐线规的 AWG 电压降，以及 dBm/SWR 转换。",
+    "zh-Hant": "新增 IPC-2221 PCB 走線寬度、依負載曲線估算的電池壽命、含建議線規的 AWG 電壓降，以及 dBm/SWR 轉換。",
+    "fr": "Ajoute la largeur de piste PCB IPC-2221, la durée de vie de batterie selon un profil de charge, la chute de tension AWG avec calibre conseillé et les conversions dBm/SWR.",
+    "es": "Añade ancho de pista PCB IPC-2221, duración de batería por perfil de carga, caída de tensión AWG con calibre recomendado y conversiones dBm/SWR.",
+    "pt-BR": "Adiciona largura de trilha PCB IPC-2221, vida útil da bateria por perfil de carga, queda de tensão AWG com bitola sugerida e conversões dBm/SWR.",
+    "ru": "Добавлены ширина дорожки PCB по IPC-2221, срок службы батареи по профилю нагрузки, падение напряжения для AWG с рекомендуемым калибром и преобразования dBm/SWR.",
+    "nl": "Voegt PCB-spoorbreedte volgens IPC-2221 toe, batterijduur op basis van een belastingsprofiel, spanningsval voor AWG met geadviseerde dikte en dBm/SWR-conversies.",
+    "ar": "يضيف عرض مسار PCB وفق IPC-2221، وعمر البطارية من ملف تعريف الحمل، وهبوط الجهد حسب AWG مع مقاس مقترح، وتحويلات dBm/SWR."
   },
   "category": "education",
   "tags": [
@@ -66,16 +66,24 @@
     "전자",
     "저항",
     "회로",
-    "공학"
+    "공학",
+    "pcb trace",
+    "IPC-2221",
+    "awg",
+    "voltage drop",
+    "swr",
+    "dbm",
+    "PCB 트레이스",
+    "전압 강하"
   ],
   "icon": {
     "symbol": "bolt.fill",
     "tint": "#B45309",
-    "url": "apps/com.sobabear.electronics/1.0.3/web/icon.svg"
+    "url": "apps/com.sobabear.electronics/1.1.0/web/icon.svg"
   },
   "screenshots": [
-    "apps/com.sobabear.electronics/1.0.3/screenshots/1-light.webp",
-    "apps/com.sobabear.electronics/1.0.3/screenshots/2-dark.webp"
+    "apps/com.sobabear.electronics/1.1.0/screenshots/1-light.webp",
+    "apps/com.sobabear.electronics/1.1.0/screenshots/2-dark.webp"
   ],
   "executionMode": "packaged-web",
   "offline": "full",
@@ -102,13 +110,13 @@
     }
   },
   "status": "published",
-  "publishedAt": "2026-12-31T07:31:52.713Z",
+  "publishedAt": "2027-01-02T03:22:35.889Z",
   "package": {
-    "url": "apps/com.sobabear.electronics/1.0.3/package.zip",
-    "size": 44651,
-    "sha256": "763ea2cdbac179776d775c95c57668f75e76ff68805c7993a8616c7dbcbb7464",
-    "unpackedSize": 105443,
+    "url": "apps/com.sobabear.electronics/1.1.0/package.zip",
+    "size": 54510,
+    "sha256": "d40c465ff54696f404ec06b97b3339f7518319480bd498a36264cbc8f2ea74ba",
+    "unpackedSize": 144126,
     "files": 10
   },
-  "webUrl": "apps/com.sobabear.electronics/1.0.3/web/index.html"
+  "webUrl": "apps/com.sobabear.electronics/1.1.0/web/index.html"
 }

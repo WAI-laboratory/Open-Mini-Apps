@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 75,
-    "contentSha256": "31c20a6196117a70215422f45c8b83fec4fee282152ec56cb4622045db55700f"
+    "sequence": 76,
+    "contentSha256": "fd2702faa77610ca5668cb649b7087d158fe4e6f9494388cdd449bd787fdee1f"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -2425,6 +2425,58 @@
             "strings.js": "9e205eedbf173110e37b24d8a29dec216e0f2a1a5f184fbf9f3b502af47ed406"
           },
           "icon": "apps/com.sobabear.electronics/1.0.3/web/icon.svg"
+        },
+        {
+          "version": "1.1.0",
+          "publishedAt": "2027-01-02T03:22:35.889Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.electronics",
+            "version": "1.1.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "Adds IPC-2221 PCB trace width, battery life from a load profile, AWG voltage drop with a suggested gauge, and dBm/SWR conversions.",
+            "ko": "IPC-2221 PCB 트레이스 폭, 부하 프로파일 기반 배터리 수명, 권장 AWG를 포함한 전압 강하, dBm/SWR 변환을 추가했어요.",
+            "ja": "IPC-2221 の PCB トレース幅、負荷プロファイルからの電池寿命、推奨 AWG 付きの電圧降下、dBm/SWR 変換を追加しました。",
+            "zh-Hans": "新增 IPC-2221 PCB 走线宽度、基于负载曲线的电池寿命、带推荐线规的 AWG 电压降，以及 dBm/SWR 转换。",
+            "zh-Hant": "新增 IPC-2221 PCB 走線寬度、依負載曲線估算的電池壽命、含建議線規的 AWG 電壓降，以及 dBm/SWR 轉換。",
+            "fr": "Ajoute la largeur de piste PCB IPC-2221, la durée de vie de batterie selon un profil de charge, la chute de tension AWG avec calibre conseillé et les conversions dBm/SWR.",
+            "es": "Añade ancho de pista PCB IPC-2221, duración de batería por perfil de carga, caída de tensión AWG con calibre recomendado y conversiones dBm/SWR.",
+            "pt-BR": "Adiciona largura de trilha PCB IPC-2221, vida útil da bateria por perfil de carga, queda de tensão AWG com bitola sugerida e conversões dBm/SWR.",
+            "ru": "Добавлены ширина дорожки PCB по IPC-2221, срок службы батареи по профилю нагрузки, падение напряжения для AWG с рекомендуемым калибром и преобразования dBm/SWR.",
+            "nl": "Voegt PCB-spoorbreedte volgens IPC-2221 toe, batterijduur op basis van een belastingsprofiel, spanningsval voor AWG met geadviseerde dikte en dBm/SWR-conversies.",
+            "ar": "يضيف عرض مسار PCB وفق IPC-2221، وعمر البطارية من ملف تعريف الحمل، وهبوط الجهد حسب AWG مع مقاس مقترح، وتحويلات dBm/SWR."
+          },
+          "screenshots": [
+            "apps/com.sobabear.electronics/1.1.0/screenshots/1-light.webp",
+            "apps/com.sobabear.electronics/1.1.0/screenshots/2-dark.webp"
+          ],
+          "package": {
+            "size": 54510,
+            "sha256": "d40c465ff54696f404ec06b97b3339f7518319480bd498a36264cbc8f2ea74ba",
+            "unpackedSize": 144126,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "f90caa1544757878d92f58fb5abb38a40dbc7e98675e3f395266be551d8da74b",
+            "app.js": "7cd7ad044681d44c133353d746f4cc6de9ac7dd59472376102ffe91a6b357624",
+            "electronics.js": "3eacd5a82a59f70b5699815fa94a893ff03e879cedee11931df16150e05e46e3",
+            "icon.svg": "09f36b189006c059d9ff0b53e3204def0db29a0f23b616490f515941a15ec3af",
+            "index.html": "fac538ca698f8031c2b2ebde9c1c5d9d7e2da426684876441d40f40c9aa47972",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "cbf3dfa4ffd25f7713bb85d896221f916a2c5f47c644727087566671234ce934",
+            "strings.js": "c8d4044c1dec57a43c6302e0cc04cf575de75cd315ca2500f82788bbdca3e428"
+          },
+          "icon": "apps/com.sobabear.electronics/1.1.0/web/icon.svg"
         }
       ]
     },

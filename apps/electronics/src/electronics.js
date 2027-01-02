@@ -124,6 +124,150 @@ export function batteryLife({ capacityMah, currentMa, efficiency = 1 }) {
   return { ok: true, hours: (capacityMah / currentMa) * efficiency };
 }
 
+/**
+ * IPC-2221 rigid PCB trace width from current and allowed temperature rise.
+ * Returns mil/mm widths and flags inputs outside the usual IPC-2221 range.
+ */
+export function pcbTraceWidth({ current, deltaT, copperOz = 1, layer = 'external' }) {
+  if (![current, deltaT, copperOz].every((value) => Number.isFinite(value)) || current <= 0 || deltaT <= 0 || copperOz <= 0) {
+    return { ok: false, error: 'input' };
+  }
+  if (layer !== 'external' && layer !== 'internal') return { ok: false, error: 'input' };
+  const k = layer === 'external' ? 0.048 : 0.024;
+  const areaMil2 = Math.pow(current / (k * Math.pow(deltaT, 0.44)), 1 / 0.725);
+  const thicknessMil = 1.378 * copperOz;
+  const widthMil = areaMil2 / thicknessMil;
+  const widthMm = widthMil * 0.0254;
+  const maxCurrent = layer === 'external' ? 35 : 17.5;
+  return {
+    ok: true,
+    k,
+    layer,
+    areaMil2,
+    areaMm2: areaMil2 * 0.00064516,
+    thicknessMil,
+    widthMil,
+    widthMm,
+    outsideRange: current > maxCurrent || deltaT < 10 || deltaT > 100 || copperOz < 0.5 || copperOz > 3,
+  };
+}
+
+/**
+ * Battery runtime from a daily duty-cycle profile: states are { currentMa, hours }.
+ * The buffer percent reserves unusable capacity without modelling Peukert or temperature.
+ */
+export function batteryProfileLife({ capacityMah, bufferPercent = 20, states }) {
+  if (![capacityMah, bufferPercent].every((value) => Number.isFinite(value)) || capacityMah <= 0 || bufferPercent < 0 || bufferPercent >= 100) {
+    return { ok: false, error: 'input' };
+  }
+  if (!Array.isArray(states) || states.length === 0) return { ok: false, error: 'noLoad' };
+  let dailyMah = 0;
+  let totalHours = 0;
+  for (const state of states) {
+    if (!state || ![state.currentMa, state.hours].every((value) => Number.isFinite(value)) || state.currentMa < 0 || state.hours < 0) {
+      return { ok: false, error: 'input' };
+    }
+    dailyMah += state.currentMa * state.hours;
+    totalHours += state.hours;
+  }
+  if (totalHours > 24 + 1e-9) return { ok: false, error: 'hours' };
+  if (dailyMah <= 0) return { ok: false, error: 'noLoad' };
+  const usableMah = capacityMah * (1 - bufferPercent / 100);
+  const days = usableMah / dailyMah;
+  return {
+    ok: true,
+    dailyMah,
+    totalHours,
+    averageCurrentMa: dailyMah / 24,
+    usableMah,
+    days,
+    hours: days * 24,
+  };
+}
+
+const COPPER_RHO = 1.7241e-8;
+
+function awgDiameterMm(awg) {
+  return 0.127 * Math.pow(92, (36 - awg) / 39);
+}
+
+function awgResistancePerMeter(awg) {
+  const diameterMm = awgDiameterMm(awg);
+  const areaMm2 = (Math.PI * diameterMm * diameterMm) / 4;
+  return { diameterMm, areaMm2, ohmsPerMeter: COPPER_RHO / (areaMm2 * 1e-6) };
+}
+
+/**
+ * Copper wire resistance and voltage drop from AWG, length, current and supply
+ * voltage. Also suggests the thinnest standard AWG (from 0000 to 40) that keeps
+ * the drop within targetDropPercent. Ampacity is intentionally not estimated.
+ */
+export function voltageDrop({ awg, lengthM, currentA, voltageV, roundTrip = true, targetDropPercent = 3 }) {
+  if (![awg, lengthM, currentA, voltageV, targetDropPercent].every((value) => Number.isFinite(value)) || lengthM <= 0 || currentA <= 0 || voltageV <= 0 || targetDropPercent <= 0) {
+    return { ok: false, error: 'input' };
+  }
+  if (awg < -3 || awg > 40) return { ok: false, error: 'awg' };
+  const { diameterMm, areaMm2, ohmsPerMeter } = awgResistancePerMeter(awg);
+  const multiplier = roundTrip ? 2 : 1;
+  const resistance = ohmsPerMeter * lengthM * multiplier;
+  const dropV = currentA * resistance;
+  const dropPercent = (dropV / voltageV) * 100;
+  let recommendedAwg = null;
+  for (let candidate = 40; candidate >= -3; candidate -= 1) {
+    const wire = awgResistancePerMeter(candidate);
+    const candidateResistance = wire.ohmsPerMeter * lengthM * multiplier;
+    if ((currentA * candidateResistance / voltageV) * 100 <= targetDropPercent) {
+      recommendedAwg = candidate;
+      break;
+    }
+  }
+  return {
+    ok: true,
+    awg,
+    diameterMm,
+    areaMm2,
+    ohmsPerMeter,
+    resistance,
+    dropV,
+    dropPercent,
+    loadVoltage: voltageV - dropV,
+    powerLossW: currentA * currentA * resistance,
+    roundTrip,
+    targetDropPercent,
+    recommendedAwg,
+  };
+}
+
+export function rfFromDbm(dbm, impedance = 50) {
+  if (!Number.isFinite(dbm) || !Number.isFinite(impedance) || impedance <= 0) return { ok: false, error: 'input' };
+  const mw = Math.pow(10, dbm / 10);
+  const watts = mw / 1000;
+  const vrms = Math.sqrt(watts * impedance);
+  return { ok: true, dbm, mw, watts, dbw: dbm / 10, impedance, vrms, vpp: vrms * 2 * Math.SQRT2 };
+}
+
+function rfMismatch(gamma) {
+  const returnLossDb = gamma === 0 ? Infinity : -20 * Math.log10(gamma);
+  return {
+    ok: true,
+    gamma,
+    swr: gamma >= 1 ? Infinity : (1 + gamma) / (1 - gamma),
+    returnLossDb,
+    reflectedPowerPercent: gamma * gamma * 100,
+    mismatchLossDb: gamma === 0 ? 0 : -10 * Math.log10(1 - gamma * gamma),
+  };
+}
+
+export function rfFromSwr(swr, impedance = 50) {
+  if (!Number.isFinite(swr) || swr < 1 || !Number.isFinite(impedance) || impedance <= 0) return { ok: false, error: 'input' };
+  return { ...rfMismatch((swr - 1) / (swr + 1)), input: 'swr', impedance };
+}
+
+export function rfFromReturnLoss(returnLossDb, impedance = 50) {
+  if (!Number.isFinite(returnLossDb) || returnLossDb <= 0 || !Number.isFinite(impedance) || impedance <= 0) return { ok: false, error: 'input' };
+  return { ...rfMismatch(Math.pow(10, -returnLossDb / 20)), input: 'returnLoss', impedance };
+}
+
 export function frequencyWavelength({ frequencyHz, velocityFactor = 1 }) {
   if (![frequencyHz, velocityFactor].every((value) => Number.isFinite(value)) || frequencyHz <= 0 || velocityFactor <= 0 || velocityFactor > 1) return { ok: false, error: 'input' };
   const c = 299792458;
