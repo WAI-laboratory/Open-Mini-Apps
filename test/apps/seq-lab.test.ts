@@ -73,6 +73,8 @@ describe('Sequence Lab normalization', () => {
   test('reports empty, invalid character position and length cap', () => {
     expect(normalizeSequence('   ')).toEqual({ ok: false, error: 'empty' });
     expect(normalizeSequence('ACGTZ')).toEqual({ ok: false, error: 'invalidChar', char: 'Z', position: 5 });
+    expect(normalizeSequence('>demo\n1 acg t\n2 z\n')).toEqual({ ok: false, error: 'invalidChar', char: 'Z', position: 5 });
+    expect(normalizeSequence('A'.repeat(20000))).toMatchObject({ ok: true, sequence: 'A'.repeat(20000) });
     expect(normalizeSequence('A'.repeat(20001))).toEqual({ ok: false, error: 'tooLong', maxLength: 20000 });
   });
 
@@ -88,6 +90,7 @@ describe('Sequence Lab reverse complement and transcription', () => {
     expect(reverseComplement('ATGC', 'dna')).toBe('GCAT');
     expect(reverseComplement('AUGC', 'rna')).toBe('GCAU');
     expect(reverseComplement('ACGTMRWSYKVHDBN', 'dna')).toBe('NVHDBMRSWYKACGT');
+    expect(reverseComplement('AUR', 'rna')).toBe('YAU');
   });
 
   test('handles forced mixed T/U strands', () => {
@@ -134,6 +137,17 @@ describe('Sequence Lab composition and Tm', () => {
     expect(composition('NNN')).toMatchObject({ gcPercent: null, tm: null, tmMethod: null, ambiguous: 3 });
     expect(composition('A')).toMatchObject({ tm: null, tmMethod: null });
   });
+
+  test('treats U as a canonical base for counts, GC and Tm', () => {
+    expect(composition('AUGC')).toMatchObject({
+      length: 4,
+      counts: { a: 1, c: 1, g: 1, t: 0, u: 1, other: 0 },
+      gcPercent: 50,
+      ambiguous: 0,
+      tm: 12,
+      tmMethod: 'wallace',
+    });
+  });
 });
 
 describe('Sequence Lab localization and manifest', () => {
@@ -163,7 +177,7 @@ describe('Sequence Lab localization and manifest', () => {
 
   test('manifest is localized and uses runtime 1 without network or permissions', () => {
     const manifest = require('../../apps/seq-lab/miniapp.json');
-    expect(manifest.version).toBe('1.0.0');
+    expect(manifest.version).toBe('1.0.1');
     expect(manifest.runtime).toBe(1);
     expect(manifest.permissions).toEqual([]);
     expect(manifest.network).toEqual([]);

@@ -97,8 +97,25 @@ body {
   margin: 14px 0 12px;
 }
 
-.mk-segments button {
+.tab-host .mk-segments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  overflow-x: visible;
+}
+
+.tab-host .mk-segments button {
+  width: 100%;
   min-height: 44px;
+  padding: 6px 10px;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+@media (min-width: 560px) {
+  .tab-host .mk-segments {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .result-card {
@@ -250,8 +267,8 @@ body {
     width: 100%;
   }
 
-  .mk-segments button {
-    padding: 6px 10px;
+  .tab-host .mk-segments button {
+    padding: 6px 8px;
     font-size: 0.85rem;
   }
 }
