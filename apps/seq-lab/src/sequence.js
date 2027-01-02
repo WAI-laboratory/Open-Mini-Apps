@@ -89,3 +89,43 @@ export function reverseComplement(sequence, molecule) {
 export function transcribe(sequence, molecule = 'dna') {
   return molecule === 'rna' ? sequence : sequence.replace(/T/g, 'U');
 }
+
+const CODON_TABLE = {
+  TTT: 'F', TTC: 'F', TTA: 'L', TTG: 'L',
+  CTT: 'L', CTC: 'L', CTA: 'L', CTG: 'L',
+  ATT: 'I', ATC: 'I', ATA: 'I', ATG: 'M',
+  GTT: 'V', GTC: 'V', GTA: 'V', GTG: 'V',
+  TCT: 'S', TCC: 'S', TCA: 'S', TCG: 'S',
+  CCT: 'P', CCC: 'P', CCA: 'P', CCG: 'P',
+  ACT: 'T', ACC: 'T', ACA: 'T', ACG: 'T',
+  GCT: 'A', GCC: 'A', GCA: 'A', GCG: 'A',
+  TAT: 'Y', TAC: 'Y', TAA: '*', TAG: '*',
+  CAT: 'H', CAC: 'H', CAA: 'Q', CAG: 'Q',
+  AAT: 'N', AAC: 'N', AAA: 'K', AAG: 'K',
+  GAT: 'D', GAC: 'D', GAA: 'E', GAG: 'E',
+  TGT: 'C', TGC: 'C', TGA: '*', TGG: 'W',
+  CGT: 'R', CGC: 'R', CGA: 'R', CGG: 'R',
+  AGT: 'S', AGC: 'S', AGA: 'R', AGG: 'R',
+  GGT: 'G', GGC: 'G', GGA: 'G', GGG: 'G',
+};
+
+export function translate(sequence, frame = 1) {
+  const dna = String(sequence ?? '').toUpperCase().replace(/U/g, 'T');
+  const offset = Math.max(0, Number(frame) - 1);
+  let protein = '';
+  let length = 0;
+  let stops = 0;
+
+  for (let index = offset; index + 3 <= dna.length; index += 3) {
+    const codon = dna.slice(index, index + 3);
+    const aminoAcid = CODON_TABLE[codon] ?? 'X';
+    protein += aminoAcid;
+    if (aminoAcid === '*') {
+      stops += 1;
+    } else {
+      length += 1;
+    }
+  }
+
+  return { protein, length, stops };
+}

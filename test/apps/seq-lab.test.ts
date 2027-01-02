@@ -3,6 +3,7 @@ import {
   resolveMolecule,
   reverseComplement,
   transcribe,
+  translate,
 } from '../../apps/seq-lab/src/sequence.js';
 
 describe('Sequence Lab normalization', () => {
@@ -51,5 +52,20 @@ describe('Sequence Lab reverse complement and transcription', () => {
   test('transcribes DNA to RNA and leaves RNA unchanged', () => {
     expect(transcribe('ATGC', 'dna')).toBe('AUGC');
     expect(transcribe('AUGC', 'rna')).toBe('AUGC');
+  });
+});
+
+describe('Sequence Lab translation', () => {
+  test('translates the standard genetic code in three reading frames', () => {
+    expect(translate('ATGGCCTAA')).toEqual({ protein: 'MA*', length: 2, stops: 1 });
+    expect(translate('ATGGCCTAA', 2)).toEqual({ protein: 'WP', length: 2, stops: 0 });
+    expect(translate('ATGGCCTAA', 3)).toEqual({ protein: 'GL', length: 2, stops: 0 });
+  });
+
+  test('handles ambiguous codons, RNA input, stops and short sequences', () => {
+    expect(translate('ATN')).toEqual({ protein: 'X', length: 1, stops: 0 });
+    expect(translate('AUG')).toEqual({ protein: 'M', length: 1, stops: 0 });
+    expect(translate('TAA')).toEqual({ protein: '*', length: 0, stops: 1 });
+    expect(translate('AT')).toEqual({ protein: '', length: 0, stops: 0 });
   });
 });
