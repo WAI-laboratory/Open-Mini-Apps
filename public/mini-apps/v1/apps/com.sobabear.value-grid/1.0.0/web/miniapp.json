@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "com.sobabear.value-grid",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "runtime": 4,
+  "offline": "full",
+  "network": [],
+  "permissions": [
+    "files.export",
+    "media.pick",
+    "media.read"
+  ],
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0",
+    "snapnote-ios": "8.14.2"
+  }
+}

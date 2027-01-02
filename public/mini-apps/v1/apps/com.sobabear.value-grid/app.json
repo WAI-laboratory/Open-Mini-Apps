@@ -1,0 +1,129 @@
+{
+  "id": "com.sobabear.value-grid",
+  "slug": "value-grid",
+  "version": "1.0.0",
+  "name": {
+    "en": "Value & Grid Studio",
+    "ko": "밸류·그리드 스튜디오",
+    "ja": "バリュー＆グリッド スタジオ",
+    "zh-Hans": "明度与网格工作室",
+    "zh-Hant": "明度與格線工作室",
+    "fr": "Valeur & Grille Studio",
+    "es": "Valores y Cuadrícula",
+    "pt-BR": "Estúdio de Valores e Grade",
+    "ru": "Студия тона и сетки",
+    "nl": "Waarde- en rasterstudio",
+    "ar": "استوديو القيم والشبكة"
+  },
+  "subtitle": {
+    "en": "Value study, drawing grid and palette from one photo",
+    "ko": "사진 한 장으로 밸류 스터디, 드로잉 그리드, 팔레트 만들기",
+    "ja": "1枚の写真からバリュースタディ、ドローインググリッド、パレットを作成",
+    "zh-Hans": "用一张照片完成明度练习、绘画网格和调色板",
+    "zh-Hant": "用一張照片完成明度練習、繪畫格線與調色盤",
+    "fr": "Étude de valeurs, grille de dessin et palette à partir d'une photo",
+    "es": "Estudio de valores, cuadrícula de dibujo y paleta a partir de una foto",
+    "pt-BR": "Estudo de valores, grade de desenho e paleta a partir de uma foto",
+    "ru": "Тональный этюд, сетка для рисунка и палитра по одной фотографии",
+    "nl": "Waardenstudie, tekenraster en palet uit één foto",
+    "ar": "دراسة القيم وشبكة الرسم ولوحة الألوان من صورة واحدة"
+  },
+  "description": {
+    "en": "Turn one reference photo into a value study, a drawing grid scaled to your canvas, and a color palette. Load a photo or try the sample: posterize it into 2–8 values, add a grid with A1 labels for the canvas size you are painting, and copy the dominant HEX colors. Everything runs on your device, and the photo is never uploaded or saved.",
+    "ko": "레퍼런스 사진 한 장을 밸류 스터디, 캔버스에 맞춘 드로잉 그리드, 컬러 팔레트로 바꿔 보세요. 사진을 불러오거나 예시 이미지를 사용해 2–8단계 밸류로 포스터라이즈하고, 그리는 캔버스 크기에 맞는 A1 라벨 그리드를 추가하고, 주요 HEX 색상을 복사할 수 있어요. 모든 처리는 기기에서 실행되며 사진은 업로드되거나 저장되지 않습니다.",
+    "ja": "1枚の参考写真から、バリュースタディ、キャンバスに合わせたドローインググリッド、カラーパレットを作成できます。写真を読み込むかサンプルを試して、2〜8段階のバリューにポスタライズし、描くキャンバスのサイズに合わせた A1 ラベルのグリッドを追加し、主要な HEX カラーをコピーしましょう。すべてこのデバイス上で処理され、写真がアップロードまたは保存されることはありません。",
+    "zh-Hans": "把一张参考照片变成明度练习、按画布比例缩放的绘画网格和调色板。加载照片或试用示例：将其简化为 2–8 个明度色阶，为正在绘制的画布尺寸添加带 A1 标签的网格，并复制主要的 HEX 颜色。所有处理都在你的设备上进行，照片绝不上传或保存。",
+    "zh-Hant": "把一張參考照片變成明度練習、依畫布比例縮放的繪畫格線與調色盤。載入照片或試用範例：將其簡化為 2–8 個明度階調，為正在繪製的畫布尺寸加入帶 A1 標籤的格線，並複製主要的 HEX 顏色。所有處理都在你的裝置上進行，照片絕不會上傳或儲存。",
+    "fr": "Transformez une photo de référence en étude de valeurs, en grille de dessin adaptée à votre toile et en palette de couleurs. Chargez une photo ou essayez l'exemple : posterisez-la en 2 à 8 valeurs, ajoutez une grille avec des repères A1 pour la taille de la toile que vous peignez et copiez les couleurs HEX dominantes. Tout fonctionne sur votre appareil, et la photo n'est jamais envoyée ni enregistrée.",
+    "es": "Convierte una foto de referencia en un estudio de valores, una cuadrícula de dibujo ajustada a tu lienzo y una paleta de colores. Carga una foto o prueba el ejemplo: posterízala en 2–8 valores, añade una cuadrícula con etiquetas A1 para el tamaño del lienzo que estás pintando y copia los colores HEX dominantes. Todo se ejecuta en tu dispositivo y la foto nunca se sube ni se guarda.",
+    "pt-BR": "Transforme uma foto de referência em um estudo de valores, uma grade de desenho ajustada à sua tela e uma paleta de cores. Carregue uma foto ou teste o exemplo: posterize-a em 2–8 valores, adicione uma grade com rótulos A1 para o tamanho da tela que você está pintando e copie as cores HEX dominantes. Tudo roda no seu dispositivo, e a foto nunca é enviada nem salva.",
+    "ru": "Превратите одну фотографию-референс в тональный этюд, сетку для рисунка под размер вашего холста и палитру цветов. Загрузите фото или попробуйте образец: постеризуйте его в 2–8 тонов, добавьте сетку с метками A1 под размер холста, который вы рисуете, и скопируйте основные цвета HEX. Всё обрабатывается на вашем устройстве, а фото никогда не загружается и не сохраняется.",
+    "nl": "Zet één referentiefoto om in een waardenstudie, een tekenraster op maat van je doek en een kleurenpalet. Laad een foto of probeer het voorbeeld: posteriseer hem in 2–8 waarden, voeg een raster met A1-labels toe voor de grootte van het doek waarop je schildert en kopieer de dominante HEX-kleuren. Alles draait op je apparaat en de foto wordt nooit geüpload of opgeslagen.",
+    "ar": "حوّل صورة مرجعية واحدة إلى دراسة قيم وشبكة رسم بمقياس لوحتك ولوحة ألوان. حمّل صورة أو جرّب النموذج: بسّطها إلى 2–8 قيم، وأضف شبكة بعلامات A1 بحسب حجم اللوحة التي ترسمها، وانسخ ألوان HEX الأساسية. يعمل كل شيء على جهازك، ولا تُرفع الصورة أو تُحفظ أبدًا."
+  },
+  "releaseNotes": {
+    "en": "First release: value study, canvas-scaled drawing grid and palette from one photo.",
+    "ko": "첫 출시: 사진 한 장으로 밸류 스터디, 캔버스에 맞춘 드로잉 그리드, 팔레트를 만듭니다.",
+    "ja": "初回リリース：1枚の写真からバリュースタディ、キャンバスに合わせたドローインググリッド、パレットを作成。",
+    "zh-Hans": "首个版本：用一张照片完成明度练习、按画布缩放的绘画网格和调色板。",
+    "zh-Hant": "首個版本：用一張照片完成明度練習、依畫布縮放的繪畫格線與調色盤。",
+    "fr": "Première version : étude de valeurs, grille de dessin adaptée à la toile et palette à partir d'une photo.",
+    "es": "Primera versión: estudio de valores, cuadrícula de dibujo ajustada al lienzo y paleta a partir de una foto.",
+    "pt-BR": "Primeira versão: estudo de valores, grade de desenho ajustada à tela e paleta a partir de uma foto.",
+    "ru": "Первый выпуск: тональный этюд, сетка под размер холста и палитра по одной фотографии.",
+    "nl": "Eerste release: waardenstudie, tekenraster op maat van je doek en palet uit één foto.",
+    "ar": "الإصدار الأول: دراسة قيم وشبكة رسم بمقياس اللوحة ولوحة ألوان من صورة واحدة."
+  },
+  "category": "utilities",
+  "tags": [
+    "value study",
+    "notan",
+    "grid",
+    "drawing",
+    "painting",
+    "illustrator",
+    "palette",
+    "art",
+    "밸류",
+    "그리드",
+    "드로잉",
+    "팔레트",
+    "미술"
+  ],
+  "icon": {
+    "symbol": "square.grid.2x2",
+    "tint": "#9A4A1E",
+    "url": "apps/com.sobabear.value-grid/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.value-grid/1.0.0/screenshots/1-values-light.webp",
+    "apps/com.sobabear.value-grid/1.0.0/screenshots/2-grid-dark.webp",
+    "apps/com.sobabear.value-grid/1.0.0/screenshots/3-palette-light.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 4,
+  "minimumHostVersion": "8.14.2",
+  "hostVersions": {
+    "openminiapp-android": "1.3.0",
+    "snapnote-ios": "8.14.2"
+  },
+  "hosts": [
+    "snapnote-ios",
+    "openminiapp-android"
+  ],
+  "network": [],
+  "permissions": [
+    "files.export",
+    "media.pick",
+    "media.read"
+  ],
+  "canonicalUrl": "https://sobabear.com/mini-apps/value-grid",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "The photo you choose is processed on your device and is never uploaded or saved. Only your settings stay on this device.",
+      "ko": "선택한 사진은 기기에서 처리되며 업로드되거나 저장되지 않습니다. 설정만 이 기기에 남습니다.",
+      "ja": "選択した写真はこのデバイス上で処理され、アップロードや保存はされません。このデバイスに残るのは設定のみです。",
+      "zh-Hans": "你选择的照片在你的设备上处理，绝不上传或保存。只有你的设置会保留在此设备上。",
+      "zh-Hant": "你選擇的照片在你的裝置上處理，絕不會上傳或儲存。只有你的設定會保留在此裝置上。",
+      "fr": "La photo que vous choisissez est traitée sur votre appareil et n'est jamais envoyée ni enregistrée. Seuls vos réglages restent sur cet appareil.",
+      "es": "La foto que eliges se procesa en tu dispositivo y nunca se sube ni se guarda. Solo tus ajustes permanecen en este dispositivo.",
+      "pt-BR": "A foto que você escolhe é processada no seu dispositivo e nunca é enviada nem salva. Apenas suas configurações ficam neste dispositivo.",
+      "ru": "Выбранное фото обрабатывается на вашем устройстве и никогда не загружается и не сохраняется. На устройстве остаются только ваши настройки.",
+      "nl": "De foto die je kiest wordt op je apparaat verwerkt en nooit geüpload of opgeslagen. Alleen je instellingen blijven op dit apparaat.",
+      "ar": "تُعالَج الصورة التي تختارها على جهازك ولا تُرفع أو تُحفظ أبدًا. تبقى إعداداتك فقط على هذا الجهاز."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2027-01-02T03:15:21.415Z",
+  "package": {
+    "url": "apps/com.sobabear.value-grid/1.0.0/package.zip",
+    "size": 35769,
+    "sha256": "42af60ad58041050d17a1ca534a2050a8e6ce66d8eed5461c8772681b4e68bdf",
+    "unpackedSize": 114732,
+    "files": 14
+  },
+  "webUrl": "apps/com.sobabear.value-grid/1.0.0/web/index.html"
+}

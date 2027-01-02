@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Value & Grid Studio">
+  <rect width="120" height="120" rx="27" fill="#9A4A1E"/>
+  <rect x="23" y="23" width="34" height="34" rx="6" fill="#2B1A13"/>
+  <rect x="63" y="23" width="34" height="34" rx="6" fill="#FBEFE3"/>
+  <rect x="23" y="63" width="34" height="34" rx="6" fill="#6B3C28"/>
+  <rect x="63" y="63" width="34" height="34" rx="6" fill="#E0A67E"/>
+</svg>

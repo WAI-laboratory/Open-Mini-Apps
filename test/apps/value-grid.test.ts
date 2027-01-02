@@ -200,5 +200,5 @@ test('manifest localizes every store field in all 11 locales', () => {
   expect(manifest.ageRating).toBe('4+');
   expect(manifest.icon).toEqual({ symbol: 'square.grid.2x2', tint: '#9A4A1E' });
   expect(manifest.privacy.collectsData).toBe(false);
-  expect(manifest.status).toBe('draft');
+  expect(manifest.status).toBe('published');
 });
