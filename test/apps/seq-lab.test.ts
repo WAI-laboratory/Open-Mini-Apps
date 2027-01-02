@@ -6,6 +6,51 @@ import {
   translate,
   composition,
 } from '../../apps/seq-lab/src/sequence.js';
+import { STRINGS } from '../../apps/seq-lab/src/strings.js';
+
+const LOCALES = ['en', 'ko', 'ja', 'zh-Hans', 'zh-Hant', 'fr', 'es', 'pt-BR', 'ru', 'nl', 'ar'];
+const REQUIRED_KEYS = [
+  'title',
+  'subtitle',
+  'sequenceLabel',
+  'placeholder',
+  'molecule',
+  'modeAuto',
+  'modeDna',
+  'modeRna',
+  'example',
+  'emptyHint',
+  'invalidChar',
+  'tooLong',
+  'mixedWarning',
+  'alreadyRna',
+  'copy',
+  'copied',
+  'copyFailed',
+  'tabRevcomp',
+  'tabTranscribe',
+  'tabTranslate',
+  'tabComposition',
+  'revcompNote',
+  'transcribeNote',
+  'translateNote',
+  'frame',
+  'proteinLength',
+  'stopCount',
+  'noProtein',
+  'compositionLength',
+  'gcContent',
+  'gcExcludesAmbiguous',
+  'baseA',
+  'baseC',
+  'baseG',
+  'baseT',
+  'baseU',
+  'baseOther',
+  'tmEstimate',
+  'tmNote',
+  'privacy',
+];
 
 describe('Sequence Lab normalization', () => {
   test('normalizes FASTA, whitespace, digits and lowercase', () => {
@@ -88,5 +133,46 @@ describe('Sequence Lab composition and Tm', () => {
     expect(composition('ARR')).toMatchObject({ gcPercent: 0, ambiguous: 2, tm: null, tmMethod: null });
     expect(composition('NNN')).toMatchObject({ gcPercent: null, tm: null, tmMethod: null, ambiguous: 3 });
     expect(composition('A')).toMatchObject({ tm: null, tmMethod: null });
+  });
+});
+
+describe('Sequence Lab localization and manifest', () => {
+  test('has every string in all supported locales with matching placeholders', () => {
+    const tables = STRINGS as Record<string, Record<string, string>>;
+    expect(Object.keys(tables)).toEqual(LOCALES);
+    const en = tables.en;
+    const keys = Object.keys(en).sort();
+    const vars = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
+    for (const code of LOCALES) {
+      expect(Object.keys(tables[code]).sort()).toEqual(keys);
+      for (const key of keys) {
+        expect(tables[code][key].trim().length).toBeGreaterThan(0);
+        expect(vars(tables[code][key])).toEqual(vars(en[key]));
+      }
+    }
+  });
+
+  test('includes all required UI keys in English and Korean', () => {
+    const tables = STRINGS as Record<string, Record<string, string>>;
+    for (const code of ['en', 'ko']) {
+      for (const key of REQUIRED_KEYS) {
+        expect(tables[code][key]?.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('manifest is localized and uses runtime 1 without network or permissions', () => {
+    const manifest = require('../../apps/seq-lab/miniapp.json');
+    expect(manifest.version).toBe('1.0.0');
+    expect(manifest.runtime).toBe(1);
+    expect(manifest.permissions).toEqual([]);
+    expect(manifest.network).toEqual([]);
+    expect(manifest.offline).toBe('full');
+    for (const field of ['name', 'subtitle', 'description', 'releaseNotes']) {
+      expect(Object.keys(manifest[field]).sort()).toEqual([...LOCALES].sort());
+      for (const code of LOCALES) expect(manifest[field][code].trim().length).toBeGreaterThan(0);
+    }
+    expect(Object.keys(manifest.privacy.summary).sort()).toEqual([...LOCALES].sort());
+    for (const code of LOCALES) expect(manifest.privacy.summary[code].trim().length).toBeGreaterThan(0);
   });
 });
