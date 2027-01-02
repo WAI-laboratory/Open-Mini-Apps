@@ -1,0 +1,122 @@
+{
+  "id": "com.sobabear.countfit",
+  "slug": "count-fit",
+  "version": "1.0.0",
+  "name": {
+    "en": "Count & Fit",
+    "ko": "글자수 맞춤",
+    "ja": "文字数フィット",
+    "zh-Hans": "字数适配",
+    "zh-Hant": "字數適配",
+    "fr": "Compter et ajuster",
+    "es": "Contar y ajustar",
+    "pt-BR": "Contar e ajustar",
+    "ru": "Счётчик и лимиты",
+    "nl": "Tellen en passen",
+    "ar": "العد والملاءمة"
+  },
+  "subtitle": {
+    "en": "Check platform limits, manuscript counts and reading time—offline.",
+    "ko": "플랫폼 한도, 원고지 분량, 읽는 시간을 오프라인에서 확인하세요.",
+    "ja": "配信先の上限、原稿用紙、読む時間をオフラインで確認します。",
+    "zh-Hans": "离线检查平台上限、稿纸页数与阅读时间。",
+    "zh-Hant": "離線檢查平台上限、稿紙頁數與閱讀時間。",
+    "fr": "Vérifiez les limites des plateformes, les pages manuscrites et le temps de lecture, hors ligne.",
+    "es": "Revisa sin conexión los límites de plataformas, páginas de manuscrito y tiempo de lectura.",
+    "pt-BR": "Confira offline limites de plataformas, páginas de manuscrito e tempo de leitura.",
+    "ru": "Проверяйте офлайн лимиты платформ, страницы рукописи и время чтения.",
+    "nl": "Controleer offline platformlimieten, manuscriptpagina's en leestijd.",
+    "ar": "افحص دون اتصال حدود المنصات وصفحات المخطوطة ووقت القراءة."
+  },
+  "description": {
+    "en": "For writers and creators posting to X, Instagram, YouTube, blogs or newsletters: check your text against platform limits, X weighted length, SEO title and description caps, Korean NEIS bytes, 200- or 400-character manuscript paper, and manuscript pages. See characters with and without spaces, Latin words, CJK characters, and estimated reading and speaking times. Works fully offline and never saves or sends your text.",
+    "ko": "X·Instagram·YouTube·블로그·뉴스레터에 글을 올리는 작가와 크리에이터를 위한 도구입니다. 플랫폼별 글자수 한도, X 가중 길이, SEO 제목·설명 한도, 한국 NEIS 바이트, 200자·400자 원고지 매수, 영문 원고지 페이지를 확인하세요. 공백 포함·제외 글자 수, 라틴 단어, CJK 문자, 읽기·말하기 예상 시간을 보여 줍니다. 완전히 오프라인으로 동작하고 텍스트를 저장하거나 보내지 않습니다.",
+    "ja": "X・Instagram・YouTube・ブログ・ニュースレターに投稿する作家やクリエイター向けのツールです。配信先の文字数上限、X の加重文字数、SEO タイトルと説明の上限、韓国 NEIS バイト、200字・400字詰め原稿用紙、英文原稿ページを確認します。空白あり・なしの文字数、ラテン単語、CJK 文字、読む・話す推定時間を示します。完全にオフラインで動作し、テキストを保存も送信もしません。",
+    "zh-Hans": "面向在 X、Instagram、YouTube、博客或新闻通讯发文的作家和创作者。对照平台字数上限、X 加权长度、SEO 标题与描述上限、韩国 NEIS 字节、200 或 400 字稿纸以及英文稿纸页数检查文本。查看含空格与不含空格的字符数、拉丁词数、CJK 字符数以及预计阅读和朗读时间。完全离线工作，不保存也不发送你的文本。",
+    "zh-Hant": "適合在 X、Instagram、YouTube、部落格或電子報發文的作家與創作者。對照平台字數上限、X 加權長度、SEO 標題與描述上限、韓國 NEIS 位元組、200 或 400 字稿紙以及英文稿紙頁數檢查文字。查看含空格與不含空格的字符數、拉丁詞數、CJK 字元數以及預計閱讀與朗讀時間。完全離線運作，不儲存也不傳送你的文字。",
+    "fr": "Pour les auteurs et créateurs qui publient sur X, Instagram, YouTube, des blogs ou des newsletters : vérifiez votre texte par rapport aux limites des plateformes, à la longueur pondérée X, aux limites de titre et description SEO, aux octets NEIS coréens, aux feuilles manuscrites de 200 ou 400 caractères et aux pages manuscrites. Voyez les caractères avec et sans espaces, les mots latins, les caractères CJK et les temps estimés de lecture et de parole. Fonctionne entièrement hors ligne et n'enregistre ni n'envoie votre texte.",
+    "es": "Para autores y creadores que publican en X, Instagram, YouTube, blogs o boletines: compara tu texto con los límites de plataformas, la longitud ponderada de X, los límites de título y descripción SEO, los bytes NEIS coreanos, el papel manuscrito de 200 o 400 caracteres y las páginas de manuscrito. Consulta caracteres con y sin espacios, palabras latinas, caracteres CJK y tiempos estimados de lectura y habla. Funciona completamente sin conexión y nunca guarda ni envía tu texto.",
+    "pt-BR": "Para autores e criadores que publicam no X, Instagram, YouTube, blogs ou newsletters: confira seu texto em relação aos limites das plataformas, ao comprimento ponderado do X, aos limites de título e descrição SEO, aos bytes NEIS coreanos, às folhas manuscritas de 200 ou 400 caracteres e às páginas de manuscrito. Veja caracteres com e sem espaços, palavras latinas, caracteres CJK e tempos estimados de leitura e fala. Funciona totalmente offline e nunca salva nem envia seu texto.",
+    "ru": "Для авторов и креаторов, публикующих тексты в X, Instagram, YouTube, блогах и рассылках: проверьте текст на соответствие лимитам платформ, взвешенной длине X, ограничениям SEO-заголовка и описания, корейским байтам NEIS, рукописным листам на 200 или 400 знаков и страницам рукописи. Смотрите символы с пробелами и без, латинские слова, символы CJK и примерное время чтения и речи. Работает полностью офлайн и никогда не сохраняет и не отправляет текст.",
+    "nl": "Voor auteurs en makers die publiceren op X, Instagram, YouTube, blogs of nieuwsbrieven: controleer je tekst tegen platformlimieten, X-gewogen lengte, SEO-titel- en beschrijvingslimieten, Koreaanse NEIS-bytes, manuscriptpapier van 200 of 400 tekens en manuscriptpagina's. Bekijk tekens met en zonder spaties, Latijnse woorden, CJK-tekens en geschatte lees- en spreektijden. Werkt volledig offline en slaat je tekst nooit op en verstuurt die nooit.",
+    "ar": "للكتاب والمبدعين الذين ينشرون على X وInstagram وYouTube والمدونات والنشرات البريدية: افحص نصك مقابل حدود المنصات وطول X الموزون وحدود عنوان ووصف SEO وبايتات NEIS الكورية وورق المخطوطة 200 أو 400 حرف وصفحات المخطوطة. اطّلع على الأحرف مع المسافات وبدونها والكلمات اللاتينية وأحرف CJK وأوقات القراءة والتحدث التقديرية. يعمل دون اتصال بالكامل ولا يحفظ نصك أو يرسله أبدًا."
+  },
+  "releaseNotes": {
+    "en": "First release: offline platform limits, X weighted length, SEO caps, Korean NEIS bytes, manuscript paper counts, and CJK-aware reading and speaking time estimates.",
+    "ko": "첫 출시: 플랫폼별 글자수 한도, X 가중 길이, SEO 한도, 한국 NEIS 바이트, 원고지 매수, CJK를 반영한 읽기·말하기 시간 추정을 오프라인에서 확인합니다.",
+    "ja": "初回リリース：配信先の文字数上限、X の加重文字数、SEO 上限、韓国 NEIS バイト、原稿用紙、CJK を考慮した読む・話す時間の推定をオフラインで確認できます。",
+    "zh-Hans": "首次发布：离线检查平台字数上限、X 加权长度、SEO 上限、韩国 NEIS 字节、稿纸页数，以及考虑 CJK 的阅读和朗读时间估算。",
+    "zh-Hant": "首次發佈：離線檢查平台字數上限、X 加權長度、SEO 上限、韓國 NEIS 位元組、稿紙頁數，以及考量 CJK 的閱讀與朗讀時間估算。",
+    "fr": "Première version : limites des plateformes, longueur pondérée X, limites SEO, octets NEIS coréens, feuilles manuscrites et estimations de lecture et de parole tenant compte des caractères CJK, hors ligne.",
+    "es": "Primera versión: límites de plataformas, longitud ponderada de X, límites SEO, bytes NEIS coreanos, papel manuscrito y estimaciones de lectura y habla con soporte CJK, sin conexión.",
+    "pt-BR": "Primeira versão: limites das plataformas, comprimento ponderado do X, limites SEO, bytes NEIS coreanos, folhas manuscritas e estimativas de leitura e fala com suporte a CJK, offline.",
+    "ru": "Первый выпуск: лимиты платформ, взвешенная длина X, ограничения SEO, корейские байты NEIS, рукописные листы и оценка времени чтения и речи с учётом CJK — офлайн.",
+    "nl": "Eerste versie: platformlimieten, X-gewogen lengte, SEO-limieten, Koreaanse NEIS-bytes, manuscriptpapier en CJK-bewuste schattingen van lees- en spreektijd, offline.",
+    "ar": "الإصدار الأول: حدود المنصات وطول X الموزون وحدود SEO وبايتات NEIS الكورية وورق المخطوطة وتقديرات وقت القراءة والتحدث مع مراعاة CJK، دون اتصال."
+  },
+  "category": "productivity",
+  "tags": [
+    "character count",
+    "word count",
+    "text counter",
+    "twitter",
+    "x",
+    "seo",
+    "manuscript",
+    "neis",
+    "reading time",
+    "cjk",
+    "글자수",
+    "글자수 세기",
+    "원고지",
+    "바이트",
+    "네이스",
+    "자소서",
+    "가독성"
+  ],
+  "icon": {
+    "symbol": "textformat.size",
+    "tint": "#1D4ED8",
+    "url": "apps/com.sobabear.countfit/1.0.0/web/icon.svg"
+  },
+  "screenshots": [
+    "apps/com.sobabear.countfit/1.0.0/screenshots/1-sample-light.webp",
+    "apps/com.sobabear.countfit/1.0.0/screenshots/2-target-dark.webp",
+    "apps/com.sobabear.countfit/1.0.0/screenshots/3-korean-light.webp",
+    "apps/com.sobabear.countfit/1.0.0/screenshots/4-custom-dark.webp"
+  ],
+  "executionMode": "packaged-web",
+  "offline": "full",
+  "runtime": 1,
+  "minimumHostVersion": "8.14.0",
+  "network": [],
+  "permissions": [],
+  "canonicalUrl": "https://sobabear.com/mini-apps/count-fit",
+  "ageRating": "4+",
+  "privacy": {
+    "collectsData": false,
+    "summary": {
+      "en": "Your text is processed on this device and is not saved or sent.",
+      "ko": "텍스트는 이 기기에서만 처리하고 저장하거나 보내지 않아요.",
+      "ja": "テキストはこの端末だけで処理され、保存も送信もされません。",
+      "zh-Hans": "文本仅在此设备上处理，不会保存或发送。",
+      "zh-Hant": "文字只在此裝置上處理，不會儲存或傳送。",
+      "fr": "Votre texte est traité sur cet appareil, sans être enregistré ni envoyé.",
+      "es": "El texto se procesa en este dispositivo y no se guarda ni se envía.",
+      "pt-BR": "O texto é processado neste dispositivo e não é salvo nem enviado.",
+      "ru": "Текст обрабатывается на этом устройстве и не сохраняется и не отправляется.",
+      "nl": "Je tekst wordt op dit apparaat verwerkt en niet opgeslagen of verzonden.",
+      "ar": "تتم معالجة النص على هذا الجهاز فقط ولا يُحفظ أو يُرسل."
+    }
+  },
+  "status": "published",
+  "publishedAt": "2027-01-02T05:30:03.701Z",
+  "package": {
+    "url": "apps/com.sobabear.countfit/1.0.0/package.zip",
+    "size": 25024,
+    "sha256": "5e658273852d2af6c11821f879f575e9a83929791a51070024d8e01b48e4d138",
+    "unpackedSize": 72326,
+    "files": 10
+  },
+  "webUrl": "apps/com.sobabear.countfit/1.0.0/web/index.html"
+}

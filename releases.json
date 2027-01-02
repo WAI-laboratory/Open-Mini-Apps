@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 78,
-    "contentSha256": "1b534f02042033ffbf84bf45bee600e12d85ae57c3af03e8e4dd01221cc691f3"
+    "sequence": 79,
+    "contentSha256": "9fd69b34dd56c8cb992bfe6c6c2757bce4369df36b36de2309d5d41679d0009c"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11649,6 +11649,65 @@
             "strings.js": "fa843ef06a3b6b18728d16961131fcbdd9bbd3a6b07269eb506d1cc8e0f32f12"
           },
           "icon": "apps/com.sobabear.proselint/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.countfit": {
+      "slug": "count-fit",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T05:30:03.701Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.countfit",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: offline platform limits, X weighted length, SEO caps, Korean NEIS bytes, manuscript paper counts, and CJK-aware reading and speaking time estimates.",
+            "ko": "첫 출시: 플랫폼별 글자수 한도, X 가중 길이, SEO 한도, 한국 NEIS 바이트, 원고지 매수, CJK를 반영한 읽기·말하기 시간 추정을 오프라인에서 확인합니다.",
+            "ja": "初回リリース：配信先の文字数上限、X の加重文字数、SEO 上限、韓国 NEIS バイト、原稿用紙、CJK を考慮した読む・話す時間の推定をオフラインで確認できます。",
+            "zh-Hans": "首次发布：离线检查平台字数上限、X 加权长度、SEO 上限、韩国 NEIS 字节、稿纸页数，以及考虑 CJK 的阅读和朗读时间估算。",
+            "zh-Hant": "首次發佈：離線檢查平台字數上限、X 加權長度、SEO 上限、韓國 NEIS 位元組、稿紙頁數，以及考量 CJK 的閱讀與朗讀時間估算。",
+            "fr": "Première version : limites des plateformes, longueur pondérée X, limites SEO, octets NEIS coréens, feuilles manuscrites et estimations de lecture et de parole tenant compte des caractères CJK, hors ligne.",
+            "es": "Primera versión: límites de plataformas, longitud ponderada de X, límites SEO, bytes NEIS coreanos, papel manuscrito y estimaciones de lectura y habla con soporte CJK, sin conexión.",
+            "pt-BR": "Primeira versão: limites das plataformas, comprimento ponderado do X, limites SEO, bytes NEIS coreanos, folhas manuscritas e estimativas de leitura e fala com suporte a CJK, offline.",
+            "ru": "Первый выпуск: лимиты платформ, взвешенная длина X, ограничения SEO, корейские байты NEIS, рукописные листы и оценка времени чтения и речи с учётом CJK — офлайн.",
+            "nl": "Eerste versie: platformlimieten, X-gewogen lengte, SEO-limieten, Koreaanse NEIS-bytes, manuscriptpapier en CJK-bewuste schattingen van lees- en spreektijd, offline.",
+            "ar": "الإصدار الأول: حدود المنصات وطول X الموزون وحدود SEO وبايتات NEIS الكورية وورق المخطوطة وتقديرات وقت القراءة والتحدث مع مراعاة CJK، دون اتصال."
+          },
+          "screenshots": [
+            "apps/com.sobabear.countfit/1.0.0/screenshots/1-sample-light.webp",
+            "apps/com.sobabear.countfit/1.0.0/screenshots/2-target-dark.webp",
+            "apps/com.sobabear.countfit/1.0.0/screenshots/3-korean-light.webp",
+            "apps/com.sobabear.countfit/1.0.0/screenshots/4-custom-dark.webp"
+          ],
+          "package": {
+            "size": 25024,
+            "sha256": "5e658273852d2af6c11821f879f575e9a83929791a51070024d8e01b48e4d138",
+            "unpackedSize": 72326,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "ea5a48b2e59153e5430986a0629ee946daae8a8ec1aabc35196a7998fccc52ba",
+            "app.js": "1246ab041e698b1f0f98b97a479416dac042adaa2a4366d585b80478634ba8dc",
+            "count.js": "5f755e9f2f3d59fdf7bec1affe489b5b59ca76b713efa867680a87cab90eac9e",
+            "icon.svg": "f98641aac55a8a9992372554291c679e68fa480cc722f29633fd4434fd0d23ee",
+            "index.html": "f37ad11bbaba094264eefb29bebfdbe9ba1b64021581f7aa50426a0415ce1880",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "8e645a33fe87fd7a1a7fb8e608d097caa2dbf9e5402f9af887c9c76ebe47b0ad",
+            "strings.js": "cbcf144a7c09f4091e9353984ce83936ea85d61e59565393fd4a95fd482a86af"
+          },
+          "icon": "apps/com.sobabear.countfit/1.0.0/web/icon.svg"
         }
       ]
     }
