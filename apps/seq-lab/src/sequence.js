@@ -129,3 +129,41 @@ export function translate(sequence, frame = 1) {
 
   return { protein, length, stops };
 }
+
+export function composition(sequence) {
+  const bases = String(sequence ?? '').toUpperCase();
+  const counts = { a: 0, c: 0, g: 0, t: 0, u: 0, other: 0 };
+
+  for (const base of bases) {
+    if (base === 'A') counts.a += 1;
+    else if (base === 'C') counts.c += 1;
+    else if (base === 'G') counts.g += 1;
+    else if (base === 'T') counts.t += 1;
+    else if (base === 'U') counts.u += 1;
+    else counts.other += 1;
+  }
+
+  const length = bases.length;
+  const percents = {};
+  for (const key of Object.keys(counts)) {
+    percents[key] = length === 0 ? 0 : (counts[key] / length) * 100;
+  }
+
+  const canonical = counts.a + counts.c + counts.g + counts.t + counts.u;
+  const gcPercent = canonical === 0 ? null : ((counts.g + counts.c) / canonical) * 100;
+  const ambiguous = counts.other;
+
+  let tm = null;
+  let tmMethod = null;
+  if (ambiguous === 0 && length >= 2) {
+    if (length <= 13) {
+      tm = 2 * (counts.a + counts.t + counts.u) + 4 * (counts.g + counts.c);
+      tmMethod = 'wallace';
+    } else {
+      tm = 64.9 + (41 * (counts.g + counts.c - 16.4)) / length;
+      tmMethod = 'long';
+    }
+  }
+
+  return { length, counts, percents, gcPercent, ambiguous, tm, tmMethod };
+}

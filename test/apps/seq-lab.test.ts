@@ -4,6 +4,7 @@ import {
   reverseComplement,
   transcribe,
   translate,
+  composition,
 } from '../../apps/seq-lab/src/sequence.js';
 
 describe('Sequence Lab normalization', () => {
@@ -67,5 +68,25 @@ describe('Sequence Lab translation', () => {
     expect(translate('AUG')).toEqual({ protein: 'M', length: 1, stops: 0 });
     expect(translate('TAA')).toEqual({ protein: '*', length: 0, stops: 1 });
     expect(translate('AT')).toEqual({ protein: '', length: 0, stops: 0 });
+  });
+});
+
+describe('Sequence Lab composition and Tm', () => {
+  test('counts bases, percentages and Tm for short sequences', () => {
+    const four = composition('ATGC');
+    expect(four).toMatchObject({ length: 4, gcPercent: 50, ambiguous: 0, tm: 12, tmMethod: 'wallace' });
+    expect(four.counts).toEqual({ a: 1, c: 1, g: 1, t: 1, u: 0, other: 0 });
+    expect(four.percents).toEqual({ a: 25, c: 25, g: 25, t: 25, u: 0, other: 0 });
+  });
+
+  test('uses the long Tm formula for sequences of 14 or more bases', () => {
+    expect(composition('GGGCCCTTTTAAAA').tm).toBeCloseTo(34.4428571, 5);
+    expect(composition('GGGCCCTTTTAAAA').tmMethod).toBe('long');
+  });
+
+  test('excludes ambiguous bases from GC and suppresses Tm', () => {
+    expect(composition('ARR')).toMatchObject({ gcPercent: 0, ambiguous: 2, tm: null, tmMethod: null });
+    expect(composition('NNN')).toMatchObject({ gcPercent: null, tm: null, tmMethod: null, ambiguous: 3 });
+    expect(composition('A')).toMatchObject({ tm: null, tmMethod: null });
   });
 });
