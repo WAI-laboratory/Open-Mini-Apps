@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Subtitle Fix">
+  <rect width="120" height="120" rx="27" fill="#0f766e"/>
+  <path d="M32 27h56a11 11 0 0 1 11 11v27a11 11 0 0 1-11 11H59L44 88V76H32a11 11 0 0 1-11-11V38a11 11 0 0 1 11-11z" fill="#fff"/>
+  <rect x="38" y="40" width="44" height="7" rx="3.5" fill="#0f766e"/>
+  <rect x="38" y="53" width="30" height="7" rx="3.5" fill="#0f766e" opacity="0.55"/>
+  <circle cx="84" cy="85" r="16" fill="#0f766e" stroke="#fff" stroke-width="4"/>
+  <path d="M76.5 85.5l5.3 5.3 10-10.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

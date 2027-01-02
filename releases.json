@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalog": {
-    "sequence": 76,
-    "contentSha256": "fd2702faa77610ca5668cb649b7087d158fe4e6f9494388cdd449bd787fdee1f"
+    "sequence": 77,
+    "contentSha256": "79a80c1e19d24a60cc28772acb90dc52726c54dda2aee923b3c00fa5ca5aa76d"
   },
   "apps": {
     "com.sobabear.countdowns": {
@@ -11531,6 +11531,65 @@
             "values.js": "9b41575e34055e1b49e44a2fcdcc506d14f844d9baa25502a761158a419ce982"
           },
           "icon": "apps/com.sobabear.value-grid/1.0.0/web/icon.svg"
+        }
+      ]
+    },
+    "com.sobabear.subtitlefix": {
+      "slug": "subtitle-fix",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2027-01-02T05:06:03.808Z",
+          "executionMode": "packaged-web",
+          "manifest": {
+            "schemaVersion": 1,
+            "id": "com.sobabear.subtitlefix",
+            "version": "1.0.0",
+            "entry": "index.html",
+            "runtime": 1,
+            "offline": "full",
+            "network": [],
+            "permissions": [],
+            "minimumHostVersion": "8.14.0"
+          },
+          "releaseNotes": {
+            "en": "First release: offline checks for SRT and WebVTT timing, reading speed, line length, overlaps and markup, with one-tap fixes, undo and copy or download.",
+            "ko": "첫 출시: SRT·WebVTT 자막의 타이밍, 읽기 속도, 줄 길이, 겹침, 태그를 오프라인에서 검사하고 한 번에 고치기, 되돌리기, 복사·다운로드를 지원합니다.",
+            "ja": "初回リリース：SRT・WebVTT字幕のタイミング、読む速さ、行の長さ、重なり、タグをオフラインでチェックし、一括修正、元に戻す、コピー・ダウンロードに対応。",
+            "zh-Hans": "首次发布：离线检查 SRT 和 WebVTT 字幕的时间、阅读速度、行长、重叠和标记，支持一键修复、撤销以及复制或下载。",
+            "zh-Hant": "首次發佈：離線檢查 SRT 和 WebVTT 字幕的時間、閱讀速度、行長、重疊與標記，支援一鍵修正、復原以及複製或下載。",
+            "fr": "Première version : vérification hors ligne du timing, de la vitesse de lecture, de la longueur des lignes, des chevauchements et du balisage des sous-titres SRT et WebVTT, avec corrections en un geste, annulation et copie ou téléchargement.",
+            "es": "Primera versión: revisión sin conexión de tiempos, velocidad de lectura, largo de línea, solapamientos y marcado en subtítulos SRT y WebVTT, con corrección en un toque, deshacer y copiar o descargar.",
+            "pt-BR": "Primeira versão: verificação offline de tempos, velocidade de leitura, comprimento das linhas, sobreposições e marcação em legendas SRT e WebVTT, com correção com um toque, desfazer e copiar ou baixar.",
+            "ru": "Первый выпуск: офлайн-проверка тайминга, скорости чтения, длины строк, перекрытий и разметки субтитров SRT и WebVTT, исправление одним касанием, отмена и копирование или скачивание.",
+            "nl": "Eerste versie: offline controle van timing, leessnelheid, regellengte, overlappingen en opmaak in SRT- en WebVTT-ondertitels, met repareren in één tik, ongedaan maken en kopiëren of downloaden.",
+            "ar": "الإصدار الأول: فحص دون اتصال للتوقيت وسرعة القراءة وطول السطر والتداخل والوسوم في ترجمات SRT وWebVTT، مع الإصلاح بلمسة واحدة والتراجع والنسخ أو التنزيل."
+          },
+          "screenshots": [
+            "apps/com.sobabear.subtitlefix/1.0.0/screenshots/1-sample-light.webp",
+            "apps/com.sobabear.subtitlefix/1.0.0/screenshots/2-issues-dark.webp",
+            "apps/com.sobabear.subtitlefix/1.0.0/screenshots/3-errors-korean-light.webp",
+            "apps/com.sobabear.subtitlefix/1.0.0/screenshots/4-fixed-dark.webp"
+          ],
+          "package": {
+            "size": 31795,
+            "sha256": "71e71785c237c9e03e90eae9094940b596492dcfa3bdb28b27248476a37ec891",
+            "unpackedSize": 96744,
+            "files": 10
+          },
+          "fileHashes": {
+            "app.css": "57a27689b050dfead7acc3d81a7886b731decebcead627e936a1782bbe58e304",
+            "app.js": "5dfcc578b88986db70a08bf82c18419e614e0c7d9222125b59b9a02524420758",
+            "icon.svg": "e8af5da53bbea4450be8f7ef9d82b525aaeeb47f544ea54b4c76433b256262c8",
+            "index.html": "434ad2dc1e1006ff2bbac5d08a79d52a56dc0254ecaaaf126aeee5c2b3403e57",
+            "kit/kit.css": "41547d568d28963c2aec1f0b3b15d8abbce6d40cb2048e0739b68799f9c4ee4a",
+            "kit/kit.js": "1d754620bfce56425a7275221068e5d4a358f79a38eba3ed1f31deae7b4ebbd9",
+            "kit/store.js": "73c525c0a089f50e193439b2462375841046a1f125ce493c9531cb60bb7a5920",
+            "miniapp.json": "f739751c944ecc13c3386a782c6da424c28bb54f7038d0862843597e29eaed6d",
+            "strings.js": "110adf36b66d9f358fac6937e913d731545d69f56bec4cd7e2678c023e0cbf82",
+            "subtitle.js": "c14b58d5ef9961723138e463588037281280af8b0be3e96771e85496bb934403"
+          },
+          "icon": "apps/com.sobabear.subtitlefix/1.0.0/web/icon.svg"
         }
       ]
     }
