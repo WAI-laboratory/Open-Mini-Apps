@@ -26,7 +26,7 @@
 | 1 | Subtitle Fix — SRT/VTT 자막 검수·보정 (CPS·줄 길이·겹침·간격) | Advance | 10/10 | both | S–M | DONE (published 1.0.0, `apps/subtitle-fix`) | [스파이크 브리프](006-subtitle-fix.md) |
 | 2 | Prose Lint — 영문 원고 수동태·군더더기·AI 말투·가독성 검사 | Advance | 10/10 | both | S–M | DONE (published 1.0.0, `apps/prose-lint`) | [스파이크 브리프](007-prose-lint.md) |
 | 3 | Count & Fit — 플랫폼별 글자수·NEIS 바이트·원고지·CJK 읽기/말하기 시간 | Advance | 8/10 | both | S | DONE (published 1.0.0, `apps/count-fit`) | [스파이크 브리프](008-count-fit.md) |
-| 4 | Screenplay (Fountain) — 시나리오 레이아웃 미리보기·장면 통계·상영 시간 | Advance | 8/10 | both | M | DEFERRED | — |
+| 4 | Screenplay (Fountain) — 시나리오 레이아웃 미리보기·장면 통계·상영 시간 | Advance | 8/10 | both | M | DONE (published 1.0.0, `apps/screenplay`) | [스파이크 브리프](009-screenplay.md) |
 | 5 | Teleprompter — WPM 자동 스크롤·미러·화면 켜짐 유지 | Validate | 8/10 | both | S–M | DEFERRED | — |
 | 6 | Cover Card — 글/인용구를 1:1·4:5·16:9·OG 카드 PNG로 | Validate | 8/10 | both | M | DEFERRED | — |
 | 7 | Citation — BibTeX/RIS → APA·MLA·Chicago·IEEE 참고문헌 | Validate | 8/10 | both | M | DEFERRED | — |
